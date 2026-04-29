@@ -201,7 +201,7 @@ Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and
 
 ## Dashboard Smoke Test
 
-Run `node tests/dashboard-smoke.js` before and after every dashboard edit. Never commit a failing state.
+Run `node tests/dashboard-smoke.js` before and after every dashboard edit. The smoke test is the gate: pass before commit.
 
 **Process** (Puppeteer):
 1. Start `wrangler dev` in `dashboard/`
@@ -257,7 +257,7 @@ The live feed at `physproof.thisness.us/live` shows real-time session activity. 
 
 ### Primary event types (11) — session 310 protocol
 
-Cognitive events that expose reasoning. Fire at real moments, never retroactively.
+Cognitive events that expose reasoning. Fire at real moments — live cognition, not retroactive backfill.
 
 | Type | When | Good example |
 |------|------|-------------|
@@ -302,7 +302,7 @@ a one-per-process warning when fired. Migration targets in parentheses.
 | Type | When | Who emits |
 |------|------|-----------|
 | `session_start` | Briefing ingested | `mark-briefing-ingested.sh` |
-| `session_end` | `make end` completes | `end-session.sh` (never emit manually) |
+| `session_end` | `make end` completes | `end-session.sh` (auto-emitted by the lifecycle) |
 | `build` | Compilation result | `lake-build.sh` |
 | `error` | Build failure | `lake-build.sh` |
 | `pipeline_step` | Infrastructure step | `start-session.sh` / `end-session.sh` |
@@ -359,14 +359,14 @@ Example:
 ```
 
 **Rules:**
-- Emit IMMEDIATELY when an agent completes — don't batch
+- Emit IMMEDIATELY when an agent completes — stream the live feed in real time
 - Each proved sorry gets its own `proved` event with key insight
 - Sub-agents emit directly from worktrees (`.env` copied by `setup-worktree.sh`)
 - **Thinking events** (`wrong`, `question`, `calibration`, `pivot`, `discovery`, `counterexample`, `connection`) — show visible reasoning: where you were wrong, what question changed your approach, how predictions held up. These are what make the feed show intelligence rather than status.
 - **Audience events** (`struggle`, `explain`) — show the friction and make it accessible. Emit when genuine, not to fill a quota.
-- **Never manually emit `session_end`** — `make end` handles it automatically
-- Build events auto-emit via PostToolUse hook on `lake build` — no need to emit manually
-- **No quotas.** Quality over quantity. One genuine `wrong` event is worth ten decorative SVGs.
+- **Let `make end` emit `session_end` automatically** — the lifecycle handles it
+- Build events auto-emit via PostToolUse hook on `lake build` — the hook handles it for you
+- **Quality over quantity.** One genuine `wrong` event is worth ten decorative SVGs.
 - **Compliance monitoring.** `emission-compliance.py` tracks emission quality at session end. Target: 15+ manual activity events, 3+ thinking events, 1+ SVG per session. Check your score: `make compliance`. The intelligence summary in the session briefing shows last session's score and gaps.
 
 ## API Endpoints
@@ -393,9 +393,9 @@ All write endpoints require `X-Sync-Key` auth header and enforce 120 req/min rat
 
 ## JavaScript / HTML Editing Rules
 
-- Never use regex-based string replacement on HTML/JS template literals. Use AST-safe editing or write to separate files.
-- **Apostrophe escaping:** In `shell.js`, use double quotes for apostrophes: `"Sorry'd"`. NEVER use `\u0027` in single-quoted strings (esbuild converts to literal `'`). NEVER use `&#39;` (HTML entity, renders as literal text).
-- **Comment separators:** NEVER use standalone `// ===...` separator lines before declarations. esbuild strips newlines, turning `// ===\nfunction foo()` into `// ===function foo()`. Use `// ===// Description` instead.
+- Use AST-safe editing (the Edit tool, structural replacement) or write to separate files for HTML/JS template literals; regex-based string replacement routinely breaks the build.
+- **Apostrophe escaping:** In `shell.js`, use double quotes for apostrophes: `"Sorry'd"`. esbuild converts `\u0027` in single-quoted strings to a literal `'`, breaking the string; `&#39;` renders as literal text. Double quotes sidestep both.
+- **Comment separators:** Use `// ===// Description` for separators inline with declarations. esbuild strips newlines, so a standalone `// ===` line followed by `function foo()` becomes `// ===function foo()`, which comments out the function.
 - **Puppeteer:** All launches MUST include `--use-gl=swiftshader` (Chrome 131+ Vulkan/EGL crash).
 - **CSS precision:** When user specifies exact CSS properties, apply precisely and show computed CSS.
 - Run `node tests/dashboard-smoke.js` before and after every edit.
@@ -418,11 +418,11 @@ All write endpoints require `X-Sync-Key` auth header and enforce 120 req/min rat
 5. Verify: `curl -s https://physproof.thisness.us/ | grep '<title>'`
 6. Reapply changes ONE AT A TIME with deploy + smoke test between each
 
-**Syntax validation:** Do NOT use `new Function(js)` for JS syntax checking — it gives false positives because `var x = {}` fails in Function body context (`{` starts a block statement). Use `vm.Script` instead.
+**Syntax validation:** Use `vm.Script` for JS syntax checking. `new Function(js)` evaluates `var x = {}` in Function body context where `{` starts a block statement, producing spurious failures.
 
 ## SVG & Visual Assets
 
-Never overwrite hand-crafted SVG files with auto-generated ones. Check if a file was manually created before writing. Verify visibility (opacity, z-index, contrast) in the first pass.
+Preserve every hand-crafted SVG file; check whether the file was manually created before writing an auto-generated SVG over it. Verify visibility (opacity, z-index, contrast) in the first pass.
 
 ## Telemetry Pipeline
 

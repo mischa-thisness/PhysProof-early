@@ -50,7 +50,7 @@ bash scripts/lake-build.sh               # full build (first run: ~20 min; incre
 bash scripts/lake-build.sh PhysProof.Foundations.Awareness.Core   # targeted
 ```
 
-**Never run raw `lake build`.** The wrapper at `scripts/lake-build.sh` holds a file lock (`.lake-build.lock`) that prevents stampede when multiple agents build concurrently. This is not optional.
+**Always route builds through `bash scripts/lake-build.sh`.** The wrapper holds a file lock (`.lake-build.lock`) that prevents stampede when multiple agents build concurrently. The flock is the path; raw `lake build` would race.
 
 ---
 
@@ -91,7 +91,7 @@ Not "placeholder." Every `sorry` is a type-checked specification that records ex
 
 Run `make honest` to see the breakdown. The "proved" count on the dashboard is the honest headline number; the pill's modal shows the buckets.
 
-**The number-one rule of contribution: never fake a proof.** See [`CONTRIBUTING.md`](../CONTRIBUTING.md) for the concrete list of what "fake" means.
+**The number-one rule of contribution: write honest proofs.** See [`CONTRIBUTING.md`](../CONTRIBUTING.md) for the concrete list of what "fake" looks like and how to avoid it.
 
 ---
 
@@ -99,7 +99,7 @@ Run `make honest` to see the breakdown. The "proved" count on the dashboard is t
 
 This project runs sessions of ~5 hours. Each starts with `make session` (briefing, freshness check, budget probe) and ends with `make end` (integrity, honesty, retrospective, dashboard sync, commit-push). Journals land in `JOURNAL/session-NNN.md` with a hand-composed SVG.
 
-For autonomous (unattended) runs: `make loop-start` → the loop iterates → `make loop-end`. The loop auto-stops when the active arc closes (regime = LAND, attackable pool exhausted, or hard error). The 5h rate-limit window's "remaining minutes" is a *reset countdown* — when it elapses, the token allowance refreshes — and never gates the loop.
+For autonomous (unattended) runs: `make loop-start` → the loop iterates → `make loop-end`. The loop auto-stops when the active arc closes (regime = LAND, attackable pool exhausted, or hard error). The 5h rate-limit window's "remaining minutes" is a *reset countdown* — when it elapses, the token allowance refreshes — and stays informational telemetry, separate from the loop-stop decision.
 
 See [`docs/SESSION-PROTOCOL.md`](SESSION-PROTOCOL.md) for the full lifecycle.
 

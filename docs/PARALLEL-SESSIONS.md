@@ -31,7 +31,7 @@ Read only when orchestrating a parallel session.
 - **4-6 agents is the sweet spot.** 8+ agents hit API rate limits (session 150: 8/12 throttled).
 - **ALWAYS use `isolation: "worktree"` for agents editing Lean files.** Without isolation, agents edit in the shared worktree. Each edit invalidates the .olean cache, and each `lake build` spawns a fresh compilation of all dependencies. Lake does NOT lock — multiple lake instances compile the same .olean concurrently (last writer wins). Session 187: one agent spawned 9+ concurrent ScanChecks compilations (16 min each) because it fired `lake build` faster than builds completed, each invalidating the previous one's cache.
 - **Tell agents to wait for builds.** Even with worktree isolation, agents should explicitly wait for `lake build` to finish before editing and rebuilding. Fire-and-forget builds waste CPU.
-- **Never mix infrastructure and proof agents.** Dashboard/docs agents context-switch and bleed proof velocity.
+- **Group infrastructure and proof agents into separate batches.** Dashboard/docs agents context-switch and bleed proof velocity.
 - **Build cache is critical.** Worktree setup copies `.lake/` via btrfs reflink — without this, each agent recompiles Mathlib (~2 hours).
 
 ## How to Run
@@ -52,7 +52,7 @@ Read only when orchestrating a parallel session.
 
 5. **Sub-agents emit events directly** using `./scripts/emit.sh`
 
-6. **Orchestrator emits as each agent completes** — don't wait until all are done
+6. **Orchestrator emits as each agent completes** — stream the live feed in real time
 
 7. **Orchestrator collects results and merges** — see Post-Parallel Checklist below
 
@@ -64,8 +64,8 @@ all targets, then search for bonus work until their context is exhausted.
 
 ```
 You are a PhysProof proof worker in an isolated git worktree. Your job is to prove
-as many sorrys as you can. KEEP WORKING until you run out of targets or context.
-Do NOT stop after one target — loop through every target, then look for more work.
+as many sorrys as you can. Keep working until you run out of targets or context.
+Loop through every target, then look for more work.
 
 SETUP (run first):
   bash scripts/setup-worktree.sh
@@ -77,8 +77,9 @@ YOUR TARGETS:
 
 == CARDINAL RULES ==
 
-1. NEVER FAKE A PROOF. Never weaken a type to True. Never replace sorry with trivial
-   on a vacuous statement. When in doubt, sorry is always the right answer.
+1. WRITE HONEST PROOFS. Preserve the strength of every type signature. Use `sorry`
+   for what isn't yet proved, rather than `trivial` on a vacuous statement. When in
+   doubt, `sorry` is always the right answer.
 2. MATHLIB FIRST. Before defining anything, search .lake/packages/mathlib/. Use
    exact?, apply?, grep for lemma names.
 3. VERIFY BEFORE PROVING. Before spending significant time on any sorry:
@@ -98,7 +99,7 @@ For EACH target, follow this loop:
   ATTEMPT_START:
   1. Read the sorry context (10-20 lines above and below)
   2. Check attempt history: python3 scripts/attempt-log.py {name} --show
-     -> If prior strategies failed, do NOT repeat them
+     -> If prior strategies failed, choose a different strategy family
   3. Emit strategy: ./scripts/emit.sh strategy "{name}" "approach + key lemmas"
   4. Search Mathlib: grep -r "relevant_term" .lake/packages/mathlib/Mathlib/
   5. Write the proof, replacing sorry
@@ -215,8 +216,8 @@ ladder details.
 
 Hot-target strategy diversity (session 311 C1): when `parallel-prove.sh`
 dispatches 3 agents at a sorry with ≥ 2 prior `parallel:*` failures,
-each agent is explicitly **forbidden** from using the other two agents'
-strategies. Prevents the "all three converge on Mathlib-search" failure
+each agent is explicitly **assigned** a strategy distinct from the other
+two agents'. Counters the "all three converge on Mathlib-search" failure
 mode that produced the April-15 dry-dispatch (1/27 proved).
 
 Exhausted-target gate (session 311 O2): targets with ≥ 3 consecutive
@@ -237,12 +238,12 @@ proposes target re-assignment rather than attempting empty-branch merges.
 
 ## Constraints
 
-- **Clean build required.** Parallel sessions won't start if there are build errors.
-- **File-disjoint.** Each agent owns an entire `.lean` file. No two agents share a file.
+- **Clean build required.** Parallel sessions start once the build is clean.
+- **File-disjoint.** Each agent owns an entire `.lean` file; one agent per file.
 - **One session, one journal.** The orchestrator writes a single journal compiling all agent results.
-- **Orchestrator runs `make end`.** Sub-agents never run `make end` or `git push`. Sub-agents MUST `git add` and `git commit` their changed `.lean` files in the worktree. Commit message: `"agent: <module> — <summary>"`.
+- **Orchestrator runs `make end`.** Sub-agents `git add` and `git commit` their changed `.lean` files in the worktree (commit message: `"agent: <module> — <summary>"`), and leave `make end` and `git push` to the orchestrator.
 - **Emit from everywhere.** Sub-agents emit events via `emit.sh`.
-- **Always Opus.** Always use Opus for sub-agents (omit `model` parameter to inherit). Never downgrade to sonnet or haiku for proof work.
+- **Always Opus.** Always use Opus for sub-agents (omit `model` parameter to inherit). Sonnet and haiku are reserved for tasks outside proof work.
 
 ## Related Documentation
 

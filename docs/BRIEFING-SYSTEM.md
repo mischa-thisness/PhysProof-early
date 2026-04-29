@@ -25,11 +25,11 @@ A comprehensive audit (2026-04-24) found five structural problems the session
 
 1. **Permanent-by-design sorrys were flagged RED "KEEP TRYING"** in the effort
    audit. The paper-§8 admissions in `HonestGaps.lean` are intentional open
-   gaps — discharging them is forbidden by project policy (CLAUDE.md § Honest-Count
-   Framework). The effort audit was directly contradicting that policy.
-   Fix: shared classifier `scripts/_sorry_classify.py` routes every sorry to
-   `permanent` / `fatigued_blocker` / `attackable`; only the attackable class
-   receives the RED/YELLOW/GREEN treatment.
+   gaps — project policy preserves them as permanent admissions (CLAUDE.md
+   § Honest-Count Framework). The effort audit was directly contradicting that
+   policy. Fix: shared classifier `scripts/_sorry_classify.py` routes every
+   sorry to `permanent` / `fatigued_blocker` / `attackable`; only the attackable
+   class receives the RED/YELLOW/GREEN treatment.
 2. **LLM narrative fails silently.** Session 307's briefing had the bare line
    `_(llm-narrative-synthesis claude -p failed: rc=1, empty stdout)_` and
    burned up to $0.50 + 5 min with no auditable trace. Fix: `llm-narrative-synthesis.py`

@@ -291,10 +291,10 @@ def format_target(sorry: dict) -> str:
     out = []
     target_class = classify(sorry)
     if target_class == "permanent":
-        out.append("⚠ **PERMANENT ADMISSION — DO NOT DISCHARGE.**")
+        out.append("⚠ **PERMANENT ADMISSION — preserve as written.**")
         out.append("  Project policy (CLAUDE.md, HonestGaps.lean): the sorry IS the content")
-        out.append("  of the admission. Effort verdicts below are informational only; RED")
-        out.append("  does NOT mean 'keep trying' for this class.")
+        out.append("  of the admission. Effort verdicts below are informational only; this")
+        out.append("  class stays clear of the RED / KEEP TRYING ladder.")
         out.append("")
     elif target_class == "fatigued_blocker":
         out.append("ℹ FATIGUED MATHLIB BLOCKER — retry is unlikely to move the needle")
@@ -462,7 +462,7 @@ def cmd_report(args: argparse.Namespace, db: dict) -> int:
 
     if permanent:
         print()
-        print("  Permanent admissions (project policy: DO NOT DISCHARGE):")
+        print("  Permanent admissions (project policy: preserve as written):")
         for s in permanent:
             tags = ",".join(s.get("tags") or []) or "-"
             print(f"    · {s['name']:<60} tags={tags}")

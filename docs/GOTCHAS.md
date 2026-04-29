@@ -41,29 +41,29 @@ Read when stuck on errors or starting work in an unfamiliar module.
 
 4. **FockSpace is the critical path blocker.** Boson/Fermion n-particle spaces need `SymmetricPower`/`ExteriorPower` having `InnerProductSpace` instances, which Mathlib (as of v4.30.0-rc1) still doesn't provide. 9 open sorrys blocked.
 
-5. **Permanent-by-design sorrys are NOT targets.** Three sorrys in `PhysProof/Foundations/Metatheory/HonestGaps.lean` (paper-§8 admissions: `is_implies_ought_gap`, `predicate_extension_gap`, `vagueness_ontological_gap`) are intentional open gaps. Project policy FORBIDS discharging them — the sorry IS the content of the admission. Closing one without corresponding paper revision falsifies the framework. Since session 308, `scripts/_sorry_classify.py` routes them to the briefing's `Permanent admissions` section and `effort-check.py` excludes them from RED/KEEP-TRYING lists. If you see a permanent-by-design sorry in the briefing's ATTACKABLE list, that's a regression — check the classifier.
+5. **Permanent-by-design sorrys are content, not targets.** Three sorrys in `PhysProof/Foundations/Metatheory/HonestGaps.lean` (paper-§8 admissions: `is_implies_ought_gap`, `predicate_extension_gap`, `vagueness_ontological_gap`) are intentional open gaps. Project policy preserves these as permanent admissions — the sorry IS the content. Closing one without corresponding paper revision falsifies the framework. Since session 308, `scripts/_sorry_classify.py` routes them to the briefing's `Permanent admissions` section and `effort-check.py` keeps them clear of RED/KEEP-TRYING lists. If you see a permanent-by-design sorry in the briefing's ATTACKABLE list, that's a regression — check the classifier.
 
 ## Dashboard / JavaScript
 
-1. **Deploy method:** NEVER use `wrangler deploy` from `dashboard/`. It auto-discovers `Papers/` as static assets, overriding the SPA. Always use `make deploy` (Cloudflare API via `deploy-dashboard.sh`).
+1. **Deploy method:** Use `make deploy` (Cloudflare API via `deploy-dashboard.sh`) for every dashboard deployment. `wrangler deploy` from `dashboard/` auto-discovers `Papers/` as static assets and overrides the SPA — `make deploy` is the path that works.
 
 2. **`minify: true` is load-bearing.** Session 163: changing to `minify: false` in `esbuild.config.mjs` broke the build output format, causing a blank page. The validator enforces this.
 
 3. **Array bracket syntax in data structures.** Session 163: entries added after `],` in a NARRATIVE_CLAIMS evidence array placed them OUTSIDE the array — a JS syntax error invisible at the source level but fatal at runtime. The `validate-dashboard-js.js` bracket balance check catches this.
 
-4. **`new Function(js)` gives false positives.** Do NOT use it for syntax validation. `var x = {}` fails because `{` starts a block statement in Function body context. Use `vm.Script` instead.
+4. **`new Function(js)` gives false positives.** Use `vm.Script` for syntax validation; `new Function(js)` evaluates `var x = {}` in body context where `{` starts a block statement, producing spurious errors.
 
-5. **Apostrophe escaping.** In `shell.js`, use double quotes for strings containing apostrophes: `"Sorry'd"`. NEVER use `\u0027` in single-quoted strings (esbuild converts to literal `'`, breaking the string). NEVER use `&#39;` (renders as literal text).
+5. **Apostrophe escaping.** In `shell.js`, use double quotes for strings containing apostrophes: `"Sorry'd"`. esbuild converts the unicode escape `\u0027` in single-quoted strings to a literal `'`, breaking the string; `&#39;` renders as literal text. Double quotes sidestep both.
 
-6. **Comment separators.** NEVER use standalone `// ===...` before declarations. esbuild strips newlines, turning `// ===\nfunction foo()` into `// ===function foo()` (commenting out the function). Use `// ===// Description` instead.
+6. **Comment separators.** Use `// ===// Description` for separators inline with declarations. esbuild strips newlines, so a standalone `// ===` line followed by `function foo()` becomes `// ===function foo()`, which comments out the function.
 
-7. **Incremental deploy.** When adding data to multiple shell.js sections, deploy and smoke test after EACH change. Never batch multiple data changes between deploys.
+7. **Incremental deploy.** When adding data to multiple shell.js sections, deploy and smoke test after each change individually rather than batching multiple data changes between deploys.
 
 ## Physics-Specific
 
 1. **Inner product convention:** Physics: linear in 2nd argument (⟨φ|ψ⟩). Mathlib: linear in 1st. Use Mathlib's convention in code, document physics convention in comments.
 
-2. **Natural units:** Don't hardcode ℏ = c = 1. Work in general units and specialize via typeclass or parameter.
+2. **Natural units:** Work in general units and specialize via typeclass or parameter, rather than hardcoding ℏ = c = 1.
 
 3. **Operator domains:** The #1 source of bugs in formal QM. Composition domains may be smaller than either individual domain. Track explicitly.
 

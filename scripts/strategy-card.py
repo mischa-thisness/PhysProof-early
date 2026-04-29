@@ -117,11 +117,11 @@ def render_card(s: dict, db: dict, strategy_index: dict) -> str:
     out.append(f"### `{name}`")
     if target_class == "permanent":
         out.append("- ⚠ **Class:** PERMANENT ADMISSION — project policy (CLAUDE.md, "
-                   "HonestGaps.lean) forbids discharging. The sorry IS the content of the paper-§8 admission.")
+                   "HonestGaps.lean) preserves these as permanent. The sorry IS the content of the paper-§8 admission.")
         out.append(f"- **Difficulty:** {difficulty} · **Status:** {s.get('status','?')}")
         if status_tags:
             out.append(f"- **Tags:** {', '.join(str(t) for t in status_tags)}")
-        out.append("- **Verdict:** DO NOT DISCHARGE (intentional open gap)")
+        out.append("- **Verdict:** preserve as written (intentional open gap)")
         return "\n".join(out)
     if target_class == "fatigued_blocker":
         out.append("- ℹ **Class:** FATIGUED MATHLIB BLOCKER — retry without upstream "
@@ -241,7 +241,7 @@ def main() -> int:
             print()
 
     if permanent:
-        print(f"*Permanent admissions ({len(permanent)}) — DO NOT DISCHARGE (policy):*\n")
+        print(f"*Permanent admissions ({len(permanent)}) — preserve as written (policy):*\n")
         for s in permanent:
             print(render_card(s, db, sidx))
             print()

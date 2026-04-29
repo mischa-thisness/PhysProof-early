@@ -484,7 +484,7 @@ BEFORE any proof work, check the target's verdict:
 If the entry is `LIKELY_BUG` or matches a vacuity / circularity pattern, STOP:
   `bash scripts/emit.sh stuck "false_statement_<NAME>" "validation verdict: LIKELY_BUG — skipping per session-311 protocol"`
 Record the skip in your final JSON with status=`skipped` and reason=`false_statement_gate`.
-Do not grind on provably-false statements (CLAUDE.md: 12 % historic rate).
+Spend effort on statements that can hold (CLAUDE.md: 12 % historic false-statement rate; the validation gate filters them out).
 
 ### Stage 1 — Mathlib lookup  (ladder step 1)
 - `grep -rE "theorem.*<key-symbol>" .lake/packages/mathlib/Mathlib/`
@@ -527,7 +527,7 @@ If genuinely stuck after Stages 1–5:
    proof tree you explored. `bash scripts/emit.sh svg stuck_tree_<NAME> "<svg xml>"`.
    Shows structural thinking the bullet list can't.
 3. **Post-mortem entry.** `python3 scripts/attempt-log.py <NAME> --session $SESSION --strategy "POSTMORTEM" --result fail --reason "what I tried | specific errors | named referent | what next-session should try first"`
-4. Leave the `sorry` unchanged. Do NOT commit a fake or axiom-discharged version.
+4. Leave the `sorry` unchanged — preserve the original statement; a fake or axiom-discharged version is dishonest.
 
 ## DEF SORRY DISCIPLINE  (R3 — contagion hazard)
 If the target kind is `def` (not `theorem` / `lemma`):
@@ -541,18 +541,17 @@ If the target kind is `def` (not `theorem` / `lemma`):
   per `.kernel-sorry-db`. Contagion awareness is non-negotiable.
 
 ## CRITICAL RULES (absolute)
-- NEVER fake a proof (no weakening to `True`, no `trivial` on non-trivial goals)
-- NEVER weaken type signatures
-- NEVER discharge a theorem against an axiom whose statement IS the conclusion
-- NEVER close via `exfalso` from an unsatisfiable hypothesis (False → anything)
-- NEVER edit files outside your assignment
-- `sorry` is always the right answer when you cannot prove honestly
+- Write honest proofs — preserve every type signature; reach for `sorry` rather than `True` or `trivial` on a non-trivial goal
+- Keep theorem statements distinct from the axioms they discharge against
+- Use `exfalso` only on a genuine contradiction, not from an unsatisfiable hypothesis (False → anything yields no information)
+- Stay within your assigned files
+- `sorry` is always the right answer when the work doesn't yet close honestly
 
 ## ATTEMPT-LOG CONTRACT
-Every target you touch must accumulate ≥ 3 attempt-log entries across the ladder
+Every target you touch accumulates ≥ 3 attempt-log entries across the ladder
 before you declare it skipped. `effort-session-audit.py --strict` (runs at
-`make end`) blocks commits on under-investment. Don't bypass; this is the
-session-248 effort protocol.
+`make end`) gates commits on this minimum — the gate is the session-248
+effort protocol made operational.
 
 ## FINAL REPORT
 After every target is either proved, counter-exampled, or honestly skipped,
@@ -645,7 +644,7 @@ Every dispatched agent returned 0 proofs and 0 counterexamples.
 Running merges now would be noise — no real changes to land.
 
 ## YOUR JOB (fallback mode)
-1. **Do NOT merge empty branches.** There is nothing to merge.
+1. **Skip the merge step.** There is nothing to merge — empty branches stay empty.
 2. **Write a dry-dispatch journal entry** capturing why this dispatch was fruitless.
 3. **Propose target re-assignment** for the next session based on the skip-reason clusters below.
 4. **Update `.sorry-db`** to mark exhausted targets for the 5-session cooldown (session-311 O2).
@@ -683,10 +682,10 @@ The meta-orchestrator's `filter_targetable` will then auto-exclude these targets
 ### 4. Emit a retrospective event
 `bash scripts/emit.sh pivot dispatch_dry "meta-orchestrator: 0 proofs / {len(claims['agents'])} agents — re-assignment recommended"`
 
-## DO NOT
-- Do not run `git merge` — there are no real commits worth merging.
-- Do not run `make scan` — nothing changed.
-- Do not claim the dispatch "succeeded" — a dispatch that produced 0 landings is a calibration signal, not a success.
+## SKIP THESE STEPS
+- Skip `git merge` — there are no real commits worth merging.
+- Skip `make scan` — nothing changed.
+- Report the dispatch honestly — 0 landings is a calibration signal, not a success to claim.
 
 ## REPORT
 ```json
@@ -746,7 +745,7 @@ After all merges:
 
 ## CRITICAL
 - If any merge breaks the build and you cannot fix it, `git merge --abort` and continue
-- Never weaken types or fake proofs to fix build errors
+- Preserve every type signature; reach for `sorry` rather than weakening to fix build errors
 - The full `lake build` at the end MUST succeed
 - Counterexamples are real landings — merge them alongside proofs
 

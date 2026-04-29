@@ -281,12 +281,11 @@ letter-to-the-next-me, not flavor text. If it carries a directive
 honor it.
 
 ## Critical rules
-- NEVER fake a proof (no weakening to True, no trivial on non-trivial goals)
-- NEVER weaken type signatures
-- NEVER discharge a theorem against an axiom that IS the conclusion
-- Run 'bash scripts/lake-build.sh PhysProof.$(echo "$FILE" | sed 's|/|.|g' | sed 's|\.lean$||' | sed 's|^PhysProof\.||')' to check (use the wrapper, not raw 'lake build' — flock protection)
-- If you can't prove it, leave sorry with a NOTE comment explaining what's missing
-- **Follow the Effort Protocol** (docs/EFFORT-PROTOCOL.md): log your attempt BEFORE finishing, even if you fail
+- Write honest proofs — preserve every type signature; reach for \`sorry\` rather than \`True\` or \`trivial\` on a non-trivial goal
+- Keep theorem statements distinct from the axioms they discharge against
+- Run 'bash scripts/lake-build.sh PhysProof.$(echo "$FILE" | sed 's|/|.|g' | sed 's|\.lean$||' | sed 's|^PhysProof\.||')' to check — the wrapper holds the flock that keeps parallel agents from stampeding
+- When the proof doesn't close, leave \`sorry\` with a NOTE comment explaining what's missing
+- **Follow the Effort Protocol** (docs/EFFORT-PROTOCOL.md): log your attempt BEFORE finishing, even on a fail
 - If the triage verdict above is LIKELY_FALSE or SUSPICIOUS: verify the statement (vacuity / circularity / counterexample) BEFORE grinding
 - If the target is conditional-form or axiom-discharged per .sorry-db metadata: add an honest *_unconditional companion per the session-247 convention
 
@@ -308,34 +307,35 @@ WHEN YOU FINISH (mandatory — Effort Protocol):
 if [ "$HOT_TARGET" = true ]; then
     HOT_CLAUSE_1="
 
-## HOT TARGET — STRATEGY DIVERSITY ENFORCED
-This target has ${HOT_COUNT} prior parallel:* failures. You are **FORBIDDEN** from:
-  - manual tactic proofs (Agent 2's territory)
-  - sub-lemma decomposition (Agent 3's territory)
-Stay in Mathlib-search space. If you start writing \`have h : ...\` blocks or
-constructing sub-lemmas, you are doing Agent 2 or Agent 3's job — STOP and return.
+## HOT TARGET — STRATEGY DIVERSITY ASSIGNED
+This target has ${HOT_COUNT} prior parallel:* failures. Your **assigned strategy** is Mathlib library coverage:
+  - manual tactic proofs are Agent 2's role
+  - sub-lemma decomposition is Agent 3's role
+Stay in Mathlib-search space. If you find yourself writing \`have h : ...\` blocks or
+constructing sub-lemmas, that work belongs to Agent 2 or Agent 3 — return and let them have it.
 Your job is exhaustive library coverage: grep widely, try every \`exact?\`/\`apply?\`
 the Mathlib copy supports, and report what you found (including partial matches)."
     HOT_CLAUSE_2="
 
-## HOT TARGET — STRATEGY DIVERSITY ENFORCED
-This target has ${HOT_COUNT} prior parallel:* failures. You are **FORBIDDEN** from:
-  - Mathlib \`exact?\`/\`apply?\`/\`simp?\` automation (Agent 1's territory)
-  - sub-lemma decomposition (Agent 3's territory)
+## HOT TARGET — STRATEGY DIVERSITY ASSIGNED
+This target has ${HOT_COUNT} prior parallel:* failures. Your **assigned strategy** is hand-written tactic proof:
+  - Mathlib \`exact?\`/\`apply?\`/\`simp?\` automation is Agent 1's role
+  - sub-lemma decomposition is Agent 3's role
 Stay in hand-written tactic space. If you find yourself typing \`exact?\` or
-introducing intermediate \`have\` lemmas to decompose the problem, STOP — that's
-Agent 1 or 3's work. Your value is disciplined step-by-step reasoning following
-the target's own description and the proof patterns in CLAUDE.md."
+introducing intermediate \`have\` lemmas to decompose the problem, that work belongs
+to Agent 1 or 3 — return and let them have it. Your value is disciplined
+step-by-step reasoning following the target's own description and the proof
+patterns in CLAUDE.md."
     HOT_CLAUSE_3="
 
-## HOT TARGET — STRATEGY DIVERSITY ENFORCED
-This target has ${HOT_COUNT} prior parallel:* failures. You are **FORBIDDEN** from:
-  - Mathlib automation lookup (Agent 1's territory)
-  - monolithic manual tactic proofs (Agent 2's territory)
-Your ONLY job is decomposition. Break the goal into ≥ 3 distinct sub-lemmas
+## HOT TARGET — STRATEGY DIVERSITY ASSIGNED
+This target has ${HOT_COUNT} prior parallel:* failures. Your **assigned strategy** is decomposition:
+  - Mathlib automation lookup is Agent 1's role
+  - monolithic manual tactic proofs are Agent 2's role
+Your sole job is decomposition. Break the goal into ≥ 3 distinct sub-lemmas
 whose conjunction discharges the target. It is ACCEPTABLE — required, even —
 to leave sorry on sub-lemmas. The decomposition itself is the deliverable
-(other agents will pick up the sub-sorrys). If you catch yourself trying to
+(other agents pick up the sub-sorrys). If you catch yourself trying to
 close the whole thing in one tactic block, pivot: that's Agent 2's work."
 else
     HOT_CLAUSE_1=""

@@ -9,38 +9,42 @@
 > - `memory/` — Claude's notes to itself
 >
 > Format: `- [YYYY-MM-DD sNNN] instruction`. Claude may add entries from
-> verbal instructions with timestamp + session number. Never delete; mark
-> superseded when no longer active.
+> verbal instructions with timestamp + session number. Preserve all
+> entries; mark as superseded when no longer active rather than deleting.
 >
 > Established session 310. Previous standing directives were scattered
 > across `memory/feedback_*.md` files; this is the consolidated,
 > user-facing view. The memory files remain as Claude's private rationale.
 
-Last updated: 2026-04-24 (session 310)
+Last updated: 2026-04-29 (session 356 — affirmative-framing audit)
 
 ## Active
+
+### Voice and framing (new session 356)
+
+- [2026-04-29 s356] **Use affirmative framing in every directive.** State what to do, name the value behind it. Reserve "NEVER / DO NOT / AVOID" for genuinely inverted cases (immutability, preservation). Goal: orient the work toward best results, not toward avoidance. Companion: AUTONOMY.md v1.2 invariants reframed as "commitments Claude upholds."
 
 ### Emission and live feed
 
 - [pre-s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session.
-- [pre-s310] NEVER manually emit `session_end` — `make end` handles it.
+- [pre-s310] Let `make end` emit `session_end` automatically — it handles the lifecycle.
 - [pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.
-- [pre-s310] Don't emit the 900×300 session-end SVG via `emit.sh insight` — it duplicates the journal panel. Write to `JOURNAL/session-NNN.svg` only.
+- [pre-s310] Compose the 900×300 session-end SVG to `JOURNAL/session-NNN.svg` only — emitting it via `emit.sh insight` would duplicate the journal panel.
 
 ### Agents and parallelism
 
-- [pre-s310] NEVER use sonnet for sub-agents. Always Opus.
-- [pre-s310] Agents editing Lean files MUST use `isolation: "worktree"`. No exceptions — prevents build stampede.
-- [pre-s310] Always `bash scripts/lake-build.sh`. NEVER raw `lake build`. Flock protection is mandatory.
+- [pre-s310] Always use Opus for sub-agents.
+- [pre-s310] Agents editing Lean files always use `isolation: "worktree"` — the flag prevents the build stampede.
+- [pre-s310] Always route builds through `bash scripts/lake-build.sh`. Flock protection is mandatory.
 
 ### Session lifecycle
 
 - [pre-s310] Auto-deploy on smoke pass: commit + push + `make deploy` to the live dashboard.
-- [pre-s310] Code changes need `make deploy`, NOT `push-dashboard.sh` (data-only sync).
+- [pre-s310] Code changes need `make deploy`; reserve `push-dashboard.sh` for data-only sync.
 - [pre-s310] Write real journal content BEFORE `session-loop resume` or `make end` — stubs get published.
 - [pre-s310] Auto-generated journals are STUBS — always enrich before cycling.
 - [pre-s310] `make end` ignores untracked files — always `git add` new files first.
-- [pre-s310] NEVER stop the autonomous loop early. Only stop at ≥85% budget used. No time-based cutoffs.
+- [pre-s310] Run the autonomous loop until ≥85% budget used or regime=LAND, whichever comes first. Stop on content signals, not time-based cutoffs.
 
 ### Journal and doc quality
 
@@ -55,20 +59,20 @@ Last updated: 2026-04-24 (session 310)
 
 ### Lean and Mathlib
 
-- [pre-s310] Never `+/-` in Lean comments — `/` opens a nested comment. Use `+-`.
-- [pre-s310] Avoid `private` on lemmas that might be useful cross-file. Session 150 lost an agent to this.
-- [pre-s310] Once a Hypothesis annotation is tagged `phys-ingested`, never re-add it.
+- [pre-s310] Use `+-` in Lean comments — `+/-` would open a nested comment.
+- [pre-s310] Default to public for lemmas that might serve other files. Session 150 lost an agent to a private lemma being inaccessible cross-file.
+- [pre-s310] Once a Hypothesis annotation is tagged `phys-ingested`, treat the ingestion as final and skip re-adding.
 - [pre-s310] For blocked sorrys: replace `field : True := trivial` with an opaque Prop + named axiom in `MathLibDebt.lean`, to surface debt via `#print axioms`.
 
 ### Effort and autonomy
 
 - [pre-s310] Effort Protocol: ≥5 attempts, ≥3 strategy families, ≥3 probes, POSTMORTEM before `sorry`. `make effort TARGET=X`. RED = keep trying.
-- [pre-s310] Always auto-`xdg-open` generated SVGs, HTML, previews. Don't ask; don't just describe the path.
+- [pre-s310] Always auto-`xdg-open` generated SVGs, HTML, previews — open them yourself rather than just describing the path.
 
 ### Dashboard / UI safety
 
 - [pre-s310] esbuild turns `'` → `'` in single-quoted strings. Use double quotes: `"Sorry'd"`.
-- [pre-s310] Dashboard template literal: NEVER `\n`, `\t`, `\r` in strings or comments inside `HTML_BODY` — esbuild emits raw LF and breaks JS. Use ` | ` separators.
+- [pre-s310] Inside the `HTML_BODY` template literal, use ` | ` separators in strings and comments. esbuild evaluates `\n`, `\t`, `\r` at build time and emits raw LF, which breaks JS.
 - [pre-s310] `innerHTML` copy loses handlers — use `initLinkDelegation()` for interactive links.
 - [pre-s310] `push-dashboard.sh` needs `PHYSPROOF_DASH_URL` env var set explicitly.
 
@@ -84,15 +88,15 @@ Last updated: 2026-04-24 (session 310)
 
 ### Reset cycle vs capacity (new session 320)
 
-- [2026-04-24 s320] **The 5-hour rate-limit window's "remaining minutes" is a *reset countdown*, not a capacity cap.** When the window elapses, the token allowance refreshes to 100%. Shorter remaining = closer to a fresh full allowance, i.e. *more* tokens available shortly, not fewer. NEVER use window-time-remaining to scope work, choose between options, or decide whether to start a target. Real constraints are content-based (regime=LAND, no attackable work) or rate-limit hits (429/529). Per-target token quotas in `docs/EFFORT-PROTOCOL.md` are independent of the window and continue to apply across resets.
+- [2026-04-24 s320] **The 5-hour rate-limit window's "remaining minutes" is a *reset countdown*, not a capacity cap.** When the window elapses, the token allowance refreshes to 100%. Shorter remaining = closer to a fresh full allowance, i.e. *more* tokens available shortly, not fewer. Use content-based signals to scope work and choose between options; window-time-remaining is informational telemetry only. Real constraints are content-based (regime=LAND, no attackable work) or rate-limit hits (429/529). Per-target token quotas in `docs/EFFORT-PROTOCOL.md` are independent of the window and continue to apply across resets.
 
 ### Remote visibility via Claude Code Desktop App (new session 322)
 
 Mischa is now driving sessions remotely from a MacOS Claude Code Desktop App pointed at the nanoKVM terminal of `Legion-Cachy` (the Lake builder). The desktop app has dedicated panels for **Tasks**, **Plan**, and a **diff/changes** sidebar. Use them — they are the primary visibility surface during remote sessions.
 
-- [2026-04-25 s322] **Populate the Tasks panel** as the first action of every `make session` / `make loop-start`. Use `TaskCreate` to seed the iteration's planned work (one task per phase: orient → target attempt → build → commit → SVG/journal → cycle). Mark `in_progress` BEFORE starting; mark `completed` immediately on finish. Don't batch updates. The Tasks panel is how Mischa sees what you're doing in real time without scrolling the transcript.
+- [2026-04-25 s322] **Populate the Tasks panel** as the first action of every `make session` / `make loop-start`. Use `TaskCreate` to seed the iteration's planned work (one task per phase: orient → target attempt → build → commit → SVG/journal → cycle). Mark `in_progress` BEFORE starting; mark `completed` immediately on finish. Mark each task individually as it changes state. The Tasks panel is how Mischa sees what you're doing in real time without scrolling the transcript.
 - [2026-04-25 s322] **Use Plan mode (or write a Plan)** for any iteration that touches more than one Lean file or spans multiple ladder steps. The MacOS app surfaces the Plan in its own panel; an empty plan reads as "Claude is improvising" even when the work is structured.
-- [2026-04-25 s322] **Keep the diff sidebar legible.** Make atomic commits as you go (proof landed → commit; helper added → commit; journal/SVG → commit). Avoid one giant end-of-iteration commit that obscures the change shape in the sidebar.
+- [2026-04-25 s322] **Keep the diff sidebar legible.** Make atomic commits as you go (proof landed → commit; helper added → commit; journal/SVG → commit). Many small commits read cleanly in the sidebar; one giant end-of-iteration commit obscures the change shape.
 - [2026-04-25 s322] **Emit live-feed events at the same cadence as before** — the dashboard remains the durable record. The desktop panels are the *live* view; emissions are the *replay*. Both matter.
 
 ## Superseded

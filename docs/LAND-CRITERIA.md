@@ -5,7 +5,8 @@ missing rule: *"arc under-scoped at 6% budget; loop mode no longer fits the
 remaining work; Size-floor rule missing from LAND criteria."* The "6 % budget"
 phrasing is incidental — the under-scoping was a *content* problem (no
 attackable work, no housekeeping signal), not a capacity problem. The 5h
-rate-limit window's "remaining minutes" never enters the LAND verdict.
+rate-limit window's "remaining minutes" stays informational; the LAND
+verdict is content-based.
 (Reframed session 320.)
 
 This document codifies the rule that was implicit in the arc but absent from
@@ -40,7 +41,7 @@ heartbeat-directed task.
 
 **What to do.** Address the detected signal. Arc shape is smaller than
 PROOF mode: a few commits, not dozens. Land at the natural seam when the
-signal is exhausted — don't pad past it. One honest housekeeping commit is not
+signal is exhausted — stop at the seam. One honest housekeeping commit is not
 under-scoping, it's landing.
 
 ### LAND
@@ -75,19 +76,21 @@ either padding (wrong) or a real problem (blocked / build-broken).
 
 ## Policy implications
 
-- **The autonomous loop cannot pad.** `session-loop.sh` calls `check_regime`
-  on every resume. Regime=LAND is the **only** programmatic loop-stop signal
-  (alongside hard errors), with stop-reason `regime_land` recorded in
-  `.session-loop-stops.log`. The 5h reset countdown is reported as
-  informational telemetry but never gates the loop. (Reframed session 320 —
-  the previous `budget_pct >= 85%` stop gate was removed.)
-- **Permanent admissions are never targets.** `effort-check.py` and
-  `strategy-card.py` route them to a dedicated section and never flag them
-  `RED / KEEP TRYING`. Attempting one would commit policy fraud
+- **The autonomous loop lands honestly.** `session-loop.sh` calls
+  `check_regime` on every resume. Regime=LAND is the **sole** programmatic
+  loop-stop signal (alongside hard errors), with stop-reason `regime_land`
+  recorded in `.session-loop-stops.log`. The 5h reset countdown is reported
+  as informational telemetry; it stays out of the loop-stop decision.
+  (Reframed session 320 — the previous `budget_pct >= 85%` stop gate was
+  removed.)
+- **Permanent admissions stay outside the target pool.** `effort-check.py`
+  and `strategy-card.py` route them to a dedicated section, kept clear of
+  `RED / KEEP TRYING` framing. Attempting one would falsify the policy frame
   (CLAUDE.md § Honest-Count Framework, `HonestGaps.lean`).
-- **Fatigued Mathlib blockers are informational, not audit failures.** The
-  effort audit surfaces them in a separate block explaining that retry
-  without upstream Mathlib infrastructure is unlikely to move the needle.
+- **Fatigued Mathlib blockers are informational, well-invested.** The
+  effort audit surfaces them in a separate block explaining that the
+  resolution path runs through upstream Mathlib infrastructure rather than
+  further retry.
 - **Heartbeat directives can override.** A heartbeat with a concrete "next
   session should do X" directive lifts a HOUSEKEEPING or even LAND session
   into directed work. The directive is the warrant; follow it.
@@ -99,6 +102,7 @@ either padding (wrong) or a real problem (blocked / build-broken).
 - The consecutive-zero-commit streak threshold (currently 3) changes.
 - The classifier's tag set changes (see `scripts/_sorry_classify.py`).
 
-Do not update this file to move the criteria "just for this session." The
-point of LAND is that the rule is simple and external — Claude can't argue
-itself into another iteration.
+Update this file when the criteria genuinely change, not to relocate them
+for a single session. The point of LAND is that the rule is simple and
+external — the verdict comes from the rule, not from a session's wish to
+keep iterating.

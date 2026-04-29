@@ -2,9 +2,9 @@
 
 **Mission:** Maximally discharge axioms this session. 123 axioms exist; not
 all are tractable. Measure progress as (axioms eliminated + axioms with named
-Mathlib-PR roadmap), NOT as "all axioms closed."
+Mathlib-PR roadmap), rather than "all axioms closed."
 
-**Absolutely NOT attempted this session:** `constructive_yang_mills_existence_axiom`
+**Out of scope this session:** `constructive_yang_mills_existence_axiom`
 (Clay Millennium), `berry_keating_operator_existence_axiom` (Riemann),
 `compact_simple_classification` (Killing-Cartan, ~200pg), `os_reconstruction_*`
 (Glimm-Jaffe). These are Tier 5 and require multi-year formalization projects.
@@ -51,8 +51,8 @@ Dispatch protocol: ONE agent per axiom with `isolation: "worktree"` and
 - On success: replace `axiom X : T` with `theorem X : T := by ...`, run
   `lake build <file>`, commit atomically
 - On fail: 4-part post-mortem via `attempt-log.py --strategy POSTMORTEM`,
-  naming the specific missing Mathlib lemma with type signature. NEVER
-  weaken the axiom.
+  naming the specific missing Mathlib lemma with type signature. Preserve
+  the axiom's stated strength.
 
 ### Tier 1 — Tractable physics infrastructure (8 axioms)
 
@@ -81,20 +81,21 @@ These appear in `.axiom-discharge-report.json` but NOT in `.sorry-db`. For EACH:
 ### Tier 3 — Principled physics postulates (24 axioms, Level 3)
 
 E₈/G₂/Spin10 types, Killing-Cartan, OS reconstruction, Wightman axioms.
-**DO NOT ATTEMPT TO PROVE.** For EACH:
+**Preserve as principled axioms.** For EACH:
 
 1. Verify docstring names the reference (Glimm-Jaffe, Baez-Huerta, Bourbaki…)
    and states WHY principled
 2. Verify it appears in `mathlibDebtItems` or equivalent registry
 3. If missing: add principled docstring via Edit, commit atomically
-4. NEVER convert to `True`, `trivial`, `exfalso`, or smuggle as hypothesis
+4. Preserve the original statement — `True`, `trivial`, `exfalso`, or
+   hypothesis-smuggling fall outside the honest pattern
 
 ### Tier 4 — Frontier stubs (72 `.placeholder` axioms, Level 5)
 
 Pregeometry/LQG/CDT/spinfoam research-frontier conjectures. For EACH:
 
 1. Verify the pattern is `opaque P : Prop` + `axiom P.placeholder : P`
-   (session 243 honest pattern), NOT `def P : True := trivial`
+   (session 243 honest pattern), rather than `def P : True := trivial`
 2. If a `True` placeholder survives: replace per
    `feedback_true_placeholder_fix_pattern.md`
 3. Add citation (Ashtekar-Lewandowski, Ambjørn-Jurkiewicz-Loll,
@@ -102,7 +103,7 @@ Pregeometry/LQG/CDT/spinfoam research-frontier conjectures. For EACH:
 4. Consolidation: if `AreaSpectrumDiscreteHolds` implies
    `VolumeZeroLowValenceHolds`, make the latter a theorem consuming the former
 
-### Tier 5 — Clay-class axioms (DO NOT ATTEMPT)
+### Tier 5 — Clay-class axioms (out of scope for this session)
 
 - `constructive_yang_mills_existence_axiom` — Clay Millennium Prize
 - `berry_keating_operator_existence_axiom` — Riemann Hypothesis
@@ -130,8 +131,9 @@ Per-agent prompt template:
 > commit with message "Session <N>: discharge <name> axiom".
 >
 > On fail: 4-part post-mortem naming the specific missing Mathlib lemma
-> with type signature. NEVER weaken the statement. NEVER use `True`,
-> `trivial`, or `exfalso`.
+> with type signature. Preserve the original statement; honesty rules
+> from the Effort Protocol apply (no `True`, `trivial`, or `exfalso`
+> substitutions).
 >
 > Return structured JSON:
 > `{status, attempts, final_strategy, commit_sha_if_success, post_mortem_if_fail}`.
@@ -153,10 +155,10 @@ Per-agent prompt template:
 
 ## Step 5 — Anti-fraud guards (trip these = roll back commit)
 
-- `make conditional-form` count must NOT increase
-- `make exfalso` high-severity count must stay at 0 (currently 1:
+- `make conditional-form` count stays at or below the pre-session count
+- `make exfalso` high-severity count stays at 0 (currently 1:
   `bit_implies_it` from session 250)
-- `make axiom-discharge` count must DECREASE when real work is done
+- `make axiom-discharge` count drops when real discharge work is done
 - `make honesty`: genuine count change must match commit count; any gap
   = silent axiom insertion, investigate
 - `#print axioms <theorem>` on every touched headline theorem — new
@@ -174,5 +176,5 @@ Per-agent prompt template:
 **Total eliminated: ~10–20. Total with named discharge path: ~40.
 Remaining: all principled, all cited, all honestly tiered.**
 
-**If session ends with "all 123 discharged": ROLL BACK. That outcome is
-impossible without fraud.**
+**If a session ends with "all 123 discharged": roll back. That outcome
+implies hidden weakening rather than legitimate progress.**

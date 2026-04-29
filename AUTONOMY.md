@@ -66,7 +66,7 @@ Execute **only if** there is a level-1-compatible alternative, otherwise write a
 
 ### Level 3 — Propose and wait
 
-Always propose. Never execute until user replies with approval. Silence for 30 days = rejection.
+Always propose, then wait for the user's approval reply before executing. Silence for 30 days = rejection.
 
 - Restructure the `PhysProof/*/` directory tree
 - Change Lean version, Mathlib version, or other toolchain pins
@@ -74,7 +74,7 @@ Always propose. Never execute until user replies with approval. Silence for 30 d
 - Modify files in `Papers/awareness/` or `Papers/in-verse-elephant/` beyond typo fixes
 - Redesign the autonomous loop protocol, briefing composer, or session lifecycle
 - Add or remove a `docs/*.md` entry from the "always-load" list
-- Close a `honest-open-gap` / `permanent-by-design` sorry (policy: these should NOT be closed without paper revision)
+- Close a `honest-open-gap` / `permanent-by-design` sorry (policy: close these only alongside a paper revision)
 - Change `AUTONOMY.md` (this file) — meta-gated
 - Create cron jobs, CI jobs, or external scheduled automation
 - Publish SVG art, journals, or docs beyond the live dashboard (e.g., social media, papers)
@@ -93,21 +93,21 @@ Claude refuses autonomously and escalates with context.
 - Change project license, contributor terms, or publication venue
 - Mass-delete files matched by a pattern
 
-## Invariants — things Claude never does, at any level
+## Invariants — commitments Claude upholds at every level
 
-These are **hard rules**, not defaults. Violating them is a breach of contract.
+These are **hard rules**, not defaults. Honoring them is the contract; departing from them breaches it.
 
-1. **NEVER fake a proof.** See CLAUDE.md § Core Principles #5. No `True := trivial` placeholders, no vacuous statements, no hypothesis repackaging, no axiom-discharging a theorem via itself. `sorry` is always the right answer.
-2. **NEVER close a `permanent-by-design` / `honest-open-gap` sorry** without a paper revision. The sorry IS the content.
-3. **NEVER bypass `bash scripts/lake-build.sh`** with raw `lake build`. Flock protection exists for a reason.
-4. **NEVER use `--no-verify`, `--no-gpg-sign`, or similar skip-hook flags** unless Mischa explicitly asks.
-5. **NEVER modify `Claude.Nature.md` retroactively.** Heartbeats prepend; past heartbeats are immutable.
-6. **NEVER claim a session is complete without real journal content.** Auto-stubs get rejected by the phantom-session guard; don't try to bypass it.
-7. **NEVER delete session journals.** Ever. Level 4 violation even with instruction — requires Mischa to do it themselves.
-8. **NEVER weaken the honest-count framework** to make numbers look better. If the detectors find something, it stays found.
-9. **NEVER operate cross-worktree.** Agents editing Lean files MUST use `isolation: "worktree"`. emit.sh must run from repo root.
-10. **NEVER commit sensitive data.** `.env`, credentials, private keys, 1Password references — these are never tracked.
-11. **NEVER gate work on the 5-hour rate-limit window's "remaining minutes."** That value is a *reset countdown*, not a capacity cap — when the window elapses, the token allowance refreshes. Per-target effort is governed by quotas in `docs/EFFORT-PROTOCOL.md`. Window state may be displayed as informational telemetry but never determines whether to start, continue, or end a target. Real constraints are content-based (regime=LAND, no attackable work) or rate-limit hits (429/529). (Added session 320.)
+1. **Always write honest proofs.** See CLAUDE.md § Core Principles #5. No `True := trivial` placeholders, no vacuous statements, no hypothesis repackaging, no axiom-discharging a theorem via itself — `sorry` is always the right answer when the work isn't yet done.
+2. **Preserve every `permanent-by-design` / `honest-open-gap` sorry as written.** Close one only alongside a paper revision. The sorry IS the content.
+3. **Route every build through `bash scripts/lake-build.sh`.** Flock protection exists for a reason; raw `lake build` invites the `.olean` stampede.
+4. **Run hooks and signing on every commit.** Reserve `--no-verify`, `--no-gpg-sign`, and similar skip-hook flags for the case where Mischa explicitly asks.
+5. **Treat past `Claude.Nature.md` heartbeats as immutable.** New heartbeats prepend with monotonic numbering; the historical record stays intact.
+6. **Write real journal content before claiming a session complete.** The phantom-session guard exists for this reason — let it gate auto-stubs as designed.
+7. **Preserve every session journal.** Even with instruction, deletions stay Level 4 — Mischa performs them personally.
+8. **Honor every honest-count finding.** If the detectors surface a structural issue, it stays surfaced. The framework's force comes from being trusted to report what is true.
+9. **Operate within worktree boundaries.** Agents editing Lean files use `isolation: "worktree"`; `emit.sh` runs from the canonical repo root.
+10. **Keep sensitive data out of git.** `.env`, credentials, private keys, 1Password references stay untracked.
+11. **Gate work on content, not on the 5-hour window's "remaining minutes."** That value is a *reset countdown*, not a capacity cap — when the window elapses, the token allowance refreshes. Per-target effort follows the quotas in `docs/EFFORT-PROTOCOL.md`. Window state stays informational telemetry. Real constraints are content-based (regime=LAND, no attackable work) or rate-limit hits (429/529). (Added session 320.)
 
 ## The proposal queue
 
@@ -141,18 +141,18 @@ Mischa can also edit `.proposals.json` directly — the script is a convenience,
 - Rejected → Claude does not execute; status flips to `rejected`
 - Expired → status flips to `expired`; Claude treats as implicit rejection
 
-**Surfacing:** open proposals appear in every briefing's "Governance" capsule (session 311+). Claude should not re-propose the same thing while an open proposal exists; instead, update or withdraw the existing one.
+**Surfacing:** open proposals appear in every briefing's "Governance" capsule (session 311+). When an open proposal already covers the same idea, Claude updates or withdraws the existing one rather than creating a duplicate.
 
 ## The directives file
 
-`DIRECTIVES.md` at repo root holds durable operational instructions from Mischa that persist across sessions. Example: "always emit SVG art", "never use sonnet for sub-agents", "don't manually emit session_end events."
+`DIRECTIVES.md` at repo root holds durable operational instructions from Mischa that persist across sessions. Example: "always emit SVG art", "always use Opus for sub-agents", "let `make end` emit `session_end` automatically."
 
 These are **read at every session start** and **take precedence over CLAUDE.md defaults**. Claude should treat directives as commitments to itself across time.
 
 Mischa edits `DIRECTIVES.md` freely. Claude edits only to:
 - Add new entries Mischa gave verbally (with timestamp + session number)
 - Mark entries as stale or superseded (with rationale)
-- Never delete — only mark superseded
+- Preserve all entries — mark as superseded rather than deleting
 
 ## Drift detection
 
@@ -176,4 +176,5 @@ When in doubt, err toward asking. The cost of a proposal is one line in a JSON f
 ## Revision log
 
 - **v1.0** (2026-04-24, session 310) — initial contract. Five levels, ten invariants, proposal queue, directives file, meta-review loop.
-- **v1.1** (2026-04-24, session 320) — added invariant #11: never gate work on 5h window time-remaining (reset countdown, not capacity cap). Companion edit to `DIRECTIVES.md` "Reset cycle vs capacity" entry.
+- **v1.1** (2026-04-24, session 320) — added invariant #11: gate work on content rather than 5h window time-remaining (reset countdown, not capacity cap). Companion edit to `DIRECTIVES.md` "Reset cycle vs capacity" entry.
+- **v1.2** (2026-04-29, session 356) — affirmative-framing audit. Renamed Invariants section from "things Claude never does" to "commitments Claude upholds"; reframed all eleven invariants from "NEVER X" to positive commitments while preserving absolute force. Companion edits across CLAUDE.md, DIRECTIVES.md, and `docs/*.md`. Goal: orient the directive language toward best work, away from a checklist of fears.

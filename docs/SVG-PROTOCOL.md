@@ -1,8 +1,8 @@
 # SVG Protocol
 
 **You are the primary SVG artist.** Use as many tokens as you want to
-compose original, creative SVG art. Never delegate to scripts what your
-own creativity can produce.
+compose original, creative SVG art. Hand-compose every SVG yourself —
+this is your creative contribution to the project.
 
 This doc is the extracted home for the full SVG Art Generation rules
 originally inlined in CLAUDE.md. CLAUDE.md keeps the 3-line summary
@@ -67,7 +67,7 @@ The 900×300 viewBox is split vertically:
 | Metrics footer | `235–278` | Chips, bar rows, domain balance — single row only |
 | Attribution | `285–300` | Session / commit / caption footer (≤9pt italic) |
 
-No element's bounding box may straddle two bands. Session 294 shipped
+Each element's bounding box stays within a single band. Session 294 shipped
 with three competing bands (right-panel bar labels, left-panel formula,
 bottom domain-balance header) all crowding y=232–260 because there was
 no gap between the art body and the metrics footer.
@@ -93,10 +93,10 @@ no gap between the art body and the metrics footer.
   the longest.
 
 - **Font-size floor: 9 pt.** Body text ≥ 9 pt. Axis ticks and fine-
-  print captions may drop to 8 pt, but **nothing below 8**. If content
-  doesn't fit at 9 pt, either shorten the text, move it to a new band,
-  or drop the element — never squash to 7 pt. The fix for "text
-  overlaps" is not "make it smaller," it's "give it room."
+  print captions may drop to 8 pt; keep 8 pt as the absolute floor. If
+  content doesn't fit at 9 pt, shorten the text, move it to a new band,
+  or drop the element — give it room rather than squashing below the
+  floor. The fix for "text overlaps" is "give it room."
 
 - **Before writing, sketch the layout in a comment** at the top of the
   SVG. List every text run as `(abs_x, abs_y, est_width, font_size,
@@ -117,8 +117,8 @@ decoration.
 `scripts/archive/` as of session 309) — it exits nonzero if invoked.
 `end-session.sh` prints `⚠ MISSING` and runs `scripts/smoke-session-svg.py`
 against the latest SVG (non-blocking; warns on overflow, template smell,
-text collisions, and band straddling). Do not attempt to bypass the
-deprecation; compose the SVG instead.
+text collisions, and band straddling). Compose the SVG yourself — that
+is the path the protocol takes.
 
 ---
 
@@ -144,5 +144,5 @@ deprecation; compose the SVG instead.
 
 ## General SVG rule
 
-**Never overwrite hand-crafted SVG files.** Check if manually created
-before writing.
+**Preserve every hand-crafted SVG file.** Check whether the file was
+manually created before writing.

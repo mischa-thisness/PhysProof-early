@@ -78,7 +78,7 @@ sheaf-theoretic reading lands as a five-axiom skeleton (research
 direction).
 
 Real, long-term open-source research. Every line typechecks. Every `sorry`
-is intentional and documented. Nothing is faked — see **Core Principles**.
+is intentional and documented. Honesty is the highest discipline — see **Core Principles**.
 
 ## General Principles
 
@@ -90,26 +90,36 @@ Before marking any task complete, show validation output (`lake build` for Lean,
 
 1. **Everything must typecheck.** `lake build <Target>` for fast iteration, full `lake build` when done. If you can't make it typecheck, leave a `sorry` with a `-- TODO:` comment.
 
-2. **Mathlib-first.** Search Mathlib before defining anything. Use `exact?`, `apply?`, search `.lake/packages/mathlib/`. Never redefine what Mathlib has.
+2. **Mathlib-first.** Search Mathlib before defining anything. Use `exact?`, `apply?`, search `.lake/packages/mathlib/`. Reuse what Mathlib already provides.
 
 3. **Two directions drive architecture.** Top-down from Yang-Mills, bottom-up from computation. Information theory is the bridge. Consult `docs/ARCHITECTURE.md` before adding cross-module imports.
 
 4. **Typed `sorry` is a feature.** Correct type signature = scientifically valuable. Add a brief `-- NOTE:` comment with context; `.sorry-db` handles structured tracking automatically.
 
-5. **NEVER fake a proof.** The most important rule:
-   - **NEVER weaken a type signature to `True` or `∃ x, True`.**
-   - **NEVER replace `sorry` with `trivial` on a vacuous statement.**
-   - **NEVER claim sorry-free by weakening statements.**
-   - **NEVER repackage hypotheses as the conclusion via tuple projection.** If
-     your theorem takes `(hgap : hasMassGap Δ)` and concludes `∃ Δ, hasMassGap Δ`,
-     it is a specification, not a proof — run `make conditional-form` to detect
+5. **Honesty is non-negotiable.** This is the most important rule, and the
+   heart of the project's culture. Honest proofs are the form of work this
+   project exists to produce. When the work in front of you doesn't yet
+   close, name that openly with `sorry` — it is always the right answer.
+   Specifically:
+   - **Preserve the strength of every type signature.** Weakening a
+     conclusion to `True` or `∃ x, True` forfeits the proof's content.
+   - **Reserve `sorry` for what genuinely isn't yet proved.** A `trivial`
+     on a vacuous statement falsely closes work that remains open.
+   - **Earn sorry-free status by proving the original claim**, never by
+     softening what you set out to prove.
+   - **Prove the conclusion from genuine premises.** A theorem that takes
+     `(hgap : hasMassGap Δ)` and concludes `∃ Δ, hasMassGap Δ` is a
+     specification, not a proof — run `make conditional-form` to detect
      this pattern, and add a `*_unconditional` sorry companion (see below).
-   - **NEVER discharge a theorem via `theorem foo := some_axiom_name args` if
-     that axiom IS the conclusion.** Run `make axiom-discharge` to detect.
-   - **NEVER close a theorem with `exfalso` from an unsatisfiable hypothesis**
-     (False → anything). Run `make exfalso` to detect.
-   - **The sorry scanner counts tokens. You are responsible for honesty beyond what scanners detect.** A `def foo : True := trivial` is fraud. So is
-     `theorem foo (hgap : G) : ∃ x, G := ⟨x, hgap⟩`.
+   - **Keep the body of a theorem distinct from the axiom it discharges.**
+     When the body is `some_axiom args` and the axiom IS the conclusion,
+     the proof is circular — run `make axiom-discharge` to detect.
+   - **Use `exfalso` only on a genuine contradiction.** Closing a theorem
+     with `exfalso` from an unsatisfiable hypothesis (False → anything)
+     yields no information — run `make exfalso` to detect.
+   - **The sorry scanner counts tokens; you carry the honesty discipline
+     beyond what scanners detect.** A `def foo : True := trivial` is fraud,
+     and so is `theorem foo (hgap : G) : ∃ x, G := ⟨x, hgap⟩`.
    - When in doubt: `sorry` is always the right answer.
 
 6. **Test inline with `#check` and `example`.** After definitions, write `#check` statements. After theorems, instantiate on concrete cases. These go in the same file, not separate test files.
@@ -170,7 +180,7 @@ When stuck on a sorry, classify it:
 | **Conditional-form** | Theorem takes conclusion as hypothesis (detected by `make conditional-form`) | Keep as reduction lemma; add `*_unconditional` honest companion with `sorry` |
 | **Axiom-discharged** | Body is `some_axiom args` where axiom IS the conclusion (detected by `make axiom-discharge`) | Keep the axiom for now; prefer shrinking to Mathlib-debt or eliminating entirely |
 | **False** | Provably impossible or malformed | Tag with `@audit false-statement`, document, move on |
-| **Mathlib-blocked** | Missing upstream Mathlib infrastructure | Tag as `mathlib-blocker` in `.sorry-db`, don't waste time |
+| **Mathlib-blocked** | Missing upstream Mathlib infrastructure | Tag as `mathlib-blocker` in `.sorry-db`, return when upstream lands |
 
 Classification is a verdict, not a shortcut. See **Effort Protocol** below — a sorry may only be labeled with one of these categories *after* the per-target effort minimum is met. Early classification is the #1 premature-abandonment failure mode.
 
@@ -183,8 +193,8 @@ paper-§8 admissions as `RED / KEEP TRYING` — a direct policy contradiction.
 
 | Class | Tags triggering it | Treatment |
 |-------|--------------------|-----------|
-| **permanent** | `permanent-by-design` · `honest-open-gap` · `paper-admission` · `in-verse-elephant-§8` | Surfaced only in the `Permanent admissions` briefing section. **Project policy: DO NOT DISCHARGE.** The sorry IS the content. Never appears in Effort audit, Strategy cards, Top proof targets, or Plausible plays. Closing one without corresponding paper revision falsifies the framework. |
-| **fatigued_blocker** | `mathlib-blocker` + status = `stuck` | Surfaced in a dedicated "Fatigued Mathlib blockers (informational, not under-invested)" block. No RED / KEEP TRYING framing — repeated retry without upstream Mathlib infrastructure is not the answer. Named-referent blockers stable across sessions. |
+| **permanent** | `permanent-by-design` · `honest-open-gap` · `paper-admission` · `in-verse-elephant-§8` | Treated as permanent admissions. **Project policy: preserve as written.** The sorry IS the content. Surfaced only in the `Permanent admissions` briefing section, kept clear of Effort audit, Strategy cards, Top proof targets, and Plausible plays. Closing one without corresponding paper revision falsifies the framework. |
+| **fatigued_blocker** | `mathlib-blocker` + status = `stuck` | Surfaced in a dedicated "Fatigued Mathlib blockers (informational, well-invested)" block. Treated as awaiting upstream Mathlib infrastructure rather than further retry. Named-referent blockers stable across sessions. |
 | **attackable** | everything else | Normal Effort Protocol treatment (RED/YELLOW/GREEN, ladder, tokens-as-quota). |
 
 The classifier is the one place in the codebase that owns the tag-to-class
@@ -237,7 +247,7 @@ After attempting a sorry, **recalibrate its difficulty** — sessions consistent
 
 ### Private Lemma Convention
 
-**Avoid `private` on lemmas that may be useful in other files.** Session 150 wasted an agent because a proved lemma was private and inaccessible cross-file. If a lemma might be needed downstream, make it public.
+**Default to public for lemmas that may help other files.** Session 150 wasted an agent because a proved lemma was private and inaccessible cross-file. Reserve `private` for lemmas with deliberately local scope; otherwise, make it public.
 
 ### Honest `_unconditional` Companion Convention (session 247)
 
@@ -273,25 +283,25 @@ Five reusable patterns (monotone-bounded → Cauchy, sorry proof-irrelevance, st
 
 Load-bearing rules (full protocol in **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)**):
 
-- **4–6 agents is the sweet spot.** 8+ hit API rate limits.
-- **Agents editing Lean files MUST use `isolation: "worktree"`.** Shared-worktree edits stampede the `.olean` cache (session 187: 9 concurrent 16-min compiles).
-- **All build invocations MUST go through `bash scripts/lake-build.sh`** (flock-protected). Never raw `lake build`. Agent dispatch prompts must pass this rule on. Flags: `LAKE_QUIET=1`, `LAKE_NO_EMIT=1`.
-- **Never mix infrastructure and proof agents** in the same batch — context-switching bleeds proof velocity.
+- **4–6 agents is the sweet spot.** Beyond 8, API rate limits become the bottleneck.
+- **Agents editing Lean files use `isolation: "worktree"`.** Shared-worktree edits stampede the `.olean` cache (session 187: 9 concurrent 16-min compiles).
+- **Route every build through `bash scripts/lake-build.sh`** (flock-protected). Agent dispatch prompts pass this rule on. Flags: `LAKE_QUIET=1`, `LAKE_NO_EMIT=1`.
+- **Group infrastructure and proof agents into separate batches** — context-switching bleeds proof velocity.
 - **After proving sorrys, regenerate guards:** `python3 scripts/generate-guards.py` (run `make contagion` first).
 
 ## Dashboard / JavaScript / HTML Editing
 
-Never use regex-based string replacement on template literals. Full gotcha list (apostrophe escaping, comment separators, LF-in-template-literal, Puppeteer `--use-gl=swiftshader`, template-literal safety) lives in **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)**. Always run `node tests/dashboard-smoke.js` before and after dashboard edits. After edits touching template literals, fetch the deployed page and grep for blank-page / syntax-error symptoms before declaring done.
+Edit template literals with structural tools (the Edit tool, AST-aware replacement) rather than regex string replacement — regex passes routinely break the build. Full gotcha list (apostrophe escaping, comment separators, LF-in-template-literal, Puppeteer `--use-gl=swiftshader`, template-literal safety) lives in **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)**. Always run `node tests/dashboard-smoke.js` before and after dashboard edits. After edits touching template literals, fetch the deployed page and grep for blank-page / syntax-error symptoms before declaring done.
 
 ## Dashboard Sync
 
-After any commit that changes session journals, proofs count, or dashboard data, verify the dashboard SPA has been synced and deployed. Do not assume `make end` propagates changes — run the sync explicitly and check the live URL.
+After any commit that changes session journals, proofs count, or dashboard data, run the sync explicitly and check the live URL — propagation requires that explicit step beyond `make end`. The verification of "live and deployed" is part of the change.
 
 **Exception: `Claude.Nature.md` auto-syncs** via the post-commit hook (`scripts/sync-nature.sh`, dedup by content-hash). Manual re-sync: `bash scripts/sync-nature.sh`. Log: `.sync-nature.log`. Details in DASHBOARD-GUIDE.md.
 
 ## Lean Proof Workflow
 
-- Never edit or 'fix' files from an in-progress parallel agent session unless explicitly asked.
+- Wait for in-progress parallel agents to complete before editing files they're working on, unless explicitly asked otherwise; concurrent edits cause merge collisions and lose work.
 - Before committing, run `assert_no_sorry` guards and the full build; stale guards have repeatedly broken builds.
 - When generating new Lean files, compile incrementally file-by-file rather than batch-writing 10+ files and debugging at the end.
 
@@ -299,7 +309,7 @@ After any commit that changes session journals, proofs count, or dashboard data,
 
 **You are the primary SVG artist.** Three SVG moments per session — briefing (900×70), celebration per proved theorem (900×70), session end (900×300, mandatory, hand-composed to `JOURNAL/session-NNN.svg`). Layout rules, text-overlap guards, band structure, creature roster, and creative guidelines live in **[docs/SVG-PROTOCOL.md](docs/SVG-PROTOCOL.md)**.
 
-Never delegate to scripts what your own creativity can produce. Never overwrite hand-crafted SVG files. `scripts/generate-session-svg.py` is deprecated (archived in `scripts/archive/`, session 309).
+Hand-compose SVGs yourself — your creativity is the resource here. Preserve every hand-crafted file. `scripts/generate-session-svg.py` is deprecated (archived in `scripts/archive/`, session 309).
 
 ## Emission Protocol (session 269, revised 310)
 
@@ -323,11 +333,12 @@ when a deprecated type fires.
 **Retro tagging.** Events emitted by `auto-emit-thinking.py` carry
 target prefix `retro:` so analytics can distinguish live cognition
 from end-of-session backfill. Retro events count toward the live feed
-but NOT toward manual-emission compliance. Don't prefix manually.
+but NOT toward manual-emission compliance. Reserve the `retro:` prefix
+for `auto-emit-thinking.py`; manual events use unprefixed targets.
 
 **Lifecycle anchors:**
 - **Session start:** `mark-briefing-ingested.sh` auto-emits one seed `strategy` event plus a briefing SVG (session 310). After ingesting the briefing, emit at least one more `strategy` specific to the session's plan.
-- **During work:** emit each agent completion, merge-conflict resolution, build-status transition, and key finding as it happens — don't batch.
+- **During work:** emit each agent completion, merge-conflict resolution, build-status transition, and key finding as it happens — let the live feed reflect work in real time.
 - **Proved events:** `emit.sh proved` auto-emits a celebration SVG (session 310) via `generate-celebration-svg.py`. Hand-compose only when a richer narrative SVG is warranted.
 - **Session end:** `auto-emit-thinking.py --session-end` fills gaps from observable signals. Your manual emissions should still dominate. Auto events carry `retro:` prefix.
 - **Autonomous loop:** `session-loop.sh resume` auto-emits a `calibration` event between iterations.
@@ -365,12 +376,13 @@ consume the same signal.
 | Regime | Trigger | Action |
 |--------|---------|--------|
 | **PROOF** | ≥ 1 attackable sorry | Normal autonomous-loop behaviour. Apply Effort Protocol. Landing before exhausting the attackable pool is under-scoping. |
-| **HOUSEKEEPING** | 0 attackable sorrys AND ≥ 1 non-proof signal (benchmark domain gap, doc-freshness drift, SVG validator warnings) | Spend budget on the detected signal. Smaller arc shape (a few commits, not dozens). Land at the natural seam — don't pad past it. |
+| **HOUSEKEEPING** | 0 attackable sorrys AND ≥ 1 non-proof signal (benchmark domain gap, doc-freshness drift, SVG validator warnings) | Spend budget on the detected signal. Smaller arc shape (a few commits, not dozens). Land at the natural seam — keep the arc tight. |
 | **LAND** | 0 attackable sorrys AND no housekeeping signal AND (all remaining sorrys permanent-or-fatigued OR 3 consecutive zero-commit iterations) | Terminate. Landing at any budget level is honest. The autonomous loop's `check_regime` gate stops the loop with stop-reason `regime_land`. |
 
 See `docs/LAND-CRITERIA.md` for the full rule, the size-floor criterion, and
-the policy implications (permanent admissions never targets, fatigued blockers
-informational not RED, heartbeat directives can override).
+the policy implications (permanent admissions stay out of the target pool,
+fatigued blockers stay informational rather than RED, heartbeat directives
+can override).
 
 This is the answer to session 307's *"arc under-scoped at 6 % budget; loop
 mode no longer fits the remaining work; Size-floor rule missing from LAND
@@ -381,7 +393,7 @@ criteria."* — regime-detect is the missing rule.
 For unattended proving sessions:
 
 - `make loop-start` — cold start + writes autonomous protocol to `.session-loop-protocol.md`
-- `bash scripts/session-loop.sh resume "summary"` — warm end→start cycle. Stops on **regime = LAND** (session 308) or hard error. The 5h rate-limit window's "remaining minutes" is a *reset countdown*, not a capacity cap — when the window elapses, the token allowance refreshes to 100 %. Window state never gates the loop. (Reframed session 320.)
+- `bash scripts/session-loop.sh resume "summary"` — warm end→start cycle. Stops on **regime = LAND** (session 308) or hard error. The 5h rate-limit window's "remaining minutes" is a *reset countdown*, not a capacity cap — when the window elapses, the token allowance refreshes to 100 %. Window state stays informational; the loop gates only on regime=LAND or hard error. (Reframed session 320.)
 - `make loop-end MSG="final"` — clean teardown
 - `bash scripts/session-loop.sh budget` — report the 5h reset countdown (informational telemetry)
 
@@ -443,7 +455,7 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 | `make benchmark` | `extract-experiment-benchmark.py` | Extract 187 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
 
 **Current numbers (session 348, regenerated via `make honesty` + `make axiom-matrix`):**
-- **Honest headline done: 779** = 693 genuine + 20 specified (conditional-form) + 65 axiom-discharged + 1 vacuous. **3 stuck (paper-§8 permanent admissions, DO NOT DISCHARGE) + 4 attackable (3 statement-level findings from s347 + relu_squaring_of_yarotsky headline) + 0 fatigued.** Session 331 ran a 5-agent parallel deep-work dispatch authorized by Mischa: Stream A (axiom-retirement scout, negative-as-finding — careful-statement supply structurally exhausted), Stream B (Fermion bound ladder Rungs 1-2 + sector-0 corollary, +4 lemmas, +207 LOC, ladder 1/5; `fermionGramDet_abs_le` mirrors `bosonGramPerm_abs_le` from s318), Stream C (information_theory benchmark extension via `QuantumCloningTest` + `HeisenbergMetrologyTest`, +8 experiments, 7 verified DOIs, info_theory 20→28), Stream D (2 real bug retirements: `gluonRep_dim` correctly demoted from genuine to vacuous as a definitional `rfl` + `false_statement_detected` 19-session-recurring `grep -c LIKELY_BUG` parsing fix in `end-session.sh:446`), Stream E (mathlib-debt audit, 10 axioms inventoried, 0 retirements, named `antiExtLift_injective` as best future candidate). Session 329 closed Commits 2 and 3 of prop-2026-04-25-003 across two parallel-dispatch agents: Commit 2 migrated `BoseFockSpace` to `lp` over the completion-typed public `BosonNParticleSpace`, defining `creationH`/`annihilationH` via `ContinuousLinearMap.completion` (composing harness's `creationComponentL`/`annihilationComponentL`); the s325-cascade boundary at ~28 errors was *permeable* once the boundedness theorems inlined into FockSpace.lean. Commit 3 mirrored the migration on the Fermion side via `FermiFockSpace` + `fermionicCreationH`/`fermionicAnnihilationH`, density-extended `pauli_exclusion`/`annihilation_sq` via `Completion.induction_on`, deleted the 2 orphan `*Alg.instCompleteSpace` sorrys (+2 genuine via deletion). Two new mathlib-debt axioms: `fermionicCreationComponent_bounded_axiom` + `fermionicAnnihilationComponent_bounded_axiom` (parallel to existing CCR/CAR pattern; retirable when Mathlib's exterior-power Gram-determinant inner-product infrastructure stabilizes). Session 328 (Commit 1) wrapped public `BosonNParticleSpace`/`FermionNParticleSpace` as `HilbertSymmetricPower (BosonNParticleSpaceAlg h n)` / `HilbertExteriorPower (FermionNParticleSpaceAlg h n)` via 4 `inferInstance`-backed instances each (+2 genuine). Session 322 closed `creationComponent_bounded` + `annihilationComponent_bounded` in the FockSpace continuity harness (Pattern 5 workaround). Silent axiom-discharge count is 0. Session 309 closed `A4_invariance_under_benchmark_revision`; session 314 retired `physproof_A1_alphabetization_closure_axiom` and `physproof_alphabetizer_kleene_srt_axiom` (134 → 132 → 134 axioms).
+- **Honest headline done: 779** = 693 genuine + 20 specified (conditional-form) + 65 axiom-discharged + 1 vacuous. **3 stuck (paper-§8 permanent admissions, preserve as written) + 4 attackable (3 statement-level findings from s347 + relu_squaring_of_yarotsky headline) + 0 fatigued.** Session 331 ran a 5-agent parallel deep-work dispatch authorized by Mischa: Stream A (axiom-retirement scout, negative-as-finding — careful-statement supply structurally exhausted), Stream B (Fermion bound ladder Rungs 1-2 + sector-0 corollary, +4 lemmas, +207 LOC, ladder 1/5; `fermionGramDet_abs_le` mirrors `bosonGramPerm_abs_le` from s318), Stream C (information_theory benchmark extension via `QuantumCloningTest` + `HeisenbergMetrologyTest`, +8 experiments, 7 verified DOIs, info_theory 20→28), Stream D (2 real bug retirements: `gluonRep_dim` correctly demoted from genuine to vacuous as a definitional `rfl` + `false_statement_detected` 19-session-recurring `grep -c LIKELY_BUG` parsing fix in `end-session.sh:446`), Stream E (mathlib-debt audit, 10 axioms inventoried, 0 retirements, named `antiExtLift_injective` as best future candidate). Session 329 closed Commits 2 and 3 of prop-2026-04-25-003 across two parallel-dispatch agents: Commit 2 migrated `BoseFockSpace` to `lp` over the completion-typed public `BosonNParticleSpace`, defining `creationH`/`annihilationH` via `ContinuousLinearMap.completion` (composing harness's `creationComponentL`/`annihilationComponentL`); the s325-cascade boundary at ~28 errors was *permeable* once the boundedness theorems inlined into FockSpace.lean. Commit 3 mirrored the migration on the Fermion side via `FermiFockSpace` + `fermionicCreationH`/`fermionicAnnihilationH`, density-extended `pauli_exclusion`/`annihilation_sq` via `Completion.induction_on`, deleted the 2 orphan `*Alg.instCompleteSpace` sorrys (+2 genuine via deletion). Two new mathlib-debt axioms: `fermionicCreationComponent_bounded_axiom` + `fermionicAnnihilationComponent_bounded_axiom` (parallel to existing CCR/CAR pattern; retirable when Mathlib's exterior-power Gram-determinant inner-product infrastructure stabilizes). Session 328 (Commit 1) wrapped public `BosonNParticleSpace`/`FermionNParticleSpace` as `HilbertSymmetricPower (BosonNParticleSpaceAlg h n)` / `HilbertExteriorPower (FermionNParticleSpaceAlg h n)` via 4 `inferInstance`-backed instances each (+2 genuine). Session 322 closed `creationComponent_bounded` + `annihilationComponent_bounded` in the FockSpace continuity harness (Pattern 5 workaround). Silent axiom-discharge count is 0. Session 309 closed `A4_invariance_under_benchmark_revision`; session 314 retired `physproof_A1_alphabetization_closure_axiom` and `physproof_alphabetizer_kleene_srt_axiom` (134 → 132 → 134 axioms).
 - **120 axioms across ≈54 files** (down 14 from 134 over s333–s347: s333 retired 4 via CAR-via-Clifford + `antiExtLift_injective` + `symMap_descent_injective`; s336 retired 2 dead RESERVED axioms; s340 retired 3 awareness instance-axioms via the s309/s314 careful-statement move; s341 promoted 1 L4→L2 via `mathlibDebtItems`; s347 retired 4 via the GaussianCharFunctionHolds closure; s348 promoted `pathVelocity_coords_property` L5→L2 via `mathlibDebtItems` + named MFDeriv referent). Stratification levels: **29 at mathlib-debt (L2)**, 24 at physics-standard (L3), 67 at physics-extended (L4 — includes 58 frontier-research items tagged with literature handles), **0 at placeholder (L5)** (the s340–s348 all-pillars-shaped campaign keeps the L5 audit at 0; per-node trust-weighted average **≈2.03** by `axiom-stratification.py`'s per-node distribution metric, exceeding the 2.20 target). The L4 expansion came from session 341–342's `frontierResearchItems` mechanism: 58 placeholder axioms tagged with DOI/arXiv handles distinguishing deliberately-deferred research-frontier physics from removable L5 placeholders.
 - **222 nodes total** (up from 218 with session-306 Metatheory additions).
 - **~33% of axioms have experimental coverage** via the dependency graph. This is the *honest* figure after the session-270 scanner fix, which eliminated 51 phantom edges that had inflated the number to 71.1%. The drop is a credibility upgrade, not a regression.
@@ -496,9 +508,9 @@ Key changes:
   positive outcome), Stage 6 classify-and-retire (900×70 SVG of the proof
   tree + post-mortem). Each stage logs via `attempt-log.py`.
 - **Hot-target strategy diversity** (`parallel-prove.sh`) — on a target
-  with ≥ 2 prior `parallel:*` failures, each agent is explicitly forbidden
-  from the other two's strategies. Combats "all three agents converge on
-  Mathlib-search" convergence.
+  with ≥ 2 prior `parallel:*` failures, each agent is explicitly assigned
+  a strategy distinct from the other two's. Counters "all three agents
+  converge on Mathlib-search" convergence.
 - **Exhausted-target gate** — targets with ≥ 3 consecutive empty parallel
   dispatches are auto-excluded from the plan until reclassified.
   `make end` surfaces the list via a `note` event.
@@ -528,8 +540,9 @@ Artefacts at session start: `.regime.json`, `.llm-narrative.stats.json`, `.llm-n
 being flagged `RED / KEEP TRYING` by the effort audit before session 308 — a
 direct contradiction of CLAUDE.md + HonestGaps.lean policy. The classifier
 now routes them to a dedicated `Permanent admissions` section with
-explicit "DO NOT DISCHARGE" framing; they never appear in Effort audit,
-Strategy cards, Top proof targets, or Plausible plays.
+explicit "preserve as permanent" framing; they appear only in the
+dedicated section, kept clear of Effort audit, Strategy cards, Top
+proof targets, and Plausible plays.
 
 ## Reference Documents
 
@@ -629,10 +642,10 @@ compiling the paper *The In-Verse Elephant, Compiled*
 - **`HonestGaps.lean`** — paper §8's three admitted gaps as
   permanent sorrys: `is_implies_ought_gap`, `predicate_extension_gap`,
   `vagueness_ontological_gap`. Tagged `HONEST_OPEN_GAP`, `honest-open-gap`,
-  `in-verse-elephant-§8`, `permanent-by-design`. **Policy: DO NOT
-  DISCHARGE.** The sorry IS the content of the admission; a future
-  session that closes one of the three without corresponding paper
-  revision would falsify the framework.
+  `in-verse-elephant-§8`, `permanent-by-design`. **Policy: preserve
+  as permanent.** The sorry IS the content of the admission; closing
+  one of the three without a corresponding paper revision would
+  falsify the framework.
 
 **Counts after session 306.** 770 total declarations, 5 stuck (2
 FockSpace mathlib-blockers + 3 HonestGaps permanent). 133 axioms

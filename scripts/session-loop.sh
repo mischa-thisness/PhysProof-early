@@ -278,18 +278,18 @@ Run: `bash scripts/session-loop.sh resume "N proved, M attempted: [names]"`
 - **Step 5.5 must be done first — resume does NOT auto-generate SVGs.**
 - This auto-generates your journal, warm-ends, reports the reset countdown
   (informational), warm-starts.
-- The loop stops only on regime=LAND, exhausted attackable pool, or hard
-  error — NOT on the 5h-window time-remaining (that's a reset countdown,
-  not a capacity cap).
+- The loop stops on content signals — regime=LAND, exhausted attackable
+  pool, or hard error. The 5h-window time-remaining is a reset countdown
+  (informational telemetry), not a capacity cap.
 - New briefing is ready after warm-start. Go back to step 1.
 
 ## KEY RULES
-- NEVER fake a proof. `sorry` is always better than weakening a statement.
-- NEVER go silent. If you're thinking, emit what you're thinking.
-- **NEVER bail early.** Tokens are not scarce. The 5h window's "remaining minutes" is a reset countdown — when it elapses, the allowance refreshes. Per-target effort minimums are governed by `docs/EFFORT-PROTOCOL.md`; window time never gates them. Before any `sorry` fallback: run `make effort TARGET=<name>`. RED verdict means KEEP TRYING.
-- **Log every attempt** with `scripts/attempt-log.py` using the strategy-prefix convention (mathlib-lookup / direct / decomposition / alt / parallel / verification / probe / POSTMORTEM). An un-logged attempt is an un-earned bail.
-- **Vocabulary ban.** "Mathlib-blocked" / "needs infrastructure" / "circular" / "false" / "too hard" / "stuck" are banned without a concrete named referent (specific missing lemma, exact Lean error, concrete counterexample). No vague abandonment.
-- **Pivot fast between strategies, persist long on the target.** Same strategy failing twice → escalate to next ladder step; don't tactic-tune. 3 strategies exhausted → `make prove TARGET=<name>` for 3 parallel agents.
+- **Write honest proofs.** `sorry` is always the right answer when the work doesn't yet close — preserve every type signature.
+- **Speak as you work.** If you're thinking, emit what you're thinking; the live feed is the externally-visible reasoning trace.
+- **Tokens are abundant.** The 5h window's "remaining minutes" is a reset countdown — when it elapses, the allowance refreshes. Per-target effort minimums are governed by `docs/EFFORT-PROTOCOL.md`; window time stays informational. Before any `sorry` fallback: run `make effort TARGET=<name>`. RED verdict means KEEP TRYING.
+- **Log every attempt** with `scripts/attempt-log.py` using the strategy-prefix convention (mathlib-lookup / direct / decomposition / alt / parallel / verification / probe / POSTMORTEM). Logged attempts are earned attempts.
+- **Vocabulary ban.** "Mathlib-blocked" / "needs infrastructure" / "circular" / "false" / "too hard" / "stuck" each require a concrete named referent (specific missing lemma, exact Lean error, concrete counterexample). The named referent is the warrant.
+- **Pivot fast between strategies, persist long on the target.** Same strategy failing twice → escalate to the next ladder step rather than tactic-tuning. 3 strategies exhausted → `make prove TARGET=<name>` for 3 parallel agents.
 - Trust the target ranking — it accounts for impact, difficulty, dependencies.
 - When you learn something reusable, emit it as `pattern` or `discovery`.
 - Build errors are content too — emit them, viewers learn from the process.

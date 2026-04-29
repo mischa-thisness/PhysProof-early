@@ -8,7 +8,7 @@ This protocol exists because Claude's default behavior under-invests. Self-repor
 
 ## Core principle
 
-> Tokens are not scarce. The 5-hour rate-limit window's "remaining minutes" is a *reset countdown* — when the window elapses, the token allowance refreshes to 100 %. Window time never gates per-target effort; per-target spend is governed by the quotas below. The rare failure mode is "Claude burned 500k tokens on a sorry"; the common failure mode is "Claude touched 6 sorrys, abandoned each at attempt 2, shipped nothing."
+> Tokens are abundant. The 5-hour rate-limit window's "remaining minutes" is a *reset countdown* — when the window elapses, the token allowance refreshes to 100 %. Window time stays informational; per-target spend is governed by the quotas below. The rare failure mode is "Claude burned 500k tokens on a sorry"; the common failure mode is "Claude touched 6 sorrys, abandoned each at attempt 2, shipped nothing."
 >
 > When in doubt: keep trying.
 
@@ -19,18 +19,18 @@ This protocol applies only to sorrys classified as **`attackable`** by
 
 - **`permanent` class** (tags: `permanent-by-design`, `honest-open-gap`,
   `paper-admission`, `in-verse-elephant-§8`). Project policy (CLAUDE.md
-  § Honest-Count Framework, `HonestGaps.lean`) FORBIDS discharging these.
-  `effort-check.py` does NOT report RED/YELLOW/GREEN verdicts on them —
-  they carry an `N/A` verdict in the JSON output and a dedicated
-  "DO NOT DISCHARGE" section in the briefing. Attempting one is not
-  "keep trying" — it is policy fraud.
+  § Honest-Count Framework, `HonestGaps.lean`) preserves these as
+  permanent admissions. `effort-check.py` carries an `N/A` verdict on
+  them in the JSON output and surfaces them in a dedicated "Permanent
+  admissions" briefing section. Attempting to discharge one falsifies
+  the policy frame — the sorry IS the content of the admission.
 - **`fatigued_blocker` class** (tags include `mathlib-blocker` AND status
-  is `stuck`). The named referent is stable across sessions; retry
-  without upstream Mathlib infrastructure is not the answer. Surfaced
-  tersely in the briefing's effort section ("informational, not
-  under-invested"), *not* on the RED ladder. When Mathlib ships the
-  missing lemma, the tag should be removed and the target will
-  re-enter the `attackable` class.
+  is `stuck`). The named referent is stable across sessions; the
+  resolution path runs through upstream Mathlib infrastructure rather
+  than further retry. Surfaced tersely in the briefing's effort section
+  ("informational, well-invested"), kept off the RED ladder. When Mathlib
+  ships the missing lemma, the tag is removed and the target re-enters
+  the `attackable` class.
 
 If a target you're considering is in either class, the Effort Protocol does
 not apply — consult the session's regime (`scripts/regime-detect.py`) for
@@ -72,7 +72,7 @@ If any of 1–5 fails, **stop and verify the statement before proving**. Tag the
 
 ## Attempt ladder (what to try, in order)
 
-Do not anchor on the first strategy. Escalate through structurally distinct approaches.
+Escalate through structurally distinct approaches; let multiple strategies prove or refute the target rather than anchoring on the first.
 
 1. **Mathlib lookup.** `exact?`, `apply?`, `rw?`. Grep `.lake/packages/mathlib/` for keywords in the goal. Log what you searched for and what you found (or didn't).
 2. **Direct approach.** Whatever the statement most naturally suggests — induction, case analysis, unfold the definition, `simp`.
@@ -94,9 +94,9 @@ python3 scripts/attempt-log.py <target> \
 
 The `strategy` prefix (`mathlib-lookup:`, `direct:`, `decomposition:`, `alt:`, `parallel:`, `verification:`) documents which ladder step you were on.
 
-## Vocabulary ban (no empty bailouts)
+## Vocabulary ban (concrete bailouts only)
 
-The following phrases are **not allowed** in journals, commits, or `.sorry-db` notes without the specified proof:
+The following phrases require the specified proof before use in journals, commits, or `.sorry-db` notes:
 
 | Banned phrase | Required proof before use |
 |---------------|---------------------------|
@@ -132,7 +132,7 @@ A post-mortem of "couldn't figure it out, moving on" is not a post-mortem; it's 
 
 ## Pivot rules (when to escalate vs persist)
 
-- **Same strategy, 2 tactic tweaks, still failing:** escalate to next ladder step. Don't tune.
+- **Same strategy, 2 tactic tweaks, still failing:** escalate to the next ladder step rather than tuning further.
 - **3 strategies exhausted, nothing promising:** `make prove TARGET=X` — get 3 parallel fresh attempts.
 - **5 strategies exhausted, no counterexample found:** re-run pre-attempt checklist. Suspect the statement.
 - **All ladder steps exhausted + post-mortem written:** tag as blocked with named referent, move to next target.
@@ -168,18 +168,18 @@ hard ones — not touch 8 and abandon 6.
 | EASY | 50–100k | Bail at 150k + post-mortem |
 | MEDIUM | 100–300k | Bail at 400k + post-mortem + parallel-prove attempt |
 | HARD | 300k–1M | Bail at 1.2M + post-mortem; expect 2–3 sessions |
-| CLAY-CLASS | Multi-session | Never bail in a single session; decompose instead |
+| CLAY-CLASS | Multi-session | Decompose into smaller targets across sessions rather than bailing in one |
 
 If you're under the expected spend and thinking about bailing, **keep going**. If you're over the bail threshold without a proof, **post-mortem and move on** (the marginal return has dropped).
 
-**Window time is not a quota.** The 5h window's "remaining minutes" is a
-reset countdown — it does not enter the bail decision. If a HARD target is
-mid-attempt at the 4h45m mark and the window is about to refresh, you keep
-going; the next iteration will have a fresh allowance.
+**Window time stays informational.** The 5h window's "remaining minutes"
+is a reset countdown, separate from the bail decision. If a HARD target
+is mid-attempt at the 4h45m mark and the window is about to refresh,
+you keep going; the next iteration will have a fresh allowance.
 
 ## Integration with existing tooling
 
-- **`make prove TARGET=X`** — parallel strategy dispatch (session 192; session-311-upgraded). Use at ladder step 5. On hot targets (≥ 2 prior `parallel:*` failures), strategy diversity is strictly enforced: each of the 3 agents is forbidden from the other two's strategies.
+- **`make prove TARGET=X`** — parallel strategy dispatch (session 192; session-311-upgraded). Use at ladder step 5. On hot targets (≥ 2 prior `parallel:*` failures), strategy diversity is strictly enforced: each of the 3 agents is assigned a strategy distinct from the other two's.
 - **`make priority`** — contagion-aware target ranking (session 192). Use to choose what to invest in.
 - **`make triage`** — statement-level triage (session 192). Run before attempt on suspect targets.
 - **`make obligations TARGET=X`** — unified obligation extraction across 6 data stores. Use at ladder step 3.
@@ -199,8 +199,8 @@ advance. Every target accumulates ≥ 3 logged attempts or it is treated as
 under-invested by `effort-session-audit.py`.
 
 1. **Stage 0 — Statement verification gate.** Read `.statement-validation.json`
-   for the target. If verdict is `LIKELY_BUG`, emit `stuck` and skip — do not
-   grind on provably-false statements.
+   for the target. If verdict is `LIKELY_BUG`, emit `stuck` and skip — spend
+   effort on statements that can actually hold.
 2. **Stage 1 — Mathlib lookup.** `exact?` / `apply?` / `simp?`, grep the Mathlib
    tree. Log `parallel:mathlib-lookup:<query>`.
 3. **Stage 2 — Direct tactic.** Manual `have`-chain / `calc`. Log `parallel:direct:<approach>`.

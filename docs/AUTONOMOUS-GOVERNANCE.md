@@ -13,7 +13,7 @@ The session-loop infrastructure works: Claude can run unattended for hours, prov
 | # | Gap | Closure |
 |---|-----|---------|
 | 1 | Time blindness | `temporal-check.sh` + `.temporal-state.json` |
-| 2 | Reset-cycle awareness | `budget-capsule.py` reports the 5h reset countdown (informational telemetry; never gates work — reframed session 320) |
+| 2 | Reset-cycle awareness | `budget-capsule.py` reports the 5h reset countdown (informational telemetry; the work-gating decision stays content-based — reframed session 320) |
 | 3 | Long-horizon amnesia | `meta-review.py` writing `META/review-*.md` |
 | 4 | Initiative calibration | `AUTONOMY.md` five-level taxonomy |
 | 5 | Drift detection | Meta-review loop + contract adherence check |
@@ -57,7 +57,7 @@ Writes at session start:
 - Last session end timestamp (from `JOURNAL/activity.log`)
 - Hours since last session (wall-clock, not session-clock)
 - Current 5h reset countdown — % of window elapsed and minutes until refresh
-  (informational only; window state never gates the loop or per-target effort)
+  (informational only; loop and per-target effort gates stay content-based)
 - Any cron fires since last session (from `~/.claude/schedules/` log, if present)
 
 The briefing composer reads this and renders a "Temporal" capsule. Claude consumes it to decide:
@@ -143,8 +143,8 @@ Last updated: 2026-04-24 (session 310)
 
 ## Active
 
-- [2026-04-24 s310] Always use Opus for sub-agents. Never sonnet.
-- [2026-04-24 s310] Emit 15-25 events per session, never manual session_end.
+- [2026-04-24 s310] Always use Opus for sub-agents.
+- [2026-04-24 s310] Emit 15-25 events per session; let `make end` emit `session_end` automatically.
 - [2026-04-24 s310] Auto-deploy on smoke pass (commit + push + make deploy).
 …
 

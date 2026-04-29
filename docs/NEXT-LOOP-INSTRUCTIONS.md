@@ -10,11 +10,11 @@ targets move.
 
 ## The principle
 
-Autonomous loop iterations should not read stale target lists. The
-carry-forward from one iteration to the next flows through live
-artifacts, not through this file. This file documents what those live
-artifacts are, how they surface priorities, and the handful of
-durable rules that every loop iteration follows.
+Autonomous loop iterations read live state, not static target lists.
+The carry-forward from one iteration to the next flows through live
+artifacts; this file documents what those live artifacts are, how they
+surface priorities, and the handful of durable rules every loop
+iteration follows.
 
 ## Where the loop finds its targets
 
@@ -51,8 +51,8 @@ These don't change between sessions; they are the loop contract.
 
 - **Statement verification** (CLAUDE.md Statement Verification Protocol):
   vacuity check, circularity check, conditional-form check, type
-  constraint check, counterexample search. Do not spend proof effort on
-  an unverified statement.
+  constraint check, counterexample search. Verify the statement before
+  spending proof effort on it.
 - **Effort protocol** (`docs/EFFORT-PROTOCOL.md`): ≥5 attempts logged in
   `.sorry-db`, ≥3 structurally distinct strategies, ≥3 probes, ≥1
   Mathlib search, ≥1 counterexample attempt, ≥200k tokens on target
@@ -81,24 +81,26 @@ These don't change between sessions; they are the loop contract.
 
 ### Loop discipline
 
-- **Never weaken a type** to `True` or replace a sorry with `trivial`
-  on a vacuous statement (CLAUDE.md core principle #5).
-- **Never stop the loop early** on time cutoffs — only when budget
-  >=85% used or `make loop-end` is invoked.
-- **Agents editing Lean files MUST use `isolation: "worktree"`** — build
-  stampede risk (CLAUDE.md Parallel Session Scaling).
-- **All build invocations go through `bash scripts/lake-build.sh`**,
-  never raw `lake build` — flock protection.
-- **Opus only for sub-agents**, never Sonnet.
+- **Preserve every type signature.** Use `sorry` for what isn't yet
+  proved, rather than weakening to `True` or `trivial` on a vacuous
+  statement (CLAUDE.md core principle #5).
+- **Run the loop until budget ≥85% used or `make loop-end` is invoked.**
+  Stop on content signals (regime=LAND, attackable pool empty), not on
+  time cutoffs.
+- **Agents editing Lean files use `isolation: "worktree"`** — the flag
+  prevents the build stampede (CLAUDE.md Parallel Session Scaling).
+- **Route every build invocation through `bash scripts/lake-build.sh`** —
+  flock protection.
+- **Always Opus for sub-agents.**
 - **Before `make loop-end` or cycling:** write a real journal with all
-  three acts (don't let an auto-generated stub publish).
+  three acts so the published record reflects real work, not an auto-stub.
 
 ## When to extend this doc
 
 Update this doc only when the **mechanism** changes (new artifacts
-surfacing targets, new discipline rules, new invariants). Do not add
-session-specific target lists — those belong in the journal tail or the
-briefing, which are regenerated every session.
+surfacing targets, new discipline rules, new invariants). Session-specific
+target lists belong in the journal tail or the briefing — both are
+regenerated every session.
 
 If you find yourself wanting to write "the P0 target is X" here, stop.
 The P0 target lives in `.priority-ranking.json` and is rendered into the

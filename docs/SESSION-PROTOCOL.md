@@ -210,9 +210,10 @@ Session NNN Close-Out:
 For unattended proving over multiple 5-hour rate-limit windows. No human in the loop.
 
 The 5-hour window's "remaining minutes" is a *reset countdown* (when it
-elapses, the token allowance refreshes to 100%) — never a capacity cap.
-The loop stops on **content** signals: regime = LAND, attackable pool
-exhausted, or hard error. (Reframed session 320.)
+elapses, the token allowance refreshes to 100%) — informational telemetry,
+separate from capacity gating. The loop stops on **content** signals:
+regime = LAND, attackable pool exhausted, or hard error. (Reframed
+session 320.)
 
 ### How it works
 

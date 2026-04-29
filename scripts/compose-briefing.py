@@ -357,8 +357,8 @@ def s_regime() -> str:
     just LAND. Session 307's incident — sometimes summarized as "6 %
     budget" — was actually about content shape ("loop mode no longer fits
     the remaining work"), not capacity. The regime classifier surfaces
-    that content signal directly. The 5h reset countdown never enters
-    the verdict.
+    that content signal directly. The 5h reset countdown stays
+    informational, separate from the verdict.
 
     Side effect: writes `.regime.json` so the dashboard + session-loop
     can consume the same classification without re-running the detector.
@@ -372,7 +372,7 @@ def s_governance() -> str:
     Session 311 (first Phase 1 deliverable of the Autonomous Governance Layer).
     Wraps scripts/governance-state.py to surface:
       - Regime (PROOF / HOUSEKEEPING / LAND) + reason
-      - 5h reset countdown (informational; never gates work)
+      - 5h reset countdown (informational telemetry; work-gating stays content-based)
       - Directives count (from DIRECTIVES.md)
       - Open proposals with IDs (from .proposals.json)
       - Meta-review due date
@@ -636,9 +636,9 @@ def s_permanent_admissions() -> str:
 
     Permanent admissions are intentional open gaps (e.g. paper-§8 admissions
     in `HonestGaps.lean`, session 306). Project policy (CLAUDE.md,
-    `HonestGaps.lean`): DO NOT DISCHARGE. The sorry IS the content of the
-    admission; closing it without corresponding paper revision falsifies
-    the framework.
+    `HonestGaps.lean`) preserves these as permanent. The sorry IS the
+    content of the admission; closing one without a corresponding paper
+    revision falsifies the framework.
 
     Before session 308 these were surfaced as `RED / KEEP TRYING` targets in
     the effort audit — a direct policy contradiction. Now they live in their
@@ -660,9 +660,10 @@ def s_permanent_admissions() -> str:
     if not permanent:
         return "_(no permanent admissions in the current sorry-db)_"
     lines = [
-        "**Project policy: DO NOT DISCHARGE these.** They are intentional open gaps",
-        "(paper-§8 admissions, `HonestGaps.lean`, session 306). Closing one without",
-        "corresponding paper revision falsifies the framework. The sorry IS the content.",
+        "**Project policy: preserve these as permanent admissions.** They are intentional",
+        "open gaps (paper-§8 admissions, `HonestGaps.lean`, session 306). Closing one",
+        "without corresponding paper revision falsifies the framework. The sorry IS the",
+        "content of the admission.",
         "",
         "| Target | File | Tags |",
         "|--------|------|------|",
@@ -878,14 +879,16 @@ def s_remote_visibility() -> str:
         "1. **Tasks panel** — first action of every iteration: `TaskCreate` "
         "to seed the planned work (one task per phase: orient → target attempt → "
         "build → commit → SVG/journal → cycle). Mark `in_progress` BEFORE "
-        "starting; mark `completed` immediately on finish. Don't batch updates.\n"
+        "starting; mark `completed` immediately on finish. Mark each task "
+        "individually as it changes state.\n"
         "2. **Plan panel** — for any iteration that touches more than one "
         "Lean file or spans multiple ladder steps, write a Plan (or use Plan "
         "mode). An empty plan reads as 'Claude is improvising' even when the "
         "work is structured.\n"
         "3. **Diff sidebar** — make atomic commits as you go (proof landed → "
-        "commit; helper added → commit; journal/SVG → commit). Avoid one "
-        "giant end-of-iteration commit that obscures the change shape.\n"
+        "commit; helper added → commit; journal/SVG → commit). Many small "
+        "commits read cleanly in the sidebar; one giant end-of-iteration "
+        "commit obscures the change shape.\n"
         "\n"
         "Live-feed events (`emit.sh`) continue at the same cadence — they "
         "are the *replay*. The desktop panels are the *live* view. Both "
@@ -1441,7 +1444,7 @@ def compose() -> str:
     awareness_blocks.append(("Honest proof-kind breakdown", s_honest_breakdown()))
     awareness_blocks.append(("Integrity check (23 dimensions)", s_integrity()))
     awareness_blocks.append(("Mathlib blocker inventory (shared across open sorrys)", s_mathlib_blockers()))
-    awareness_blocks.append(("Permanent admissions (DO NOT DISCHARGE)", s_permanent_admissions()))
+    awareness_blocks.append(("Permanent admissions (preserve as written)", s_permanent_admissions()))
     # Statement-level findings (s348 iter 6): sorrys whose latest failed
     # attempt's reason indicates the theorem STATEMENT is malformed, not
     # the proof effort insufficient. Surfaced when the section has content.
