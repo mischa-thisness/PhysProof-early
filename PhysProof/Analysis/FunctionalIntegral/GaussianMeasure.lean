@@ -67,6 +67,7 @@ import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 
@@ -342,6 +343,37 @@ theorem covarianceMatrix_posSemidef
     ring
   rw [h_matrix_quad, ← h_inner_expand]
   exact hpos v
+
+/-! ### Pullback Gaussian on `H` (session 347 iter 3)
+
+Step D of the decomposition: define a Gaussian measure on `H` itself
+by pulling back Mathlib's `multivariateGaussian` on the Euclidean
+coordinate space along the orthonormal-basis isometry. The pullback
+is a probability measure because `multivariateGaussian` is, and the
+orthonormal-basis isometry is continuous (hence measurable on
+`BorelSpace`-tagged spaces). -/
+
+open ProbabilityTheory in
+/-- The pullback Gaussian measure on `H` from `multivariateGaussian` on
+    `EuclideanSpace ℝ ι` via an orthonormal basis. -/
+noncomputable def gaussianMeasureOnH
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [MeasurableSpace H]
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : OrthonormalBasis ι ℝ H) (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) :
+    Measure H :=
+  (multivariateGaussian m S).map b.repr.symm
+
+open ProbabilityTheory in
+/-- The pullback Gaussian measure is a probability measure. -/
+instance gaussianMeasureOnH_isProbabilityMeasure
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [MeasurableSpace H] [BorelSpace H]
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : OrthonormalBasis ι ℝ H) (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) :
+    IsProbabilityMeasure (gaussianMeasureOnH b m S) := by
+  unfold gaussianMeasureOnH
+  exact Measure.isProbabilityMeasure_map b.repr.symm.continuous.aemeasurable
 
 /-- **UNCONDITIONAL Gaussian characteristic function — OPEN.**
 
