@@ -322,6 +322,17 @@ def mathlibDebtItems : List String :=
       -- Mathlib referent: Mathlib.RepresentationTheory.Basic has the
       -- abstract structure; smoothness of standard Lie group reps
       -- awaits dedicated Mathlib infrastructure.
+    "pathVelocity_coords_property",
+      -- Tangent-space velocity coordinates of a path in a fiber bundle
+      -- (s346 iter 18 addition). Mathlib referent:
+      -- Mathlib.Geometry.Manifold.MFDeriv + Mathlib.Geometry.Manifold.Tangent;
+      -- the architectural prerequisite is `SmoothManifoldWithCorners`
+      -- structure on the bundle total space. Reference:
+      -- Kobayashi & Nomizu Vol I, Ch. I (tangent vectors of curves).
+      -- This was previously hard-coded L5 by the stratification rule
+      -- `'pathVelocity' in name` (axiom-stratification.py:316); promoted
+      -- to L2 in s348 iter 3 because the Mathlib referent is named
+      -- and concrete (just architectural-upgrade-blocked, not vacuous).
     -- GaussianCharFunctionHolds.placeholder retired session 346 iter 18:
     --   fifth instance of the opaque-as-Prop antipattern (after Truncation
     --   iter 5, Kraft iter 16, ClebschGordan iter 17). Concrete `def`

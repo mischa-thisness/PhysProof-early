@@ -313,9 +313,15 @@ def classify_axiom(ax):
         return 5, ("Placeholder: ODE theorem unprovable without "
                    "SmoothManifoldWithCorners on P + Mathlib ODE.PicardLindelof "
                    "(session 252 analysis)")
-    if 'pathVelocity' in name:
-        return 5, ("Placeholder: tangent/velocity axiom awaiting "
-                   "SmoothManifoldWithCorners + MFDeriv wiring")
+    # Note: `pathVelocity_coords_property` was hard-coded L5 here in s346.
+    # Session 348 iter 3 promoted it to L2 by listing it in
+    # `mathlibDebtItems` (PhysProof/Axioms/MathLibDebt.lean) — the
+    # Mathlib referent is named and concrete (MFDeriv +
+    # SmoothManifoldWithCorners), so the rule above (line 240
+    # `name in MATHLIB_DEBT_NAMES`) now classifies it L2 cleanly.
+    # Any *other* future `pathVelocity*`-named placeholders that aren't
+    # listed in mathlibDebtItems will fall through to the generic
+    # placeholder rules below.
 
     # Hermite function integral bounds -- established math, axiomatized for convenience
     if 'hermiteFunction' in name:
