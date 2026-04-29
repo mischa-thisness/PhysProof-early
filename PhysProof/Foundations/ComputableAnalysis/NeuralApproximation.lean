@@ -2063,6 +2063,127 @@ theorem relu_squaring_of_yarotsky_k1 (M : ℝ) (hM : 0 < M) :
   rw [h_msq] at h_amgm
   exact h_amgm
 
+/-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 2` case
+    (session 347 iter 6).**
+
+    For `k = 2`, the error bound is `2^{-4} · M² = M²/16`. Construction:
+    a 4-hidden-unit 2-layer ReLU MLP whose output equals
+    `M/2 · |x| + M · relu(|x| - M/2)`, which is `M² · g(|x|/M)` for the
+    piecewise-linear `g(y) = y/2` on `[0, 1/2]` and
+    `g(y) = 3y/2 - 1/2` on `[1/2, 1]` (a tighter approximation to `y²`
+    than the `_k1` linear-only function `M · |x|`).
+
+    The error on `[0, 1]` is `g(y) - y² = y(1/2 - y)` on `[0, 1/2]` (max
+    `1/16` at `y = 1/4`) and `(y - 1/2)(1 - y)` on `[1/2, 1]` (max
+    `1/16` at `y = 3/4`). Multiplied by `M²`, the bound is `M²/16`.
+
+    Hidden units: `relu(x)`, `relu(-x)`, `relu(x - M/2)`, `relu(-x - M/2)`
+    with output weights `M/2, M/2, M, M`. The
+    `relu(x) + relu(-x) = |x|` and
+    `relu(x - c) + relu(-x - c) = relu(|x| - c)` (for `c ≥ 0`)
+    identities collapse the four units into the two-piece formula. -/
+theorem relu_squaring_of_yarotsky_k2 (M : ℝ) (hM : 0 < M) :
+    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
+      (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ),
+      ∀ x : ℝ, |x| ≤ M →
+        |reluMLP W₁ b₁ W₂ b₂ (fun _ => x) 0 - x^2| ≤
+          2^(-(2 * (2 : ℕ) : ℤ)) * M^2 := by
+  -- 4 hidden units encoding `relu(x), relu(-x), relu(x − M/2), relu(−x − M/2)`.
+  let W₁ : Matrix (Fin 4) (Fin 1) ℝ := Matrix.of fun j _ =>
+    match j with
+    | ⟨0, _⟩ => (1 : ℝ)
+    | ⟨1, _⟩ => -1
+    | ⟨2, _⟩ => 1
+    | ⟨3, _⟩ => -1
+  let b₁ : Fin 4 → ℝ := fun j =>
+    match j with
+    | ⟨0, _⟩ => 0
+    | ⟨1, _⟩ => 0
+    | ⟨2, _⟩ => -M/2
+    | ⟨3, _⟩ => -M/2
+  let W₂ : Matrix (Fin 1) (Fin 4) ℝ := Matrix.of fun _ j =>
+    match j with
+    | ⟨0, _⟩ => M/2
+    | ⟨1, _⟩ => M/2
+    | ⟨2, _⟩ => M
+    | ⟨3, _⟩ => M
+  let b₂ : Fin 1 → ℝ := 0
+  refine ⟨4, W₁, b₁, W₂, b₂, ?_⟩
+  intro x hxM
+  -- Compute the MLP output explicitly.
+  have h_mlp_eq : reluMLP W₁ b₁ W₂ b₂ (fun _ : Fin 1 => x) 0 =
+      M/2 * (relu x + relu (-x)) + M * (relu (x - M/2) + relu (-x - M/2)) := by
+    unfold reluMLP
+    simp only [W₁, W₂, b₁, b₂, Matrix.of_apply, Pi.zero_apply,
+      Finset.univ_unique, Fin.default_eq_zero, Fin.isValue,
+      Finset.sum_singleton]
+    rw [show (Finset.univ : Finset (Fin 4)) = {0, 1, 2, 3} from rfl]
+    simp only [Finset.sum_insert (by decide : (0 : Fin 4) ∉ ({1, 2, 3} : Finset (Fin 4))),
+      Finset.sum_insert (by decide : (1 : Fin 4) ∉ ({2, 3} : Finset (Fin 4))),
+      Finset.sum_insert (by decide : (2 : Fin 4) ∉ ({3} : Finset (Fin 4))),
+      Finset.sum_singleton]
+    -- Each term reduces to W₂ · relu(W₁ · x + b₁).
+    show M/2 * relu (1 * x + 0) + (M/2 * relu ((-1) * x + 0) +
+         (M * relu (1 * x + (-M/2)) + M * relu ((-1) * x + (-M/2)))) + 0 = _
+    have h0 : (1 : ℝ) * x + 0 = x := by ring
+    have h1 : ((-1) : ℝ) * x + 0 = -x := by ring
+    have h2 : (1 : ℝ) * x + (-M/2) = x - M/2 := by ring
+    have h3 : ((-1) : ℝ) * x + (-M/2) = -x - M/2 := by ring
+    rw [h0, h1, h2, h3]
+    ring
+  rw [h_mlp_eq]
+  -- Use the |x| identity and the relu(|x| - c) identity.
+  have h_abs_id : relu x + relu (-x) = |x| := relu_add_relu_neg x
+  have h_abs_minus_id : relu (x - M/2) + relu (-x - M/2) = relu (|x| - M/2) := by
+    -- For c = M/2 ≥ 0: relu(x - c) + relu(-x - c) = relu(|x| - c).
+    unfold relu
+    rcases le_or_gt 0 x with hx | hx
+    · -- x ≥ 0: |x| = x. relu(-x - M/2) = 0 since -x ≤ 0 ≤ M/2.
+      have hneg : max 0 (-x - M/2) = 0 := max_eq_left (by linarith [hM.le])
+      rw [abs_of_nonneg hx, hneg, add_zero]
+    · -- x < 0: |x| = -x. relu(x - M/2) = 0 since x ≤ 0 ≤ M/2.
+      have hpos : max 0 (x - M/2) = 0 := max_eq_left (by linarith [hM.le])
+      rw [abs_of_neg hx, hpos, zero_add]
+  rw [h_abs_id, h_abs_minus_id]
+  -- Now: |M/2 · |x| + M · relu(|x| − M/2) − x²| ≤ 2^(-(2·2)) · M² = M²/16.
+  have hbound : (2 : ℝ) ^ (-(2 * (2 : ℕ) : ℤ)) = 1/16 := by norm_num
+  rw [hbound]
+  -- Replace x² with |x|².
+  have hx_sq : x^2 = |x|^2 := (sq_abs x).symm
+  rw [hx_sq]
+  -- Case split on |x| ≤ M/2 vs |x| > M/2.
+  have h_abs_nn : 0 ≤ |x| := abs_nonneg x
+  rcases le_or_gt (|x|) (M/2) with hcase | hcase
+  · -- |x| ≤ M/2: relu(|x| − M/2) = 0.
+    have h_relu_zero : relu (|x| - M/2) = 0 := by
+      unfold relu; exact max_eq_left (by linarith)
+    rw [h_relu_zero, mul_zero, add_zero]
+    -- Goal: |M/2 · |x| − |x|²| ≤ M²/16
+    -- M/2 · |x| − |x|² = |x| · (M/2 − |x|) ≥ 0 (both factors ≥ 0).
+    have h_factor : M/2 * |x| - |x|^2 = |x| * (M/2 - |x|) := by ring
+    rw [h_factor]
+    have h_prod_nn : 0 ≤ |x| * (M/2 - |x|) :=
+      mul_nonneg h_abs_nn (by linarith)
+    rw [abs_of_nonneg h_prod_nn]
+    -- AM-GM: |x| · (M/2 − |x|) ≤ ((|x| + (M/2 − |x|))/2)² = (M/4)² = M²/16.
+    nlinarith [sq_nonneg (|x| - (M/2 - |x|)), h_abs_nn, hM.le]
+  · -- |x| > M/2: relu(|x| − M/2) = |x| − M/2.
+    have h_relu_pos : relu (|x| - M/2) = |x| - M/2 := by
+      unfold relu; exact max_eq_right (by linarith)
+    rw [h_relu_pos]
+    -- Goal: |M/2 · |x| + M · (|x| − M/2) − |x|²| ≤ M²/16
+    -- Simplify: M/2 |x| + M |x| − M²/2 − |x|² = 3M|x|/2 − M²/2 − |x|²
+    have h_simp : M/2 * |x| + M * (|x| - M/2) - |x|^2 =
+        (|x| - M/2) * (M - |x|) := by ring
+    rw [h_simp]
+    -- Both factors are ≥ 0 (|x| ≥ M/2 and |x| ≤ M).
+    have h_prod_nn : 0 ≤ (|x| - M/2) * (M - |x|) :=
+      mul_nonneg (by linarith) (by linarith)
+    rw [abs_of_nonneg h_prod_nn]
+    -- AM-GM: (|x| − M/2)(M − |x|) ≤ ((M/2)/2)² = M²/16
+    -- (Sum of factors = M/2; product ≤ (sum/2)² = (M/4)² = M²/16.)
+    nlinarith [sq_nonneg ((|x| - M/2) - (M - |x|)), h_abs_nn, hcase, hxM]
+
 /-- **Yarotsky as a deep ReLU MLP — gap #3 closed (Stream C iter 5,
     session 346).**
 
