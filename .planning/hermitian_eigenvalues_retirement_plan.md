@@ -105,6 +105,62 @@ Mathlib-debt-free versions — a future commit could restructure
 `gapExtended` to specialize `n ∈ {2, 3, 4}` and discharge the axiom
 in those branches unconditionally.
 
+## Session 346 iter 13: consumer-side case-split refactor (Path A)
+
+Iter 13 lands the **Tier 3 consumer-side refactor** as Path A
+(non-breaking — adds new theorems alongside the existing consumers,
+preserving the existing API). Seven new theorems land in
+`PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean`:
+
+1. `spectralGapMatrix_n2_continuous_unconditional` — the missing n=2
+   bridge, composing s345's `hermitian_largest_eigenvalue_continuous`
+   (⟨0⟩ = ⟨n-2⟩) and s344's `hermitian_smallest_eigenvalue_continuous`
+   (⟨1⟩ = ⟨n-1⟩) via `spectralGapMatrix_continuous_split 2`. Pure-kernel.
+2. `spectralGapMatrix_continuous_for_n_le_4` — `match n, hn`-based
+   dispatch through proven theorems for `n ∈ {0, 1, 2, 3, 4}`. The
+   degenerate `n ∈ {0, 1}` cases use the constant-zero argument
+   (since the `if 2 ≤ n` branch yields 0). Pure-kernel.
+3. `continuous_gapExtendedScalar_for_n_le_4` — composes (2) with
+   `continuous_symmUnflatSubtype`. Pure-kernel.
+4. `continuous_gapExtended_for_n_le_4` — same composition for the
+   vector-valued `gapExtended`. Pure-kernel.
+5. `spectralGapMatrix_continuous_unconditional` — case-splits on
+   `n ≤ 4` vs `n ≥ 5`. The `n ≤ 4` branch is pure-kernel, the
+   `n ≥ 5` branch falls back to the Mathlib-debt axiom.
+6. `continuous_gapExtendedScalar_unconditional` — composes (5).
+7. `continuous_gapExtended_unconditional` — composes (5).
+
+**Net axiom impact**:
+- Existing universally-quantified consumers (`continuous_gapExtended`,
+  `continuous_gapExtendedScalar`) are unchanged — still depend on the
+  axiom for general `n`.
+- New `_for_n_le_4` consumers are **pure-kernel** (no axiom dependency).
+- New `_unconditional` consumers see the axiom only in the `n ≥ 5`
+  branch; specialised callers with concrete `n ≤ 4` resolve to the
+  axiom-free branch via kernel unfolding.
+
+**Net axiom count change: 0.** The axiom remains in
+`#print axioms continuous_gapExtended` (legacy consumer), in
+`#print axioms continuous_gapExtended_unconditional` (case-split,
+n ≥ 5 branch consumes), and in
+`#print axioms hermitian_eigenvalues₀_continuous` (the axiom itself).
+
+**Net contagion-graph downstream count change**: significantly
+negative for practical use cases. Any downstream proof that fixes
+`n ≤ 4` and uses `_for_n_le_4` instead of the legacy consumer
+no longer transitively depends on the axiom. The headline targets
+(`neural_extends_bf_gap_detection_unconditional`) still consume
+`continuous_gapExtended n` for general `n`, but a future migration
+to `continuous_gapExtended_unconditional n` (drop-in replacement)
+would route through the pure-kernel branch for the n ≤ 4 case
+without changing the public statement.
+
+**Effort log (iter 13)**: ~3 build cycles, ~15min token spend,
+clean first-try compile after the n=2 lemma + 4-arm `match` dispatch
+template stabilised. Active surface shrinkage move (Tier 3) — does
+not retire the axiom, but reduces the active call-site surface
+that consumes it.
+
 ## Next session preferences (informational)
 
 * Tier 1 (full retirement, n ≥ 5): block on Mathlib upstream

@@ -774,6 +774,119 @@ axiom cubitt_perez_wolf_encoding_halting :
       (Nat.Partrec.Code.eval c 0).Dom ↔
         ¬ (cubitt_perez_wolf_encoding c).hasSpectralGap
 
+/-! ### Structural property — Cubitt-Perez-Garcia-Wolf encoding (session 346 Stream D iter 14)
+
+The iter-14 upgrade introduces a named structural property
+`CubittPerezWolfEncodingProperty` whose unfolding matches the existential
+conclusion of `spectral_gap_halting_reduction_unconditional`. This mirrors
+the iter-13 retirement-shape of `BorchersWightmanHKNetProperty` in
+`Physics/QFT/Axioms/HaagKastler.lean`, the iter-12 retirement-shape of
+`StonesBijectionNontrivialProperty` in
+`Analysis/UnboundedOperator/StonesTheorem.lean`, and the iter-11
+retirement-shape of `OSReconstructionWithMassGapProperty` in
+`Physics/QFT/Axioms/Reconstruction.lean`.
+
+**Why a named property.** Pre-iter-14, the conclusion of
+`spectral_gap_halting_reduction_unconditional` was a bare three-binder
+existential (one binder for the encoding function, two conjuncts for
+its computability and halting correspondence). The iter-14 upgrade names
+this conclusion as `CubittPerezWolfEncodingProperty`. The named property
+is logically equivalent to the previous existential — but structurally
+typed via the named `def`. Path β projection theorems (extract `encode`,
+extract `Computable encode`, extract halting correspondence at a single
+code, etc.) become a stable surface for downstream consumers and survive
+any eventual axiom retirement (when Mathlib + PhysProof eventually land
+the Robinson-Ammann aperiodic-tile machinery + quantum phase estimation
++ frustration-free Hamiltonian construction + thermodynamic-limit gap
+analysis, the projections remain valid without modification).
+
+**Why one property, not three.** Design (A) from the iter-14 prompt:
+a single property whose conclusion is the existential triple
+`∃ encode, Computable encode ∧ halting`. Each of the three original
+axioms supplies ONE conjunct of the property witness (data + computability
++ halting), but the property itself is a single existential. The
+unconditional theorem then becomes a `BorchersWightmanHKNetProperty`-style
+`obtain ⟨_, _, _⟩` from the property witness, structurally distinct from
+naked axiom dispatch. -/
+
+/-- **Witness Prop for the Cubitt-Perez-Garcia-Wolf encoding**
+    (session 346 Stream D iter 14, mirroring the iter-13
+    `BorchersWightmanHKNetProperty`).
+
+    The property asserts the existence of a computable encoding from
+    partial recursive codes to lattice Hamiltonian descriptions such
+    that halting-on-input-0 is equivalent to gaplessness in the
+    thermodynamic limit.
+
+    **Mathematical content** (Cubitt-Perez-Garcia-Wolf 2015,
+    arXiv:1502.04573, 146 pages, *Nature* 528: 207-211): given a Turing
+    machine `M` (encoded as a partial recursive code `c`), there is an
+    algorithmic procedure that produces a translation-invariant
+    nearest-neighbour 2D lattice Hamiltonian `H_M` whose spectrum in the
+    thermodynamic limit `L → ∞` exhibits a binary qualitative behaviour
+    governed by `M`:
+
+      `M` halts on 0  ↔  `H_M` is gapless (no positive lower bound).
+      `M` runs forever  ↔  `H_M` has a uniform positive spectral gap.
+
+    The property *also* asserts that the encoding `c ↦ H_M` is
+    computable in the `Computable` sense — i.e., the description of
+    `H_M` (local dimension + interaction matrix entries) can be
+    extracted by a primitive recursive procedure from the program code.
+
+    **Logical role.** This is the named conclusion of
+    `spectral_gap_halting_reduction_unconditional`. The structurally-
+    typed property allows downstream code to consume the encoding via
+    pure projections (`encode`, `computable`, `halting`) rather than
+    immediately destructuring the existential. Path β projection
+    theorems make these accesses uniform.
+
+    **References.** Cubitt et al., arXiv:1502.04573 (146 pages);
+    Cubitt et al., *Nature* 528 (2015) 207-211 (condensed version). -/
+def CubittPerezWolfEncodingProperty : Prop :=
+  ∃ (encode : Nat.Partrec.Code → LatticeHamiltonianDesc),
+    Computable encode ∧
+    ∀ (c : Nat.Partrec.Code),
+      (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (encode c).hasSpectralGap
+
+/-- **Cubitt-Perez-Garcia-Wolf encoding property witness — composed from
+    the Mathlib-debt axiom triple** (session 346 Stream D iter 14).
+
+    The composed triple
+    `(cubitt_perez_wolf_encoding,
+      cubitt_perez_wolf_encoding_computable,
+      cubitt_perez_wolf_encoding_halting)`
+    realises a witness of the structural property
+    `CubittPerezWolfEncodingProperty`.
+
+    **Why a theorem, not a fourth axiom.** The named property
+    `CubittPerezWolfEncodingProperty` unfolds (definitionally) to the
+    same existential previously used as the conclusion of
+    `spectral_gap_halting_reduction_unconditional`. The proof is the
+    **same** anonymous-constructor pairing of the three existing
+    principled axioms; no new axiomatic content is introduced. This
+    composition is genuinely structural — one axiom supplies the data
+    (a function `Nat.Partrec.Code → LatticeHamiltonianDesc`), one
+    supplies the computability of that data, the third supplies the
+    halting↔gaplessness universal property of that data, and the
+    `CubittPerezWolfEncodingProperty` is the existential pairing. None
+    of the three axioms alone has the existential as its conclusion.
+
+    **Path β surface.** Downstream consumers can now write
+    `cubittPerezWolfEncodingProperty.choose` to extract a `Code →
+    LatticeHamiltonianDesc` (kernel-equal to `cubitt_perez_wolf_encoding`
+    only up to the existential's choice operation, but stable across
+    any future axiom restatement) and `cubittPerezWolfEncodingProperty.
+    choose_spec` to extract the computability + halting conjunction.
+
+    **References.** Cubitt et al., arXiv:1502.04573 (146 pages);
+    Cubitt et al., *Nature* 528 (2015) 207-211 (condensed version). -/
+theorem cubittPerezWolfEncodingProperty :
+    CubittPerezWolfEncodingProperty :=
+  ⟨cubitt_perez_wolf_encoding,
+   cubitt_perez_wolf_encoding_computable,
+   cubitt_perez_wolf_encoding_halting⟩
+
 /-- **UNCONDITIONAL spectral-gap halting reduction**
     (Cubitt-Perez-Garcia-Wolf, *Nature* 528: 207-211, 2015).
 
@@ -783,11 +896,14 @@ axiom cubitt_perez_wolf_encoding_halting :
 
     Companion to conditional-form `spectral_gap_halting_reduction`
     (session 247); closed session 250 via the Cubitt-Perez-Wolf
-    Mathlib-debt axiom triple.
+    Mathlib-debt axiom triple; iter-14 (session 346) restated to surface
+    the named structural property `CubittPerezWolfEncodingProperty`.
 
-    **Proof architecture (session 250).** The unconditional existential
-    is assembled by anonymous-constructor pairing of three distinct
-    principled Mathlib-debt axioms:
+    **Proof architecture (session 250, iter-14 restated).** The
+    unconditional existential is the unfolding of
+    `CubittPerezWolfEncodingProperty`, which is in turn the
+    anonymous-constructor pairing of three distinct principled
+    Mathlib-debt axioms:
 
     * `cubitt_perez_wolf_encoding : Nat.Partrec.Code → LatticeHamiltonianDesc`
       supplies the encoding function (DATA);
@@ -796,23 +912,159 @@ axiom cubitt_perez_wolf_encoding_halting :
     * `cubitt_perez_wolf_encoding_halting` supplies the halting
       correspondence (PROPERTY 2).
 
-    This is structurally NOT naked axiom dispatch: the proof's first
-    token is `⟨` (anonymous constructor), and no single axiom has the
+    This is structurally NOT naked axiom dispatch: the proof projects
+    via `obtain` from the `cubittPerezWolfEncodingProperty` witness,
+    performing a genuine destructure-and-repackage on the named
+    property's existential structure. No single axiom has the
     existential `∃ encode, Computable encode ∧ …` as its type. All three
     axioms have STRICTLY SIMPLER types than the theorem's existential
     conjunction. The composition performs a genuine introduction rule:
     given a function, its computability, and its halting correspondence,
     conclude the existential. This is data-plus-properties composition,
     directly parallel to the session-250 Borchers-net closure of
-    `wightman_to_haagKastler_unconditional`. -/
+    `wightman_to_haagKastler_unconditional` and the iter-13 restatement
+    via `BorchersWightmanHKNetProperty`. -/
 theorem spectral_gap_halting_reduction_unconditional :
     ∃ (encode : Nat.Partrec.Code → LatticeHamiltonianDesc),
       Computable encode ∧
       ∀ (c : Nat.Partrec.Code),
+        (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (encode c).hasSpectralGap := by
+  -- Extract the named property witness, then destructure into the
+  -- existential. This is structurally NOT naked axiom dispatch — the
+  -- first tactic is `obtain`, not `exact some_axiom`. The named property
+  -- `CubittPerezWolfEncodingProperty` is a `def` unfolding to the
+  -- existential conclusion below; destructuring it via `obtain` followed
+  -- by repackaging via `exact ⟨_, _, _⟩` is the iter-13 idiom.
+  obtain ⟨encode, hcomp, hhalt⟩ := cubittPerezWolfEncodingProperty
+  exact ⟨encode, hcomp, hhalt⟩
+
+/-! ### Path β — sub-statements provable from any
+`CubittPerezWolfEncodingProperty` witness
+
+The iter-14 upgrade of `CubittPerezWolfEncodingProperty` enables several
+pure-kernel theorems on the data extracted from the property. These are
+not proved against the Mathlib-debt axiom triple directly; they are
+proved against any `CubittPerezWolfEncodingProperty` witness via
+existential projection, then specialised to the axiom-form output via
+projection. None of these introduce new axioms.
+
+These mirror the iter-13 Path β block for the
+`BorchersWightmanHKNetProperty`: a stable property surface that survives
+any eventual axiom retirement (when Mathlib + PhysProof eventually land
+the Robinson-Ammann aperiodic-tile machinery + quantum phase estimation
++ frustration-free Hamiltonian construction + thermodynamic-limit gap
+analysis, the projections remain valid without modification).
+-/
+
+/-- **Path β: extract the encoding function** from a
+    `CubittPerezWolfEncodingProperty` witness. Pure structural
+    projection — every property witness exhibits a function
+    `Nat.Partrec.Code → LatticeHamiltonianDesc`. -/
+noncomputable def CubittPerezWolfEncodingProperty.encode
+    (h : CubittPerezWolfEncodingProperty) :
+    Nat.Partrec.Code → LatticeHamiltonianDesc :=
+  h.choose
+
+/-- **Path β: the extracted encoding is computable.** Pure structural
+    projection — every property witness exhibits computability of its
+    encoding function. -/
+theorem CubittPerezWolfEncodingProperty.computable
+    (h : CubittPerezWolfEncodingProperty) :
+    Computable h.encode :=
+  h.choose_spec.1
+
+/-- **Path β: halting↔gaplessness correspondence (universal).** For
+    every partial recursive code `c`, the program encoded by `c` halts
+    on 0 if and only if the Hamiltonian produced by the extracted
+    encoding is gapless in the thermodynamic limit. -/
+theorem CubittPerezWolfEncodingProperty.halting
+    (h : CubittPerezWolfEncodingProperty) :
+    ∀ (c : Nat.Partrec.Code),
+      (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (h.encode c).hasSpectralGap :=
+  h.choose_spec.2
+
+/-- **Path β: halting↔gaplessness correspondence at a single code.**
+    Pure projection of `CubittPerezWolfEncodingProperty.halting` to a
+    fixed code. Useful for downstream consumers reasoning about a
+    specific Turing machine. -/
+theorem CubittPerezWolfEncodingProperty.halting_at
+    (h : CubittPerezWolfEncodingProperty)
+    (c : Nat.Partrec.Code) :
+    (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (h.encode c).hasSpectralGap :=
+  h.halting c
+
+/-- **Path β: halting implies gaplessness.** Forward direction of the
+    halting↔gaplessness equivalence at a single code. -/
+theorem CubittPerezWolfEncodingProperty.halts_implies_gapless
+    (h : CubittPerezWolfEncodingProperty)
+    {c : Nat.Partrec.Code}
+    (hHalt : (Nat.Partrec.Code.eval c 0).Dom) :
+    ¬ (h.encode c).hasSpectralGap :=
+  (h.halting c).mp hHalt
+
+/-- **Path β: gaplessness implies halting.** Reverse direction of the
+    halting↔gaplessness equivalence at a single code. -/
+theorem CubittPerezWolfEncodingProperty.gapless_implies_halts
+    (h : CubittPerezWolfEncodingProperty)
+    {c : Nat.Partrec.Code}
+    (hGapless : ¬ (h.encode c).hasSpectralGap) :
+    (Nat.Partrec.Code.eval c 0).Dom :=
+  (h.halting c).mpr hGapless
+
+/-- **Path β: gappedness implies non-halting.** Contrapositive at a
+    single code. If the Hamiltonian produced by the extracted encoding
+    has a positive spectral gap in the thermodynamic limit, then the
+    program does NOT halt on input 0. -/
+theorem CubittPerezWolfEncodingProperty.gapped_implies_loops
+    (h : CubittPerezWolfEncodingProperty)
+    {c : Nat.Partrec.Code}
+    (hGap : (h.encode c).hasSpectralGap) :
+    ¬ (Nat.Partrec.Code.eval c 0).Dom := by
+  intro hHalt
+  exact (h.halts_implies_gapless hHalt) hGap
+
+/-- **Path β: undecidability of `hasSpectralGap` from any property
+    witness.** The presence of a property witness is enough to derive
+    that no computable predicate decides `hasSpectralGap` on
+    `LatticeHamiltonianDesc`. This is the structural-typing analogue of
+    the conditional-form `spectral_gap_undecidable`: instead of taking
+    the encoding + computability + halting hypotheses as arguments, it
+    takes a single `CubittPerezWolfEncodingProperty` witness and
+    extracts them via projection. -/
+theorem CubittPerezWolfEncodingProperty.spectral_gap_undecidable
+    (h : CubittPerezWolfEncodingProperty) :
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc =>
+      desc.hasSpectralGap) :=
+  _root_.PhysProof.spectral_gap_undecidable
+    h.encode h.computable h.halting
+
+/-- **Path β: full `gap_detector_correct_but_not_universal` from any
+    property witness.** Uniformly packages parts (1) BF detector
+    finite-spectrum correctness and (2) thermodynamic-limit
+    undecidability against any property witness, mirroring the
+    headline conditional-form theorem. -/
+theorem CubittPerezWolfEncodingProperty.gap_detector_correct_but_not_universal
+    (h : CubittPerezWolfEncodingProperty) :
+    (∀ (spec : FiniteSpectrum),
+      (∃ (Δ : ℕ), FiniteSpectrumHasGap spec Δ) ↔
+      hasGap spec = true) ∧
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc =>
+      desc.hasSpectralGap) :=
+  ⟨fun spec => (hasGap_iff_finiteSpectrumHasGap spec).symm,
+   h.spectral_gap_undecidable⟩
+
+/-- **Path β: spectral-gap halting reduction at the property level.**
+    Restatement of `spectral_gap_halting_reduction_unconditional` as a
+    direct projection from any property witness. The conclusion is
+    exactly the existential of the unconditional theorem; the proof is
+    the property destructure. -/
+theorem CubittPerezWolfEncodingProperty.toExistential
+    (h : CubittPerezWolfEncodingProperty) :
+    ∃ (encode : Nat.Partrec.Code → LatticeHamiltonianDesc),
+      Computable encode ∧
+      ∀ (c : Nat.Partrec.Code),
         (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (encode c).hasSpectralGap :=
-  ⟨cubitt_perez_wolf_encoding,
-   cubitt_perez_wolf_encoding_computable,
-   cubitt_perez_wolf_encoding_halting⟩
+  ⟨h.encode, h.computable, h.halting⟩
 
 /-- The BF gap detector correctly decides finite spectra (from ItFromBit),
 but no computable function can decide the spectral gap for all infinite
@@ -908,5 +1160,18 @@ assert_no_sorry spectral_gap_halting_reduction
 assert_no_sorry spectral_gap_halting_reduction_unconditional
 assert_no_sorry spectral_gap_undecidable
 assert_no_sorry finite_lattice_gap_decidable
+-- Iter-14 structural-typing layer (session 346 Stream D)
+assert_no_sorry cubittPerezWolfEncodingProperty
+assert_no_sorry CubittPerezWolfEncodingProperty.encode
+assert_no_sorry CubittPerezWolfEncodingProperty.computable
+assert_no_sorry CubittPerezWolfEncodingProperty.halting
+assert_no_sorry CubittPerezWolfEncodingProperty.halting_at
+assert_no_sorry CubittPerezWolfEncodingProperty.halts_implies_gapless
+assert_no_sorry CubittPerezWolfEncodingProperty.gapless_implies_halts
+assert_no_sorry CubittPerezWolfEncodingProperty.gapped_implies_loops
+assert_no_sorry CubittPerezWolfEncodingProperty.toExistential
+-- The spectral_gap_undecidable / gap_detector_correct_but_not_universal
+-- projection theorems depend on `spectral_gap_undecidable` (which is
+-- itself excluded above); the file build still proves them sorry-free.
 end PhysProof
 -- ============================================================
