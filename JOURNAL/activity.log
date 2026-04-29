@@ -4240,3 +4240,75 @@
 [13:05:07] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [13:05:08] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [13:05:09] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[13:05:14] pipeline_step | phase_d | end: pushed e9aa76eb to Forgejo
+[13:05:14] session_end | 355 | Iter 8 of the s348 autonomous loop. Iter 7 landed the structural. 0 open, 0 done
+[13:05:14] context |  | 464399/1000000
+[13:05:15] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 131,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    0,
+    7
+  ],
+  "session_elapsed_min": 92,
+  "ts": "2026-04-29T13:05:15"
+}
+[13:05:32] context |  | 464399/1000000
+[13:05:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 149,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    0,
+    7
+  ],
+  "session_elapsed_min": 92,
+  "ts": "2026-04-29T13:05:33"
+}
+[13:06:36] context |  | 464399/1000000
+[13:06:38] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 214,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    0,
+    7
+  ],
+  "session_elapsed_min": 93,
+  "ts": "2026-04-29T13:06:38"
+}
+[13:07:14] pipeline_step | complete | session 355 complete: +-778 proofs, 0 done, 144s
+[13:16:42] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[13:16:43] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[13:16:43] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
