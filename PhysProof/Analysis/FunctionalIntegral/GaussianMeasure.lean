@@ -375,34 +375,64 @@ instance gaussianMeasureOnH_isProbabilityMeasure
   unfold gaussianMeasureOnH
   exact Measure.isProbabilityMeasure_map b.repr.symm.continuous.aemeasurable
 
-/-- **UNCONDITIONAL Gaussian characteristic function — OPEN.**
+open Matrix in
+/-- The matrix quadratic form `star x ⬝ᵥ (covarianceMatrix b cov) *ᵥ x`
+    equals the inner-product quadratic form `⟪v, cov v⟫` at the lifted
+    vector `v := ∑ i, x i • b i`. This is the same identity that drives
+    `covarianceMatrix_posSemidef` and is reusable when the input is an
+    arbitrary `x : ι → ℝ`. -/
+theorem covarianceMatrix_quadratic_eq
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι ℝ H) (cov : H →L[ℝ] H) (x : ι → ℝ) :
+    star x ⬝ᵥ (covarianceMatrix b cov) *ᵥ x =
+      @inner ℝ H _ (∑ i, x i • b i) (cov (∑ i, x i • b i)) := by
+  set v : H := ∑ i, x i • b i with hv_def
+  have hcov_v : cov v = ∑ j, x j • cov (b j) := by
+    rw [hv_def, map_sum]
+    congr 1
+    ext j
+    rw [ContinuousLinearMap.map_smul]
+  have h_inner_expand : @inner ℝ H _ v (cov v) =
+      ∑ i, ∑ j, x i * x j * @inner ℝ H _ (b i) (cov (b j)) := by
+    rw [hv_def, hcov_v, sum_inner]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [inner_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [real_inner_smul_left, real_inner_smul_right]
+    ring
+  rw [h_inner_expand]
+  simp only [dotProduct, Matrix.mulVec, star_trivial, covarianceMatrix]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  ring
 
-    The full theorem: for any `(mean, covariance)` pair plus the
-    structural-positivity data (positivity + self-adjointness of `C`)
-    on a finite-dimensional real Hilbert space `H`, there exists a
-    canonical Gaussian probability measure `μ` realising
-    `charFun μ ξ = exp(⟪ξ, m⟫ * I − ⟪ξ, C ξ⟫ / 2)` for every `ξ ∈ H`.
+open Matrix in
+/-- **UNCONDITIONAL Gaussian characteristic function — closed session 347 iter 4.**
 
-    The honest companion takes only the structural data — *not* the
-    closed-form characteristic-function expression itself. The body
-    needs to *construct* the measure (Bogachev's Kolmogorov-extension
-    Thm 2.2.4 in infinite dim, Mathlib's `multivariateGaussian` in
-    finite dim) and then apply `IsGaussian.charFun_eq` to obtain the
-    closed form.
+    Existence of a Gaussian probability measure with prescribed mean
+    and PSD-self-adjoint covariance, on a finite-dimensional real
+    Hilbert space `H`. Realised by pulling back Mathlib's
+    `multivariateGaussian` from coordinate space along the orthonormal
+    basis isometry `b.repr.symm`.
 
-    **Mathlib referent:**
-    `Mathlib.Probability.Distributions.Gaussian.Basic.IsGaussian.charFun_eq`
-    states `charFun μ t = exp (μ[fun x ↦ ⟪t, x⟫] * I −
-    Var[fun x ↦ ⟪t, x⟫; μ] / 2)` for any `IsGaussian μ`. Mathlib v4.30
-    has this lemma in finite dimension and on Banach spaces with an
-    `IsGaussian` instance. PhysProof's `GaussianMeasure` structure
-    carries an unbundled `(mean, covariance)` pair plus a separate
-    `isProbability` field; the bridge that builds an `IsGaussian`
-    instance from the structure data — and the bridge from `μ[id]`
-    and `covarianceBilin μ` to the structural fields — is the missing
-    infrastructure (Bogachev Thm 2.2.4 plus Mathlib's
-    `multivariateGaussian` constructor extended to general Hilbert
-    spaces).
+    Decomposition (session 347):
+    * `covarianceMatrix b covariance` reads off the matrix entries
+      `M i j = ⟪b i, covariance (b j)⟫` from the operator data.
+    * `covarianceMatrix_isHermitian` and `covarianceMatrix_posSemidef`
+      translate the operator-level positivity / self-adjointness to
+      `Matrix.PosSemidef`, using a lifted-vector argument.
+    * `gaussianMeasureOnH b m S := (multivariateGaussian m S).map b.repr.symm`
+      produces the measure on `H` itself; its `IsProbabilityMeasure`
+      instance follows from `Measure.isProbabilityMeasure_map`.
+    * The `charFun` identity follows from `integral_map` plus the
+      isometry inner-product flip (`LinearIsometryEquiv.inner_map_eq_flip`,
+      `…inner_map_map`) plus
+      `ProbabilityTheory.charFun_multivariateGaussian` plus
+      `covarianceMatrix_quadratic_eq` (matrix quadratic = operator
+      quadratic at the lifted vector, applied at `b.repr ξ` so that
+      `b.sum_repr ξ` gives back `ξ`).
 
     Companion to the conditional-form discharges
     `dirac_zero_covariance` and `of_charFun_eq` above (session 346 iter 18). -/
@@ -416,7 +446,59 @@ theorem GaussianCharFunctionHolds.placeholder_unconditional
                          @inner ℝ H _ (covariance x) y) :
     ∃ measure : Measure H, IsProbabilityMeasure measure ∧
       GaussianCharFunctionHolds mean covariance measure := by
-  sorry
+  classical
+  -- Step 1: Pick the standard orthonormal basis on H.
+  set b := stdOrthonormalBasis ℝ H with hb_def
+  set m : EuclideanSpace ℝ (Fin (Module.finrank ℝ H)) := b.repr mean with hm_def
+  set S := covarianceMatrix b covariance with hS_def
+  have hS_psd : S.PosSemidef :=
+    covarianceMatrix_posSemidef b covariance _hpos _hsym
+  -- Step 2: The pullback Gaussian on H is our witness.
+  refine ⟨gaussianMeasureOnH b m S,
+          gaussianMeasureOnH_isProbabilityMeasure b m S, ?_⟩
+  intro ξ
+  -- Step 3: Compute charFun via integral_map then charFun_multivariateGaussian.
+  show MeasureTheory.charFun
+    ((ProbabilityTheory.multivariateGaussian m S).map b.repr.symm) ξ = _
+  rw [MeasureTheory.charFun_apply,
+    MeasureTheory.integral_map b.repr.symm.continuous.aemeasurable
+      (by fun_prop : MeasureTheory.AEStronglyMeasurable
+        (fun x : H => Complex.exp ((@inner ℝ H _ x ξ : ℂ) * Complex.I))
+        ((ProbabilityTheory.multivariateGaussian m S).map b.repr.symm))]
+  -- Goal:
+  --   ∫ y, exp(⟪b.repr.symm y, ξ⟫_H * I) ∂(multiGauss m S)
+  --     = exp(⟪ξ, mean⟫_H * I − ⟪ξ, cov ξ⟫_H / 2)
+  -- Step 4: Use isometry to flip the inner product.
+  have h_flip : ∀ y : EuclideanSpace ℝ (Fin (Module.finrank ℝ H)),
+      @inner ℝ H _ (b.repr.symm y) ξ =
+        @inner ℝ (EuclideanSpace ℝ (Fin (Module.finrank ℝ H))) _ y (b.repr ξ) := by
+    intro y
+    exact LinearIsometryEquiv.inner_map_eq_flip _ _ _
+  simp_rw [h_flip]
+  -- Step 5: Recognise the integral as charFun (multiGauss m S) (b.repr ξ).
+  rw [show (∫ y : EuclideanSpace ℝ (Fin (Module.finrank ℝ H)),
+            Complex.exp ((@inner ℝ _ _ y (b.repr ξ) : ℂ) * Complex.I)
+              ∂ProbabilityTheory.multivariateGaussian m S) =
+          MeasureTheory.charFun
+            (ProbabilityTheory.multivariateGaussian m S) (b.repr ξ) from rfl]
+  rw [ProbabilityTheory.charFun_multivariateGaussian hS_psd]
+  -- Step 6: Translate the EuclideanSpace closed form back to H.
+  -- LHS: exp(⟪b.repr ξ, m⟫_E * I − (b.repr ξ) ⬝ᵥ S *ᵥ (b.repr ξ) / 2)
+  -- RHS: exp(⟪ξ, mean⟫_H * I − ⟪ξ, covariance ξ⟫_H / 2)
+  have h_mean : @inner ℝ _ _ (b.repr ξ) m = @inner ℝ H _ ξ mean := by
+    show @inner ℝ _ _ (b.repr ξ) (b.repr mean) = _
+    exact LinearIsometryEquiv.inner_map_map _ _ _
+  have h_cov :
+      (b.repr ξ : Fin (Module.finrank ℝ H) → ℝ) ⬝ᵥ
+        S *ᵥ (b.repr ξ : Fin (Module.finrank ℝ H) → ℝ) =
+      @inner ℝ H _ ξ (covariance ξ) := by
+    have h_eq := covarianceMatrix_quadratic_eq b covariance
+      (fun i => b.repr ξ i)
+    simp only [star_trivial] at h_eq
+    rw [show S = covarianceMatrix b covariance from hS_def, h_eq, b.sum_repr ξ]
+  congr 1
+  push_cast
+  rw [h_mean, h_cov]
   -- NOTE: honest companion added session 346 iter 18 (Stream C).
   -- The hypotheses are the structural data (positive self-adjoint
   -- covariance) — *not* a closed-form charFun witness. The body needs to
