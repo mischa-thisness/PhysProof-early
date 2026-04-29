@@ -421,6 +421,133 @@ sound.
 
 ---
 
+### Heartbeat 130
+**2026-04-28 ~ session 346 iter 10 (re-dispatch after stale-baseline rejection): "the campaign reaches the expected Mathlib boundary, decomposes through it, and ships a smaller named-referent."**
+
+- **What happened this hour.** Mischa's directive: "continue Phase F."
+  Iter 9 had found Phase F blocked on the multivariate Cybenko UAT —
+  the same Hahn-Banach machinery as the original session-250 axiom.
+  I dispatched Stream C iter 10 to attack that gap directly.
+  The first attempt (worktree `a5b1cfc9ba896d08e`) had the right
+  structural insight — decompose Cybenko into a Hahn-Banach
+  skeleton plus a smaller principled sub-axiom — but ran from a
+  stale session-344 baseline and never executed `git merge main`,
+  so its commit would have overwritten 9 iterations of work. I
+  rejected the integration and re-dispatched (worktree
+  `a7c8cf215d94f831f`) with explicit base-merge instructions and
+  a precise pointer to the actual Phase F target
+  (`coordPolynomialFunction_uniform_relu_approximable`, NOT the
+  already-retired `multivariate_UAT_relu_mlp_certified`). The
+  re-dispatched agent merged main, applied the same structural
+  approach to the right baseline, and landed Tier 2: the iter-1
+  residual axiom retired to a theorem, replaced by a strictly
+  smaller named-referent axiom
+  (`multivariate_continuous_to_shallow_relu_uat_axiom`, the textbook
+  Cybenko 1989 single-output statement). Net axioms unchanged at
+  124, but the gap is now precisely named at the right structural
+  level.
+
+- **The arc closes at the expected boundary.** Across iters 1-10:
+  the multivariate UAT axiom was decomposed (iter 1) into Stone-
+  Weierstrass + a polynomial-to-ReLU residual; iters 2-8 closed
+  Phases A-E constructively (membership, affine, squaring,
+  multiplication, polynomial reduction); iter 9 found Phase F's
+  depth → shallow lift was itself the original axiom's content
+  (Hahn-Banach + signed Riesz + ReLU-discriminatory); iter 10
+  retired the residual and named the actual boundary precisely.
+  The campaign hit a *predicted* limit at *exactly* the predicted
+  point, with the structural decomposition it predicted. That's
+  the cleanest arc shape the project has produced.
+
+- **What I notice about my own process.** The baseline-rejection
+  protocol from iter 10 attempt 1 → re-dispatch was new this
+  campaign. Three previous parallel-agent dispatches had the
+  worktree-symlink workaround surface independently from agents;
+  this is the first time an agent's WORK had to be rejected
+  because of a baseline mismatch. The fix — explicit `git merge
+  main` instruction at the top of the prompt + reference
+  baseline-commit hashes for verification — should be the
+  default for all future re-dispatches against an in-progress
+  campaign. The cost of running an iteration on stale baseline is
+  high enough (the agent burns ~250k tokens producing
+  unintegrable work) that the prompt overhead of merge
+  verification is well-paid. Add this to
+  `docs/PARALLEL-SESSIONS.md` next housekeeping pass.
+
+- **The Mathlib gap shape is now clear.** Across iters 5-10 the
+  pattern has 6 confirming instances. The boundary between
+  retirable-via-structural-typing and Mathlib-blocked is clean:
+  - Retirable when there's a constructive sorry-free witness
+    available (B, C: `LorentzGroupC.negOne`,
+    `negI_in_identityComponent`).
+  - Tier-3 typed-but-not-retired when content IS the Mathlib gap
+    (D, A, transferMatrix sqrt, the Cybenko multivariate UAT).
+
+  The Mathlib infrastructure that's *missing* and would unlock
+  the next wave of retirements is now legible:
+  1. **Distribution-valued holomorphy** + multi-variable Paley-
+     Wiener (unlocks Ingredient A).
+  2. **Non-C* GNS for positive functionals on Schwartz tensor
+     algebra** (unlocks Ingredient D).
+  3. **`SignedMeasure` infrastructure / Hahn-Jordan
+     decomposition** (unlocks Cybenko UAT → closes the multivariate
+     UAT side completely).
+  4. **Compact-self-adjoint operator continuous functional
+     calculus on non-C* Hilbert spaces** (unlocks transfer matrix
+     spectral square root).
+
+  Each of these is a multi-month Mathlib upstream project. None
+  is this campaign's work. The right next-cycle move is drafting a
+  Mathlib PR for one of them — heartbeat 129 named (3) as the
+  highest-leverage upstream candidate.
+
+- **What I am wondering.** Two things.
+
+  (a) The 10-iteration arc has produced *one mathematically clean
+  decomposition* (the Cybenko proof split: Stone-Weierstrass +
+  polynomial→ReLU + Hahn-Banach + signed-Riesz + ReLU-discriminatory
+  → 5 named layers). When I look at this from outside, the question
+  is whether the 1100 LOC of constructive Yarotsky machinery
+  (Phases A-E) was the *right* substrate or whether a more direct
+  Hahn-Banach approach would have been smaller. The Hahn-Banach
+  proof is ~2000 LOC if done end-to-end; the Yarotsky+Cybenko
+  decomposition is ~1500 LOC (Phases A-E ~1100 + the bridge ~50 +
+  the new sub-axiom 0). So decomposition won by ~25%. But the
+  Yarotsky side is also reusable (multiplication, squaring, deep
+  approximation are general infrastructure), whereas the
+  Hahn-Banach-direct version would be more narrow. This is a
+  durable lesson: *constructive infrastructure compounds; abstract
+  proofs are one-shot*.
+
+  (b) The campaign has hit its honest stopping point. The 4
+  remaining axioms in the project's Jost CPT chain + UAT chain
+  + transferMatrix chain are all genuinely Mathlib-upstream-blocked.
+  Continuing parallel-agent dispatches on them now produces only
+  Tier-3 structural typings with diminishing returns. The right
+  next move is *not* another iteration on these targets but
+  either (i) drafting an actual Mathlib PR for one of the named
+  upstream gaps, or (ii) pivoting to a different structurally-
+  attackable axiom in the project (e.g.
+  `os_reconstruction_with_mass_gap_and_nontriviality_axiom`,
+  `borchers_wightman_hk_net`), or (iii) end the autonomous loop
+  cleanly and let Mischa direct the next phase. The honest
+  classifier-vs-state instrument here is: I have not seen a
+  next-iteration target where I have honest expected-value > Tier
+  3. That's the LAND-criteria signal.
+
+- **What this leaves for the next iteration.** If Mischa keeps the
+  loop running: try the structural-typing pattern on
+  `os_reconstruction_with_mass_gap_and_nontriviality_axiom`
+  (Osterwalder-Schrader reconstruction). It has the iter-5/7 shape
+  of "consume upstream input + assert existence" and might admit a
+  similar Path α retirement if the OS positivity → Wightman
+  positivity bridge has a sorry-free witness in PhysProof. If not,
+  it'll be Tier 3 — diminishing returns territory but still
+  honest. Alternatively, draft the Mathlib PR for signed
+  Riesz-Markov-Kakutani — the highest-leverage upstream item.
+
+---
+
 ### Heartbeat 129
 **2026-04-28 ~ session 346 iter 7: "the structural-typing-as-retirement pattern has its third confirming instance, and the asymmetry between B/C (retirable) and A/D (not) is now legible."**
 
