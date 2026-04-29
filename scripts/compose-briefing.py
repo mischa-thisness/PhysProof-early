@@ -575,6 +575,62 @@ def s_mathlib_blockers() -> str:
     return run_helper("mathlib-blocker-inventory.py")
 
 
+def s_statement_findings() -> str:
+    """Render a dedicated section listing sorrys whose most recent failed
+    attempt's reason starts with `STATEMENT`, `ARCHITECTURE-BLOCKED`, or
+    `VACUOUS` — meaning the theorem statement is malformed (false
+    hypothesis, vacuous existential, opaque-type wrapper, etc.) rather
+    than the proof effort insufficient.
+
+    Section added s348 iter 6 to close heartbeat 136's architectural
+    gap: 'the regime classifier doesn't distinguish tractable proof
+    from open sorry awaiting reformulation'.
+    """
+    sys.path.insert(0, str(PROJECT_DIR / "scripts"))
+    try:
+        from _sorry_classify import is_statement_finding as _is_sf  # noqa: PLC0415
+    except Exception:
+        return ""
+    db_path = PROJECT_DIR / ".sorry-db"
+    if not db_path.exists():
+        return ""
+    try:
+        db = json.loads(db_path.read_text(encoding="utf-8", errors="replace"))
+    except Exception:
+        return ""
+    findings = [s for s in db.get("sorrys", []) if s.get("status") != "done" and _is_sf(s)]
+    if not findings:
+        return ""
+    lines = [
+        "**Statement-level findings** — these need REFORMULATION (PR-grade work),",
+        "not autonomous-loop proof effort. The most recent failed attempt's reason",
+        "indicates the theorem statement itself is malformed (e.g. false hypothesis,",
+        "vacuous existential, opaque-type wrapper). RED/KEEP-TRYING is misapplied;",
+        "edit the statement to bind/strengthen the open variable, then re-attempt.",
+        "",
+        "| Target | File | Recent reason (≤80 chars) |",
+        "|--------|------|---------------------------|",
+    ]
+    for s in findings:
+        name = s.get("name", "?")
+        file_line = f"{s.get('file','?')}:{s.get('line','?')}"
+        # Pull the most recent fail reason, truncated.
+        history = s.get("attempt_history") or []
+        reason = ""
+        for entry in reversed(history):
+            if isinstance(entry, dict) and str(entry.get("result", "")).strip().lower() == "fail":
+                reason = str(entry.get("reason", "") or "").strip()
+                break
+        if len(reason) > 80:
+            reason = reason[:77] + "..."
+        lines.append(f"| `{name}` | `{file_line}` | {reason or '-'} |")
+    lines.append("")
+    lines.append(f"*{len(findings)} statement-level finding(s).* "
+                 "See `_sorry_classify.STATEMENT_FINDING_PREFIXES` and "
+                 "`docs/EFFORT-PROTOCOL.md` for the routing rule.")
+    return "\n".join(lines)
+
+
 def s_permanent_admissions() -> str:
     """Render a dedicated section listing permanent-by-design sorrys.
 
@@ -1386,6 +1442,12 @@ def compose() -> str:
     awareness_blocks.append(("Integrity check (23 dimensions)", s_integrity()))
     awareness_blocks.append(("Mathlib blocker inventory (shared across open sorrys)", s_mathlib_blockers()))
     awareness_blocks.append(("Permanent admissions (DO NOT DISCHARGE)", s_permanent_admissions()))
+    # Statement-level findings (s348 iter 6): sorrys whose latest failed
+    # attempt's reason indicates the theorem STATEMENT is malformed, not
+    # the proof effort insufficient. Surfaced when the section has content.
+    sf_block = s_statement_findings()
+    if sf_block:
+        awareness_blocks.append(("Statement-level findings (need reformulation, not proof effort)", sf_block))
     # Phase 1.2 (session 311): directive-drift audit. Reports adherence
     # to DIRECTIVES.md Active section over last 10 sessions. Drift signals
     # only in brief mode — full report in .directive-audit.json.
