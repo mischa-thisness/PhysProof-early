@@ -1,10 +1,9 @@
 {
-  "generated": "2026-04-29T08:20:40.442168",
-  "total_triaged": 8,
+  "generated": "2026-04-29T11:19:22.511532",
+  "total_triaged": 7,
   "verdicts": {
     "SUSPICIOUS": 1,
-    "UNKNOWN": 6,
-    "LIKELY_TRUE": 1
+    "UNKNOWN": 6
   },
   "results": [
     {
@@ -13,7 +12,7 @@
       "line": 823,
       "status": "open",
       "difficulty": "hard",
-      "attempts": 0,
+      "attempts": 1,
       "verdict": "SUSPICIOUS",
       "findings": [
         {
@@ -34,7 +33,7 @@
       "line": 1896,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 0,
+      "attempts": 1,
       "verdict": "UNKNOWN",
       "findings": [],
       "good_patterns": [],
@@ -46,7 +45,7 @@
       "line": 322,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 0,
+      "attempts": 1,
       "verdict": "UNKNOWN",
       "findings": [],
       "good_patterns": [],
@@ -58,7 +57,7 @@
       "line": 223,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 0,
+      "attempts": 1,
       "verdict": "UNKNOWN",
       "findings": [],
       "good_patterns": [],
@@ -99,21 +98,6 @@
       "findings": [],
       "good_patterns": [],
       "blocks_count": 0
-    },
-    {
-      "name": "GaussianCharFunctionHolds.placeholder_unconditional",
-      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 287,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "LIKELY_TRUE",
-      "findings": [],
-      "good_patterns": [
-        "has measurability condition",
-        "has completeness condition"
-      ],
-      "blocks_count": 2
     }
   ]
 }

@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-29T08:21:00-06:00 -->
+<!-- Last updated: 2026-04-29T11:19:42-06:00 -->
 
 ## Current Project State
 
@@ -656,10 +656,10 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 8
-- Done: 777 (genuine proofs)
+- Open: 7
+- Done: 778 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 5
+- Ready: 4
 - Blocked: 0
 - Stuck: 3
 
@@ -678,14 +678,15 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       345 sessions
+       346 sessions
 
 ### Next Priority
-1. **Migrate the two NeuralGapDetection.lean call sites** to use
-   `spectralGapMatrix_continuous_split` from Stream B, discharging
-   `h_eig_n_minus_1` via Stream A's `hermitian_largest_eigenvalue_continuous`
-   (for the largest case in `n = 2`) and s344's smallest-eigenvalue
-   continuity (for the n-1 case generally). This shrinks the live
-   `hermitian_eigenvalues₀_continuous` dependency to the mid-index
-   slice only. Estimated TRIVIAL ~30 LOC.
-2. **Begin Phase 1 of the Stream C plan**: prov
+1. **Draft a Mathlib PR for signed Riesz-Markov-Kakutani.** Highest-
+   leverage upstream item.
+2. **Address 5 new `@[nolint]` suppressions** flagged by `make end`
+   (iters 17-20 added `vacuousDecl` and `synTaut` markers).
+3. **Mathlib-watch** for the 8 named upstream gaps; mechanical
+   retirements when they land.
+4. **Honest companion proofs** for the new sorry'd `_unconditional`
+   companions as PhysProof's Mathlib-side infrastructure grows.
+5. **Don't dispatch more structural-typing iterati

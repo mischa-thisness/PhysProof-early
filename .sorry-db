@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-29T08:20:39.850123",
+  "generated": "2026-04-29T11:19:21.922514",
   "stats": {
-    "total": 8,
-    "total_sorry_tokens": 8,
-    "done": 777,
+    "total": 7,
+    "total_sorry_tokens": 7,
+    "done": 778,
     "vacuous": 1,
-    "ready": 5,
+    "ready": 4,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 1,
-        "done": 159,
-        "open_tokens": 1,
-        "done_tokens": 159
+        "open": 0,
+        "done": 160,
+        "open_tokens": 0,
+        "done_tokens": 160
       },
       "2": {
         "open": 0,
@@ -2991,9 +2991,9 @@
       "blocks": [
         "spin_network"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-29T11:08:14.490153",
+      "last_attempt_notes": "[fail] verification:opaque-type-blocker: ARCHITECTURE-BLOCKED: target asks for Nonempty (ClebschGordanEquivariantIso j1 j2) where ClebschGordanEquivariantIso is declared as 'opaque ... : Type' (no body). Cannot inhabit an opaque type without providing its definition or an axiom witness. Honest discharge requires SU(2)-rep infrastructure (Wigner D-matrices, Clebsch-Gordan coefficient construction, Schur orthogonality) currently absent from Mathlib v4.30. Reference: Hall, Lie Groups Thm 4.18; estimated ~500-1000 LOC if implemented in PhysProof. Pivot.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3004,6 +3004,15 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 347,
+          "strategy": "verification:opaque-type-blocker",
+          "result": "fail",
+          "reason": "ARCHITECTURE-BLOCKED: target asks for Nonempty (ClebschGordanEquivariantIso j1 j2) where ClebschGordanEquivariantIso is declared as 'opaque ... : Type' (no body). Cannot inhabit an opaque type without providing its definition or an axiom witness. Honest discharge requires SU(2)-rep infrastructure (Wigner D-matrices, Clebsch-Gordan coefficient construction, Schur orthogonality) currently absent from Mathlib v4.30. Reference: Hall, Lie Groups Thm 4.18; estimated ~500-1000 LOC if implemented in PhysProof. Pivot.",
+          "timestamp": "2026-04-29T11:08:14.490153"
+        }
+      ],
       "proof_kind": "open"
     },
     {
@@ -3344,13 +3353,13 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 287,
+      "line": 439,
       "name": "theorem GaussianCharFunctionHolds.placeholder_unconditional",
       "kind": "theorem",
       "decl_name": "GaussianCharFunctionHolds.placeholder_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -3360,9 +3369,9 @@
         "digital_physics",
         "refl_pos"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 8,
+      "last_attempt": "2026-04-29T11:03:49.745666",
+      "last_attempt_notes": "[success] direct:full-decomposition-closure: CLOSED iter 4 of session 347 (after 4 prior attempts). Full proof: classical + stdOrthonormalBasis \u211d H + covarianceMatrix b cov for matrix S + covarianceMatrix_posSemidef + gaussianMeasureOnH b m S as witness + IsProbabilityMeasure instance + integral_map (b.repr.symm continuous so AEMeasurable) + LinearIsometryEquiv.inner_map_eq_flip to convert \u27e8b.repr.symm y, \u03be\u27e9_H to \u27e8y, b.repr \u03be\u27e9_E + recognise integral as charFun (multiGauss m S) (b.repr \u03be) + charFun_multivariateGaussian hS_psd + LinearIsometryEquiv.inner_map_map for \u27e8b.repr \u03be, m\u27e9 = \u27e8\u03be, mean\u27e9 + covarianceMatrix_quadratic_eq + b.sum_repr \u03be for matrix-quadratic = operator-quadratic. ~80 LOC closure. Build clean.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3373,7 +3382,65 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "attempt_history": [
+        {
+          "session": 347,
+          "strategy": "mathlib-lookup:multivariateGaussian",
+          "result": "partial",
+          "reason": "Mathlib has multivariateGaussian + isGaussian_multivariateGaussian + charFun_multivariateGaussian (PosSemidef hypothesis) at Mathlib.Probability.Distributions.Gaussian.Multivariate. Bridge needed: H finite-dim Hilbert \u2243L EuclideanSpace \u211d (Fin (finrank \u211d H)) via OrthonormalBasis.repr; mean/covariance translation; PSD from inner-product positivity + self-adjoint; pushforward via map; charFun naturality. Estimated 200-400 LOC.",
+          "timestamp": "2026-04-29T10:36:04.208736"
+        },
+        {
+          "session": 347,
+          "strategy": "POSTMORTEM",
+          "result": "fail",
+          "reason": "TRIED: Mathlib lookup. ERRORED: not yet, no proof attempt this iteration (scope mismatch). WOULD UNBLOCK: 7-step structural decomposition: (A) OrthonormalBasis (Fin (finrank \u211d H)) \u211d H via FiniteDimensional.finOrthonormalBasis; (B) m := b.repr mean : EuclideanSpace \u211d (Fin n); (C) S : Matrix (Fin n) (Fin n) \u211d as S i j = \u27eab i, covariance (b j)\u27eb; PSD via _hpos+_hsym (named lemma 'covariance_op_to_matrix_PSD'); (D) \u03bc_eu := multivariateGaussian m S; (E) \u03bc_H := \u03bc_eu.map b.repr.symm; (F) IsProbabilityMeasure \u03bc_H from IsGaussian.toIsProbabilityMeasure + Measure.map_id (since b.repr.symm is measurable); (G) charFun naturality: charFun (\u03bc.map L) \u03be = charFun \u03bc (L.adjoint \u03be) for isometry L, combine with charFun_multivariateGaussian + inner-product preservation. NEXT SESSION SHOULD TRY FIRST: write step A as a named def 'finOrthonormalBasisOfFin'; write step C as a separate lemma 'matrixOfPSDCovariance' returning S + PosSemidef proof; commit each step atomically.",
+          "timestamp": "2026-04-29T10:36:44.702503"
+        },
+        {
+          "session": 347,
+          "strategy": "probe:stdOrthonormalBasis-availability",
+          "result": "success",
+          "reason": "PROBE: stdOrthonormalBasis \ud835\udd5c E : OrthonormalBasis (Fin (finrank \ud835\udd5c E)) \ud835\udd5c E exists in Mathlib.Analysis.InnerProductSpace.PiL2 line 1063 for any finite-dim inner product space \u2014 irreducible_def, indexed by Fin (finrank). Step A of decomposition is one line. Verified \u2713.",
+          "timestamp": "2026-04-29T10:38:13.336310"
+        },
+        {
+          "session": 347,
+          "strategy": "probe:posSemidef-characterization",
+          "result": "success",
+          "reason": "PROBE: Matrix.PosSemidef = IsHermitian + \u2200 x, 0 \u2264 star x \u2b1d\u1d65 M *\u1d65 x (Mathlib LinearAlgebra/Matrix/PosDef.lean:296 posSemidef_iff_dotProduct_mulVec). Translation from operator-PSD on H to matrix-PSD on Fin (finrank): show S i j = \u27eab i, covariance (b j)\u27eb is hermitian (from _hsym) and PSD via x \u21a6 \u2211 x i \u2022 b i \u2208 H expansion. Verified \u2713 \u2014 bridge is mechanical.",
+          "timestamp": "2026-04-29T10:38:17.338511"
+        },
+        {
+          "session": 347,
+          "strategy": "decomposition:7-step-sub-lemma-plan",
+          "result": "partial",
+          "reason": "DECOMPOSITION PLAN finalized for next-iter pickup: (1) covarianceMatrix b cov : Matrix (Fin n) (Fin n) \u211d; (2) covarianceMatrix_isHermitian + covarianceMatrix_posSemidef (named sub-lemmas, ~30 LOC each); (3) gaussianMeasureOnH := (multivariateGaussian m S).map b.repr.symm; (4) IsProbabilityMeasure_gaussianMeasureOnH; (5) charFun_gaussianMeasureOnH (the punchline ~80 LOC, charFun naturality + inner-product preservation). Each step compiles independently; integration is one line. Total ~250 LOC at honest count, distributed across 5 commits.",
+          "timestamp": "2026-04-29T10:38:22.757715"
+        },
+        {
+          "session": 347,
+          "strategy": "probe:counterexample-on-non-PSD",
+          "result": "success",
+          "reason": "PROBE: Without _hpos, statement is false. Take H=\u211d, mean=0, covariance = -1 (negative). Then RHS = exp(0 - (-x\u00b2)/2) = exp(x\u00b2/2) which grows unboundedly. By Riemann-Lebesgue, charFun \u03bc \u03be \u2264 1 for any probability measure \u03bc. So no probability measure has charFun = exp(x\u00b2/2). Hypothesis _hpos is NECESSARY (not vacuous), confirming the statement is honest. Counterexample-witnessed necessity of the hypothesis.",
+          "timestamp": "2026-04-29T10:38:50.607615"
+        },
+        {
+          "session": 347,
+          "strategy": "direct:type-skeleton",
+          "result": "fail",
+          "reason": "DIRECT ATTEMPT (type-only skeleton): goal is \u2203 measure : Measure H, IsProbabilityMeasure measure \u2227 GaussianCharFunctionHolds mean covariance measure. Skeleton: refine \u27e8(multivariateGaussian (stdOrthonormalBasis \u211d H).repr mean S).map (stdOrthonormalBasis \u211d H).repr.symm.toContinuousLinearMap, ?_, ?_\u27e9 where S = covarianceMatrix. Did not commit \u2014 requires defining covarianceMatrix b cov = of (fun i j => \u27eab i, covariance (b j)\u27eb) plus 5 sub-lemmas. Type alignment confirmed via Mathlib search; full closure deferred to next iteration with the 5-step decomposition plan in attempt #5.",
+          "timestamp": "2026-04-29T10:38:55.864310"
+        },
+        {
+          "session": 347,
+          "strategy": "direct:full-decomposition-closure",
+          "result": "success",
+          "reason": "CLOSED iter 4 of session 347 (after 4 prior attempts). Full proof: classical + stdOrthonormalBasis \u211d H + covarianceMatrix b cov for matrix S + covarianceMatrix_posSemidef + gaussianMeasureOnH b m S as witness + IsProbabilityMeasure instance + integral_map (b.repr.symm continuous so AEMeasurable) + LinearIsometryEquiv.inner_map_eq_flip to convert \u27e8b.repr.symm y, \u03be\u27e9_H to \u27e8y, b.repr \u03be\u27e9_E + recognise integral as charFun (multiGauss m S) (b.repr \u03be) + charFun_multivariateGaussian hS_psd + LinearIsometryEquiv.inner_map_map for \u27e8b.repr \u03be, m\u27e9 = \u27e8\u03be, mean\u27e9 + covarianceMatrix_quadratic_eq + b.sum_repr \u03be for matrix-quadratic = operator-quadratic. ~80 LOC closure. Build clean.",
+          "timestamp": "2026-04-29T11:03:49.745666"
+        }
+      ],
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -3395,7 +3462,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681165",
       "last_attempt_notes": "",
-      "line": 340,
+      "line": 544,
       "missing_typeclasses": [],
       "name": "structure GaussianMeasure",
       "reference": "[Bogachev, Gaussian Measures, Ch. 2](https://bookstore.ams.org/surv-62)",
@@ -3438,7 +3505,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 134] [success] (4 lines). ENNReal.ofReal composed with Real.exp composed with measurable inner product. Added SecondCountableTopology hypothesis.",
-      "line": 477,
+      "line": 681,
       "missing_typeclasses": [],
       "name": "theorem cameronMartinDensity_measurable",
       "reference": "Standard measurability argument",
@@ -3471,7 +3538,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T10:54:16.214565",
       "last_attempt_notes": "proved session 151: mgf field + mean correction + factored density (30 lines)",
-      "line": 496,
+      "line": 700,
       "missing_typeclasses": [],
       "name": "theorem cameronMartinDensity_integral_one",
       "reference": "Bogachev, Gaussian Measures, Thm 2.4.1",
@@ -3486,7 +3553,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 595,
+      "line": 799,
       "name": "theorem cameron_martin_withDensity",
       "kind": "theorem",
       "decl_name": "cameron_martin_withDensity",
@@ -3537,7 +3604,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.060529",
       "last_attempt_notes": "",
-      "line": 622,
+      "line": 826,
       "missing_typeclasses": [],
       "name": "theorem cameron_martin",
       "reference": "[Bogachev, Gaussian Measures, Thm 2.6.1](https://bookstore.ams.org/surv-62)",
@@ -8774,9 +8841,9 @@
       "blocks": [
         "born_rule_from_bits"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-29T10:34:18.737535",
+      "last_attempt_notes": "[fail] verification:counterexample-search: STATEMENT FALSE under current hypothesis. Hypothesis \u2203 _f : programs \u2192 S, True is satisfied by any function (no injectivity, no length-preservation). Counterexample: programs={0,1} \u2282 \u2115, length\u22610, \u03b1=Bool, S={[true],[false]}, _f=0\u21a6[true],1\u21a6[false]. Hypothesis holds, conclusion fails (1+1=2 > 1). To close honestly the hypothesis needs to be strengthened: programs \u2243 S with length-preserving equivalence.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -8787,6 +8854,15 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 347,
+          "strategy": "verification:counterexample-search",
+          "result": "fail",
+          "reason": "STATEMENT FALSE under current hypothesis. Hypothesis \u2203 _f : programs \u2192 S, True is satisfied by any function (no injectivity, no length-preservation). Counterexample: programs={0,1} \u2282 \u2115, length\u22610, \u03b1=Bool, S={[true],[false]}, _f=0\u21a6[true],1\u21a6[false]. Hypothesis holds, conclusion fails (1+1=2 > 1). To close honestly the hypothesis needs to be strengthened: programs \u2243 S with length-preserving equivalence.",
+          "timestamp": "2026-04-29T10:34:18.737535"
+        }
+      ],
       "proof_kind": "open"
     },
     {
@@ -10017,9 +10093,9 @@
       "blocks": [
         "prediction_equiv"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-29T11:07:12.090270",
+      "last_attempt_notes": "[fail] verification:vacuous-statement-check: STATEMENT VACUOUS as written. The conclusion is \u2203 (lam : \u211d), lam = (some specific inf-sup expression). This is trivially provable by \u27e8expression, rfl\u27e9 \u2014 for any expression of type \u211d, there exists a real equal to it. The intended content (per docstring: 'k-th eigenvalue equals inf-sup') is missing \u2014 the statement should bind 'lam' to the k-th eigenvalue spectrum value (e.g., from LinearMap.IsSymmetric.eigenvectorBasis), not be an unconstrained existential. Per CLAUDE.md anti-fraud rule 'NEVER replace sorry with trivial on a vacuous statement', should not close. Statement needs reformulation: replace \u2203 lam, lam = X with a genuine claim like 'the k-th eigenvalue (via eigenvectorBasis sort) equals X'.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10030,6 +10106,15 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 347,
+          "strategy": "verification:vacuous-statement-check",
+          "result": "fail",
+          "reason": "STATEMENT VACUOUS as written. The conclusion is \u2203 (lam : \u211d), lam = (some specific inf-sup expression). This is trivially provable by \u27e8expression, rfl\u27e9 \u2014 for any expression of type \u211d, there exists a real equal to it. The intended content (per docstring: 'k-th eigenvalue equals inf-sup') is missing \u2014 the statement should bind 'lam' to the k-th eigenvalue spectrum value (e.g., from LinearMap.IsSymmetric.eigenvectorBasis), not be an unconstrained existential. Per CLAUDE.md anti-fraud rule 'NEVER replace sorry with trivial on a vacuous statement', should not close. Statement needs reformulation: replace \u2203 lam, lam = X with a genuine claim like 'the k-th eigenvalue (via eigenvectorBasis sort) equals X'.",
+          "timestamp": "2026-04-29T11:07:12.090270"
+        }
+      ],
       "proof_kind": "open"
     },
     {
@@ -10088,9 +10173,9 @@
         "neural_gap_detection",
         "prediction_equiv"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-04-29T11:12:11.302755",
+      "last_attempt_notes": "[partial] decomposition:next-partial-retirement-plan: PLAN: relu_squaring_of_yarotsky_k2 is the next natural partial retirement following _k0, _k1. Construction (~80-120 LOC): 4 hidden ReLU units with W\u2081 = [[1],[-1],[1],[-1]], b\u2081 = [0, 0, -M/2, -M/2], W\u2082 = [M/2, M/2, M, M], b\u2082 = 0. Output reduces to M/2\u00b7|x| + M\u00b7relu(|x| - M/2) = M\u00b2\u00b7g(|x|/M) where g(y) = y/2 on [0, 1/2] and 3y/2 - 1/2 on [1/2, 1]. Error |g(y) - y\u00b2| \u2264 1/16 on [0, 1] (max at y = 1/4 and y = 3/4, both give 1/16). Multiply by M\u00b2 to get the M\u00b2/16 = 2^(-4) M\u00b2 bound. Deferred to next iteration; analogous proof to _k1 but with 4 hidden units and 2-piece case split.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10101,11 +10186,20 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 347,
+          "strategy": "decomposition:next-partial-retirement-plan",
+          "result": "partial",
+          "reason": "PLAN: relu_squaring_of_yarotsky_k2 is the next natural partial retirement following _k0, _k1. Construction (~80-120 LOC): 4 hidden ReLU units with W\u2081 = [[1],[-1],[1],[-1]], b\u2081 = [0, 0, -M/2, -M/2], W\u2082 = [M/2, M/2, M, M], b\u2082 = 0. Output reduces to M/2\u00b7|x| + M\u00b7relu(|x| - M/2) = M\u00b2\u00b7g(|x|/M) where g(y) = y/2 on [0, 1/2] and 3y/2 - 1/2 on [1/2, 1]. Error |g(y) - y\u00b2| \u2264 1/16 on [0, 1] (max at y = 1/4 and y = 3/4, both give 1/16). Multiply by M\u00b2 to get the M\u00b2/16 = 2^(-4) M\u00b2 bound. Deferred to next iteration; analogous proof to _k1 but with 4 hidden units and 2-piece case split.",
+          "timestamp": "2026-04-29T11:12:11.302755"
+        }
+      ],
       "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2953,
+      "line": 3074,
       "name": "theorem universal_approximation_certified_unconditional",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified_unconditional",
@@ -10196,7 +10290,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 8 lines. approx_bound is component-wise, abs_le.mp extracts gap_fn \u2265 network - \u03b5 > 2\u03b5 - \u03b5 > 0.",
-      "line": 3165,
+      "line": 3286,
       "missing_typeclasses": [],
       "name": "theorem neural_certified_gap_detection",
       "reference": "",
@@ -10242,7 +10336,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 5 lines. Zero network trivially approximates zero placeholder target function.",
-      "line": 3201,
+      "line": 3322,
       "missing_typeclasses": [],
       "name": "theorem neural_extends_bf_gap_detector",
       "reference": "Hornik, Neural Networks 4 (1991) 251-257",
@@ -33426,8 +33520,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
@@ -43837,6 +43931,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 20
+    "vacuous_count": 0
   }
 }
