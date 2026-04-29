@@ -156,6 +156,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-04-29-001",
+      "created_at": "2026-04-29T18:11:01Z",
+      "expires_at": "2026-05-29T18:11:01Z",
+      "session": 350,
+      "level": 2,
+      "title": "Address critical drift detected by meta-review 2026-04-29",
+      "rationale": "Meta-review flagged critical drift. FAIL: silent findings non-zero: 1 (must be 0 per session-273 invariant); per-session avg over 20: manual=5.2/15 \u00b7 thinking=0.0/10 \u00b7 svg=1.6/3; 18 vocabulary-ban violations \u2014 add concrete referents. WARN: level-3 action markers detected: Mathlib version change \u2014 verify approval; 4 non-standard stop reasons: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 3, 'regime_land': 6}. See META/review-2026-04-29.md for full detail. Auto-drafted by meta-review.py.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

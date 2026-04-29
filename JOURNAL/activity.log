@@ -3982,3 +3982,480 @@
 [11:58:28] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [11:58:30] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [11:58:30] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[11:58:36] pipeline_step | phase_d | end: pushed 3894f0e3 to Forgejo
+[11:58:36] session_end | 349 | Iter 2 of the autonomous loop initiated this morning. Iter 1 (s348). 0 open, 0 done
+[11:58:36] context |  | 222591/1000000
+[11:58:37] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 880,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 25,
+  "ts": "2026-04-29T11:58:37"
+}
+[11:58:45] context |  | 222591/1000000
+[11:58:46] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 890,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 25,
+  "ts": "2026-04-29T11:58:46"
+}
+[11:59:49] context |  | 222591/1000000
+[11:59:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 954,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 26,
+  "ts": "2026-04-29T11:59:50"
+}
+[12:00:38] pipeline_step | complete | session 349 complete: +-778 proofs, 0 done, 148s
+[12:00:38] calibration | loop_iter_3 | [auto] iteration 2 closed: iter 2: doc-freshness refresh (9 numeric drifts closed in CLAUDE.md/README.md/STRATEGY.md), check-doc-freshness now clean across 6 files. 0 new proofs (housekeeping iteration). Open 7 unchanged.
+[12:00:39] pipeline_step | regime | PROOF: 4 attackable sorry(s) available
+[12:00:39] session_start | session_350 | session 350 starting
+[12:00:40] pipeline_step | build | session 350: build clean
+[12:00:41] context |  | 222591/1000000
+[12:00:42] pipeline_step | integrity | session 350: warm start — integrity skipped
+[12:00:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1007,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 27,
+  "ts": "2026-04-29T12:00:43"
+}
+[12:00:49] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[12:00:50] pipeline_step | integrity | session 350: all checks complete (0 failures)
+[12:00:50] briefing | session_350 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[12:00:50] briefing | session_350 | compose start
+[12:00:51] briefing | session_350 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[12:00:51] briefing | session_350 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[12:00:51] briefing | session_350 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[12:00:52] briefing | session_350 | tier: SELF-AUDIT (blind spots · instructions)
+[12:00:53] briefing | session_350 | REFERENCE tier → .session-briefing.reference.md (43KB, lazy)
+[12:00:53] briefing | session_350 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[12:00:53] briefing | session_350 | compose complete · 82KB · 39 sections
+[12:00:53] pipeline_step | briefing | session 350: briefing written (82KB)
+[12:00:56] context |  | 0/1000000
+[12:00:57] context |  | 222591/1000000
+[12:00:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1021,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 28,
+  "ts": "2026-04-29T12:00:57"
+}
+[12:00:58] build | 350 | session start: build clean (32031 lines, 0
+0 sorry)
+[12:01:00] context |  | 222591/1000000
+[12:01:01] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1025,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 28,
+  "ts": "2026-04-29T12:01:01"
+}
+[12:01:13] strategy | session_350 | session 350: briefing ingested; specific strategy events to follow as work begins
+[12:01:13] session_start | session_350 | briefing ingested — session 350 active
+[12:01:14] insight | session_350_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0a0e1a" rx="4"/>
+
+  <!-- Art: circuit -->
+  <path d="M 580,55 L 652,55 L 652,45 L 723,45" fill="none" stroke="#3d5577" stroke-width="0.8" opacity="0.25"/>
+<path d="M 644,25 L 727,25 L 727,35 L 810,35" fill="none" stroke="#3d5577" stroke-width="0.8" opacity="0.25"/>
+<path d="M 594,15 L 687,15 L 687,55 L 780,55" fill="none" stroke="#3d5577" stroke-width="0.8" opacity="0.25"/>
+<path d="M 575,15 L 642,15 L 642,25 L 710,25" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0.25"/>
+<path d="M 488,15 L 583,15 L 583,25 L 679,25" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0.25"/>
+<path d="M 117,55 L 144,55 L 144,45 L 171,45" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0.25"/>
+<path d="M 884,25 L 945,25 L 945,55 L 1005,55" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0.25"/>
+<path d="M 242,55 L 263,55 L 263,25 L 285,25" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0.25"/>
+<path d="M 801,55 L 870,55 L 870,35 L 939,35" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0.25"/>
+<path d="M 639,55 L 691,55 L 691,25 L 743,25" fill="none" stroke="#3d5577" stroke-width="0.8" opacity="0.25"/>
+<path d="M 600,35 L 697,35 L 697,55 L 794,55" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0.25"/>
+<path d="M 149,45 L 227,45 L 227,55 L 305,55" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0.25"/>
+<path d="M 282,45 L 317,45 L 317,35 L 351,35" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0.25"/>
+<path d="M 579,55 L 656,55 L 656,15 L 732,15" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0.25"/>
+<rect x="477" y="22" width="6" height="6" fill="#ffcc44" opacity="0.5" rx="1"/>
+<rect x="606" y="22" width="6" height="6" fill="#ffcc44" opacity="0.5" rx="1"/>
+<rect x="364" y="52" width="6" height="6" fill="#ffcc44" opacity="0.5" rx="1"/>
+<rect x="433" y="52" width="6" height="6" fill="#ffcc44" opacity="0.5" rx="1"/>
+<rect x="656" y="32" width="6" height="6" fill="#ffcc44" opacity="0.5" rx="1"/>
+<rect x="431" y="32" width="6" height="6" fill="#ff5599" opacity="0.5" rx="1"/>
+<rect x="837" y="22" width="6" height="6" fill="#44ddbb" opacity="0.5" rx="1"/>
+<rect x="300" y="11" width="8" height="8" fill="#ff4444" opacity="0.6" rx="1">
+  <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+</rect>
+<rect x="304" y="11" width="8" height="8" fill="#ff4444" opacity="0.6" rx="1">
+  <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+</rect>
+<rect x="568" y="51" width="8" height="8" fill="#ff4444" opacity="0.6" rx="1">
+  <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+</rect>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#44ddbb" font-size="9" font-family="monospace" font-weight="bold">SESSION 350</text>
+  <text x="310" y="14" fill="#ffcc44" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff5599" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0a0e1a" rx="2" stroke="#3d5577" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ffcc44" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#3d5577" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#3d5577" font-size="7" font-family="monospace">compliance: 50/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-29 12:01</text>
+  <text x="700" y="58" fill="#3d5577" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">reality check in progress</text>
+</svg>
+[12:01:15] strategy | session-350 | iter 3 of autonomous loop. Iter 2 closed doc-freshness drift but surfaced 1 L5 placeholder regression (was 0 at s342). Plan: investigate L5 first (small concrete addresses an anomaly), then assess remaining iter-3 budget — general PL-to-2-layer encoding for the headline relu_squaring_of_yarotsky is the leveraged structural play.
+[12:02:04] context |  | 236513/1000000
+[12:02:06] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1090,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 29,
+  "ts": "2026-04-29T12:02:06"
+}
+[12:03:02] lakebuild | Axioms.MathLibDebt | PASS 3s · 5022 lines · 19 warn · 0 sorry
+[12:03:09] context |  | 245508/1000000
+[12:03:10] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1154,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 30,
+  "ts": "2026-04-29T12:03:10"
+}
+[12:04:13] context |  | 252406/1000000
+[12:04:15] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1219,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 31,
+  "ts": "2026-04-29T12:04:15"
+}
+[12:04:56] lakebuild | full | PASS 50s · 32031 lines · 2597 warn · 0 sorry
+[12:05:18] context |  | 252999/1000000
+[12:05:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 23,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 32,
+  "ts": "2026-04-29T12:05:20"
+}
+[12:05:23] discovery | pathVelocity_coords_property | L5 audit anomaly resolved: pathVelocity_coords_property was hard-coded L5 by axiom-stratification.py (line 316) since s346 iter 18 added it. But docstring + git history show it's pure Mathlib-debt — named referent (MFDeriv + SmoothManifoldWithCorners + Kobayashi & Nomizu Vol I). Promoted to L2 by listing in mathlibDebtItems + replacing hard-coded rule with comment. L5 count 1→0, L2 count 28→29. The pattern: classification rules accumulate and need periodic audit.
+[12:06:22] context |  | 257461/1000000
+[12:06:24] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 88,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 33,
+  "ts": "2026-04-29T12:06:24"
+}
+[12:07:27] context |  | 262802/1000000
+[12:07:28] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 152,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 34,
+  "ts": "2026-04-29T12:07:28"
+}
+[12:07:46] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 12s · 20199 lines · 816 warn · 0 sorry
+[12:08:31] context |  | 270516/1000000
+[12:08:34] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 217,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 35,
+  "ts": "2026-04-29T12:08:34"
+}
+[12:08:54] code | reluMLP_apply_1d_1d | added structural helper lemma: reluMLP_apply_1d_1d unfolds the 1D-in/1D-out reluMLP application to its closed-form sum. Used inline in _k1/_k2/_k3 — now lifted public so future _kN partials and the general PL-to-2-layer encoding skip the manual Finset.sum_insert chain (~30 LOC each).
+[12:09:36] context |  | 272462/1000000
+[12:09:38] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 281,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "session_elapsed_min": 36,
+  "ts": "2026-04-29T12:09:38"
+}
+[12:10:41] context |  | 279813/1000000
+[12:10:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 346,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 37,
+  "ts": "2026-04-29T12:10:43"
+}
+[12:10:58] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[12:10:59] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[12:11:00] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[12:11:01] insight | meta_review_drift | meta-review detected 1 drift finding(s) — see /tmp/meta-review-close.log
