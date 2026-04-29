@@ -192,12 +192,63 @@ Iter 4 totals: +14 new sorry-free declarations (~225 LOC), all depending
 ONLY on `[propext, Classical.choice, Quot.sound]`. Build 8294/8294 jobs
 clean.
 
-Open (only one named referent remains for Phase C):
-- `Yarotsky.yarotskyApprox_as_relu_mlp` — explicit MLP encoding of `f_m`
-  with `O(m)` hidden units (gap #3, deferred per scope discipline).
-- `relu_squaring_of_yarotsky` — full headline statement; `k ≥ 1` cases
-  reduce to `yarotskyApprox_as_relu_mlp` plus the now-complete error and
-  scaling theorems.
+**Landed in iter 5 (zero `sorryAx` per `#print axioms`, +13 declarations,
+session 346):**
+
+Phase C gap #3 closed. Iter 5 delivers the explicit ReLU MLP encoding of
+`yarotskyApprox m` and the deep-architecture form of the headline
+`relu_squaring_of_yarotsky`.
+
+**Tooth as a 2-layer ReLU MLP:**
+- `Yarotsky.toothW₁`, `toothB₁`, `toothW₂`, `toothB₂` — the explicit
+  `(3 × 1)` and `(1 × 3)` weight/bias arrays encoding
+  `tooth(x) = 2·relu(x) − 4·relu(x − 1/2) + 2·relu(x − 1)`.
+- `Yarotsky.tooth_eq_reluMLP` — `tooth x = reluMLP toothW₁ ... (fun _ ↦ x) 0`.
+
+**Iterated tooth as a depth-`s` deep ReLU computation:**
+- `Yarotsky.toothLayerStep` — single tooth-layer applied to a scalar.
+- `Yarotsky.toothLayerStep_eq_tooth` — explicit MLP equals `tooth`.
+- `Yarotsky.iteratedToothLayer s` — `s`-fold iteration of the tooth layer.
+- `Yarotsky.iteratedToothLayer_eq_toothIter` — equals `toothIter s`.
+
+**Deep Yarotsky MLP (gap #3 closure):**
+- `Yarotsky.yarotskyDeepMLP m` — the explicit deep MLP computing
+  `yarotskyApprox m`: `m` hidden layers (3 ReLU units each) + 1-output
+  affine head. Total: `O(m)` ReLU units.
+- `Yarotsky.yarotskyDeepMLP_eq_yarotskyApprox` — the deep MLP equals
+  `yarotskyApprox m` exactly.
+
+**2-layer pos-neg helpers:**
+- `relu_add_relu_neg` — `|t| = relu(t) + relu(-t)`. Companion to
+  `relu_sub_relu_neg`.
+
+**Headline partial retirements:**
+- `relu_squaring_of_yarotsky_k1` — for `k = 1`, the 2-layer ReLU MLP
+  `f(x) = M·|x|` (4 hidden units: `relu(±x)` with weight `M`) achieves
+  the bound `M²/4` exactly via AM-GM (`|x|·(M − |x|) ≤ M²/4`).
+- `relu_squaring_of_yarotsky_deep` — the **deep-MLP form of the headline**:
+  for any `M > 0` and `k : ℕ`, `|M² · yarotskyDeepMLP k (|x|/M) − x²|
+  ≤ 2^{−2k}·M²` for `|x| ≤ M`. This is Yarotsky's Proposition 2 in its
+  natural deep-architecture form.
+
+Iter 5 totals: +13 new sorry-free declarations (~280 LOC), all depending
+ONLY on `[propext, Classical.choice, Quot.sound]`. Build 8294/8294 jobs
+clean.
+
+Open (one named referent remains for Phase C):
+- `relu_squaring_of_yarotsky` — the **2-layer (single-hidden-layer)**
+  variant of the headline. The deep architecture has been delivered
+  (`relu_squaring_of_yarotsky_deep`); collapsing the depth-`k` Yarotsky
+  network into a 2-layer MLP requires the **width-blowup** PL-to-2-layer
+  encoding (any 1D continuous PL function with `n` breakpoints is exactly
+  representable as a 2-layer ReLU MLP with `O(n)` hidden units). For the
+  Yarotsky depth-`k` approximant this gives a 2-layer MLP with `O(2^k)`
+  hidden units. The 2-layer form is *strictly less efficient* than the
+  deep form (exponentially wider for the same precision), but is what the
+  original headline statement requires. **Per the iter-5 plan**, this is
+  deferred — the deep form is the mathematically natural Yarotsky 2017
+  statement, and the 2-layer form would require explicit knot/slope
+  bookkeeping for the PL representation theorem.
 
 **Mathematical insight from iter 4.** The PL-interpolant identity (gap #2,
 `yarotskyApprox_eq_PL_interpolant`) is *not load-bearing* for the error
@@ -206,6 +257,16 @@ The iter-3 NOTE explicitly listed this as one of the two strategy
 alternatives ("direct algebraic invariant induction"). We took that
 path, which sidesteps formalizing the PL interpolant entirely. This is
 a Lean-engineering improvement over Yarotsky's original PL-based proof.
+
+**Architectural insight from iter 5.** The original headline statement
+`relu_squaring_of_yarotsky` was written before the depth-vs-width tradeoff
+was understood. Yarotsky's 2017 construction is fundamentally **deep**:
+`O(k)` ReLU units, `O(k)` depth, error `2^{−2k}·M²`. The 2-layer (depth-2)
+encoding requires `O(2^k)` hidden units for the same error — exponentially
+worse, but the same approximation power. Iter 5 prioritizes the natural
+deep form; the 2-layer width-blowup is an additional engineering step
+deferred to a future iteration. The deep form is **mathematically primary
+and constructively explicit**.
 
 ### Phase D: Product reduction (~150 lines)
 

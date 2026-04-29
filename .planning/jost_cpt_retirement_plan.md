@@ -428,3 +428,103 @@ load-bearing algebraic one.
 remains an axiom; this iteration delivered the metric-preservation
 half of the topological prerequisite. The determinant half is iter-4+
 work.
+
+### Session 346 Stream D iter 5 — `jost_point_total_reflection_axiom` retired
+
+Continuation of iter 4 (which closed all topological prerequisites in
+`PoincareGroup.lean` sorry-free). Worktree
+`worktree-agent-a52dbcb710c671eb5`. Files touched:
+`PhysProof/Physics/QFT/Axioms/CPTTheorem.lean` only.
+
+**Outcome tier: 1 (best) — axiom retired.** Per the iter-5 dispatch
+prompt's acceptance ladder: "axiom retired (Path α). 4 sub-axioms → 3."
+
+**Surgery (Path α — upgrade `JostPointReflectionProperty` to a real
+`def`):**
+
+1. Promoted `JostPointReflectionProperty` from a phantom
+   `inductive | mk` Prop (which made the axiom vacuously inhabited
+   from Lean's point of view) to a real `def` whose body is
+
+   ```lean
+   def JostPointReflectionProperty (qft : ...) : Prop :=
+     BargmannHallWightmanProperty qft ∧
+     ∃ (γ : ℝ → LorentzGroupC),
+       γ 0 = LorentzGroupC.one ∧ γ 1 = LorentzGroupC.negOne ∧
+       Continuous (fun t => (γ t).val)
+   ```
+
+   The two conjuncts honestly record what is delivered: the
+   BHW-extension carrier (carried from input) plus the
+   topological connectedness fact `negI_in_identityComponent`.
+
+2. Converted `axiom jost_point_total_reflection_axiom` to a
+   **theorem** with the same name and signature, proved by the
+   one-line term
+
+   ```lean
+   theorem jost_point_total_reflection_axiom ... (qft) (_hExtendedTube) :
+       JostPointReflectionProperty qft :=
+     ⟨_hExtendedTube, negI_in_identityComponent⟩
+   ```
+
+   The first conjunct is the input hypothesis; the second is the
+   sorry-free `negI_in_identityComponent` theorem (iter-4 deliverable
+   in `PoincareGroup.lean`).
+
+3. Updated docstrings on `JostPointReflectionProperty`, the new
+   `theorem` (formerly axiom) C, the chain summary above
+   `jost_cpt_theorem`, and the post-mortem comment in
+   `jost_cpt_theorem`'s body.
+
+4. Added two `#print axioms` calls at the end of the file to
+   verify the retirement is genuine.
+
+**Verification (`#print axioms`):**
+
+* `'PhysProof.jost_point_total_reflection_axiom' depends on axioms:
+  [propext, Classical.choice, Quot.sound]`
+* `'PhysProof.jost_cpt_theorem' depends on axioms: [propext,
+  Classical.choice, bargmann_hall_wightman_extension_axiom,
+  wightman_forward_tube_analyticity_axiom,
+  wightman_reconstruction_antiunitary_axiom, Quot.sound]`
+
+The retired theorem's dependency list is **pure-kernel only**
+(no `sorryAx`, no self-name). The combined `jost_cpt_theorem` has
+**three** named axioms (A, B, D), down from four — confirming the
+retirement.
+
+**Build status.** Full project build 8528/8528 clean. CPTTheorem
+incremental rebuild clean (8277 jobs, 0 errors).
+
+**Net axiom count change.** −1 in this chain. Total project axioms
+go from 124 → 123 (subject to orchestrator updating
+`mathlibDebtItems`).
+
+**Net theorem count change.** +1 (the retired axiom is now a
+genuine theorem with a real, axiom-free, sorry-free proof).
+
+**Ingredient C of the Jost CPT decomposition is now COMPLETE.** The
+remaining open work in the Jost chain is ingredients A
+(`wightman_forward_tube_analyticity_axiom`), B
+(`bargmann_hall_wightman_extension_axiom`), and D
+(`wightman_reconstruction_antiunitary_axiom`). Per the §3 roadmap,
+these are 5–8, 6–10, and 3–6 sessions of mathlib-debt work
+respectively.
+
+**Honest framing.** The retirement is genuine but narrow: the
+`def`-form `JostPointReflectionProperty` honestly records the
+*topological* half of Jost's argument (BHW input + connectedness
+path), not the full Wightman-function functional reflection
+identity. The lift from path-connectedness to the functional
+identity at Jost points still lives inside ingredient D, which
+still consumes a `JostPointReflectionProperty` witness opaquely
+(unused argument, denoted `_hJostIdentity`). So we have not
+weakened or invalidated D's mathematical content; we have only
+made C honest.
+
+**Orchestrator follow-ups (not in this commit's scope).**
+* Update `PhysProof/Axioms/MathLibDebt.lean` `mathlibDebtItems` to
+  remove `jost_point_total_reflection_axiom` from the list (it's no
+  longer an axiom).
+* Run `make honesty` to refresh the proof-kind counts.

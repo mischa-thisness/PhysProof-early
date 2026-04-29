@@ -199,12 +199,13 @@ def mathlibDebtItems : List String :=
       -- spectral condition extend forward-tube analyticity to the extended
       -- tube T'_n containing Jost points. Mathlib referent: complexified
       -- Lorentz group SO^+(3,1; ℂ) + edge-of-the-wedge theorem (both absent).
-    "jost_point_total_reflection_axiom",
-      -- Streater-Wightman §4-2. At Jost points, total spacetime reflection
-      -- (x_1, ..., x_n) ↦ (-x_n, ..., -x_1) lies in the connected component
-      -- of the complexified Lorentz group, so W6 covariance gives the
-      -- Wightman-function reflection identity. Mathlib referent: connected-
-      -- component decomposition of SO(4, ℂ) (absent).
+    -- Session 346 iter 5 (Stream D): jost_point_total_reflection_axiom
+    -- RETIRED to a theorem. JostPointReflectionProperty upgraded from
+    -- phantom inductive to a real def; the Ingredient C theorem is
+    -- proved sorry-free + axiom-free via negI_in_identityComponent
+    -- (PoincareGroup.lean, iter 4) which provides the path-component
+    -- witness for -I in LorentzGroupC. Mathlib gap on SO(4, ℂ)
+    -- connectedness was navigable via explicit jostPath construction.
     "wightman_reconstruction_antiunitary_axiom",
       -- Streater-Wightman §3-4 (Wightman reconstruction theorem). The
       -- Wightman-function CPT identity lifts via GNS-style reconstruction

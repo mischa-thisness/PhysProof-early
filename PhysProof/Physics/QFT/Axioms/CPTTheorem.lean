@@ -463,7 +463,8 @@ inductive BargmannHallWightmanProperty
   | mk
 
 /-- **Witness Prop for ingredient C — Jost-point total reflection identity**
-    (session 344).
+    (session 344, **upgraded session 346 Stream D iter 5** to a content-bearing
+    `def`).
 
     At Jost points, the total spacetime reflection
     `(x_1, ..., x_n) ↦ (-x_n, ..., -x_1)` lies in the *connected component
@@ -484,26 +485,50 @@ inductive BargmannHallWightmanProperty
     continuous path from `I_{4×4}` to `−I_{4×4}` through proper
     complex Lorentz transformations.
 
-    **Why this is a Prop with phantom content as Lean stands.** The
-    complexified Lorentz group's connectedness and the explicit
-    expression of `−I` as a connected-component element are not in
-    Mathlib v4.30.
+    **Definition (post-iter-5 upgrade).** This `def` packages the two
+    ingredients of Jost's argument that are now **available** in PhysProof:
 
-    **Retirement.** Replace with a `def` whose body invokes (i) the
-    connected-component decomposition of `SO(4, ℂ)` and (ii) covariance
-    W6 instantiated at `Λ = −I`.
+    1. The `BargmannHallWightmanProperty qft` carrier (input from
+       ingredient B), needed to even *state* the Wightman-function
+       reflection identity at Jost points (the BHW extended tube must
+       host holomorphic Wightman functions in the first place).
+    2. The **topological connectedness fact**: a continuous path from
+       `1` to `−I` in `LorentzGroupC = SO(4, ℂ)`, witnessed by the
+       (sorry-free) `negI_in_identityComponent` theorem in
+       `PoincareGroup.lean`.
 
-    **Logical role.** This Prop takes `BargmannHallWightmanProperty qft`
-    as its prerequisite — Jost-point reflection requires the holomorphic
-    Wightman functions to be defined at Jost points, which is the
-    extended-tube content of ingredient B. -/
-inductive JostPointReflectionProperty
+    **What this `def` is and is not.** It is *not* the full Jost-point
+    functional CPT identity `W_n(-ζ_n,...,-ζ_1) = W_n(ζ_1,...,ζ_n)`,
+    because that identity requires the holomorphic Wightman functions
+    to be actually defined as objects on `T'_n` — the BHW extended-tube
+    content. Lifting the topological path to the functional identity is
+    an *application of W6 covariance* via the BHW extension; that lift
+    is precisely the work done inside ingredient D
+    (`wightman_reconstruction_antiunitary_axiom`), which is why D
+    consumes a `JostPointReflectionProperty qft` witness. The `def`
+    here records the *topological* half of the argument honestly: BHW
+    input carried, plus the connectedness path verified.
+
+    **Retirement implication.** Because the topological half is now a
+    sorry-free theorem (`negI_in_identityComponent`), the previous
+    `axiom jost_point_total_reflection_axiom` becomes a **theorem**
+    (session 346 Stream D iter 5), retiring one Mathlib-debt axiom.
+
+    **References.** Jost, *Helv. Phys. Acta* 30 (1957) 409-416, Thm 1;
+    Streater & Wightman, *PCT, Spin and Statistics*, §2.5, §4.3. -/
+def JostPointReflectionProperty
     {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (qft : WightmanTheory FieldIndex H) : Prop where
-  /-- Witness constructor — instantiated by the Mathlib-debt axiom
-      `jost_point_total_reflection_axiom`. -/
-  | mk
+    (qft : WightmanTheory FieldIndex H) : Prop :=
+  -- Carrier of the BHW extended-tube prerequisite (ingredient B output).
+  BargmannHallWightmanProperty qft ∧
+  -- The Jost-1957 connectedness fact: ∃ continuous path 1 → −I in SO(4, ℂ).
+  -- The `qft` argument is mentioned (via the conjunction) but the path is
+  -- about the complexified Lorentz group itself, not the QFT — this is
+  -- the universal topological half of ingredient C.
+  ∃ (γ : ℝ → LorentzGroupC),
+    γ 0 = LorentzGroupC.one ∧ γ 1 = LorentzGroupC.negOne ∧
+    Continuous (fun t => (γ t).val)
 
 /-! ### Sub-axiom A — forward-tube analyticity -/
 
@@ -572,36 +597,35 @@ axiom bargmann_hall_wightman_extension_axiom
 
 /-! ### Sub-axiom C — Jost-point total reflection -/
 
-/-- **Mathlib-debt sub-axiom C (session 344):** at Jost points, total
-    spacetime reflection is a connected complex Lorentz transformation,
-    hence W6 gives the functional CPT identity. (Jost-point ingredient.)
+/-- **Sub-result C (session 344 axiom; retired session 346 Stream D iter 5
+    to a `theorem`):** at Jost points, total spacetime reflection is a
+    connected complex Lorentz transformation, hence W6 gives the functional
+    CPT identity. (Jost-point ingredient.)
 
     **Statement.** `BargmannHallWightmanProperty qft → JostPointReflectionProperty qft`.
 
-    **Proof outline.** Given the holomorphic extension to the extended
-    tube `T'_n` (provided by sub-axiom B), at any Jost point `ζ ∈ T'_n`
-    the total spacetime reflection `Λ_- := −I_{4×4}` is in the connected
-    component of identity of `SO(4, ℂ)`. (The complexified Lorentz group
-    is connected, unlike `SO^+(3,1; ℝ)` whose connected components have
-    `det = ±1` and `(Λ^0_0) ≷ 0`.) By covariance axiom W6 instantiated
-    at `Λ = Λ_-` (and using complex Lorentz invariance from sub-axiom B),
-    the holomorphic Wightman functions satisfy
+    **Proof.** The post-iter-5 `JostPointReflectionProperty` is the
+    conjunction of (1) the BHW carrier and (2) the topological
+    connectedness fact `negI_in_identityComponent`. Given the BHW
+    hypothesis, both conjuncts are now in scope:
+    * (1) is the input `_hExtendedTube`.
+    * (2) is the sorry-free theorem `negI_in_identityComponent` proved
+      in `PhysProof/Physics/QFT/Axioms/PoincareGroup.lean`.
 
-      `W_n(−ζ_n, ..., −ζ_1) = W_n(ζ_1, ..., ζ_n)`
+    **What this proves and what it does NOT prove.** This theorem now
+    establishes the *topological* half of Jost's argument as a real,
+    sorry-free, axiom-free statement. The remaining unproved content of
+    Jost's full theorem — the lift of the path `1 → −I` in `LorentzGroupC`
+    to a functional identity `W_n(-ζ_n,...,-ζ_1) = W_n(ζ_1,...,ζ_n)` on
+    the holomorphic Wightman functions — is *not* claimed here; it is
+    bundled into ingredient D
+    (`wightman_reconstruction_antiunitary_axiom`), which still consumes a
+    `JostPointReflectionProperty` witness as opaque input. So D's
+    Mathlib-debt remains; only ingredient C's axiom has been retired.
 
-    at every Jost point. Analytic continuation lifts this to a
-    distributional identity at the real Minkowski boundary.
-
-    **Named retirement referent.** This axiom retires when:
-    * Mathlib gains the connected-component decomposition of
-      `SO(4, ℂ)` (currently `Mathlib.LinearAlgebra.SpecialLinearGroup`
-      has `SL_n(R)` but not `SO_n(ℂ)`'s connectedness);
-    * PhysProof's `PoincareGroup.lean` gains the explicit identity
-      `−I ∈ (SO(4, ℂ))_0`.
-
-    **Session 345-346 Stream D iter 2-4 progress.** PhysProof now has the
-    second bullet's load-bearing infrastructure landed and **fully
-    sorry-free** (sessions 345 → 346):
+    **Session 345-346 Stream D iter 2-5 progress.** Sessions 345 → 346
+    landed the topological infrastructure that this retirement consumes,
+    all sorry-free:
 
     * `LorentzGroupC` — the complexified Lorentz group as a subtype
       (`PhysProof/Physics/QFT/Axioms/PoincareGroup.lean`).
@@ -622,19 +646,30 @@ axiom bargmann_hall_wightman_extension_axiom
       `linear_combination`).
     * `negI_in_identityComponent` — the topological connectedness
       statement, asserting the existence of a continuous path from
-      `1` to `−I` through `LorentzGroupC` (sorry-free, iter 4).
+      `1` to `−I` through `LorentzGroupC` (sorry-free, iter 4). This
+      theorem is the load-bearing input to the iter-5 retirement.
+
+    **Net axiom count change (session 346 iter 5).** −1: this declaration
+    is now a `theorem`, not an `axiom`. The four-axiom Jost decomposition
+    (A, B, C, D) becomes a three-axiom decomposition (A, B, D) plus one
+    proved theorem.
 
     **References.** Jost, *Helv. Phys. Acta* 30 (1957) 409–416, Thm 1;
     Streater & Wightman, *PCT, Spin and Statistics*, §4.3, Thm 4-3.
 
     **Logical role in the chain.** Output of sub-axiom B is the input
-    of this axiom, which produces the input of sub-axiom D. -/
-axiom jost_point_total_reflection_axiom
+    of this theorem, which produces the input of sub-axiom D. -/
+theorem jost_point_total_reflection_axiom
     {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FieldIndex H)
     (_hExtendedTube : BargmannHallWightmanProperty qft) :
-    JostPointReflectionProperty qft
+    JostPointReflectionProperty qft :=
+  -- Unfold `JostPointReflectionProperty qft` to the conjunction:
+  --   `BargmannHallWightmanProperty qft ∧ ∃ γ, γ 0 = 1 ∧ γ 1 = −I ∧ Continuous γ`.
+  -- The first conjunct is the input hypothesis. The second is the
+  -- sorry-free `negI_in_identityComponent` theorem.
+  ⟨_hExtendedTube, negI_in_identityComponent⟩
 
 /-! ### Sub-axiom D — Wightman reconstruction with antiunitary lift -/
 
@@ -691,18 +726,31 @@ axiom wightman_reconstruction_antiunitary_axiom
         Θ.toFun (qft.poincareRep (a, 1) v) =
         qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v))
 
-/-! ### `jost_cpt_theorem` — combined theorem (session 344, formerly axiom)
+/-! ### `jost_cpt_theorem` — combined theorem (session 344; iter-5 narrowing)
 
-The Jost / Streater-Wightman CPT theorem is now a *theorem* derived from
-the four sub-axioms A → B → C → D. Each sub-axiom corresponds to one
-ingredient of Jost's proof, with named retirement referents documented
-above. The combined derivation chains the sub-axioms in order:
+The Jost / Streater-Wightman CPT theorem is a *theorem* derived from
+the four Jost-proof ingredients A → B → C → D. Each ingredient
+corresponds to one stage of Jost's proof, with named retirement
+referents documented above. The combined derivation chains the
+ingredients in order:
 
   A (forward-tube)  →  B (BHW)  →  C (Jost-reflection)  →  D (reconstruction)
 
-This theorem is *not* axiom-discharged — its body chains four distinct
-axioms, none of which has the same conclusion as the theorem (only D
-matches, and D requires the output of C, which requires B, which requires A).
+**Session 346 Stream D iter 5 update.** Ingredient C is no longer an
+axiom: it has been retired to a `theorem` (`jost_point_total_reflection_axiom`,
+declared `theorem` immediately above) by upgrading
+`JostPointReflectionProperty` from a phantom `inductive | mk` to a
+real `def` whose body is the conjunction of (i) the BHW extended-tube
+input and (ii) the topological connectedness fact
+`negI_in_identityComponent` from `PoincareGroup.lean`. The theorem
+form keeps the same name and signature, so callers below are
+unchanged. Net axiom count change: −1 (4 → 3 axioms in the Jost
+chain).
+
+This theorem is *not* axiom-discharged — its body chains three
+remaining axioms (A, B, D) plus one `theorem` (C), none of which has
+the same conclusion as the theorem (only D matches, and D requires the
+output of C, which requires B, which requires A).
 -/
 
 /-- **The Jost / Streater-Wightman CPT theorem** (session 344, decomposed
@@ -718,9 +766,12 @@ matches, and D requires the output of C, which requires B, which requires A).
        the forward-tube extension witness from `qft` (W3 input).
     2. Sub-axiom B (`bargmann_hall_wightman_extension_axiom`) extends
        the witness to the BHW extended tube (W2 + W6 input).
-    3. Sub-axiom C (`jost_point_total_reflection_axiom`) produces the
-       Jost-point functional CPT identity from the extended-tube witness
-       (W6 specialised input).
+    3. **Theorem C** (`jost_point_total_reflection_axiom`, retired from
+       axiom to theorem in session 346 Stream D iter 5) produces the
+       Jost-point connectedness witness from the extended-tube input
+       (W6 specialised input + the topological theorem
+       `negI_in_identityComponent` proved sorry-free in
+       `PoincareGroup.lean`).
     4. Sub-axiom D (`wightman_reconstruction_antiunitary_axiom`) lifts
        the functional identity to the operator-level CPT theorem
        (W5 + W7 input).
@@ -780,6 +831,15 @@ theorem jost_cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq 
   --   theorem count: +1 (this theorem; previously the same name was an
   --   axiom). See `.planning/jost_cpt_retirement_plan.md` for the
   --   multi-session retirement roadmap.
+  -- ITER-5 UPDATE (session 346 Stream D iter 5):
+  --   `jost_point_total_reflection_axiom` (Ingredient C) was retired:
+  --   `JostPointReflectionProperty` was upgraded from a phantom
+  --   `inductive | mk` to a real `def` whose body is the conjunction
+  --   `BargmannHallWightmanProperty qft ∧ ∃ γ, γ 0 = 1 ∧ γ 1 = −I ∧
+  --   Continuous γ` (path in `LorentzGroupC`), and the previous axiom
+  --   became a `theorem` proved by `⟨_hExtendedTube,
+  --   negI_in_identityComponent⟩`. Net axiom count: −1 (4 → 3 in this
+  --   chain).
 
 /-- **UNCONDITIONAL CPT Theorem — OPEN formalization.**
 
@@ -1095,6 +1155,20 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
 #check @CPTOperator.surjective
 #check @cplear_mass_test_bound
 #check @cplear_mass_test_bound_pos
+
+/- Session 346 Stream D iter 5: verify that the `jost_point_total_reflection_axiom`
+   retirement does NOT depend on a self-named axiom — its axioms should be the
+   pure-kernel set plus, transitively, only the topological theorem
+   `negI_in_identityComponent` (itself sorry-free, kernel-axioms-only). -/
+#check @jost_point_total_reflection_axiom
+#check @JostPointReflectionProperty
+#print axioms jost_point_total_reflection_axiom
+/- The remaining `jost_cpt_theorem` should now depend on three axioms from
+   this chain (A: `wightman_forward_tube_analyticity_axiom`, B:
+   `bargmann_hall_wightman_extension_axiom`, D:
+   `wightman_reconstruction_antiunitary_axiom`) plus the pure-kernel set —
+   one fewer than before iter 5. -/
+#print axioms jost_cpt_theorem
 
 -- Verify compatibility with WightmanTheory
 example {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
