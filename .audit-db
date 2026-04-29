@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-29T11:49:43.441389",
+  "generated": "2026-04-29T14:10:18.005723",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 224,
+    "files_audited": 225,
     "files_with_findings": 8,
-    "files_clean": 216,
+    "files_clean": 217,
     "integrity_avg": 94
   },
   "findings": [
@@ -1877,6 +1877,15 @@
       "id": "cmb_test",
       "label": "CMB & Cosmological Validation",
       "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "id": "classical_and_pta_test",
+      "label": "Classical GR + Pulsar Timing Array Tests",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
