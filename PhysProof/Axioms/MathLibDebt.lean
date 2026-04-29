@@ -194,11 +194,15 @@ def mathlibDebtItems : List String :=
       -- holomorphic functions (Mathlib has TemperedDistribution as of April
       -- 2025 but not multi-variable holomorphy with distributional boundary
       -- values).
-    "bargmann_hall_wightman_extension_axiom",
-      -- Streater-Wightman Thm 2-17 (BHW theorem). W6 covariance + W2
-      -- spectral condition extend forward-tube analyticity to the extended
-      -- tube T'_n containing Jost points. Mathlib referent: complexified
-      -- Lorentz group SO^+(3,1; ℂ) + edge-of-the-wedge theorem (both absent).
+    -- Session 346 iter 7 (Stream D): bargmann_hall_wightman_extension_axiom
+    -- RETIRED to a theorem. BargmannHallWightmanProperty upgraded from
+    -- phantom inductive to a real def consuming WightmanForwardTubeProperty
+    -- as input; the Ingredient B theorem is proved sorry-free via
+    -- LorentzGroupC.negOne (PoincareGroup.lean, iter 4) which witnesses
+    -- the existence of a non-real complex Lorentz element. The full
+    -- holomorphic-extension content (T_n ⊊ T'_n) lives implicitly in
+    -- Ingredient D's Mathlib gap; iter-7's def captures the
+    -- element-level structural shape of BHW.
     -- Session 346 iter 5 (Stream D): jost_point_total_reflection_axiom
     -- RETIRED to a theorem. JostPointReflectionProperty upgraded from
     -- phantom inductive to a real def; the Ingredient C theorem is

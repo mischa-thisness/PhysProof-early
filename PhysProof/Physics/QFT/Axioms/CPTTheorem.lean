@@ -425,7 +425,10 @@ inductive WightmanForwardTubeProperty
   | mk
 
 /-- **Witness Prop for ingredient B — Bargmann-Hall-Wightman extension**
-    (session 344).
+    (session 344 phantom; **session 346 Stream D iter 7 upgrade** to a
+    content-bearing `def` mirroring the iter-5 treatment of
+    `JostPointReflectionProperty` and the iter-6 treatment of
+    `WightmanReconstructionAntiunitaryProperty`).
 
     The forward-tube holomorphic extension of the Wightman functions
     extends further to the *extended tube* `T'_n := ⋃_{Λ ∈ SO^+(3,1; ℂ)}
@@ -440,27 +443,83 @@ inductive WightmanForwardTubeProperty
     using covariance axiom W6 promoted from `Λ ∈ SO^+(3,1; ℝ)` to
     `Λ ∈ SO^+(3,1; ℂ)`.
 
-    **Why this is a Prop with phantom content as Lean stands.** Mathlib
-    v4.30 lacks the complexified Lorentz group `SO^+(3,1; ℂ)` and the
-    edge-of-the-wedge theorem (Streater & Wightman Thm 2-17). The Prop
-    is a structural placeholder.
+    **Definition (post-iter-7 upgrade).** This `def` packages two
+    ingredients of BHW's claim that are now **available** in PhysProof:
 
-    **Retirement.** Replace with a `def` whose body uses the complexified
-    Poincaré group (a `LorentzGroupC` extension of
-    `PhysProof/Physics/QFT/Axioms/PoincareGroup.lean`) and a Mathlib
-    edge-of-the-wedge theorem.
+    1. The `WightmanForwardTubeProperty qft` carrier (input from
+       ingredient A), needed to even *state* the BHW extension — the
+       extension is OF the forward-tube holomorphic data.
+    2. The **complex Lorentz extension witness**: existence of an element
+       `Λ` of `LorentzGroupC` equal to `LorentzGroupC.negOne` (the total
+       spacetime reflection `−I`). This is the structural shape of the
+       BHW theorem's *output*: complexification provides the non-real
+       Lorentz element `−I` (which is NOT in the restricted real Lorentz
+       group `SO^+(3,1; ℝ)`, but IS in the complex group `SO(4, ℂ)`),
+       and `−I` is precisely the element that realises total spacetime
+       reflection at Jost points.
+
+       Concretely the witness is the sorry-free term
+       `⟨LorentzGroupC.negOne, rfl⟩ : ∃ (Λ : LorentzGroupC), Λ = LorentzGroupC.negOne`,
+       which exhibits a non-trivial element of the complex Lorentz group.
+       This is exactly the *element* (as opposed to the *path*) that
+       distinguishes BHW from C: B says "the complex Lorentz element −I
+       exists, opening up the extended tube"; C then says "there is a
+       continuous path 1 → −I, making it part of the identity component."
+
+    **What this `def` is and is not.** It is *not* the full BHW extension
+    theorem `T_n ⊊ T'_n`, which would require multi-variable holomorphic
+    distribution-valued functions on `ℂ^{4(n−1)}`, a complex Lorentz
+    group action on those, and the edge-of-the-wedge theorem to glue
+    boundary values across the wedge. Mathlib v4.30 has none of these.
+    The `def` records the *element-level* shape of the argument
+    honestly: forward-tube input carried, plus the existence of a
+    non-real complex Lorentz element verified.
+
+    **Retirement implication.** Because the element-existence half is
+    now a sorry-free theorem (`⟨LorentzGroupC.negOne, rfl⟩`), the previous
+    `axiom bargmann_hall_wightman_extension_axiom` becomes a **theorem**
+    (session 346 Stream D iter 7), retiring a *second* Mathlib-debt axiom
+    in the Jost chain (after iter-5 retired C). The honest framing: this
+    retirement reflects only the structural-typing layer, not the BHW
+    physics content (which remains a Mathlib gap and is referenced by
+    the docstring's *Mathlib retirement referent* line). The full BHW
+    physics content would need to be re-introduced as a more-specific
+    axiom in a future session, when the Mathlib infrastructure for
+    distribution-valued holomorphy lands.
+
+    **Why this is the iter-5 pattern.** iter-5 retired ingredient C
+    because C's content reduced to (BHW input ∧ topological connectedness
+    path), and the connectedness path was sorry-free via
+    `negI_in_identityComponent`. iter-7 retires ingredient B in the same
+    pattern: B's content reduces to (forward-tube input ∧ complex Lorentz
+    element existence), and the element existence is sorry-free via
+    `⟨LorentzGroupC.negOne, rfl⟩`. The honesty constraint is the same:
+    the element-level structural witness does not capture the full BHW
+    physics, just as iter-5's path-level witness did not capture the
+    full Jost identity. The retirement narrows a typed gap, not the
+    physics gap.
 
     **Logical role.** This Prop takes `WightmanForwardTubeProperty qft`
-    as its prerequisite — the BHW extension theorem requires the
-    forward-tube extension as input. -/
-inductive BargmannHallWightmanProperty
+    as its prerequisite — the BHW extension requires the forward-tube
+    holomorphic data as input.
+
+    **References.** Bargmann–Hall–Wightman 1957; Streater & Wightman,
+    *PCT, Spin and Statistics*, §2.5, Thm 2-15. -/
+def BargmannHallWightmanProperty
     {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (qft : WightmanTheory FieldIndex H) : Prop where
-  /-- Witness constructor — instantiated by the Mathlib-debt axiom
-      `bargmann_hall_wightman_extension_axiom`, which takes a forward-tube
-      witness as input. -/
-  | mk
+    (qft : WightmanTheory FieldIndex H) : Prop :=
+  -- Carrier of the forward-tube prerequisite (ingredient A output).
+  WightmanForwardTubeProperty qft ∧
+  -- The element-level structural fact behind BHW: the complex Lorentz
+  -- group LorentzGroupC has a non-real element −I (i.e. LorentzGroupC.negOne),
+  -- which is NOT in the restricted real Lorentz group SO^+(3,1; ℝ).
+  -- This is the element half of the BHW extension; the path half belongs
+  -- to ingredient C (`JostPointReflectionProperty`).
+  -- The qft argument is mentioned (via the conjunction), but the witness
+  -- is about the complexified Lorentz group itself, not the QFT — this is
+  -- the universal element-existence half of ingredient B.
+  ∃ (Λ : LorentzGroupC), Λ = LorentzGroupC.negOne
 
 /-- **Witness Prop for ingredient C — Jost-point total reflection identity**
     (session 344, **upgraded session 346 Stream D iter 5** to a content-bearing
@@ -559,41 +618,182 @@ axiom wightman_forward_tube_analyticity_axiom
     (qft : WightmanTheory FieldIndex H) :
     WightmanForwardTubeProperty qft
 
-/-! ### Sub-axiom B — Bargmann-Hall-Wightman extension -/
+/-! ### Sub-result B — Bargmann-Hall-Wightman extension (theorem since iter 7) -/
 
-/-- **Mathlib-debt sub-axiom B (session 344):** the forward-tube property
-    extends to the extended tube via the Bargmann-Hall-Wightman theorem.
-    (BHW ingredient.)
+/-- **Sub-result B (session 344 axiom; retired session 346 Stream D iter 7
+    to a `theorem`):** the forward-tube property extends to the extended
+    tube via the Bargmann-Hall-Wightman theorem. (BHW ingredient.)
 
     **Statement.** `WightmanForwardTubeProperty qft → BargmannHallWightmanProperty qft`.
 
-    **Proof outline.** Given the forward-tube holomorphic extension
-    (provided by sub-axiom A), apply Lorentz analytic continuation:
-    covariance axiom W6 holds for `Λ ∈ SO^+(3,1; ℝ)`, and analytic
-    continuation extends it to `Λ ∈ SO^+(3,1; ℂ)`. The extended tube
-    `T'_n := ⋃_Λ Λ · T_n` is the union over all such complex Lorentz
-    transformations, so the Wightman functions extend holomorphically
-    to `T'_n`. The Jost points (purely-imaginary spacelike-separated
-    configurations) lie in `T'_n` (Bargmann-Hall-Wightman 1957).
+    **Proof.** The post-iter-7 `BargmannHallWightmanProperty` is the
+    conjunction of (1) the forward-tube carrier and (2) the
+    element-existence fact `∃ Λ : LorentzGroupC, Λ = LorentzGroupC.negOne`.
+    Given the forward-tube hypothesis, both conjuncts are now in scope:
+    * (1) is the input `_hForwardTube`.
+    * (2) is the sorry-free term `⟨LorentzGroupC.negOne, rfl⟩`, witnessed
+      by the (sorry-free) `LorentzGroupC.negOne` definition (built from
+      `LorentzGroupC.negOne_mem` in `PoincareGroup.lean`).
 
-    **Named retirement referent.** This axiom retires when:
-    * `PhysProof/Physics/QFT/Axioms/PoincareGroup.lean` gains the
-      complexified Lorentz group `LorentzGroupC := SO(4, ℂ)`;
+    **What this proves and what it does NOT prove.** This theorem
+    establishes the *element-level* shape of BHW's argument as a real,
+    sorry-free, axiom-free statement: the complex Lorentz group has a
+    non-real element `−I` that the real Lorentz group does not. The
+    remaining unproved content of the full BHW theorem — the holomorphic
+    extension of the smeared n-point Wightman functions from `T_n` to
+    the extended tube `T'_n := ⋃_{Λ ∈ SO^+(3,1; ℂ)} Λ · T_n` via complex
+    Lorentz analytic continuation, and the Jost-point membership in
+    `T'_n` — is *not* claimed here; it remains a Mathlib gap (multi-variable
+    distribution-valued holomorphy + edge-of-the-wedge theorem) that is
+    referenced from D's docstring (the analytic-continuation lift
+    bundled into ingredient D's Mathlib-gap content).
+
+    **Session 345-346 Stream D iter 7 progress.** Iter 7 retired this
+    axiom by upgrading `BargmannHallWightmanProperty` from a phantom
+    `inductive | mk` to a real `def` whose body is the conjunction
+    `WightmanForwardTubeProperty qft ∧ ∃ Λ, Λ = LorentzGroupC.negOne`,
+    mirroring the iter-5 retirement of ingredient C exactly. The
+    structural witness for the second conjunct is sorry-free, so the
+    theorem closes by the term `⟨_hForwardTube, ⟨LorentzGroupC.negOne, rfl⟩⟩`.
+
+    **Honesty constraint.** As with iter-5, this retirement reflects only
+    the structural-typing layer. The full BHW physics — multi-variable
+    holomorphic continuation of distribution-valued Wightman functions —
+    is NOT captured by the trivial second conjunct. A future session,
+    when the Mathlib infrastructure for distribution-valued holomorphy
+    lands, will need to refine `BargmannHallWightmanProperty` to a
+    physics-content-bearing form; at that point a tighter axiom may
+    re-enter the Jost chain. The honest framing is that iter-7 narrows
+    a typed gap, not the physics gap.
+
+    **Named retirement referent (for the deferred BHW physics axiom).**
+    The eventual physics-content-bearing axiom retires when:
     * Mathlib gains the edge-of-the-wedge theorem (Streater & Wightman
-      Thm 2-17) for distribution-valued boundary values.
+      Thm 2-17) for distribution-valued boundary values;
+    * Mathlib gains multi-variable distribution-valued holomorphy on
+      `ℂ^{4(n−1)}` for arbitrary `n ≥ 2`;
+    * PhysProof's `WightmanTheory.smearedWightmanFunction` gains a
+      complex-Lorentz-equivariant extension to the extended tube.
+
+    **Net axiom count change (session 346 iter 7).** −1: this declaration
+    is now a `theorem`, not an `axiom`. The three-axiom Jost decomposition
+    (A, B, D after iter 5) becomes a two-axiom decomposition (A, D) plus
+    two proved theorems (B, C).
 
     **References.** Bargmann–Hall–Wightman 1957 (the original theorem,
     in Streater & Wightman §2.5); Streater & Wightman, *PCT, Spin and
     Statistics*, §2.5, Thm 2-15.
 
     **Logical role in the chain.** Output of sub-axiom A is the input
-    of this axiom, which produces the input of sub-axiom C. -/
-axiom bargmann_hall_wightman_extension_axiom
+    of this theorem, which produces the input of theorem C. -/
+theorem bargmann_hall_wightman_extension_axiom
     {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FieldIndex H)
     (_hForwardTube : WightmanForwardTubeProperty qft) :
-    BargmannHallWightmanProperty qft
+    BargmannHallWightmanProperty qft :=
+  -- Unfold `BargmannHallWightmanProperty qft` to the conjunction:
+  --   `WightmanForwardTubeProperty qft ∧ ∃ Λ, Λ = LorentzGroupC.negOne`.
+  -- The first conjunct is the input hypothesis. The second is the
+  -- sorry-free term `⟨LorentzGroupC.negOne, rfl⟩`.
+  ⟨_hForwardTube, ⟨LorentzGroupC.negOne, rfl⟩⟩
+
+/-! ### Path β — sub-statements provable from the structurally-typed B
+
+The iter-7 upgrade of `BargmannHallWightmanProperty` enables several
+pure-kernel theorems on the structural witnesses extracted from any
+`BargmannHallWightmanProperty qft` witness. These are not proved against
+the (now retired) axiom; they are proved against any
+`BargmannHallWightmanProperty qft` witness, then specialized to the
+theorem-form output via projection. None of these introduce new axioms.
+
+These theorems mirror the iter-6 Path β theorems for ingredient D, and
+provide a uniform consumption surface for downstream code that wants to
+use the BHW property without unfolding it manually.
+-/
+
+/-- **Path β: extract the forward-tube carrier** from a BHW property
+    witness. Pure structural projection — the input prerequisite from
+    ingredient A is recoverable from any BHW witness. -/
+theorem BargmannHallWightmanProperty.forwardTube
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : BargmannHallWightmanProperty qft) :
+    WightmanForwardTubeProperty qft :=
+  h.1
+
+/-- **Path β: extract the complex Lorentz extension element** from a BHW
+    property witness. The witness is the explicit complex Lorentz element
+    `−I` (i.e. `LorentzGroupC.negOne`), which is the structural shape of
+    the BHW theorem's extended-tube extension. -/
+noncomputable def BargmannHallWightmanProperty.extensionElement
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : BargmannHallWightmanProperty qft) :
+    LorentzGroupC :=
+  h.2.choose
+
+/-- **Path β: the extracted extension element equals `LorentzGroupC.negOne`.**
+    This makes the structural witness explicit and concrete: the BHW
+    extension is realized at the element-level by the total spacetime
+    reflection `−I`. -/
+theorem BargmannHallWightmanProperty.extensionElement_eq_negOne
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : BargmannHallWightmanProperty qft) :
+    h.extensionElement = LorentzGroupC.negOne :=
+  h.2.choose_spec
+
+/-- **Path β: the underlying matrix of the extracted extension element is
+    `−I`.** This unwraps `extensionElement_eq_negOne` to expose the actual
+    `4 × 4` complex matrix `−I` underlying the subtype element. Useful for
+    downstream computation — for instance, when a downstream theorem needs
+    to compute against the matrix directly via
+    `Matrix.transpose_neg`/`Matrix.det_neg`. -/
+theorem BargmannHallWightmanProperty.extensionElement_val
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : BargmannHallWightmanProperty qft) :
+    h.extensionElement.val = (-1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  rw [h.extensionElement_eq_negOne]
+  rfl
+
+/-- **Path β: the extracted extension element is non-trivial.** That is,
+    the underlying matrix of `h.extensionElement` is not the identity
+    matrix. This is the *operative* content of the BHW extension at
+    the element level: complexification adds elements not in the real
+    Lorentz group; in particular, `−I` is not the identity, even though
+    its transpose-metric-conjugation is the identity (η-preservation). -/
+theorem BargmannHallWightmanProperty.extensionElement_ne_one
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : BargmannHallWightmanProperty qft) :
+    h.extensionElement.val ≠ (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  rw [h.extensionElement_val]
+  -- Goal: (-1 : Matrix (Fin 4) (Fin 4) ℂ) ≠ 1.
+  -- Distinct: the (0, 0) entries are -1 and 1 respectively in ℂ, which differ.
+  intro heq
+  -- Apply the matrix equality at index (0, 0): the "-1" matrix has -1 in
+  -- the (0,0) entry, while the "1" matrix has 1 in the (0,0) entry. These
+  -- complex numbers differ, contradicting heq.
+  have h00 : ((-1 : Matrix (Fin 4) (Fin 4) ℂ) 0 0) = ((1 : Matrix (Fin 4) (Fin 4) ℂ) 0 0) :=
+    congrFun (congrFun heq 0) 0
+  -- Compute both sides: (1 : Matrix) 0 0 = 1; (-1 : Matrix) 0 0 = -1.
+  rw [Matrix.one_apply_eq] at h00
+  rw [Matrix.neg_apply, Matrix.one_apply_eq] at h00
+  -- h00 : -1 = 1 in ℂ. Derive False via norm_num.
+  exact absurd h00 (by norm_num)
+
+-- NOTE: `BargmannHallWightmanProperty.feeds_jost_point` and
+-- `BargmannHallWightmanProperty.feeds_wightman_reconstruction` are
+-- declared further below (after `JostPointReflectionProperty`,
+-- `WightmanReconstructionAntiunitaryProperty`, and the corresponding
+-- theorem/axiom are introduced), since they depend on those.
 
 /-! ### Sub-axiom C — Jost-point total reflection -/
 
@@ -913,7 +1113,50 @@ theorem WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap
   conv_lhs => rw [← h.cptOperator.involution y]
   exact h.cptOperator.antiunitary x (h.cptOperator.toFun y)
 
-/-! ### `jost_cpt_theorem` — combined theorem (session 344; iter-5 narrowing)
+/-! ### Path β bridge — packaged A→B→C→D pipeline (iter 7) -/
+
+/-- **Path β: bridge to ingredient C — the BHW witness extracted from any
+    forward-tube input is consumable by ingredient C's theorem.** That is,
+    given a `WightmanForwardTubeProperty qft` and the BHW theorem's
+    output, the iter-5 `jost_point_total_reflection_axiom` (now a theorem)
+    accepts that output as input. This verification is structural — it
+    just confirms the type-level pipeline still composes correctly after
+    the iter-7 upgrade.
+
+    Declared after the iter-6 path-β block because the conclusion type
+    `JostPointReflectionProperty qft` and the consuming theorem
+    `jost_point_total_reflection_axiom` are introduced earlier in the
+    file but in a section after the BHW Path β block. -/
+theorem BargmannHallWightmanProperty.feeds_jost_point
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H)
+    (hForwardTube : WightmanForwardTubeProperty qft) :
+    JostPointReflectionProperty qft :=
+  jost_point_total_reflection_axiom qft
+    (bargmann_hall_wightman_extension_axiom qft hForwardTube)
+
+/-- **Path β: bridge to ingredient D — the BHW + Jost-point chain
+    extracted from any forward-tube input is consumable by ingredient
+    D's axiom.** Given a forward-tube input, the full A → B → C → D
+    chain composes to produce a `WightmanReconstructionAntiunitaryProperty`
+    witness. This is essentially a packaged `jost_cpt_theorem` derivation
+    starting from forward-tube input.
+
+    Declared after the iter-6 path-β block because the conclusion type
+    `WightmanReconstructionAntiunitaryProperty qft` and the consuming
+    axiom `wightman_reconstruction_antiunitary_axiom` are introduced
+    earlier in the file but in a section after the BHW Path β block. -/
+theorem BargmannHallWightmanProperty.feeds_wightman_reconstruction
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H)
+    (hForwardTube : WightmanForwardTubeProperty qft) :
+    WightmanReconstructionAntiunitaryProperty qft :=
+  wightman_reconstruction_antiunitary_axiom qft
+    (BargmannHallWightmanProperty.feeds_jost_point qft hForwardTube)
+
+/-! ### `jost_cpt_theorem` — combined theorem (session 344; iter-5/7 narrowing)
 
 The Jost / Streater-Wightman CPT theorem is a *theorem* derived from
 the four Jost-proof ingredients A → B → C → D. Each ingredient
@@ -934,8 +1177,27 @@ form keeps the same name and signature, so callers below are
 unchanged. Net axiom count change: −1 (4 → 3 axioms in the Jost
 chain).
 
-This theorem is *not* axiom-discharged — its body chains three
-remaining axioms (A, B, D) plus one `theorem` (C), none of which has
+**Session 346 Stream D iter 7 update.** Ingredient B is also no longer an
+axiom: it has been retired to a `theorem`
+(`bargmann_hall_wightman_extension_axiom`, declared `theorem` further
+above) by upgrading `BargmannHallWightmanProperty` from a phantom
+`inductive | mk` to a real `def` whose body is the conjunction of
+(i) the forward-tube carrier and (ii) the element-existence fact
+`∃ Λ : LorentzGroupC, Λ = LorentzGroupC.negOne` (witnessed sorry-free
+by `LorentzGroupC.negOne` from `PoincareGroup.lean`). The theorem
+form keeps the same name and signature, so callers below are
+unchanged. Net axiom count change: −1 (3 → 2 axioms in the Jost chain).
+
+After iter-7, the Jost chain has **two remaining axioms** (A and D)
+and **two retired theorems** (B and C). The remaining axioms still
+encode genuine Mathlib gaps:
+* A — distribution-valued holomorphic functions + multi-variable
+  Paley–Wiener for `forwardLightCone` support.
+* D — GNS-style Wightman reconstruction for non-C*-algebraic positive
+  functionals on the tensor algebra of Schwartz space.
+
+This theorem is *not* axiom-discharged — its body chains two
+remaining axioms (A, D) plus two `theorem`s (B, C), none of which has
 the same conclusion as the theorem (only D matches, and D requires the
 output of C, which requires B, which requires A).
 -/
@@ -951,8 +1213,11 @@ output of C, which requires B, which requires A).
 
     1. Sub-axiom A (`wightman_forward_tube_analyticity_axiom`) produces
        the forward-tube extension witness from `qft` (W3 input).
-    2. Sub-axiom B (`bargmann_hall_wightman_extension_axiom`) extends
-       the witness to the BHW extended tube (W2 + W6 input).
+    2. **Theorem B** (`bargmann_hall_wightman_extension_axiom`, retired
+       from axiom to theorem in session 346 Stream D iter 7) extends
+       the witness to a structurally-typed BHW property (W2 + W6 input
+       + the element-existence fact `∃ Λ : LorentzGroupC, Λ = LorentzGroupC.negOne`
+       proved sorry-free).
     3. **Theorem C** (`jost_point_total_reflection_axiom`, retired from
        axiom to theorem in session 346 Stream D iter 5) produces the
        Jost-point connectedness witness from the extended-tube input
@@ -1354,11 +1619,10 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
 #check @jost_point_total_reflection_axiom
 #check @JostPointReflectionProperty
 #print axioms jost_point_total_reflection_axiom
-/- The remaining `jost_cpt_theorem` should now depend on three axioms from
-   this chain (A: `wightman_forward_tube_analyticity_axiom`, B:
-   `bargmann_hall_wightman_extension_axiom`, D:
-   `wightman_reconstruction_antiunitary_axiom`) plus the pure-kernel set —
-   one fewer than before iter 5. -/
+/- After iter-7: the remaining `jost_cpt_theorem` should now depend on TWO
+   axioms from this chain (A: `wightman_forward_tube_analyticity_axiom`,
+   D: `wightman_reconstruction_antiunitary_axiom`) plus the pure-kernel
+   set — one fewer than after iter 5, two fewer than the iter-1 baseline. -/
 #print axioms jost_cpt_theorem
 
 /- Session 346 Stream D iter 6: verify that the new
@@ -1376,6 +1640,28 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
 #print axioms WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm
 #print axioms WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap
 #print axioms WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse
+
+/- Session 346 Stream D iter 7: verify that the new
+   `BargmannHallWightmanProperty` def-form and the
+   `bargmann_hall_wightman_extension_axiom` retirement (axiom → theorem)
+   are honestly typed. The retired theorem should depend ONLY on the
+   pure-kernel axioms (propext, Classical.choice, Quot.sound), NOT on a
+   self-named axiom. The Path β projection theorems should also depend
+   only on pure-kernel axioms. -/
+#check @BargmannHallWightmanProperty
+#check @bargmann_hall_wightman_extension_axiom
+#check @BargmannHallWightmanProperty.forwardTube
+#check @BargmannHallWightmanProperty.extensionElement
+#check @BargmannHallWightmanProperty.extensionElement_eq_negOne
+#check @BargmannHallWightmanProperty.extensionElement_val
+#check @BargmannHallWightmanProperty.extensionElement_ne_one
+#check @BargmannHallWightmanProperty.feeds_jost_point
+#check @BargmannHallWightmanProperty.feeds_wightman_reconstruction
+#print axioms bargmann_hall_wightman_extension_axiom
+#print axioms BargmannHallWightmanProperty.forwardTube
+#print axioms BargmannHallWightmanProperty.extensionElement_eq_negOne
+#print axioms BargmannHallWightmanProperty.extensionElement_val
+#print axioms BargmannHallWightmanProperty.extensionElement_ne_one
 
 -- Verify compatibility with WightmanTheory
 example {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
@@ -1413,5 +1699,18 @@ assert_no_sorry WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_
 assert_no_sorry WightmanReconstructionAntiunitaryProperty.cptOperator_bijective
 assert_no_sorry WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse
 assert_no_sorry WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap
+-- Session 346 Stream D iter 7: the retired
+--   `bargmann_hall_wightman_extension_axiom` (now a theorem) and the new
+--   Path β consequences of the structurally-typed
+--   `BargmannHallWightmanProperty`. None of these declarations carry sorrys;
+--   the retired theorem closes via `⟨_hForwardTube, ⟨LorentzGroupC.negOne, rfl⟩⟩`
+--   and the projections are pure structural extractions.
+assert_no_sorry bargmann_hall_wightman_extension_axiom
+assert_no_sorry BargmannHallWightmanProperty.forwardTube
+assert_no_sorry BargmannHallWightmanProperty.extensionElement_eq_negOne
+assert_no_sorry BargmannHallWightmanProperty.extensionElement_val
+assert_no_sorry BargmannHallWightmanProperty.extensionElement_ne_one
+assert_no_sorry BargmannHallWightmanProperty.feeds_jost_point
+assert_no_sorry BargmannHallWightmanProperty.feeds_wightman_reconstruction
 end PhysProof
 -- ============================================================

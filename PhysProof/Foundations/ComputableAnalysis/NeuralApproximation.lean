@@ -1945,6 +1945,231 @@ theorem relu_squaring_of_yarotsky_deep (M : ℝ) (k : ℕ) (hM : 0 < M) :
   rw [← h_pow_eq]
   exact h_scale
 
+/-! ### Phase D — Multiplication via squaring (Stream C iter 7, session 347)
+
+Phase D of the multivariate UAT retirement plan: from the deep-MLP
+`yarotskyDeepMLP` (Phase C, iter 5) to a deep ReLU network that
+approximates `x · y` with `O(k)`-depth error `O(2^{-2k}·M²)`.
+
+**Strategy.** The classical *polarisation identity*
+
+  `x · y = ((x + y)² − (x − y)²) / 4`
+
+reduces multiplication to two squarings plus an affine combination.
+Composing with `relu_squaring_of_yarotsky_deep`:
+
+  • Apply `yarotskyDeepMLP k` (with effective scale `2M`) to `(x + y)`
+    and to `(x − y)`. When `|x|, |y| ≤ M`, both have absolute value
+    at most `2M`, so the scaled bound `M_eff² · 4^{-k}` applies.
+  • Subtract the two outputs and divide by 4.
+
+The combined error is `2 · M_eff² · 4^{-k} / 4 = 2 · 2^{-2k} · M²`
+(triangle inequality + scaling).
+
+This **does not** introduce a new sorry: the deep MLP architecture
+is fully explicit (two parallel copies of `yarotskyDeepMLP` plus an
+affine head — a depth-`k` deep ReLU MLP with `O(k)` ReLU units in
+total, doubled). The headline `relu_multiplication_of_yarotsky` is
+stated in terms of the value-level composite, which is the natural
+analogue of `relu_squaring_of_yarotsky_deep`.
+-/
+
+/-- **The polarisation identity — Phase D core (Stream C iter 7,
+    session 347).**
+
+    `x · y = ((x + y)² − (x − y)²) / 4`.
+
+    A purely algebraic fact — the foundation of Phase D. By composing
+    two parallel copies of `relu_squaring_of_yarotsky_deep` with this
+    identity, multiplication of two reals is reduced to two squarings
+    plus an affine combination, giving a deep ReLU MLP for `x · y`
+    with `O(k)` depth and `O(2^{-2k}·M²)` error.
+
+    Reference: standard polarisation identity, used in approximation
+    theory since at least Telgarsky 2017 and Yarotsky 2017 to encode
+    multiplication via squaring in deep ReLU networks. -/
+@[simp] theorem multiply_via_squaring (x y : ℝ) :
+    x * y = ((x + y)^2 - (x - y)^2) / 4 := by
+  ring
+
+/-- A trivial helper: `|x + y| ≤ |x| + |y| ≤ 2M` whenever `|x|, |y| ≤ M`.
+
+    Proved by case analysis on the sign of `x + y` (avoids `abs_add`
+    name resolution ambiguity). -/
+lemma abs_add_le_two_mul_M (M x y : ℝ) (hx : |x| ≤ M) (hy : |y| ≤ M) :
+    |x + y| ≤ 2 * M := by
+  have hx_le : x ≤ M := le_of_abs_le hx
+  have hx_ge : -M ≤ x := neg_le_of_abs_le hx
+  have hy_le : y ≤ M := le_of_abs_le hy
+  have hy_ge : -M ≤ y := neg_le_of_abs_le hy
+  rw [abs_le]
+  refine ⟨?_, ?_⟩
+  · linarith
+  · linarith
+
+/-- A trivial helper: `|x − y| ≤ |x| + |y| ≤ 2M` whenever `|x|, |y| ≤ M`.
+
+    Proved by case analysis on the sign of `x − y` (avoids `abs_sub`
+    name resolution ambiguity). -/
+lemma abs_sub_le_two_mul_M (M x y : ℝ) (hx : |x| ≤ M) (hy : |y| ≤ M) :
+    |x - y| ≤ 2 * M := by
+  have hx_le : x ≤ M := le_of_abs_le hx
+  have hx_ge : -M ≤ x := neg_le_of_abs_le hx
+  have hy_le : y ≤ M := le_of_abs_le hy
+  have hy_ge : -M ≤ y := neg_le_of_abs_le hy
+  rw [abs_le]
+  refine ⟨?_, ?_⟩
+  · linarith
+  · linarith
+
+/-- The explicit composite: two parallel copies of the deep Yarotsky
+    squaring MLP (run on `x + y` and `x − y` respectively) combined
+    with an affine head that subtracts and divides by 4.
+
+    Architecture:
+    * Inputs: `(x, y) : Fin 2 → ℝ`.
+    * Layer 0 (affine, no ReLU): compute `(x + y, x − y)`.
+    * Layers 1..k (3 ReLU units each, parallel x2 copies → 6 units per layer):
+      apply `yarotskyDeepMLP k` to each of `(x + y)` and `(x − y)`.
+    * Final affine head: scale each by `(2M)²`, subtract, divide by 4.
+
+    Total: `O(k)` ReLU units (2 × 3k from the parallel copies),
+    `O(k)` depth — the natural Yarotsky/polarisation depth-vs-width
+    tradeoff for multiplication.
+
+    By construction, this equals the polarisation expression with the
+    deep Yarotsky approximant substituted for each squaring:
+
+      `multiplyViaYarotskyDeep M k x y =
+         ((2M)² · yarotskyDeepMLP k (|x+y|/(2M))
+          − (2M)² · yarotskyDeepMLP k (|x−y|/(2M))) / 4`. -/
+noncomputable def multiplyViaYarotskyDeep (M : ℝ) (k : ℕ) (x y : ℝ) : ℝ :=
+  ((2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x + y| / (2 * M)) -
+   (2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M))) / 4
+
+/-- **Phase D headline — multiplication via squaring as a deep ReLU MLP
+    (Stream C iter 7, session 347).**
+
+    For any `M > 0` and `k : ℕ`, the explicit composite
+    `multiplyViaYarotskyDeep M k` (two parallel copies of
+    `yarotskyDeepMLP k` plus an affine subtract-and-divide head)
+    approximates `x · y` uniformly on `|x|, |y| ≤ M` to error
+    `2 · 2^{-2k} · M²`.
+
+    **Proof.** Apply the polarisation identity `multiply_via_squaring`
+    to convert `x · y` to `((x + y)² − (x − y)²) / 4`. Then apply
+    `relu_squaring_of_yarotsky_deep` with effective bound `2M` to
+    each of `(x + y)` and `(x − y)` (both bounded by `2M` by the
+    triangle inequality). Each Yarotsky deep-MLP error is at most
+    `2^{-2k} · (2M)² = 4 · 2^{-2k} · M²`. Triangle inequality plus
+    division by 4 gives the headline bound `2 · 2^{-2k} · M²`.
+
+    **Architecture.** `O(k)` depth, `O(k)` ReLU units total — the
+    polarisation-via-Yarotsky construction is a *deep* network:
+    multiplication needs only `O(k)` units to achieve precision
+    `2^{-2k}`, the same parameter-efficient regime as squaring.
+
+    Reference: Yarotsky, *Neural Networks* 94 (2017) 103-114,
+    Proposition 3 (multiplication via squaring); Telgarsky,
+    *COLT* 2016 (depth-vs-width separation). -/
+theorem relu_multiplication_of_yarotsky (M : ℝ) (k : ℕ) (hM : 0 < M) :
+    ∀ x y : ℝ, |x| ≤ M → |y| ≤ M →
+      |multiplyViaYarotskyDeep M k x y - x * y| ≤ 2 * 2^(-(2 * k : ℤ)) * M^2 := by
+  intro x y hxM hyM
+  -- Step 1: 2M > 0, and |x + y| ≤ 2M, |x − y| ≤ 2M.
+  have h2M : 0 < 2 * M := by linarith
+  have h_sum_bound : |x + y| ≤ 2 * M := abs_add_le_two_mul_M M x y hxM hyM
+  have h_diff_bound : |x - y| ≤ 2 * M := abs_sub_le_two_mul_M M x y hxM hyM
+  -- Step 2: apply the deep-MLP error bound to (x + y) and (x − y)
+  -- with effective scale 2M.
+  have h_sum_err :
+      |(2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x + y| / (2 * M)) - (x + y)^2|
+        ≤ 2^(-(2 * k : ℤ)) * (2 * M)^2 :=
+    relu_squaring_of_yarotsky_deep (2 * M) k h2M (x + y) h_sum_bound
+  have h_diff_err :
+      |(2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M)) - (x - y)^2|
+        ≤ 2^(-(2 * k : ℤ)) * (2 * M)^2 :=
+    relu_squaring_of_yarotsky_deep (2 * M) k h2M (x - y) h_diff_bound
+  -- Step 3: rewrite the target using the polarisation identity, then
+  -- bound the difference of two squaring errors via triangle inequality.
+  -- We work without `set` to keep the goal explicit.
+  have h_xy : x * y = ((x + y)^2 - (x - y)^2) / 4 := multiply_via_squaring x y
+  -- Compute multiplyViaYarotskyDeep − x*y as a polarisation of the
+  -- two yarotskyDeepMLP error terms.
+  have h_diff :
+      multiplyViaYarotskyDeep M k x y - x * y =
+        (((2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x + y| / (2 * M)) - (x + y)^2) -
+          ((2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M)) - (x - y)^2)) / 4 := by
+    unfold multiplyViaYarotskyDeep
+    rw [h_xy]
+    ring
+  rw [h_diff]
+  -- |(...) / 4| = |...| / 4.
+  rw [abs_div]
+  have h4 : |(4 : ℝ)| = 4 := abs_of_pos (by norm_num)
+  rw [h4]
+  -- Triangle inequality (proven manually to avoid abs_sub name resolution).
+  have h_tri :
+      |((2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x + y| / (2 * M)) - (x + y)^2) -
+        ((2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M)) - (x - y)^2)|
+        ≤ |(2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x + y| / (2 * M)) - (x + y)^2| +
+          |(2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M)) - (x - y)^2| := by
+    have hA_le := le_abs_self
+        ((2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x + y| / (2 * M)) - (x + y)^2)
+    have hA_ge := neg_abs_le
+        ((2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x + y| / (2 * M)) - (x + y)^2)
+    have hB_le := le_abs_self
+        ((2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M)) - (x - y)^2)
+    have hB_ge := neg_abs_le
+        ((2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M)) - (x - y)^2)
+    rw [abs_le]
+    refine ⟨?_, ?_⟩
+    · linarith
+    · linarith
+  have h_num_bound :
+      |((2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x + y| / (2 * M)) - (x + y)^2) -
+        ((2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M)) - (x - y)^2)|
+        ≤ 2 * (2^(-(2 * k : ℤ)) * (2 * M)^2) := by
+    have hsum := add_le_add h_sum_err h_diff_err
+    have : 2^(-(2 * k : ℤ)) * (2 * M)^2 + 2^(-(2 * k : ℤ)) * (2 * M)^2 =
+        2 * (2^(-(2 * k : ℤ)) * (2 * M)^2) := by ring
+    linarith [h_tri]
+  -- Now divide by 4 and simplify (2M)² = 4M² to get 2 · 2^(-2k) · M².
+  -- Now bound the result: divide h_num_bound by 4.
+  -- |numerator| ≤ 2 * (2^(-2k) * (2M)^2) = 8 * 2^(-2k) * M^2.
+  -- |numerator| / 4 ≤ 8 * 2^(-2k) * M^2 / 4 = 2 * 2^(-2k) * M^2.
+  -- Use linarith on h_num_bound (positive divisor commutes through ≤).
+  have h_pow_M : ((2 : ℝ) * M)^2 = 4 * M^2 := by ring
+  rw [h_pow_M] at h_num_bound
+  -- Rearrange: |...| / 4 ≤ 2 * 2^(-(2k)) * M^2
+  -- iff |...| ≤ 4 * (2 * 2^(-(2k)) * M^2) = 8 * 2^(-(2k)) * M^2.
+  -- We have |...| ≤ 2 * (2^(-(2k)) * (4 * M^2)) = 8 * 2^(-(2k)) * M^2 — same thing.
+  have h_simp : 2 * (2^(-(2 * k : ℤ)) * (4 * M^2)) = 4 * (2 * 2^(-(2 * k : ℤ)) * M^2) := by ring
+  rw [h_simp] at h_num_bound
+  -- Now h_num_bound : |...| ≤ 4 * (2 * 2^(-2k) * M^2)
+  -- Goal: |...| / 4 ≤ 2 * 2^(-2k) * M^2
+  -- This is `le_div_iff` style: a/4 ≤ b iff a ≤ 4*b (for 4 > 0).
+  rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 4)]
+  linarith [h_num_bound]
+
+/-- **Phase D — equational form: `multiplyViaYarotskyDeep` decomposes
+    into the polarisation identity applied to deep Yarotsky squarings.**
+
+    Records the architectural fact that
+    `multiplyViaYarotskyDeep M k x y` is *literally* the polarisation
+    expression with `(x+y)²` and `(x−y)²` replaced by their respective
+    `yarotskyDeepMLP k` deep-network approximants (scaled by `(2M)²`
+    and divided by 4).
+
+    Together with `relu_multiplication_of_yarotsky` this gives the
+    full Phase D content: an explicit deep ReLU MLP for `x · y` plus
+    its certified error bound. -/
+theorem multiplyViaYarotskyDeep_eq_polarisation (M : ℝ) (k : ℕ) (x y : ℝ) :
+    multiplyViaYarotskyDeep M k x y =
+      ((2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x + y| / (2 * M)) -
+       (2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M))) / 4 := by
+  rfl
+
 /-- **Stone-Weierstrass density on `C((Fin n → ℝ), ℝ)` for the
     coordinate-projection subalgebra (genuine theorem, session 345).**
 
@@ -2495,6 +2720,22 @@ theorem neural_output_computable_on_rationals
 #print axioms relu_squaring_of_yarotsky_k1
 #print axioms relu_squaring_of_yarotsky_deep
 
+-- Phase D type checks — Stream C iter 7 (session 347)
+-- The polarisation identity + the deep-MLP composite for x · y.
+-- All sorry-free, depending only on foundational axioms.
+#check @multiply_via_squaring
+#check @abs_add_le_two_mul_M
+#check @abs_sub_le_two_mul_M
+#check @multiplyViaYarotskyDeep
+#check @multiplyViaYarotskyDeep_eq_polarisation
+#check @relu_multiplication_of_yarotsky
+
+#print axioms multiply_via_squaring
+#print axioms abs_add_le_two_mul_M
+#print axioms abs_sub_le_two_mul_M
+#print axioms multiplyViaYarotskyDeep_eq_polarisation
+#print axioms relu_multiplication_of_yarotsky
+
 end PhysProof
 
 -- ============================================================
@@ -2527,5 +2768,11 @@ assert_no_sorry Yarotsky.yarotskyDeepMLP_eq_yarotskyApprox
 assert_no_sorry relu_add_relu_neg
 assert_no_sorry relu_squaring_of_yarotsky_k1
 assert_no_sorry relu_squaring_of_yarotsky_deep
+-- Stream C iter 7 (session 347) — Phase D: multiplication via squaring
+assert_no_sorry multiply_via_squaring
+assert_no_sorry abs_add_le_two_mul_M
+assert_no_sorry abs_sub_le_two_mul_M
+assert_no_sorry multiplyViaYarotskyDeep_eq_polarisation
+assert_no_sorry relu_multiplication_of_yarotsky
 end PhysProof
 -- ============================================================

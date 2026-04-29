@@ -268,7 +268,7 @@ deep form; the 2-layer width-blowup is an additional engineering step
 deferred to a future iteration. The deep form is **mathematically primary
 and constructively explicit**.
 
-### Phase D: Product reduction (~150 lines)
+### Phase D: Product reduction (~150 lines) — **LANDED session 347 iter 7**
 
 Prove `multiply_via_squaring`:
 ```
@@ -277,6 +277,68 @@ x · y = ((x + y)² - (x - y)²) / 4
 gives multiplication via two applications of `relu_squaring` plus an
 affine combination. Iterating this reduces any monomial of degree `d`
 to `O(d log d)` ReLU layers.
+
+**Status (Stream C iter 7, session 347): COMPLETE — six new sorry-free
+declarations (zero `sorryAx`, +200 LOC).**
+
+Landed:
+- `multiply_via_squaring` — the polarisation identity `x · y =
+  ((x + y)² − (x − y)²) / 4`. One-line `ring` proof.
+- `abs_add_le_two_mul_M` — helper bound `|x + y| ≤ 2M` from
+  `|x|, |y| ≤ M`. Proved via `abs_le` + `linarith` (avoids `abs_add`
+  name resolution issue with the surrounding lemma name).
+- `abs_sub_le_two_mul_M` — helper bound `|x − y| ≤ 2M`. Same
+  pattern.
+- `multiplyViaYarotskyDeep M k x y` — explicit composite function:
+  two parallel copies of `yarotskyDeepMLP k` (one applied to `(x+y)`,
+  one to `(x−y)`) plus a final affine subtract-and-divide head.
+  Architecture: `O(k)` depth, `O(k)` ReLU units total (3 per layer × k
+  layers, doubled for the two copies).
+- `multiplyViaYarotskyDeep_eq_polarisation` — equational form: the
+  composite IS the polarisation expression with deep Yarotsky
+  approximants substituted. `rfl`-provable.
+- `relu_multiplication_of_yarotsky` — **headline theorem.** For
+  `|x|, |y| ≤ M`,
+  `|multiplyViaYarotskyDeep M k x y − x · y| ≤ 2 · 2^{-2k} · M²`.
+  Proved by:
+  1. Polarisation: `x · y = ((x+y)² − (x−y)²) / 4`.
+  2. Triangle inequality on `|x + y|, |x - y| ≤ 2M`.
+  3. Apply `relu_squaring_of_yarotsky_deep` with effective scale
+     `2M` to each of `(x+y)` and `(x−y)`. Each Yarotsky error is
+     `≤ 2^{-2k} · (2M)² = 4 · 2^{-2k} · M²`.
+  4. Triangle inequality + division by 4: combined error
+     `≤ 2 · 2^{-2k} · M²`.
+
+**All six theorems depend ONLY on `[propext, Classical.choice,
+Quot.sound]` — no `sorryAx`, no auxiliary axioms.**
+
+**Mathematical insight from iter 7.** The polarisation identity
+reduces multiplication to two squarings WITHOUT introducing any
+new approximation. The two squaring approximations and the two
+absolute values combine *additively* via the triangle inequality
+(plus the divide-by-4 in the polarisation), giving exactly
+`2 · 2^{-2k} · M²` total error. This is the natural deep-network
+composition: `O(k)` depth and `O(k)` width for *bilinear* operations,
+matching Yarotsky's Proposition 3 (multiplication via squaring).
+
+**Iter 7 implementation note.** The proof had three Lean-engineering
+gotchas that took several iterations to resolve:
+1. **Self-recursion via name resolution.** Naming the helper
+   `abs_add_le_two_mul` made Lean's elaborator silently rebind
+   `abs_add` to a recursive partial application within the body of
+   that helper, producing a `sorry` rather than calling Mathlib's
+   `_root_.abs_add`. Renamed to `abs_add_le_two_mul_M` (the `_M`
+   suffix breaks the name-prefix coincidence).
+2. **`abs_sub` ambiguity.** Mathlib's `abs_sub` is the symmetry
+   lemma `|a - b| = |b - a|`, not the triangle inequality
+   `|a - b| ≤ |a| + |b|`. Replaced the calc-step `abs_sub _ _`
+   with an explicit case-analysis proof via `abs_le` +
+   `le_abs_self`/`neg_abs_le` + `linarith`.
+3. **`div_le_div_of_nonneg_right` unification.** The expected
+   form `a / 4 ≤ b / 4` from `a ≤ b` failed to unify cleanly.
+   Replaced with `div_le_iff₀` + `linarith`.
+
+After fixing all three, the proof is ~75 LOC of clean Lean.
 
 ### Phase E: Full polynomial reduction (~200 lines)
 
