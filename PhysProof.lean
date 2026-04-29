@@ -50,6 +50,7 @@ import PhysProof.Validation.QuantumGravity.MyrheimMeyerTest
 import PhysProof.Validation.QuantumGravity.MyrheimMeyerHighDimTest
 import PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest
 import PhysProof.Validation.CosmologyGravity.PrecisionGRTest
+import PhysProof.Validation.CosmologyGravity.ClassicalAndPTATest
 import PhysProof.Validation.CondensedMatter.CondensedMatterBenchmarksTest
 import PhysProof.Validation.CondensedMatter.GrapheneQHETest
 import PhysProof.Validation.InformationTheoryBenchmarksTest

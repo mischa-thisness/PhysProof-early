@@ -159,7 +159,7 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Open sorrys | 7 (precisely typed) |
 | Headline done | 779 = 693 genuine + 20 specified + 65 axiom-discharged + 1 vacuous |
 | Axioms | 120 across ≈54 files; ~33% with experimental coverage; trust-weighted avg 1.89 (target ≤ 2.20) |
-| Experiments | 184 across 53 Validation/ files (7 domains — the "PDG for proof assistants") |
+| Experiments | 187 across 54 Validation/ files (7 domains — the "PDG for proof assistants") |
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 222 (across 11 phases, 0–10) |
 | Heartbeats (Claude.Nature.md) | 136 |
@@ -374,7 +374,7 @@ PhysProof/
 
 ## Selected proven results
 
-As of session 348: 779 headline theorems done (693 genuine + 20 specified + 65 axiom-discharged + 1 vacuous) against 4 attackable open sorrys (3 statement-level findings from session 347 plus the `relu_squaring_of_yarotsky` headline, advanced through `_k0/_k1/_k2/_k3` partial retirements; the FockSpace continuity harness closed in session 322 via `creationComponent_bounded` + `annihilationComponent_bounded`; FockSpace completeness arc closed across sessions 328-329 via `HilbertSymmetricPower` / `HilbertExteriorPower` wrappers + density-extended `creationH` / `annihilationH` / fermionic ladder lifts, retiring the 2 fatigued `*Alg.instCompleteSpace` mathlib-blockers as orphans), 3 stuck (all paper-§8 permanent admissions). 184 experiments across 53 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments (information_theory domain expanded session 331 via `QuantumCloningTest` + `HeisenbergMetrologyTest` to 28 entries). Highlights:
+As of session 348: 779 headline theorems done (693 genuine + 20 specified + 65 axiom-discharged + 1 vacuous) against 4 attackable open sorrys (3 statement-level findings from session 347 plus the `relu_squaring_of_yarotsky` headline, advanced through `_k0/_k1/_k2/_k3` partial retirements; the FockSpace continuity harness closed in session 322 via `creationComponent_bounded` + `annihilationComponent_bounded`; FockSpace completeness arc closed across sessions 328-329 via `HilbertSymmetricPower` / `HilbertExteriorPower` wrappers + density-extended `creationH` / `annihilationH` / fermionic ladder lifts, retiring the 2 fatigued `*Alg.instCompleteSpace` mathlib-blockers as orphans), 3 stuck (all paper-§8 permanent admissions). 187 experiments across 54 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments (information_theory domain expanded session 331 via `QuantumCloningTest` + `HeisenbergMetrologyTest` to 28 entries; cosmology_gravity expanded session 348 via `ClassicalAndPTATest` to 23 entries). Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 
@@ -495,7 +495,7 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 
 ## Feasibility
 
-Counts as of session 348 (2026-04-29): 786 declarations · 779 honest headline done (693 genuine + 20 specified + 65 axiom-discharged + 1 vacuous) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 4 attackable open · 120 axioms (avg trust level 1.89, exceeding the 2.20 target) · 184 experiments across 53 `Validation/` files in 7 domains. **All five pillars + L5 audit SHAPED**; v4.0.0 release-audit BLOCKED only on the Mathlib upstream criterion (0 of 3+ PRs filed).
+Counts as of session 348 (2026-04-29): 786 declarations · 779 honest headline done (693 genuine + 20 specified + 65 axiom-discharged + 1 vacuous) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 4 attackable open · 120 axioms (avg trust level 1.89, exceeding the 2.20 target) · 187 experiments across 54 `Validation/` files in 7 domains. **All five pillars + L5 audit SHAPED**; v4.0.0 release-audit BLOCKED only on the Mathlib upstream criterion (0 of 3+ PRs filed).
 
 | Tier | Target | Status |
 |------|--------|--------|
@@ -512,7 +512,7 @@ Counts as of session 348 (2026-04-29): 786 declarations · 779 honest headline d
 | 10 | AWARENESS — *The Participatory Proof* (paper published April 2026) | Capstone proved -- four-condition predicate `IsAware ε` (A1 alphabetization closure + A2 thermodynamic grounding + A3 honest self-accounting + A4 empirical coupling), `physproof_isAware` axiom-discharged against 4 instance-specific axioms, `physproof_isAware_unconditional` honest sorry companion (session 257); `Core.lean` zero sorrys / zero axioms |
 | 10b | Triangle families across Foundations subdirectories | 3 of 3 landed -- Info-thermodynamic (s272/s275 Tet) · Holographic (s276/s279 Tet) · Pregeometric (s280/s281 Tet); each is a Triangle of `Validation/` Measurements + a 4th operational vertex |
 | 11 | *In-Verse Elephant* metatheory (paper published April 2026, session 306) | Compiled -- 4 modules in `Foundations/Metatheory/` (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps); 5-to-4 phenomenon-to-bucket correspondence + 4 §4 gap closures over A1-A4; 3 paper-§8 admissions as permanent sorrys (DO NOT DISCHARGE per project policy) |
-| ⊥ | Empirical-grounding layer (cross-phase) | 184 experiments across 53 `Validation/` files in 7 domains: particle_physics 66 · information_theory 28 · quantum_gravity 24 · condensed_matter 22 · quantum_info 22 · cosmology_gravity 20 · other 2; PDG 2024 + CODATA 2022 + DOI-cited; ~33% of 128 axioms have experimental coverage via the dependency graph |
+| ⊥ | Empirical-grounding layer (cross-phase) | 187 experiments across 54 `Validation/` files in 7 domains: particle_physics 66 · information_theory 28 · quantum_gravity 24 · cosmology_gravity 23 · condensed_matter 22 · quantum_info 22 · other 2; PDG 2024 + CODATA 2022 + DOI-cited; ~33% of 120 axioms have experimental coverage via the dependency graph |
 
 ## License
 
