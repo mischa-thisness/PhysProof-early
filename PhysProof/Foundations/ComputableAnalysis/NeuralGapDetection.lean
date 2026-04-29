@@ -1471,28 +1471,55 @@ noncomputable def gapExtendedScalar (n : ℕ) (v : Fin (n * n) → ℝ) : ℝ :=
   spectralGapMatrix (symmUnflatSubtype n v).1 (symmUnflatSubtype n v).2
 
 lemma continuous_gapExtendedScalar (n : ℕ) : Continuous (gapExtendedScalar n) := by
-  have h_weyl := spectralGapMatrix_continuous n
-    (fun k => hermitian_eigenvalues₀_continuous n k)
-  exact h_weyl.comp (continuous_symmUnflatSubtype n)
+  -- Migrated session 347: use `spectralGapMatrix_continuous_split` instead of
+  -- the full `∀ k` form. Discharges the `n-1` (smallest) slice via the proven
+  -- `hermitian_smallest_eigenvalue_continuous` (s344). The live axiom
+  -- dependency on `hermitian_eigenvalues₀_continuous` is now restricted to
+  -- the `n-2` (mid-index) slice only, matching the active-surface shrinkage
+  -- programme started in s345. For `n ≤ 1` the gap is constantly 0.
+  by_cases hn : 2 ≤ n
+  · have h_eig_n_minus_2 := hermitian_eigenvalues₀_continuous n
+      ⟨n - 2, by rw [Fintype.card_fin]; omega⟩
+    have h_eig_n_minus_1 := hermitian_smallest_eigenvalue_continuous (by omega : 1 ≤ n)
+    have h_weyl :=
+      spectralGapMatrix_continuous_split n hn h_eig_n_minus_2 h_eig_n_minus_1
+    exact h_weyl.comp (continuous_symmUnflatSubtype n)
+  · -- `2 ≤ n` false: `spectralGapMatrix` returns 0 by definition.
+    have h_const : gapExtendedScalar n = fun _ => 0 := by
+      ext v
+      unfold gapExtendedScalar
+      simp only [spectralGapMatrix, hn, ↓reduceDIte]
+    rw [h_const]
+    exact continuous_const
 
 /-- `gapExtended` is continuous. -/
 lemma continuous_gapExtended (n : ℕ) : Continuous (gapExtended n) := by
+  -- Migrated session 347: same shrinkage as `continuous_gapExtendedScalar`.
   apply continuous_pi
   intro _
-  -- Rewrite the projection goal through the subtype lift.
-  have h_weyl :
-      Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
-        spectralGapMatrix p.1 p.2) :=
-    spectralGapMatrix_continuous n
-      (fun k => hermitian_eigenvalues₀_continuous n k)
-  have h_map :
-      Continuous (fun v : Fin (n * n) → ℝ => symmUnflatSubtype n v) :=
-    continuous_symmUnflatSubtype n
-  -- The composition matches `gapExtended n v _` via subtype projection.
-  have := h_weyl.comp h_map
-  -- `this : Continuous (fun v => spectralGapMatrix (symmUnflatSubtype n v).1 (symmUnflatSubtype n v).2)`
-  -- which is exactly `fun v => gapExtended n v _` by beta + projection reduction.
-  exact this
+  by_cases hn : 2 ≤ n
+  · have h_eig_n_minus_2 := hermitian_eigenvalues₀_continuous n
+      ⟨n - 2, by rw [Fintype.card_fin]; omega⟩
+    have h_eig_n_minus_1 := hermitian_smallest_eigenvalue_continuous (by omega : 1 ≤ n)
+    have h_weyl :
+        Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+          spectralGapMatrix p.1 p.2) :=
+      spectralGapMatrix_continuous_split n hn h_eig_n_minus_2 h_eig_n_minus_1
+    have h_map :
+        Continuous (fun v : Fin (n * n) → ℝ => symmUnflatSubtype n v) :=
+      continuous_symmUnflatSubtype n
+    have := h_weyl.comp h_map
+    exact this
+  · -- `2 ≤ n` false: each component of `gapExtended n v` is `0`.
+    have h_const : (fun v : Fin (n * n) → ℝ =>
+        spectralGapMatrix (symmUnflatSubtype n v).1 (symmUnflatSubtype n v).2) =
+        fun _ => 0 := by
+      ext v
+      simp only [spectralGapMatrix, hn, ↓reduceDIte]
+    rw [show (fun v : Fin (n * n) → ℝ => gapExtended n v _) =
+          fun v => spectralGapMatrix (symmUnflatSubtype n v).1
+            (symmUnflatSubtype n v).2 from rfl, h_const]
+    exact continuous_const
 
 /-! ## Active-surface shrinkage: small-n case-split (session 346 iter 13)
 
