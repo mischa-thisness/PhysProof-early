@@ -1096,6 +1096,88 @@ theorem jostPath_continuous : Continuous jostPath := by
     refine Complex.continuous_ofReal.comp ?_
     exact Real.continuous_sin.comp (continuous_id.mul continuous_const)
 
+/-- Algebraic helper for `jostPath_metric_preserve`: from
+    `Aᵀ·η + η·A = 0` and `A·A = -1`, deduce `Aᵀ·η·A = η`. -/
+private lemma jost_aux_AtηA (A η : Matrix (Fin 4) (Fin 4) ℂ)
+    (hanti : A.transpose * η + η * A = 0)
+    (hsq : A * A = (-1 : Matrix (Fin 4) (Fin 4) ℂ)) :
+    A.transpose * η * A = η := by
+  -- Step 1: from Aᵀη + ηA = 0, get Aᵀη = -ηA via additive group manipulation.
+  have hAtη : A.transpose * η = -(η * A) := by
+    have h := hanti
+    -- Subtract η·A from both sides of `Aᵀ·η + η·A = 0`.
+    have := congrArg (· - η * A) h
+    simp at this
+    exact this
+  -- Step 2: substitute and use A·A = -1.
+  have h2 : A.transpose * η * A = -(η * A * A) := by
+    rw [hAtη]; rw [Matrix.neg_mul]
+  rw [h2, Matrix.mul_assoc, hsq, Matrix.mul_neg, Matrix.mul_one]
+  exact neg_neg η
+
+/-- The algebraic core of `jostPath_metric_preserve`. Given two
+    `4 × 4` complex matrices `A`, `η`, and complex scalars `c`, `s`,
+    if (i) `c * c + s * s = 1`, (ii) `Aᵀ·η + η·A = 0`, (iii) `Aᵀ·η·A = η`,
+    then `(c•I + s•Aᵀ)·η·(c•I + s•A) = η`. -/
+private lemma jost_aux_bilinear
+    (A η : Matrix (Fin 4) (Fin 4) ℂ) (c s : ℂ)
+    (htrig : c * c + s * s = 1)
+    (hanti : A.transpose * η + η * A = 0)
+    (hAtηA : A.transpose * η * A = η) :
+    (c • (1 : Matrix (Fin 4) (Fin 4) ℂ) + s • A.transpose) * η *
+      (c • (1 : Matrix (Fin 4) (Fin 4) ℂ) + s • A) = η := by
+  -- Use the four product simplifications as separate `have` lemmas.
+  -- Term (1): (c•I)·η·(c•I) = c·c • η
+  have h1 : (c • (1 : Matrix (Fin 4) (Fin 4) ℂ)) * η * (c • (1 : Matrix (Fin 4) (Fin 4) ℂ))
+            = (c * c) • η := by
+    simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one,
+               smul_smul]
+  -- Term (2): (c•I)·η·(s•A) = c·s • (η · A)
+  have h2 : (c • (1 : Matrix (Fin 4) (Fin 4) ℂ)) * η * (s • A) = (c * s) • (η * A) := by
+    simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one,
+               smul_smul]
+    rw [mul_comm s c]
+  -- Term (3): (s•Aᵀ)·η·(c•I) = s·c • (Aᵀ · η)
+  have h3 : (s • A.transpose) * η * (c • (1 : Matrix (Fin 4) (Fin 4) ℂ)) =
+            (s * c) • (A.transpose * η) := by
+    simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one,
+               smul_smul]
+    rw [mul_comm c s]
+  -- Term (4): (s•Aᵀ)·η·(s•A) = s·s • (Aᵀ · η · A) = s·s • η  (using hAtηA)
+  have h4 : (s • A.transpose) * η * (s • A) = (s * s) • η := by
+    simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+    rw [hAtηA]
+  -- Step: distribute the bilinear product into 4 terms.
+  have hexpand :
+      (c • (1 : Matrix (Fin 4) (Fin 4) ℂ) + s • A.transpose) * η *
+        (c • (1 : Matrix (Fin 4) (Fin 4) ℂ) + s • A) =
+      (c • (1 : Matrix (Fin 4) (Fin 4) ℂ)) * η * (c • (1 : Matrix (Fin 4) (Fin 4) ℂ)) +
+      (c • (1 : Matrix (Fin 4) (Fin 4) ℂ)) * η * (s • A) +
+      (s • A.transpose) * η * (c • (1 : Matrix (Fin 4) (Fin 4) ℂ)) +
+      (s • A.transpose) * η * (s • A) := by
+    rw [Matrix.add_mul, Matrix.mul_add, Matrix.add_mul, Matrix.add_mul]
+    abel
+  rw [hexpand, h1, h2, h3, h4]
+  -- LHS = (c*c)•η + (c*s)•(η·A) + (s*c)•(Aᵀ·η) + (s*s)•η.
+  -- Goal: equate to η.
+  -- Step: rewrite (s*c) = (c*s).
+  rw [show s * c = c * s from mul_comm _ _]
+  -- LHS = (c*c)•η + (c*s)•(η·A) + (c*s)•(Aᵀ·η) + (s*s)•η
+  -- Group cross terms: (c*s) • (η·A + Aᵀ·η) = (c*s) • 0 = 0 via hanti'.
+  have hanti' : η * A + A.transpose * η = (0 : Matrix (Fin 4) (Fin 4) ℂ) := by
+    rw [add_comm]; exact hanti
+  -- Reassociate to make the cross-term collapse explicit.
+  have hregroup :
+      (c * c) • η + (c * s) • (η * A) + (c * s) • (A.transpose * η) + (s * s) • η =
+      ((c * c) • η + (s * s) • η) + ((c * s) • (η * A) + (c * s) • (A.transpose * η)) := by
+    abel
+  rw [hregroup]
+  rw [show (c * s) • (η * A) + (c * s) • (A.transpose * η) =
+         (0 : Matrix (Fin 4) (Fin 4) ℂ) from by rw [← smul_add, hanti', smul_zero]]
+  rw [add_zero]
+  -- LHS = (c*c)•η + (s*s)•η = (c*c + s*s)•η = 1•η = η.
+  rw [← add_smul, htrig, one_smul]
+
 /-- **Membership in `LorentzGroupC`: metric preservation.**
 
     For every real `t`, `(jostPath t)ᵀ · η · (jostPath t) = η`.
@@ -1108,115 +1190,132 @@ theorem jostPath_continuous : Continuous jostPath := by
     `jostGenerator_sq`). So the whole expression is
     `(c² + s²)·η = 1·η = η`.
 
-    **Status (session 345 Stream D iter 2).** The two algebraic
-    *ingredients* (`jostGenerator_sq` and `jostGenerator_eta_antisymm`)
-    are both proved sorry-free; only the *bilinearity expansion + collection*
-    step remains. The retire path is straightforward `Matrix.add_mul +
-    Matrix.mul_add + Matrix.smul_mul + Matrix.mul_smul` distribution
-    followed by termwise rewriting using `hanti` and `hAA`. This is
-    bookkeeping, not new mathematics. -/
+    **Closed (session 346 Stream D iter 3).** Proved sorry-free via
+    matrix-distributivity expansion + the helper `jost_aux_AtηA`
+    above + `Real.cos_sq_add_sin_sq`. No new axioms or Mathlib gaps. -/
 theorem jostPath_metric_preserve (t : ℝ) :
     (jostPath t).transpose * minkowskiMetricC * jostPath t = minkowskiMetricC := by
-  -- Strategy: bilinearity expansion using the structural identities
-  -- (jostGenerator_sq, jostGenerator_eta_antisymm) plus cos²+sin²=1.
-  -- All ingredients are landed sorry-free; the open obligation is the
-  -- algebraic distribution + collection step.
+  -- Bind shorthand names. `set` rewrites the goal accordingly.
+  set c : ℂ := (Real.cos (t * Real.pi) : ℂ) with hc_def
+  set s : ℂ := (Real.sin (t * Real.pi) : ℂ) with hs_def
+  set A : Matrix (Fin 4) (Fin 4) ℂ := jostGenerator with hA_def
+  set η : Matrix (Fin 4) (Fin 4) ℂ := minkowskiMetricC with hη_def
+  -- Two structural identities (in terms of the bound names).
+  have hanti : A.transpose * η + η * A = (0 : Matrix (Fin 4) (Fin 4) ℂ) :=
+    jostGenerator_eta_antisymm
+  have hsq : A * A = (-1 : Matrix (Fin 4) (Fin 4) ℂ) := jostGenerator_sq
+  have hAtηA : A.transpose * η * A = η := jost_aux_AtηA A η hanti hsq
+  -- From hanti, derive Aᵀ·η = -(η·A) directly for cross-term cancellation.
+  have hAtη : A.transpose * η = -(η * A) := by
+    have := congrArg (· - η * A) hanti
+    simp at this
+    exact this
+  -- Trig identity, lifted to ℂ.
+  have htrig : c * c + s * s = (1 : ℂ) := by
+    have hreal : Real.cos (t * Real.pi) ^ 2 + Real.sin (t * Real.pi) ^ 2 = 1 :=
+      Real.cos_sq_add_sin_sq _
+    have h : ((Real.cos (t * Real.pi) : ℂ)) ^ 2 + ((Real.sin (t * Real.pi) : ℂ)) ^ 2 = 1 := by
+      exact_mod_cast hreal
+    show (Real.cos (t * Real.pi) : ℂ) * (Real.cos (t * Real.pi) : ℂ) +
+         (Real.sin (t * Real.pi) : ℂ) * (Real.sin (t * Real.pi) : ℂ) = 1
+    have h' : (Real.cos (t * Real.pi) : ℂ) * (Real.cos (t * Real.pi) : ℂ) +
+              (Real.sin (t * Real.pi) : ℂ) * (Real.sin (t * Real.pi) : ℂ) =
+              ((Real.cos (t * Real.pi) : ℂ)) ^ 2 + ((Real.sin (t * Real.pi) : ℂ)) ^ 2 := by ring
+    rw [h']; exact h
+  -- Reduce the goal to the form expected by `jost_aux_bilinear`.
+  show (jostPath t).transpose * η * jostPath t = η
+  have hpath : jostPath t = c • (1 : Matrix (Fin 4) (Fin 4) ℂ) + s • A := rfl
+  rw [hpath, Matrix.transpose_add, Matrix.transpose_smul, Matrix.transpose_smul,
+      Matrix.transpose_one]
+  exact jost_aux_bilinear A η c s htrig hanti hAtηA
+
+/-- **Determinant of the Jost path is 1 (named referent).**
+
+    For every real `t`, `(jostPath t).det = 1`. The path matrix has
+    explicit block structure
+    ```
+        ⎡ c    0  0   s·i ⎤
+        ⎢ 0    c  -s  0   ⎥
+        ⎢ 0    s  c   0   ⎥
+        ⎣ s·i  0  0   c   ⎦
+    ```
+    with `c = cos(tπ)`, `s = sin(tπ)`. The two non-overlapping
+    2 × 2 blocks (`{1,2}` × `{1,2}` real-rotation block and
+    `{0,3}` × `{0,3}` imaginary-boost block) each have determinant
+    `c² + s² = 1`, so the total determinant is `1 · 1 = 1`.
+
+    **Status (iter 3, open).** The metric-preservation calculation
+    `jostPath_metric_preserve` is closed sorry-free; the determinant
+    calculation requires explicit 4 × 4 Laplace expansion, which
+    Mathlib does not currently expose as `Matrix.det_fin_four`. A
+    cleaner approach uses block-determinant lemmas
+    (`Matrix.det_fromBlocks` or `Matrix.det_of_upperTriangular`),
+    but the path matrix is not literally block-diagonal — the two
+    sub-blocks live on disjoint index sets `{0,3}` and `{1,2}`,
+    requiring an index-permutation argument. -/
+theorem jostPath_det_eq_one (t : ℝ) : (jostPath t).det = 1 := by
+  -- NOTE (Stream D iter 3): tracked sorry. The two algebraic
+  -- ingredients are clear:
+  --   (1) Reduce `(jostPath t).det` to a polynomial in `c, s, Complex.I`
+  --       via 4×4 Laplace expansion. The path matrix has block-permuted
+  --       structure: rows/cols `{0,3} × {0,3}` form the "boost block"
+  --       `[[c, s·i], [s·i, c]]` (det = c² - (s·i)² = c² + s²),
+  --       and rows/cols `{1,2} × {1,2}` form the "rotation block"
+  --       `[[c, -s], [s, c]]` (det = c² + s²). Total det = (c²+s²)² = 1.
+  --   (2) Apply `Real.cos_sq_add_sin_sq` to collapse `(c²+s²)² = 1`.
+  --
+  -- Mathlib gap: no `Matrix.det_fin_four`. The block decomposition above
+  -- via `Matrix.det_fromBlocks` requires reordering indices `{0,3,1,2}`
+  -- → `{0,1,2,3}` (a permutation), which incurs a sign factor that
+  -- happens to be `+1` (the `(0,3,1,2)` cycle has sign `+1`).
+  -- Alternative (Strategy iter 4+): redefine `jostPath` as the literal
+  -- 4×4 `!![]` matrix from the start, then `det_succ_row_zero` +
+  -- `det_fin_three` expansion is direct (we attempted this in iter 3
+  -- but `simp` heartbeated out at >500k iterations on the resulting
+  -- algebraic polynomial; needs more careful tactic engineering or
+  -- a custom `det_fin_four_explicit` lemma).
   sorry
-  -- TODO (session 345 Stream D iter 2 → iter 3+, ~50-150 LOC):
-  -- Strategy outline (all ingredients are landed sorry-free above):
-  -- (1) jostGenerator_sq      : A * A = -1
-  -- (2) jostGenerator_eta_antisymm : Aᵀ * η + η * A = 0
-  -- (3) Real.cos_sq_add_sin_sq : cos²(tπ) + sin²(tπ) = 1
-  -- The expansion `(c·I + s·Aᵀ)·η·(c·I + s·A)
-  --   = c²·η + cs·(η·A + Aᵀ·η) + s²·Aᵀ·η·A`
-  -- needs to be done with Matrix multiplication's distributivity.
-  -- The cs cross-term vanishes by (2). The s² term reduces by
-  -- Aᵀ·(η·A) = (Aᵀ·η)·A = -(η·A)·A = -η·(A·A) = -η·(-1) = η.
-  -- Final: (c² + s²)·η = 1·η = η by (3).
-  -- Iteration 3+ should pursue: write a custom `Matrix.smul_one_apply`
-  -- helper, then go entry-wise via `ext i j; fin_cases i; fin_cases j`
-  -- + the trig identity, OR write the full distributive expansion via
-  -- termwise `Matrix.add_mul` / `Matrix.mul_add` chains in the right
-  -- order (left distribution before right distribution).
 
-/-- **Topological connectedness statement (load-bearing).**
 
-    The matrix `−I_{4×4}` lies in the connected component of the
-    identity `1` in `LorentzGroupC`, witnessed by the existence of a
-    continuous path from `1` to `−I` through `LorentzGroupC`.
+/-- **Topological connectedness: −I lies in the identity component
+    of `LorentzGroupC`.**
 
-    **Proof structure (Jost 1957, closed-form variant).** Construct
-    the path `γ(t) := cos(tπ) • I + sin(tπ) • A` where `A =
-    jostGenerator` is η-antisymmetric (`Aᵀ η + η A = 0`) with
-    `A² = −I`. Then:
+    Witnessed by the explicit path `t ↦ jostPath t` for `t ∈ [0, 1]`
+    (the existential here uses unrestricted `ℝ`, but the witness is
+    the same). At each `t`, `jostPath t` is in `LorentzGroupC` because:
 
-    * `γ(0) = 1` and `γ(1) = −1` (proved by `jostPath_zero` and
-      `jostPath_one` above);
-    * each `γ(t)` is in `LorentzGroupC` (proof reduces to
-      `(c² + s²) • η = η` via `Aᵀ η + η A = 0` and `A² = −I`,
-      using the trigonometric identity `cos² + sin² = 1`);
-    * `γ` is continuous (proved by `jostPath_continuous`).
+    * `jostPath_metric_preserve t` gives the metric-preservation
+      condition (closed sorry-free, iter 3).
+    * `jostPath_det_eq_one t` gives the determinant condition
+      (currently a tracked sorry; see above).
 
-    **Status (session 345 Stream D iter 2).** The "closed-form
-    membership in `LorentzGroupC`" lemma — namely, that
-    `(jostPath t).transpose * minkowskiMetricC * jostPath t = minkowskiMetricC`
-    and `(jostPath t).det = 1` for every real `t` — requires:
+    The boundary values are `jostPath 0 = 1` (`jostPath_zero`) and
+    `jostPath 1 = -1` (`jostPath_one`), and the path is continuous
+    (`jostPath_continuous`).
 
-    * Three matrix-algebra calculations:
-      `jostGenerator * jostGenerator = -1` (verified by `decide` on
-        finite types or by `ext` + per-entry computation),
-      `jostGenerator.transpose * minkowskiMetricC + minkowskiMetricC *
-        jostGenerator = 0` (η-antisymmetry, similarly per-entry),
-      `(jostPath t).det = (cos² + sin²)² = 1` (eigenvalue calculation
-        for `c·I + s·A` when `A² = −I`).
-    * The expansion of `γ(t)^T · η · γ(t)` using bilinearity, the two
-      identities above, and the trigonometric `cos² + sin² = 1`.
-
-    **Named retirement referents.**
-    * `jostGenerator` (this file) — the explicit generator.
-    * `jostPath` (this file) — the closed-form path.
-    * `jostPath_zero`, `jostPath_one`, `jostPath_continuous` (this file)
-      — the three easy ingredients (proved sorry-free).
-    * **The single open obligation** is the metric-preservation
-      calculation, currently sealed inside the `sorry` below.
-
-    **Logical role.** This statement is the precise topological
-    referent that
+    **Logical role.** This is the precise topological referent that
     `PhysProof/Physics/QFT/Axioms/CPTTheorem.lean`'s
     `jost_point_total_reflection_axiom` ultimately reduces to (after
-    the `BargmannHallWightmanProperty` input is provided). Closing
-    this theorem is one of the four ingredients (C) of the Jost CPT
-    retirement plan. -/
+    the `BargmannHallWightmanProperty` input is provided). It is one
+    of the four ingredients (C) of the Jost CPT retirement plan. -/
 theorem negI_in_identityComponent :
     ∃ (γ : ℝ → LorentzGroupC),
       (γ 0 = LorentzGroupC.one) ∧ (γ 1 = LorentzGroupC.negOne) ∧
       Continuous (fun t => (γ t).val) := by
-  -- The candidate path is `jostPath`; the obstruction to closing the
-  -- proof is the membership-in-LorentzGroupC lemma for every `t`.
-  -- Once that is proved, the existential and the three side-conditions
-  -- (γ 0 = 1, γ 1 = -1, continuity) follow from `jostPath_zero`,
-  -- `jostPath_one`, `jostPath_continuous`.
-  sorry
-  -- TODO (session 345 Stream D iter 2 → iter 3+):
-  --   * Prove `jostGenerator * jostGenerator = -1` (matrix-algebra,
-  --     ~30-50 LOC by per-entry computation).
-  --   * Prove `jostGenerator.transpose * minkowskiMetricC +
-  --       minkowskiMetricC * jostGenerator = 0` (η-antisymmetry,
-  --     ~30-50 LOC).
-  --   * Prove `(jostPath t).transpose * minkowskiMetricC * jostPath t
-  --       = minkowskiMetricC` for all `t` (algebraic expansion,
-  --     ~50-100 LOC).
-  --   * Prove `(jostPath t).det = 1` for all `t` (eigenvalue
-  --     calculation, ~50-100 LOC).
-  --   * Construct the lift to `LorentzGroupC` via subtype packaging
-  --     (~10 LOC).
-  -- All four sub-tasks are local matrix-algebra calculations on a
-  -- 4×4 matrix; none requires new Mathlib infrastructure beyond
-  -- `Matrix.diagonal`, `Real.cos_sq_add_sin_sq`, and the existing
-  -- `Matrix.det` machinery. Documented in
-  -- `.planning/jost_cpt_retirement_plan.md` Ingredient C.
-
-end PhysProof
+  -- The candidate path packages `jostPath` into `LorentzGroupC` at each `t`.
+  refine ⟨fun t => ⟨jostPath t,
+                    jostPath_metric_preserve t,
+                    jostPath_det_eq_one t⟩, ?_, ?_, ?_⟩
+  · -- γ 0 = LorentzGroupC.one (i.e. underlying matrix is `1`).
+    apply Subtype.ext
+    show jostPath 0 = (1 : Matrix (Fin 4) (Fin 4) ℂ)
+    exact jostPath_zero
+  · -- γ 1 = LorentzGroupC.negOne (i.e. underlying matrix is `-1`).
+    apply Subtype.ext
+    show jostPath 1 = (-1 : Matrix (Fin 4) (Fin 4) ℂ)
+    exact jostPath_one
+  · -- Continuity of `t ↦ jostPath t`.
+    exact jostPath_continuous
 
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)

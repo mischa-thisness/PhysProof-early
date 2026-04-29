@@ -304,3 +304,64 @@ beyond that is upgrading `JostPointReflectionProperty` from its
 phantom `inductive | mk` to a real `def` capturing the
 `negI_in_identityComponent` content, which would actually retire
 `jost_point_total_reflection_axiom`.
+
+### Session 346 Stream D iter 3 — `jostPath_metric_preserve` closed sorry-free
+
+Continuation of iter 2. Worktree `worktree-agent-aaf59f80138bfa1f1`,
+files touched: `PhysProof/Physics/QFT/Axioms/PoincareGroup.lean` only.
+
+**Sorry-free landings (3 new declarations, +130 LOC):**
+
+* `jost_aux_AtηA` — algebraic helper: from `Aᵀ·η + η·A = 0` and
+  `A·A = -1`, derives `Aᵀ·η·A = η`. Pure additive-group + matrix-mul
+  manipulation.
+* `jost_aux_bilinear` — the bilinear-expansion + collection lemma. Given
+  abstract `A, η` and complex scalars `c, s` with the trig identity,
+  the η-antisymmetry, and `Aᵀ·η·A = η`, distributes `(c•I + s•Aᵀ)·η·(c•I + s•A)`
+  into 4 product terms, simplifies each, regroups, and applies the
+  trig identity to land at `η`.
+* **`jostPath_metric_preserve`** (the iter-2 sorry, **now closed
+  sorry-free**) — applies `jost_aux_bilinear` to the specific `(A, η)
+  = (jostGenerator, minkowskiMetricC)` pair. `#print axioms` reports
+  `[propext, Classical.choice, Quot.sound]` (no `sorryAx`).
+
+**Iter-2 sorry status:**
+
+* `jostPath_metric_preserve` — **CLOSED** sorry-free.
+* `negI_in_identityComponent` — **CLOSED**, but transitively depends
+  on the new tracked sorry on `jostPath_det_eq_one` (see below).
+  `#print axioms` reports `[propext, sorryAx, Classical.choice, Quot.sound]`,
+  reflecting this dependency.
+
+**New tracked sorry (1):**
+
+* `jostPath_det_eq_one : (jostPath t).det = 1`. Required by
+  `negI_in_identityComponent` to package `jostPath t` into
+  `LorentzGroupC` (which requires `det = 1`). The mathematical content
+  is `(c² + s²)² = 1`, computed via 4×4 Laplace expansion with
+  `Complex.I² = -1`. **Iter-3 attempt blocker:** Mathlib has no
+  `Matrix.det_fin_four`; manual expansion via `Matrix.det_succ_row_zero`
+  + `Matrix.det_fin_three` produced a polynomial that timed out at
+  `simp` heartbeat 500k iterations on the resulting algebraic
+  expression. Strategies for iter 4+:
+  * Define `jostPath` as the literal `!![]` matrix and reproof
+    `jostPath_metric_preserve`/`jostPath_continuous` against the new
+    definition.
+  * Add a custom `det_fin_four_explicit` lemma to PhysProof, then use
+    it directly.
+  * Block-decomposition: rows/cols `{0,3}` × `{0,3}` form one 2×2
+    sub-block, rows/cols `{1,2}` × `{1,2}` form another. Needs
+    `Matrix.det_fromBlocks` after permuting indices `{0,3,1,2} →
+    {0,1,2,3}` (cycle has sign `+1`).
+
+**Build status.** Full project build 8528/8528 clean.
+
+**Net axiom count change.** Zero — no new `axiom` declarations; one
+new `sorry` on `jostPath_det_eq_one`. The total count of OPEN sorrys
+in this file went from 2 → 1, with the closed sorry being the
+load-bearing algebraic one.
+
+**No existing axioms retired.** `jost_point_total_reflection_axiom`
+remains an axiom; this iteration delivered the metric-preservation
+half of the topological prerequisite. The determinant half is iter-4+
+work.

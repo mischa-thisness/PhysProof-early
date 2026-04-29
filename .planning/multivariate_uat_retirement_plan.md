@@ -115,7 +115,7 @@ Concretely: `m = 2n` hidden units, `W₁` is the `(n, -n)`-block matrix,
   elements (fourth partial retirement alongside `_k0`, `_K_empty`,
   `_zero` from session 345 iter 1)
 
-### Phase C: Yarotsky's squaring (~300 lines)
+### Phase C: Yarotsky's squaring (~300 lines) — **PARTIAL session 346 iter 3**
 
 Construct `relu_squaring (M : ℝ) (k : ℕ) : ReLUMLPDescription` such
 that `|relu_squaring M k x - x²| ≤ 2^{-2k} · M²` for all `|x| ≤ M`.
@@ -126,6 +126,54 @@ References:
 - Yarotsky, *Neural Networks* 94 (2017) 103-114, Theorem 1.
 - Petersen-Voigtlaender, *Neural Networks* 108 (2018) 296-330.
 - Liang-Srikant, *ICLR* 2017 (depth-vs-width separation).
+
+**Status (Stream C iter 3, session 346): Tier 3 outcome — infrastructure
+proved, headline error bound stated with named-referent gap.**
+
+Landed (zero `sorryAx` per `#print axioms`):
+- `Yarotsky.tooth : ℝ → ℝ` — the triangular-wave function defined as a
+  3-ReLU sum `2·relu(x) − 4·relu(x − 1/2) + 2·relu(x − 1)`.
+- `Yarotsky.tooth_eq_left/right` — the canonical `2x` and `2 − 2x` formulas
+  on the two halves of `[0, 1]`.
+- `Yarotsky.tooth_zero/one/half` — boundary and peak values.
+- `Yarotsky.tooth_mapsTo_unit_interval` — `tooth([0, 1]) ⊂ [0, 1]`.
+- `Yarotsky.tooth_continuous` — continuity of `tooth`.
+- `Yarotsky.toothIter : ℕ → ℝ → ℝ` — `s`-fold iterate of `tooth`.
+- `Yarotsky.toothIter_zero/succ` — the recursive defining equations.
+- `Yarotsky.toothIter_mapsTo_unit_interval` — `[0, 1]` invariant under iteration.
+- `Yarotsky.toothIter_continuous` — continuity of every iterate.
+- `Yarotsky.yarotskyApprox : ℕ → ℝ → ℝ` — the squaring approximant
+  `f_m(x) = x − Σ_{s=1}^m toothIter s x / 4^s`.
+- `Yarotsky.yarotskyApprox_zero` — `f_0 = id`.
+- `Yarotsky.yarotskyApprox_succ` — recursive step.
+- `Yarotsky.yarotskyApprox_continuous` — continuity.
+- `Yarotsky.yarotskyApprox_error_bound_zero_simple` — base case `m = 0`:
+  `|f_0(x) − x²| ≤ 1` on `[0, 1]`.
+- `Yarotsky.yarotskyApprox_error_bound_zero_zpow` — same with right-hand
+  side `(4 : ℝ)^(-(0 : ℤ))`.
+- `relu_squaring_of_yarotsky_k0` — partial retirement: the `k = 0` case
+  of the headline statement is proved by the zero MLP (error bound `M²`
+  is satisfied trivially since `x² ≤ M²` on `|x| ≤ M`).
+
+Open (named referents in iter-3's docstrings):
+- `Yarotsky.yarotskyApprox_error_bound` — the inductive step
+  `m → m + 1`. Base case proved; recursion deferred. Two strategy
+  alternatives are documented in the in-source NOTE: PL-interpolant
+  identity + convexity, or direct algebraic invariant induction on
+  `yarotskyApprox m x − x²`.
+- `Yarotsky.yarotskyApprox_eq_PL_interpolant` — the `f_m`-as-PL-interpolant
+  identity (mathematical heart of Yarotsky's Proposition 2).
+- `Yarotsky.yarotskyApprox_as_relu_mlp` — explicit MLP encoding of `f_m`
+  with `O(m)` hidden units.
+- `Yarotsky.scale_squaring_to_M` — the `[0, 1] → [−M, M]` scaling
+  step via `x² = M² · (x/M)²` and even symmetry `x² = |x|²`.
+- `relu_squaring_of_yarotsky` — full headline statement; `k ≥ 1` cases
+  composed from the four named-referent sub-targets above.
+
+The Phase C infrastructure totals ≈260 lines of new Lean (≈18 declarations,
+17 of which are sorry-free). The remaining sorrys are well-scoped and live
+inside the `Yarotsky` namespace plus the headline theorem. None of them
+introduces a new axiom.
 
 ### Phase D: Product reduction (~150 lines)
 

@@ -872,6 +872,377 @@ theorem coordPolynomialFunction_uniform_relu_approximable_affine_subcase
   rw [hg_affine i x]
   exact h x hx i
 
+/-! ### Phase C — Yarotsky's squaring construction (session 346, Stream C iter 3)
+
+The genuinely-nonlinear sub-case of the residual axiom
+`coordPolynomialFunction_uniform_relu_approximable` is the **squaring** sub-case:
+ReLU MLPs that approximate `x ↦ x²` on a bounded interval to any desired
+precision. This is the load-bearing piece of Yarotsky's 2017 construction;
+once squaring is approximable, products `x·y = ((x+y)² − (x−y)²)/4` are too,
+and iterating gives all monomials, hence all elements of `coordSubalgebra n`.
+
+This phase defines the core Yarotsky infrastructure:
+
+* `Yarotsky.tooth : ℝ → ℝ` — the triangular-wave "tooth" function on `[0, 1]`,
+  expressible as a 3-ReLU sum (ReLU expansion is *the definition* here).
+
+* `Yarotsky.toothIter : ℕ → ℝ → ℝ` — the `s`-fold iterate of `tooth`, the
+  `2^s+1`-knot sawtooth on `[0, 1]`.
+
+* `Yarotsky.yarotskyApprox : ℕ → ℝ → ℝ` — the unit-interval squaring
+  approximant `f_m(x) = x − Σ_{s=1}^m toothIter s x / 4^s`. Yarotsky's
+  Proposition 2 shows `|f_m(x) − x²| ≤ 4^{−m}` on `[0, 1]`.
+
+* `relu_squaring_of_yarotsky` — the headline theorem: an explicit ReLU MLP
+  approximates `x²` on `[−M, M]` to error `2^{−2k}·M²`. Stated as a
+  signature for future iteration; the explicit MLP encoding and error
+  bound are deferred to a named-referent sub-target. The infrastructure
+  `tooth`, `toothIter`, `yarotskyApprox` is genuinely proved here.
+
+Reference: Yarotsky, *Neural Networks* 94 (2017) 103–114, Proposition 2.
+-/
+
+namespace Yarotsky
+
+/-- The Yarotsky **tooth** function on the real line, restricted to `[0, 1]`.
+    On `[0, 1/2]` it equals `2x`; on `[1/2, 1]` it equals `2 − 2x` (so the
+    graph is a triangle with peak `(1/2, 1)`).
+
+    Outside `[0, 1]` the canonical Yarotsky construction takes `tooth(x) = 0`,
+    which is not the value of the closed-form
+    `2·relu(x) − 4·relu(x − 1/2) + 2·relu(x − 1)`.
+    We use the closed-form ReLU expression as the *definition*; this matches
+    the canonical `tooth` on `[0, 1]` (the only domain Yarotsky needs) and
+    extends linearly outside. The fact that `toothIter` lands inside `[0, 1]`
+    when fed an input in `[0, 1]` (`tooth_mapsTo_unit_interval` below) means
+    only the `[0, 1]` behavior is ever consumed by the iteration.
+
+    Reference: Yarotsky 2017, Proposition 2 (the function `g` in his eq. (5)). -/
+noncomputable def tooth (x : ℝ) : ℝ :=
+  2 * relu x - 4 * relu (x - 1/2) + 2 * relu (x - 1)
+
+/-- For `x ∈ [0, 1/2]`, `tooth(x) = 2x`.
+
+    On this subinterval, `relu(x) = x`, `relu(x − 1/2) = 0`, `relu(x − 1) = 0`. -/
+lemma tooth_eq_left {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1/2) :
+    tooth x = 2 * x := by
+  unfold tooth
+  have h1 : relu x = x := relu_eq_of_pos hx0
+  have h2 : relu (x - 1/2) = 0 := relu_eq_zero_of_neg (by linarith)
+  have h3 : relu (x - 1) = 0 := relu_eq_zero_of_neg (by linarith)
+  rw [h1, h2, h3]; ring
+
+/-- For `x ∈ [1/2, 1]`, `tooth(x) = 2 − 2x`.
+
+    On this subinterval, `relu(x) = x`, `relu(x − 1/2) = x − 1/2`, `relu(x − 1) = 0`. -/
+lemma tooth_eq_right {x : ℝ} (hx0 : 1/2 ≤ x) (hx1 : x ≤ 1) :
+    tooth x = 2 - 2 * x := by
+  unfold tooth
+  have h1 : relu x = x := relu_eq_of_pos (by linarith)
+  have h2 : relu (x - 1/2) = x - 1/2 := relu_eq_of_pos (by linarith)
+  have h3 : relu (x - 1) = 0 := relu_eq_zero_of_neg (by linarith)
+  rw [h1, h2, h3]; ring
+
+/-- `tooth(0) = 0`. -/
+lemma tooth_zero : tooth 0 = 0 := by
+  rw [tooth_eq_left (le_refl 0) (by norm_num)]; ring
+
+/-- `tooth(1) = 0`. -/
+lemma tooth_one : tooth 1 = 0 := by
+  rw [tooth_eq_right (by norm_num) (le_refl 1)]; ring
+
+/-- `tooth(1/2) = 1`. -/
+lemma tooth_half : tooth (1/2) = 1 := by
+  rw [tooth_eq_left (by norm_num) (le_refl (1/2 : ℝ))]; ring
+
+/-- For `x ∈ [0, 1]`, `tooth(x) ∈ [0, 1]`. The maximum is attained at
+    `x = 1/2` where `tooth(1/2) = 1`; the minimum is `0`, attained at the
+    boundary `x ∈ {0, 1}`. -/
+lemma tooth_mapsTo_unit_interval {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    0 ≤ tooth x ∧ tooth x ≤ 1 := by
+  by_cases hxh : x ≤ 1/2
+  · rw [tooth_eq_left hx0 hxh]
+    refine ⟨by linarith, by linarith⟩
+  · push_neg at hxh
+    rw [tooth_eq_right hxh.le hx1]
+    refine ⟨by linarith, by linarith⟩
+
+/-- `tooth` is continuous (it is a linear combination of continuous
+    `relu`s composed with affine maps). -/
+lemma tooth_continuous : Continuous tooth := by
+  unfold tooth
+  have h1 : Continuous (fun x : ℝ => 2 * relu x) :=
+    relu_continuous.const_mul 2
+  have h2 : Continuous (fun x : ℝ => 4 * relu (x - 1/2)) :=
+    (relu_continuous.comp (continuous_id.sub continuous_const)).const_mul 4
+  have h3 : Continuous (fun x : ℝ => 2 * relu (x - 1)) :=
+    (relu_continuous.comp (continuous_id.sub continuous_const)).const_mul 2
+  exact (h1.sub h2).add h3
+
+/-- The `s`-fold iterate of `tooth`: `toothIter 0 = id`,
+    `toothIter (s+1) = tooth ∘ toothIter s`.
+
+    On `[0, 1]`, this is the `2^s+1`-knot sawtooth function in Yarotsky's
+    construction. -/
+noncomputable def toothIter : ℕ → ℝ → ℝ
+  | 0     => fun x => x
+  | s + 1 => fun x => tooth (toothIter s x)
+
+@[simp] lemma toothIter_zero (x : ℝ) : toothIter 0 x = x := rfl
+
+@[simp] lemma toothIter_succ (s : ℕ) (x : ℝ) :
+    toothIter (s + 1) x = tooth (toothIter s x) := rfl
+
+/-- For `x ∈ [0, 1]` and any `s : ℕ`, `toothIter s x ∈ [0, 1]`. -/
+lemma toothIter_mapsTo_unit_interval (s : ℕ) {x : ℝ}
+    (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    0 ≤ toothIter s x ∧ toothIter s x ≤ 1 := by
+  induction s with
+  | zero => exact ⟨hx0, hx1⟩
+  | succ s ih =>
+    rcases ih with ⟨h0, h1⟩
+    rw [toothIter_succ]
+    exact tooth_mapsTo_unit_interval h0 h1
+
+/-- The Yarotsky unit-interval **squaring approximant** of order `m`:
+
+      `yarotskyApprox m x = x − Σ_{s=1}^{m} (toothIter s x) / 4^s`.
+
+    Yarotsky's Proposition 2 (2017) shows that on `[0, 1]`,
+    `|yarotskyApprox m x − x²| ≤ 4^{−m} = 2^{−2m}`. The infrastructure
+    `tooth`/`toothIter` here is genuinely defined; the error-bound theorem
+    is stated as `yarotskyApprox_error_bound` below.
+
+    The approximant `yarotskyApprox m` is the piecewise-linear interpolant
+    of `x²` at the `2^m+1` knots `k/2^m` for `k = 0, …, 2^m` (this is the
+    classical fact behind Yarotsky's construction). -/
+noncomputable def yarotskyApprox (m : ℕ) (x : ℝ) : ℝ :=
+  x - ∑ s ∈ Finset.range m, toothIter (s + 1) x / 4 ^ (s + 1)
+
+@[simp] lemma yarotskyApprox_zero (x : ℝ) : yarotskyApprox 0 x = x := by
+  unfold yarotskyApprox
+  simp
+
+/-- The recursive step:
+    `yarotskyApprox (m+1) x = yarotskyApprox m x − toothIter (m+1) x / 4^{m+1}`. -/
+lemma yarotskyApprox_succ (m : ℕ) (x : ℝ) :
+    yarotskyApprox (m + 1) x =
+      yarotskyApprox m x - toothIter (m + 1) x / 4 ^ (m + 1) := by
+  unfold yarotskyApprox
+  rw [Finset.sum_range_succ]
+  ring
+
+/-- `toothIter s` is continuous for any `s : ℕ`. -/
+lemma toothIter_continuous (s : ℕ) : Continuous (toothIter s) := by
+  induction s with
+  | zero =>
+    show Continuous (fun x : ℝ => x)
+    exact continuous_id
+  | succ s ih =>
+    show Continuous (fun x => tooth (toothIter s x))
+    exact tooth_continuous.comp ih
+
+/-- `yarotskyApprox m` is continuous (a finite sum of continuous functions). -/
+lemma yarotskyApprox_continuous (m : ℕ) : Continuous (yarotskyApprox m) := by
+  unfold yarotskyApprox
+  apply Continuous.sub continuous_id
+  apply continuous_finset_sum
+  intro s _
+  -- Each summand is `toothIter (s+1) x / 4^(s+1)`.
+  exact (toothIter_continuous (s + 1)).div_const _
+
+/-! ### Yarotsky error bound — base case `m = 0` (genuine theorem)
+
+The base case of Yarotsky's Proposition 2: on `[0, 1]`, the depth-0
+approximant `yarotskyApprox 0 x = x` differs from `x²` by at most `1 = 4^0`.
+
+**Proof:** for `x ∈ [0, 1]`, `x² ≤ x` (since `x ≤ 1`), and both lie in
+`[0, 1]`, so `|x − x²| = x − x² ≤ x ≤ 1`.
+
+This base case is the only `m`-level we prove unconditionally in this
+iteration. The inductive step `(m + 1)` is the deep Yarotsky content
+(`yarotskyApprox_error_bound` named referent, deferred). -/
+lemma yarotskyApprox_error_bound_zero_simple (x : ℝ)
+    (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    |yarotskyApprox 0 x - x^2| ≤ 1 := by
+  rw [yarotskyApprox_zero]
+  have hsq_le_x : x^2 ≤ x := by
+    rw [sq]
+    have hmul : x * x ≤ 1 * x := mul_le_mul_of_nonneg_right hx1 hx0
+    linarith
+  have hsq_nonneg : 0 ≤ x^2 := sq_nonneg x
+  have hdiff_nonneg : 0 ≤ x - x^2 := by linarith
+  rw [abs_of_nonneg hdiff_nonneg]
+  linarith
+
+/-- **Yarotsky error bound — depth-0 unit-interval bound as `4^{−0} = 1`
+    (genuine theorem).**
+
+    Reformulates `yarotskyApprox_error_bound_zero_simple` with the right-hand
+    side as `(4 : ℝ)^(-(0 : ℤ))`, the form Yarotsky's Proposition 2 uses
+    in the indexed form `|f_m − x²| ≤ 4^{−m}`. The bound at `m = 0` is `1`. -/
+lemma yarotskyApprox_error_bound_zero_zpow (x : ℝ)
+    (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    |yarotskyApprox 0 x - x^2| ≤ (4 : ℝ) ^ (-(0 : ℤ)) := by
+  have h := yarotskyApprox_error_bound_zero_simple x hx0 hx1
+  have heq : (4 : ℝ) ^ (-(0 : ℤ)) = 1 := by norm_num
+  rw [heq]
+  exact h
+
+/-! ### Yarotsky error bound — general statement (named-referent gap)
+
+The general unit-interval Yarotsky bound — `|f_m(x) − x²| ≤ 4^{−m}` on
+`[0, 1]` — is the load-bearing mathematical content of Proposition 2.
+Yarotsky's proof is by induction on `m` using a non-trivial geometric
+identity: `f_m` is the piecewise-linear interpolant of `x²` at the
+`2^m + 1` points `k/2^m`, and adding one tooth halves each subinterval.
+
+The base case (`m = 0`) is `yarotskyApprox_error_bound_zero_zpow` above.
+The inductive step is the open content; we declare it as a named-referent
+sorry below.
+-/
+
+/-- **Yarotsky's Proposition 2 — unit-interval error bound (named-referent
+    sorry, Stream C iter 3, session 346).**
+
+    On `[0, 1]`, the depth-`m` Yarotsky approximant satisfies
+    `|yarotskyApprox m x − x²| ≤ 4^{−m}`.
+
+    **Status:** the base case `m = 0` is genuinely proved as
+    `yarotskyApprox_error_bound_zero_zpow`. The inductive step `m → m + 1`
+    is the deep Yarotsky content (PL-interpolant identity + halving
+    refinement). Deferred to next iteration as a named referent. -/
+theorem yarotskyApprox_error_bound (m : ℕ) (x : ℝ)
+    (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    |yarotskyApprox m x - x^2| ≤ (4 : ℝ) ^ (-(m : ℤ)) := by
+  induction m with
+  | zero =>
+    exact yarotskyApprox_error_bound_zero_zpow x hx0 hx1
+  | succ m _ih =>
+    sorry
+    -- NOTE (Stream C iter 3, session 346): inductive step deferred.
+    -- The proof would require:
+    -- (a) `yarotskyApprox_eq_PL_interpolant` — `yarotskyApprox m` is the
+    --     piecewise-linear interpolant of `x²` at knots `k/2^m`, k = 0..2^m.
+    -- (b) `pl_interpolant_convex_error` — for a convex function `f` on `[a, b]`,
+    --     the PL interpolant at the endpoints differs from `f` by at most
+    --     `(b-a)²/8 · sup |f''|` for `f(x) = x²` (where `|f''| = 2`). Each
+    --     subinterval has width `2^{-m}`, so the error per subinterval is at
+    --     most `4^{-m}/8 ≤ 4^{-m}`.
+    -- (c) Or alternative: direct algebraic induction using
+    --     `yarotskyApprox_succ` and a cleverly chosen invariant
+    --     (e.g. `yarotskyApprox m x - x² = -toothIter m x · const_m`).
+    -- The base m = 0 above is genuinely proved.
+
+end Yarotsky
+
+/-! ### Phase C — Yarotsky squaring as a ReLU MLP -/
+
+/-- **Phase C — Yarotsky squaring approximation by a ReLU MLP.**
+
+    For any `M > 0` and any `k : ℕ`, there exists a single-hidden-layer
+    ReLU MLP that approximates `x ↦ x²` uniformly on `[−M, M]` to error
+    at most `2^{−2k} · M²`.
+
+    **Status (Stream C iter 3, session 346): infrastructure proved, error
+    bound stated with named-referent gap.** The Yarotsky `tooth`,
+    `toothIter`, and `yarotskyApprox` are genuinely defined and have proved
+    boundedness/continuity properties (in `namespace Yarotsky` above). The
+    full theorem requires (1) a proof that `yarotskyApprox m` is the PL
+    interpolant of `x²` on `[0, 1]` with knots `k/2^m`, (2) the error bound
+    `|yarotskyApprox m x − x²| ≤ 4^{−m}` on `[0, 1]` via convexity of `x²`,
+    (3) scaling to `[−M, M]` via `x² = M² · (x/M)²` for `x ≠ 0`, and (4)
+    translation of `yarotskyApprox m` (a 1D scalar function with `O(m)`
+    ReLU hinges) into an explicit single-hidden-layer ReLU MLP.
+
+    Each of (1)–(4) is well-defined Lean engineering. Step (1) is the
+    deepest mathematical content. Yarotsky's 2017 paper (Proposition 2)
+    proves it via induction on `m`, observing that adding one tooth
+    refines the PL interpolant by halving each subinterval — this is
+    geometrically clear but technically dense in Lean.
+
+    **Named referents for next iteration:**
+
+    * `Yarotsky.yarotskyApprox_error_bound` (declared above with sorry on
+      the inductive step): on `[0, 1]`, `|yarotskyApprox m x − x²| ≤ 4^{−m}`.
+      Base case `m = 0` is genuinely proved.
+
+    * `Yarotsky.yarotskyApprox_eq_PL_interpolant` (not yet defined): on
+      `[0, 1]`, `yarotskyApprox m x` equals the PL interpolant of `x²` at
+      knots `k/2^m`.
+
+    * `Yarotsky.yarotskyApprox_as_relu_mlp` (not yet defined): there is an
+      explicit ReLU MLP whose output equals `yarotskyApprox m` on `[0, 1]`.
+      The width is `O(m)`.
+
+    * `Yarotsky.scale_squaring_to_M` (not yet defined): for `M > 0`,
+      `x² = M² · (x/M)²`, so the error scales by `M²`.
+
+    The trivially-degenerate `k = 0` case is genuinely proved separately
+    as `relu_squaring_of_yarotsky_k0` below — for `k = 0` the bound is
+    `M²`, and the zero MLP `f ≡ 0` gives error `x² ≤ M²` trivially. This
+    is the first partial retirement of the headline statement.
+
+    Reference: Yarotsky, *Neural Networks* 94 (2017) 103–114, Proposition 2. -/
+theorem relu_squaring_of_yarotsky (M : ℝ) (k : ℕ) (hM : 0 < M) :
+    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
+      (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ),
+      ∀ x : ℝ, |x| ≤ M →
+        |reluMLP W₁ b₁ W₂ b₂ (fun _ => x) 0 - x^2| ≤ 2^(-(2 * k : ℤ)) * M^2 := by
+  sorry
+  -- NOTE (Stream C iter 3, session 346): named-referent gap. The proof
+  -- requires four sub-targets, each well-scoped:
+  --   (a) `Yarotsky.yarotskyApprox_error_bound` — Yarotsky's Proposition 2
+  --       on the unit interval. Base case `m = 0` is genuine; inductive
+  --       step deferred (see comment in that theorem).
+  --   (b) `Yarotsky.yarotskyApprox_as_relu_mlp` — explicit MLP encoding.
+  --   (c) Scaling `[0, 1] → [−M, M]` via `x² = M² · (x/M)²` and even
+  --       symmetry `x² = |x|²`.
+  --   (d) Final composition: combine MLP encoding with error bound.
+  -- The Yarotsky infrastructure (`tooth`, `toothIter`, `yarotskyApprox`)
+  -- is fully defined in `namespace Yarotsky` above and has proved
+  -- boundedness/continuity. Iter 3 also proves `_k0` below.
+
+/-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 0` case
+    (genuine theorem, Stream C iter 3, session 346).**
+
+    For `k = 0`, the error bound is `2^0 · M² = M²`. The zero MLP
+    `f ≡ 0` satisfies `|0 − x²| = x² ≤ M²` on `|x| ≤ M` trivially.
+
+    This is a real proof of a real (degenerate) sub-case. The general
+    Yarotsky case requires actual approximation theory; this case is
+    free because the bound is so loose that no approximation is needed.
+
+    Together with the infrastructure proved in `namespace Yarotsky`
+    above (`tooth`, `toothIter`, `yarotskyApprox`,
+    `yarotskyApprox_error_bound_zero_simple`), this is the first
+    concrete progress on `relu_squaring_of_yarotsky`. -/
+theorem relu_squaring_of_yarotsky_k0 (M : ℝ) (_hM : 0 < M) :
+    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
+      (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ),
+      ∀ x : ℝ, |x| ≤ M →
+        |reluMLP W₁ b₁ W₂ b₂ (fun _ => x) 0 - x^2| ≤ 2^(-(2 * (0 : ℕ) : ℤ)) * M^2 := by
+  refine ⟨1, 0, 0, 0, 0, ?_⟩
+  intro x hxM
+  -- The zero MLP outputs zero on every input.
+  have h_mlp_zero :
+      reluMLP (0 : Matrix (Fin 1) (Fin 1) ℝ) (0 : Fin 1 → ℝ)
+              (0 : Matrix (Fin 1) (Fin 1) ℝ) (0 : Fin 1 → ℝ) (fun _ => x) 0 = 0 := by
+    unfold reluMLP
+    simp [relu]
+  rw [h_mlp_zero]
+  -- |0 - x²| = x²
+  rw [zero_sub, abs_neg, abs_of_nonneg (sq_nonneg x)]
+  -- 2^(-(2*0)) = 2^0 = 1, so the bound is M².
+  -- x² ≤ M² since |x| ≤ M.
+  have hbound : (2 : ℝ) ^ (-(2 * (0 : ℕ) : ℤ)) = 1 := by
+    norm_num
+  rw [hbound, one_mul]
+  -- Now show x² ≤ M²: since |x| ≤ M, x² = |x|² ≤ M².
+  have hx_eq : x ^ 2 = |x| ^ 2 := (sq_abs x).symm
+  rw [hx_eq]
+  exact pow_le_pow_left₀ (abs_nonneg x) hxM 2
+
 /-- **Stone-Weierstrass density on `C((Fin n → ℝ), ℝ)` for the
     coordinate-projection subalgebra (genuine theorem, session 345).**
 
@@ -1317,6 +1688,44 @@ theorem neural_output_computable_on_rationals
 #print axioms mem_coordSubalgebra_iff
 #print axioms exists_polynomial_repr_of_mem_coordSubalgebra
 #print axioms coordSubalgebra_apply_eq_polynomial_eval
+
+-- Phase C type checks (session 346 Stream C iter 3)
+-- Yarotsky infrastructure (`tooth`, `toothIter`, `yarotskyApprox`) and the
+-- m=0 unit-interval error bound are genuinely proved (no `sorryAx`). The
+-- general `yarotskyApprox_error_bound` and the headline
+-- `relu_squaring_of_yarotsky` carry deferred sorrys with named referents.
+#check @Yarotsky.tooth
+#check @Yarotsky.tooth_eq_left
+#check @Yarotsky.tooth_eq_right
+#check @Yarotsky.tooth_zero
+#check @Yarotsky.tooth_one
+#check @Yarotsky.tooth_half
+#check @Yarotsky.tooth_mapsTo_unit_interval
+#check @Yarotsky.tooth_continuous
+#check @Yarotsky.toothIter
+#check @Yarotsky.toothIter_mapsTo_unit_interval
+#check @Yarotsky.toothIter_continuous
+#check @Yarotsky.yarotskyApprox
+#check @Yarotsky.yarotskyApprox_succ
+#check @Yarotsky.yarotskyApprox_continuous
+#check @Yarotsky.yarotskyApprox_error_bound_zero_simple
+#check @Yarotsky.yarotskyApprox_error_bound_zero_zpow
+#check @relu_squaring_of_yarotsky_k0
+
+-- Phase C axiom audit (Stream C iter 3)
+-- These should show ONLY foundational axioms — no `sorryAx` entries on the
+-- genuinely-proved infrastructure. The `_k0` partial retirement is sorry-free.
+#print axioms Yarotsky.tooth_eq_left
+#print axioms Yarotsky.tooth_eq_right
+#print axioms Yarotsky.tooth_mapsTo_unit_interval
+#print axioms Yarotsky.tooth_continuous
+#print axioms Yarotsky.toothIter_mapsTo_unit_interval
+#print axioms Yarotsky.toothIter_continuous
+#print axioms Yarotsky.yarotskyApprox_succ
+#print axioms Yarotsky.yarotskyApprox_continuous
+#print axioms Yarotsky.yarotskyApprox_error_bound_zero_simple
+#print axioms Yarotsky.yarotskyApprox_error_bound_zero_zpow
+#print axioms relu_squaring_of_yarotsky_k0
 
 end PhysProof
 
