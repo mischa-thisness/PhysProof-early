@@ -2188,6 +2188,32 @@ lemma plReluSum_scaled_eq_pos_neg_form (slope0 M : ℝ) (hM : 0 < M)
                  = M * p.1 * (M * relu (|x| / M - p.2)) := by ring
     rw [h_assoc, hM_relu]
 
+/-- **Sanity bridge: `M² · uniformPLApprox 1 (|x|/M)` as 4-unit pos-neg form**
+    (session 357).
+
+    Specializes `plReluSum_scaled_eq_pos_neg_form` to the `K = 1` case
+    (`slope0 = 1/2`, single offset term `(jump = 1, threshold = 1/2)`).
+    Confirms the math identity recovers the explicit `_k2`-style decomposition
+    that `relu_squaring_of_yarotsky_k2` constructs by hand. The result is the
+    pos-neg ReLU sum that a 4-hidden-unit 2-layer ReLU MLP outputs natively. -/
+lemma uniformPLApprox_one_scaled_pos_neg (M : ℝ) (hM : 0 < M) (x : ℝ) :
+    M^2 * Yarotsky.uniformPLApprox 1 (|x| / M)
+    = M / 2 * (relu x + relu (-x))
+      + M * (relu (x - M / 2) + relu (-x - M / 2)) := by
+  -- Step 1: rewrite `uniformPLApprox 1` as `plReluSum (1/2) [(1, 1/2)]`.
+  have h_pl : Yarotsky.uniformPLApprox 1 (|x| / M)
+            = Yarotsky.plReluSum (1 / 2) [(1, 1 / 2)] (|x| / M) := by
+    unfold Yarotsky.uniformPLApprox Yarotsky.plReluSum
+    simp [List.range_succ, List.range_zero, pow_succ]
+  rw [h_pl]
+  -- Step 2: apply the math identity.
+  have h_id := plReluSum_scaled_eq_pos_neg_form (1 / 2 : ℝ) M hM [(1, 1 / 2)]
+    (by intro p hp; simp at hp; rw [hp]; norm_num) x
+  rw [h_id]
+  -- Step 3: simplify the singleton list.
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+  ring
+
 /-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 1` case
     (genuine theorem, Stream C iter 5, session 346).**
 
