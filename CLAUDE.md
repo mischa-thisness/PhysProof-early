@@ -648,7 +648,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-29T11:19:42-06:00 -->
+<!-- Last updated: 2026-04-29T11:28:33-06:00 -->
 
 ## Current Project State
 
@@ -678,15 +678,7 @@ Build completed successfully.
 - `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       346 sessions
+       347 sessions
 
 ### Next Priority
-1. **Draft a Mathlib PR for signed Riesz-Markov-Kakutani.** Highest-
-   leverage upstream item.
-2. **Address 5 new `@[nolint]` suppressions** flagged by `make end`
-   (iters 17-20 added `vacuousDecl` and `synTaut` markers).
-3. **Mathlib-watch** for the 8 named upstream gaps; mechanical
-   retirements when they land.
-4. **Honest companion proofs** for the new sorry'd `_unconditional`
-   companions as PhysProof's Mathlib-side infrastructure grows.
-5. **Don't dispatch more structural-typing iterati
+(check latest journal)

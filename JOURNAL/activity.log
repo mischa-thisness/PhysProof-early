@@ -2998,3 +2998,37 @@
 [11:19:40] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [11:19:41] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
 [11:19:41] note | effort_audit_skip | session 346: make end ran with EFFORT_AUDIT_SKIP=1 (touched-but-unlogged targets)
+[11:19:48] pipeline_step | phase_d | end: pushed 91b2542e to Forgejo
+[11:19:48] session_end | 347 | **Outcome:** (N/M targets proved, K false statements found, J restructured.). 0 open, 0 done
+[11:19:48] context |  | 389057/1000000
+[11:19:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 262,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    3,
+    3,
+    3,
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 68,
+  "ts": "2026-04-29T11:19:50"
+}
+[11:21:43] pipeline_step | complete | session 347 complete: +-778 proofs, 0 done, 143s
+[11:28:30] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[11:28:32] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[11:28:32] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
