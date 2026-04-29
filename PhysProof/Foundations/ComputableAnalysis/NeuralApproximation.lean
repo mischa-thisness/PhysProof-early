@@ -1907,6 +1907,19 @@ lemma uniformPLApprox_one_eq (y : ℝ) :
   simp [List.range_succ, List.range_zero, pow_succ]
   ring
 
+/-- Sanity check: `uniformPLApprox 2 y = y/4 + (1/2)·(relu(y−1/4) + relu(y−1/2)
+    + relu(y−3/4))` (the `_k3`-level approximant). At `k = 2`, `2^k = 4`, mesh
+    size `1/4`, jump amount `1/2`, and `List.range (2^2 − 1) = [0, 1, 2]`,
+    giving three relu terms at thresholds `1/4, 2/4, 3/4` each with
+    jump `1/2`. -/
+lemma uniformPLApprox_two_eq (y : ℝ) :
+    uniformPLApprox 2 y =
+      y / 4 + (1 / 2) * relu (y - 1 / 4) + (1 / 2) * relu (y - 2 / 4)
+            + (1 / 2) * relu (y - 3 / 4) := by
+  unfold uniformPLApprox plReluSum
+  simp [List.range_succ, List.range_zero, pow_succ, show (2 : ℝ) ^ 2 = 4 from by norm_num]
+  ring
+
 end Yarotsky
 
 /-! ### Phase C — Yarotsky squaring as a ReLU MLP -/
