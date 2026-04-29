@@ -3350,3 +3350,253 @@
 [12:47:08] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [12:47:09] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [12:47:10] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[12:47:12] pipeline_step | phase_d | end: pushed 9370e9f8 to Forgejo
+[12:47:12] session_end | 353 | Iter 6 of the s348 autonomous loop. Heartbeat 137 reflected on the. 0 open, 0 done
+[12:47:12] context |  | 428173/1000000
+[12:47:14] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1548,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 74,
+  "ts": "2026-04-29T12:47:14"
+}
+[12:49:09] pipeline_step | complete | session 353 complete: +-778 proofs, 0 done, 140s
+[12:49:09] calibration | loop_iter_1 | [auto] iteration 0 closed: iter 6 + iter 6.5 (regime-detect fix): closed heartbeat 136 architectural gap (statement_finding bucket added end-to-end through 5 scripts), regime-detect now handles new bucket cleanly. Verified PROOF regime: 1 attackable + 3 statement_finding + 3 permanent.
+[12:49:10] pipeline_step | regime | PROOF: 1 attackable sorry(s) available
+[12:49:11] session_start | session_354 | session 354 starting
+[12:49:13] pipeline_step | build | session 354: build clean
+[12:49:13] context |  | 428173/1000000
+[12:49:14] pipeline_step | integrity | session 354: warm start — integrity skipped
+[12:49:15] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1670,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 76,
+  "ts": "2026-04-29T12:49:15"
+}
+[12:49:22] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[12:49:23] pipeline_step | integrity | session 354: all checks complete (0 failures)
+[12:49:23] briefing | session_354 | compose start
+[12:49:23] briefing | session_354 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[12:49:23] briefing | session_354 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[12:49:24] briefing | session_354 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[12:49:24] briefing | session_354 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[12:49:25] briefing | session_354 | tier: SELF-AUDIT (blind spots · instructions)
+[12:49:25] briefing | session_354 | REFERENCE tier → .session-briefing.reference.md (43KB, lazy)
+[12:49:25] briefing | session_354 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[12:49:25] briefing | session_354 | compose complete · 85KB · 40 sections
+[12:49:25] pipeline_step | briefing | session 354: briefing written (85KB)
+[12:49:28] context |  | 0/1000000
+[12:49:29] context |  | 428173/1000000
+[12:49:30] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1684,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 76,
+  "ts": "2026-04-29T12:49:30"
+}
+[12:49:30] build | 354 | session start: build clean (32049 lines, 0
+0 sorry)
+[12:49:32] context |  | 428173/1000000
+[12:49:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1688,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 76,
+  "ts": "2026-04-29T12:49:33"
+}
+[12:49:53] strategy | session_354 | session 354: briefing ingested; specific strategy events to follow as work begins
+[12:49:53] session_start | session_354 | briefing ingested — session 354 active
+[12:49:54] insight | session_354_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0a0e1a" rx="4"/>
+
+  <!-- Art: weather -->
+  <ellipse cx="92" cy="23" rx="22" ry="8" fill="#3d5577" opacity="0.3"/>
+<ellipse cx="127" cy="14" rx="22" ry="7" fill="#3d5577" opacity="0.3"/>
+<path d="M 116,25 l 3,8 l -5,0 l 4,12" fill="none" stroke="#ffcc44" stroke-width="1.5" opacity="0.6">
+  <animate attributeName="opacity" values="0;0.8;0;0.6;0" dur="3s" repeatCount="indefinite"/>
+</path>
+<line x1="0" y1="58" x2="900" y2="58" stroke="#3d5577" stroke-width="0.5" opacity="0.15"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#44ddbb" font-size="9" font-family="monospace" font-weight="bold">SESSION 354</text>
+  <text x="310" y="14" fill="#ffcc44" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff5599" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0a0e1a" rx="2" stroke="#3d5577" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ffcc44" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#3d5577" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#3d5577" font-size="7" font-family="monospace">compliance: 76/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-29 12:49</text>
+  <text x="700" y="58" fill="#3d5577" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">context loaded, ready</text>
+</svg>
+[12:49:55] strategy | session-354 | loop reset to iter 1 after iter 6's classifier extension fixed itself end-to-end (added statement_finding bucket through _sorry_classify, effort-check, strategy-card, compose-briefing, regime-detect). Now PROOF regime correctly shows 1 true attackable (relu_squaring_of_yarotsky). Plan: attempt the leveraged general PL-to-2-layer encoding via parameterized Yarotsky.uniformPLApprox — even partial groundwork is reusable.
+[12:50:36] context |  | 428751/1000000
+[12:50:38] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1753,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 77,
+  "ts": "2026-04-29T12:50:38"
+}
+[12:51:39] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 12s · 20202 lines · 816 warn · 0 sorry
+[12:51:41] context |  | 437752/1000000
+[12:51:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1818,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 78,
+  "ts": "2026-04-29T12:51:43"
+}
+[12:52:32] code | uniformPLApprox | added plReluSum + uniformPLApprox scaffolding for the general PL-to-2-layer encoding. Two noncomputable defs + two warm-up lemmas (plReluSum_nil, uniformPLApprox_zero_eq). The list-based formulation gives a uniform-in-k expression that the partial _kN series only handles by repetition. Next iter: encoding theorem (MLP = M²·uniformPLApprox k (|x|/M)), then error bound.
+[12:52:46] context |  | 440979/1000000
+[12:52:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1882,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 79,
+  "ts": "2026-04-29T12:52:48"
+}
+[12:53:51] context |  | 444057/1000000
+[12:53:53] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1948,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 80,
+  "ts": "2026-04-29T12:53:53"
+}
+[12:54:28] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[12:54:29] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[12:54:30] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
