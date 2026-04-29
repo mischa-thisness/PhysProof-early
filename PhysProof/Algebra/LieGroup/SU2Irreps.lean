@@ -201,17 +201,141 @@ in steps of 2 (ensuring the integrality condition).
 The full proof requires constructing tensor product representations
 and decomposing them.
 
-Upgraded (session 244) to opaque `ClebschGordanDecompHolds`. -/
-opaque ClebschGordanDecompHolds (j1 j2 : SpinLabel) : Prop
-axiom ClebschGordanDecompHolds.placeholder (j1 j2 : SpinLabel) :
-    ClebschGordanDecompHolds j1 j2
+Session 346 iter 16 (Stream D, re-applied iter 17 after the original
+iter-16 working-tree edits were lost to a `git checkout` overwrite):
+the session-244 `opaque ClebschGordanDecompHolds` + `axiom .placeholder`
+shape was the same vacuous opaque-as-Prop antipattern that iter 5
+retired for `TruncationEigenvalueUpperBoundHolds`. Replaced here with
+a concrete `def` capturing the **dimension-counting shadow** of the
+full decomposition — the algebraic identity
+`∑_{k ∈ range} (k + 1) = (j1 + 1) * (j2 + 1)` over the
+admissible-spin range. That identity is genuinely provable
+(combinatorial, no representation-theoretic content needed). The
+rich type-level content lives in the separate opaque
+`ClebschGordanEquivariantIso` below + `clebschGordanDecomp_unconditional`
+honest companion. -/
 
-theorem clebschGordanDecomp (_j1 _j2 : SpinLabel) :
-    ClebschGordanDecompHolds _j1 _j2 :=
-  ClebschGordanDecompHolds.placeholder _j1 _j2
-  -- SORRY STATUS: Clebsch-Gordan decomposition for SU(2)
-  -- DIFFICULTY: Very hard (needs tensor product of representations)
-  -- REFERENCE: Hall, Lie Groups, Theorem 4.18
+/-- The set of admissible-spin labels in the Clebsch-Gordan decomposition
+of `V_{j1} ⊗ V_{j2}`: from `|j1 - j2|` to `j1 + j2` in steps of 2. In
+twice-spin encoding, this is `{|j1-j2|, |j1-j2|+2, |j1-j2|+4, ..., j1+j2}`,
+with cardinality `min(j1, j2) + 1`. -/
+def clebschGordanRange (j1 j2 : SpinLabel) : Finset ℕ :=
+  (Finset.range (min j1 j2 + 1)).image
+    (fun i => (max j1 j2 - min j1 j2) + 2 * i)
+
+/-- **Dimension consistency** of Clebsch-Gordan: the sum of dimensions
+of the irreducible summands equals the dimension of the tensor product.
+
+This is the algebraic shadow of the full SU(2) decomposition theorem.
+Real combinatorial content (no vacuous opaque). -/
+def ClebschGordanDecompHolds (j1 j2 : SpinLabel) : Prop :=
+  ∑ k ∈ clebschGordanRange j1 j2, spinDim k = spinDim j1 * spinDim j2
+
+private lemma cg_shift_inj (d : ℕ) :
+    Function.Injective (fun i : ℕ => d + 2 * i) := by
+  intro a b h
+  simp only at h
+  omega
+
+private lemma clebschGordanRange_sum_eq (j1 j2 : SpinLabel) :
+    ∑ k ∈ clebschGordanRange j1 j2, spinDim k =
+      ∑ i ∈ Finset.range (min j1 j2 + 1),
+        ((max j1 j2 - min j1 j2) + 2 * i + 1) := by
+  unfold clebschGordanRange spinDim
+  rw [Finset.sum_image (fun a _ b _ h => cg_shift_inj _ h)]
+
+theorem clebschGordanDecomp (j1 j2 : SpinLabel) :
+    ClebschGordanDecompHolds j1 j2 := by
+  unfold ClebschGordanDecompHolds spinDim
+  rw [clebschGordanRange_sum_eq]
+  -- Goal: ∑ i ∈ range (min+1), ((max-min) + 2i + 1) = (j1 + 1) * (j2 + 1)
+  set m := min j1 j2 with hm
+  set M := max j1 j2 with hM
+  have h_split : ∀ i, (M - m) + 2 * i + 1 = (M - m + 1) + 2 * i := by
+    intro i; ring
+  simp_rw [h_split]
+  rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range,
+      ← Finset.mul_sum, Finset.sum_range_id, smul_eq_mul]
+  -- Now: (m+1) * (M-m+1) + 2 * ((m+1)*m / 2) = (j1+1)(j2+1)
+  -- Use Nat division identity: 2 * (k * (k+1) / 2) = k * (k+1) for k = m+1, but reversed
+  -- Actually Finset.sum_range_id gives ∑ i ∈ range n, i = n * (n-1) / 2
+  -- so ∑ i ∈ range (m+1), i = (m+1) * m / 2
+  have h_min_le_max : m ≤ M := min_le_max
+  have h_M_sub_add : M - m + m = M := Nat.sub_add_cancel h_min_le_max
+  -- The two cases: j1 ≤ j2 (m = j1, M = j2) or j2 ≤ j1 (m = j2, M = j1).
+  rcases le_total j1 j2 with hle | hle
+  · -- m = j1, M = j2
+    have hm_eq : m = j1 := by simp [hm, hM, min_eq_left hle]
+    have hM_eq : M = j2 := by simp [hm, hM, max_eq_right hle]
+    rw [hm_eq, hM_eq]
+    -- Goal: (j1+1)*(j2-j1+1) + 2 * ((j1+1)*j1 / 2) = (j1+1)*(j2+1)
+    have hsub : j2 - j1 + j1 = j2 := Nat.sub_add_cancel hle
+    have h_two_div : 2 * ((j1 + 1) * j1 / 2) = (j1 + 1) * j1 := by
+      have : 2 ∣ (j1 + 1) * j1 := by
+        rcases Nat.even_or_odd j1 with ⟨k, hk⟩ | ⟨k, hk⟩
+        · exact ⟨(j1 + 1) * k, by rw [hk]; ring⟩
+        · exact ⟨k * j1 + j1, by rw [hk]; ring⟩
+      exact Nat.mul_div_cancel' this
+    rw [h_two_div]
+    -- Now arithmetic:  (j1+1)*(j2-j1+1) + (j1+1)*j1 = (j1+1)*(j2+1)
+    have : (j1 + 1) * (j2 - j1 + 1) + (j1 + 1) * j1 = (j1 + 1) * (j2 + 1) := by
+      rw [← Nat.mul_add]
+      congr 1
+      omega
+    linarith
+  · -- m = j2, M = j1
+    have hm_eq : m = j2 := by simp [hm, hM, min_eq_right hle]
+    have hM_eq : M = j1 := by simp [hm, hM, max_eq_left hle]
+    rw [hm_eq, hM_eq]
+    have hsub : j1 - j2 + j2 = j1 := Nat.sub_add_cancel hle
+    have h_two_div : 2 * ((j2 + 1) * j2 / 2) = (j2 + 1) * j2 := by
+      have : 2 ∣ (j2 + 1) * j2 := by
+        rcases Nat.even_or_odd j2 with ⟨k, hk⟩ | ⟨k, hk⟩
+        · exact ⟨(j2 + 1) * k, by rw [hk]; ring⟩
+        · exact ⟨k * j2 + j2, by rw [hk]; ring⟩
+      exact Nat.mul_div_cancel' this
+    rw [h_two_div]
+    have : (j2 + 1) * (j1 - j2 + 1) + (j2 + 1) * j2 = (j1 + 1) * (j2 + 1) := by
+      rw [← Nat.mul_add]
+      have h1 : (j2 + 1) * (j1 - j2 + 1 + j2) = (j2 + 1) * (j1 + 1) := by
+        congr 1; omega
+      rw [h1, Nat.mul_comm]
+    linarith
+
+/-- **UNCONDITIONAL Clebsch-Gordan equivariant isomorphism — OPEN.**
+
+The genuinely-deep content of the SU(2) Clebsch-Gordan theorem is the
+type-level isomorphism `V_{j1} ⊗ V_{j2} ≃ ⊕_k V_k` that intertwines
+the SU(2) action on both sides. This requires the SU(2) representation
+infrastructure (Wigner D-matrices, Clebsch-Gordan coefficients as
+explicit unitary matrices, Schur orthogonality) — all currently absent
+from Mathlib v4.30.
+
+Stated as an opaque type for honest discharge tracking; the
+`_unconditional` companion below asserts inhabitation as a sorry'd
+theorem keyed to the Mathlib gap. -/
+opaque ClebschGordanEquivariantIso (j1 j2 : SpinLabel) : Type
+
+/-- **UNCONDITIONAL Clebsch-Gordan equivariant decomposition — OPEN.**
+
+The honest companion: every pair of spins admits an SU(2)-equivariant
+isomorphism `V_{j1} ⊗ V_{j2} ≃ ⊕_k V_k`. The opaque type
+`ClebschGordanEquivariantIso` cannot be inhabited without SU(2)-rep
+infrastructure (Hall, *Lie Groups* Thm 4.18; Wigner 3j symbols).
+
+Mathlib referent: `Mathlib.RepresentationTheory.Basic` provides
+abstract `Representation` API; SU(2)-specific Clebsch-Gordan
+coefficients are absent.
+
+Companion to `clebschGordanDecomp` above (which proves the
+dimension-counting shadow). -/
+theorem clebschGordanDecomp_unconditional (j1 j2 : SpinLabel) :
+    Nonempty (ClebschGordanEquivariantIso j1 j2) := by
+  sorry
+  -- NOTE: honest companion. Discharge requires SU(2) Lie group
+  -- structure on `unitaryGroup ((Fin 2) → ℂ)`, Wigner D-matrices,
+  -- and explicit Clebsch-Gordan coefficient construction. ~500-1000 LOC.
+  -- REFERENCE: Hall, *Lie Groups, Lie Algebras, and Representations* Thm 4.18.
 
 /-- **Dimension consistency of Clebsch-Gordan**: the sum of dimensions of
 the summands equals the product of dimensions.
