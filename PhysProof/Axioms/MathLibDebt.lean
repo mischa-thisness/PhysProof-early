@@ -322,12 +322,14 @@ def mathlibDebtItems : List String :=
       -- Mathlib referent: Mathlib.RepresentationTheory.Basic has the
       -- abstract structure; smoothness of standard Lie group reps
       -- awaits dedicated Mathlib infrastructure.
-    "GaussianCharFunctionHolds.placeholder",
-      -- Characteristic function of a Gaussian measure on Hilbert space.
-      -- Mathlib referent: Mathlib.Probability.Distributions.Gaussian
-      -- has 1d Gaussians; Hilbert-space-valued char fn awaits
-      -- functional-analytic Mathlib expansion. Bogachev "Gaussian
-      -- Measures" 1998 Ch I.
+    -- GaussianCharFunctionHolds.placeholder retired session 346 iter 18:
+    --   fifth instance of the opaque-as-Prop antipattern (after Truncation
+    --   iter 5, Kraft iter 16, ClebschGordan iter 17). Concrete `def`
+    --   mirrors Mathlib's `IsGaussian.charFun_eq` formula
+    --   `exp(⟪t, m⟫ * I − Var/2)`. Tier-1 Dirac case proved sorry-free
+    --   via Mathlib's `charFun_dirac`. Tier-2 `_unconditional` companion
+    --   sorry'd, keyed to upstream Hilbert-space Gaussian measure theory
+    --   (Bogachev *Gaussian Measures* 1998 Thm 2.2.4).
     -- KraftInequalityHolds.placeholder retired session 346 iter 16:
     --   the opaque + axiom pair was vacuously closeable (the antipattern
     --   that iter 5 retired for TruncationEigenvalueUpperBoundHolds).
