@@ -118,11 +118,18 @@ def _load_sorry_db() -> Optional[dict]:
 
 
 def _classify_sorrys(db: dict) -> Dict[str, List[dict]]:
-    out = {"attackable": [], "fatigued_blocker": [], "permanent": []}
+    # Buckets must mirror _sorry_classify.classify() return values.
+    # statement_finding added s348 iter 6.
+    out = {"attackable": [], "fatigued_blocker": [], "permanent": [], "statement_finding": []}
     for s in db.get("sorrys", []):
         if s.get("status") == "done":
             continue
-        out[classify(s)].append(s)
+        cls = classify(s)
+        if cls in out:
+            out[cls].append(s)
+        else:
+            # Future classifier additions: put in attackable as a safe default.
+            out["attackable"].append(s)
     return out
 
 
@@ -251,6 +258,7 @@ def detect() -> dict:
         else:
             reason = "no attackable sorrys, no housekeeping signals, no new proof pool"
 
+    statement_finding = len(buckets.get("statement_finding", []))
     return {
         "regime": regime,
         "confidence": confidence,
@@ -258,6 +266,7 @@ def detect() -> dict:
         "attackable": attackable,
         "fatigued": fatigued,
         "permanent": permanent,
+        "statement_finding": statement_finding,
         "housekeeping_signals": housekeeping_signals,
         "zero_commit_streak": zero_commit_streak,
         "active_pillar": active_pillar,
@@ -270,11 +279,15 @@ REGIME_EXIT_CODE = {"PROOF": 0, "HOUSEKEEPING": 1, "LAND": 2}
 
 def format_capsule(data: dict) -> str:
     r = data["regime"]
-    counts = (
-        f"attackable={data.get('attackable','?')} · "
-        f"fatigued={data.get('fatigued','?')} · "
-        f"permanent={data.get('permanent','?')}"
-    )
+    counts_parts = [
+        f"attackable={data.get('attackable','?')}",
+        f"fatigued={data.get('fatigued','?')}",
+        f"permanent={data.get('permanent','?')}",
+    ]
+    sf = data.get("statement_finding")
+    if sf is not None and sf > 0:
+        counts_parts.insert(1, f"statement_finding={sf}")
+    counts = " · ".join(counts_parts)
     hk = data.get("housekeeping_signals") or []
 
     lines = [
