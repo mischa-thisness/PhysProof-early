@@ -299,12 +299,16 @@ def mathlibDebtItems : List String :=
       -- SmoothManifoldWithCorners structure on P.
     "pathVelocity_const_coords",
       -- Constant-velocity coordinate representation. Same referent.
-    "ClebschGordanDecompHolds.placeholder",
-      -- Clebsch-Gordan decomposition of SU(2) tensor product reps.
-      -- Mathlib referent: Mathlib.RepresentationTheory.Basic has
-      -- representation theory but not the explicit CG coefficients
-      -- for SU(2). Standard math; awaits Mathlib formalization.
-      -- Vilenkin "Representation of Lie Groups" Vol I Ch III.
+    -- ClebschGordanDecompHolds.placeholder retired session 346 iter 17:
+    --   the same opaque-as-Prop antipattern as TruncationEigenvalueUpperBoundHolds
+    --   (iter 5) and KraftInequalityHolds (iter 16). Replaced with concrete
+    --   `def` capturing the dimension-counting shadow:
+    --   `∑ k ∈ clebschGordanRange j1 j2, spinDim k = spinDim j1 * spinDim j2`.
+    --   Theorem `clebschGordanDecomp` proved sorry-free via case-split + Gauss
+    --   summation. Rich type-level isomorphism content kept opaque
+    --   (`ClebschGordanEquivariantIso`) with sorry'd `_unconditional` companion;
+    --   discharge requires SU(2)-rep infrastructure (Wigner D-matrices, Hall
+    --   *Lie Groups* Thm 4.18, ~500-1000 LOC).
     "LieAlgValued1FormIsSmooth.placeholder",
       -- Smoothness of Lie-algebra-valued 1-form (connection 1-form on
       -- principal bundle). Mathlib referent: Mathlib.Geometry.Manifold +

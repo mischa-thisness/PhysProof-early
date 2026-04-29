@@ -188,8 +188,10 @@ theorem triangleAdmissible_perm12 {j1 j2 j3 : SpinLabel}
 -- CLEBSCH-GORDAN DECOMPOSITION
 -- ============================================================
 
-/-- **Clebsch-Gordan decomposition**: the tensor product of spin-j1 and
-spin-j2 decomposes as a direct sum of irreducibles:
+/- **Clebsch-Gordan decomposition** (section header).
+
+The tensor product of spin-j1 and spin-j2 decomposes as a direct sum
+of irreducibles:
 
   V_{j1} ⊗ V_{j2} = V_{|j1-j2|} ⊕ V_{|j1-j2|+1} ⊕ ... ⊕ V_{j1+j2}
 
@@ -197,9 +199,6 @@ spin-j2 decomposes as a direct sum of irreducibles:
 
 In the twice-spin encoding, the summands range from |j1 - j2| to j1 + j2
 in steps of 2 (ensuring the integrality condition).
-
-The full proof requires constructing tensor product representations
-and decomposing them.
 
 Session 346 iter 16 (Stream D, re-applied iter 17 after the original
 iter-16 working-tree edits were lost to a `git checkout` overwrite):
@@ -210,9 +209,8 @@ a concrete `def` capturing the **dimension-counting shadow** of the
 full decomposition — the algebraic identity
 `∑_{k ∈ range} (k + 1) = (j1 + 1) * (j2 + 1)` over the
 admissible-spin range. That identity is genuinely provable
-(combinatorial, no representation-theoretic content needed). The
-rich type-level content lives in the separate opaque
-`ClebschGordanEquivariantIso` below + `clebschGordanDecomp_unconditional`
+(combinatorial). The rich type-level content lives in the separate
+opaque `ClebschGordanEquivariantIso` below + `clebschGordanDecomp_unconditional`
 honest companion. -/
 
 /-- The set of admissible-spin labels in the Clebsch-Gordan decomposition
@@ -246,8 +244,10 @@ private lemma clebschGordanRange_sum_eq (j1 j2 : SpinLabel) :
 
 theorem clebschGordanDecomp (j1 j2 : SpinLabel) :
     ClebschGordanDecompHolds j1 j2 := by
-  unfold ClebschGordanDecompHolds spinDim
+  unfold ClebschGordanDecompHolds
   rw [clebschGordanRange_sum_eq]
+  show _ = spinDim j1 * spinDim j2
+  unfold spinDim
   -- Goal: ∑ i ∈ range (min+1), ((max-min) + 2i + 1) = (j1 + 1) * (j2 + 1)
   set m := min j1 j2 with hm
   set M := max j1 j2 with hM
@@ -256,51 +256,41 @@ theorem clebschGordanDecomp (j1 j2 : SpinLabel) :
   simp_rw [h_split]
   rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range,
       ← Finset.mul_sum, Finset.sum_range_id, smul_eq_mul]
-  -- Now: (m+1) * (M-m+1) + 2 * ((m+1)*m / 2) = (j1+1)(j2+1)
-  -- Use Nat division identity: 2 * (k * (k+1) / 2) = k * (k+1) for k = m+1, but reversed
-  -- Actually Finset.sum_range_id gives ∑ i ∈ range n, i = n * (n-1) / 2
-  -- so ∑ i ∈ range (m+1), i = (m+1) * m / 2
+  -- Now: (m+1) * (M-m+1) + 2 * ((m+1)*(m+1-1) / 2) = (j1+1)(j2+1)
   have h_min_le_max : m ≤ M := min_le_max
-  have h_M_sub_add : M - m + m = M := Nat.sub_add_cancel h_min_le_max
-  -- The two cases: j1 ≤ j2 (m = j1, M = j2) or j2 ≤ j1 (m = j2, M = j1).
+  -- Simplify (m+1-1) = m and use Nat divisibility for the /2.
+  have h_simp : ∀ k : ℕ, 2 * ((k + 1) * (k + 1 - 1) / 2) = (k + 1) * k := by
+    intro k
+    simp only [Nat.add_sub_cancel]
+    have h2 : 2 ∣ (k + 1) * k := by
+      rcases Nat.even_or_odd k with ⟨q, hq⟩ | ⟨q, hq⟩
+      · exact ⟨(k + 1) * q, by rw [hq]; ring⟩
+      · exact ⟨q * k + k, by rw [hq]; ring⟩
+    exact Nat.mul_div_cancel' h2
+  rw [h_simp]
+  -- Goal: (m+1) * (M-m+1) + (m+1) * m = (j1+1) * (j2+1)
   rcases le_total j1 j2 with hle | hle
-  · -- m = j1, M = j2
-    have hm_eq : m = j1 := by simp [hm, hM, min_eq_left hle]
-    have hM_eq : M = j2 := by simp [hm, hM, max_eq_right hle]
+  · have hm_eq : m = j1 := by simp [hm, min_eq_left hle]
+    have hM_eq : M = j2 := by simp [hM, max_eq_right hle]
     rw [hm_eq, hM_eq]
-    -- Goal: (j1+1)*(j2-j1+1) + 2 * ((j1+1)*j1 / 2) = (j1+1)*(j2+1)
-    have hsub : j2 - j1 + j1 = j2 := Nat.sub_add_cancel hle
-    have h_two_div : 2 * ((j1 + 1) * j1 / 2) = (j1 + 1) * j1 := by
-      have : 2 ∣ (j1 + 1) * j1 := by
-        rcases Nat.even_or_odd j1 with ⟨k, hk⟩ | ⟨k, hk⟩
-        · exact ⟨(j1 + 1) * k, by rw [hk]; ring⟩
-        · exact ⟨k * j1 + j1, by rw [hk]; ring⟩
-      exact Nat.mul_div_cancel' this
-    rw [h_two_div]
-    -- Now arithmetic:  (j1+1)*(j2-j1+1) + (j1+1)*j1 = (j1+1)*(j2+1)
-    have : (j1 + 1) * (j2 - j1 + 1) + (j1 + 1) * j1 = (j1 + 1) * (j2 + 1) := by
-      rw [← Nat.mul_add]
-      congr 1
-      omega
-    linarith
-  · -- m = j2, M = j1
-    have hm_eq : m = j2 := by simp [hm, hM, min_eq_right hle]
-    have hM_eq : M = j1 := by simp [hm, hM, max_eq_left hle]
+    -- (j1+1)*(j2-j1+1) + (j1+1)*j1 = (j1+1)*(j2+1)
+    have h_sub : j2 - j1 + j1 = j2 := Nat.sub_add_cancel hle
+    have h_inner : j2 - j1 + 1 + j1 = j2 + 1 := by
+      rw [Nat.add_right_comm, h_sub]
+    calc (j1 + 1) * (j2 - j1 + 1) + (j1 + 1) * j1
+        = (j1 + 1) * (j2 - j1 + 1 + j1) := by rw [← Nat.mul_add]
+      _ = (j1 + 1) * (j2 + 1) := by rw [h_inner]
+  · have hm_eq : m = j2 := by simp [hm, min_eq_right hle]
+    have hM_eq : M = j1 := by simp [hM, max_eq_left hle]
     rw [hm_eq, hM_eq]
-    have hsub : j1 - j2 + j2 = j1 := Nat.sub_add_cancel hle
-    have h_two_div : 2 * ((j2 + 1) * j2 / 2) = (j2 + 1) * j2 := by
-      have : 2 ∣ (j2 + 1) * j2 := by
-        rcases Nat.even_or_odd j2 with ⟨k, hk⟩ | ⟨k, hk⟩
-        · exact ⟨(j2 + 1) * k, by rw [hk]; ring⟩
-        · exact ⟨k * j2 + j2, by rw [hk]; ring⟩
-      exact Nat.mul_div_cancel' this
-    rw [h_two_div]
-    have : (j2 + 1) * (j1 - j2 + 1) + (j2 + 1) * j2 = (j1 + 1) * (j2 + 1) := by
-      rw [← Nat.mul_add]
-      have h1 : (j2 + 1) * (j1 - j2 + 1 + j2) = (j2 + 1) * (j1 + 1) := by
-        congr 1; omega
-      rw [h1, Nat.mul_comm]
-    linarith
+    -- (j2+1)*(j1-j2+1) + (j2+1)*j2 = (j1+1)*(j2+1)
+    have h_sub : j1 - j2 + j2 = j1 := Nat.sub_add_cancel hle
+    have h_inner : j1 - j2 + 1 + j2 = j1 + 1 := by
+      rw [Nat.add_right_comm, h_sub]
+    calc (j2 + 1) * (j1 - j2 + 1) + (j2 + 1) * j2
+        = (j2 + 1) * (j1 - j2 + 1 + j2) := by rw [← Nat.mul_add]
+      _ = (j2 + 1) * (j1 + 1) := by rw [h_inner]
+      _ = (j1 + 1) * (j2 + 1) := by ring
 
 /-- **UNCONDITIONAL Clebsch-Gordan equivariant isomorphism — OPEN.**
 
