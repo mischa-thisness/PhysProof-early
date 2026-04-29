@@ -221,7 +221,33 @@ private theorem LieAlgebraOf.zero_add_eq
     placeholder TangentData/LieAlgebraOf framework. When Mathlib's smooth
     manifold infrastructure (SmoothManifoldWithCorners, TangentBundle,
     ContMDiff) is wired into these types, unfold this `opaque` into
-    `Smooth (fun p u v => apply p u v)` and replace the axiom with a proof. -/
+    `Smooth (fun p u v => apply p u v)` and replace the axiom with a proof.
+
+    **Iter-20 (session 346) negative-finding audit.** Reviewed against
+    the iter-19 structural-typing pattern. The pattern *does not apply*
+    here: this axiom's conclusion is an opaque Prop with **no inner
+    structure** (no existential, conjunction, or universal to project).
+    Mirrors the negative finding for `LieAlgValued1FormIsSmooth`
+    (Connection.lean) and `LieGroupRepIsSmooth` (Representations.lean):
+    placeholder TangentData/LieAlgebraOf has no Mathlib smooth-manifold
+    infrastructure to ride.
+
+    Concrete Property candidates that fail the honesty test:
+
+    * `Continuous (fun p => apply p)` — codomain has no canonical
+      topology.
+    * `∀ p u, apply p u ⟨p, fun _ => 0⟩ = LieAlgebraOf.zero G` —
+      non-vacuous but is **antisymmetry-at-zero**, not smoothness;
+      already enforced via the structure's `antisymm` field. Calling it
+      `IsSmoothProperty` would be structural mislabeling.
+    * `∃ (ts : TopologicalSpace _), ...` — vacuously true via the
+      indiscrete topology.
+
+    The opaque + axiom shape is therefore the **honest expression**.
+    See `.planning/lie_smoothness_retirement_plan.md` for the
+    multi-session retirement path (re-type TangentData / LieAlgebraOf
+    via Mathlib's `TangentSpace` once a smooth atlas on P and G is
+    wired in). -/
 opaque LieAlgValued2FormIsSmooth
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (P : Type*) [TopologicalSpace P]
@@ -229,7 +255,12 @@ opaque LieAlgValued2FormIsSmooth
 
 /-- **Axiom** providing the placeholder proof of
     `LieAlgValued2FormIsSmooth`. Treated as Mathlib debt: replace with a
-    real smoothness proof when manifold infrastructure arrives. -/
+    real smoothness proof when manifold infrastructure arrives.
+
+    **Iter-20 (session 346) audit.** Preserved as-is; the opaque +
+    axiom shape is the honest minimum after the negative finding. See
+    the `LieAlgValued2FormIsSmooth` opaque docstring for the rejected
+    Property candidates. -/
 axiom LieAlgValued2FormIsSmooth.placeholder
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P : Type*} [TopologicalSpace P]

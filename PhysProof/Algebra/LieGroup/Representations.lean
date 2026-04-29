@@ -137,7 +137,43 @@ namespace PhysProof
     constructors cannot discharge it with `trivial`. Proofs are furnished by
     the named axiom `LieGroupRepIsSmooth.placeholder`. When Mathlib's smooth
     manifold infrastructure is available, unfold this `opaque` into
-    `Smooth G (V →L[ℂ] V) ρ` and replace the axiom with a real proof. -/
+    `Smooth G (V →L[ℂ] V) ρ` and replace the axiom with a real proof.
+
+    **Iter-20 (session 346) negative-finding audit.** The opaque + axiom
+    shape was reviewed against the iter-19 structural-typing pattern
+    (`HorizontalLiftOdeExistenceProperty`,
+    `PathVelocityCoordsProperty`). **The pattern does not apply here.**
+    The iter-19 lift wraps a *bare existential* in a named property and
+    exposes Path-β projections. This axiom's conclusion is an **opaque
+    Prop with no inner structure** to project — there is no existential,
+    conjunction, or universal to unpack.
+
+    Concrete attempts that fail the honesty test (each was probed
+    during iter-20):
+
+    * `Continuous (fun g => ρ g)` — ill-typed without
+      `[TopologicalSpace V]` on the binder list (and the codomain
+      `V →ₗ[ℂ] V` has no canonical topology without one on V).
+    * `∃ (ts : TopologicalSpace V), Continuous ρ` — vacuously true via
+      the indiscrete topology.
+    * `∃ (φ : G → V →ₗ[ℂ] V), ∀ g, φ g = ρ g` — trivially true via
+      `φ := fun g => ρ g`. Antipattern.
+    * `ρ 1 = 1` — true for every `MonoidHom` by `map_one`.
+      Antipattern.
+
+    The opaque + axiom shape is therefore the **honest expression**:
+    it names the obligation as a Prop, makes the Mathlib debt visible
+    in `#print axioms`, and refuses to manufacture syntactic
+    non-triviality where there is no genuine content the placeholder
+    framework can express. Iter-19's fraudulent retirement attempt
+    (`∀ g, ρ g = ρ g`) is the cautionary example.
+
+    **Retirement path.** Add `[TopologicalSpace V]` and a topology on
+    `V →ₗ[ℂ] V` (e.g. via `V →L[ℂ] V`), then state
+    `Continuous ρ` directly. This is a multi-session refactor that
+    breaks every caller of `LieGroupRep`. Tracked in the
+    Mathlib-debt audit (level 5 placeholder; see
+    `.planning/lie_smoothness_retirement_plan.md`). -/
 opaque LieGroupRepIsSmooth
     (G V : Type*) [Group G] [TopologicalSpace G]
     [AddCommGroup V] [Module ℂ V]
@@ -145,7 +181,13 @@ opaque LieGroupRepIsSmooth
 
 /-- **Axiom** providing the placeholder proof of `LieGroupRepIsSmooth`.
     Treated as Mathlib debt: replace with a real smoothness proof when
-    manifold infrastructure is in place. -/
+    manifold infrastructure is in place.
+
+    **Iter-20 (session 346) audit.** Preserved as-is; the opaque +
+    axiom shape is the honest minimum after the negative finding (no
+    structural typing without genuine non-vacuous content). See the
+    `LieGroupRepIsSmooth` opaque docstring for the rejected
+    candidates. -/
 axiom LieGroupRepIsSmooth.placeholder
     {G V : Type*} [Group G] [TopologicalSpace G]
     [AddCommGroup V] [Module ℂ V]

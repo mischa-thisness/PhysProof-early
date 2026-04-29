@@ -818,6 +818,108 @@ theorem pathVelocity_const
   congr 1
   exact pathVelocity_const_coords p t
 
+/-! ### Iter-20 Path β — endpoint and structural consequences (session 346)
+
+The iter-20 upgrade adds endpoint-specialized and structural-composition
+Path β consequences for the value-level `pathVelocity_const_coords`
+theorem. None introduce new axioms; all are pure-kernel consequences of
+the iter-18 `PathVelocityCoordsProperty` named property.
+
+These mirror iter-19's `HorizontalLiftOdeExistenceProperty.covers_at_zero`
+/ `covers_at_one` / `proj_lift_zero` endpoint-specialized projections —
+the value-level surface gets the same sub-statement coverage that the
+property surface has.
+
+**Why endpoint specialization is honest content (not vacuous).** A
+specialization `pathVelocity_const_coords_at_zero` reduces a `∀ t` claim
+to a single instance at `t = ⟨0, ...⟩` — but the *general* claim was
+itself non-trivially proved against the property. The instance lemmas
+project that general content onto specific times that downstream
+consumers (parallel transport, holonomy, gauge invariance proofs) need
+without re-instantiating the universal each time.
+-/
+
+/-- **Iter-20 Path β: pathVelocity_const_coords specialized at `t = 0`.**
+    The constant-path velocity vanishes at the initial time. Useful in
+    parallel-transport ODE initialization where the ω-vanishing must
+    hold at `t = 0` specifically. -/
+theorem pathVelocity_const_coords_at_zero
+    {P : Type*} [TopologicalSpace P] (p : P) :
+    pathVelocity_coords (fun (_ : Set.Icc (0 : ℝ) 1) => p)
+        ⟨(0 : ℝ), by simp⟩ = fun _ => 0 :=
+  pathVelocity_const_coords p ⟨(0 : ℝ), by simp⟩
+
+/-- **Iter-20 Path β: pathVelocity_const_coords specialized at `t = 1`.**
+    The constant-path velocity vanishes at the terminal time. Mirrors
+    the iter-19 endpoint pattern (`HorizontalLiftOdeExistenceProperty.covers_at_one`). -/
+theorem pathVelocity_const_coords_at_one
+    {P : Type*} [TopologicalSpace P] (p : P) :
+    pathVelocity_coords (fun (_ : Set.Icc (0 : ℝ) 1) => p)
+        ⟨(1 : ℝ), by simp⟩ = fun _ => 0 :=
+  pathVelocity_const_coords p ⟨(1 : ℝ), by simp⟩
+
+/-- **Iter-20 Path β: pathVelocity_const_coords component-level vanishing.**
+    The `n`-th coordinate of a constant-path velocity vanishes at any
+    time. Pure consequence of vanishing-of-coords applied at `n`. -/
+theorem pathVelocity_const_coords_apply
+    {P : Type*} [TopologicalSpace P] (p : P)
+    (t : Set.Icc (0 : ℝ) 1) (n : ℕ) :
+    pathVelocity_coords (fun (_ : Set.Icc (0 : ℝ) 1) => p) t n = 0 := by
+  rw [pathVelocity_const_coords]
+
+/-- **Iter-20 Path β: pathVelocity_const_coords squared-component
+    vanishing.** Useful for downstream `ℓ²`-norm computations where the
+    constant-path velocity contributes zero to any squared sum. -/
+theorem pathVelocity_const_coords_sq
+    {P : Type*} [TopologicalSpace P] (p : P)
+    (t : Set.Icc (0 : ℝ) 1) (n : ℕ) :
+    (pathVelocity_coords (fun (_ : Set.Icc (0 : ℝ) 1) => p) t n) ^ 2 = 0 := by
+  rw [pathVelocity_const_coords_apply]; ring
+
+/-- **Iter-20 Path β: two constant paths at the same point share their
+    velocity-coordinate values across all times.** Reflexivity-style
+    value-level consequence — both reduce to `fun _ => 0`. Mirrors
+    `PathVelocityCoordsProperty.constant_paths_agree`. -/
+theorem pathVelocity_const_coords_agree
+    {P : Type*} [TopologicalSpace P] (p : P) (t s : Set.Icc (0 : ℝ) 1) :
+    pathVelocity_coords (fun (_ : Set.Icc (0 : ℝ) 1) => p) t =
+    pathVelocity_coords (fun (_ : Set.Icc (0 : ℝ) 1) => p) s := by
+  rw [pathVelocity_const_coords p t, pathVelocity_const_coords p s]
+
+/-- **Iter-20 Path β: pathVelocity of a constant path at `t = 0`.**
+    Value-level corollary specializing `pathVelocity_const`. -/
+theorem pathVelocity_const_at_zero
+    {P : Type*} [TopologicalSpace P] (p : P) :
+    pathVelocity (fun (_ : Set.Icc (0 : ℝ) 1) => p) ⟨(0 : ℝ), by simp⟩ =
+    ⟨p, fun _ => 0⟩ :=
+  pathVelocity_const p ⟨(0 : ℝ), by simp⟩
+
+/-- **Iter-20 Path β: pathVelocity of a constant path at `t = 1`.**
+    Value-level corollary specializing `pathVelocity_const`. -/
+theorem pathVelocity_const_at_one
+    {P : Type*} [TopologicalSpace P] (p : P) :
+    pathVelocity (fun (_ : Set.Icc (0 : ℝ) 1) => p) ⟨(1 : ℝ), by simp⟩ =
+    ⟨p, fun _ => 0⟩ :=
+  pathVelocity_const p ⟨(1 : ℝ), by simp⟩
+
+/-- **Iter-20 Path β: pathVelocity base point identity.** The base point
+    of `pathVelocity (fun _ => p) t` is `p` regardless of `t`, by the
+    definition of `pathVelocity` (`⟨σ t, pathVelocity_coords σ t⟩`). This
+    is the *base*-projection counterpart to `pathVelocity_const_coords`'s
+    *coords*-projection. -/
+theorem pathVelocity_const_basePoint
+    {P : Type*} [TopologicalSpace P] (p : P) (t : Set.Icc (0 : ℝ) 1) :
+    (pathVelocity (fun (_ : Set.Icc (0 : ℝ) 1) => p) t).basePoint = p := by
+  rfl
+
+/-- **Iter-20 Path β: pathVelocity coords field equals the value-level
+    `pathVelocity_coords`** for a constant path. Bridges the structure-
+    field accessor `.coords` with the named function `pathVelocity_coords`. -/
+theorem pathVelocity_const_coords_field
+    {P : Type*} [TopologicalSpace P] (p : P) (t : Set.Icc (0 : ℝ) 1) :
+    (pathVelocity (fun (_ : Set.Icc (0 : ℝ) 1) => p) t).coords = fun _ => 0 := by
+  rw [pathVelocity_const]
+
 /-- A horizontal path in P is a smooth path that lifts a path in M horizontally.
 
     The `is_horizontal` field requires that the connection form vanishes on the velocity
