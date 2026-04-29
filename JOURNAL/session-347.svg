@@ -148,25 +148,25 @@
     <text x="640" y="260" fill="#5cffd6">A · M = ⟨b,Cb⟩</text>
     <text x="680" y="260" fill="#5cffd6">B · IsHermitian</text>
     <text x="720" y="260" fill="#5cffd6">C · PosSemidef</text>
-    <text x="760" y="260" fill="#ff9fe1">D · μ_H = map</text>
+    <text x="760" y="260" fill="#5cffd6">D · μ_H = map</text>
     <text x="800" y="260" fill="#ff9fe1">E · charFun</text>
   </g>
 
-  <!-- Step dots: filled cyan = landed iter 2; magenta = pending -->
+  <!-- Step dots: cyan filled = landed; magenta = pending -->
   <g>
     <circle cx="640" cy="240" r="3.5" fill="#5cffd6" stroke="#ffffff" stroke-width="0.6"/>
     <circle cx="680" cy="225" r="3.5" fill="#5cffd6" stroke="#ffffff" stroke-width="0.6"/>
     <circle cx="720" cy="210" r="3.5" fill="#5cffd6" stroke="#ffffff" stroke-width="0.6"/>
-    <circle cx="760" cy="195" r="2.5" fill="#ff9fe1"/>
+    <circle cx="760" cy="195" r="3.5" fill="#5cffd6" stroke="#ffffff" stroke-width="0.6"/>
     <circle cx="800" cy="180" r="2.5" fill="#ff9fe1"/>
   </g>
 
-  <!-- "3/5 landed" badge -->
-  <text x="660" y="200" font-family="Cambria, Georgia, serif" font-size="9" fill="#5cffd6" text-anchor="middle" font-weight="bold">3/5 sorry-free</text>
+  <!-- "4/5 landed" badge -->
+  <text x="660" y="200" font-family="Cambria, Georgia, serif" font-size="9" fill="#5cffd6" text-anchor="middle" font-weight="bold">4/5 sorry-free</text>
 
   <!-- Final formula at landing -->
   <text x="745" y="280" font-family="Cambria, Georgia, serif" font-size="9" fill="#ffd6a3" text-anchor="middle" font-style="italic">charFun μ_H ξ = exp(⟪ξ,m⟫i − ⟪ξ,Cξ⟫/2)</text>
 
   <!-- Bottom signature -->
-  <text x="450" y="296" font-family="Georgia, serif" font-size="9" fill="#5a7090" text-anchor="middle" font-style="italic">iter 1: migration + counterexample + decomp planned · iter 2: 3 sorry-free helpers (bridge A–C landed)</text>
+  <text x="450" y="296" font-family="Georgia, serif" font-size="9" fill="#5a7090" text-anchor="middle" font-style="italic">iter 1: migration · iter 2: 3 helpers · iter 3: μ_H + IsProbabilityMeasure · only step E remains</text>
 </svg>
