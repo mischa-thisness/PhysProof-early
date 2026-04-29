@@ -1843,6 +1843,60 @@ theorem yarotskyDeepMLP_eq_yarotskyApprox (m : ℕ) (x : ℝ) :
   intro s _
   rw [iteratedToothLayer_eq_toothIter]
 
+/-! ### List-based PL-to-2-layer scaffolding (session 348 iter 7)
+
+A list-of-(slope-jump, threshold)-pairs representation of a continuous
+piecewise-linear function. This is the substrate the general
+PL-to-2-layer encoding for `relu_squaring_of_yarotsky` will use:
+
+* `plReluSum slope0 [(jump_1, t_1), …, (jump_n, t_n)] y` =
+  `slope0 · y + Σ_i jump_i · relu(y − t_i)`
+
+A 2-layer ReLU MLP with `2n + 2` hidden units (1 ±-pair per term plus
+the linear-coefficient unit) encodes this exactly.
+
+The Yarotsky depth-`k+1` interpolant of `y² on [0, 1]` (knots at
+`j / 2^k` for `j = 0, …, 2^k`) has the form
+
+  `g_{k+1}(y) = y / 2^k + (2 / 2^k) · Σ_{j=1}^{2^k − 1} relu(y − j/2^k)`
+
+— a `plReluSum` with `slope0 = 1/2^k` and `2^k − 1` terms each with
+`jump = 2/2^k`. The list-based formulation makes the `_kN` proofs
+in the partial-retirement series uniform across `k`. -/
+
+/-- Continuous piecewise-linear function on ℝ encoded as
+    `slope0 · y + Σ (jump_i, t_i) | jump_i · relu(y - t_i)`. The
+    `slope0` is the slope on `[t_0, t_1]` (or, equivalently, the
+    asymptotic slope as `y → -∞`); each `(jump_i, t_i)` adds `jump_i`
+    to the slope at threshold `t_i`. -/
+noncomputable def plReluSum (slope0 : ℝ) (terms : List (ℝ × ℝ))
+    (y : ℝ) : ℝ :=
+  slope0 * y + (terms.map (fun (p : ℝ × ℝ) => p.1 * relu (y - p.2))).sum
+
+/-- The Yarotsky depth-`k+1` uniform PL interpolant of `y² on [0, 1]`.
+    Knots at `j / 2^k` for `j = 0, …, 2^k`. Interpolates `y²` exactly
+    at every knot.
+
+    For `k = 0`: `g_1(y) = y`. For `k = 1`: `g_2(y) = y/2 + relu(y − 1/2)`.
+    For `k = 2`: `g_3(y) = y/4 + (1/2)·(relu(y−1/4) + relu(y−1/2) + relu(y−3/4))`. -/
+noncomputable def uniformPLApprox (k : ℕ) (y : ℝ) : ℝ :=
+  let n : ℝ := 2 ^ k
+  let h : ℝ := 1 / n
+  let jumpAmount : ℝ := 2 / n
+  let terms : List (ℝ × ℝ) :=
+    (List.range (2 ^ k - 1)).map (fun j => (jumpAmount, ((j : ℝ) + 1) / n))
+  plReluSum h terms y
+
+/-- `plReluSum` with empty terms list is just the linear function. -/
+lemma plReluSum_nil (slope0 y : ℝ) : plReluSum slope0 [] y = slope0 * y := by
+  unfold plReluSum
+  simp
+
+/-- Sanity check: `uniformPLApprox 0 y = y` (the `_k1`-level approximant). -/
+lemma uniformPLApprox_zero_eq (y : ℝ) : uniformPLApprox 0 y = y := by
+  unfold uniformPLApprox plReluSum
+  simp
+
 end Yarotsky
 
 /-! ### Phase C — Yarotsky squaring as a ReLU MLP -/
@@ -3741,6 +3795,10 @@ theorem neural_output_computable_on_rationals
 #check @Yarotsky.iteratedToothLayer_eq_toothIter
 #check @Yarotsky.yarotskyDeepMLP
 #check @Yarotsky.yarotskyDeepMLP_eq_yarotskyApprox
+#check @Yarotsky.plReluSum
+#check @Yarotsky.uniformPLApprox
+#check @Yarotsky.plReluSum_nil
+#check @Yarotsky.uniformPLApprox_zero_eq
 #check @relu_add_relu_neg
 #check @relu_pos_neg_offset
 #check @reluMLP_apply_1d_1d
