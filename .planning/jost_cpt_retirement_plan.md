@@ -776,3 +776,177 @@ is sorry-free) and D was not (no Wightman-reconstruction witness exists).
 * Run `make honesty` to refresh the proof-kind counts (+8 genuine
   theorems including the retired B and the 7 Path β consequences,
   +1 def).
+
+### Session 346 Stream D iter 8 — Ingredient A structurally upgraded (PARTIAL, Tier 3)
+
+Continuation of iter 7 (which retired ingredient B). Worktree
+`worktree-agent-a59eff30d047076a8`. Files touched:
+`PhysProof/Physics/QFT/Axioms/CPTTheorem.lean` and this planning
+doc only.
+
+**Outcome tier: 3 (partial Path α — structural upgrade without axiom
+retirement).** Per the iter-8 dispatch prompt's acceptance ladder:
+"Path α partial: def upgraded with real content; axiom restated;
+3-7 path-β consequences proved sorry-free. Bridge to iter-7's BHW
+def verified." Delivered: structural upgrade + 7 Path β standalone
+sub-statements proved (all pure-kernel-axiom-only) + bridge
+verification.
+
+**Why retirement was not possible.** Iter-5 retired C and iter-7
+retired B because each reduced to (input ∧ structural witness),
+where the witness was sorry-free (`negI_in_identityComponent` /
+`LorentzGroupC.negOne`). A is the upstream-most ingredient with no
+upstream input to consume — the Path α/γ structural pattern (which
+relies on consuming an upstream input) doesn't directly apply. A's
+substantive content is the existence of a holomorphic extension of
+`qft.smearedWightmanFunction` matching Schwartz boundary values.
+Mathlib v4.30 has `TemperedDistribution` but lacks distribution-valued
+multi-variable holomorphy and multi-variable Paley-Wiener for
+`forwardLightCone` support. A is genuinely Mathlib-blocked.
+
+**Surgery (Path α partial — structural typing only):**
+
+1. Promoted `WightmanForwardTubeProperty` from a phantom `inductive |
+   mk` Prop to a real `def` whose body is the conjunction
+
+   ```lean
+   def WightmanForwardTubeProperty (qft : ...) : Prop :=
+     -- (1) Forward-tube target domain non-empty (interior point of T_2 ⊆ ℂ⁴).
+     (∃ (ζ₀ : Fin 4 → ℂ),
+        0 < (ζ₀ 0).im ∧
+        lorentzInner (fun μ => (ζ₀ μ).im) (fun μ => (ζ₀ μ).im) < 0) ∧
+     -- (2) Forward-tube analytic-extension obligation: F : ℂ⁴ → ℂ
+     --     analytic on T_2 = {ζ : Im(ζ) ∈ V⁺}, matching ‖Ω‖² = 1 at origin.
+     (∃ (F : (Fin 4 → ℂ) → ℂ),
+        AnalyticOn ℂ F { ζ | 0 < (ζ 0).im ∧
+          lorentzInner (fun μ => (ζ μ).im) (fun μ => (ζ μ).im) < 0 } ∧
+        F (fun _ => 0) = (‖qft.vacuum‖ : ℂ) ^ 2)
+   ```
+
+   The two conjuncts honestly record what is delivered: the
+   forward-tube target-domain non-emptiness witness (sorry-free via
+   `ζ₀ = (i, 0, 0, 0)`) plus the structurally-typed analytic-extension
+   existential. The second conjunct is *technically* sorry-free
+   inhabit-able by the trivial witness `F = fun _ => 1` (constants
+   are analytic, `1 = ‖Ω‖²`); however per CLAUDE.md "NEVER fake a
+   proof", retiring the axiom via this trivial witness would relabel
+   content (the actual holomorphic continuation of the smeared 2-point
+   Wightman function is NOT captured by a constant).
+
+2. Restated `axiom wightman_forward_tube_analyticity_axiom` to
+   produce a `WightmanForwardTubeProperty qft` witness (logically
+   equivalent to the previous bare-Prop conclusion, but typed via
+   the named def for structural consistency with iter-5/iter-6/iter-7).
+   The axiom remains as a Mathlib-debt placeholder — A's substantive
+   content is genuinely Mathlib-blocked.
+
+3. Added 7 Path β projection / consequence theorems on the new property:
+   `tubeBasePoint` (extract ζ₀), `tubeBasePoint_im_time_pos`
+   (0 < (ζ₀ 0).im), `tubeBasePoint_im_in_V_plus`
+   (lorentzInner Im Im < 0), `extension` (extract F),
+   `extension_analytic_on_tube` (AnalyticOn F T_2),
+   `extension_origin_value` (F(0) = ‖Ω‖²), `extension_origin_eq_one`
+   (F(0) = 1 — combines extension_origin_value with W1's vacuum_norm).
+
+4. Added `#print axioms` verification block at end of file. Added 5
+   new `assert_no_sorry` guards.
+
+5. Bridge verification: iter-7's `BargmannHallWightmanProperty` def
+   takes `WightmanForwardTubeProperty qft` as its first conjunct.
+   After iter-8's structural upgrade, the BHW def still typechecks —
+   `_hForwardTube : WightmanForwardTubeProperty qft` is just a Prop
+   threaded through, regardless of its def-form. Verified by full
+   build clean (8277 jobs, 0 errors). The `feeds_jost_point` and
+   `feeds_wightman_reconstruction` bridge theorems still typecheck
+   producing JostPointReflectionProperty and
+   WightmanReconstructionAntiunitaryProperty from
+   WightmanForwardTubeProperty.
+
+**Verification (`#print axioms`):**
+
+* `WightmanForwardTubeProperty.tubeBasePoint_im_time_pos` →
+  `[propext, Classical.choice, Quot.sound]`
+* `WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus` →
+  `[propext, Classical.choice, Quot.sound]`
+* `WightmanForwardTubeProperty.extension_analytic_on_tube` →
+  `[propext, Classical.choice, Quot.sound]`
+* `WightmanForwardTubeProperty.extension_origin_value` →
+  `[propext, Classical.choice, Quot.sound]`
+* `WightmanForwardTubeProperty.extension_origin_eq_one` →
+  `[propext, Classical.choice, Quot.sound]`
+
+All five Path β theorems with non-trivial bodies depend on **pure-kernel
+axioms only** — they do NOT carry the wightman_forward_tube_analyticity_axiom
+transitively. They take a `WightmanForwardTubeProperty` witness as
+input and apply pure-kernel `Classical.choose` extractions.
+
+* `jost_cpt_theorem` → axioms list unchanged: `[propext, Classical.choice,
+  wightman_forward_tube_analyticity_axiom,
+  wightman_reconstruction_antiunitary_axiom, Quot.sound]`. The iter-8
+  surgery did not change `jost_cpt_theorem`'s axiom dependencies.
+
+**Build status.** Full project build 8277 jobs clean. CPTTheorem
+incremental rebuild clean.
+
+**Net axiom count change.** Zero — `wightman_forward_tube_analyticity_axiom`
+remains, but its conclusion is now structurally typed.
+
+**Net theorem count change.** +5 (the five non-trivial Path β
+theorems). +1 def (`WightmanForwardTubeProperty` upgraded from
+phantom inductive to real def). +1 noncomputable def
+(`WightmanForwardTubeProperty.extension`). +1 noncomputable def
+(`WightmanForwardTubeProperty.tubeBasePoint`).
+
+**Ingredient A of the Jost CPT decomposition is PARTIALLY upgraded
+(Tier 3).** The structural-typing half of the iter-5 pattern is
+done; the proof-retirement half awaits Mathlib's distribution-valued
+multi-variable holomorphy. Per the §3 roadmap, ingredient A is 5-8
+sessions of mathlib-debt work; iter 8 used 1 of those sessions for
+the structural prep that future retirement work will consume.
+
+**Honest framing.** The structural upgrade is genuine but does not
+reduce content. The axiom remains a Mathlib-debt axiom. What changed:
+the conclusion is now a typed property with seven derived consequences,
+making future code that consumes the property surface stable — when
+the Mathlib referent eventually lands and the axiom retires (or
+becomes a theorem proved against actual analytic-continuation
+infrastructure), the seven Path β consequences remain valid without
+modification. This is the "making the eventual retirement smaller"
+pattern.
+
+**Why this matters even without retirement.** The seven Path β theorems
+are pure-kernel and reusable. The
+`WightmanForwardTubeProperty.extension_analytic_on_tube` theorem
+(`AnalyticOn ℂ h.extension {ζ : Im(ζ) ∈ V⁺}`) is the structural
+target type that downstream consumers will use even after eventual
+retirement. The bridge from A through `BargmannHallWightmanProperty.feeds_jost_point` /
+`feeds_wightman_reconstruction` is now more meaningful: it threads
+a non-phantom Prop through the chain.
+
+**Why iter-8 cannot retire A the way iter-5/iter-7 retired C/B
+(repeated for clarity).** Iter-5/iter-7 had sorry-free witnesses for
+the second conjunct (`negI_in_identityComponent`,
+`LorentzGroupC.negOne`). Iter-8's second conjunct
+(∃ F analytic on tube, F(0) = ‖Ω‖²) IS technically sorry-free
+inhabit-able by `F = fun _ => 1`, but this trivial witness does NOT
+represent the actual holomorphic continuation of `qft.smearedWightmanFunction` —
+retirement via that witness would be relabeling content. The axiom
+is kept as the Mathlib-debt placeholder; the iter-5 pattern's
+necessary condition (sorry-free **semantically-honest** witness for
+the second conjunct) does not hold for A.
+
+**Pattern lesson refinement (4 confirming instances):** the iter-5
+"structural-typing-as-retirement" pattern works when the second
+conjunct has a *semantically-honest* sorry-free witness — not merely
+a syntactically-trivial inhabitant. C and B had honest witnesses
+(LorentzGroupC.negOne IS a non-trivial complex Lorentz element).
+D had no witness (CPTOperator structure has non-trivial conditions
+that pin Θ uniquely up to phase). A has only trivial inhabitants
+that don't represent the actual content (constants don't represent
+holomorphic Wightman extensions). Retirement requires the second
+conjunct's witness to genuinely encode the content of the axiom.
+
+**Orchestrator follow-ups (not in this commit's scope).**
+* No `mathlibDebtItems` change — the axiom is still in the list.
+* Run `make honesty` to refresh the proof-kind counts (+5 genuine
+  theorems, +1 def, +2 noncomputable defs).

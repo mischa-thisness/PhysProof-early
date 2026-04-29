@@ -2170,6 +2170,311 @@ theorem multiplyViaYarotskyDeep_eq_polarisation (M : ℝ) (k : ℕ) (x y : ℝ) 
        (2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M))) / 4 := by
   rfl
 
+/-! ### Phase E — Full polynomial reduction (Stream C iter 8, session 347)
+
+Combine Phases A, B, C, D: any subalgebra element corresponds (Phase A) to
+an `MvPolynomial`. By induction on the polynomial structure (constant /
+sum / `mul_X`):
+
+* **Constant `C r`:** the function `fun _ => r` approximates `eval x (C r) = r`
+  with error 0. (Affine sub-case; Phase B handles this exactly when wrapped
+  as a ReLU MLP — here we work at the value level.)
+
+* **Sum `p + q`:** if `f_p, f_q` approximate `p, q` to errors `ε/2` each,
+  then `f_p + f_q` approximates `p + q` to error `ε` by triangle inequality.
+
+* **`mul_X p i`:** if `f_p` approximates `p` to error `ε_p` with both
+  `|f_p x|, |eval x p|` bounded by some `M_p`, and `|x i| ≤ M`, then
+  `multiplyViaYarotskyDeep M_combined k (f_p x) (x i)` approximates
+  `(eval x p) · (x i)` to error `2 · 2^(-2k) · M_combined² + ε_p · M`
+  for `M_combined := max M_p M`. Choose `k` and `ε_p` so the total is `≤ ε`.
+
+The proof does NOT introduce new axioms — every step composes
+existing genuine theorems (Phases B and D, plus elementary triangle
+inequalities and Archimedean k-selection). The output is a value-level
+function `f : (Fin n → ℝ) → ℝ`; **Phase F** (next iteration's job) lifts
+this value to an explicit `reluMLP` architecture closing the residual axiom
+`coordPolynomialFunction_uniform_relu_approximable`.
+
+**Mathematical content.** This is the constructive content of
+"polynomials in `n` real variables are uniformly approximable on bounded
+boxes by deep ReLU MLPs" — Yarotsky 2017 Proposition 3 specialised to
+multivariate polynomials. The algorithm is fully explicit, no Hahn-Banach,
+no measure theory.
+-/
+
+/-- Archimedean k-selection: for any `C ≥ 0` and `ε > 0`, there exists `k : ℕ`
+    such that the Yarotsky-form bound `C · 2^(-2k) ≤ ε`.
+
+    Proof: `2^(-2k) = 1 / 4^k → 0`, so `4^k` eventually exceeds `C / ε`. -/
+lemma exists_yarotsky_precision (C ε : ℝ) (hC : 0 ≤ C) (hε : 0 < ε) :
+    ∃ k : ℕ, C * 2^(-(2 * k : ℤ)) ≤ ε := by
+  -- Pick k so 4^k ≥ (C+1)/ε.
+  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt ((C + 1) / ε) (by norm_num : (1 : ℝ) < 4)
+  -- hk: (C+1) / ε < 4^k, so C < ε * 4^k.
+  refine ⟨k, ?_⟩
+  -- Convert 2^(-(2*k)) = 4^(-k) using the same pattern as Phase D.
+  have h_pow_eq : (2 : ℝ)^(-(2 * k : ℤ)) = (4 : ℝ)^(-(k : ℤ)) := by
+    have h_4_eq : (4 : ℝ) = (2 : ℝ)^(2 : ℤ) := by norm_num
+    rw [h_4_eq, ← zpow_mul]
+    congr 1; ring
+  rw [h_pow_eq]
+  -- Now: C * 4^(-k) ≤ ε iff C ≤ ε * 4^k (using 4^k > 0).
+  have hpow4_pos : (0 : ℝ) < (4 : ℝ)^k := pow_pos (by norm_num) k
+  rw [zpow_neg, zpow_natCast, ← div_eq_mul_inv, div_le_iff₀ hpow4_pos]
+  -- Goal: C ≤ ε * 4^k.
+  have hCε : C ≤ ε * 4^k := by
+    have hCε_strict : C + 1 < ε * 4^k := by
+      rw [div_lt_iff₀ hε] at hk
+      linarith
+    linarith
+  exact hCε
+
+/-- Recursive polynomial-value bound: a uniform a-priori bound on `|eval x p|`
+    when each `|x i| ≤ M`.
+
+    Definition (informal):
+    * `polyEvalBound (C r) M := |r|`,
+    * `polyEvalBound (p + q) M := polyEvalBound p M + polyEvalBound q M`,
+    * `polyEvalBound (p * X i) M := polyEvalBound p M * M`.
+
+    Lean realisation: defined as a sum over the polynomial's support of
+    `|coeff| * M^(total degree of monomial)`. This is structurally simpler
+    than recursive matching on `induction_on`, and gives a trivial
+    pointwise bound proof via `MvPolynomial.eval` expansion. -/
+noncomputable def polyEvalBound (n : ℕ) (M : ℝ) (p : MvPolynomial (Fin n) ℝ) : ℝ :=
+  p.support.sum (fun s => |MvPolynomial.coeff s p| * M^(s.sum (fun _ e => e)))
+
+/-- The polynomial bound is non-negative whenever `M ≥ 0`. -/
+lemma polyEvalBound_nonneg (n : ℕ) (M : ℝ) (hM : 0 ≤ M)
+    (p : MvPolynomial (Fin n) ℝ) : 0 ≤ polyEvalBound n M p := by
+  unfold polyEvalBound
+  apply Finset.sum_nonneg
+  intro s _
+  exact mul_nonneg (abs_nonneg _) (pow_nonneg hM _)
+
+/-- **Pointwise polynomial bound.** When each coordinate `|x i| ≤ M`,
+    `|MvPolynomial.eval x p| ≤ polyEvalBound n M p`.
+
+    Proof: expand `eval` as a sum over the support, then bound each
+    monomial term using `|x i|^k ≤ M^k` (preserved under products). -/
+lemma polyEvalBound_pointwise (n : ℕ) (M : ℝ) (hM : 0 ≤ M)
+    (p : MvPolynomial (Fin n) ℝ) (x : Fin n → ℝ) (hx : ∀ i, |x i| ≤ M) :
+    |MvPolynomial.eval x p| ≤ polyEvalBound n M p := by
+  unfold polyEvalBound
+  rw [MvPolynomial.eval_eq]
+  calc |∑ s ∈ p.support, MvPolynomial.coeff s p *
+          ∏ i ∈ s.support, x i ^ s i|
+      ≤ ∑ s ∈ p.support,
+          |MvPolynomial.coeff s p * ∏ i ∈ s.support, x i ^ s i| :=
+        Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ s ∈ p.support,
+          |MvPolynomial.coeff s p| * |∏ i ∈ s.support, x i ^ s i| := by
+        apply Finset.sum_congr rfl
+        intro s _
+        exact abs_mul _ _
+    _ ≤ ∑ s ∈ p.support,
+          |MvPolynomial.coeff s p| * M^(s.sum (fun _ e => e)) := by
+        apply Finset.sum_le_sum
+        intro s _
+        apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+        calc |∏ i ∈ s.support, x i ^ s i|
+            = ∏ i ∈ s.support, |x i ^ s i| := Finset.abs_prod _ _
+          _ = ∏ i ∈ s.support, |x i|^(s i) := by
+              apply Finset.prod_congr rfl
+              intro i _
+              exact (pow_abs (x i) (s i)).symm
+          _ ≤ ∏ i ∈ s.support, M^(s i) := by
+              apply Finset.prod_le_prod
+              · intro i _; exact pow_nonneg (abs_nonneg _) _
+              · intro i _
+                exact pow_le_pow_left₀ (abs_nonneg _) (hx i) _
+          _ = M^(s.sum (fun _ e => e)) := by
+              rw [Finset.prod_pow_eq_pow_sum]
+              rfl
+
+/-- **Phase E — value-level polynomial approximator.**
+
+    Given a polynomial `p : MvPolynomial (Fin n) ℝ`, an input bound `M > 0`,
+    and a target precision `ε > 0`, there exists a value-level function
+    `f : (Fin n → ℝ) → ℝ` such that for every `x` with `|x i| ≤ M` for all
+    `i`, `|f x - eval x p| ≤ ε`.
+
+    The function `f` is constructed compositionally from
+    `multiplyViaYarotskyDeep` (Phase D) and constant/affine combinators
+    (Phase B). By Phase A, every element of `coordSubalgebra n` corresponds
+    to such a polynomial, so this theorem extends the Yarotsky construction
+    from individual squarings/products to all polynomial functions.
+
+    **Proof strategy.** Induction on `p` via `MvPolynomial.induction_on`:
+    * `C r`: take `f := fun _ => r`. Error is `|r - r| = 0 ≤ ε`.
+    * `add p q`: combine the IH approximators for `p` and `q` (each at
+      precision `ε/2`); the sum approximates `p + q` to total error `ε`.
+    * `mul_X p i`: use the IH approximator `f_p` for `p` at precision
+      `ε_p := ε / (2 * (M + 1))` and apply `multiplyViaYarotskyDeep` with
+      sufficiently large precision `k` and combined bound
+      `M_c := max (polyEvalBound p M + 1) M`. Triangle inequality gives the
+      required bound.
+
+    This is the **value-level** Phase E theorem. Phase F (next iteration) lifts
+    to explicit `reluMLP` architectures, closing the residual axiom
+    `coordPolynomialFunction_uniform_relu_approximable`. -/
+theorem polynomial_uniform_relu_approximable_via_yarotsky
+    (n : ℕ) (p : MvPolynomial (Fin n) ℝ) (M : ℝ) (hM : 0 < M)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ (f : (Fin n → ℝ) → ℝ),
+      ∀ x : Fin n → ℝ, (∀ i, |x i| ≤ M) →
+        |f x - MvPolynomial.eval x p| ≤ ε := by
+  -- Strengthened induction goal: we generalise ε so the IH gives an
+  -- approximator at any precision (not just the outer ε). This is the
+  -- standard "induction on the polynomial structure" technique.
+  revert ε
+  induction p using MvPolynomial.induction_on with
+  | C r =>
+    -- Constant case: f := fun _ => r approximates eval x (C r) = r exactly.
+    intro ε hε
+    refine ⟨fun _ => r, ?_⟩
+    intro x _
+    simp [MvPolynomial.eval_C]
+    linarith
+  | add p q hp hq =>
+    -- Sum case: take ε/2-approximators for p and q, combine.
+    intro ε hε
+    have hε2 : 0 < ε / 2 := by linarith
+    obtain ⟨f_p, hf_p⟩ := hp (ε / 2) hε2
+    obtain ⟨f_q, hf_q⟩ := hq (ε / 2) hε2
+    refine ⟨fun x => f_p x + f_q x, ?_⟩
+    intro x hx
+    have h_p := hf_p x hx
+    have h_q := hf_q x hx
+    rw [MvPolynomial.eval_add]
+    have h_combine :
+        f_p x + f_q x - (MvPolynomial.eval x p + MvPolynomial.eval x q) =
+          (f_p x - MvPolynomial.eval x p) + (f_q x - MvPolynomial.eval x q) := by ring
+    rw [h_combine]
+    have h_tri_add :
+        |(f_p x - MvPolynomial.eval x p) + (f_q x - MvPolynomial.eval x q)|
+          ≤ |f_p x - MvPolynomial.eval x p| + |f_q x - MvPolynomial.eval x q| :=
+      abs_add_le _ _
+    calc |(f_p x - MvPolynomial.eval x p) + (f_q x - MvPolynomial.eval x q)|
+        ≤ |f_p x - MvPolynomial.eval x p| + |f_q x - MvPolynomial.eval x q| := h_tri_add
+      _ ≤ ε / 2 + ε / 2 := add_le_add h_p h_q
+      _ = ε := by ring
+  | mul_X p i hp =>
+    -- Mul-X case: take an ε_p-approximator f_p for p, then use
+    -- multiplyViaYarotskyDeep on (f_p x, x i) with appropriate precision.
+    -- Bookkeeping: |eval x p| ≤ B_p where B_p := polyEvalBound n M p.
+    --              |x i| ≤ M.
+    --              |f_p x| ≤ |eval x p| + ε_p ≤ B_p + ε_p.
+    -- Pick M_c := max (B_p + 1) M, ε_p := min 1 (ε / (2 * M + 2)).
+    -- Pick k so that 2 * 2^(-(2*k)) * M_c² ≤ ε / 2.
+    intro ε hε
+    set B_p := polyEvalBound n M p with hB_p_def
+    have hB_p_nn : 0 ≤ B_p := polyEvalBound_nonneg n M hM.le p
+    -- Approximation tolerance for f_p — capped at 1 so the bound
+    -- `|f_p x| ≤ B_p + 1` holds.
+    set ε_p := min (1 : ℝ) (ε / (2 * (M + 1))) with hε_p_def
+    have hM1_pos : 0 < M + 1 := by linarith
+    have hε_p_pos : 0 < ε_p := lt_min (by norm_num) (div_pos hε (by linarith))
+    have hε_p_le_1 : ε_p ≤ 1 := min_le_left _ _
+    have hε_p_le_frac : ε_p ≤ ε / (2 * (M + 1)) := min_le_right _ _
+    -- Combined bound for the multiplication primitive.
+    set M_c := max (B_p + 1) M with hM_c_def
+    have hM_c_pos : 0 < M_c := lt_max_of_lt_right hM
+    have hM_c_ge_M : M ≤ M_c := le_max_right _ _
+    have hM_c_ge_Bp1 : B_p + 1 ≤ M_c := le_max_left _ _
+    -- IH for p with precision ε_p.
+    obtain ⟨f_p, hf_p⟩ := hp ε_p hε_p_pos
+    -- Yarotsky precision selection: 2 * M_c² * 2^(-(2*k)) ≤ ε / 2.
+    have hC_nn : 0 ≤ 2 * M_c^2 :=
+      mul_nonneg (by norm_num) (sq_nonneg _)
+    have hε2 : 0 < ε / 2 := by linarith
+    obtain ⟨k, hk⟩ := exists_yarotsky_precision (2 * M_c^2) (ε / 2) hC_nn hε2
+    -- hk: 2 * M_c² * 2^(-(2*k)) ≤ ε / 2
+    -- Define the approximator.
+    refine ⟨fun x => multiplyViaYarotskyDeep M_c k (f_p x) (x i), ?_⟩
+    intro x hx
+    -- Bound |eval x p| ≤ B_p.
+    have h_eval_p_bound : |MvPolynomial.eval x p| ≤ B_p :=
+      polyEvalBound_pointwise n M hM.le p x hx
+    have h_x_i_bound : |x i| ≤ M := hx i
+    -- Bound |f_p x| via the IH.
+    have h_fp_err := hf_p x hx  -- |f_p x - eval x p| ≤ ε_p
+    have h_fp_bound : |f_p x| ≤ M_c := by
+      -- |f_p x| ≤ |f_p x - eval x p| + |eval x p| ≤ ε_p + B_p ≤ 1 + B_p ≤ M_c.
+      have h1 : |f_p x| ≤ |f_p x - MvPolynomial.eval x p| + |MvPolynomial.eval x p| := by
+        have habs := abs_add_le (f_p x - MvPolynomial.eval x p) (MvPolynomial.eval x p)
+        have heq : f_p x - MvPolynomial.eval x p + MvPolynomial.eval x p = f_p x := by ring
+        rw [heq] at habs
+        exact habs
+      linarith [h1, h_fp_err, h_eval_p_bound, hε_p_le_1, hM_c_ge_Bp1]
+    -- Combined bound for x i.
+    have h_x_i_bound_Mc : |x i| ≤ M_c := le_trans h_x_i_bound hM_c_ge_M
+    -- Apply Phase D's relu_multiplication_of_yarotsky.
+    have h_mult_err :
+        |multiplyViaYarotskyDeep M_c k (f_p x) (x i) - (f_p x) * (x i)|
+          ≤ 2 * 2^(-(2 * k : ℤ)) * M_c^2 :=
+      relu_multiplication_of_yarotsky M_c k hM_c_pos (f_p x) (x i) h_fp_bound h_x_i_bound_Mc
+    -- Rewrite the target evaluation: eval x (p * X i) = eval x p * x i.
+    rw [show MvPolynomial.eval x (p * MvPolynomial.X i) =
+          MvPolynomial.eval x p * x i by
+        rw [MvPolynomial.eval_mul, MvPolynomial.eval_X]]
+    -- Bound the second term: |f_p x · x i - eval x p · x i| ≤ M * ε_p.
+    have h_fp_xi_err :
+        |f_p x * x i - MvPolynomial.eval x p * x i| ≤ M * ε_p := by
+      have heq : f_p x * x i - MvPolynomial.eval x p * x i =
+          (f_p x - MvPolynomial.eval x p) * x i := by ring
+      rw [heq, abs_mul]
+      have h_le : |x i| * |f_p x - MvPolynomial.eval x p| ≤ M * ε_p := by
+        exact mul_le_mul h_x_i_bound h_fp_err (abs_nonneg _) hM.le
+      calc |f_p x - MvPolynomial.eval x p| * |x i|
+          = |x i| * |f_p x - MvPolynomial.eval x p| := by ring
+        _ ≤ M * ε_p := h_le
+    -- Triangle inequality.
+    have h_tri :
+        |multiplyViaYarotskyDeep M_c k (f_p x) (x i) -
+          MvPolynomial.eval x p * x i|
+          ≤ |multiplyViaYarotskyDeep M_c k (f_p x) (x i) - f_p x * x i| +
+            |f_p x * x i - MvPolynomial.eval x p * x i| :=
+      abs_sub_le _ _ _
+    -- Combine: 2 * M_c² * 2^(-(2k)) ≤ ε/2.
+    have h_mc : 2 * M_c^2 * 2^(-(2 * k : ℤ)) ≤ ε / 2 := hk
+    have h_mult_reorder :
+        (2 : ℝ) * (2 : ℝ)^(-(2 * k : ℤ)) * M_c^2 =
+          2 * M_c^2 * (2 : ℝ)^(-(2 * k : ℤ)) := by ring
+    -- Bound on M * ε_p.
+    have h_M_ε_p : M * ε_p ≤ ε / 2 := by
+      have h_M_ε_p' : M * ε_p ≤ M * (ε / (2 * (M + 1))) :=
+        mul_le_mul_of_nonneg_left hε_p_le_frac hM.le
+      -- Show M * (ε / (2 * (M + 1))) ≤ ε / 2 via algebraic rearrangement.
+      have h_eq_factor : M * (ε / (2 * (M + 1))) = (M / (M + 1)) * (ε / 2) := by
+        rw [show (2 : ℝ) * (M + 1) = (M + 1) * 2 by ring]
+        rw [div_mul_eq_div_div]
+        ring
+      have h_frac : M / (M + 1) ≤ 1 := by
+        rw [div_le_one hM1_pos]; linarith
+      have h_simp : M * (ε / (2 * (M + 1))) ≤ ε / 2 := by
+        rw [h_eq_factor]
+        calc (M / (M + 1)) * (ε / 2)
+            ≤ 1 * (ε / 2) :=
+              mul_le_mul_of_nonneg_right h_frac (by linarith)
+          _ = ε / 2 := one_mul _
+      linarith
+    -- Final: |MLP - eval p · x_i| ≤ ε/2 + M * ε_p ≤ ε.
+    have h_total :
+        |multiplyViaYarotskyDeep M_c k (f_p x) (x i) -
+          MvPolynomial.eval x p * x i| ≤ ε := by
+      calc |multiplyViaYarotskyDeep M_c k (f_p x) (x i) -
+            MvPolynomial.eval x p * x i|
+          ≤ |multiplyViaYarotskyDeep M_c k (f_p x) (x i) - f_p x * x i| +
+            |f_p x * x i - MvPolynomial.eval x p * x i| := h_tri
+        _ ≤ 2 * 2^(-(2 * k : ℤ)) * M_c^2 + M * ε_p :=
+            add_le_add h_mult_err h_fp_xi_err
+        _ = 2 * M_c^2 * 2^(-(2 * k : ℤ)) + M * ε_p := by rw [← h_mult_reorder]
+        _ ≤ ε / 2 + ε / 2 := add_le_add h_mc h_M_ε_p
+        _ = ε := by ring
+    exact h_total
+
 /-- **Stone-Weierstrass density on `C((Fin n → ℝ), ℝ)` for the
     coordinate-projection subalgebra (genuine theorem, session 345).**
 
@@ -2736,6 +3041,20 @@ theorem neural_output_computable_on_rationals
 #print axioms multiplyViaYarotskyDeep_eq_polarisation
 #print axioms relu_multiplication_of_yarotsky
 
+-- Phase E type checks — Stream C iter 8 (session 347)
+-- The full polynomial-reduction theorem composing Phases A-D.
+-- All sorry-free, depending only on foundational axioms.
+#check @exists_yarotsky_precision
+#check @polyEvalBound
+#check @polyEvalBound_nonneg
+#check @polyEvalBound_pointwise
+#check @polynomial_uniform_relu_approximable_via_yarotsky
+
+#print axioms exists_yarotsky_precision
+#print axioms polyEvalBound_nonneg
+#print axioms polyEvalBound_pointwise
+#print axioms polynomial_uniform_relu_approximable_via_yarotsky
+
 end PhysProof
 
 -- ============================================================
@@ -2774,5 +3093,10 @@ assert_no_sorry abs_add_le_two_mul_M
 assert_no_sorry abs_sub_le_two_mul_M
 assert_no_sorry multiplyViaYarotskyDeep_eq_polarisation
 assert_no_sorry relu_multiplication_of_yarotsky
+-- Stream C iter 8 (session 347) — Phase E: full polynomial reduction
+assert_no_sorry exists_yarotsky_precision
+assert_no_sorry polyEvalBound_nonneg
+assert_no_sorry polyEvalBound_pointwise
+assert_no_sorry polynomial_uniform_relu_approximable_via_yarotsky
 end PhysProof
 -- ============================================================

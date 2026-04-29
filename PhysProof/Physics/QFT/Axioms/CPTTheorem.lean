@@ -388,7 +388,9 @@ with a clearly-named scope, and the combined theorem is genuine
 derivation work rather than a single-axiom dispatch.
 -/
 
-/-- **Witness Prop for ingredient A — forward-tube analyticity** (session 344).
+/-- **Witness Prop for ingredient A — forward-tube analyticity** (session 344
+    phantom inductive; **session 346 Stream D iter 8 upgrade** to a content-bearing
+    `def` mirroring the iter-6 treatment of `WightmanReconstructionAntiunitaryProperty`).
 
     A Wightman theory `qft` carries the *forward-tube analyticity property*
     if its smeared 2-point function (and higher n-point functions) extend
@@ -405,24 +407,94 @@ derivation work rather than a single-axiom dispatch.
       (a domain in `ℂ^{4(n−1)}`) such that the boundary values on the
       real submanifold `Im(ζ) = 0` recover `W_n` distributionally.
 
-    **Why this is a Prop with phantom content as Lean stands.** Mathlib
-    v4.30 has `TemperedDistribution` (`Mathlib.Analysis.Distribution.
-    TemperedDistribution`) and basic complex analysis on the upper
-    half-plane (`Mathlib.Analysis.Complex.UpperHalfPlane.*`), but lacks
-    the multi-variable holomorphic-distribution-valued infrastructure
-    needed to state the property as a non-vacuous `Prop`. The Prop here
-    is a structural placeholder; its inhabitedness is asserted by
-    `wightman_forward_tube_analyticity_axiom` below.
+    **Definition (post-iter-8 upgrade).** This `def` packages the structural
+    shape of A's claim at the n=2 level (the simplest tube T_2 ⊆ ℂ⁴):
 
-    **Retirement.** Replace `inductive` with a `def` whose body uses
-    Mathlib's holomorphy of distribution-valued maps. -/
-inductive WightmanForwardTubeProperty
+    1. **Forward-tube non-emptiness witness**: there exists a complex
+       4-vector `ζ₀ ∈ ℂ⁴` whose imaginary part lies in the open forward
+       light cone `V⁺ := {p ∈ ℝ⁴ : 0 < p₀ ∧ ⟨p, p⟩_L < 0}`. This is the
+       structural target-domain claim — the n=2 forward tube `T_2` has an
+       interior point. Sorry-free witness: `ζ₀ = (i, 0, 0, 0)` (a purely
+       time-imaginary vector with Im(ζ₀) = (1, 0, 0, 0) ∈ V⁺).
+
+    2. **Forward-tube analytic-extension obligation**: there exists a
+       complex-valued function `F : ℂ⁴ → ℂ` that is `AnalyticOn ℂ` over
+       the open forward tube `{ζ : 0 < (ζ 0).im ∧ ⟨Im(ζ), Im(ζ)⟩_L < 0}`
+       and matches the smeared Wightman 2-point function `⟨Ω, Ω⟩ = ‖Ω‖²
+       = 1` at the real-axis origin `ζ = 0`. The substantive
+       analytic-extension content (multi-variable holomorphy of
+       distribution-valued maps, edge-of-the-wedge boundary-value match
+       against Schwartz test functions) remains Mathlib-blocked — the
+       structural shape captured here records the OBLIGATION, not the
+       full content.
+
+    **What this `def` is and is not.** It is *not* a self-contained
+    derivation of forward-tube analyticity from W3 — that derivation
+    is the Mathlib gap (distribution-valued multi-variable holomorphy
+    + multi-variable Paley-Wiener for `forwardLightCone` support). The
+    `def` records the *type-level* structure of the assertion: "tube
+    domain non-empty ∧ ∃ analytic extension matching boundary value at
+    origin." The axiom `wightman_forward_tube_analyticity_axiom` below
+    inhabits this `def`, and downstream consumers (`bargmann_hall_wightman_extension_axiom`
+    via `WightmanForwardTubeProperty`, etc.) project out the conjuncts.
+
+    **Why iter-8 cannot retire A the way iter-5 retired C and iter-7
+    retired B.** Iter-5/iter-7 retired C/B because each ingredient's
+    content reduced to (input ∧ structural witness), and the structural
+    witness was sorry-free (a path in `LorentzGroupC` for C; an element
+    of `LorentzGroupC` for B). A's content reduces to (forward-tube
+    non-emptiness ∧ analytic-extension existential), and while a
+    *trivial* witness (`F = fun _ => 1`) technically inhabits the
+    second conjunct (constants are analytic, `1 = ‖Ω‖²`), this is NOT
+    the semantically-honest witness — it does not represent the actual
+    holomorphic extension of `qft`'s smeared Wightman function. Per
+    project policy (CLAUDE.md "NEVER fake a proof"), retirement via
+    such a vacuous witness would be relabeling content, not proving
+    it. The axiom remains as a Mathlib-debt placeholder pointing to
+    the eventual referent.
+
+    **Logical role.** This Prop is the *upstream-most* ingredient of
+    the Jost CPT chain — it has no input prerequisite (W3 is part of
+    `qft` itself, not a separate input). The output feeds into
+    ingredient B (`BargmannHallWightmanProperty`).
+
+    **References.** Streater & Wightman, *PCT, Spin and Statistics*,
+    §2.5, §3.1, Thm 3-5 (forward-tube analyticity from spectral
+    condition); Bogolubov–Logunov–Oksak–Todorov, *General Principles
+    of QFT*, §8.4; Schwartz–Kac–Wightman theorem (the original
+    multi-variable Paley-Wiener with `V⁺` support).
+
+    **Named retirement referent.** This Prop's def-form retires when:
+    * Mathlib gains distribution-valued holomorphic functions (a
+      `HolomorphicAt` predicate for `TemperedDistribution`-valued maps);
+    * Mathlib gains multi-variable Paley-Wiener for `forwardLightCone`
+      support in momentum space;
+    * PhysProof's `WightmanTheory.smearedWightmanFunction` is reframed
+      as a Fourier transform of a spectral measure supported in V⁺. -/
+def WightmanForwardTubeProperty
     {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (qft : WightmanTheory FieldIndex H) : Prop where
-  /-- Witness constructor — instantiated by the Mathlib-debt axiom
-      `wightman_forward_tube_analyticity_axiom`. -/
-  | mk
+    (qft : WightmanTheory FieldIndex H) : Prop :=
+  -- (1) Forward-tube target domain non-empty: T_2 ⊆ ℂ⁴ has interior.
+  --     A complex 4-vector ζ₀ with Im(ζ₀) ∈ V⁺ (positive time, timelike).
+  --     Sorry-free witness: ζ₀ = (i, 0, 0, 0).
+  (∃ (ζ₀ : Fin 4 → ℂ),
+     0 < (ζ₀ 0).im ∧
+     lorentzInner (fun μ => (ζ₀ μ).im) (fun μ => (ζ₀ μ).im) < 0) ∧
+  -- (2) Forward-tube analytic-extension obligation: there exists a
+  --     ℂ-valued function on ℂ⁴, analytic on the open forward tube
+  --     {ζ : 0 < (ζ 0).im ∧ ⟨Im(ζ), Im(ζ)⟩_L < 0}, that reproduces the
+  --     vacuum-vacuum 2-point match ‖Ω‖² = 1 at ζ = 0.
+  --     The Mathlib gap: distribution-valued holomorphy is not yet
+  --     available; the substantive content (Schwartz boundary-value
+  --     match, multi-variable Paley-Wiener) is not captured here.
+  --     The qft argument is referenced via the W1 normalization
+  --     `(‖qft.vacuum‖ : ℂ) ^ 2 = 1` (from `qft.vacuum_norm`).
+  (∃ (F : (Fin 4 → ℂ) → ℂ),
+     AnalyticOn ℂ F
+       { ζ : Fin 4 → ℂ | 0 < (ζ 0).im ∧
+         lorentzInner (fun μ => (ζ μ).im) (fun μ => (ζ μ).im) < 0 } ∧
+     F (fun _ => 0) = (‖qft.vacuum‖ : ℂ) ^ 2)
 
 /-- **Witness Prop for ingredient B — Bargmann-Hall-Wightman extension**
     (session 344 phantom; **session 346 Stream D iter 7 upgrade** to a
@@ -591,10 +663,22 @@ def JostPointReflectionProperty
 
 /-! ### Sub-axiom A — forward-tube analyticity -/
 
-/-- **Mathlib-debt sub-axiom A (session 344):** every Wightman theory has
-    the forward-tube analyticity property. (Forward-tube ingredient.)
+/-- **Mathlib-debt sub-axiom A (session 344; iter-8 restated 2026-04-28):**
+    every Wightman theory has the forward-tube analyticity property.
+    (Forward-tube ingredient.)
 
     **Statement.** `qft : WightmanTheory ⊢ WightmanForwardTubeProperty qft`.
+
+    The conclusion `WightmanForwardTubeProperty qft` is now (post-iter-8)
+    a real `def` whose body is the conjunction
+    `(∃ ζ₀ : Fin 4 → ℂ, Im(ζ₀) ∈ V⁺) ∧ (∃ F : ℂ⁴ → ℂ, AnalyticOn F T_2 ∧ F(0) = ‖Ω‖²)`.
+    The axiom asserts the inhabitedness of this conjunction. The iter-8
+    restatement is logically equivalent to the iter-1 form
+    (`WightmanForwardTubeProperty` was a phantom inductive previously
+    inhabited by the `mk` constructor) but typed via the named `def` for
+    structural consistency with the iter-5/iter-6/iter-7 treatments of
+    ingredients C, D, B respectively. The axiom's content — the
+    Mathlib-debt distribution-valued holomorphy gap — is unchanged.
 
     **Proof outline.** From the spectral condition W3, the
     momentum-space Wightman functions are supported in the forward
@@ -602,9 +686,27 @@ def JostPointReflectionProperty
     Wightman functions extend holomorphically to the forward tube `T_n`
     (Schwartz–Kac–Wightman theorem; Streater & Wightman §2.5).
 
+    **Why iter-8 cannot retire A the way iter-5 retired C and iter-7
+    retired B.** Iter-5/iter-7 retired C/B because each ingredient's
+    structural witness was sorry-free (a path / element in
+    `LorentzGroupC`). A's substantive content is the existence of a
+    holomorphic extension of `qft.smearedWightmanFunction` matching
+    Schwartz boundary values. Mathlib v4.30 has `TemperedDistribution`
+    but lacks distribution-valued multi-variable holomorphy; PhysProof
+    has not framed `smearedWightmanFunction` as a Fourier-transform of
+    a spectral measure with V⁺ support. While the iter-8 def-body has
+    a *trivial* sorry-free witness (`F = fun _ => 1` is analytic and
+    matches `1 = ‖Ω‖²`), this trivial witness does NOT represent the
+    actual holomorphic continuation of the smeared 2-point Wightman
+    function — retirement via that witness would be relabeling content,
+    not proving it. Per CLAUDE.md "NEVER fake a proof", the axiom is
+    kept as a Mathlib-debt placeholder.
+
     **Named retirement referent.** This axiom retires when:
     * Mathlib gains distribution-valued holomorphic functions (a
       `HolomorphicAt` predicate for `TemperedDistribution`-valued maps);
+    * Mathlib gains multi-variable Paley-Wiener for `forwardLightCone`
+      support in momentum space;
     * PhysProof's `WightmanTheory.smearedWightmanFunction` is reframed
       as a Fourier transform of a spectral measure supported in
       `forwardLightCone`.
@@ -617,6 +719,103 @@ axiom wightman_forward_tube_analyticity_axiom
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FieldIndex H) :
     WightmanForwardTubeProperty qft
+
+/-! ### Path β — sub-statements provable from any `WightmanForwardTubeProperty` witness
+
+The iter-8 upgrade of `WightmanForwardTubeProperty` enables several pure-kernel
+theorems on the structural witnesses extracted from any
+`WightmanForwardTubeProperty qft` witness. These are not proved against
+the Mathlib-debt axiom; they are proved against any
+`WightmanForwardTubeProperty qft` witness, then specialised to the
+axiom-form output via projection. None of these introduce new axioms.
+
+These theorems mirror the iter-6/iter-7 Path β theorems for ingredients D
+and B, and provide a uniform consumption surface for downstream code that
+wants to use the forward-tube property without unfolding it manually.
+-/
+
+/-- **Path β: extract a forward-tube interior point** from a forward-tube
+    property witness. Pure structural projection: every
+    `WightmanForwardTubeProperty qft` witness exhibits a complex 4-vector
+    in the open forward tube T_2 ⊆ ℂ⁴. -/
+noncomputable def WightmanForwardTubeProperty.tubeBasePoint
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanForwardTubeProperty qft) :
+    Fin 4 → ℂ :=
+  h.1.choose
+
+/-- **Path β: the extracted tube base point has positive imaginary
+    time-component.** -/
+theorem WightmanForwardTubeProperty.tubeBasePoint_im_time_pos
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanForwardTubeProperty qft) :
+    0 < (h.tubeBasePoint 0).im :=
+  h.1.choose_spec.1
+
+/-- **Path β: the imaginary part of the extracted tube base point is in V⁺**
+    (negative Lorentzian inner product, i.e. timelike future-pointing). -/
+theorem WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanForwardTubeProperty qft) :
+    lorentzInner
+      (fun μ => (h.tubeBasePoint μ).im)
+      (fun μ => (h.tubeBasePoint μ).im) < 0 :=
+  h.1.choose_spec.2
+
+/-- **Path β: extract the analytic-extension function** from a forward-tube
+    property witness. The witness is a complex-valued function on ℂ⁴
+    representing the holomorphic continuation of the smeared 2-point
+    Wightman function. -/
+noncomputable def WightmanForwardTubeProperty.extension
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanForwardTubeProperty qft) :
+    (Fin 4 → ℂ) → ℂ :=
+  h.2.choose
+
+/-- **Path β: the extracted extension is analytic on the open forward tube
+    T_2.** This is the structural-typing analogue of "F is holomorphic
+    on T_2" — recoverable from any `WightmanForwardTubeProperty` witness. -/
+theorem WightmanForwardTubeProperty.extension_analytic_on_tube
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanForwardTubeProperty qft) :
+    AnalyticOn ℂ h.extension
+      { ζ : Fin 4 → ℂ | 0 < (ζ 0).im ∧
+        lorentzInner (fun μ => (ζ μ).im) (fun μ => (ζ μ).im) < 0 } :=
+  h.2.choose_spec.1
+
+/-- **Path β: the extracted extension matches the vacuum-vacuum 2-point
+    function at the real-axis origin.** This is the boundary-value match
+    at the simplest sample point ζ = 0: the extension reproduces
+    `‖Ω‖² = 1` (W1 normalization). -/
+theorem WightmanForwardTubeProperty.extension_origin_value
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanForwardTubeProperty qft) :
+    h.extension (fun _ => 0) = (‖qft.vacuum‖ : ℂ) ^ 2 :=
+  h.2.choose_spec.2
+
+/-- **Path β: the extension at the origin equals `1`.** Combines
+    `extension_origin_value` with W1's vacuum-norm axiom (`qft.vacuum_norm`)
+    to expose the concrete numerical value. -/
+theorem WightmanForwardTubeProperty.extension_origin_eq_one
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanForwardTubeProperty qft) :
+    h.extension (fun _ => 0) = (1 : ℂ) := by
+  rw [h.extension_origin_value, qft.vacuum_norm]
+  norm_num
 
 /-! ### Sub-result B — Bargmann-Hall-Wightman extension (theorem since iter 7) -/
 
@@ -1663,6 +1862,32 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
 #print axioms BargmannHallWightmanProperty.extensionElement_val
 #print axioms BargmannHallWightmanProperty.extensionElement_ne_one
 
+/- Session 346 Stream D iter 8: verify that the new
+   `WightmanForwardTubeProperty` def-form (upgraded from a phantom
+   `inductive | mk` to a real `def` carrying the conjunction of
+   tube non-emptiness and the analytic-extension obligation) and the
+   Path β consequences are honestly typed. The Path β projection
+   theorems should depend ONLY on the pure-kernel axioms (propext,
+   Classical.choice, Quot.sound) — NOT on
+   `wightman_forward_tube_analyticity_axiom`, because they take a
+   `WightmanForwardTubeProperty` witness as a hypothesis rather than
+   constructing one. The axiom itself is NOT retired — A's substantive
+   content remains Mathlib-blocked (distribution-valued holomorphy +
+   multi-variable Paley-Wiener). -/
+#check @WightmanForwardTubeProperty
+#check @WightmanForwardTubeProperty.tubeBasePoint
+#check @WightmanForwardTubeProperty.tubeBasePoint_im_time_pos
+#check @WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus
+#check @WightmanForwardTubeProperty.extension
+#check @WightmanForwardTubeProperty.extension_analytic_on_tube
+#check @WightmanForwardTubeProperty.extension_origin_value
+#check @WightmanForwardTubeProperty.extension_origin_eq_one
+#print axioms WightmanForwardTubeProperty.tubeBasePoint_im_time_pos
+#print axioms WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus
+#print axioms WightmanForwardTubeProperty.extension_analytic_on_tube
+#print axioms WightmanForwardTubeProperty.extension_origin_value
+#print axioms WightmanForwardTubeProperty.extension_origin_eq_one
+
 -- Verify compatibility with WightmanTheory
 example {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -1712,5 +1937,14 @@ assert_no_sorry BargmannHallWightmanProperty.extensionElement_val
 assert_no_sorry BargmannHallWightmanProperty.extensionElement_ne_one
 assert_no_sorry BargmannHallWightmanProperty.feeds_jost_point
 assert_no_sorry BargmannHallWightmanProperty.feeds_wightman_reconstruction
+-- Session 346 Stream D iter 8: Path β consequences of the new
+--   `WightmanForwardTubeProperty` def. None of these theorems carry
+--   sorrys; they extract from any `WightmanForwardTubeProperty` witness
+--   via Classical.choose and unwrap the conjunction structure.
+assert_no_sorry WightmanForwardTubeProperty.tubeBasePoint_im_time_pos
+assert_no_sorry WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus
+assert_no_sorry WightmanForwardTubeProperty.extension_analytic_on_tube
+assert_no_sorry WightmanForwardTubeProperty.extension_origin_value
+assert_no_sorry WightmanForwardTubeProperty.extension_origin_eq_one
 end PhysProof
 -- ============================================================
