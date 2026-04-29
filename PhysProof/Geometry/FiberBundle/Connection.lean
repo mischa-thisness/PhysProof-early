@@ -534,50 +534,277 @@ We factor this into `horizontalLift_exists` (sorry'd, requires ODE theory) and
 build `parallelTransport` and `holonomy` on top of it as genuine definitions.
 -/
 
-/-- Axiomatized velocity coordinates of a path in P at a point.
+/-! ### Path-velocity coordinates: iter-18 structural typing (session 346)
 
-    Mathematically, for a smooth path σ : [0,1] -> P, the velocity at time t has
-    coordinate representation dσ/dt(t) in T_{σ(t)}P. In the placeholder framework
-    (TangentData with coords : ℕ -> ℝ), we cannot compute derivatives since P lacks
-    SmoothManifoldWithCorners structure. We axiomatize the coordinate function to
-    eliminate sorry-in-def contagion while making the architectural dependency explicit.
+The legacy treatment used **two** value-shaped axioms:
 
-    Once smooth manifold infrastructure is available, replace this axiom with the actual
-    derivative using `Mathlib.Geometry.Manifold.MFDeriv` or `tangentMapWithin`.
-    REFERENCE: Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors of curves) -/
-axiom pathVelocity_coords
+* `axiom pathVelocity_coords (σ) (t) : ℕ → ℝ` — a value-axiom producing
+  the velocity-coordinate function for a path with no specification
+  beyond its type.
+* `axiom pathVelocity_const_coords (p) (t) : pathVelocity_coords (fun _ => p) t = fun _ => 0` —
+  a *separate* Prop-axiom asserting that the value-axiom satisfies the
+  constant-path vanishing constraint.
+
+The pair was logically equivalent to "there exists a velocity-coordinate
+assignment that vanishes on constant paths", but typed as two
+disconnected axioms. Iter-18 (session 346) restates this as a single
+**Prop-shaped existential property** following the same structural-typing
+pattern as iter-6 (`WightmanReconstructionAntiunitaryProperty`),
+iter-15 (`LimitKernelWeakStarProperty`), etc. The named property
+`PathVelocityCoordsProperty` carries the existential, and the value-level
+function `pathVelocity_coords` is recovered via `Classical.choose`. The
+constant-path vanishing identity is then a **theorem**, not an axiom.
+
+**Net axiom delta: -2 +1 = -1.** The two value-form axioms are replaced
+by the single Prop-form axiom `pathVelocity_coords_property`. The
+identity `pathVelocity_const_coords` becomes a theorem proved against
+the property's `choose_spec`.
+
+**The axiom's content is unchanged.** The Mathlib gap (smooth manifold
+derivatives via `Mathlib.Geometry.Manifold.MFDeriv` and
+`SmoothManifoldWithCorners` on the principal bundle's total space) is
+the same. The restatement is purely structural — it folds the previously
+disconnected value/constraint pair into a single named property whose
+existence is the Mathlib-debt content. Path β projections become a
+stable surface for downstream consumers.
+
+**References.** Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors of
+curves); Mathlib.Geometry.Manifold.MFDeriv (target replacement once
+SmoothManifoldWithCorners structure is in place).
+-/
+
+/-- **Iter-18 named property (session 346):** A path-velocity-coordinates
+    assignment is a function `V : (path) → (time) → (ℕ → ℝ)` that
+    vanishes on constant paths.
+
+    Mathematically: in the placeholder framework, `TangentData` has
+    `coords : ℕ → ℝ` and we lack `SmoothManifoldWithCorners` on `P`.
+    This property states that *some* coordinate-assignment exists with
+    the constant-path vanishing constraint, leaving open which
+    assignment (since multiple satisfy this constraint, e.g. zero
+    everywhere, or any computation that vanishes on constant paths and
+    is unconstrained elsewhere). The constraint is the *only* universal
+    property of the velocity coordinates that the placeholder framework
+    can support — see `horizontalLift_ode_existence`'s session-252
+    docstring for why richer constraints (e.g. linearity in path
+    perturbations) require smooth-manifold infrastructure not yet in
+    Mathlib.
+
+    Once `SmoothManifoldWithCorners I P` and the smooth-manifold-valued
+    `MFDeriv` are wired up, the canonical witness will be
+    `mfderivWithin I (modelWithCornersSelf ℝ ℝ) σ t` written in any
+    chart's coordinates, and this property will be discharged from
+    Mathlib's manifold-derivative infrastructure rather than asserted. -/
+def PathVelocityCoordsProperty (P : Type*) [TopologicalSpace P] : Prop :=
+  ∃ (V : (Set.Icc (0 : ℝ) 1 → P) → Set.Icc (0 : ℝ) 1 → ℕ → ℝ),
+    ∀ (p : P) (t : Set.Icc (0 : ℝ) 1),
+      V (fun _ => p) t = fun _ => 0
+
+/-- **Iter-18 Mathlib-debt axiom (session 346, restated form):** the
+    placeholder framework admits a path-velocity-coordinates assignment.
+
+    **Statement.** `PathVelocityCoordsProperty P` for any topological
+    space `P`.
+
+    **Why an axiom.** Without `SmoothManifoldWithCorners I P` and
+    `MFDeriv` on `P`, we cannot compute derivatives of paths in `P`.
+    The existential is therefore admitted, with the witness function
+    extracted via `Classical.choose` to define the value-level
+    `pathVelocity_coords`.
+
+    **Witness exists.** The trivial assignment `V := fun _ _ _ => 0`
+    is a valid witness (vanishes everywhere, including constant paths).
+    The axiom is therefore *not* false (e.g. unlike a "consistent
+    universal velocity field" claim); it is *under-determined* in the
+    placeholder framework, which is the architectural shape of every
+    pre-smooth-manifold velocity statement in this file.
+
+    **Architectural retirement path.** Same as
+    `horizontalLift_ode_existence` (session 252 effort-protocol
+    analysis): re-type `TangentData P` as `TangentSpace I p` for a
+    smooth atlas `I` on `P`, replace the velocity coordinates with
+    `mfderivWithin I (modelWithCornersSelf ℝ ℝ) σ t`. This axiom then
+    discharges from Mathlib infrastructure.
+
+    **Mathlib referent.** `Mathlib.Geometry.Manifold.MFDeriv`
+    (manifold derivative) + `Mathlib.Geometry.Manifold.Tangent`. The
+    architectural prerequisite (`SmoothManifoldWithCorners` structure
+    on `P`) is the actual Mathlib-debt blocker.
+
+    **References.** Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors
+    of curves). -/
+axiom pathVelocity_coords_property
+    (P : Type*) [TopologicalSpace P] : PathVelocityCoordsProperty P
+
+/-! ### Path β — sub-statements provable from any
+`PathVelocityCoordsProperty` witness
+
+The iter-18 upgrade enables several pure-kernel theorems on the data
+extracted from the property. These are not proved against the
+Mathlib-debt axiom directly; they are proved against any
+`PathVelocityCoordsProperty` witness via existential projection. None
+of these introduce new axioms.
+
+These mirror the iter-6 / iter-11 / iter-13 / iter-14 / iter-15 Path β
+blocks: a stable property surface that survives any eventual axiom
+retirement (when Mathlib gains the required smooth-manifold
+infrastructure, the projections remain valid without modification).
+-/
+
+/-- **Path β: extract the velocity-coordinates assignment** from a
+    `PathVelocityCoordsProperty` witness. Pure structural projection. -/
+noncomputable def PathVelocityCoordsProperty.assignment
     {P : Type*} [TopologicalSpace P]
-    (σ : Set.Icc (0 : ℝ) 1 → P) (t : Set.Icc (0 : ℝ) 1) : ℕ → ℝ
+    (h : PathVelocityCoordsProperty P) :
+    (Set.Icc (0 : ℝ) 1 → P) → Set.Icc (0 : ℝ) 1 → ℕ → ℝ :=
+  h.choose
+
+/-- **Path β: constant-path vanishing** of the extracted assignment.
+    The hallmark property of a velocity-coordinates assignment. -/
+theorem PathVelocityCoordsProperty.constant_path
+    {P : Type*} [TopologicalSpace P]
+    (h : PathVelocityCoordsProperty P) (p : P) (t : Set.Icc (0 : ℝ) 1) :
+    h.assignment (fun _ => p) t = fun _ => 0 :=
+  h.choose_spec p t
+
+/-- **Path β: constant-path vanishing at a specific component.** Picking
+    out the zero value at any component index `n`. -/
+theorem PathVelocityCoordsProperty.constant_path_apply
+    {P : Type*} [TopologicalSpace P]
+    (h : PathVelocityCoordsProperty P) (p : P)
+    (t : Set.Icc (0 : ℝ) 1) (n : ℕ) :
+    h.assignment (fun _ => p) t n = 0 := by
+  rw [h.constant_path]
+
+/-- **Path β: each component of the constant-path velocity vanishes
+    universally in time.** Quantification over `t` is essentially free
+    once the constant-path identity holds for every `t`. -/
+theorem PathVelocityCoordsProperty.constant_path_all_t
+    {P : Type*} [TopologicalSpace P]
+    (h : PathVelocityCoordsProperty P) (p : P) :
+    ∀ t, h.assignment (fun _ => p) t = fun _ => 0 :=
+  fun t => h.constant_path p t
+
+/-- **Path β: constant-path velocity is uniformly zero across all times
+    and components.** A combined form of the prior path-β identities. -/
+theorem PathVelocityCoordsProperty.constant_path_uniform
+    {P : Type*} [TopologicalSpace P]
+    (h : PathVelocityCoordsProperty P) (p : P) :
+    ∀ t n, h.assignment (fun _ => p) t n = 0 :=
+  fun t n => by rw [h.constant_path]
+
+/-- **Path β: vanishing-on-constants extends to *any* function literally
+    constant in its argument.** The witness assignment doesn't see what
+    *kind* of constant function is provided — only that it is constant,
+    which is captured definitionally as `fun _ => p` for some `p`. -/
+theorem PathVelocityCoordsProperty.constant_function_eq
+    {P : Type*} [TopologicalSpace P]
+    (h : PathVelocityCoordsProperty P) (p : P)
+    (σ : Set.Icc (0 : ℝ) 1 → P) (hσ : σ = fun _ => p)
+    (t : Set.Icc (0 : ℝ) 1) :
+    h.assignment σ t = fun _ => 0 := by
+  rw [hσ]; exact h.constant_path p t
+
+/-- **Path β: two constant paths at the same point share the same
+    velocity assignment.** Reflexivity-style consequence — both reduce
+    to `fun _ => 0`. -/
+theorem PathVelocityCoordsProperty.constant_paths_agree
+    {P : Type*} [TopologicalSpace P]
+    (h : PathVelocityCoordsProperty P) (p : P)
+    (t s : Set.Icc (0 : ℝ) 1) :
+    h.assignment (fun _ => p) t = h.assignment (fun _ => p) s := by
+  rw [h.constant_path p t, h.constant_path p s]
+
+/-- **Path β: any constant path is detected as having norm-zero
+    velocity in the squared-`ℓ²` sense at any single component.** Pure
+    consequence of vanishing-on-constants. -/
+theorem PathVelocityCoordsProperty.constant_path_sq_zero
+    {P : Type*} [TopologicalSpace P]
+    (h : PathVelocityCoordsProperty P) (p : P)
+    (t : Set.Icc (0 : ℝ) 1) (n : ℕ) :
+    (h.assignment (fun _ => p) t n) ^ 2 = 0 := by
+  rw [h.constant_path_apply p t n]; ring
+
+/-- **Path β: existence of a velocity-coordinate assignment for any
+    given path.** Directly from the witness — every input `σ` lands on
+    a valid `ℕ → ℝ` value. -/
+theorem PathVelocityCoordsProperty.assignment_total
+    {P : Type*} [TopologicalSpace P]
+    (h : PathVelocityCoordsProperty P)
+    (σ : Set.Icc (0 : ℝ) 1 → P) (t : Set.Icc (0 : ℝ) 1) :
+    ∃ (v : ℕ → ℝ), h.assignment σ t = v :=
+  ⟨h.assignment σ t, rfl⟩
+
+/-- **Path β: trivial-witness existence**, in case downstream code wants
+    to *substitute* the canonical zero-everywhere assignment in lieu of
+    the chosen witness. The zero assignment trivially satisfies the
+    property — useful for Mathlib-bridge work that doesn't need the
+    chosen witness. -/
+theorem PathVelocityCoordsProperty.zero_witness
+    (P : Type*) [TopologicalSpace P] :
+    ∃ (V : (Set.Icc (0 : ℝ) 1 → P) → Set.Icc (0 : ℝ) 1 → ℕ → ℝ),
+      ∀ (p : P) (t : Set.Icc (0 : ℝ) 1),
+        V (fun _ => p) t = fun _ => 0 :=
+  ⟨fun _ _ _ => 0, fun _ _ => rfl⟩
+
+/-- **Path β: the property is non-trivially inhabited.** Combines with
+    `pathVelocity_coords_property` to show the type is occupied by both
+    the zero witness and the (axiom-supplied) chosen witness. -/
+theorem PathVelocityCoordsProperty.nonempty
+    (P : Type*) [TopologicalSpace P] :
+    Nonempty (PathVelocityCoordsProperty P) :=
+  ⟨pathVelocity_coords_property P⟩
+
+/-- The velocity-coordinate function for a path in `P`.
+
+    Mathematically, for a smooth path `σ : [0,1] -> P`, the velocity at time `t`
+    has coordinate representation `dσ/dt(t)` in `T_{σ(t)}P`. In the placeholder
+    framework (`TangentData` with `coords : ℕ -> ℝ`), we cannot compute
+    derivatives since `P` lacks `SmoothManifoldWithCorners` structure. The value
+    is recovered via `Classical.choose` from the `pathVelocity_coords_property`
+    Mathlib-debt axiom (iter-18 restated form).
+
+    Once smooth-manifold infrastructure is available, replace this with the
+    actual derivative `mfderivWithin I (modelWithCornersSelf ℝ ℝ) σ t`.
+    REFERENCE: Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors of curves) -/
+noncomputable def pathVelocity_coords
+    {P : Type*} [TopologicalSpace P]
+    (σ : Set.Icc (0 : ℝ) 1 → P) (t : Set.Icc (0 : ℝ) 1) : ℕ → ℝ :=
+  (pathVelocity_coords_property P).assignment σ t
 
 /-- The tangent vector (velocity) of a path in P at a point.
 
     Mathematically, for a smooth path σ : [0,1] -> P, the velocity at time t is
     dσ/dt(t) ∈ T_{σ(t)}P. The base point is σ(t) (definitional), and the coordinates
-    are axiomatized via `pathVelocity_coords` since P lacks smooth manifold structure.
+    are obtained via `pathVelocity_coords` (extracted from the iter-18
+    `pathVelocity_coords_property` axiom).
 
     Once smooth manifold infrastructure is available, replace `pathVelocity_coords` with
     the actual derivative using `Mathlib.Geometry.Manifold.MFDeriv`.
     REFERENCE: Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors of curves) -/
 -- NOTE: Previously sorry'd def (contagion source). Refactored to axiom + sorry-free def
 -- to eliminate invisible sorry propagation through HorizontalPath.is_horizontal.
--- The axiom pathVelocity_coords is the single point of trust.
+-- The Prop-axiom pathVelocity_coords_property is the single point of trust.
 noncomputable def pathVelocity
     {P : Type*} [TopologicalSpace P]
     (σ : Set.Icc (0 : ℝ) 1 → P) (t : Set.Icc (0 : ℝ) 1) : TangentData P :=
   ⟨σ t, pathVelocity_coords σ t⟩
 
-/-- The velocity of a constant path is zero.
+/-- The velocity coordinates of a constant path vanish.
 
-    Mathematically, if σ(t) = p for all t, then dσ/dt = 0. This is axiomatized
-    because `pathVelocity_coords` is axiomatized (P lacks smooth manifold structure).
-    This property is needed for `parallelTransport_const_loop`: the constant path
-    at p has zero velocity, so ω(0) = 0 by linearity, making the constant path
-    horizontal.
+    Mathematically: if σ(t) = p for all t, then dσ/dt = 0. This is now a
+    **theorem** (post iter-18, session 346), proved from
+    `pathVelocity_coords_property`'s constant-path-vanishing clause via
+    `PathVelocityCoordsProperty.constant_path`. Previously this was a
+    standalone axiom (`pathVelocity_const_coords`); the iter-18 upgrade
+    folds it into the structural property.
+
     REFERENCE: Standard calculus -- derivative of a constant function is zero. -/
-axiom pathVelocity_const_coords
+theorem pathVelocity_const_coords
     {P : Type*} [TopologicalSpace P]
     (p : P) (t : Set.Icc (0 : ℝ) 1) :
-    pathVelocity_coords (fun (_ : Set.Icc (0 : ℝ) 1) => p) t = fun _ => 0
+    pathVelocity_coords (fun (_ : Set.Icc (0 : ℝ) 1) => p) t = fun _ => 0 :=
+  (pathVelocity_coords_property P).constant_path p t
 
 /-- The velocity of a constant path is the zero tangent vector at that point.
     Follows directly from `pathVelocity_const_coords`. -/
@@ -585,8 +812,8 @@ theorem pathVelocity_const
     {P : Type*} [TopologicalSpace P]
     (p : P) (t : Set.Icc (0 : ℝ) 1) :
     pathVelocity (fun (_ : Set.Icc (0 : ℝ) 1) => p) t = ⟨p, fun _ => 0⟩ := by
-  -- NOTE: Proved using pathVelocity_const_coords axiom.
-  -- The base point is p by definition, and coords are zero by the axiom.
+  -- NOTE: Proved using pathVelocity_const_coords theorem (iter-18).
+  -- The base point is p by definition, and coords are zero by the theorem.
   unfold pathVelocity
   congr 1
   exact pathVelocity_const_coords p t

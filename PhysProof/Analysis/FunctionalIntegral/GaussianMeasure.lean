@@ -58,6 +58,7 @@ continuity -- essential for understanding symmetries of the path integral.
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Probability.ProbabilityMassFunction.Basic
@@ -162,27 +163,173 @@ namespace PhysProof
 
 open MeasureTheory
 
-/-- **Axiomatic placeholder Prop** for the Gaussian characteristic function
-    identity: `∫ exp(i⟨ξ,x⟩) dμ(x) = exp(i⟨ξ,m⟩ - ½⟨ξ,Cξ⟩)` for all ξ ∈ H.
-    Opaque (not defeq to `True`), so constructors cannot discharge it with
-    `trivial`. Proofs are furnished by the named axiom
-    `GaussianCharFunctionHolds.placeholder`. When Mathlib's complex-valued
-    integration infrastructure is available, unfold this `opaque` into the
-    real identity and replace the axiom with a proof. Reference: Bogachev,
-    Gaussian Measures, Ch. 2. -/
-opaque GaussianCharFunctionHolds
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasurableSpace H]
-    (_mean : H) (_covariance : H →L[ℝ] H) (_measure : Measure H) : Prop
+/-- **Concrete Gaussian characteristic function predicate.**
 
-/-- **Axiom** providing the placeholder proof of
-    `GaussianCharFunctionHolds`. Treated as Mathlib debt: replace with a
-    real proof once complex-valued integration is available. -/
-axiom GaussianCharFunctionHolds.placeholder
+    For a measure `μ` on a real Hilbert space `H` with mean vector `m` and
+    covariance operator `C`, the Gaussian characteristic function identity
+    asserts:
+
+      ∀ ξ ∈ H,  charFun μ ξ = exp((⟪ξ, m⟫ : ℝ) * I − (⟪ξ, C ξ⟫ : ℝ) / 2)
+
+    where `charFun μ ξ = ∫ x, Complex.exp (⟪x, ξ⟫ * I) ∂μ` is Mathlib's
+    standard characteristic function and the inner products are coerced
+    from ℝ to ℂ. This is the rigorous Fourier-transform statement that
+    uniquely determines a Gaussian measure (Bogachev, *Gaussian Measures*,
+    Ch. 2; the multivariate Mathlib analogue lives at
+    `Mathlib.Probability.Distributions.Gaussian.Basic` Thm
+    `IsGaussian.charFun_eq` for `IsGaussian` measures).
+
+    **Session 346 iter 18 retirement.** This replaces the session-244
+    `opaque GaussianCharFunctionHolds + axiom .placeholder` shape that
+    held no Lean content (the structural opaque-as-Prop antipattern, the
+    same shape iter 5 retired for `TruncationEigenvalueUpperBoundHolds`,
+    iter 16 retired for `KraftInequalityHolds`, and iter 17 retired for
+    `ClebschGordanDecompHolds`). The new statement is concrete and
+    *false* in general (e.g. for `μ = 0` the LHS is `0` and the RHS is a
+    nonzero complex exponential), so honest discharge requires either an
+    explicit witness measure or a hypothesis carrying the
+    `IsGaussian`/finite-dimensional structure that supplies the identity
+    upstream from Mathlib.
+
+    **Tier-1 discharges** (provable):
+    `GaussianCharFunctionHolds.dirac_zero_covariance` for the degenerate
+    Dirac case (`μ = δ_m`, `C = 0`),
+    `GaussianCharFunctionHolds.of_charFun_eq` for any explicit pointwise
+    bound. The honest sorry'd companion
+    `GaussianCharFunctionHolds.placeholder_unconditional` keys the open
+    case to Mathlib's `IsGaussian.charFun_eq` plus the bridge from
+    PhysProof's `(mean, covariance)` data to `(μ[id], covarianceBilin μ)`. -/
+def GaussianCharFunctionHolds
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace H]
-    (mean : H) (covariance : H →L[ℝ] H) (measure : Measure H) :
-    GaussianCharFunctionHolds mean covariance measure
+    (mean : H) (covariance : H →L[ℝ] H) (measure : Measure H) : Prop :=
+  ∀ ξ : H, MeasureTheory.charFun measure ξ =
+    Complex.exp ((@inner ℝ H _ ξ mean : ℂ) * Complex.I -
+      ((@inner ℝ H _ ξ (covariance ξ) : ℂ)) / 2)
+
+/-- **Tier-1 discharge: Dirac measure with zero covariance.**
+
+    For the degenerate Gaussian `μ = δ_m` (mean `m`, covariance `0`),
+    the characteristic function identity reduces to
+    `charFun (δ_m) ξ = exp(⟪m,ξ⟫ * I) = exp(⟪ξ,m⟫ * I − ⟪ξ, 0⟫ / 2)`.
+    This is a real, non-vacuous instantiation of
+    `GaussianCharFunctionHolds`, demonstrating the def's content (the
+    full Fourier identity is captured even though the hypothesis class
+    is narrow).
+
+    Discharge uses Mathlib's `charFun_dirac` and the symmetry of the
+    real inner product. -/
+theorem GaussianCharFunctionHolds.dirac_zero_covariance
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H] [MeasurableSpace H] [OpensMeasurableSpace H]
+    (mean : H) :
+    GaussianCharFunctionHolds mean (0 : H →L[ℝ] H) (Measure.dirac mean) := by
+  intro ξ
+  rw [MeasureTheory.charFun_dirac]
+  -- Goal: cexp(⟪mean, ξ⟫ * I) = cexp(⟪ξ, mean⟫ * I − ⟪ξ, 0⟫ / 2)
+  congr 1
+  -- Split: ⟪mean, ξ⟫ * I = ⟪ξ, mean⟫ * I − 0 / 2
+  have hzero : @inner ℝ H _ ξ ((0 : H →L[ℝ] H) ξ) = 0 := by
+    simp
+  rw [hzero]
+  push_cast
+  rw [zero_div, sub_zero, real_inner_comm]
+
+/-- **Tier-1 discharge: Bound-witness adapter.**
+
+    Direct unfolding: any explicit witness that the characteristic
+    function takes the Gaussian form discharges
+    `GaussianCharFunctionHolds`. This is the immediate consumer
+    interface for callers who construct the bound from any external
+    source (Mathlib's `IsGaussian.charFun_eq` for finite-dimensional
+    Gaussians, an explicit Bochner integration for product measures,
+    etc.). -/
+theorem GaussianCharFunctionHolds.of_charFun_eq
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H] [MeasurableSpace H]
+    (mean : H) (covariance : H →L[ℝ] H) (measure : Measure H)
+    (h : ∀ ξ : H, MeasureTheory.charFun measure ξ =
+      Complex.exp ((@inner ℝ H _ ξ mean : ℂ) * Complex.I -
+        ((@inner ℝ H _ ξ (covariance ξ) : ℂ)) / 2)) :
+    GaussianCharFunctionHolds mean covariance measure := h
+
+/-- **UNCONDITIONAL Gaussian characteristic function — OPEN.**
+
+    The full theorem: for any `(mean, covariance)` pair plus the
+    structural-positivity data (positivity + self-adjointness of `C`)
+    on a finite-dimensional real Hilbert space `H`, there exists a
+    canonical Gaussian probability measure `μ` realising
+    `charFun μ ξ = exp(⟪ξ, m⟫ * I − ⟪ξ, C ξ⟫ / 2)` for every `ξ ∈ H`.
+
+    The honest companion takes only the structural data — *not* the
+    closed-form characteristic-function expression itself. The body
+    needs to *construct* the measure (Bogachev's Kolmogorov-extension
+    Thm 2.2.4 in infinite dim, Mathlib's `multivariateGaussian` in
+    finite dim) and then apply `IsGaussian.charFun_eq` to obtain the
+    closed form.
+
+    **Mathlib referent:**
+    `Mathlib.Probability.Distributions.Gaussian.Basic.IsGaussian.charFun_eq`
+    states `charFun μ t = exp (μ[fun x ↦ ⟪t, x⟫] * I −
+    Var[fun x ↦ ⟪t, x⟫; μ] / 2)` for any `IsGaussian μ`. Mathlib v4.30
+    has this lemma in finite dimension and on Banach spaces with an
+    `IsGaussian` instance. PhysProof's `GaussianMeasure` structure
+    carries an unbundled `(mean, covariance)` pair plus a separate
+    `isProbability` field; the bridge that builds an `IsGaussian`
+    instance from the structure data — and the bridge from `μ[id]`
+    and `covarianceBilin μ` to the structural fields — is the missing
+    infrastructure (Bogachev Thm 2.2.4 plus Mathlib's
+    `multivariateGaussian` constructor extended to general Hilbert
+    spaces).
+
+    Companion to the conditional-form discharges
+    `dirac_zero_covariance` and `of_charFun_eq` above (session 346 iter 18). -/
+theorem GaussianCharFunctionHolds.placeholder_unconditional
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H] [MeasurableSpace H] [BorelSpace H]
+    [FiniteDimensional ℝ H]
+    (mean : H) (covariance : H →L[ℝ] H)
+    (_hpos : ∀ x : H, 0 ≤ @inner ℝ H _ x (covariance x))
+    (_hsym : ∀ x y : H, @inner ℝ H _ x (covariance y) =
+                         @inner ℝ H _ (covariance x) y) :
+    ∃ measure : Measure H, IsProbabilityMeasure measure ∧
+      GaussianCharFunctionHolds mean covariance measure := by
+  sorry
+  -- NOTE: honest companion added session 346 iter 18 (Stream C).
+  -- The hypotheses are the structural data (positive self-adjoint
+  -- covariance) — *not* a closed-form charFun witness. The body needs to
+  -- *construct* the Gaussian measure with these moments. Mathlib v4.30
+  -- supplies `multivariateGaussian μ S` in
+  -- `Mathlib.Probability.Distributions.Gaussian.Multivariate` for
+  -- `EuclideanSpace ℝ ι` plus `S : Matrix ι ι ℝ` with `S.PosSemidef`,
+  -- and `charFun_multivariateGaussian` discharges the identity. The
+  -- bridge from PhysProof's `(mean : H, covariance : H →L[ℝ] H)` data
+  -- to `(EuclideanSpace ℝ ι × Matrix ι ι ℝ)` via a finite orthonormal
+  -- basis is the missing infrastructure step (~150-300 LOC). For
+  -- general infinite-dim Hilbert spaces, Bogachev's Kolmogorov-extension
+  -- Thm 2.2.4 is the next upstream step.
+
+/-- **Backward-compatible alias for the placeholder.**
+
+    Pre-session-346-iter-18 the name `GaussianCharFunctionHolds.placeholder`
+    was an axiomatic discharge of the content-less opaque `Prop`; now the
+    name is a discharge that requires a real characteristic-function
+    witness (the closed-form Fourier identity at every `ξ`). Callers
+    that previously relied on the axiomatic discharge with no hypothesis
+    must now supply the witness — see `dirac_zero_covariance` for a
+    Tier-1 case that builds the witness explicitly, or
+    `of_charFun_eq` for the general bound-witness adapter. -/
+theorem GaussianCharFunctionHolds.placeholder
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H] [MeasurableSpace H]
+    (mean : H) (covariance : H →L[ℝ] H) (measure : Measure H)
+    (h_isGaussian_witness :
+      ∀ ξ : H, MeasureTheory.charFun measure ξ =
+        Complex.exp ((@inner ℝ H _ ξ mean : ℂ) * Complex.I -
+          ((@inner ℝ H _ ξ (covariance ξ) : ℂ)) / 2)) :
+    GaussianCharFunctionHolds mean covariance measure :=
+  GaussianCharFunctionHolds.of_charFun_eq mean covariance measure
+    h_isGaussian_witness
 
 /-- A Gaussian measure on a real Hilbert space H with mean m and
     covariance operator C.
@@ -215,18 +362,23 @@ structure GaussianMeasure (H : Type*) [NormedAddCommGroup H]
   /-- The Gaussian measure is a probability measure: μ(H) = 1. -/
   isProbability : IsProbabilityMeasure measure
   /-- Characteristic function identity: for every ξ ∈ H, the Fourier
-  transform satisfies E[e^{i⟨ξ,·⟩}] = e^{i⟨ξ,m⟩ - ½⟨ξ,Cξ⟩}.
+  transform satisfies `charFun μ ξ = exp(⟪ξ, m⟫ * I − ⟪ξ, C ξ⟫ / 2)`.
 
-  Encoded by the opaque placeholder Prop
-  `PhysProof.GaussianCharFunctionHolds`, discharged by the named axiom
-  `PhysProof.GaussianCharFunctionHolds.placeholder`. When the complex
-  exponential integral infrastructure (`∫ exp(i⟨ξ,x⟩) dμ(x)`) is in
-  Mathlib, unfold the opaque into the real identity
-  `∫ x, Complex.exp (I * inner ξ x) ∂measure = exp(i⟨ξ,m⟩ - ½⟨ξ,Cξ⟩)`
-  and replace the axiom with a proof. Reference: Bogachev, Gaussian
-  Measures, Ch. 2. -/
-  charFunction : GaussianCharFunctionHolds mean covariance measure :=
-    GaussianCharFunctionHolds.placeholder _ _ _
+  Encoded by the concrete `Prop`-valued predicate
+  `PhysProof.GaussianCharFunctionHolds`, which unfolds to the literal
+  Mathlib `charFun μ ξ = …` identity. Constructors must supply a real
+  witness — typically via `GaussianCharFunctionHolds.dirac_zero_covariance`
+  for the degenerate Dirac case, or `GaussianCharFunctionHolds.of_charFun_eq`
+  for any explicit pointwise bound. The honest sorry'd companion
+  `GaussianCharFunctionHolds.placeholder_unconditional` keys the open
+  bridge to Mathlib's `IsGaussian.charFun_eq`.
+
+  **Session 346 iter 18:** the previous opaque-as-Prop antipattern (a
+  bare default `GaussianCharFunctionHolds.placeholder _ _ _` against
+  an axiom-discharged opaque `Prop`) was removed. The default is now
+  absent — every constructor must supply a real witness. Reference:
+  Bogachev, *Gaussian Measures*, Ch. 2. -/
+  charFunction : GaussianCharFunctionHolds mean covariance measure
   /-- Moment generating function identity (real-valued version of the
   characteristic function): for every k ∈ H, exp(⟨k, ·⟩) is integrable
   against the Gaussian measure and its integral satisfies
@@ -401,12 +553,15 @@ theorem cameronMartinDensity_integral_one {H : Type*} [NormedAddCommGroup H]
     generic `MeasureTheory.ProbabilityTheory.GaussianPDF`, but does not
     have the Hilbert-space Cameron-Martin identity. Degenne's Brownian
     motion project has formalized pieces of this upstream of Mathlib.
-    The in-tree proof is blocked because PhysProof's `charFunction`
-    field on `GaussianMeasure` is currently a `True`-placeholder
-    (@audit true-placeholder on line 207); a finite-dimensional
-    approximation argument would need the real Fourier identity or a
-    Kolmogorov-extension argument neither of which is currently
-    available.
+    The in-tree proof is blocked because PhysProof's `GaussianMeasure`
+    structure carries an unbundled `(mean, covariance)` pair without a
+    canonical realization map back to an `IsGaussian` instance — the
+    finite-dim approximation argument would need either the
+    `multivariateGaussian` bridge or a Hilbert-space Kolmogorov-extension
+    construction (Bogachev Thm 2.2.4), neither of which is currently
+    available. The `charFunction` field is now a real
+    `GaussianCharFunctionHolds` predicate (session 346 iter 18); the
+    open ingredient is the Hilbert-space-valued Gaussian constructor.
 
     **Why axiom not proof.** The identity is a fundamental theorem of
     probability; Bogachev proves it in full generality in *Gaussian
@@ -492,5 +647,11 @@ assert_no_sorry GaussianMeasure
 assert_no_sorry cameronMartinDensity_measurable
 assert_no_sorry cameronMartinDensity_integral_one
 assert_no_sorry cameron_martin_withDensity
+assert_no_sorry GaussianCharFunctionHolds
+assert_no_sorry GaussianCharFunctionHolds.dirac_zero_covariance
+assert_no_sorry GaussianCharFunctionHolds.of_charFun_eq
+assert_no_sorry GaussianCharFunctionHolds.placeholder
+-- assert_no_sorry GaussianCharFunctionHolds.placeholder_unconditional
+-- skip: honest sorry'd companion (session 346 iter 18 retirement)
 end PhysProof
 -- ============================================================
