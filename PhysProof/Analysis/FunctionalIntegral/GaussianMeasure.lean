@@ -60,11 +60,13 @@ import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Probability.ProbabilityMassFunction.Basic
 import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import Mathlib.LinearAlgebra.Matrix.PosDef
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 
@@ -252,6 +254,94 @@ theorem GaussianCharFunctionHolds.of_charFun_eq
       Complex.exp ((@inner ℝ H _ ξ mean : ℂ) * Complex.I -
         ((@inner ℝ H _ ξ (covariance ξ) : ℂ)) / 2)) :
     GaussianCharFunctionHolds mean covariance measure := h
+
+/-! ### Covariance-matrix bridge (session 347 iter 2)
+
+The bridge from PhysProof's `(mean : H, covariance : H →L[ℝ] H)` data
+to the matrix data consumed by Mathlib's `multivariateGaussian` is
+mechanical: pick an orthonormal basis `b : OrthonormalBasis ι ℝ H`
+and read off the matrix entries `M i j = ⟪b i, covariance (b j)⟫`.
+The two structural hypotheses on `covariance` translate cleanly:
+`∀ x y, ⟪x, cov y⟫ = ⟪cov x, y⟫`  produces `Matrix.IsHermitian`, and
+`∀ x, 0 ≤ ⟪x, cov x⟫` produces the dot-product positivity of
+`Matrix.PosSemidef` via the lifted vector
+`v := ∑ i, x i • b i ∈ H`. Both helpers below are sorry-free and
+will be reused in the next-iteration pickup of
+`GaussianCharFunctionHolds.placeholder_unconditional`.
+
+Index variables are kept as `{ι : Type*} [Fintype ι]` so that any
+finite index (in particular `Fin (finrank ℝ H)` from
+`stdOrthonormalBasis`) can drive the matrix translation. -/
+
+/-- The matrix of a continuous endomorphism `cov : H →L[ℝ] H` in an
+    orthonormal basis `b : OrthonormalBasis ι ℝ H`. Entry `i, j` is
+    the inner product `⟪b i, cov (b j)⟫`. -/
+noncomputable def covarianceMatrix
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι ℝ H) (cov : H →L[ℝ] H) :
+    Matrix ι ι ℝ :=
+  fun i j => @inner ℝ H _ (b i) (cov (b j))
+
+/-- The covariance matrix is Hermitian when the operator is symmetric
+    in the inner-product sense. -/
+theorem covarianceMatrix_isHermitian
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι ℝ H) (cov : H →L[ℝ] H)
+    (hsym : ∀ x y : H, @inner ℝ H _ x (cov y) = @inner ℝ H _ (cov x) y) :
+    (covarianceMatrix b cov).IsHermitian := by
+  refine Matrix.IsHermitian.ext ?_
+  intro i j
+  -- Goal (real): star ⟪b j, cov (b i)⟫ = ⟪b i, cov (b j)⟫.
+  -- For ℝ, `star` is the identity; the equality reduces to symmetry of
+  -- the bilinear form `⟨·, cov ·⟩` (combine `hsym` with real_inner_comm).
+  show star (covarianceMatrix b cov j i) = covarianceMatrix b cov i j
+  unfold covarianceMatrix
+  rw [star_trivial, hsym, real_inner_comm]
+
+open Matrix in
+/-- The covariance matrix is positive semidefinite when the operator
+    is PSD and self-adjoint in the inner-product sense. The witness
+    `v := ∑ i, x i • b i ∈ H` lifts the matrix quadratic form to the
+    inner-product quadratic form on `H`. -/
+theorem covarianceMatrix_posSemidef
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι ℝ H) (cov : H →L[ℝ] H)
+    (hpos : ∀ x : H, 0 ≤ @inner ℝ H _ x (cov x))
+    (hsym : ∀ x y : H, @inner ℝ H _ x (cov y) = @inner ℝ H _ (cov x) y) :
+    (covarianceMatrix b cov).PosSemidef := by
+  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
+    (covarianceMatrix_isHermitian b cov hsym) ?_
+  intro x
+  -- Lift `x : ι → ℝ` to `v := ∑ i, x i • (b i) ∈ H` and reduce the
+  -- matrix quadratic form to `⟪v, cov v⟫`, which is ≥ 0 by hypothesis.
+  set v : H := ∑ i, x i • b i with hv_def
+  have hcov_v : cov v = ∑ j, x j • cov (b j) := by
+    rw [hv_def, map_sum]
+    congr 1
+    ext j
+    rw [ContinuousLinearMap.map_smul]
+  -- Inner product expansion: ⟪v, cov v⟫ = ∑ i ∑ j x i * x j * ⟪b i, cov (b j)⟫
+  have h_inner_expand : @inner ℝ H _ v (cov v) =
+      ∑ i, ∑ j, x i * x j * @inner ℝ H _ (b i) (cov (b j)) := by
+    rw [hv_def, hcov_v, sum_inner]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [inner_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [real_inner_smul_left, real_inner_smul_right]
+    ring
+  -- Matrix quadratic form: star x ⬝ᵥ M *ᵥ x = ∑ i ∑ j x i * (M i j) * x j
+  have h_matrix_quad : star x ⬝ᵥ (covarianceMatrix b cov) *ᵥ x =
+      ∑ i, ∑ j, x i * x j * @inner ℝ H _ (b i) (cov (b j)) := by
+    simp only [dotProduct, Matrix.mulVec, star_trivial, covarianceMatrix]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  rw [h_matrix_quad, ← h_inner_expand]
+  exact hpos v
 
 /-- **UNCONDITIONAL Gaussian characteristic function — OPEN.**
 
