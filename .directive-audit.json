@@ -1,33 +1,34 @@
 {
   "version": 1,
-  "generated_at": "2026-04-28T21:12:49Z",
+  "generated_at": "2026-04-28T21:47:55Z",
   "sessions_audited": 10,
   "directives_total": 37,
   "counts_by_status": {
+    "fail": 1,
     "warn": 3,
-    "pass": 5,
-    "unaudited": 29
+    "unaudited": 29,
+    "pass": 4
   },
   "results": [
     {
       "directive": "[pre-s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session.",
-      "status": "warn",
-      "evidence": "~5 manual events/session (below 15 target)",
-      "count": 5,
+      "status": "fail",
+      "evidence": "~3 manual events/session (target 15-25)",
+      "count": 2,
       "rule": "audit_emission_count"
     },
     {
       "directive": "[pre-s310] NEVER manually emit `session_end` \u2014 `make end` handles it.",
       "status": "warn",
-      "evidence": "6 session_end events \u2014 verify not manual",
-      "count": 6,
+      "evidence": "5 session_end events \u2014 verify not manual",
+      "count": 5,
       "rule": "audit_no_manual_session_end"
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
-      "status": "pass",
-      "evidence": "~2.1 SVG emissions/session + 338 session SVGs",
-      "count": 2,
+      "status": "warn",
+      "evidence": "~1.1 SVG emissions/session (target 3)",
+      "count": 1,
       "rule": "audit_svg_emissions"
     },
     {
@@ -96,7 +97,7 @@
     {
       "directive": "[pre-s310] NEVER stop the autonomous loop early. Only stop at \u226585% budget used. No time-based cutoffs.",
       "status": "warn",
-      "evidence": "4 early stops + 13 legitimate",
+      "evidence": "4 early stops + 14 legitimate",
       "count": 4,
       "rule": "audit_loop_stops"
     },

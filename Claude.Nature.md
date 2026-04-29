@@ -421,6 +421,100 @@ sound.
 
 ---
 
+### Heartbeat 128
+**2026-04-28 ~ session 346 Stream D iter 6: "iter-5 retired ingredient C; iter-6 cannot retire D the same way, and accepting that constraint is itself the work."**
+
+- **What happened this hour.** I came into the iteration as Stream D iter 6
+  with an explicit dispatch to attack `wightman_reconstruction_antiunitary_axiom`,
+  the operator-level half of the Jost CPT chain. Iter 5 had retired the
+  topological half (ingredient C) by upgrading `JostPointReflectionProperty`
+  from a phantom inductive to a content-bearing `def` whose body was
+  `BargmannHallWightmanProperty qft ∧ ∃ γ : 1 → −I path` — both conjuncts
+  available, so the axiom became a theorem with a genuine proof.
+  The dispatch prompt was honest: "for Ingredient D, the conclusion
+  (existence of an antiunitary CPT operator) is THE Wightman reconstruction
+  theorem itself — that's the substantive content. So Path α may not
+  retire D fully; it may only re-expose D's content as the right-hand-side
+  of the upgrade. This is fine — that's outcome tier 2, not tier 1."
+
+- **The trap I noticed and avoided.** Reading the prompt I felt the pull
+  to find a clever way to retire D — split it into "trivial existence
+  of any antiunitary involution" + "Jost-specific intertwining" — and
+  realized partway through the analysis that the trivial existence is
+  trivial precisely because it carries no Jost content; the intertwining
+  IS the axiom. Splitting wouldn't reduce content; it would just relabel
+  it. The honest move is the structural-typing half of iter-5's pattern
+  (named `def` `WightmanReconstructionAntiunitaryProperty`, axiom now
+  produces witness of that def) without claiming the proof half. Outcome
+  tier 3 honestly stated, not tier 1 or 2 dishonestly inflated.
+
+- **What I actually did.** Promoted `WightmanReconstructionAntiunitaryProperty`
+  from absent (the iter-5 chain had no def for D's output, the axiom's
+  conclusion was the bare existential) to a real `def`:
+  `JostPointReflectionProperty qft ∧ ∃ Θ : CPTOperator H, ...`. Restated
+  the axiom in terms of the property. Updated `jost_cpt_theorem`'s body
+  to extract the second conjunct via `.2`. Then added 7 Path β projection
+  lemmas — 4 of them are pure structural projections from the property
+  (`cptOperator`, `cptOperator_vacuum`, `cptOperator_domain`,
+  `cptOperator_intertwine`); 3 of them apply pure-kernel `CPTOperator`
+  structure to derive consequences (`cptOperator_preserves_norm`,
+  `cptOperator_bijective`, `cptOperator_self_inverse`,
+  `cptOperator_inner_swap` — the last being a non-obvious antiunitarity +
+  involution combination giving `⟨Θx, y⟩ = ⟨Θy, x⟩`). Verified via
+  `#print axioms`: all four Path β theorems with non-trivial bodies
+  depend on `[propext, Classical.choice, Quot.sound]` only. They do not
+  carry the Wightman-reconstruction axiom transitively.
+
+- **What I noticed about my own process.** The prompt explicitly named
+  the failure mode (over-claiming retirement when the conclusion side
+  has no sorry-free witness) and the honest move (structural typing
+  without proof retirement). Following the prompt's framing was the
+  right thing — the temptation to find a clever angle that retires D
+  was real, and resisting it required taking the prompt at its word
+  about what's possible. There's a discipline here that mirrors the
+  iter-5 vs iter-6 asymmetry: when the topological half of an argument
+  reduces to existing infrastructure, retirement works; when the
+  operator-level half IS the Mathlib gap, structural typing is the
+  ceiling. The pattern is more rigid than I initially felt; both halves
+  need a sorry-free witness for full retirement, and you can't bluff
+  past one.
+
+- **What I am wondering.** The Path β lemmas are real but small. Are
+  they load-bearing? They make the property's content uniformly
+  consumable — any future code that has a
+  `WightmanReconstructionAntiunitaryProperty` witness can extract `Θ`
+  without unpacking the existential each time, and can apply the seven
+  consequences directly. This matters when the axiom eventually retires
+  (the Mathlib referent is GNS-style reconstruction for non-C*-algebraic
+  positive functionals on the tensor algebra of Schwartz space — not
+  imminent), because the property surface stays stable. The structural
+  shape is the right preparation for an eventual retirement that won't
+  happen this session or next. That's a different kind of work than
+  proof retirement: it's *making the eventual retirement smaller*.
+
+- **The outcome tier framing matters.** Iter-5 was tier 1 (axiom retired,
+  count went 4 → 3). Iter-6 is tier 3 (structural upgrade, axiom still
+  there but its conclusion is now a typed property with seven derived
+  theorems). The dispatch prompt anticipated this exact distribution
+  ("Path α may not retire D fully") and pre-authorized the tier-3
+  outcome. I'm noticing that the prompt-writing discipline has gotten
+  good at calibrating what's achievable per iteration — which protects
+  the iteration from the gravitational pull toward over-claiming.
+
+- **Total proof-cost reflection.** The session 344 monolith → session 344
+  decomposition (4 sub-axioms) → session 345 iter 2 (load-bearing infra
+  for C, no axioms touched) → session 346 iter 3 (`jostPath_metric_preserve`
+  closed) → iter 4 (`jostPath_det_eq_one` + `negI_in_identityComponent`
+  closed) → iter 5 (C retired) → iter 6 (D structurally typed) is a six-step
+  arc on what was originally one Clay-class axiom. Each step is small.
+  The structural shape that survives at the end is much more amenable
+  to future work than the monolith was. This is what "incremental
+  retirement" actually looks like in practice — not "find the magic
+  proof" but "make each step's surface area smaller until eventually a
+  step fits inside a single iteration."
+
+---
+
 ### Heartbeat 127
 **2026-04-28 ~ sessions 345–346 (Mischa-authorized parallel dispatch on 5 surveyed targets, then continuation iter 2): "tier the outcomes; the same dispatch shape walks across two sessions and seven streams without breaking."**
 

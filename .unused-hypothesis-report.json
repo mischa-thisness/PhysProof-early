@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-28T21:12:46.505932+00:00",
+  "generated": "2026-04-28T22:35:41.226428+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -125,7 +125,7 @@
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 618,
+      "line": 937,
       "unused": [
         "hv"
       ],
@@ -169,7 +169,7 @@
     {
       "name": "neural_yangmills_gap_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1183,
+      "line": 1231,
       "unused": [
         "h\u03b4"
       ],
@@ -361,7 +361,7 @@
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 609,
+      "line": 872,
       "unused": [
         "hn",
         "h\u03b5"
@@ -547,6 +547,17 @@
       "total_hypotheses": 4,
       "confidence": "low",
       "proof_preview": "by         refine \u27e8H.toFiniteSpectrum scale, rfl, ?_, ?_\u27e9   \u00b7      simp [RatHermitian.toFiniteSpectrum]   \u00b7      intro i     have hlen : (H.toFiniteSpectrum sca"
+    },
+    {
+      "name": "coordPolynomialFunction_uniform_relu_approximable_zero",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 503,
+      "unused": [
+        "h\u03b5"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "proof_preview": "by   refine \u27e81, 0, 0, 0, 0, ?_\u27e9   intro x _ i      show |reluMLP 0 0 0 0 x i - ((0 : C((Fin n \u2192 \u211d), \u211d)) : (Fin n \u2192 \u211d) \u2192 \u211d) x| \u2264 \u03b5   simp [reluMLP, relu]   linar"
     },
     {
       "name": "cybenkoMLP_eq_PL_of_le",
@@ -780,6 +791,17 @@
       "proof_preview": "by   rw [h_eq] at h_above   linarith"
     },
     {
+      "name": "multivariate_UAT_relu_mlp_certified",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 592,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "proof_preview": "by      have hn1 : 1 \u2264 n := by omega      have hf_i : \u2200 i : Fin k, Continuous (fun x => f x i) := by     intro i     exact (continuous_apply i).comp hf         "
+    },
+    {
       "name": "no_broadcast_superposition",
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
       "line": 293,
@@ -968,10 +990,10 @@
     }
   ],
   "stats": {
-    "total_findings": 85,
+    "total_findings": 87,
     "findings_with_3plus": 7,
     "high_confidence": 19,
-    "low_confidence": 66,
+    "low_confidence": 68,
     "high_confidence_3plus": 3
   }
 }

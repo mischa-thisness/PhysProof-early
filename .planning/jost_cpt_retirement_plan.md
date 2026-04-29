@@ -528,3 +528,108 @@ made C honest.
   remove `jost_point_total_reflection_axiom` from the list (it's no
   longer an axiom).
 * Run `make honesty` to refresh the proof-kind counts.
+
+### Session 346 Stream D iter 6 — Ingredient D structurally upgraded (PARTIAL)
+
+Continuation of iter 5 (which retired ingredient C). Worktree
+`worktree-agent-af08cc2f0760a0009`. Files touched:
+`PhysProof/Physics/QFT/Axioms/CPTTheorem.lean` only.
+
+**Outcome tier: 3 (partial Path α — structural upgrade without axiom
+retirement).** Per the iter-6 dispatch prompt's acceptance ladder:
+"Path α partial: upgrade `WightmanReconstructionAntiunitaryProperty` to
+a real def even if D's axiom can't be retired. Plus 1-2 path-β standalone
+sub-statements proved." Delivered: structural upgrade + 7 Path β
+standalone sub-statements proved (all pure-kernel-axiom-only).
+
+**Why retirement was not possible.** Iter-5 retired ingredient C because
+C's content reduced to (BHW input ∧ topological path), and the
+topological path was sorry-free via `negI_in_identityComponent`. D's
+content reduces to (JostPoint input ∧ operator-level reconstruction
+existential), and the operator-level reconstruction has *no* sorry-free
+witness — it IS the Mathlib gap (GNS-style Wightman reconstruction for
+non-C*-algebraic positive functionals on the tensor algebra of Schwartz
+space). Splitting D into "trivial existence of any antiunitary
+involution" + "Jost-specific intertwining" was considered and rejected:
+the trivial half carries no Jost content, and the intertwining IS the
+axiom; splitting wouldn't reduce content, only relabel it.
+
+**Surgery (Path α partial — structural typing only):**
+
+1. Introduced `WightmanReconstructionAntiunitaryProperty` as a real
+   `def` (previously absent — D's axiom had a bare existential
+   conclusion). Body: `JostPointReflectionProperty qft ∧ ∃ Θ, ...`.
+   Mirrors iter-5's `JostPointReflectionProperty` shape exactly.
+
+2. Restated `axiom wightman_reconstruction_antiunitary_axiom` to
+   produce a `WightmanReconstructionAntiunitaryProperty qft` witness
+   (logically equivalent to the previous bare existential, but typed
+   via the named def for structural consistency with iter-5).
+
+3. Updated `jost_cpt_theorem`'s body to extract via `.2`.
+
+4. Added 7 Path β projection / consequence theorems on the new property:
+   `cptOperator` (extract Θ), `cptOperator_vacuum` (Θ Ω = Ω),
+   `cptOperator_domain` (v ∈ D → Θ v ∈ D), `cptOperator_intertwine`
+   (Θ U(a) = U(-a) Θ on D), `cptOperator_preserves_norm` (‖Θ v‖ = ‖v‖),
+   `cptOperator_bijective` (Function.Bijective Θ), `cptOperator_self_inverse`
+   (Θ (Θ x) = x), `cptOperator_inner_swap` (⟨Θx, y⟩ = ⟨Θy, x⟩, genuine
+   antiunitarity + involution combination).
+
+5. Added `#print axioms` verification block at end of file. Added 7
+   new `assert_no_sorry` guards.
+
+**Verification (`#print axioms`):**
+
+* `WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum` →
+  `[propext, Classical.choice, Quot.sound]`
+* `WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm` →
+  `[propext, Classical.choice, Quot.sound]`
+* `WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap` →
+  `[propext, Classical.choice, Quot.sound]`
+* `WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse` →
+  `[propext, Classical.choice, Quot.sound]`
+
+All four Path β theorems with non-trivial bodies depend on **pure-kernel
+axioms only** — they do NOT carry the Wightman-reconstruction axiom
+transitively. They take a `WightmanReconstructionAntiunitaryProperty`
+witness as input and apply pure-kernel `CPTOperator` structure.
+
+* `jost_cpt_theorem` → axioms list unchanged: `[propext, Classical.choice,
+  bargmann_hall_wightman_extension_axiom, wightman_forward_tube_analyticity_axiom,
+  wightman_reconstruction_antiunitary_axiom, Quot.sound]`. The iter-6
+  surgery did not change `jost_cpt_theorem`'s axiom dependencies.
+
+**Build status.** Full project build 8528/8528 clean. CPTTheorem
+incremental rebuild clean (8277 jobs, 0 errors).
+
+**Net axiom count change.** Zero — `wightman_reconstruction_antiunitary_axiom`
+remains, but its conclusion is now structurally typed.
+
+**Net theorem count change.** +7 (the seven Path β projections /
+consequences). +1 def (`WightmanReconstructionAntiunitaryProperty`).
+
+**Ingredient D of the Jost CPT decomposition is PARTIALLY upgraded.**
+The structural-typing half of the iter-5 pattern is done; the
+proof-retirement half awaits Mathlib's GNS-style Wightman reconstruction
+infrastructure. Per the §3 roadmap, ingredient D is 3-6 sessions of
+mathlib-debt work; iter 6 used 1 of those sessions for the structural
+prep that future retirement work will consume.
+
+**Honest framing.** The structural upgrade is genuine but does not
+reduce content. The axiom remains a Mathlib-debt axiom. What changed:
+the conclusion is now a typed property with seven derived consequences,
+making future code that consumes the property surface stable — when
+the Mathlib referent eventually lands and the axiom retires, the seven
+Path β consequences remain valid without modification. This is the
+"making the eventual retirement smaller" pattern.
+
+**Why this matters even without retirement.** The seven Path β theorems
+are pure-kernel and reusable. The `cptOperator_inner_swap` theorem
+(`⟨Θx, y⟩ = ⟨Θy, x⟩`) is a non-obvious antiunitarity-plus-involution
+identity now formalized for downstream use.
+
+**Orchestrator follow-ups (not in this commit's scope).**
+* No `mathlibDebtItems` change — the axiom is still in the list.
+* Run `make honesty` to refresh the proof-kind counts (+7 genuine
+  theorems, +1 def).

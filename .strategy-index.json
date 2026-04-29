@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-28T15:12:31.298993",
+  "generated": "2026-04-28T15:47:33.677668",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -13827,6 +13827,100 @@
       "session": 343,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**What worked.** Three-way parallel dispatch with worktree isolation.",
+      "session": 344,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Lemma C: ~18 minutes (mostly Mathlib lookup).",
+      "session": 344,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Lemma B: ~20 minutes (Mathlib search paid off \u2014 `IsCompact.continuous_sInf`",
+      "session": 344,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsCompact.continuous_sInf"
+      ]
+    },
+    {
+      "description": "Lemma A: ~23 minutes (the hardest \u2014 5 distinct Lean obstacles",
+      "session": 344,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What worked technically.** The \"agent-as-named-Mathlib-gap-finder\"",
+      "session": 344,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The unnormalized-rayleigh trick.** Joint continuity of",
+      "session": 344,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't.** Session 343's earlier eigenvalue-agent attempt",
+      "session": 344,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern 1: \"Decompose first, dispatch atomically.\"** When a target",
+      "session": 344,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern 2: Unnormalized-form for boundary-singularity dodging.**",
+      "session": 344,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern 3: Index-pinning via antitonicity.**",
+      "session": 344,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**when an extremal Mathlib theorem returns \"some index\" non-constructively,",
+      "session": 344,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What Lean forced precision on.** The `Matrix.IsHermitian.eigenvalues\u2080`",
+      "session": 344,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Matrix.IsHermitian.eigenvalues\u2080"
+      ]
+    },
+    {
+      "description": "**The ofReal coercion in Lemma A.** Mathlib's",
+      "session": 344,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Why the agent that attacked Lemma A directly in s343 failed but",
+      "session": 344,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Lesson: when stuck at a bridge, look for an alternate side of the",
+      "session": 344,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -15878,51 +15972,6 @@
     }
   ],
   "activity_strategies": [
-    {
-      "type": "discovery",
-      "context": "yang-mills",
-      "description": "Stream A's #3 + Stream B's #1 both landed (parallel). Stream D returns honest 5-8% probability headline / 70-80% infrastructure for 36-month YM proof. Cluster expansion strengthening (Brydges KP, 20-40h) named as next-session highest-leverage substantive target."
-    },
-    {
-      "type": "strategy",
-      "context": "session_340",
-      "description": "session 340: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "awareness",
-      "description": "session 340 Phase 1: retire 3 awareness pillar axioms (pdg_codata > landauer_bekenstein > honest_count_pipeline). starting with pdg_codata_benchmark_axiom \u2014 most attackable (mechanical Validation conjunction)"
-    },
-    {
-      "type": "strategy",
-      "context": "honest_count_pipeline_live_axiom",
-      "description": "Lean type 'HonestlyClassifies physproofSystem' = \u2203 d, classifier.classify d = .genuine \u2014 trivially provable via [] witness (classifier maps [] to .genuine by construction). Rich content (live pipeline invariant, Searle boundary) is non-Lean engineering. Following s309/s314 precedent: retire Lean axi"
-    },
-    {
-      "type": "pattern",
-      "context": "careful-statement-retirement",
-      "description": "any axiom whose Lean encoding is weaker than its docstring claim can be retired via stub-witness theorem + preserved docstring (s309/s314 generalizes). Detection: read the Lean type carefully \u2014 if trivially provable for the term as written, the axiom is a placeholder for non-Lean rich content; refin"
-    },
-    {
-      "type": "discovery",
-      "context": "honest_count_pipeline",
-      "description": "the rich claim (live Python pipeline) is non-Lean by design. The classifier maps [] \u2192 .genuine in Lean (provable trivially). Retiring the axiom doesn't lose Searle-boundary content \u2014 it just stops asserting it via axiom that the Lean type doesn't actually capture. Honesty: docstring carries the engi"
-    },
-    {
-      "type": "strategy",
-      "context": "yang-mills",
-      "description": "Pillar 5 SHAPED in iteration 1. Pillar 3 SHAPED already. Transitioning .active-pillar \u2192 yang-mills. Next iteration: dispatch wave at top-ranked unconditional companion (likely OS_reconstruction or thermodynamic_limit_exists) per s331/s333 rhythm \u2014 3-5 worktree-isolated agents, hot-target diversity, "
-    },
-    {
-      "type": "strategy",
-      "context": "session_341",
-      "description": "session 341: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "pattern",
-      "context": "frontier-research-classification",
-      "description": "L5 placeholder axioms encoding deliberately-deferred research-frontier physics statements (BarrettCrane, EPRL, Malament, Connes trace, Montgomery pair correlation, ...) need their own L4 classification with literature handle. Distinct from mathlib-debt (which retires when Mathlib catches up). The fr"
-    },
     {
       "type": "strategy",
       "context": "session_342",
@@ -19803,10 +19852,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1942,
+    "journal_insights": 1957,
     "successful_attempts": 282,
     "failed_attempts": 10,
-    "activity_events": 17,
+    "activity_events": 8,
     "effectiveness_scored": 255
   },
   "by_module": {

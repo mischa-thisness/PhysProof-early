@@ -1,7 +1,7 @@
 {
-  "generated": "2026-04-28T21:12:47.128508+00:00",
-  "total_axioms": 168,
-  "total_findings": 64,
+  "generated": "2026-04-28T22:35:40.339072+00:00",
+  "total_axioms": 170,
+  "total_findings": 63,
   "findings": [
     {
       "theorem": "simply_connected",
@@ -58,14 +58,6 @@
       "axiom": "bisectNth_converges_to_ith_axiom",
       "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:590",
       "proof_preview": "bisectNth_converges_to_ith_axiom H hn i eigenvalues_sorted     hsorted hspec hcount"
-    },
-    {
-      "theorem": "truncation_eigenvalue_upper_bound",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 751,
-      "axiom": "TruncationEigenvalueUpperBoundHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:746",
-      "proof_preview": "TruncationEigenvalueUpperBoundHolds.placeholder _T _N"
     },
     {
       "theorem": "bdAction_continuum_limit",

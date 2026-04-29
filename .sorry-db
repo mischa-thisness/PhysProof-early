@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-28T15:12:30.766525",
+  "generated": "2026-04-28T19:42:44.770664",
   "stats": {
-    "total": 3,
-    "total_sorry_tokens": 3,
-    "done": 773,
+    "total": 5,
+    "total_sorry_tokens": 5,
+    "done": 775,
     "vacuous": 1,
-    "ready": 0,
+    "ready": 2,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -18,9 +18,9 @@
       },
       "1": {
         "open": 0,
-        "done": 157,
+        "done": 159,
         "open_tokens": 0,
-        "done_tokens": 157
+        "done_tokens": 159
       },
       "2": {
         "open": 0,
@@ -53,9 +53,9 @@
         "done_tokens": 62
       },
       "7": {
-        "open": 0,
+        "open": 2,
         "done": 33,
-        "open_tokens": 0,
+        "open_tokens": 2,
         "done_tokens": 33
       },
       "8": {
@@ -9825,44 +9825,6 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 751,
-      "name": "theorem truncation_eigenvalue_upper_bound",
-      "kind": "theorem",
-      "decl_name": "truncation_eigenvalue_upper_bound",
-      "status": "done",
-      "difficulty": "very-hard",
-      "sorry_count": 0,
-      "description": "",
-      "strategy": "",
-      "reference": "Reed & Simon Vol. IV, Thm XIII.1 (Courant-Fischer)",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "band_gap",
-        "certified_approx"
-      ],
-      "blocks": [
-        "prediction_equiv"
-      ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [
-        "axiom-discharged"
-      ],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "placeholder axiom: TruncationEigenvalueUpperBoundHolds.placeholder",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [],
-      "proof_kind": "axiom_discharged"
-    },
-    {
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
       "line": 774,
       "name": "theorem RatHermitian.gapDetector_agrees",
       "kind": "theorem",
@@ -9897,8 +9859,80 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 796,
+      "name": "theorem truncation_eigenvalue_upper_bound",
+      "kind": "theorem",
+      "decl_name": "truncation_eigenvalue_upper_bound",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "Reed & Simon Vol. IV, Thm XIII.1 (Courant-Fischer)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: TruncationEigenvalueUpperBoundHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 823,
+      "name": "theorem truncation_eigenvalue_upper_bound_unconditional",
+      "kind": "theorem",
+      "decl_name": "truncation_eigenvalue_upper_bound_unconditional",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 122,
+      "line": 124,
       "name": "theorem universal_approximation_certified",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified",
@@ -9933,7 +9967,42 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 397,
+      "line": 1736,
+      "name": "theorem relu_squaring_of_yarotsky",
+      "kind": "theorem",
+      "decl_name": "relu_squaring_of_yarotsky",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "certified_approx",
+        "neural_verification"
+      ],
+      "blocks": [
+        "neural_gap_detection",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 2073,
       "name": "theorem universal_approximation_certified_unconditional",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified_unconditional",
@@ -10024,7 +10093,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 8 lines. approx_bound is component-wise, abs_le.mp extracts gap_fn \u2265 network - \u03b5 > 2\u03b5 - \u03b5 > 0.",
-      "line": 609,
+      "line": 2285,
       "missing_typeclasses": [],
       "name": "theorem neural_certified_gap_detection",
       "reference": "",
@@ -10070,7 +10139,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 5 lines. Zero network trivially approximates zero placeholder target function.",
-      "line": 645,
+      "line": 2321,
       "missing_typeclasses": [],
       "name": "theorem neural_extends_bf_gap_detector",
       "reference": "Hornik, Neural Networks 4 (1991) 251-257",
@@ -12819,8 +12888,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -12856,8 +12924,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -12893,8 +12960,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "attempt_history": [
@@ -20944,7 +21010,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 467,
+      "line": 871,
       "name": "theorem cpt_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_theorem_unconditional",
@@ -21012,7 +21078,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] restructured cpt_theorem conclusion",
-      "line": 553,
+      "line": 957,
       "missing_typeclasses": [],
       "name": "theorem cpt_implies_equal_masses",
       "reference": "Streater & Wightman, Thm 4-4",
@@ -21027,7 +21093,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 587,
+      "line": 991,
       "name": "theorem cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses_unconditional",
@@ -21092,7 +21158,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 720,
+      "line": 1124,
       "missing_typeclasses": [],
       "name": "theorem cpt_preserves_mass_gap",
       "reference": "Streater & Wightman, Thm 4-3, property (2)",
@@ -22061,6 +22127,70 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+      "line": 1196,
+      "name": "theorem jostPath_metric_preserve",
+      "kind": "theorem",
+      "decl_name": "jostPath_metric_preserve",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "wightman"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-04-28T19:42:44.652482",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+      "line": 1339,
+      "name": "theorem negI_in_identityComponent",
+      "kind": "theorem",
+      "decl_name": "negI_in_identityComponent",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "wightman"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-04-28T19:42:44.652499",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
     },
     {
       "attempt_history": [
@@ -30770,7 +30900,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1036,
+      "line": 1084,
       "name": "theorem neural_extends_bf_gap_detection",
       "kind": "theorem",
       "decl_name": "neural_extends_bf_gap_detection",
@@ -34615,9 +34745,9 @@
       "findings": "0",
       "contagion": "0",
       "auditDate": "2026-03-24",
-      "axiom_count": 1,
-      "status": "done",
-      "sorry_count": 0
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
@@ -34643,8 +34773,8 @@
       "contagion": "0",
       "auditDate": "2026-03-24",
       "axiom_count": 1,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
@@ -38897,7 +39027,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 3,
       "status": "done",
       "sorry_count": 0
     },
@@ -43523,8 +43653,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

@@ -673,16 +673,94 @@ theorem jost_point_total_reflection_axiom
 
 /-! ### Sub-axiom D — Wightman reconstruction with antiunitary lift -/
 
-/-- **Mathlib-debt sub-axiom D (session 344):** a Jost-reflection
-    functional CPT identity lifts to an antiunitary CPT operator on the
-    Hilbert space. (Wightman-reconstruction ingredient.)
+/-- **Witness Prop for ingredient D — Wightman reconstruction with
+    antiunitary lift** (session 344 phantom; **session 346 Stream D iter 6
+    upgrade** to a content-bearing `def` mirroring the iter-5 treatment of
+    `JostPointReflectionProperty`).
 
-    **Statement.**
-    `JostPointReflectionProperty qft →
-       ∃ (Θ : CPTOperator H), Θ.toFun qft.vacuum = qft.vacuum ∧ ... ∧ ...`.
+    The GNS-style Wightman reconstruction theorem takes a positive linear
+    functional `ω` on the tensor algebra of test functions, satisfying
+    Wightman positivity, locality, and covariance, and produces a Hilbert
+    space `H`, a vacuum vector `Ω`, and operators `φ(f)` such that
+    `ω(f_1 ⊗ ⋯ ⊗ f_n) = ⟨Ω, φ(f_1) ⋯ φ(f_n) Ω⟩`. The crucial extension:
+    a *symmetry of `ω`* (such as the Jost reflection identity) lifts to an
+    *operator-level symmetry* of the reconstructed `(φ, Ω, H)` triple.
+    Antilinearity of the reconstructed `Θ` arises from the conjugation
+    in the Jost reflection `ζ ↦ −ζ̄`.
+
+    **Definition (post-iter-6 upgrade).** This `def` packages the two
+    ingredients of D's claim:
+
+    1. The `JostPointReflectionProperty qft` carrier (input from
+       ingredient C — both the BHW extended tube and the Jost-point
+       connectedness path are needed even to *state* the functional CPT
+       identity that gets lifted).
+    2. The **operator-level conclusion**: existence of an antiunitary
+       involution `Θ : CPTOperator H` that fixes the vacuum, preserves
+       the common domain, and intertwines translations. This is the
+       substantive Wightman-reconstruction content that the axiom
+       `wightman_reconstruction_antiunitary_axiom` below asserts.
+
+    **What this `def` is and is not.** It is *not* a self-contained
+    derivation of the operator-level CPT theorem from the JostPoint
+    input — that derivation is the actual Mathlib gap (GNS-style
+    reconstruction for non-C*-algebraic positive functionals on the
+    tensor algebra of Schwartz space, plus the antiunitary
+    symmetry-lifting clause). The `def` records the *type-level*
+    structure of the assertion: "JostPoint input ∧ ∃ Θ with the three
+    operational properties." The axiom now produces a witness of this
+    `def`, and downstream consumers (`jost_cpt_theorem` etc.) project
+    out the existential conjunct via `.2`.
+
+    **Why this is honest.** The iter-5 retirement of ingredient C was
+    possible because the topological half of C's content
+    (`negI_in_identityComponent`) was provable from existing
+    sorry-free infrastructure. The operator-level half of D's content
+    has no parallel sorry-free witness — Wightman reconstruction is
+    THE Mathlib-debt content. So this iter-6 upgrade does *not* retire
+    the axiom; it makes the axiom's conclusion structurally typed as a
+    named property (mirroring iter-5's pattern) and enables Path β
+    consequences (norm preservation, inner-product swap, etc.) to be
+    stated uniformly against the property's `Θ` projection.
+
+    **References.** Wightman 1956 (original reconstruction theorem);
+    Streater & Wightman, *PCT, Spin and Statistics*, §3.4, Thm 3-7
+    (reconstruction); §4.3, Thm 4-4 (symmetry lift to operator);
+    Bogolubov–Logunov–Oksak–Todorov, *General Principles of QFT*,
+    Thm 10.3. -/
+def WightmanReconstructionAntiunitaryProperty
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H) : Prop :=
+  -- Carrier of the Jost-point ingredient (output of theorem C).
+  JostPointReflectionProperty qft ∧
+  -- The operator-level Wightman-reconstruction conclusion: an antiunitary
+  -- CPT operator with the three operational properties.
+  ∃ (Θ : CPTOperator H),
+    Θ.toFun qft.vacuum = qft.vacuum ∧
+    (∀ (v : H), v ∈ qft.commonDomain → Θ.toFun v ∈ qft.commonDomain) ∧
+    (∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
+      Θ.toFun (qft.poincareRep (a, 1) v) =
+      qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v))
+
+/-- **Mathlib-debt sub-axiom D (session 344; iter-6 restated 2026-04-28):**
+    a Jost-reflection functional CPT identity lifts to an antiunitary CPT
+    operator on the Hilbert space. (Wightman-reconstruction ingredient.)
+
+    **Statement (post-iter-6).**
+    `JostPointReflectionProperty qft → WightmanReconstructionAntiunitaryProperty qft`.
+
+    The conclusion `WightmanReconstructionAntiunitaryProperty qft` is
+    the conjunction `JostPointReflectionProperty qft ∧ ∃ Θ, ...`, where
+    the `∃ Θ` is the same operator-level existential as before. The
+    iter-6 restatement is logically equivalent to the iter-5 form
+    (`JostPointReflectionProperty qft → ∃ Θ, ...`) but typed via the
+    named `def` for structural consistency with the iter-5 treatment of
+    `JostPointReflectionProperty`. The axiom's content — the
+    Wightman-reconstruction Mathlib gap — is unchanged.
 
     **Proof outline.** Given the distributional CPT identity at the real
-    Minkowski boundary (provided by sub-axiom C), apply the Wightman
+    Minkowski boundary (provided by theorem C), apply the Wightman
     reconstruction theorem with an additional symmetry lifting clause:
     any *symmetry of the positive functional* `ω(f_1 ⊗ ⋯ ⊗ f_n) := ⟨Ω,
     φ(f_1) ⋯ φ(f_n) Ω⟩` lifts uniquely to a *symmetry of the
@@ -703,28 +781,137 @@ theorem jost_point_total_reflection_axiom
     * Mathlib gains the GNS-style Wightman reconstruction theorem for
       *non-C*-algebraic* positive functionals on the tensor algebra of
       Schwartz space (currently
-      `Mathlib.Analysis.CStarAlgebra.GelfandDuality` covers C*-algebras
-      but not the Wightman setting);
+      `Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal` covers
+      C*-algebras but not the Wightman setting);
     * PhysProof's `Reconstruction.lean` is extended with the
       antiunitary-symmetry-lifting clause.
+
+    **Why iter-6 cannot retire D the way iter-5 retired C.** Iter-5
+    retired C because C's content reduced to (BHW input ∧ topological
+    path), and the topological path was sorry-free via
+    `negI_in_identityComponent`. D's content reduces to (JostPoint
+    input ∧ operator-level reconstruction), and the operator-level
+    reconstruction has *no* sorry-free witness — it IS the Mathlib gap
+    (GNS-style Wightman reconstruction). The iter-6 upgrade does the
+    structural-typing half of the iter-5 pattern (named `def`) but
+    cannot do the proof half (sorry-free witness).
 
     **References.** Wightman 1956 (original reconstruction theorem);
     Streater & Wightman, *PCT, Spin and Statistics*, §3.4, Thm 3-7
     (reconstruction); §4.3, Thm 4-4 (symmetry lift to operator).
 
-    **Logical role in the chain.** Output of sub-axiom C is the input
-    of this axiom, which produces the operator-level CPT theorem. -/
+    **Logical role in the chain.** Output of theorem C is the input
+    of this axiom, which produces the operator-level CPT theorem
+    (extracted from the second conjunct of
+    `WightmanReconstructionAntiunitaryProperty`). -/
 axiom wightman_reconstruction_antiunitary_axiom
     {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FieldIndex H)
     (_hJostIdentity : JostPointReflectionProperty qft) :
-    ∃ (Θ : CPTOperator H),
-      Θ.toFun qft.vacuum = qft.vacuum ∧
-      (∀ (v : H), v ∈ qft.commonDomain → Θ.toFun v ∈ qft.commonDomain) ∧
-      (∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
-        Θ.toFun (qft.poincareRep (a, 1) v) =
-        qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v))
+    WightmanReconstructionAntiunitaryProperty qft
+
+/-! ### Path β — sub-statements provable from any `Θ` extracted from D
+
+The iter-6 upgrade of `WightmanReconstructionAntiunitaryProperty` enables
+several pure-kernel theorems on the operator extracted from the property.
+These are not proved against the axiom; they are proved against any
+`Θ : CPTOperator H` and any `WightmanReconstructionAntiunitaryProperty`
+witness, then specialized to D's output via projection. None of these
+introduce new axioms.
+-/
+
+/-- **Path β: extract the operator** from a Wightman-reconstruction
+    antiunitary property witness. Pure structural projection. -/
+noncomputable def WightmanReconstructionAntiunitaryProperty.cptOperator
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanReconstructionAntiunitaryProperty qft) :
+    CPTOperator H :=
+  h.2.choose
+
+/-- **Path β: vacuum-fixing property** of the extracted operator. -/
+theorem WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanReconstructionAntiunitaryProperty qft) :
+    h.cptOperator.toFun qft.vacuum = qft.vacuum :=
+  h.2.choose_spec.1
+
+/-- **Path β: domain-preservation property** of the extracted operator. -/
+theorem WightmanReconstructionAntiunitaryProperty.cptOperator_domain
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanReconstructionAntiunitaryProperty qft) :
+    ∀ (v : H), v ∈ qft.commonDomain → h.cptOperator.toFun v ∈ qft.commonDomain :=
+  h.2.choose_spec.2.1
+
+/-- **Path β: translation-intertwining property** of the extracted
+    operator. -/
+theorem WightmanReconstructionAntiunitaryProperty.cptOperator_intertwine
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanReconstructionAntiunitaryProperty qft) :
+    ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
+      h.cptOperator.toFun (qft.poincareRep (a, 1) v) =
+      qft.poincareRep ((-a : MinkowskiSpace), 1) (h.cptOperator.toFun v) :=
+  h.2.choose_spec.2.2
+
+/-- **Path β: the extracted operator preserves norms.** Pure structural
+    consequence of antiunitarity (`CPTOperator.preserves_norm`). No
+    additional axioms. Sorry-free, axiom-free (except the kernel set + the
+    Wightman-reconstruction axiom transitively for the witness existence). -/
+theorem WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanReconstructionAntiunitaryProperty qft) (x : H) :
+    ‖h.cptOperator.toFun x‖ = ‖x‖ :=
+  h.cptOperator.preserves_norm x
+
+/-- **Path β: the extracted operator is bijective.** Pure structural
+    consequence of involution (`CPTOperator.bijective`). -/
+theorem WightmanReconstructionAntiunitaryProperty.cptOperator_bijective
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanReconstructionAntiunitaryProperty qft) :
+    Function.Bijective h.cptOperator.toFun :=
+  h.cptOperator.bijective
+
+/-- **Path β: the extracted operator is its own inverse.** From
+    `Θ ∘ Θ = id` we have `Θ⁻¹ = Θ`. Pure structural; no extra axioms. -/
+theorem WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanReconstructionAntiunitaryProperty qft) (x : H) :
+    h.cptOperator.toFun (h.cptOperator.toFun x) = x :=
+  h.cptOperator.involution x
+
+/-- **Path β: inner-product swap symmetry** of the extracted operator.
+    Combining antiunitarity (`⟨Θx, Θy⟩ = ⟨y, x⟩`) with involution
+    (`Θ(Θy) = y`), we get `⟨Θx, y⟩ = ⟨Θy, x⟩` for all `x, y : H`.
+
+    This is a structural CPT identity that doesn't appear elsewhere in
+    the file: it gives a "twisted self-adjointness" of `Θ` that is
+    distinct from the ordinary inner-product symmetry
+    `⟨x, y⟩ = conj ⟨y, x⟩`. Sorry-free, axiom-free derivation. -/
+theorem WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FieldIndex H}
+    (h : WightmanReconstructionAntiunitaryProperty qft) (x y : H) :
+    @inner ℂ H _ (h.cptOperator.toFun x) y =
+    @inner ℂ H _ (h.cptOperator.toFun y) x := by
+  -- Strategy: rewrite the LHS argument `y` as `Θ(Θy)` (involution),
+  -- then apply antiunitarity `⟨Θx, Θ(Θy)⟩ = ⟨Θy, x⟩`.
+  conv_lhs => rw [← h.cptOperator.involution y]
+  exact h.cptOperator.antiunitary x (h.cptOperator.toFun y)
 
 /-! ### `jost_cpt_theorem` — combined theorem (session 344; iter-5 narrowing)
 
@@ -813,8 +1000,12 @@ theorem jost_cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq 
   have hC : JostPointReflectionProperty qft :=
     jost_point_total_reflection_axiom qft hB
   -- Step D: Wightman reconstruction with antiunitary lift (consumes hC).
-  --   This sub-axiom's conclusion matches the theorem's goal.
-  exact wightman_reconstruction_antiunitary_axiom qft hC
+  --   This sub-axiom's conclusion is `WightmanReconstructionAntiunitaryProperty qft`,
+  --   which conjuncts (the JostPoint carrier) ∧ (the operator-level existential).
+  --   Extract the second conjunct to discharge the goal. (Iter-6 update.)
+  have hD : WightmanReconstructionAntiunitaryProperty qft :=
+    wightman_reconstruction_antiunitary_axiom qft hC
+  exact hD.2
   -- CLASSIFICATION: `genuine` proof-kind — the proof body sequences four
   --   distinct axioms via `have` bindings. The final `exact` invokes
   --   sub-axiom D, but D's input `hC : JostPointReflectionProperty qft`
@@ -1170,6 +1361,22 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
    one fewer than before iter 5. -/
 #print axioms jost_cpt_theorem
 
+/- Session 346 Stream D iter 6: verify that the new
+   `WightmanReconstructionAntiunitaryProperty` def-form and the Path β
+   consequences are honestly typed. The Path β projection theorems should
+   depend ONLY on the pure-kernel axioms (propext, Classical.choice,
+   Quot.sound) — NOT on `wightman_reconstruction_antiunitary_axiom`,
+   because they take a `WightmanReconstructionAntiunitaryProperty` witness
+   as a hypothesis rather than constructing one. -/
+#check @WightmanReconstructionAntiunitaryProperty
+#check @WightmanReconstructionAntiunitaryProperty.cptOperator
+#check @WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum
+#check @WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap
+#print axioms WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum
+#print axioms WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm
+#print axioms WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap
+#print axioms WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse
+
 -- Verify compatibility with WightmanTheory
 example {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -1195,5 +1402,16 @@ assert_no_sorry cpt_implies_equal_masses
 assert_no_sorry cpt_theorem
 assert_no_sorry cpt_theorem_unconditional
 assert_no_sorry cpt_implies_equal_masses_unconditional
+-- Session 346 Stream D iter 6: Path β consequences of the new
+--   `WightmanReconstructionAntiunitaryProperty` def. None of these
+--   theorems carry sorrys; they extract from the property witness and
+--   apply pure-kernel `CPTOperator` structure.
+assert_no_sorry WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum
+assert_no_sorry WightmanReconstructionAntiunitaryProperty.cptOperator_domain
+assert_no_sorry WightmanReconstructionAntiunitaryProperty.cptOperator_intertwine
+assert_no_sorry WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm
+assert_no_sorry WightmanReconstructionAntiunitaryProperty.cptOperator_bijective
+assert_no_sorry WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse
+assert_no_sorry WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap
 end PhysProof
 -- ============================================================
