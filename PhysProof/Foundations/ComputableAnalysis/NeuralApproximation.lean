@@ -2214,6 +2214,46 @@ lemma uniformPLApprox_one_scaled_pos_neg (M : ℝ) (hM : 0 < M) (x : ℝ) :
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
   ring
 
+/-- **Sanity bridge: `M² · uniformPLApprox 2 (|x|/M)` as 8-unit pos-neg form**
+    (session 357).
+
+    Specializes `plReluSum_scaled_eq_pos_neg_form` to the `K = 2` case
+    (`slope0 = 1/4`, three offset terms with `jump = 1/2` and thresholds
+    `1/4, 2/4, 3/4`). This is exactly the 8-hidden-unit MLP that
+    `relu_squaring_of_yarotsky_k3` constructs by hand. Confirms the math
+    identity scales to multi-term lists with the list induction firing
+    three times. -/
+lemma uniformPLApprox_two_scaled_pos_neg (M : ℝ) (hM : 0 < M) (x : ℝ) :
+    M^2 * Yarotsky.uniformPLApprox 2 (|x| / M)
+    = M / 4 * (relu x + relu (-x))
+      + M / 2 * (relu (x - M / 4) + relu (-x - M / 4))
+      + M / 2 * (relu (x - 2 * M / 4) + relu (-x - 2 * M / 4))
+      + M / 2 * (relu (x - 3 * M / 4) + relu (-x - 3 * M / 4)) := by
+  -- Step 1: rewrite uniformPLApprox 2 as a plReluSum with explicit list.
+  -- Use the 2/4 form (matching post-unfold normalization) for the jumps.
+  have h_pl : Yarotsky.uniformPLApprox 2 (|x| / M)
+            = Yarotsky.plReluSum (1 / 4)
+                [(2 / 4, 1 / 4), (2 / 4, 2 / 4), (2 / 4, 3 / 4)] (|x| / M) := by
+    unfold Yarotsky.uniformPLApprox Yarotsky.plReluSum
+    simp [List.range_succ, List.range_zero, pow_succ,
+          show (2 : ℝ) ^ 2 = 4 from by norm_num]
+    ring
+  rw [h_pl]
+  -- Step 2: apply the math identity.
+  have h_id := plReluSum_scaled_eq_pos_neg_form (1 / 4 : ℝ) M hM
+    [(2 / 4, 1 / 4), (2 / 4, 2 / 4), (2 / 4, 3 / 4)]
+    (by
+      intro p hp
+      simp at hp
+      rcases hp with hp1 | hp2 | hp3
+      · rw [hp1]; norm_num
+      · rw [hp2]; norm_num
+      · rw [hp3]; norm_num) x
+  rw [h_id]
+  -- Step 3: simplify the 3-element list.
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+  ring
+
 /-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 1` case
     (genuine theorem, Stream C iter 5, session 346).**
 
