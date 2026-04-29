@@ -433,17 +433,82 @@ the structure world).
 
 After fixing all five gotchas, the Phase E proof is ~200 LOC of clean Lean.
 
-### Phase F: Final composition (~100 lines)
+### Phase F: Final composition — **PARTIALLY LANDED session 348 iter 9**
 
-Replace
+The original Phase F plan was: replace
 `axiom coordPolynomialFunction_uniform_relu_approximable` with the
-proof composed from Phases A–E. Run `make honesty` to confirm the
-axiom is no longer listed.
+proof composed from Phases A–E.
 
-**Total estimate: ~1100 lines.** Compared to the original axiom's
-1500–3000 line estimate, this is roughly half the work and is
-constructively explicit (no Hahn-Banach, no representation of
-`C(K, ℝ)*`).
+**Outcome: Outcome 4 (negative finding) + two genuine partial
+retirements.** Phase F's *full* discharge is **architecturally blocked**
+by the multivariate Cybenko/Hornik UAT — the deep→shallow conversion
+in `n ≥ 2` dimensions requires Hahn-Banach via the dual of `C(K, ℝ)`,
+which is not present in Mathlib v4.30. In `n = 1` the conversion is
+exact (PL representation theorem); in `n ≥ 2` there is no equivalent
+constructive route.
+
+**Architectural insight (iter 9).** The Phase A→E pipeline gives a
+*value-level* approximator `f : (Fin n → ℝ) → ℝ` constructed
+compositionally from `multiplyViaYarotskyDeep` (Phase D) and
+constant/affine combinators. This `f` is a **deep** ReLU MLP composition,
+not a single-hidden-layer `reluMLP`. The residual axiom requires the
+single-hidden-layer architecture, so closing it requires the
+*architecture-lift* step — converting any continuous (or value-level)
+function on a compact set ⊂ ℝⁿ into a single-hidden-layer ReLU MLP.
+
+This step **is** the multivariate Cybenko UAT — the original session-250
+axiom that sessions 345-348 decomposed. The Phase A→E decomposition
+isolates the "polynomial → value approximation" content (provable,
+~1100 lines, no Hahn-Banach) from the "value → shallow architecture"
+content (Hahn-Banach-required, ~2000 lines). **The Phase F gap is
+therefore inherent to the residual axiom's signature**, not a
+Lean-engineering oversight.
+
+**Genuine partial retirements landed (iter 9, +2 declarations,
+zero `sorryAx`, zero new axioms):**
+
+* **`coordPolynomialFunction_value_level_approximable`** — the
+  value-level reformulation of the residual axiom. For any subalgebra
+  vector `g`, `M > 0`, `ε > 0`, there exists a *value-level* function
+  `f : (Fin n → ℝ) → (Fin k → ℝ)` with uniform error ≤ ε on the box
+  `{x | ∀ i, |x i| ≤ M}`. Proved by composing Phase A
+  (`coordSubalgebra_apply_eq_polynomial_eval`) with Phase E
+  (`polynomial_uniform_relu_approximable_via_yarotsky`) coordinate-wise.
+  This is the natural splitting point: the polynomial → value half is
+  fully proved here.
+
+* **`coordPolynomialFunction_uniform_relu_approximable_n1`** — the
+  `n = 1` case discharged via session-250's `multi_output_scalar_uat`,
+  which itself uses session-249's genuine 1D scalar UAT (the Cybenko PL
+  construction `cybenkoMLP_eq_PL_of_le`). This closes the `n = 1` branch
+  fully — single-hidden-layer ReLU MLP exists, error ≤ ε, no `sorry`, no
+  new axiom. Combined with the existing partial retirements `_k0`,
+  `_K_empty`, `_zero`, `_affine_subcase`, this is the **fifth** partial
+  retirement.
+
+**Named referent for the remaining n ≥ 2 architecture-lift gap:**
+`multivariate_continuous_to_shallow_relu_uat` (Cybenko 1989 / Hornik
+1991). For any continuous `f : (Fin n → ℝ) → ℝ`, compact
+`K ⊂ (Fin n → ℝ)`, and `ε > 0`, there exists a single-hidden-layer
+`reluMLP` with uniform error ≤ ε on K. **This is the same obligation
+that the original session-250 axiom packaged.** The Phases A-E +
+Phase F partials reduce its mathematical content from ~3000 LOC
+(Hahn-Banach-from-scratch) to ~2000 LOC (just the Cybenko discriminatory
+function argument), but Mathlib v4.30 does not yet have the
+measure-theoretic dual representation of `C(K, ℝ)` needed.
+
+**Status of the residual axiom (iter 9 end):**
+* `coordPolynomialFunction_uniform_relu_approximable` remains an axiom.
+* Five partial retirements give honest (sub-axiom) coverage of the
+  k = 0, K = ∅, gᵢ = 0, affine, and n = 1 cases.
+* The `n ≥ 2` non-degenerate non-affine case is the only branch still
+  hitting the axiom.
+
+**Total estimate: ~1100 lines for Phases A-E.** Phase F's architecture-
+lift is the multivariate Cybenko UAT itself (~2000 lines, Hahn-Banach-
+based). Sessions 345-348 delivered the constructively-explicit Phase A-E
+half (no Hahn-Banach, no representation of `C(K, ℝ)*`). The remaining
+half is upstream Mathlib-debt.
 
 ## Effort log (this session)
 

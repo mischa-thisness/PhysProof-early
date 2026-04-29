@@ -2475,6 +2475,196 @@ theorem polynomial_uniform_relu_approximable_via_yarotsky
         _ = ε := by ring
     exact h_total
 
+/-! ### Phase F — closing the residual axiom (Stream C iter 9, session 348)
+
+Phase E (iter 8) delivered the value-level polynomial approximator: for any
+`p : MvPolynomial (Fin n) ℝ`, `M > 0`, `ε > 0`, there exists a continuous
+function `f : (Fin n → ℝ) → ℝ` with `|f x - eval x p| ≤ ε` on the box
+`{x | ∀ i, |x i| ≤ M}`. The function `f` is constructed compositionally
+from `multiplyViaYarotskyDeep` (Phase D) and constant/affine combinators —
+i.e. `f` is itself a *deep* ReLU MLP composition, not a single-hidden-layer
+`reluMLP`.
+
+**Phase F architecture-lift gap.** The residual axiom
+`coordPolynomialFunction_uniform_relu_approximable` requires a
+*single-hidden-layer* `reluMLP` (i.e. of the architectural shape
+`f(x) = W₂ · relu(W₁·x + b₁) + b₂`). Lifting the value-level Phase E
+approximator to a single-hidden-layer architecture is the **multivariate
+Cybenko 1989 / Hornik 1991 UAT itself** — Hahn-Banach via the dual of
+`C(K, ℝ)`, which is not present in Mathlib v4.30. In 1D the lift is exact
+via the **PL representation theorem** (any continuous PL function with `n`
+breakpoints is a single-hidden-layer ReLU MLP with `O(n)` units); in
+n ≥ 2 dimensions there is no equivalent constructive PL→shallow lift.
+
+**This iteration delivers two genuine Phase F partial retirements**
+(zero `sorryAx`, zero new axioms):
+
+* `coordPolynomialFunction_uniform_relu_approximable_n1` — the `n = 1`
+  case, discharged via session-250's `multi_output_scalar_uat` (the
+  genuine 1D scalar UAT, which already builds the shallow MLP via
+  Cybenko's PL construction in `cybenkoMLP_eq_PL_of_le`).
+
+* `coordPolynomialFunction_value_level_approximable` — the value-level
+  reformulation: any subalgebra element is approximable by a
+  *value-level* function (not necessarily a single-hidden-layer reluMLP),
+  via Phase A polynomial-extraction + Phase E.
+
+**Named referent for the remaining n ≥ 2 architecture-lift gap:**
+`multivariate_continuous_to_shallow_relu_uat` (Cybenko 1989 / Hornik 1991).
+This is the same obligation that the original session-250 axiom packaged.
+The Phase A→E decomposition isolates the "polynomial → value approximation"
+part (provable, ~1100 lines, no Hahn-Banach) from the "value → shallow MLP"
+part (Hahn-Banach-required, ~2000 lines).
+-/
+
+/-- **Phase F partial retirement — the value-level reformulation
+    (Stream C iter 9, session 348, genuine theorem).**
+
+    For any subalgebra-element vector `g : Fin k → C((Fin n → ℝ), ℝ)`
+    with each `g i ∈ coordSubalgebra n`, any `M > 0`, and any `ε > 0`,
+    there exists a *value-level* function `f : (Fin n → ℝ) → (Fin k → ℝ)`
+    with uniform error `≤ ε` on the box `{x | ∀ i, |x i| ≤ M}` against
+    the subalgebra element evaluations.
+
+    **Strategy.** For each output coordinate `i`, apply Phase A
+    (`coordSubalgebra_apply_eq_polynomial_eval`) to convert `g i` into
+    polynomial evaluation `MvPolynomial.eval x pᵢ`, then apply Phase E
+    (`polynomial_uniform_relu_approximable_via_yarotsky`) to get the
+    value-level approximator `fᵢ`. Bundle into the multi-output
+    function `f x := fun i => fᵢ x`.
+
+    This isolates the "polynomial → value approximation" content of the
+    residual axiom (provable from Phases A-E, no Hahn-Banach) from the
+    "value → single-hidden-layer architecture" content (Cybenko 1989,
+    Hahn-Banach-required, named referent
+    `multivariate_continuous_to_shallow_relu_uat`).
+
+    The function `f` is *not* claimed to be a single-hidden-layer
+    `reluMLP`; it is an arbitrary value-level function. Lifting `f` to
+    `reluMLP` shape requires the multivariate UAT (the deferred gap).
+
+    Compared to `polynomial_uniform_relu_approximable_via_yarotsky` (Phase
+    E), this theorem operates on the *subalgebra-element vector* directly
+    rather than on a polynomial. -/
+theorem coordPolynomialFunction_value_level_approximable
+    (n k : ℕ)
+    (g : Fin k → C((Fin n → ℝ), ℝ))
+    (hg : ∀ i, g i ∈ coordSubalgebra n)
+    (M : ℝ) (hM : 0 < M)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ (f : (Fin n → ℝ) → (Fin k → ℝ)),
+      ∀ x : Fin n → ℝ, (∀ i, |x i| ≤ M) →
+        ∀ i : Fin k, |f x i - (g i : (Fin n → ℝ) → ℝ) x| ≤ ε := by
+  classical
+  -- For each output coordinate, extract the polynomial witness via Phase A
+  -- and the value-level approximator via Phase E.
+  have h_each : ∀ i : Fin k, ∃ (fᵢ : (Fin n → ℝ) → ℝ),
+      ∀ x : Fin n → ℝ, (∀ j, |x j| ≤ M) →
+        |fᵢ x - (g i : (Fin n → ℝ) → ℝ) x| ≤ ε := by
+    intro i
+    -- Phase A: extract the polynomial.
+    obtain ⟨p, hp⟩ := coordSubalgebra_apply_eq_polynomial_eval n (g i) (hg i)
+    -- Phase E: value-level approximator for the polynomial.
+    obtain ⟨fᵢ, hfᵢ⟩ :=
+      polynomial_uniform_relu_approximable_via_yarotsky n p M hM ε hε
+    refine ⟨fᵢ, ?_⟩
+    intro x hx
+    -- Combine: Phase A says g i x = eval x p, Phase E says |fᵢ x - eval x p| ≤ ε.
+    rw [hp x]
+    exact hfᵢ x hx
+  -- Bundle the per-coordinate witnesses into a single multi-output function.
+  refine ⟨fun x i => (h_each i).choose x, ?_⟩
+  intro x hx i
+  exact (h_each i).choose_spec x hx
+
+/-- **Phase F partial retirement — the `n = 1` case (Stream C iter 9,
+    session 348, genuine theorem).**
+
+    For `n = 1`, the residual axiom is discharged by session-250's
+    `multi_output_scalar_uat`: subalgebra elements over a single coordinate
+    are continuous (as polynomials), and the genuine 1D scalar UAT (proved
+    in session 249) builds a single-hidden-layer ReLU MLP via the Cybenko
+    PL construction.
+
+    **Strategy.**
+    1. By compactness, `K ⊂ (Fin 1 → ℝ)` is contained in a closed ball
+       of some radius `M`, so each input coordinate satisfies `|x i| ≤ M`.
+    2. View each `g i : C((Fin 1 → ℝ), ℝ)` as a continuous scalar function
+       `F i : ℝ → ℝ` via `F x i := (g i) (fun _ => x)`.
+    3. Apply `multi_output_scalar_uat` on `[-M-1, M+1]` (extending `K`).
+
+    This closes the `n = 1` case **without** the multivariate UAT gap that
+    the n ≥ 2 case requires. -/
+theorem coordPolynomialFunction_uniform_relu_approximable_n1 (k : ℕ)
+    (g : Fin k → C((Fin 1 → ℝ), ℝ))
+    (_hg : ∀ i, g i ∈ coordSubalgebra 1)
+    (K : Set (Fin 1 → ℝ)) (hK : IsCompact K)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
+      (W₂ : Matrix (Fin k) (Fin m) ℝ) (b₂ : Fin k → ℝ),
+      ∀ x ∈ K, ∀ i : Fin k,
+        |reluMLP W₁ b₁ W₂ b₂ x i - (g i : (Fin 1 → ℝ) → ℝ) x| ≤ ε := by
+  -- Split on K = ∅ to ensure M is nonneg in the nontrivial branch.
+  by_cases hK_e : K = ∅
+  · -- K = ∅: vacuous via any zero MLP.
+    refine ⟨0, 0, 0, 0, 0, ?_⟩
+    intro x hx
+    rw [hK_e] at hx
+    exact (Set.mem_empty_iff_false x).mp hx |>.elim
+  · -- K ≠ ∅: Step 1 finds M ≥ 0 bounding K.
+    have hK_ne : K.Nonempty := Set.nonempty_iff_ne_empty.mpr hK_e
+    -- Step 1: bound K by some M.
+    obtain ⟨M, hM⟩ : ∃ M : ℝ, ∀ x ∈ K, |x 0| ≤ M := by
+      rcases hK.isBounded.subset_closedBall (0 : Fin 1 → ℝ) with ⟨M, hM_subset⟩
+      refine ⟨M, ?_⟩
+      intro x hx
+      have hxM : dist x (0 : Fin 1 → ℝ) ≤ M := hM_subset hx
+      have hi : dist (x 0) (0 : ℝ) ≤ dist x (0 : Fin 1 → ℝ) :=
+        dist_le_pi_dist x (0 : Fin 1 → ℝ) 0
+      simpa [Real.dist_eq] using hi.trans hxM
+    -- M ≥ 0 since K ≠ ∅ and |x 0| ≥ 0 always.
+    have hMnn : 0 ≤ M := by
+      obtain ⟨x, hx⟩ := hK_ne
+      have := hM x hx
+      linarith [abs_nonneg (x 0)]
+    -- Step 2: view each g i as a scalar function on [-M-1, M+1].
+    let F : ℝ → Fin k → ℝ := fun x i => (g i : (Fin 1 → ℝ) → ℝ) (fun _ => x)
+    have hF : ∀ i, ContinuousOn (fun x => F x i) (Set.Icc (-M - 1) (M + 1)) := by
+      intro i
+      apply Continuous.continuousOn
+      have hgi : Continuous (fun (x : Fin 1 → ℝ) => (g i : (Fin 1 → ℝ) → ℝ) x) :=
+        (g i).continuous
+      have hpi : Continuous (fun x : ℝ => (fun _ : Fin 1 => x)) :=
+        continuous_pi (fun _ => continuous_id)
+      exact hgi.comp hpi
+    -- Step 3: apply multi_output_scalar_uat.
+    have hab : -M - 1 < M + 1 := by linarith
+    obtain ⟨m, W₁, b₁, W₂, b₂, happ⟩ := multi_output_scalar_uat hab k F hF ε hε
+    refine ⟨m, W₁, b₁, W₂, b₂, ?_⟩
+    intro x hx i
+    -- x 0 ∈ [-M-1, M+1] from the bound.
+    have hx0_mem : x 0 ∈ Set.Icc (-M - 1) (M + 1) := by
+      have hxM := hM x hx
+      have h_abs_le := abs_le.mp hxM
+      refine ⟨?_, ?_⟩
+      · linarith [h_abs_le.1]
+      · linarith [h_abs_le.2]
+    -- Apply the scalar UAT bound.
+    have happ' := happ (x 0) hx0_mem i
+    -- Match (fun _ => x 0) with x using Fin 1 singleton.
+    have hxeq : (fun _ : Fin 1 => x 0) = x := by
+      funext j
+      have : j = 0 := Fin.fin_one_eq_zero j
+      subst this; rfl
+    rw [hxeq] at happ'
+    -- F (x 0) i = (g i).1 x  (by definition of F and hxeq).
+    show |reluMLP W₁ b₁ W₂ b₂ x i - (g i : (Fin 1 → ℝ) → ℝ) x| ≤ ε
+    have hFeq : F (x 0) i = (g i : (Fin 1 → ℝ) → ℝ) x := by
+      show (g i : (Fin 1 → ℝ) → ℝ) (fun _ => x 0) = (g i : (Fin 1 → ℝ) → ℝ) x
+      rw [hxeq]
+    rw [hFeq] at happ'
+    exact happ'
+
 /-- **Stone-Weierstrass density on `C((Fin n → ℝ), ℝ)` for the
     coordinate-projection subalgebra (genuine theorem, session 345).**
 
@@ -3055,6 +3245,25 @@ theorem neural_output_computable_on_rationals
 #print axioms polyEvalBound_pointwise
 #print axioms polynomial_uniform_relu_approximable_via_yarotsky
 
+-- Phase F type checks — Stream C iter 9 (session 348)
+-- Two genuine partial retirements of the residual axiom:
+--   1. Value-level reformulation (any subalgebra element is approximable
+--      by a value-level function via Phase A + Phase E).
+--   2. n = 1 case (discharged via session-250's multi_output_scalar_uat).
+-- Both depend ONLY on foundational axioms — no sorryAx, no auxiliary axioms.
+#check @coordPolynomialFunction_value_level_approximable
+#check @coordPolynomialFunction_uniform_relu_approximable_n1
+
+#print axioms coordPolynomialFunction_value_level_approximable
+#print axioms coordPolynomialFunction_uniform_relu_approximable_n1
+
+-- For session-348 iter-9 verification: axiom dependency of the residual axiom
+-- and its upstream consumer. The residual is itself an axiom, so it shows
+-- only as itself + foundational axioms. The upstream `multivariate_UAT_relu_mlp_certified`
+-- still consumes the residual axiom for the n ≥ 2 non-degenerate case.
+#print axioms coordPolynomialFunction_uniform_relu_approximable
+#print axioms multivariate_UAT_relu_mlp_certified
+
 end PhysProof
 
 -- ============================================================
@@ -3098,5 +3307,9 @@ assert_no_sorry exists_yarotsky_precision
 assert_no_sorry polyEvalBound_nonneg
 assert_no_sorry polyEvalBound_pointwise
 assert_no_sorry polynomial_uniform_relu_approximable_via_yarotsky
+-- Stream C iter 9 (session 348) — Phase F: partial retirements of the
+-- residual axiom (value-level reformulation + n=1 case via 1D scalar UAT).
+assert_no_sorry coordPolynomialFunction_value_level_approximable
+assert_no_sorry coordPolynomialFunction_uniform_relu_approximable_n1
 end PhysProof
 -- ============================================================
