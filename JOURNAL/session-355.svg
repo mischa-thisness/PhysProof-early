@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, Menlo, monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1320"/>
+      <stop offset="1" stop-color="#070b14"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <text x="20" y="26" font-size="12" fill="#9ab1d6" letter-spacing="0.6">
+    PhysProof · session 355 iter 8 · uniformPLApprox 1 = y/2 + relu(y − 1/2) — the k=1 bridge to _k2's g_2
+  </text>
+  <text x="20" y="44" font-size="10" fill="#7388ad">
+    each rung verifies the parameterization at one more k · two confirmed (k=0 and k=1) · _k2/_k3 await the encoding theorem
+  </text>
+
+  <!-- Ladder of bridges: k=0 ↔ _k1, k=1 ↔ _k2, k=2 ↔ _k3, k=N ↔ _k(N+1) -->
+  <g transform="translate(60, 90)">
+    <text x="0" y="0" font-size="11" fill="#e8eef9">general → partial bridge:</text>
+
+    <!-- k=0 → _k1 -->
+    <g transform="translate(0, 30)">
+      <rect x="0" y="0" width="180" height="36" fill="#1a2540" rx="4" stroke="#56e07a" stroke-width="0.8"/>
+      <text x="90" y="14" font-size="10" fill="#9bc2ff" text-anchor="middle">uniformPLApprox 0 y</text>
+      <text x="90" y="28" font-size="10" fill="#7fdb98" text-anchor="middle">= y       ✓ (s354 iter 7)</text>
+
+      <text x="200" y="22" font-size="14" fill="#5b8def">⟷</text>
+
+      <rect x="220" y="0" width="180" height="36" fill="#1a2540" rx="4" stroke="#56e07a" stroke-width="0.8"/>
+      <text x="310" y="14" font-size="10" fill="#9bc2ff" text-anchor="middle">_k1 (s346): M · |x|</text>
+      <text x="310" y="28" font-size="10" fill="#7fdb98" text-anchor="middle">= M² · g_1(|x|/M)</text>
+    </g>
+
+    <!-- k=1 → _k2 -->
+    <g transform="translate(0, 80)">
+      <rect x="0" y="0" width="180" height="36" fill="#1a2540" rx="4" stroke="#56e07a" stroke-width="1.5"/>
+      <text x="90" y="14" font-size="10" fill="#9bc2ff" text-anchor="middle">uniformPLApprox 1 y</text>
+      <text x="90" y="28" font-size="10" fill="#56e07a" text-anchor="middle">= y/2 + relu(y − 1/2)  ✓ NEW</text>
+
+      <text x="200" y="22" font-size="14" fill="#5b8def">⟷</text>
+
+      <rect x="220" y="0" width="180" height="36" fill="#1a2540" rx="4" stroke="#56e07a" stroke-width="0.8"/>
+      <text x="310" y="14" font-size="10" fill="#9bc2ff" text-anchor="middle">_k2 (s347): M/2|x| + M·relu</text>
+      <text x="310" y="28" font-size="10" fill="#7fdb98" text-anchor="middle">= M² · g_2(|x|/M)</text>
+    </g>
+
+    <!-- k=2 → _k3 (pending) -->
+    <g transform="translate(0, 130)" opacity="0.5">
+      <rect x="0" y="0" width="180" height="36" fill="#1a2540" rx="4" stroke="#7388ad" stroke-dasharray="4 2" stroke-width="0.8"/>
+      <text x="90" y="14" font-size="10" fill="#9ab1d6" text-anchor="middle">uniformPLApprox 2 y</text>
+      <text x="90" y="28" font-size="10" fill="#9ab1d6" text-anchor="middle">= y/4 + (1/2)·3 relus</text>
+
+      <text x="200" y="22" font-size="14" fill="#7388ad">⟷</text>
+
+      <rect x="220" y="0" width="180" height="36" fill="#1a2540" rx="4" stroke="#7388ad" stroke-dasharray="4 2" stroke-width="0.8"/>
+      <text x="310" y="14" font-size="10" fill="#9ab1d6" text-anchor="middle">_k3 (s348 iter 1): M/4|x| + ...</text>
+      <text x="310" y="28" font-size="10" fill="#9ab1d6" text-anchor="middle">= M² · g_3(|x|/M)</text>
+    </g>
+
+    <!-- General k → encoding theorem (the goal) -->
+    <g transform="translate(0, 180)" opacity="0.4">
+      <rect x="0" y="0" width="180" height="36" fill="#1a2540" rx="4" stroke="#f0a05c" stroke-dasharray="2 2" stroke-width="0.8"/>
+      <text x="90" y="14" font-size="10" fill="#f5b67c" text-anchor="middle">uniformPLApprox k y</text>
+      <text x="90" y="28" font-size="9" fill="#f5b67c" text-anchor="middle">= general parameterized form</text>
+
+      <text x="200" y="22" font-size="14" fill="#f0a05c">⟷</text>
+
+      <rect x="220" y="0" width="180" height="36" fill="#1a2540" rx="4" stroke="#f0a05c" stroke-dasharray="2 2" stroke-width="0.8"/>
+      <text x="310" y="14" font-size="10" fill="#f5b67c" text-anchor="middle">2-layer ReLU MLP</text>
+      <text x="310" y="28" font-size="9" fill="#f5b67c" text-anchor="middle">2^k hidden units (encoding thm)</text>
+    </g>
+  </g>
+
+  <!-- Right column: status -->
+  <g transform="translate(440, 100)">
+    <text x="0" y="0" font-size="11" fill="#e8eef9">arc status:</text>
+    <text x="0" y="20" font-size="9" fill="#56e07a">✓ scaffolding (s354)</text>
+    <text x="0" y="34" font-size="9" fill="#56e07a">✓ k=0 bridge (s354)</text>
+    <text x="0" y="48" font-size="9" fill="#56e07a">✓ k=1 bridge (s355, this iter)</text>
+    <text x="0" y="62" font-size="9" fill="#9ab1d6">○ k=2 bridge (next)</text>
+    <text x="0" y="76" font-size="9" fill="#9ab1d6">○ encoding theorem (goal)</text>
+    <text x="0" y="90" font-size="9" fill="#9ab1d6">○ error bound (goal)</text>
+    <text x="0" y="110" font-size="9" fill="#7388ad">→ closes relu_squaring_of_yarotsky</text>
+    <text x="0" y="124" font-size="9" fill="#7388ad">  in one stroke once both land</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="20" y="278" font-size="9" fill="#5e6f8d" letter-spacing="0.4">
+    iter 8 · 1 commit · 11 LOC · the smallest iteration of the session · each rung is cheap, the encoding theorem will pay it back
+  </text>
+</svg>
