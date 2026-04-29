@@ -2054,8 +2054,68 @@ whether the ambient Hilbert space `H` is a subsingleton.
   Borel functional calculus / spectral theorem content (Stone 1932).
 -/
 
-/-- **Mathlib-debt axiom (session 250):** Stone's theorem bijection in the
-    nontrivial case.
+/-- **Structural property: Stone's theorem bijection in the nontrivial
+    case** (session 346 iter 12, mirroring CPTTheorem.lean's iter-6
+    treatment of `WightmanReconstructionAntiunitaryProperty` and
+    Reconstruction.lean's iter-11 treatment of
+    `OSReconstructionWithMassGapProperty`).
+
+    Given a complete complex Hilbert space `H` that is **not** a
+    subsingleton, the property asserts the existence of a natural
+    bijection `Φ` between self-adjoint unbounded operators on `H` and
+    strongly continuous one-parameter unitary groups on `H`, satisfying
+    two operational properties:
+
+    * **Reverse-direction self-adjointness.** For every strongly
+      continuous unitary group `G`, the operator `(Φ.symm G).val` is
+      self-adjoint. (This is the easy direction; PhysProof proves it
+      sorry-free in `stones_theorem_reverse`.)
+    * **Forward-direction generator agreement.** For every self-adjoint
+      operator `A`, the generator of the unitary group `Φ A` agrees
+      with `A` itself. (This is the hard direction, encoding the
+      forward content of Stone's theorem; provable from a Borel
+      functional calculus for unbounded self-adjoint operators.)
+
+    **Why a named def.** Pre-iter-12 the axiom's conclusion was a bare
+    existential
+    `∃ Φ, (∀ G, (Φ.symm G).val.IsSelfAdjoint) ∧ (∀ A, (Φ A).generator = A.val)`.
+    The iter-12 upgrade names this conclusion as
+    `StonesBijectionNontrivialProperty`, mirroring iter-6/iter-7/iter-11
+    structural-typing patterns in CPTTheorem.lean and Reconstruction.lean.
+    Logically equivalent to the previous existential — but structurally
+    typed via the named def. Path β projection theorems (extract `Φ`,
+    extract the reverse-direction self-adjointness, extract the
+    forward-direction generator agreement, plus several derived
+    consequences such as norm preservation and bijectivity of `Φ`)
+    become a stable surface for downstream consumers and survive any
+    eventual axiom retirement.
+
+    **References.** Stone, *Ann. Math.* 33 (1932), 643-648; Reed &
+    Simon Vol. I, Theorem VIII.8; Schmüdgen, *Unbounded Self-adjoint
+    Operators on Hilbert Space* (Springer 2012), Theorem 6.1. -/
+def StonesBijectionNontrivialProperty
+    (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (_hH : ¬ Subsingleton H) : Prop :=
+  ∃ (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
+         StronglyContUnitaryGroup H),
+    (∀ (G : StronglyContUnitaryGroup H),
+      (Φ.symm G).val.IsSelfAdjoint) ∧
+    (∀ (A : { A : UnboundedOperator H // A.IsSelfAdjoint }),
+      (Φ A).generator = A.val)
+
+/-- **Mathlib-debt axiom (session 250; iter-12 restated 2026-04-28):**
+    Stone's theorem bijection in the nontrivial case.
+
+    **Statement (post-iter-12).**
+    `¬ Subsingleton H → StonesBijectionNontrivialProperty H _hH`. The
+    conclusion is the named property `StonesBijectionNontrivialProperty`,
+    which unfolds to the same bare existential as the iter-1 form. The
+    iter-12 restatement is logically equivalent but typed via the named
+    `def` for structural consistency with the iter-6 treatment of
+    `WightmanReconstructionAntiunitaryProperty` (CPTTheorem.lean) and
+    the iter-11 treatment of `OSReconstructionWithMassGapProperty`
+    (Reconstruction.lean). The axiom's content — the Borel functional
+    calculus / Stone forward direction Mathlib gap — is unchanged.
 
     Classical result of M.H. Stone, *Ann. Math.* 33 (1932) 643-648.
     Cf. Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I
@@ -2093,6 +2153,18 @@ whether the ambient Hilbert space `H` is a subsingleton.
     *spectral-theoretic content* of the theorem, not the structural
     triviality of the `H = {0}` case.
 
+    **Why iter-12 cannot retire this axiom the way iter-5 retired
+    `jost_point_total_reflection_axiom`.** Iter-5 retired C because
+    the topological half of C's content (`negI_in_identityComponent`)
+    was provable from existing sorry-free infrastructure. Stone's
+    forward direction has *no* parallel sorry-free witness — it IS the
+    Mathlib gap (Borel functional calculus for unbounded self-adjoint
+    operators). So this iter-12 upgrade does *not* retire the axiom;
+    it makes the axiom's conclusion structurally typed as a named
+    property (mirroring iter-6/iter-11) and enables Path β consequences
+    (bijection projection, generator agreement, norm preservation,
+    etc.) to be stated uniformly against the property.
+
     **Session 336 decomposition attempt (POSTMORTEM):** an attempt was
     made to replace this single axiom with a composition of
     `spectral_theorem` (existing) + smaller axioms for (a) Stone-quotient
@@ -2122,12 +2194,7 @@ whether the ambient Hilbert space `H` is a subsingleton.
 axiom stones_theorem_bijection_nontrivial_axiom
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] (_hH : ¬ Subsingleton H) :
-    ∃ (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
-           StronglyContUnitaryGroup H),
-      (∀ (G : StronglyContUnitaryGroup H),
-        (Φ.symm G).val.IsSelfAdjoint) ∧
-      (∀ (A : { A : UnboundedOperator H // A.IsSelfAdjoint }),
-        (Φ A).generator = A.val)
+    StonesBijectionNontrivialProperty H _hH
 
 /-! ### Session 336 decomposition attempt — POSTMORTEM
 
@@ -2179,6 +2246,163 @@ Estimated LOC for full retirement once Mathlib catches up:
   injectivity from generator-uniqueness and surjectivity from forward
   existence).
 -/
+
+/-! ### Path β — sub-statements provable from any
+`StonesBijectionNontrivialProperty` witness
+
+The iter-12 upgrade of `StonesBijectionNontrivialProperty` enables several
+pure-kernel theorems on the data extracted from the property. These are not
+proved against the Mathlib-debt axiom directly; they are proved against any
+`StonesBijectionNontrivialProperty H _hH` witness via existential projection,
+then specialized to the axiom-form output via projection. None of these
+introduce new axioms.
+
+These mirror the iter-6 / iter-11 Path β blocks for the Wightman
+reconstruction and OS reconstruction properties: a stable property surface
+that survives any eventual axiom retirement (when Mathlib eventually lands
+the unbounded Borel functional calculus, the projections remain valid
+without modification).
+-/
+
+/-- **Path β: extract the Stone-bijection equivalence** from a
+    `StonesBijectionNontrivialProperty` witness. Pure structural
+    projection. -/
+noncomputable def StonesBijectionNontrivialProperty.equiv
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {hH : ¬ Subsingleton H}
+    (h : StonesBijectionNontrivialProperty H hH) :
+    { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
+      StronglyContUnitaryGroup H :=
+  h.choose
+
+/-- **Path β: reverse-direction self-adjointness** of the extracted
+    bijection. For every strongly continuous unitary group `G`, the
+    operator `(equiv.symm G).val` is self-adjoint. -/
+theorem StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {hH : ¬ Subsingleton H}
+    (h : StonesBijectionNontrivialProperty H hH)
+    (G : StronglyContUnitaryGroup H) :
+    (h.equiv.symm G).val.IsSelfAdjoint :=
+  h.choose_spec.1 G
+
+/-- **Path β: forward-direction generator agreement** of the extracted
+    bijection. For every self-adjoint operator `A`, the generator of the
+    unitary group `equiv A` is `A.val` itself. -/
+theorem StonesBijectionNontrivialProperty.equiv_generator
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {hH : ¬ Subsingleton H}
+    (h : StonesBijectionNontrivialProperty H hH)
+    (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) :
+    (h.equiv A).generator = A.val :=
+  h.choose_spec.2 A
+
+/-- **Path β: the Stone bijection is bijective** as a function on the
+    self-adjoint subtype. Pure structural consequence of the
+    `Equiv` projection — `Equiv.bijective` ships in Mathlib. No
+    additional axioms. -/
+theorem StonesBijectionNontrivialProperty.equiv_bijective
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {hH : ¬ Subsingleton H}
+    (h : StonesBijectionNontrivialProperty H hH) :
+    Function.Bijective h.equiv :=
+  h.equiv.bijective
+
+/-- **Path β: the Stone bijection is injective.** Pure structural
+    consequence of `Equiv.injective`. No additional axioms. -/
+theorem StonesBijectionNontrivialProperty.equiv_injective
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {hH : ¬ Subsingleton H}
+    (h : StonesBijectionNontrivialProperty H hH) :
+    Function.Injective h.equiv :=
+  h.equiv.injective
+
+/-- **Path β: the Stone bijection is surjective.** Pure structural
+    consequence of `Equiv.surjective`. No additional axioms. -/
+theorem StonesBijectionNontrivialProperty.equiv_surjective
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {hH : ¬ Subsingleton H}
+    (h : StonesBijectionNontrivialProperty H hH) :
+    Function.Surjective h.equiv :=
+  h.equiv.surjective
+
+/-- **Path β: round-trip from group via generator.** Combines the
+    bijection's surjectivity with the forward generator agreement: every
+    strongly continuous unitary group `G` arises as `equiv A` for some
+    self-adjoint `A`, and that `A` agrees with the generator of `G` at
+    the value level via `A.val = (equiv.symm G).val.generator` projected
+    through the equivalence. The cleanest statement is that
+    `(equiv (equiv.symm G)).generator = (equiv.symm G).val`. -/
+theorem StonesBijectionNontrivialProperty.equiv_symm_generator_round_trip
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {hH : ¬ Subsingleton H}
+    (h : StonesBijectionNontrivialProperty H hH)
+    (G : StronglyContUnitaryGroup H) :
+    (h.equiv (h.equiv.symm G)).generator = (h.equiv.symm G).val :=
+  h.equiv_generator (h.equiv.symm G)
+
+/-- **Path β: the Stone-bijection image of any self-adjoint operator
+    has unitary `U(0) = 1`.** Pure structural consequence of the
+    `StronglyContUnitaryGroup.map_zero` field. No additional axioms.
+    Confirms the trivial-time identity for every group in the image. -/
+theorem StonesBijectionNontrivialProperty.equiv_apply_map_zero
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {hH : ¬ Subsingleton H}
+    (h : StonesBijectionNontrivialProperty H hH)
+    (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) :
+    (h.equiv A).U 0 = UnitaryOp.one :=
+  (h.equiv A).map_zero
+
+/-- **Path β: the Stone-bijection image preserves vector norms at every
+    time `t`.** For the unitary group `U_t = (equiv A).U t` produced by
+    Stone's bijection from a self-adjoint operator `A`, the operator
+    `U_t` preserves Hilbert-space norms: `‖U_t x‖ = ‖x‖`. Pure
+    structural consequence of unitarity (`UnitaryOp.norm_apply`). -/
+theorem StonesBijectionNontrivialProperty.equiv_apply_norm_preserving
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {hH : ¬ Subsingleton H}
+    (h : StonesBijectionNontrivialProperty H hH)
+    (A : { A : UnboundedOperator H // A.IsSelfAdjoint })
+    (t : ℝ) (x : H) :
+    ‖((h.equiv A).U t).toClm x‖ = ‖x‖ :=
+  ((h.equiv A).U t).norm_apply x
+
+/-- **Path β: the Stone-bijection image is injective at every time
+    `t`.** Pure structural consequence of unitarity
+    (`UnitaryOp.injective`). -/
+theorem StonesBijectionNontrivialProperty.equiv_apply_injective
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {hH : ¬ Subsingleton H}
+    (h : StonesBijectionNontrivialProperty H hH)
+    (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (t : ℝ) :
+    Function.Injective ((h.equiv A).U t).toClm :=
+  ((h.equiv A).U t).injective
+
+/-- **Path β: the Stone-bijection image is a strongly continuous
+    one-parameter unitary group.** Specifically, the map
+    `t ↦ ((equiv A).U t).toClm x` is continuous in `t`. Pure
+    structural consequence of `StronglyContUnitaryGroup.strong_continuity`.
+    -/
+theorem StonesBijectionNontrivialProperty.equiv_apply_strong_continuity
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {hH : ¬ Subsingleton H}
+    (h : StonesBijectionNontrivialProperty H hH)
+    (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (x : H) :
+    Continuous (fun t : ℝ => ((h.equiv A).U t).toClm x) :=
+  (h.equiv A).strong_continuity x
+
+/-- **Path β: the Stone-bijection image satisfies the homomorphism
+    property** (group law) at every pair of times: `U(s+t) = U(s) ∘ U(t)`
+    as continuous linear maps. Pure structural consequence of the
+    `StronglyContUnitaryGroup.map_add` field. -/
+theorem StonesBijectionNontrivialProperty.equiv_apply_map_add
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {hH : ¬ Subsingleton H}
+    (h : StonesBijectionNontrivialProperty H hH)
+    (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (s t : ℝ) :
+    ((h.equiv A).U (s + t)).toClm =
+      (((h.equiv A).U s).toClm).comp ((h.equiv A).U t).toClm :=
+  (h.equiv A).map_add s t
 
 /-- **Helper (Subsingleton H):** the zero operator with full domain. -/
 private def zeroUnboundedOperator_ofSubsingleton [Subsingleton H] :
@@ -2385,6 +2609,15 @@ theorem stones_theorem_unconditional :
 
 #print axioms stones_theorem
 #print axioms stones_theorem_unconditional
+
+-- Iter-12 path-β axiom hygiene: confirm the structural-typing additions
+-- introduce no new axioms beyond the kernel set + the existing
+-- stones_theorem_bijection_nontrivial_axiom (when transitively required).
+#print axioms StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint
+#print axioms StonesBijectionNontrivialProperty.equiv_generator
+#print axioms StonesBijectionNontrivialProperty.equiv_bijective
+#print axioms StonesBijectionNontrivialProperty.equiv_apply_norm_preserving
+#print axioms StonesBijectionNontrivialProperty.equiv_apply_strong_continuity
 
 end PhysProof
 

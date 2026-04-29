@@ -898,6 +898,403 @@ theorem hermitian_middle_eigenvalues_sum_continuous {n : ℕ} (_hn : 2 ≤ n) :
   have h_smallest := hermitian_smallest_eigenvalue_continuous (by omega : 1 ≤ n)
   exact (h_trace.sub h_largest).sub h_smallest
 
+/-! ## Newton-Girard / Vieta extension to n = 4 (session 346 iter 12)
+
+For `n = 4` Hermitian matrices, the s346 iter-11 trace-decomposition is
+not enough on its own — `λ₁ + λ₂ = trace − λ₀ − λ₃` is continuous, but
+this single sum does not separate the two middle eigenvalues. To recover
+each individually we add a SECOND continuous symmetric invariant: the
+elementary symmetric polynomial `e₂ = ∑_{i<j} λᵢλⱼ`.
+
+By Newton-Girard,
+  `e₂(λ) = (e₁(λ)² − p₂(λ))/2 = (trace² − trace(A²))/2`
+where `p₂ = ∑ λᵢ² = trace(A²)` for Hermitian `A` (proof via
+spectral_theorem). Both `trace` and `trace(A²)` are continuous in matrix
+entries by `Continuous.matrix_trace` and `Continuous.matrix_mul`, so
+`e₂ ∘ eigenvalues₀` is continuous on the Hermitian subtype.
+
+With `e₂` in hand, the Vieta identity for n = 4 gives
+  `λ₁ · λ₂ = e₂ − (λ₀ + λ₃) · (λ₁ + λ₂) − λ₀ · λ₃`
+where `λ₁ + λ₂ = trace − λ₀ − λ₃`. Both `λ₁ + λ₂` (sum) and `λ₁ · λ₂`
+(product) are then continuous functions of matrix entries.
+
+Since `λ₁ ≥ λ₂` are the two real roots of `x² − sx + p = 0` (with
+`s = λ₁ + λ₂`, `p = λ₁ · λ₂`), and the discriminant
+`Δ = s² − 4p = (λ₁ − λ₂)² ≥ 0` is also continuous, the quadratic formula
+gives
+  `λ₁ = (s + √Δ) / 2`,    `λ₂ = (s − √Δ) / 2`,
+both continuous on the Hermitian subtype via `Real.continuous_sqrt`.
+
+This closes the mid-index slices `k ∈ {1, 2}` of
+`hermitian_eigenvalues₀_continuous` for `n = 4`, matching the s346 iter-11
+result for `n = 3, k = 1`.
+-/
+
+/-- Spectral identity: for a Hermitian real matrix `A`, the trace of `A · A`
+    equals the sum of squares of its `eigenvalues₀`.
+
+    Proof: pulls back `(A * A).trace = ∑ ((A * A).eigenvalues i)` (Mathlib's
+    `trace_eq_sum_eigenvalues` for the Hermitian `A * A`) via the spectral
+    decomposition `A * A = U · diag (λ²) · star U` derived from
+    Mathlib's `spectral_theorem` and `diagonal_mul_diagonal`. The
+    Fin (Fintype.card (Fin n)) re-indexing follows the same pattern as
+    `trace_eq_sum_eigenvalues₀` from session 346 iter 11. -/
+lemma trace_sq_eq_sum_sq_eigenvalues₀ {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsHermitian) :
+    (A * A).trace = ∑ i : Fin (Fintype.card (Fin n)),
+      (hA.eigenvalues₀ i) ^ 2 := by
+  classical
+  -- We prove the Fin-n form `(A * A).trace = ∑ i, (hA.eigenvalues i)^2`,
+  -- then bridge to Fin (Fintype.card (Fin n)) via the same equiv used in
+  -- `trace_eq_sum_eigenvalues₀`.
+  -- Use `open Unitary` namespace pattern from `Matrix/PosDef.lean:54`.
+  have h_trace_eq :
+      (A * A).trace = ∑ i, (hA.eigenvalues i) ^ 2 := by
+    -- Rewrite A via spectral_theorem and apply conjStarAlgAut.
+    -- A = U * diag (RCLike.ofReal ∘ λ) * star U.
+    conv_lhs => rw [show A = _ from hA.spectral_theorem]
+    rw [Unitary.conjStarAlgAut_apply]
+    -- Goal: trace ((U * diag(λ) * starU) * (U * diag(λ) * starU)) =
+    --       ∑ (hA.eigenvalues i)^2
+    -- Set up the U / D / V abbreviations.
+    set U : Matrix (Fin n) (Fin n) ℝ :=
+      ((Matrix.IsHermitian.eigenvectorUnitary hA) : Matrix (Fin n) (Fin n) ℝ)
+      with hU_def
+    set D : Matrix (Fin n) (Fin n) ℝ :=
+      Matrix.diagonal (RCLike.ofReal ∘ hA.eigenvalues) with hD_def
+    set V : Matrix (Fin n) (Fin n) ℝ :=
+      ((star (Matrix.IsHermitian.eigenvectorUnitary hA)) :
+        Matrix (Fin n) (Fin n) ℝ) with hV_def
+    -- Use noncommutative associativity to reshape:
+    -- (U·D·V)·(U·D·V) = U·D·(V·U)·D·V.
+    have h_assoc : (U * D * V) * (U * D * V) = U * D * (V * U) * D * V := by
+      simp [Matrix.mul_assoc]
+    rw [h_assoc]
+    -- Now reduce V * U = star U * U = 1.
+    have h_star_mul_self : V * U = 1 := by
+      simpa [hU_def, hV_def]
+        using (Unitary.coe_star_mul_self (Matrix.IsHermitian.eigenvectorUnitary hA))
+    rw [h_star_mul_self, Matrix.mul_one]
+    -- Goal: trace (U * D * D * V) = ∑ ...
+    -- Reduce trace (U * D * D * V) directly by manipulating the whole expression.
+    -- Step: trace (U * D * D * V) = trace (D * D * V * U) [trace_mul_cycle]
+    --     = trace (D * D * (V * U)) [associativity]
+    --     = trace (D * D * 1) [h_star_mul_self]
+    --     = trace (D * D)
+    --     = trace (diagonal (λ * λ)) [diagonal_mul_diagonal]
+    --     = ∑ λᵢ² [trace_diagonal].
+    -- Use a `calc`-like reduction via `show` + `simp` for cleanliness.
+    have h_lhs_reduce : (U * D * D * V).trace =
+        (D * D).trace := by
+      calc (U * D * D * V).trace
+          = ((U * D * D) * V).trace := by rfl
+        _ = (V * (U * D * D)).trace := by rw [Matrix.trace_mul_comm]
+        _ = ((V * U) * D * D).trace := by rw [show V * (U * D * D) = (V * U) * D * D from by
+                                                simp [Matrix.mul_assoc]]
+        _ = (1 * D * D).trace := by rw [h_star_mul_self]
+        _ = (D * D).trace := by rw [Matrix.one_mul]
+    rw [h_lhs_reduce, hD_def, Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal]
+    -- Goal: ∑ i, (RCLike.ofReal ∘ hA.eigenvalues) i * (RCLike.ofReal ∘ hA.eigenvalues) i =
+    --       ∑ i, (hA.eigenvalues i) ^ 2
+    apply Finset.sum_congr rfl
+    intro i _
+    -- (RCLike.ofReal ∘ hA.eigenvalues) i = hA.eigenvalues i for 𝕜 = ℝ.
+    show (RCLike.ofReal ∘ hA.eigenvalues) i * (RCLike.ofReal ∘ hA.eigenvalues) i =
+         (hA.eigenvalues i) ^ 2
+    show (hA.eigenvalues i : ℝ) * (hA.eigenvalues i : ℝ) = (hA.eigenvalues i) ^ 2
+    ring
+  -- Step 2. Bridge from `eigenvalues` (over Fin n) to `eigenvalues₀`
+  -- (over Fin (Fintype.card (Fin n))) via the canonical bijection.
+  rw [h_trace_eq]
+  set e : Fin n ≃ Fin (Fintype.card (Fin n)) :=
+    (Fintype.equivOfCardEq (Fintype.card_fin _)).symm with he_def
+  symm
+  refine (Fintype.sum_equiv e _ _ ?_).symm
+  intro i
+  -- Goal: (hA.eigenvalues₀ (e i)) ^ 2 = (hA.eigenvalues i) ^ 2
+  show (hA.eigenvalues₀ ((Fintype.equivOfCardEq (Fintype.card_fin _)).symm i)) ^ 2 =
+       (hA.eigenvalues i) ^ 2
+  rfl
+
+/-- Trace-of-square continuity on the Hermitian subtype.
+
+    Auxiliary: `(p : { H // H.IsHermitian }) ↦ trace (p.1 * p.1)` is
+    continuous. Pulled back through subtype projection from
+    `Continuous.matrix_mul` and `Continuous.matrix_trace`. -/
+private lemma continuous_trace_sq_hermitian_subtype (n : ℕ) :
+    Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+      (p.1 * p.1).trace) :=
+  Continuous.matrix_trace (Continuous.matrix_mul continuous_subtype_val
+    continuous_subtype_val)
+
+/-- Continuity of the second elementary symmetric polynomial of the
+    `eigenvalues₀` of a Hermitian matrix, in the matrix entries.
+
+    Specifically, the function
+    `e₂(p) := (trace p.1)² − trace (p.1 * p.1)` is continuous (via
+    Mathlib's `Continuous.matrix_trace`/`Continuous.matrix_mul`). By the
+    Newton-Girard identity `2 · e₂(λ) = (∑λ)² − ∑λ²` with the spectral
+    identity `trace(A²) = ∑λᵢ²` (Lemma `trace_sq_eq_sum_sq_eigenvalues₀`),
+    this equals `2 · ∑_{i<j} λᵢ λⱼ` evaluated at the matrix's eigenvalues.
+    The factor of 2 is left in to avoid division (we work with the
+    "twice-e₂" form throughout). -/
+private lemma continuous_twice_e2_hermitian_subtype (n : ℕ) :
+    Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+      (p.1.trace) ^ 2 - (p.1 * p.1).trace) := by
+  have h_trace : Continuous
+      (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+        p.1.trace) :=
+    continuous_trace_hermitian_subtype n
+  have h_trace_sq := continuous_trace_sq_hermitian_subtype n
+  exact (h_trace.pow 2).sub h_trace_sq
+
+/-! ## Mid-index continuity for n = 4 via Vieta + quadratic formula -/
+
+/-- For `n = 4`, the SUM of the two middle eigenvalues `λ₁ + λ₂` is
+    continuous in matrix entries.
+
+    Direct corollary of `hermitian_middle_eigenvalues_sum_continuous`
+    specialized at `n = 4`: the sum equals `trace − λ₀ − λ₃`, which is a
+    continuous combination of trace, largest, and smallest. -/
+theorem hermitian_n4_middle_pair_sum_continuous :
+    Continuous (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
+      p.1.trace
+        - p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩
+        - p.2.eigenvalues₀ ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩) :=
+  hermitian_middle_eigenvalues_sum_continuous (by omega : (2 : ℕ) ≤ 4)
+
+/-- Bridging identity: for a Hermitian `4 × 4` real matrix, the doubled
+    elementary symmetric polynomial `2 · e₂(λ) = (trace)² − trace(A²)`
+    decomposes via Vieta as
+    `2 · (λ₀ + λ₃)(λ₁ + λ₂) + 2 · λ₀ λ₃ + 2 · λ₁ λ₂`,
+    so
+    `2 · λ₁ λ₂ = (trace)² − trace(A²) − 2 · (λ₀ + λ₃)(λ₁ + λ₂) − 2 · λ₀ λ₃`.
+
+    All four right-hand side terms are continuous functions of matrix
+    entries (trace via `Continuous.matrix_trace`; `λ₀, λ₃` via the s345
+    and s344 sub-lemmas; products via `Continuous.mul`; `λ₁ + λ₂` via
+    `hermitian_n4_middle_pair_sum_continuous`). Hence `2 · λ₁ λ₂` is
+    continuous, and dividing by 2 gives `λ₁ λ₂` continuous. -/
+theorem hermitian_n4_middle_pair_product_continuous :
+    Continuous (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
+      p.2.eigenvalues₀ ⟨1, by rw [Fintype.card_fin]; omega⟩ *
+      p.2.eigenvalues₀ ⟨2, by rw [Fintype.card_fin]; omega⟩) := by
+  -- Build the candidate continuous expression: `((trace² - trace(A²)) -
+  -- 2(λ₀ + λ₃)(λ₁ + λ₂) - 2·λ₀·λ₃) / 2`.
+  -- All ingredients are continuous (s344/s345/Newton-Girard).
+  have h_largest : Continuous
+      (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
+        p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩) :=
+    hermitian_largest_eigenvalue_continuous (by omega : (1 : ℕ) ≤ 4)
+  have h_smallest : Continuous
+      (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
+        p.2.eigenvalues₀ ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩) :=
+    hermitian_smallest_eigenvalue_continuous (by omega : (1 : ℕ) ≤ 4)
+  have h_pair_sum : Continuous
+      (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
+        p.1.trace
+          - p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩
+          - p.2.eigenvalues₀ ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩) :=
+    hermitian_n4_middle_pair_sum_continuous
+  have h_twice_e2 := continuous_twice_e2_hermitian_subtype 4
+  -- Continuous combinator: 2 · λ₁ · λ₂ =
+  --   (trace² - trace(A²)) - 2(λ₀+λ₃)(λ₁+λ₂) - 2·λ₀·λ₃
+  -- so λ₁·λ₂ = ((trace² - trace(A²)) - 2(λ₀+λ₃)(λ₁+λ₂) - 2·λ₀·λ₃) / 2.
+  -- Build the candidate continuous expression directly.
+  have h_combined : Continuous
+      (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
+        ((p.1.trace) ^ 2 - (p.1 * p.1).trace
+          - 2 * ((p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩) +
+            (p.2.eigenvalues₀ ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩)) *
+            (p.1.trace
+              - p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩
+              - p.2.eigenvalues₀ ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩)
+          - 2 * (p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩) *
+            (p.2.eigenvalues₀ ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩)) / 2) := by
+    apply Continuous.div_const
+    apply Continuous.sub
+    · apply Continuous.sub
+      · exact h_twice_e2
+      · exact (continuous_const.mul (h_largest.add h_smallest)).mul h_pair_sum
+    · exact (continuous_const.mul h_largest).mul h_smallest
+  -- Now show this continuous combinator equals λ₁ · λ₂ pointwise.
+  apply h_combined.congr
+  intro p
+  -- Goal: ((trace² − trace(A²)) − 2(λ₀+λ₃)(λ₁+λ₂) − 2·λ₀·λ₃) / 2 = λ₁·λ₂.
+  -- Use the spectral identities trace = ∑λᵢ and trace(A²) = ∑λᵢ²,
+  -- expand via Fin.sum_univ_four, and reduce algebraically.
+  have h_trace_sum := trace_eq_sum_eigenvalues₀ p.1 p.2
+  have h_trace_sq_sum := trace_sq_eq_sum_sq_eigenvalues₀ p.1 p.2
+  -- Canonical Fin elements. `Fintype.card (Fin 4) = 4`.
+  set i0 : Fin (Fintype.card (Fin 4)) := ⟨0, by rw [Fintype.card_fin]; omega⟩
+  set i1 : Fin (Fintype.card (Fin 4)) := ⟨1, by rw [Fintype.card_fin]; omega⟩
+  set i2 : Fin (Fintype.card (Fin 4)) := ⟨2, by rw [Fintype.card_fin]; omega⟩
+  set i3 : Fin (Fintype.card (Fin 4)) := ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩
+  -- Expand the Fin-(card 4) sums into 4-summand explicit sums.
+  have h_expand : ∀ (f : Fin (Fintype.card (Fin 4)) → ℝ),
+      ∑ i : Fin (Fintype.card (Fin 4)), f i = f i0 + f i1 + f i2 + f i3 := by
+    intro f
+    show ∑ i : Fin 4, f i = _
+    rw [Fin.sum_univ_four]
+    -- The literal Fin 4 elements `0, 1, 2, 3` match `i0, i1, i2, i3` modulo `Fin.ext rfl`.
+    congr 1
+  rw [h_expand] at h_trace_sum h_trace_sq_sum
+  -- h_trace_sum : trace = λ₀ + λ₁ + λ₂ + λ₃
+  -- h_trace_sq_sum : trace(A²) = λ₀² + λ₁² + λ₂² + λ₃²
+  -- We need: ((trace² − trace(A²)) − 2(λ₀+λ₃)(λ₁+λ₂) − 2·λ₀·λ₃) / 2 = λ₁·λ₂
+  -- Let s := λ₀ + λ₁ + λ₂ + λ₃, q := λ₀² + λ₁² + λ₂² + λ₃².
+  -- Then s² − q = 2(λ₀λ₁ + λ₀λ₂ + λ₀λ₃ + λ₁λ₂ + λ₁λ₃ + λ₂λ₃) = 2·e₂.
+  -- And e₂ = (λ₀+λ₃)(λ₁+λ₂) + λ₀λ₃ + λ₁λ₂.
+  -- So 2·e₂ − 2(λ₀+λ₃)(λ₁+λ₂) − 2·λ₀·λ₃ = 2·λ₁·λ₂.
+  -- Final: λ₁·λ₂ = (2·e₂ − 2(λ₀+λ₃)(λ₁+λ₂) − 2·λ₀·λ₃) / 2.
+  set t : ℝ := p.1.trace
+  set u : ℝ := (p.1 * p.1).trace
+  set l0 : ℝ := p.2.eigenvalues₀ i0
+  set l1 : ℝ := p.2.eigenvalues₀ i1
+  set l2 : ℝ := p.2.eigenvalues₀ i2
+  set l3 : ℝ := p.2.eigenvalues₀ i3
+  -- h_trace_sum : t = l0 + l1 + l2 + l3
+  -- h_trace_sq_sum : u = l0² + l1² + l2² + l3²
+  -- Goal: ((t² - u) - 2*(l0 + l3)*(t - l0 - l3) - 2*l0*l3) / 2 = l1 * l2
+  -- After substituting t and u, this is a polynomial identity.
+  rw [h_trace_sum, h_trace_sq_sum]
+  ring
+
+/-- For `n = 4` and `k = 1` (the second-largest eigenvalue), the mid-index
+    slice of `hermitian_eigenvalues₀_continuous` is provable via Vieta +
+    quadratic formula: `λ₁` is the larger root of `x² − sx + p = 0` where
+    `s = λ₁ + λ₂` and `p = λ₁ · λ₂` are continuous (the s346 iter-12
+    `hermitian_n4_middle_pair_*_continuous` lemmas), and the quadratic
+    formula `λ₁ = (s + √(s² − 4p)) / 2` is continuous via
+    `Real.continuous_sqrt`.
+
+    The discriminant `s² − 4p = (λ₁ − λ₂)² ≥ 0` is automatically
+    nonnegative because the two middle eigenvalues are real. -/
+theorem hermitian_eigenvalues₀_continuous_n4_k1 :
+    Continuous (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
+      p.2.eigenvalues₀ ⟨1, by rw [Fintype.card_fin]; omega⟩) := by
+  -- Continuous building blocks: pair sum `s := λ₁ + λ₂`, pair product
+  -- `p_prod := λ₁ · λ₂`, discriminant `s² − 4·p_prod`.
+  have h_pair_sum := hermitian_n4_middle_pair_sum_continuous
+  have h_pair_prod := hermitian_n4_middle_pair_product_continuous
+  -- Build candidate (s + √(s² − 4p)) / 2 as a continuous function.
+  have h_candidate : Continuous
+      (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
+        ((p.1.trace
+            - p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩
+            - p.2.eigenvalues₀ ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩) +
+          Real.sqrt
+            ((p.1.trace
+                - p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩
+                - p.2.eigenvalues₀ ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩) ^ 2 -
+              4 * (p.2.eigenvalues₀ ⟨1, by rw [Fintype.card_fin]; omega⟩ *
+                p.2.eigenvalues₀ ⟨2, by rw [Fintype.card_fin]; omega⟩))) / 2) := by
+    apply Continuous.div_const
+    refine Continuous.add h_pair_sum ?_
+    apply Real.continuous_sqrt.comp
+    refine Continuous.sub (h_pair_sum.pow 2) ?_
+    exact continuous_const.mul h_pair_prod
+  apply h_candidate.congr
+  intro p
+  -- Goal: ((s + √(s² − 4·p_prod)) / 2 = λ₁
+  -- where s = trace − λ₀ − λ₃ = λ₁ + λ₂, p_prod = λ₁·λ₂.
+  -- Algebraic identity: λ₁ = (s + |λ₁ − λ₂|) / 2 since λ₁ ≥ λ₂.
+  -- And √(s² − 4·p_prod) = √((λ₁ − λ₂)²) = |λ₁ − λ₂| = λ₁ − λ₂ ≥ 0.
+  -- Set up named values for clarity.
+  set i0 : Fin (Fintype.card (Fin 4)) := ⟨0, by rw [Fintype.card_fin]; omega⟩
+  set i1 : Fin (Fintype.card (Fin 4)) := ⟨1, by rw [Fintype.card_fin]; omega⟩
+  set i2 : Fin (Fintype.card (Fin 4)) := ⟨2, by rw [Fintype.card_fin]; omega⟩
+  set i3 : Fin (Fintype.card (Fin 4)) := ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩
+  set l0 : ℝ := p.2.eigenvalues₀ i0
+  set l1 : ℝ := p.2.eigenvalues₀ i1
+  set l2 : ℝ := p.2.eigenvalues₀ i2
+  set l3 : ℝ := p.2.eigenvalues₀ i3
+  -- Sum identity: trace = l0 + l1 + l2 + l3.
+  have h_trace_sum := trace_eq_sum_eigenvalues₀ p.1 p.2
+  have h_expand : ∀ (f : Fin (Fintype.card (Fin 4)) → ℝ),
+      ∑ i : Fin (Fintype.card (Fin 4)), f i = f i0 + f i1 + f i2 + f i3 := by
+    intro f
+    show ∑ i : Fin 4, f i = _
+    rw [Fin.sum_univ_four]
+    congr 1
+  rw [h_expand] at h_trace_sum
+  -- h_trace_sum : trace = l0 + l1 + l2 + l3
+  -- Goal: ((trace - l0 - l3) + √((trace - l0 - l3)^2 - 4 * (l1 * l2))) / 2 = l1
+  -- Substitute trace = l0 + l1 + l2 + l3:
+  -- trace - l0 - l3 = l1 + l2
+  -- (l1 + l2)^2 - 4 l1 l2 = (l1 - l2)^2
+  -- √((l1-l2)²) = |l1 - l2| = l1 - l2 since l1 ≥ l2 (antitone).
+  -- So ((l1+l2) + (l1-l2)) / 2 = l1.
+  have h_anti : l2 ≤ l1 := by
+    apply p.2.eigenvalues₀_antitone
+    -- Goal: i1 ≤ i2 in Fin index order, i.e., i1.val ≤ i2.val.
+    show (1 : ℕ) ≤ 2
+    omega
+  have h_disc_eq : (p.1.trace - l0 - l3) ^ 2 - 4 * (l1 * l2) = (l1 - l2) ^ 2 := by
+    rw [h_trace_sum]
+    ring
+  rw [h_disc_eq]
+  -- Goal: ((trace - l0 - l3) + √((l1 - l2)²)) / 2 = l1
+  rw [Real.sqrt_sq (sub_nonneg.mpr h_anti)]
+  -- Goal: ((trace - l0 - l3) + (l1 - l2)) / 2 = l1
+  rw [h_trace_sum]
+  ring
+
+/-- For `n = 4` and `k = 2` (the second-smallest eigenvalue), the mid-index
+    slice of `hermitian_eigenvalues₀_continuous` is provable via Vieta +
+    quadratic formula. Mirror of `hermitian_eigenvalues₀_continuous_n4_k1`,
+    using the smaller root `(s − √Δ)/2`. -/
+theorem hermitian_eigenvalues₀_continuous_n4_k2 :
+    Continuous (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
+      p.2.eigenvalues₀ ⟨2, by rw [Fintype.card_fin]; omega⟩) := by
+  have h_pair_sum := hermitian_n4_middle_pair_sum_continuous
+  have h_pair_prod := hermitian_n4_middle_pair_product_continuous
+  -- Build candidate (s − √(s² − 4p)) / 2 as a continuous function.
+  have h_candidate : Continuous
+      (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
+        ((p.1.trace
+            - p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩
+            - p.2.eigenvalues₀ ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩) -
+          Real.sqrt
+            ((p.1.trace
+                - p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩
+                - p.2.eigenvalues₀ ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩) ^ 2 -
+              4 * (p.2.eigenvalues₀ ⟨1, by rw [Fintype.card_fin]; omega⟩ *
+                p.2.eigenvalues₀ ⟨2, by rw [Fintype.card_fin]; omega⟩))) / 2) := by
+    apply Continuous.div_const
+    refine Continuous.sub h_pair_sum ?_
+    apply Real.continuous_sqrt.comp
+    refine Continuous.sub (h_pair_sum.pow 2) ?_
+    exact continuous_const.mul h_pair_prod
+  apply h_candidate.congr
+  intro p
+  -- Goal: ((trace - l0 - l3) - √(...)) / 2 = l2
+  set i0 : Fin (Fintype.card (Fin 4)) := ⟨0, by rw [Fintype.card_fin]; omega⟩
+  set i1 : Fin (Fintype.card (Fin 4)) := ⟨1, by rw [Fintype.card_fin]; omega⟩
+  set i2 : Fin (Fintype.card (Fin 4)) := ⟨2, by rw [Fintype.card_fin]; omega⟩
+  set i3 : Fin (Fintype.card (Fin 4)) := ⟨4 - 1, by rw [Fintype.card_fin]; omega⟩
+  set l0 : ℝ := p.2.eigenvalues₀ i0
+  set l1 : ℝ := p.2.eigenvalues₀ i1
+  set l2 : ℝ := p.2.eigenvalues₀ i2
+  set l3 : ℝ := p.2.eigenvalues₀ i3
+  have h_trace_sum := trace_eq_sum_eigenvalues₀ p.1 p.2
+  have h_expand : ∀ (f : Fin (Fintype.card (Fin 4)) → ℝ),
+      ∑ i : Fin (Fintype.card (Fin 4)), f i = f i0 + f i1 + f i2 + f i3 := by
+    intro f
+    show ∑ i : Fin 4, f i = _
+    rw [Fin.sum_univ_four]
+    congr 1
+  rw [h_expand] at h_trace_sum
+  have h_anti : l2 ≤ l1 := by
+    apply p.2.eigenvalues₀_antitone
+    show (1 : ℕ) ≤ 2
+    omega
+  have h_disc_eq : (p.1.trace - l0 - l3) ^ 2 - 4 * (l1 * l2) = (l1 - l2) ^ 2 := by
+    rw [h_trace_sum]
+    ring
+  rw [h_disc_eq, Real.sqrt_sq (sub_nonneg.mpr h_anti), h_trace_sum]
+  ring
+
 /-! ## Spectral-gap continuity for `n = 3`, unconditionally
 
 For `n = 3`, `spectralGapMatrix_continuous_split` consumes
@@ -931,6 +1328,25 @@ theorem spectralGapMatrix_n3_continuous_unconditional :
   have h_eig_2 := hermitian_smallest_eigenvalue_continuous (by omega : (1 : ℕ) ≤ 3)
   -- Compose via spectralGapMatrix_continuous_split.
   exact spectralGapMatrix_continuous_split 3 (by omega) h_eig_1 h_eig_2
+
+/-- The spectral-gap continuity for `n = 4` Hermitian matrices, unconditionally.
+
+    Composes `spectralGapMatrix_continuous_split 4 (by omega)` with the
+    s346 iter-12 mid-index slice (`hermitian_eigenvalues₀_continuous_n4_k2`,
+    via Newton-Girard + quadratic formula) and the s344 smallest-eigenvalue
+    slice (`hermitian_smallest_eigenvalue_continuous`). Pure-kernel deps —
+    no use of the Mathlib-debt axiom `hermitian_eigenvalues₀_continuous`. -/
+theorem spectralGapMatrix_n4_continuous_unconditional :
+    Continuous (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
+      spectralGapMatrix p.1 p.2) := by
+  -- The n=4 ⟨n-2, _⟩ slice = ⟨2, _⟩ via the s346 iter-12 lemma.
+  have h_eig_2 : Continuous
+      (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
+        p.2.eigenvalues₀ ⟨4 - 2, by rw [Fintype.card_fin]; omega⟩) := by
+    convert hermitian_eigenvalues₀_continuous_n4_k2 using 2
+  -- The n=4 ⟨n-1, _⟩ slice = ⟨3, _⟩ via the s344 smallest-eigenvalue lemma.
+  have h_eig_3 := hermitian_smallest_eigenvalue_continuous (by omega : (1 : ℕ) ≤ 4)
+  exact spectralGapMatrix_continuous_split 4 (by omega) h_eig_2 h_eig_3
 
 /-! ## Symmetrization
 
@@ -1169,6 +1585,13 @@ assert_no_sorry hermitian_eigenvalues₀_continuous_n3_middle
 assert_no_sorry hermitian_middle_eigenvalues_sum_continuous
 assert_no_sorry spectralGapMatrix_n3_continuous_unconditional
 assert_no_sorry trace_eq_sum_eigenvalues₀
+-- session 346 iter 12 (Newton-Girard / Vieta + quadratic formula for n=4):
+assert_no_sorry trace_sq_eq_sum_sq_eigenvalues₀
+assert_no_sorry hermitian_n4_middle_pair_sum_continuous
+assert_no_sorry hermitian_n4_middle_pair_product_continuous
+assert_no_sorry hermitian_eigenvalues₀_continuous_n4_k1
+assert_no_sorry hermitian_eigenvalues₀_continuous_n4_k2
+assert_no_sorry spectralGapMatrix_n4_continuous_unconditional
 end PhysProof
 -- ============================================================
 
@@ -1178,3 +1601,9 @@ end PhysProof
 #print axioms PhysProof.hermitian_eigenvalues₀_continuous_n3_middle
 #print axioms PhysProof.hermitian_middle_eigenvalues_sum_continuous
 #print axioms PhysProof.spectralGapMatrix_n3_continuous_unconditional
+-- session 346 iter 12 (Newton-Girard + quadratic formula): pure-kernel deps.
+#print axioms PhysProof.trace_sq_eq_sum_sq_eigenvalues₀
+#print axioms PhysProof.hermitian_n4_middle_pair_product_continuous
+#print axioms PhysProof.hermitian_eigenvalues₀_continuous_n4_k1
+#print axioms PhysProof.hermitian_eigenvalues₀_continuous_n4_k2
+#print axioms PhysProof.spectralGapMatrix_n4_continuous_unconditional

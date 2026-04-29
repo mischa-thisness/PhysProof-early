@@ -1,6 +1,6 @@
 # `hermitian_eigenvalues₀_continuous` retirement plan
 
-Updated **session 346 iter 11**. Tracks per-`n` and per-`k` retirement
+Updated **session 346 iter 12**. Tracks per-`n` and per-`k` retirement
 status of the Mathlib-debt axiom in
 `PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean`:
 
@@ -18,20 +18,24 @@ axiom hermitian_eigenvalues₀_continuous (n : ℕ)
 | 0 | ∅ (no Fin 0)   | ∅                      | ∅                   |
 | 1 | trivial (only) | ∅                      | trivial (only)      |
 | 2 | s345           | ∅                      | s344                |
-| 3 | s345           | **s346 (k=1, this commit)** | s344         |
-| ≥ 4 | s345         | **OPEN — Mathlib-blocked** | s344            |
+| 3 | s345           | s346 iter 11 (k=1)     | s344                |
+| 4 | s345           | **s346 iter 12 (k=1, k=2, this commit)** | s344     |
+| ≥ 5 | s345         | **OPEN — Mathlib-blocked** | s344            |
 
-For `n ∈ {0, 1, 2, 3}`, the axiom is now structurally redundant — the
+For `n ∈ {0, 1, 2, 3, 4}`, the axiom is now structurally redundant — the
 relevant continuity is provable via:
 - `n = 0`: trivial (vacuous, no Fin 0 indices).
 - `n = 1`: only one eigenvalue, equal to trace, continuous via `matrix_trace`.
 - `n = 2`: two indices `⟨0⟩` (largest, s345) and `⟨1⟩ = ⟨n-1⟩` (smallest, s344).
-- `n = 3`: three indices: `⟨0⟩` (s345), `⟨1⟩` (this commit, trace decomposition),
+- `n = 3`: three indices: `⟨0⟩` (s345), `⟨1⟩` (s346 iter 11, trace decomposition),
   `⟨2⟩` (s344).
+- `n = 4`: four indices: `⟨0⟩` (s345), `⟨1⟩` (this commit, Newton-Girard +
+  quadratic formula), `⟨2⟩` (this commit, Newton-Girard + quadratic
+  formula), `⟨3⟩` (s344).
 
 ## What's left
 
-For `n ≥ 4`, individual continuity of mid-indices `k ∈ {1, …, n-2}`
+For `n ≥ 5`, individual continuity of mid-indices `k ∈ {1, …, n-2}`
 requires either:
 
 1. **Courant-Fischer min-max with subspace constraints** — `eigenvalues₀ k =
@@ -53,23 +57,35 @@ requires either:
 Any of these three would close `n ≥ 4` mid-indices; all three are
 Mathlib-adjacent and not in v4.30.0-rc1.
 
-## Trace-band decomposition (not enough for n ≥ 4)
+## Newton-Girard / Vieta + quadratic formula (s346 iter 12)
 
-This commit's `hermitian_middle_eigenvalues_sum_continuous` proves: for
-any `n ≥ 2`,
-```
-trace - eigenvalues₀ ⟨0⟩ - eigenvalues₀ ⟨n-1⟩
-```
-is continuous in the matrix entries. By Vieta this equals
-`eigenvalues₀ ⟨1⟩ + … + eigenvalues₀ ⟨n-2⟩`, the SUM of the middle
-band. For `n = 3` the band has a single eigenvalue, so this gives
-individual continuity. For `n ≥ 4` it gives only the sum.
+Iter 12 adds the SECOND continuous symmetric invariant beyond `trace`:
+the elementary symmetric polynomial `e₂ = ∑_{i<j} λᵢλⱼ`. By Newton-Girard
+this equals `(trace² − trace(A²))/2`, where the spectral identity
+`trace(A²) = ∑ eigenvalues₀ i ²` (proved in this commit via Mathlib's
+`spectral_theorem` + `diagonal_mul_diagonal` + `trace_mul_cycle`)
+provides matrix-entry continuity for `e₂` directly.
 
-Adding `Matrix.trace (A^k) = ∑ eigenvalues₀ i ^ k` (Newton's power sums)
-plus `Matrix.det A = ∏ eigenvalues₀ i` would give us all elementary
-symmetric polynomial relations, but the inverse map (sym poly → sorted
-roots) is still discontinuous at degenerate matrices without sorted-
-root infrastructure.
+For `n = 4`, the two middle eigenvalues `λ₁, λ₂` satisfy:
+- `λ₁ + λ₂ = trace − λ₀ − λ₃`           (continuous via s346 iter 11)
+- `λ₁ · λ₂ = e₂ − (λ₀ + λ₃)·(λ₁ + λ₂) − λ₀ · λ₃`   (continuous via Vieta)
+
+So `λ₁, λ₂` are the two real roots of `x² − sx + p = 0` with continuous
+coefficients `s, p`. The discriminant `Δ = s² − 4p = (λ₁ − λ₂)² ≥ 0`
+is automatically nonnegative because the eigenvalues are real, and
+`Real.sqrt` is continuous on all of ℝ. The quadratic formula gives
+- `λ₁ = (s + √Δ) / 2`,    `λ₂ = (s − √Δ) / 2`,
+
+both continuous on the Hermitian subtype, with `λ₁ ≥ λ₂` enforced by
+`Matrix.IsHermitian.eigenvalues₀_antitone` for the choice of root sign.
+
+For `n ≥ 5` this still doesn't suffice: with three mid-indices
+{`λ₁, λ₂, λ₃`}, we'd need the cubic-formula generalization, which
+algebraically exists (Cardano) but is much harder to formalize cleanly.
+The algebraic-formula approach gets exponentially uglier as the band
+size grows; for the eventual `n ≥ 5` retirement, the right path is
+either Courant-Fischer min-max (option 1 below) or sorted-polynomial-root
+continuity (option 2).
 
 ## Consumer impact
 
@@ -77,28 +93,63 @@ The two Mathlib-debt axiom call sites in NeuralGapDetection.lean:
 
 * `continuous_gapExtendedScalar n` — calls
   `spectralGapMatrix_continuous n (fun k => hermitian_eigenvalues₀_continuous n k)`.
-  Universally quantified over `n`. Cannot specialize to `n=3` without
+  Universally quantified over `n`. Cannot specialize to `n ∈ {3, 4}` without
   a runtime case split on `n`.
 * `continuous_gapExtended n` — same, universally quantified over `n`.
 
-Migrating these to use only `n=3` would require a downstream API change.
-The `n=3` case remains open as a separate retirement target. With the
-trace-decomposition approach, `spectralGapMatrix_n3_continuous_unconditional`
-is now available as a Mathlib-debt-free version — a future commit could
-restructure `gapExtended` to specialize `n=3` and discharge the axiom
-in that branch unconditionally.
+Migrating these to use only specific `n` would require a downstream API
+change. With the trace-decomposition + Newton-Girard approach, both
+`spectralGapMatrix_n3_continuous_unconditional` and
+`spectralGapMatrix_n4_continuous_unconditional` are now available as
+Mathlib-debt-free versions — a future commit could restructure
+`gapExtended` to specialize `n ∈ {2, 3, 4}` and discharge the axiom
+in those branches unconditionally.
 
 ## Next session preferences (informational)
 
-* Tier 1 (full retirement, n ≥ 4): block on Mathlib upstream
+* Tier 1 (full retirement, n ≥ 5): block on Mathlib upstream
   (Grassmannian topology OR sorted polynomial root continuity).
-* Tier 2 (partial coverage, n ∈ {2, 3, 4}): for n=4, can we extend the
-  trace+det+power-sum approach? Need
-  `Matrix.trace_eq_sum_eigenvalues_sq` (sum of squares = trace(A²)) or
-  similar. Combined with `Matrix.det_eq_prod_eigenvalues`, four
-  symmetric polynomials in four eigenvalues might suffice if we can
-  invert the elementary-symmetric-to-sorted map continuously. This is
-  again the sorted-polynomial-root-continuity gap.
+  Mathlib v4.30 has `Polynomial.coeff_le_of_roots_le` (sup-norm bounds)
+  and `Polynomial.continuous_eval` (eval continuous in the input
+  variable, not the coefficients), but no theorem of the form "if
+  coefficients converge, sorted real roots converge."
+* Tier 2 (partial coverage, n = 5): Cardano cubic formula extension.
+  For `n = 5`, the three mid-indices `{1, 2, 3}` satisfy a cubic
+  Vieta system. The roots of a real cubic with real coefficients are
+  real-valued continuous functions of the coefficients (when the
+  discriminant is nonzero), but the trichotomy at the discriminant
+  zero set requires careful sign tracking. Estimated ~500 LOC of
+  Lean for a full proof.
 * Tier 3 (consumer-side): restructure `gapExtended` to special-case
-  `n ∈ {2, 3}` and use the unconditional sub-lemmas in those branches.
-  Mechanical refactor; ~50 LOC.
+  `n ∈ {2, 3, 4}` and use the unconditional sub-lemmas in those
+  branches. Mechanical refactor; ~50 LOC. With the iter-12 closure
+  of n=4, this would cover all consumer-relevant cases up to 4×4
+  matrices unconditionally.
+
+## Mathlib-search summary (s346 iter 12)
+
+Comprehensive search of Mathlib v4.30.0-rc1 for "polynomial root
+continuity" infrastructure was negative:
+
+- `.lake/packages/mathlib/Mathlib/Topology/Algebra/Polynomial.lean`:
+  `Polynomial.continuous_eval` (eval continuous in input), but
+  no `roots_continuous` or `continuous_roots`.
+- `.lake/packages/mathlib/Mathlib/Algebra/Polynomial/Roots.lean`:
+  has `coeff_le_of_roots_le`, `coeff_bdd_of_roots_le` (sup-norm
+  bounds — but these go from roots to coefficients, not the other
+  direction).
+- No `Tuple.sort_continuous`, no `Multiset.continuous_sort`,
+  no `Polynomial.real_roots_continuous_of_sorted`.
+- No `Hurwitz`/`Rouche` theorems for root counting.
+
+Newton-Girard infrastructure (`MvPolynomial.psum_eq_mul_esymm_sub_sum`)
+exists in `Mathlib/RingTheory/MvPolynomial/Symmetric/NewtonIdentities.lean`,
+but applying it would require bridging
+`Multiset` (charpoly roots) ↔ `Fin n → ℝ` (sorted eigenvalues₀),
+which is tantamount to closing the missing Mathlib gap.
+
+**Verdict**: Mathlib genuinely lacks the polynomial-root-continuity
+theorem needed for `n ≥ 5` general-mid-index continuity. The named
+referent for the Mathlib upstream is
+`Polynomial.real_roots_continuous_of_sorted` (or similar) — see
+`mathlib4#XXXXX` for any future PR.

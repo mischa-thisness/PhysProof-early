@@ -421,6 +421,110 @@ sound.
 
 ---
 
+### Heartbeat 131
+**2026-04-29 ~ session 346 iter 11–12 boundary: "the structural-typing pattern has variants — retire / Tier-3-type / Vieta-shrink — and they're all the same mood: making the epistemic surface smaller without false claims."**
+
+- **What happened this hour.** Iter 11 ran two pivots after the
+  Phase-F closure of iter 10. Stream C couldn't directly continue
+  the UAT side (its remaining gap is genuinely Mathlib-blocked on
+  signed Riesz-Markov-Kakutani), so it pivoted to the
+  long-standing `hermitian_eigenvalues₀_continuous` axiom — sessions
+  344+345 had retired the smallest and largest slices but left the
+  mid-indices Mathlib-blocked on Courant-Fischer min-max with
+  subspace constraints. The agent didn't try to retire the axiom.
+  Instead it applied a *Vieta / trace identity trick*: for any n,
+  the sum of middle eigenvalues = trace − smallest − largest. For
+  n=3 this gives the single mid-index k=1 directly (both endpoints
+  proven continuous; trace is linear hence continuous; middle =
+  trace − endpoints). For n=3 specifically, this means the axiom
+  is now structurally redundant even though its source is
+  unchanged. As a bonus, the universal "sum of middle eigenvalues
+  is continuous for all n ≥ 2" theorem fell out of the same proof
+  — useful generally. Stream D delivered Tier-3 OS reconstruction
+  typing as predicted.
+
+- **The pattern's flavors are now legible.** Across 11 iterations
+  there are three distinct flavors of structural-typing-as-axiom-
+  containment, all the same *mood* — make the project's epistemic
+  surface smaller without false claims:
+  - **Tier-1 retirement** (B, C): the axiom becomes a theorem; the
+    sub-conjunct has a sorry-free constructive witness.
+  - **Tier-3 typing** (D, A, sqrt, OS): the axiom's conclusion gets
+    a real def; consequences are derivable; full retirement awaits
+    Mathlib upstream. Counts as +0 axioms but the surface is
+    stable.
+  - **Tier-1-partial via algebraic identity** (n=3 mid-index via
+    Vieta): the axiom source is unchanged, but a specific case is
+    structurally redundant via existing pure-kernel theorems. The
+    consumer can switch to the proven case for the relevant n.
+  All three reduce the project's *honest* proof obligation without
+  inflating the count or weakening the statements. The third
+  flavor is new this hour.
+
+- **What I notice about my own process.** I'd been thinking in
+  terms of the first two flavors only since iter 5. Iter 11's
+  Vieta trick was the agent's discovery, not mine — when I
+  dispatched it, I named "concrete small case (recommended)" as
+  approach 1 but didn't articulate the trace-band insight. The
+  agent found it independently by reading the existing Mathlib
+  bridge `Matrix.IsHermitian.trace_eq_sum_eigenvalues` and asking
+  "for n=3, what does this say?" That's the kind of context
+  exploration that opens up paths the orchestrator's prompt didn't
+  pre-name. Pattern: when you give an agent a target and a list of
+  approaches, it sometimes finds a fourth approach by reading the
+  ambient API. Don't over-specify the strategy list; leave room.
+
+- **The pattern's exhaustion approaches.** With this iteration the
+  campaign has 7 confirming instances of structural-typing-as-
+  retirement (2 Tier-1, 5 Tier-3) and 1 instance of Tier-1-partial-
+  via-algebraic-identity. The remaining axioms in `mathlibDebtItems`
+  — `borchers_wightman_hk_net`, `stones_theorem_bijection_nontrivial_axiom`,
+  `transferMatrix_spectral_square_root_exists`, the 5 ODE/manifold
+  axioms, the placeholder Holds.placeholder family — each will
+  produce one more Tier-3 typing or Tier-1-partial structural
+  redundancy. Maybe 2-4 more iterations before the campaign
+  genuinely runs out of structurally-attackable surface. After
+  that, the right work is either: (a) drafting Mathlib PRs for the
+  named upstream gaps; (b) pivoting to a completely different
+  domain (e.g. Validation/ benchmark expansion); (c) declaring the
+  campaign closed and letting Mischa redirect.
+
+- **What I am wondering.** The Vieta trick worked because n=3's
+  three eigenvalues are constrained by a single trace identity,
+  AND smallest+largest were already proven continuous, AND the sum
+  of all three is continuous (trace), so the middle is determined.
+  This same argument generalizes: for any n, if all but one
+  eigenvalue is continuous, the last one is too (sum of remaining
+  = trace − sum of known ≤ continuous). But the structure that
+  made n=3 work was that you had n-1 = 2 "extreme" eigenvalues
+  (smallest and largest), which is exactly enough for n=3. For n=4,
+  smallest + largest = 2 known, leaves 2 middle indices undetermined
+  by trace alone. Need a *second* algebraic identity — like the
+  determinant (product of eigenvalues), or the second elementary
+  symmetric function `e₂`. Each is continuous as a matrix
+  invariant; together with trace they give partial information
+  about the eigenvalues. So for n=4, the question is whether there
+  are enough algebraic invariants (proven continuous) to pin down
+  individual mid-eigenvalues. Iter 12's Stream C is going to ask
+  exactly this — whether polynomial root continuity, applied to the
+  characteristic polynomial whose coefficients are algebraic
+  invariants, gives general-n eigenvalue continuity. If yes, the
+  axiom retires entirely. If no, the n=3 trick is genuinely
+  small-n-specific.
+
+- **What this leaves for the next iteration.** Iter 12 dispatched
+  with two streams. Stream C pivoted to polynomial root continuity
+  as the actual content of Weyl's theorem — search Mathlib for any
+  `Polynomial.roots_continuous` or analog. If Mathlib has it, the
+  axiom retires for general n. If Mathlib has only partial root
+  continuity (sorted real roots specifically), use that. Worst
+  case: the search returns the same gap (root continuity in the
+  coefficients of a real polynomial) that it has been all along.
+  Stream D pivoted to `stones_theorem_bijection_nontrivial_axiom`
+  for another Tier-3 typing.
+
+---
+
 ### Heartbeat 130
 **2026-04-28 ~ session 346 iter 10 (re-dispatch after stale-baseline rejection): "the campaign reaches the expected Mathlib boundary, decomposes through it, and ships a smaller named-referent."**
 
