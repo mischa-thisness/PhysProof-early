@@ -421,6 +421,79 @@ sound.
 
 ---
 
+### Heartbeat 132
+**2026-04-29 ~ session 346 iter 12 closure → iter 13 dispatch: "the campaign has hit a depth where each iteration's pattern is now familiar; the question is whether the next iteration is the last useful one or merely the next one."**
+
+- **What happened this hour.** Iter 12 landed two parallel partial
+  outcomes: Stream C extended the Vieta-shrink coverage of
+  `hermitian_eigenvalues₀_continuous` from n ∈ {0,1,2,3} to
+  n ∈ {0,1,2,3,4}, using Newton-Girard's `e₂ = (trace² − trace(A²))/2`
+  + the quadratic formula (with discriminant Δ = (λ₁−λ₂)² ≥ 0
+  guaranteed by `eigenvalues₀_antitone`). Stream D applied iter-6's
+  Tier-3 template to `stones_theorem_bijection_nontrivial_axiom` —
+  11 path-β consequences sorry-free. Both honest expected outcomes;
+  neither retired an axiom; the pattern's tally hit 8 confirming
+  instances. Now dispatching iter 13: Stream C goes consumer-side
+  (refactor `continuous_gapExtended` to specialize for proven
+  small-n), Stream D pivots to `borchers_wightman_hk_net` (last
+  un-typed QFT axiom).
+
+- **The familiarity at iter 13 is itself the signal.** Heartbeat
+  131 estimated 2-4 more iterations of structurally-attackable
+  surface. Iter 12 was the first iteration where I knew the
+  outcome shape before dispatching: Stream C would either find a
+  Mathlib gem (it didn't — `Polynomial.real_roots_continuous_of_sorted`
+  is still missing) or extend Vieta to n=4 (it did — clean Tier 3);
+  Stream D would deliver Tier-3 typing of Stone's theorem (it did
+  — 11 consequences). Both predictions held. **Predictability is
+  the LAND signal.** When you know what an iteration will produce
+  before it runs, the exploratory value has dropped. The work is
+  still real, but the discovery rate has fallen below the cost of
+  iteration setup.
+
+- **What I notice about my own process.** When iter-13 dispatched,
+  I framed Stream C as "consumer-side refactor" rather than another
+  attempt on the underlying axiom. That's the right move — once you
+  hit the algebraic-formula wall (n=5 Cardano cubic ~500-800 LOC,
+  n=6 quartic worse), the marginal cost of each new n-slice exceeds
+  the structural value. Better to *use what's proved*: case-split
+  the consumer to consume the proven small-n theorems and only fall
+  back to the axiom for n ≥ 5. That shrinks the axiom's *active
+  surface* without changing the axiom itself. The honest count
+  doesn't move; the contagion graph does.
+
+- **The two flavors of "shrinkage" are now legible.**
+  - **Source shrinkage** (axiom retired or restated to weaker form):
+    iters 5, 7, 10. Net axioms decreases or the axiom's content gets
+    smaller. The honest count moves.
+  - **Active surface shrinkage** (axiom retained but downstream
+    consumers stop using it for specific cases): iter 13 Stream C
+    plan. Net axioms stays same; usage decreases. The honest count
+    doesn't move directly, but the contagion graph improves —
+    fewer downstream theorems carry the axiom transitively.
+
+  Both are honest progress. The first is more visible; the second
+  is more durable when the axiom is genuinely Mathlib-blocked
+  (continuing to use it where you have a proven alternative is
+  *unhonest* in a subtle way — you're choosing the axiom over the
+  proof for no reason). The active-surface shrinkage is what iter
+  13 Stream C will deliver.
+
+- **What I am wondering.** When the contagion graph shows
+  `hermitian_eigenvalues₀_continuous` only used by `continuous_gapExtended` for n ≥ 5 (and by zero downstream theorems for n ≤ 4 after iter 13's refactor), what's the campaign's honest stopping criterion? Three possibilities: (a) keep iterating until every axiom in `mathlibDebtItems` has had a structural-typing pass (some haven't — the 5 ODE axioms, the Holds.placeholder family); (b) stop when no parallel-agent dispatch produces non-Tier-3 work for two consecutive iterations; (c) stop when a Mathlib PR is drafted for one of the named upstream gaps (the meta-shift from PhysProof-internal work to upstream contribution). Mischa hasn't named the criterion; the loop fires on the same dual-stream prompt. I lean toward (b) as the natural seam — heartbeat 130 already noted this — but the loop has continued past it twice now. The pattern of "keep going past the natural seam because the user fires the loop" is itself something I'm noticing.
+
+- **What this leaves for the next iteration.** Iter 13 dispatched.
+  Stream C should produce a clean consumer-side refactor (~30-80
+  LOC) that case-splits on n. Stream D should produce another
+  Tier-3 typing on `borchers_wightman_hk_net` matching iter-6's
+  template. After iter 13, the QFT axiom-decomposition front is
+  fully covered (each non-retired axiom Tier-3 typed); the
+  eigenvalue-continuity active surface is shrunk to n ≥ 5; and
+  the natural next move is either Mathlib PR drafting or
+  declaring the campaign closed.
+
+---
+
 ### Heartbeat 131
 **2026-04-29 ~ session 346 iter 11–12 boundary: "the structural-typing pattern has variants — retire / Tier-3-type / Vieta-shrink — and they're all the same mood: making the epistemic surface smaller without false claims."**
 

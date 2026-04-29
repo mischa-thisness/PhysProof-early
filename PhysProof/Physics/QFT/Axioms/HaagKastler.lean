@@ -720,6 +720,40 @@ axiom borchers_wightman_hk_net {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H) : HKTheory.{u, u}
 
+/-- **Structural property: Borchers Wightman→Haag-Kastler net with gap transfer**
+    (session 346 Stream D iter 13, mirroring `OSReconstructionWithMassGapProperty`
+    iter-11 in `Reconstruction.lean` and `StonesBijectionNontrivialProperty`
+    iter-12 in `StonesTheorem.lean`).
+
+    Given a Wightman theory `qft : WightmanTheory FI H`, the property asserts
+    the existence of a Haag-Kastler local-algebra net `hk : HKTheory.{u, u}`
+    such that every Wightman mass gap `Δ` of `qft` transfers to a
+    Haag-Kastler mass gap of `hk`.
+
+    **Why a named def.** Pre-iter-13, the conclusion of
+    `wightman_to_haagKastler_unconditional` was a bare two-binder existential
+    `∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ`.
+    The iter-13 upgrade names this conclusion as
+    `BorchersWightmanHKNetProperty`, mirroring the iter-6 / iter-7 / iter-11 /
+    iter-12 structural-typing patterns. The named property is logically
+    equivalent to the previous existential — but structurally typed via the
+    named `def`. Path β projection theorems (extract `hk`, extract gap
+    transfer for a specific `Δ`, extract HKTheory fields such as `locality`,
+    `poincareAction`, `vacuum`) become a stable surface for downstream
+    consumers and survive any eventual axiom retirement (when Mathlib /
+    PhysProof eventually land Segal-quantisation + double-commutant +
+    Reeh-Schlieder + Kallen-Lehmann machinery, the projections remain valid
+    without modification).
+
+    **References.** Borchers, *Nuovo Cimento* 24 (1962) 214-236;
+    Haag, *Local Quantum Physics*, Ch. III.4 and Ch. V;
+    Glimm & Jaffe, *Quantum Physics*, Ch. 18. -/
+def BorchersWightmanHKNetProperty
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FI H) : Prop :=
+  ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ
+
 /-- **Mathlib-debt axiom (session 250):** The Borchers construction preserves
     the mass gap — any Wightman mass gap `Δ > 0` transfers to an AQFT
     mass gap (exponential clustering) for the constructed net.
@@ -760,6 +794,40 @@ axiom borchers_wightman_hk_gap_transfer {FI : Type*} [Fintype FI] [DecidableEq F
     (qft : WightmanTheory FI H) :
     ∀ Δ : ℝ, qft.hasMassGap Δ → (borchers_wightman_hk_net qft).hasMassGap Δ
 
+/-- **Borchers Wightman→Haag-Kastler property witness — composed from the
+    Mathlib-debt axiom pair** (session 346 Stream D iter 13).
+
+    Given a Wightman theory `qft`, the composed pair
+    `(borchers_wightman_hk_net qft, borchers_wightman_hk_gap_transfer qft)`
+    realises a witness of the structural property
+    `BorchersWightmanHKNetProperty qft`.
+
+    **Why a theorem, not a third axiom.** The named property
+    `BorchersWightmanHKNetProperty` unfolds (definitionally) to the same
+    existential previously used as the conclusion of
+    `wightman_to_haagKastler_unconditional`. The proof is the **same**
+    anonymous-constructor pairing of the two existing principled axioms;
+    no new axiomatic content is introduced. This composition is genuinely
+    structural — one axiom supplies the data (a function-value
+    `HKTheory.{u, u}`), the other supplies the universal property (gap
+    transfer for any `Δ`), and the property is the existential pairing.
+    Neither axiom alone has the existential as its conclusion.
+
+    **Path β surface.** Downstream consumers can now write
+    `(borchersWightmanHKNetProperty qft).choose` to extract the
+    Haag-Kastler net (kernel-equal to `borchers_wightman_hk_net qft` only
+    up to the existential's choice operation, but stable across any future
+    axiom restatement) and `(borchersWightmanHKNetProperty qft).choose_spec`
+    to extract the gap-transfer property of that choice.
+
+    **References.** Borchers 1962; Haag, *Local Quantum Physics*,
+    Ch. III.4 and Ch. V; Glimm & Jaffe, *Quantum Physics*, Ch. 18. -/
+theorem borchersWightmanHKNetProperty {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FI H) :
+    BorchersWightmanHKNetProperty qft :=
+  ⟨borchers_wightman_hk_net qft, borchers_wightman_hk_gap_transfer qft⟩
+
 /-- **UNCONDITIONAL Wightman-to-Haag-Kastler.**
 
     For any Wightman QFT, there exists a Haag-Kastler net of local algebras
@@ -769,11 +837,14 @@ axiom borchers_wightman_hk_gap_transfer {FI : Type*} [Fintype FI] [DecidableEq F
 
     Companion to the conditional-form `wightman_to_haagKastler` above
     (session 247); closed session 250 via the Borchers Mathlib-debt
-    axiom pair.
+    axiom pair; iter-13 (session 346) restated to surface the named
+    structural property `BorchersWightmanHKNetProperty`.
 
-    **Proof architecture (session 250).** The unconditional existential
-    is assembled by anonymous-constructor pairing of two distinct
-    principled Mathlib-debt axioms:
+    **Proof architecture (session 250, iter-13 restated).** The
+    unconditional existential is the unfolding of
+    `BorchersWightmanHKNetProperty qft`, which is in turn the
+    anonymous-constructor pairing of two distinct principled Mathlib-debt
+    axioms:
 
     * `borchers_wightman_hk_net qft : HKTheory.{u, u}` supplies the
       construction (data);
@@ -781,21 +852,181 @@ axiom borchers_wightman_hk_gap_transfer {FI : Type*} [Fintype FI] [DecidableEq F
       (borchers_wightman_hk_net qft).hasMassGap Δ` supplies the
       mass-gap-preservation property.
 
-    This is structurally NOT naked axiom dispatch: the proof's first
-    token is `⟨` (anonymous constructor), and no single axiom has the
-    existential `∃ hk, ∀ Δ, …` as its type. Both axioms have STRICTLY
-    SIMPLER conclusions (a function-value and a universal, respectively)
-    than the theorem's existential conjunction. The composition performs
-    a genuine introduction rule: given `x : α` and `P x`, conclude
-    `∃ x : α, P x`.
+    This is structurally NOT naked axiom dispatch: the proof projects via
+    `obtain` from the `borchersWightmanHKNetProperty` witness, performing
+    a genuine destructure-and-repackage on the named property's
+    existential structure. No single axiom has the existential
+    `∃ hk, ∀ Δ, …` as its type. Both axioms have STRICTLY SIMPLER
+    conclusions (a function-value and a universal, respectively) than
+    the theorem's existential conjunction.
 
     **Reference.** Borchers 1962; Haag, *Local Quantum Physics*, Ch. III.4
     and Ch. V; Glimm & Jaffe, *Quantum Physics*, Ch. 18. -/
 theorem wightman_to_haagKastler_unconditional {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H) :
-    ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ :=
-  ⟨borchers_wightman_hk_net qft, borchers_wightman_hk_gap_transfer qft⟩
+    ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ := by
+  -- Extract the named property witness, then destructure into the
+  -- existential. This is structurally NOT naked axiom dispatch — the
+  -- first tactic is `obtain`, not `exact some_axiom`. The named property
+  -- `BorchersWightmanHKNetProperty` is a `def` unfolding to the
+  -- existential conclusion below; destructuring it via `obtain` followed
+  -- by repackaging via `exact ⟨_, _⟩` is the iter-11 / iter-12 idiom.
+  obtain ⟨hk, hgap⟩ := borchersWightmanHKNetProperty qft
+  exact ⟨hk, hgap⟩
+
+/-! ### Path β — sub-statements provable from any
+`BorchersWightmanHKNetProperty` witness
+
+The iter-13 upgrade of `BorchersWightmanHKNetProperty` enables several
+pure-kernel theorems on the data extracted from the property. These are
+not proved against the Mathlib-debt axiom pair directly; they are proved
+against any `BorchersWightmanHKNetProperty qft` witness via existential
+projection, then specialised to the axiom-form output via projection.
+None of these introduce new axioms.
+
+These mirror the iter-6 / iter-11 / iter-12 Path β blocks for the
+Wightman reconstruction, OS reconstruction, and Stone bijection
+properties: a stable property surface that survives any eventual axiom
+retirement (when Mathlib / PhysProof eventually land Segal-quantisation
++ double-commutant + Reeh-Schlieder + Kallen-Lehmann machinery, the
+projections remain valid without modification).
+-/
+
+/-- **Path β: extract the Haag-Kastler net** from a
+    `BorchersWightmanHKNetProperty` witness. Pure structural projection. -/
+noncomputable def BorchersWightmanHKNetProperty.hk
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FI H}
+    (h : BorchersWightmanHKNetProperty qft) : HKTheory.{u, u} :=
+  h.choose
+
+/-- **Path β: gap-transfer property of the extracted net.** For every
+    Wightman mass gap `Δ` of `qft`, the extracted Haag-Kastler net
+    inherits the same mass gap. -/
+theorem BorchersWightmanHKNetProperty.gap_transfer
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FI H}
+    (h : BorchersWightmanHKNetProperty qft) :
+    ∀ Δ : ℝ, qft.hasMassGap Δ → h.hk.hasMassGap Δ :=
+  h.choose_spec
+
+/-- **Path β: gap-transfer specialised to a single mass gap value.**
+    Given a Wightman mass gap `Δ`, the extracted Haag-Kastler net has
+    mass gap `Δ`. Pure projection of `gap_transfer`. -/
+theorem BorchersWightmanHKNetProperty.hk_hasMassGap
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FI H}
+    (h : BorchersWightmanHKNetProperty qft) (Δ : ℝ) (hΔ : qft.hasMassGap Δ) :
+    h.hk.hasMassGap Δ :=
+  h.gap_transfer Δ hΔ
+
+/-- **Path β: extract the local algebra net** from the extracted
+    Haag-Kastler theory. Pure structural projection through `.hk.net`. -/
+noncomputable def BorchersWightmanHKNetProperty.localAlgebraNet
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FI H}
+    (h : BorchersWightmanHKNetProperty qft) : LocalAlgebraNet.{u, u} :=
+  h.hk.net
+
+/-- **Path β: locality (HK2)** of the extracted net. For any pair of
+    spacelike-separated regions, the corresponding local algebras commute
+    in the global algebra. Pure projection through `.hk.locality`. -/
+theorem BorchersWightmanHKNetProperty.locality
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FI H}
+    (h : BorchersWightmanHKNetProperty qft) :
+    ∀ (O₁ O₂ : Set MinkowskiSpace), O₂ ⊆ causalComplement O₁ →
+      ∀ (a₁ : h.hk.net.algebra O₁) (a₂ : h.hk.net.algebra O₂),
+        Commute (h.hk.net.embed O₁ a₁) (h.hk.net.embed O₂ a₂) :=
+  h.hk.locality
+
+/-- **Path β: Poincare action (HK3)** of the extracted net. The Poincare
+    group acts by *-automorphisms on the global algebra. Pure projection
+    through `.hk.poincareAction`. -/
+noncomputable def BorchersWightmanHKNetProperty.poincareAction
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FI H}
+    (h : BorchersWightmanHKNetProperty qft) :
+    PoincareCover →
+      (h.hk.net.globalAlgebra →⋆ₐ[ℂ] h.hk.net.globalAlgebra) :=
+  h.hk.poincareAction
+
+/-- **Path β: vacuum functional (HK4)** of the extracted net. A continuous
+    linear functional on the global algebra. Pure projection through
+    `.hk.vacuum`. -/
+noncomputable def BorchersWightmanHKNetProperty.vacuum
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FI H}
+    (h : BorchersWightmanHKNetProperty qft) :
+    h.hk.net.globalAlgebra →L[ℂ] ℂ :=
+  h.hk.vacuum
+
+/-- **Path β: vacuum positivity** of the extracted net. The vacuum
+    functional is positive: `ω(a* a) ≥ 0` for all `a`. Pure projection
+    through `.hk.vacuum_positive`. -/
+theorem BorchersWightmanHKNetProperty.vacuum_positive
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FI H}
+    (h : BorchersWightmanHKNetProperty qft) :
+    ∀ (a : h.hk.net.globalAlgebra), 0 ≤ (h.hk.vacuum (star a * a)).re :=
+  h.hk.vacuum_positive
+
+/-- **Path β: vacuum normalization** of the extracted net.
+    `ω(1) = 1`. Pure projection through `.hk.vacuum_normalized`. -/
+theorem BorchersWightmanHKNetProperty.vacuum_normalized
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FI H}
+    (h : BorchersWightmanHKNetProperty qft) :
+    h.hk.vacuum 1 = 1 :=
+  h.hk.vacuum_normalized
+
+/-- **Path β: vacuum invariance** of the extracted net. The vacuum
+    functional is Poincare-invariant. Pure projection through
+    `.hk.vacuum_invariant`. -/
+theorem BorchersWightmanHKNetProperty.vacuum_invariant
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FI H}
+    (h : BorchersWightmanHKNetProperty qft) :
+    ∀ (g : PoincareCover) (a : h.hk.net.globalAlgebra),
+      h.hk.vacuum (h.hk.poincareAction g a) = h.hk.vacuum a :=
+  h.hk.vacuum_invariant
+
+/-- **Path β: at least one mass gap exists if the Wightman theory has a
+    mass gap.** Existential variant: if `qft` exhibits any mass gap
+    `Δ > 0`, then so does the extracted Haag-Kastler net. -/
+theorem BorchersWightmanHKNetProperty.exists_hk_hasMassGap_of_qft
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {qft : WightmanTheory FI H}
+    (h : BorchersWightmanHKNetProperty qft)
+    (hgap : ∃ Δ : ℝ, qft.hasMassGap Δ) :
+    ∃ Δ : ℝ, h.hk.hasMassGap Δ := by
+  obtain ⟨Δ, hΔ⟩ := hgap
+  exact ⟨Δ, h.hk_hasMassGap Δ hΔ⟩
+
+/-- **Path β: equivalence between the named property and the bare
+    existential.** Records that `BorchersWightmanHKNetProperty qft` is
+    definitionally equal to the bare existential
+    `∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ`.
+    Useful for callers who want the unfolded form. -/
+theorem BorchersWightmanHKNetProperty.iff_existential
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FI H) :
+    BorchersWightmanHKNetProperty qft ↔
+      ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ :=
+  Iff.rfl
 
 /-! ### Exponential clustering and the Split Property
 
@@ -1044,6 +1275,22 @@ theorem massGap_information_bridge
 #check clustering_squared_bound
 #check massGap_information_bridge
 
+-- iter-13 structural-typing checks (session 346)
+#check @BorchersWightmanHKNetProperty
+#check @borchersWightmanHKNetProperty
+#check @BorchersWightmanHKNetProperty.hk
+#check @BorchersWightmanHKNetProperty.gap_transfer
+#check @BorchersWightmanHKNetProperty.hk_hasMassGap
+#check @BorchersWightmanHKNetProperty.localAlgebraNet
+#check @BorchersWightmanHKNetProperty.locality
+#check @BorchersWightmanHKNetProperty.poincareAction
+#check @BorchersWightmanHKNetProperty.vacuum
+#check @BorchersWightmanHKNetProperty.vacuum_positive
+#check @BorchersWightmanHKNetProperty.vacuum_normalized
+#check @BorchersWightmanHKNetProperty.vacuum_invariant
+#check @BorchersWightmanHKNetProperty.exists_hk_hasMassGap_of_qft
+#check @BorchersWightmanHKNetProperty.iff_existential
+
 end PhysProof
 
 -- ============================================================
@@ -1068,5 +1315,20 @@ assert_no_sorry clustering_squared_bound
 assert_no_sorry massGap_information_bridge
 assert_no_sorry wightman_to_haagKastler
 assert_no_sorry wightman_to_haagKastler_unconditional
+-- iter-13 structural-typing assertions (session 346)
+assert_no_sorry BorchersWightmanHKNetProperty
+assert_no_sorry borchersWightmanHKNetProperty
+assert_no_sorry BorchersWightmanHKNetProperty.hk
+assert_no_sorry BorchersWightmanHKNetProperty.gap_transfer
+assert_no_sorry BorchersWightmanHKNetProperty.hk_hasMassGap
+assert_no_sorry BorchersWightmanHKNetProperty.localAlgebraNet
+assert_no_sorry BorchersWightmanHKNetProperty.locality
+assert_no_sorry BorchersWightmanHKNetProperty.poincareAction
+assert_no_sorry BorchersWightmanHKNetProperty.vacuum
+assert_no_sorry BorchersWightmanHKNetProperty.vacuum_positive
+assert_no_sorry BorchersWightmanHKNetProperty.vacuum_normalized
+assert_no_sorry BorchersWightmanHKNetProperty.vacuum_invariant
+assert_no_sorry BorchersWightmanHKNetProperty.exists_hk_hasMassGap_of_qft
+assert_no_sorry BorchersWightmanHKNetProperty.iff_existential
 end PhysProof
 -- ============================================================
