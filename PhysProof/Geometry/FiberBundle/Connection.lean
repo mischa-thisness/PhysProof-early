@@ -849,6 +849,78 @@ structure HorizontalPath
   is_horizontal : ∀ (t : Set.Icc (0 : ℝ) 1),
     ω.form.apply (lift t) (pathVelocity lift t) = LieAlgebraOf.zero G
 
+/-! ## Iter-19 structural-typing context (session 346)
+
+The historical pair `horizontalLift_ode_existence` and
+`horizontalLift_ode_uniqueness` carried bare-existential / bare-`∀`
+conclusions. The iter-19 upgrade names each conclusion as a Prop-shaped
+property (`HorizontalLiftOdeExistenceProperty` and
+`HorizontalLiftOdeUniquenessProperty`), restates the axioms in terms of
+those properties, and exposes a Path β suite of pure-kernel projections.
+
+The pattern mirrors iter-15 (`LimitKernelWeakStarProperty` in
+`Physics/QFT/Constructive/ThermodynamicLimit.lean`) and iter-18
+(`PathVelocityCoordsProperty` immediately above): the named property is
+logically equivalent to the previous existential / universal conclusion,
+typed via a `def` so that downstream consumers can project structural
+content (the lift, the initial condition, the covering, the
+horizontality, the uniqueness) without re-instantiating the existential
+each time.
+
+**Net axiom delta: +0.** The two axioms remain (one each per existence
+and uniqueness); only their conclusion shape changes from a bare
+existential / `∀` to the named property. The Mathlib gap is unchanged
+(manifold-valued Picard-Lindelöf + Gronwall on `TangentSpace I p`).
+
+**Why principled and not conclusion-discharging.** Each axiom asserts a
+*single* mathematical statement (existence of a horizontal lift / two
+agreeing horizontal lifts) gated on a precise Mathlib referent
+(`Mathlib.Analysis.ODE.PicardLindelof` + `Mathlib.Analysis.ODE.Gronwall`
+specialized to manifolds). The named property carries *exactly* the
+same content; the restatement is purely structural.
+
+**Path β stability.** When Mathlib's manifold-valued Picard-Lindelöf
+lands, the existing path-β projections survive without modification: the
+existing axioms become theorems, and consumers continue to reference
+`HorizontalLiftOdeExistenceProperty.lift`, `.initial_condition`,
+`.covers`, `.horizontal`, etc.
+
+**References.** Kobayashi & Nomizu, Vol. I, Theorem II.3.1
+(existence); Proposition II.3.2 (uniqueness); Mathlib referent
+`Mathlib.Analysis.ODE.PicardLindelof` (Lipschitz-vector-field
+existence) + `Mathlib.Analysis.ODE.Gronwall` (uniqueness via Gronwall);
+architectural upgrade requires `SmoothManifoldWithCorners I P` on the
+total space.
+-/
+
+/-- **Iter-19 named property (session 346):** A horizontal lift of the
+    base path `γ` starting at `p₀` is a path `σ : [0,1] → P` satisfying
+    the three axioms of parallel transport:
+    1. `σ(0) = p₀`  (initial condition)
+    2. `π ∘ σ = γ`  (σ covers γ)
+    3. `ω(pathVelocity σ t) = 0`  (σ is horizontal)
+
+    `HorizontalLiftOdeExistenceProperty` asserts the *existence* of such
+    a `σ`. Mathematically this is the Picard-Lindelöf theorem applied to
+    the horizontal-lift ODE on the total space `P`; computationally
+    (in the placeholder framework) it is a Mathlib-debt axiom because
+    `pathVelocity σ t` is opaque outside the constant-path locus.
+
+    Path β projections (`.lift`, `.initial_condition`, `.covers`,
+    `.horizontal`) recover each conjunct from the existential witness
+    via `Classical.choose` / `choose_spec`. -/
+def HorizontalLiftOdeExistenceProperty
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    (ω : ConnectionForm G P M PB)
+    (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
+    (_hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) : Prop :=
+  ∃ (σ : Set.Icc (0 : ℝ) 1 → P),
+    σ ⟨0, by norm_num⟩ = p₀ ∧
+    (∀ t, PB.proj (σ t) = γ t) ∧
+    (∀ t, ω.form.apply (σ t) (pathVelocity σ t) = LieAlgebraOf.zero G)
+
 /-- Axiomatized ODE existence for horizontal lifts (Picard-Lindelof existence).
 
     Given a connection ω on a principal bundle P -> M, a path γ in M, and a starting
@@ -900,6 +972,13 @@ structure HorizontalPath
     * Local-to-global extension: composing local flows to cover `[0,1]`
       (standard but unformalized for manifolds in Mathlib)
 
+    **Iter-19 (session 346):** conclusion restated via the named property
+    `HorizontalLiftOdeExistenceProperty`, mirroring the iter-15
+    (`LimitKernelWeakStarProperty`) and iter-18
+    (`PathVelocityCoordsProperty`) structural-typing patterns. Logically
+    equivalent to the prior bare-existential conclusion; the restatement
+    enables a stable Path β projection surface for downstream consumers.
+
     REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 -/
 axiom horizontalLift_ode_existence
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -908,10 +987,169 @@ axiom horizontalLift_ode_existence
     (ω : ConnectionForm G P M PB)
     (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
     (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) :
-    ∃ (σ : Set.Icc (0 : ℝ) 1 → P),
-      σ ⟨0, by norm_num⟩ = p₀ ∧
-      (∀ t, PB.proj (σ t) = γ t) ∧
-      (∀ t, ω.form.apply (σ t) (pathVelocity σ t) = LieAlgebraOf.zero G)
+    HorizontalLiftOdeExistenceProperty ω γ p₀ hp₀
+
+/-! ### Path β — sub-statements provable from any
+`HorizontalLiftOdeExistenceProperty` witness
+
+The iter-19 upgrade enables several pure-kernel theorems on the data
+extracted from the property. These are not proved against the
+Mathlib-debt axiom directly; they are proved against any
+`HorizontalLiftOdeExistenceProperty` witness via existential projection.
+None of these introduce new axioms.
+
+These mirror the iter-15 / iter-18 Path β blocks: a stable property
+surface that survives any eventual axiom retirement (when Mathlib gains
+the required smooth-manifold-valued Picard-Lindelöf infrastructure, the
+projections remain valid without modification).
+-/
+
+/-- **Path β: extract the horizontal lift** from a
+    `HorizontalLiftOdeExistenceProperty` witness. Pure structural
+    projection. -/
+noncomputable def HorizontalLiftOdeExistenceProperty.lift
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M} {p₀ : P}
+    {hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩}
+    (h : HorizontalLiftOdeExistenceProperty ω γ p₀ hp₀) :
+    Set.Icc (0 : ℝ) 1 → P :=
+  h.choose
+
+/-- **Path β: initial condition** — the extracted lift starts at `p₀`. -/
+theorem HorizontalLiftOdeExistenceProperty.initial_condition
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M} {p₀ : P}
+    {hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩}
+    (h : HorizontalLiftOdeExistenceProperty ω γ p₀ hp₀) :
+    h.lift ⟨0, by norm_num⟩ = p₀ :=
+  h.choose_spec.1
+
+/-- **Path β: covering property** — the extracted lift covers the base
+    path `γ`. -/
+theorem HorizontalLiftOdeExistenceProperty.covers
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M} {p₀ : P}
+    {hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩}
+    (h : HorizontalLiftOdeExistenceProperty ω γ p₀ hp₀)
+    (t : Set.Icc (0 : ℝ) 1) :
+    PB.proj (h.lift t) = γ t :=
+  h.choose_spec.2.1 t
+
+/-- **Path β: horizontality** — the extracted lift is horizontal, i.e.,
+    the connection form vanishes on its velocity at every time. -/
+theorem HorizontalLiftOdeExistenceProperty.horizontal
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M} {p₀ : P}
+    {hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩}
+    (h : HorizontalLiftOdeExistenceProperty ω γ p₀ hp₀)
+    (t : Set.Icc (0 : ℝ) 1) :
+    ω.form.apply (h.lift t) (pathVelocity h.lift t) = LieAlgebraOf.zero G :=
+  h.choose_spec.2.2 t
+
+/-- **Path β: lift covers the basepoint at the start of the interval.**
+    Specialisation of `covers` at `t = 0`, recovering the input
+    hypothesis `hp₀` through the lift. -/
+theorem HorizontalLiftOdeExistenceProperty.covers_at_zero
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M} {p₀ : P}
+    {hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩}
+    (h : HorizontalLiftOdeExistenceProperty ω γ p₀ hp₀) :
+    PB.proj (h.lift ⟨0, by norm_num⟩) = γ ⟨0, by norm_num⟩ :=
+  h.covers ⟨0, by norm_num⟩
+
+/-- **Path β: lift covers the endpoint at the end of the interval.**
+    Specialisation of `covers` at `t = 1`. The endpoint of the lift
+    lies in the fiber over `γ(1)`. This is the parallel-transport
+    endpoint identity. -/
+theorem HorizontalLiftOdeExistenceProperty.covers_at_one
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M} {p₀ : P}
+    {hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩}
+    (h : HorizontalLiftOdeExistenceProperty ω γ p₀ hp₀) :
+    PB.proj (h.lift ⟨1, by norm_num⟩) = γ ⟨1, by norm_num⟩ :=
+  h.covers ⟨1, by norm_num⟩
+
+/-- **Path β: input-hypothesis preservation.** The starting-point
+    hypothesis `hp₀` is preserved through the property witness — at
+    `t = 0` the lift evaluates to `p₀` (by `initial_condition`), and the
+    projection of `p₀` equals `γ(0)` (by `hp₀`). Useful for downstream
+    code that wants to chain `initial_condition` with `hp₀` without
+    re-deriving. -/
+theorem HorizontalLiftOdeExistenceProperty.proj_lift_zero
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M} {p₀ : P}
+    {hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩}
+    (h : HorizontalLiftOdeExistenceProperty ω γ p₀ hp₀) :
+    PB.proj (h.lift ⟨0, by norm_num⟩) = γ ⟨0, by norm_num⟩ := by
+  rw [h.initial_condition]; exact hp₀
+
+/-- **Path β: the lift packages as a `HorizontalPath`.** The covering
+    and horizontality projections together produce the `HorizontalPath`
+    structure used by `parallelTransport`. This is the key bridge
+    theorem that justifies the iter-19 restatement: any property witness
+    yields a fully-formed `HorizontalPath`. -/
+noncomputable def HorizontalLiftOdeExistenceProperty.toHorizontalPath
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M} {p₀ : P}
+    {hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩}
+    (h : HorizontalLiftOdeExistenceProperty ω γ p₀ hp₀) :
+    HorizontalPath ω γ where
+  lift := h.lift
+  covers := h.covers
+  is_horizontal := h.horizontal
+
+/-- **Iter-19 named property (session 346):** Two horizontal lifts of
+    the same base path `γ` that share an initial condition agree
+    everywhere.
+
+    `HorizontalLiftOdeUniquenessProperty ω γ` is the universal-quantifier
+    statement that for any pair `(σ₁, σ₂)` of paths in `P` with shared
+    initial point, both covering `γ`, both horizontal, the equality
+    `σ₁ t = σ₂ t` holds for all `t ∈ [0,1]`.
+
+    Mathematically this is the uniqueness half of Picard-Lindelöf for
+    the horizontal-lift ODE; in the placeholder framework it is a
+    Mathlib-debt axiom for the same reason as the existence property.
+
+    Path β projections (`.unique`, `.endpoint_eq`, `.lift_eq`) recover
+    pointwise and global equality consequences. -/
+def HorizontalLiftOdeUniquenessProperty
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    (ω : ConnectionForm G P M PB)
+    (γ : Set.Icc (0 : ℝ) 1 → M) : Prop :=
+  ∀ (σ₁ σ₂ : Set.Icc (0 : ℝ) 1 → P),
+    σ₁ ⟨0, by norm_num⟩ = σ₂ ⟨0, by norm_num⟩ →
+    (∀ t, PB.proj (σ₁ t) = γ t) →
+    (∀ t, PB.proj (σ₂ t) = γ t) →
+    (∀ t, ω.form.apply (σ₁ t) (pathVelocity σ₁ t) = LieAlgebraOf.zero G) →
+    (∀ t, ω.form.apply (σ₂ t) (pathVelocity σ₂ t) = LieAlgebraOf.zero G) →
+    ∀ t, σ₁ t = σ₂ t
 
 /-- Axiomatized ODE uniqueness for horizontal lifts (Picard-Lindelof uniqueness).
 
@@ -960,20 +1198,135 @@ axiom horizontalLift_ode_existence
     * A bridge showing the horizontal-lift right-hand side is Lipschitz
       in the TangentSpace metric (requires a metric/bundle metric on TP)
 
+    **Iter-19 (session 346):** conclusion restated via the named property
+    `HorizontalLiftOdeUniquenessProperty`, structurally typing the
+    universal-quantifier conclusion. Logically equivalent; enables a
+    stable Path β projection surface.
+
     REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2 -/
 axiom horizontalLift_ode_uniqueness
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB)
-    (γ : Set.Icc (0 : ℝ) 1 → M)
+    (γ : Set.Icc (0 : ℝ) 1 → M) :
+    HorizontalLiftOdeUniquenessProperty ω γ
+
+/-! ### Path β — sub-statements provable from any
+`HorizontalLiftOdeUniquenessProperty` witness
+
+The iter-19 upgrade enables several pure-kernel theorems on the data
+extracted from the uniqueness property. None of these introduce new
+axioms; they are pure structural consequences of the universal-
+quantifier shape of the property.
+-/
+
+/-- **Path β: pointwise uniqueness** — direct application of the
+    uniqueness property to a specific time `t`. -/
+theorem HorizontalLiftOdeUniquenessProperty.unique_at
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M}
+    (h : HorizontalLiftOdeUniquenessProperty ω γ)
+    (σ₁ σ₂ : Set.Icc (0 : ℝ) 1 → P)
+    (h_start : σ₁ ⟨0, by norm_num⟩ = σ₂ ⟨0, by norm_num⟩)
+    (h_covers₁ : ∀ t, PB.proj (σ₁ t) = γ t)
+    (h_covers₂ : ∀ t, PB.proj (σ₂ t) = γ t)
+    (h_horiz₁ : ∀ t, ω.form.apply (σ₁ t) (pathVelocity σ₁ t) = LieAlgebraOf.zero G)
+    (h_horiz₂ : ∀ t, ω.form.apply (σ₂ t) (pathVelocity σ₂ t) = LieAlgebraOf.zero G)
+    (t : Set.Icc (0 : ℝ) 1) :
+    σ₁ t = σ₂ t :=
+  h σ₁ σ₂ h_start h_covers₁ h_covers₂ h_horiz₁ h_horiz₂ t
+
+/-- **Path β: endpoint equality** — two horizontal lifts agreeing at
+    `t = 0` agree at `t = 1`. Specialisation of the uniqueness property
+    to the endpoint, the most useful case for `parallelTransport`. -/
+theorem HorizontalLiftOdeUniquenessProperty.endpoint_eq
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M}
+    (h : HorizontalLiftOdeUniquenessProperty ω γ)
     (σ₁ σ₂ : Set.Icc (0 : ℝ) 1 → P)
     (h_start : σ₁ ⟨0, by norm_num⟩ = σ₂ ⟨0, by norm_num⟩)
     (h_covers₁ : ∀ t, PB.proj (σ₁ t) = γ t)
     (h_covers₂ : ∀ t, PB.proj (σ₂ t) = γ t)
     (h_horiz₁ : ∀ t, ω.form.apply (σ₁ t) (pathVelocity σ₁ t) = LieAlgebraOf.zero G)
     (h_horiz₂ : ∀ t, ω.form.apply (σ₂ t) (pathVelocity σ₂ t) = LieAlgebraOf.zero G) :
-    ∀ t, σ₁ t = σ₂ t
+    σ₁ ⟨1, by norm_num⟩ = σ₂ ⟨1, by norm_num⟩ :=
+  h σ₁ σ₂ h_start h_covers₁ h_covers₂ h_horiz₁ h_horiz₂ ⟨1, by norm_num⟩
+
+/-- **Path β: full-path equality** — two horizontal lifts agreeing at
+    `t = 0` are pointwise equal as functions `[0,1] → P`. Equivalent to
+    the uniqueness property's full conclusion in `funext` form. -/
+theorem HorizontalLiftOdeUniquenessProperty.lift_eq
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M}
+    (h : HorizontalLiftOdeUniquenessProperty ω γ)
+    (σ₁ σ₂ : Set.Icc (0 : ℝ) 1 → P)
+    (h_start : σ₁ ⟨0, by norm_num⟩ = σ₂ ⟨0, by norm_num⟩)
+    (h_covers₁ : ∀ t, PB.proj (σ₁ t) = γ t)
+    (h_covers₂ : ∀ t, PB.proj (σ₂ t) = γ t)
+    (h_horiz₁ : ∀ t, ω.form.apply (σ₁ t) (pathVelocity σ₁ t) = LieAlgebraOf.zero G)
+    (h_horiz₂ : ∀ t, ω.form.apply (σ₂ t) (pathVelocity σ₂ t) = LieAlgebraOf.zero G) :
+    σ₁ = σ₂ :=
+  funext fun t => h σ₁ σ₂ h_start h_covers₁ h_covers₂ h_horiz₁ h_horiz₂ t
+
+/-- **Path β: starting-point determinism** — two horizontal lifts with
+    the same starting projection are pinned by the start point, in the
+    sense that whenever both σ₁ and σ₂ start at the same point in P
+    over γ(0), every later time-point t has σ₁(t) = σ₂(t). Stated as
+    a corollary of the uniqueness property in Π-form (one binder per
+    target time), useful for downstream proofs that want the
+    universally-quantified equality without manually applying
+    `unique_at` per t. -/
+theorem HorizontalLiftOdeUniquenessProperty.pointwise_eq
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M}
+    (h : HorizontalLiftOdeUniquenessProperty ω γ)
+    (σ₁ σ₂ : Set.Icc (0 : ℝ) 1 → P)
+    (h_start : σ₁ ⟨0, by norm_num⟩ = σ₂ ⟨0, by norm_num⟩)
+    (h_covers₁ : ∀ t, PB.proj (σ₁ t) = γ t)
+    (h_covers₂ : ∀ t, PB.proj (σ₂ t) = γ t)
+    (h_horiz₁ : ∀ t, ω.form.apply (σ₁ t) (pathVelocity σ₁ t) = LieAlgebraOf.zero G)
+    (h_horiz₂ : ∀ t, ω.form.apply (σ₂ t) (pathVelocity σ₂ t) = LieAlgebraOf.zero G) :
+    ∀ t, σ₁ t = σ₂ t :=
+  h σ₁ σ₂ h_start h_covers₁ h_covers₂ h_horiz₁ h_horiz₂
+
+/-- **Path β: combined existence + uniqueness gives a unique horizontal
+    lift in the `∃!` sense.** Packages the two iter-19 properties into
+    the single `ExistsUnique` shape that the parallel-transport API
+    naturally consumes. -/
+theorem HorizontalLiftOdeUniquenessProperty.existsUnique_lift
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    {ω : ConnectionForm G P M PB}
+    {γ : Set.Icc (0 : ℝ) 1 → M} {p₀ : P}
+    {hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩}
+    (hex : HorizontalLiftOdeExistenceProperty ω γ p₀ hp₀)
+    (huniq : HorizontalLiftOdeUniquenessProperty ω γ) :
+    ∃! σ : Set.Icc (0 : ℝ) 1 → P,
+      σ ⟨0, by norm_num⟩ = p₀ ∧
+      (∀ t, PB.proj (σ t) = γ t) ∧
+      (∀ t, ω.form.apply (σ t) (pathVelocity σ t) = LieAlgebraOf.zero G) := by
+  refine ⟨hex.lift, ⟨hex.initial_condition, hex.covers, hex.horizontal⟩, ?_⟩
+  rintro σ ⟨h_start_σ, h_covers_σ, h_horiz_σ⟩
+  apply huniq.lift_eq σ hex.lift
+  · rw [h_start_σ, hex.initial_condition]
+  · exact h_covers_σ
+  · exact hex.covers
+  · exact h_horiz_σ
+  · exact hex.horizontal
 
 /-- Existence of horizontal lifts: given a connection ω, a path γ in M, and a starting
     point p₀ in the fiber over γ(0), there exists a horizontal lift starting at p₀.
