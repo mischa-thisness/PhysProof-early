@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, Menlo, monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1320"/>
+      <stop offset="1" stop-color="#070b14"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <text x="20" y="26" font-size="12" fill="#9ab1d6" letter-spacing="0.6">
+    PhysProof · session 354 iter 7 · plReluSum + uniformPLApprox scaffolding · the general k path begins
+  </text>
+  <text x="20" y="44" font-size="10" fill="#7388ad">
+    list-of-(jump, threshold) pairs subsumes the _k1, _k2, _k3 sequences — uniform in k, list-mappable, encodable as MLP
+  </text>
+
+  <!-- Three concentric formulas: _k1, _k2, _k3 → unified plReluSum -->
+
+  <g transform="translate(60, 80)">
+    <!-- _k1 -->
+    <text x="0" y="0" font-size="11" fill="#f0a05c">_k1 (k=1):</text>
+    <text x="120" y="0" font-size="10" fill="#fce8c4" font-family="ui-monospace">M · |x|</text>
+    <text x="120" y="14" font-size="9" fill="#7388ad" font-family="ui-monospace">= M² · g_1(|x|/M),  g_1(y) = y</text>
+
+    <!-- _k2 -->
+    <text x="0" y="42" font-size="11" fill="#f0a05c">_k2 (k=2):</text>
+    <text x="120" y="42" font-size="10" fill="#fce8c4" font-family="ui-monospace">M/2·|x| + M·relu(|x| − M/2)</text>
+    <text x="120" y="56" font-size="9" fill="#7388ad" font-family="ui-monospace">g_2(y) = y/2 + relu(y − 1/2)</text>
+
+    <!-- _k3 -->
+    <text x="0" y="84" font-size="11" fill="#f0a05c">_k3 (k=3):</text>
+    <text x="120" y="84" font-size="10" fill="#fce8c4" font-family="ui-monospace">M/4·|x| + M/2·(relu(|x|−M/4) +</text>
+    <text x="120" y="98" font-size="10" fill="#fce8c4" font-family="ui-monospace">           relu(|x|−M/2) + relu(|x|−3M/4))</text>
+    <text x="120" y="112" font-size="9" fill="#7388ad" font-family="ui-monospace">g_3(y) = y/4 + (1/2)·sum 3 relus</text>
+
+    <!-- Convergence arrow -->
+    <path d="M 470 50 L 510 80 L 470 110" fill="none" stroke="#56e07a" stroke-width="1.2"/>
+    <path d="M 510 80 L 540 80" stroke="#56e07a" stroke-width="1.2"/>
+
+    <!-- Unified def -->
+    <g transform="translate(540, 50)">
+      <rect x="0" y="0" width="320" height="80" fill="#1a2540" rx="6" stroke="#5b8def" stroke-width="0.8"/>
+      <text x="10" y="20" font-size="11" fill="#9bc2ff" letter-spacing="0.4">noncomputable def</text>
+      <text x="10" y="36" font-size="11" fill="#fce8c4" font-family="ui-monospace">plReluSum slope0 terms y</text>
+      <text x="10" y="52" font-size="9" fill="#7388ad" font-family="ui-monospace">  := slope0 · y + Σ_i j_i · relu(y − t_i)</text>
+      <text x="10" y="72" font-size="11" fill="#fce8c4" font-family="ui-monospace">uniformPLApprox k y</text>
+    </g>
+  </g>
+
+  <g transform="translate(60, 200)">
+    <text x="0" y="0" font-size="11" fill="#e8eef9" letter-spacing="0.4">two warm-up lemmas:</text>
+    <text x="0" y="20" font-size="10" fill="#9bc2ff" font-family="ui-monospace">plReluSum_nil           : plReluSum slope0 [] y = slope0 · y</text>
+    <text x="0" y="34" font-size="10" fill="#9bc2ff" font-family="ui-monospace">uniformPLApprox_zero_eq : uniformPLApprox 0 y = y     (= g_1)</text>
+
+    <text x="0" y="60" font-size="10" fill="#7388ad">next iterations:</text>
+    <text x="0" y="76" font-size="9" fill="#7388ad">  • encoding theorem: M² · uniformPLApprox k (|x|/M) = reluMLP W₁ b₁ W₂ b₂ x</text>
+    <text x="0" y="89" font-size="9" fill="#7388ad">  • error bound: |M² · uniformPLApprox k (|x|/M) − x²| ≤ M²/2^(2(k+1))</text>
+  </g>
+</svg>
