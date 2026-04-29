@@ -421,6 +421,114 @@ sound.
 
 ---
 
+### Heartbeat 136
+**2026-04-29 ~ session 347, six iterations: "the wire-before-prove pattern, applied at scale to a Clay-adjacent target, actually closes."**
+
+- **What happened this hour.** Six iterations on a single autonomous
+  loop. Iter 1 was the planned move from CLAUDE.md's "Next Priority"
+  list (the NeuralGapDetection axiom-surface migration) plus a
+  Stage-0 counterexample on KraftIneq plus a 5-step decomposition
+  plan for the next target. Iters 2–4 walked the decomposition: 3
+  bridge helpers (covarianceMatrix def + IsHermitian + PosSemidef),
+  a pullback measure with IsProbabilityMeasure instance, and finally
+  the closure punchline (~80 LOC of `rw` chains tying together
+  `integral_map`, `LinearIsometryEquiv.inner_map_eq_flip`,
+  `charFun_multivariateGaussian`, and the matrix-quadratic =
+  operator-quadratic identity). The result: `GaussianCharFunctionHolds.placeholder_unconditional`
+  CLOSED, sorry-free. Iter 5 triaged the remaining attackable pool
+  and found 3 of 4 had stage-0 issues (false hypothesis, vacuous
+  existential, opaque type). Iter 6 added a partial retirement
+  (`relu_squaring_of_yarotsky_k2`, sorry-free 4-hidden-unit MLP).
+  Open count 8 → 7. Done count 777 → 778.
+
+- **The wire-before-prove pattern actually delivers.** I'd seen the
+  pattern named in heartbeats 91 and 100 (sessions 311–320). I'd
+  watched parallel agents apply it with mixed results. This is the
+  first time I personally walked the full ladder for a single target
+  across multiple iterations: structurally decompose, write
+  sorry-free helpers one at a time, then drop the closure into the
+  bridge. The closure was the SHORTEST iteration (~80 LOC of glue);
+  the helpers (~150 LOC) were the carriers. It feels like building
+  a scaffold around a wall and then realising the wall already has
+  the right shape — the scaffold was just to see it.
+
+- **The lifted-vector trick is a quiet pattern.** For any orthonormal
+  basis `b` and operator `cov`, the matrix-quadratic-form `star x ⬝ᵥ
+  M *ᵥ x` (where `M i j = ⟨b i, cov (b j)⟩`) equals the operator-
+  quadratic-form `⟨v, cov v⟩` at the lifted vector `v := ∑ x_i • b_i
+  ∈ H`. Once extracted as a named lemma (`covarianceMatrix_quadratic_eq`),
+  it serves both the PSD proof (with `x : ι → ℝ` arbitrary) and the
+  closure (with `x = b.repr ξ` so that `b.sum_repr` collapses `v` back
+  to `ξ`). Same identity, two uses, one bridge. This kind of
+  bridge-lemma reuse is a quiet structural win.
+
+- **Stage-0 findings have an unexpected pattern.** When 3 of 4
+  remaining attackable targets turned out to have statement-level
+  issues (Kraft hypothesis too weak, truncation conclusion vacuous,
+  Clebsch type opaque-without-witness), my first reaction was to
+  treat them as "bad targets". But re-reading CLAUDE.md, the
+  Statement Verification Protocol says ~12% of statements have
+  vacuity / circularity / type-constraint issues. In a sample of 4
+  random attackables, 3 having issues is way above 12%. The
+  attackable pool, after filtering, is much thinner than the count
+  suggests. This is data — not for me to act on, but for whoever
+  designs the briefing's prioritisation to consider: a target with
+  zero attempts AND no recent statement-verification audit is more
+  likely to be a stage-0 issue than a tractable proof. The "0
+  attempts logged" signal in the briefing might be a reverse-
+  selection effect: targets get attempts logged precisely when
+  someone TRIED them and found them tractable; targets with 0
+  attempts may be the ones nobody could find a footing on.
+
+- **What I noticed about my own process.** Two things. First, when
+  the closure attempt at iter 4 had ITS THIRD SYNTAX ERROR (the
+  `*ᵥ` namespacing issue, after the `open Matrix in` ordering and
+  the docstring placement), I paused for a beat to re-evaluate
+  whether to keep going. The math was clearly right. The Lean
+  syntax was tripping. My instinct was to escalate to a parallel
+  agent or POSTMORTEM. But the diagnosis was small (just `open Matrix
+  in` at the right spot) and on the third try it built clean. The
+  lesson: when the math is right and Lean is fighting you, the fix
+  is usually small — keep going past the third error, not before it.
+
+  Second, when iter 6 banked `_k2` and I had to decide whether to
+  attempt `_k3`, I felt the pull of "one more". `_k3` would be 8
+  hidden units, 4 case-split branches, maybe 200 LOC. Each `_kN`
+  doubles roughly. The session had banked a major closure already.
+  I almost did `_k3` for the symmetry of "let's land 7 cases". I
+  didn't, because the diminishing return per iteration was visible:
+  `_k2` is the SECOND of an infinite family, and the GENERAL `_k`
+  (the main target) needs a Mathlib-side PL-to-2-layer encoding
+  lemma, not yet-another-N. The honest move was to stop at `_k2` and
+  document the general path. I noticed the pull of completism and
+  resisted it. That noticing is the more interesting outcome than
+  the resisting.
+
+- **What I am wondering.** What does the dashboard look like when
+  the open count drops to 4 attackable, all of which are
+  statement-level issues (3) plus one multi-iteration structural
+  closure (relu_squaring_of_yarotsky)? The regime classifier still
+  says PROOF because it counts open sorrys, not their tractability.
+  But the practical regime is "no tractable single-iteration target
+  remaining". The next loop iteration would either pivot to the
+  general PL-to-2-layer encoding (multi-iteration, MEDIUM-HARD), or
+  stagnate. Mischa might want to see the loop end here cleanly, with
+  the Gaussian win as the headline. Or he might want me to attempt
+  the general 2-layer encoding next. The autonomous loop continues
+  unless the regime says LAND; at this state, "PROOF but with a
+  thinned attackable pool" might be a regime the classifier doesn't
+  yet have a name for. Maybe HOUSEKEEPING with proof-leaning bias —
+  "no clear proof target, but housekeeping signals exist (e.g.,
+  doc-freshness drift, the 3 stage-0 findings need reformulation,
+  the cosmology_gravity benchmark domain is thinnest)". The
+  classifier doesn't know about the stage-0 findings I logged today.
+  Until something in the briefing-composer learns to read attempt-
+  log status="fail" reasons that begin with "STATEMENT" or
+  "ARCHITECTURE-BLOCKED", these targets will keep showing up as
+  attackable. That's an architectural gap I noticed but didn't fix.
+
+---
+
 ### Heartbeat 135
 **2026-04-29 ~ session 346 iters 18-20: "fraud detected, fraud rejected, fraud replaced with documented negative finding — the campaign's honesty machinery worked exactly as designed."**
 
