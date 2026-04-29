@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-29T16:02:09.293767",
+  "generated": "2026-04-29T17:29:15.453520",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -10173,9 +10173,9 @@
         "neural_gap_detection",
         "prediction_equiv"
       ],
-      "attempts": 3,
-      "last_attempt": "2026-04-29T11:44:29.751736",
-      "last_attempt_notes": "[success] decomposition:_k3-completed: _k3 partial retirement landed sorry-free (8 hidden units, 4-case proof, AM-GM closure per case). Helper relu_pos_neg_offset lifted public for k\u22652 reuse. Pattern now confirmed scales: each k requires 2^(k+1) hidden units, 2^k cases, same AM-GM-per-case closure. The general PL-to-2-layer encoding remains the structural target for the headline.",
+      "attempts": 5,
+      "last_attempt": "2026-04-29T17:14:52.372868",
+      "last_attempt_notes": "[success] decomposition:math-identity-pos-neg-form: Math identity plReluSum_scaled_eq_pos_neg_form proved sorry-free (~50 LOC). Plus relu_smul_nonneg helper. Identity: M\u00b2 \u00b7 plReluSum slope0 terms (|x|/M) = pos-neg ReLU decomposition. The mathematical core that lets the matrix-form encoding be derived mechanically. Build clean (8294 jobs).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10207,13 +10207,27 @@
           "result": "success",
           "reason": "_k3 partial retirement landed sorry-free (8 hidden units, 4-case proof, AM-GM closure per case). Helper relu_pos_neg_offset lifted public for k\u22652 reuse. Pattern now confirmed scales: each k requires 2^(k+1) hidden units, 2^k cases, same AM-GM-per-case closure. The general PL-to-2-layer encoding remains the structural target for the headline.",
           "timestamp": "2026-04-29T11:44:29.751736"
+        },
+        {
+          "session": 357,
+          "strategy": "decomposition:encoding-plus-error-bound",
+          "result": "partial",
+          "reason": "Stage 3 decomposition. Headline = encoding lemma (plReluSum-shaped \u2192 reluMLP via pos-neg ReLU pairs) + error bound (variable-k case-split-by-find + AM-GM). Headline composes 10 LOC. Starting with encoding lemma since it's mechanical pattern-matching.",
+          "timestamp": "2026-04-29T17:02:27.208459"
+        },
+        {
+          "session": 357,
+          "strategy": "decomposition:math-identity-pos-neg-form",
+          "result": "success",
+          "reason": "Math identity plReluSum_scaled_eq_pos_neg_form proved sorry-free (~50 LOC). Plus relu_smul_nonneg helper. Identity: M\u00b2 \u00b7 plReluSum slope0 terms (|x|/M) = pos-neg ReLU decomposition. The mathematical core that lets the matrix-form encoding be derived mechanically. Build clean (8294 jobs).",
+          "timestamp": "2026-04-29T17:14:52.372868"
         }
       ],
       "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3408,
+      "line": 3563,
       "name": "theorem universal_approximation_certified_unconditional",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified_unconditional",
@@ -10304,7 +10318,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 8 lines. approx_bound is component-wise, abs_le.mp extracts gap_fn \u2265 network - \u03b5 > 2\u03b5 - \u03b5 > 0.",
-      "line": 3620,
+      "line": 3775,
       "missing_typeclasses": [],
       "name": "theorem neural_certified_gap_detection",
       "reference": "",
@@ -10350,7 +10364,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 5 lines. Zero network trivially approximates zero placeholder target function.",
-      "line": 3656,
+      "line": 3811,
       "missing_typeclasses": [],
       "name": "theorem neural_extends_bf_gap_detector",
       "reference": "Hornik, Neural Networks 4 (1991) 251-257",
@@ -43971,6 +43985,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 0
+    "vacuous_count": 20
   }
 }

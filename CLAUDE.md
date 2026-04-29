@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-29T16:02:29-06:00 -->
+<!-- Last updated: 2026-04-29T17:29:35-06:00 -->
 
 ## Current Project State
 
@@ -677,6 +677,7 @@ Build completed successfully.
 - Stuck: 3
 
 ### Recently Proven
+- `GaussianCharFunctionHolds.placeholder_unconditional` — session 356
 - `physproof_isAware_unconditional` — session 258
 - `areaSpectrum_discrete` — session 254
 - `bdAction_2d_chain_example` — session 254
@@ -688,10 +689,13 @@ Build completed successfully.
 - `bosonSectorCore` — session 237
 - `fermionSectorCore` — session 237
 - `annihilationComponent_adjoint` — session 237
-- `proj_inner_diag_of_measurable_agreement` — session 219
 
 ### Sessions Completed
-       355 sessions
+       357 sessions
 
 ### Next Priority
-(check latest journal)
+The natural next pieces are independent and either could land first:
+
+1. **Matrix-form encoding for variable `K`.** Define `yarotskyMLP K M` as four explicit matrices, prove `reluMLP yarotskyMLP K M (fun _ => x) 0 = M^2 · uniformPLApprox K (|x|/M)` using `finProdFinEquiv` re-indexing + this session's math identity.
+
+2. **Variable-K error bound.** `|M² · uniformPLApprox K (|x|/M) - x²| ≤ M²/4^(K+1)` for `|x| ≤ M`. Proof: case-split-by-find on which subinterval, factor, AM-GM. Estimated 200–300 LO

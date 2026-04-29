@@ -2998,3 +2998,203 @@
 [16:02:26] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [16:02:28] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [16:02:28] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[16:02:32] pipeline_step | phase_d | end: pushed 11ff1e85 to Forgejo
+[16:02:32] session_end | 356 | **Outcome:** (N/M targets proved, K false statements found, J restructured.). 0 open, 0 done
+[16:02:32] context |  | 436047/1000000
+[16:02:34] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 6738,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 158,
+  "ts": "2026-04-29T16:02:34"
+}
+[16:02:35] context |  | 436047/1000000
+[16:02:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 6740,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 158,
+  "ts": "2026-04-29T16:02:35"
+}
+[16:03:38] context |  | 436047/1000000
+[16:03:40] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 6804,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 159,
+  "ts": "2026-04-29T16:03:40"
+}
+[16:04:31] pipeline_step | complete | session 356 complete: +-778 proofs, 0 done, 144s
+[16:06:46] lakebuild | full | PASS 2s · 32060 lines · 2597 warn · 0 sorry
+[16:58:29] session_start | session_357 | session 357 starting
+[16:58:31] pipeline_step | build | session 357: build clean
+[16:58:32] context |  | 57187/1000000
+[16:58:34] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 10098,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-29T16:58:34"
+}
+[16:58:40] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[16:58:49] pipeline_step | integrity | session 357: all checks complete (0 failures)
+[16:58:49] briefing | session_357 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[16:58:49] briefing | session_357 | compose start
+[16:58:50] briefing | session_357 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[16:58:50] briefing | session_357 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[16:58:50] briefing | session_357 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[16:58:51] briefing | session_357 | tier: SELF-AUDIT (blind spots · instructions)
+[16:58:51] briefing | session_357 | REFERENCE tier → .session-briefing.reference.md (42KB, lazy)
+[16:58:51] briefing | session_357 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[16:58:51] briefing | session_357 | compose complete · 94KB · 40 sections
+[16:58:51] pipeline_step | briefing | session 357: briefing written (94KB)
+[16:58:54] context |  | 0/1000000
+[16:58:55] context |  | 57187/1000000
+[16:58:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 10120,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-29T16:58:56"
+}
+[16:58:56] build | 357 | session start: build clean (32060 lines, 0
+0 sorry)
+[16:59:35] strategy | session_357 | session 357: briefing ingested; specific strategy events to follow as work begins
+[16:59:36] session_start | session_357 | briefing ingested — session 357 active
+[16:59:36] insight | session_357_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0d1117" rx="4"/>
+
+  <!-- Art: weather -->
+  <ellipse cx="66" cy="10" rx="24" ry="11" fill="#44475a" opacity="0.3"/>
+<ellipse cx="94" cy="24" rx="16" ry="8" fill="#44475a" opacity="0.3"/>
+<ellipse cx="123" cy="15" rx="17" ry="9" fill="#44475a" opacity="0.3"/>
+<path d="M 66,25 l 3,8 l -5,0 l 4,12" fill="none" stroke="#ffb86c" stroke-width="1.5" opacity="0.6">
+  <animate attributeName="opacity" values="0;0.8;0;0.6;0" dur="3s" repeatCount="indefinite"/>
+</path>
+<line x1="0" y1="58" x2="900" y2="58" stroke="#44475a" stroke-width="0.5" opacity="0.15"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#50fa7b" font-size="9" font-family="monospace" font-weight="bold">SESSION 357</text>
+  <text x="310" y="14" fill="#ffb86c" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff79c6" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0d1117" rx="2" stroke="#44475a" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ffb86c" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#44475a" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#44475a" font-size="7" font-family="monospace">compliance: 45/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-29 16:59</text>
+  <text x="700" y="58" fill="#44475a" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">fresh eyes on old sorrys</text>
+</svg>
+[16:59:41] context |  | 107362/1000000
+[16:59:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 10168,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 1,
+  "ts": "2026-04-29T16:59:43"
+}
+[17:00:03] session_start | 357 | encoding theorem for relu_squaring_of_yarotsky — the leveraged structural target carried forward across sessions 348-356
+[17:02:23] strategy | relu_squaring_of_yarotsky | Effort Stage 0: statement verified across 3 prior attempts. Stage 3 decomposition: split headline into (E) general encoding lemma — 'plReluSum-shaped data with non-negative thresholds becomes explicit reluMLP via pos-neg ReLU pairs'; (B) error bound — '|M²·uniformPLApprox K (|x|/M) - x²| ≤ M²/4^(K+1)' via case-split-by-find on subinterval, factor as quadratic with zeros at boundaries, AM-GM. Headline composes by picking K=k-1 (k≥1) or zero MLP (k=0). Smallest first piece: try encoding lemma generic over (slope0, terms) — if mechanical, composes upward; if not, pivot.
+[17:09:41] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | FAIL 12s · 5 errors · error: NeuralApproximation.lean:2153:4: No goals to be solved error: NeuralApproximation.lean:2170:44: Function expected at 
+[17:14:25] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 12s · 20213 lines · 816 warn · 0 sorry
+[17:14:48] discovery | relu_squaring_of_yarotsky | Stage 3 partial-progress: math identity 'plReluSum_scaled_eq_pos_neg_form' landed (~50 LOC, sorry-free). Plus helper 'relu_smul_nonneg' (5 LOC). The identity says: M² · plReluSum slope0 terms (|x|/M) = slope0·M·(relu(x) + relu(-x)) + Σⱼ M·jⱼ·(relu(x - tⱼ·M) + relu(-x - tⱼ·M)). This is the *mathematical core* of the PL-to-2-layer encoding — the natural pos-neg ReLU decomposition that a 2-layer MLP can compute. Remaining: matrix-form construction (mechanical Lean engineering) + variable-K error bound.
+[17:20:58] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | FAIL 12s · 5 errors · error: NeuralApproximation.lean:2216:4: unexpected token '('; expected command error: NeuralApproximation.lean:2216:20: unexpected token ','; expected identifier 
+[17:21:35] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 12s · 20223 lines · 817 warn · 0 sorry
+[17:22:45] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | FAIL 12s · 3 errors · error: NeuralApproximation.lean:2235:78: unsolved goals error: Lean exited with code 1 
+[17:25:19] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 12s · 20251 lines · 821 warn · 0 sorry
+[17:25:41] insight | uniformPLApprox | Math identity composes: K=1 bridge (1-term list, 4-unit MLP form) + K=2 bridge (3-term list, 8-unit MLP form), each ~25-30 LOC using plReluSum_scaled_eq_pos_neg_form. The list induction step fires 1× then 3× in the two cases. The same pattern would work for K≥3 — the only obstacle for general K is the matrix-form indexing (Fin (2^(K+1))) and the variable-K case-split-by-find error bound.
+[17:25:45] pattern | PL-encoding | PATTERN: scaled-PL-as-pos-neg-ReLU-sum. For M > 0, M² · plReluSum slope0 terms (|x|/M) = slope0·M·(relu(x) + relu(-x)) + Σⱼ M·jⱼ·(relu(x - tⱼ·M) + relu(-x - tⱼ·M)). Each term in the list becomes 2 hidden ReLU units in the equivalent 2-layer MLP. The proof: list induction + relu_smul_nonneg (rescaling) + relu_pos_neg_offset (collapsing pos-neg pair) + relu_add_relu_neg (slope0 case). Reusable for any 1D PL function with non-negative thresholds.
+[17:28:58] milestone | session-357 | Iteration 1 complete: math identity (plReluSum_scaled_eq_pos_neg_form) + K=1 sanity bridge + K=2 sanity bridge — all sorry-free, ~115 LOC net, 3 atomic commits, build clean (8294 jobs). Encoding side of relu_squaring_of_yarotsky substantially advanced. Headline still has 1 sorry pending matrix-form construction (Lean engineering) + variable-K error bound (case-split-by-find + AM-GM).
+[17:29:01] connection | uniformPLApprox | Connection: this session's K=2 sanity bridge produces *literally* the 8-unit MLP equation that relu_squaring_of_yarotsky_k3 (proved session 348) constructs by hand. The math identity collapses ~30-50 LOC of _k3's manual computation to one application of plReluSum_scaled_eq_pos_neg_form. The _k1, _k2, _k3 partial retirements are now refactorable to ~10-15 LOC each via the same composition pattern.
+[17:29:32] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[17:29:34] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[17:29:34] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
