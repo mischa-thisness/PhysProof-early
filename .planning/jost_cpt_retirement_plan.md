@@ -305,6 +305,69 @@ phantom `inductive | mk` to a real `def` capturing the
 `negI_in_identityComponent` content, which would actually retire
 `jost_point_total_reflection_axiom`.
 
+### Session 346 Stream D iter 4 — `jostPath_det_eq_one` closed sorry-free
+
+Continuation of iter 3. Worktree
+`worktree-agent-ad42525bb0e1e06d9`, files touched:
+`PhysProof/Physics/QFT/Axioms/PoincareGroup.lean` only.
+
+**Sorry-free landings (2 new declarations, ~50 LOC):**
+
+* `jostPath_eq_explicit` (private) — entry-by-entry equality between
+  the abstract `jostPath t = c•I + s•A` form and the literal `!![]`-matrix
+  in row-major notation. Proved by `ext i j; fin_cases i <;> fin_cases j
+  <;> simp [...]`. ~10 LOC.
+* **`jostPath_det_eq_one`** (the iter-3 sorry, **now closed
+  sorry-free**) — strategy γ from the iter-4 dispatch prompt:
+  Laplace expansion via `Matrix.det_succ_row_zero` along row 0,
+  then 3×3 sub-determinants via `Matrix.det_fin_three`, then
+  `linear_combination (c*c + s*s + 1) * htrig - (s*s * (c*c + s*s)) * hI2`
+  to close the polynomial. The `linear_combination` coefficients were
+  derived by computing `LHS - 1 = (c² + s²)(c² - s²·I²) - 1` and
+  expressing as a linear combination of `htrig - 0` and `hI2 - 0`.
+
+**Iter-3 sorry status:**
+
+* `jostPath_det_eq_one` — **CLOSED** sorry-free.
+* `negI_in_identityComponent` — now also CLOSED sorry-free
+  transitively (its only `sorry`-dependency was via
+  `jostPath_det_eq_one`). `#print axioms` confirms only
+  `[propext, Classical.choice, Quot.sound]`.
+
+**Tracked sorrys (0):** `PoincareGroup.lean` is now sorry-free. The
+Ingredient C (Jost-point reflection) topological prerequisite —
+`negI_in_identityComponent` — is fully proved sorry-free. The
+remaining work to retire `jost_point_total_reflection_axiom` is
+upgrading `JostPointReflectionProperty` from its phantom
+`inductive | mk` to a real definition capturing the
+`negI_in_identityComponent` content; that is a separate (smaller)
+session.
+
+**Key technique discovery.** The iter-3 blocker — `simp` heartbeating
+on the `Matrix.det_fin_four` polynomial — is sidestepped by **not**
+asking `simp` to do the polynomial work. Instead, `simp` reduces the
+4×4 determinant to a closed-form polynomial `c · (c·c·c + s·s·c) +
+(-1)^3 · (s·I) · (c·c·(s·I) + s·s·(s·I))`, and `linear_combination`
+handles the algebraic collection (which calls `ring` internally with
+the right hypothesis multipliers). This separates the "expansion"
+work (`simp`) from the "polynomial identity" work
+(`linear_combination`), neither of which is too heavy on its own.
+
+**Build status.** Full project build 8528/8528 clean (verified after
+the iter-4 commit). `#print axioms PhysProof.jostPath_det_eq_one`
+reports only `[propext, Classical.choice, Quot.sound]`.
+
+**Net axiom count change.** Zero — no new `axiom` declarations; one
+new `private theorem` (`jostPath_eq_explicit`) and one closed sorry
+(`jostPath_det_eq_one`). The total count of OPEN sorrys in this file
+went from 1 → 0. `PoincareGroup.lean` joins the project's
+0-open-sorry roster.
+
+**No existing axioms retired.** `jost_point_total_reflection_axiom`
+remains an axiom; this iteration finished the topological prerequisite
+under it. Retirement requires the `JostPointReflectionProperty` upgrade
+mentioned above.
+
 ### Session 346 Stream D iter 3 — `jostPath_metric_preserve` closed sorry-free
 
 Continuation of iter 2. Worktree `worktree-agent-aaf59f80138bfa1f1`,

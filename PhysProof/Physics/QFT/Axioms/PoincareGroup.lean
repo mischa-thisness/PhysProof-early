@@ -1229,52 +1229,90 @@ theorem jostPath_metric_preserve (t : ℝ) :
       Matrix.transpose_one]
   exact jost_aux_bilinear A η c s htrig hanti hAtηA
 
+/-- The Jost path equals an explicit `4 × 4` complex matrix in
+    Mathlib's `!![]` notation. The four nonzero patterns visible
+    here are the two `2 × 2` "sub-blocks" of `jostGenerator`:
+    a real rotation `((c, -s), (s, c))` on indices `{1, 2}` and an
+    imaginary-axis "rotation" `((c, s·i), (s·i, c))` on indices
+    `{0, 3}`. Used for `jostPath_det_eq_one` below. -/
+private theorem jostPath_eq_explicit (t : ℝ) :
+    jostPath t = !![(Real.cos (t * Real.pi) : ℂ), 0, 0,
+                       (Real.sin (t * Real.pi) : ℂ) * Complex.I;
+                    0, (Real.cos (t * Real.pi) : ℂ),
+                       -(Real.sin (t * Real.pi) : ℂ), 0;
+                    0, (Real.sin (t * Real.pi) : ℂ),
+                       (Real.cos (t * Real.pi) : ℂ), 0;
+                    (Real.sin (t * Real.pi) : ℂ) * Complex.I, 0, 0,
+                       (Real.cos (t * Real.pi) : ℂ)] := by
+  unfold jostPath jostGenerator
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
+          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ,
+          Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
+
 /-- **Determinant of the Jost path is 1 (named referent).**
 
     For every real `t`, `(jostPath t).det = 1`. The path matrix has
-    explicit block structure
+    explicit structure
     ```
         ⎡ c    0  0   s·i ⎤
         ⎢ 0    c  -s  0   ⎥
         ⎢ 0    s  c   0   ⎥
         ⎣ s·i  0  0   c   ⎦
     ```
-    with `c = cos(tπ)`, `s = sin(tπ)`. The two non-overlapping
-    2 × 2 blocks (`{1,2}` × `{1,2}` real-rotation block and
-    `{0,3}` × `{0,3}` imaginary-boost block) each have determinant
-    `c² + s² = 1`, so the total determinant is `1 · 1 = 1`.
+    with `c = cos(tπ)`, `s = sin(tπ)`.
 
-    **Status (iter 3, open).** The metric-preservation calculation
-    `jostPath_metric_preserve` is closed sorry-free; the determinant
-    calculation requires explicit 4 × 4 Laplace expansion, which
-    Mathlib does not currently expose as `Matrix.det_fin_four`. A
-    cleaner approach uses block-determinant lemmas
-    (`Matrix.det_fromBlocks` or `Matrix.det_of_upperTriangular`),
-    but the path matrix is not literally block-diagonal — the two
-    sub-blocks live on disjoint index sets `{0,3}` and `{1,2}`,
-    requiring an index-permutation argument. -/
+    **Proof outline.** Substitute the explicit `!![]`-form via
+    `jostPath_eq_explicit`. Expand `det` via Laplace along row 0
+    (`Matrix.det_succ_row_zero`); only the `(0,0) = c` and
+    `(0,3) = s·i` entries contribute. Each cofactor is a 3×3 determinant
+    handled by `Matrix.det_fin_three`. After the four-term Laplace +
+    9-term `det_fin_three` expansion, the resulting polynomial
+    `(c² + s²)·(c² − s²·I²)` is closed via `linear_combination` using
+    `htrig : c·c + s·s = 1` and `hI2 : Complex.I^2 = -1`. The combination
+    coefficients `(c·c + s·s + 1) · htrig − (s·s · (c·c + s·s)) · hI2`
+    expand to `(c² + s²)² − 1 − s²·(c² + s²)·(I² + 1)`, which matches
+    `LHS − 1 = (c² + s²)·(c² − s²·I²) − 1`.
+
+    **Closed (session 346 Stream D iter 4).** Sorry-free.
+    The Mathlib gap "no `Matrix.det_fin_four`" is sidestepped by the
+    direct `Laplace + det_fin_three + linear_combination` chain. -/
 theorem jostPath_det_eq_one (t : ℝ) : (jostPath t).det = 1 := by
-  -- NOTE (Stream D iter 3): tracked sorry. The two algebraic
-  -- ingredients are clear:
-  --   (1) Reduce `(jostPath t).det` to a polynomial in `c, s, Complex.I`
-  --       via 4×4 Laplace expansion. The path matrix has block-permuted
-  --       structure: rows/cols `{0,3} × {0,3}` form the "boost block"
-  --       `[[c, s·i], [s·i, c]]` (det = c² - (s·i)² = c² + s²),
-  --       and rows/cols `{1,2} × {1,2}` form the "rotation block"
-  --       `[[c, -s], [s, c]]` (det = c² + s²). Total det = (c²+s²)² = 1.
-  --   (2) Apply `Real.cos_sq_add_sin_sq` to collapse `(c²+s²)² = 1`.
-  --
-  -- Mathlib gap: no `Matrix.det_fin_four`. The block decomposition above
-  -- via `Matrix.det_fromBlocks` requires reordering indices `{0,3,1,2}`
-  -- → `{0,1,2,3}` (a permutation), which incurs a sign factor that
-  -- happens to be `+1` (the `(0,3,1,2)` cycle has sign `+1`).
-  -- Alternative (Strategy iter 4+): redefine `jostPath` as the literal
-  -- 4×4 `!![]` matrix from the start, then `det_succ_row_zero` +
-  -- `det_fin_three` expansion is direct (we attempted this in iter 3
-  -- but `simp` heartbeated out at >500k iterations on the resulting
-  -- algebraic polynomial; needs more careful tactic engineering or
-  -- a custom `det_fin_four_explicit` lemma).
-  sorry
+  -- Substitute the explicit literal-matrix form of `jostPath t`.
+  rw [jostPath_eq_explicit]
+  -- Bind shorthand `c, s`.
+  set c : ℂ := (Real.cos (t * Real.pi) : ℂ) with hc_def
+  set s : ℂ := (Real.sin (t * Real.pi) : ℂ) with hs_def
+  -- Trig identity, lifted to ℂ (`c·c + s·s = 1`).
+  have htrig : c * c + s * s = (1 : ℂ) := by
+    have hreal : Real.cos (t * Real.pi) ^ 2 + Real.sin (t * Real.pi) ^ 2 = 1 :=
+      Real.cos_sq_add_sin_sq _
+    have hC : ((Real.cos (t * Real.pi) : ℂ)) ^ 2 +
+              ((Real.sin (t * Real.pi) : ℂ)) ^ 2 = 1 := by exact_mod_cast hreal
+    have h' : (Real.cos (t * Real.pi) : ℂ) * (Real.cos (t * Real.pi) : ℂ) +
+              (Real.sin (t * Real.pi) : ℂ) * (Real.sin (t * Real.pi) : ℂ) =
+              ((Real.cos (t * Real.pi) : ℂ)) ^ 2 +
+              ((Real.sin (t * Real.pi) : ℂ)) ^ 2 := by ring
+    show (Real.cos (t * Real.pi) : ℂ) * (Real.cos (t * Real.pi) : ℂ) +
+         (Real.sin (t * Real.pi) : ℂ) * (Real.sin (t * Real.pi) : ℂ) = 1
+    rw [h']; exact hC
+  -- `Complex.I^2 = -1`, exposed for `ring`.
+  have hI2 : Complex.I ^ 2 = -1 := by rw [sq]; exact Complex.I_mul_I
+  -- Compute the 4×4 determinant by Laplace expansion along row 0 +
+  -- 3×3 sub-determinants. Only entries `(0,0) = c` and `(0,3) = s·i`
+  -- of row 0 contribute. The result is `(c² - s²·I²)(c² + s²) =
+  -- (c² + s²)² = 1` after using `htrig` twice (via `linear_combination`).
+  rw [Matrix.det_succ_row_zero]
+  simp [Fin.sum_univ_four, Matrix.det_fin_three, Matrix.submatrix_apply,
+        Fin.succAbove, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_succ, Matrix.cons_val_fin_one, Matrix.head_cons,
+        Matrix.head_fin_const]
+  -- After `simp`, the goal collapses to:
+  -- `c * (c * c * c + s * s * c) + (-1)^3 * (s * Complex.I) * (c * c * (s * Complex.I) + s * s * (s * Complex.I)) = 1`
+  -- which is `(c² + s²) · (c² - s²·I²) = 1`. Use `linear_combination`
+  -- with the trig identity `htrig` and `hI2 : Complex.I^2 = -1`.
+  linear_combination (c * c + s * s + 1) * htrig - (s * s * (c * c + s * s)) * hI2
 
 
 /-- **Topological connectedness: −I lies in the identity component
@@ -1287,7 +1325,7 @@ theorem jostPath_det_eq_one (t : ℝ) : (jostPath t).det = 1 := by
     * `jostPath_metric_preserve t` gives the metric-preservation
       condition (closed sorry-free, iter 3).
     * `jostPath_det_eq_one t` gives the determinant condition
-      (currently a tracked sorry; see above).
+      (closed sorry-free, iter 4 — Strategy γ via Laplace + det_fin_three).
 
     The boundary values are `jostPath 0 = 1` (`jostPath_zero`) and
     `jostPath 1 = -1` (`jostPath_one`), and the path is continuous

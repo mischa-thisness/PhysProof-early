@@ -599,8 +599,9 @@ axiom bargmann_hall_wightman_extension_axiom
     * PhysProof's `PoincareGroup.lean` gains the explicit identity
       `−I ∈ (SO(4, ℂ))_0`.
 
-    **Session 345 Stream D iter 2 progress.** PhysProof now has the
-    second bullet's load-bearing infrastructure landed:
+    **Session 345-346 Stream D iter 2-4 progress.** PhysProof now has the
+    second bullet's load-bearing infrastructure landed and **fully
+    sorry-free** (sessions 345 → 346):
 
     * `LorentzGroupC` — the complexified Lorentz group as a subtype
       (`PhysProof/Physics/QFT/Axioms/PoincareGroup.lean`).
@@ -614,13 +615,14 @@ axiom bargmann_hall_wightman_extension_axiom
       `t ↦ cos(tπ) • 1 + sin(tπ) • A`.
     * `jostPath_zero`, `jostPath_one`, `jostPath_continuous` — proofs
       that `γ(0) = 1`, `γ(1) = −I`, and `γ` is continuous (sorry-free).
+    * `jostPath_metric_preserve` — `(jostPath t)ᵀ · η · (jostPath t) = η`
+      (sorry-free, iter 3 via `jost_aux_AtηA` + `jost_aux_bilinear`).
+    * `jostPath_det_eq_one` — `(jostPath t).det = 1` (sorry-free, iter 4
+      via `Matrix.det_succ_row_zero` + `Matrix.det_fin_three` +
+      `linear_combination`).
     * `negI_in_identityComponent` — the topological connectedness
       statement, asserting the existence of a continuous path from
-      `1` to `−I` through `LorentzGroupC`. **Open**: the metric-
-      preservation calculation (`(jostPath t)ᵀ η (jostPath t) = η`)
-      remains as a single tracked sorry. The matrix-algebra ingredients
-      are landed; only the bilinearity-expansion + collection step
-      remains.
+      `1` to `−I` through `LorentzGroupC` (sorry-free, iter 4).
 
     **References.** Jost, *Helv. Phys. Acta* 30 (1957) 409–416, Thm 1;
     Streater & Wightman, *PCT, Spin and Statistics*, §4.3, Thm 4-3.

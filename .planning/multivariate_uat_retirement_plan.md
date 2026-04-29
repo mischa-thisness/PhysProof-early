@@ -115,7 +115,7 @@ Concretely: `m = 2n` hidden units, `W₁` is the `(n, -n)`-block matrix,
   elements (fourth partial retirement alongside `_k0`, `_K_empty`,
   `_zero` from session 345 iter 1)
 
-### Phase C: Yarotsky's squaring (~300 lines) — **PARTIAL session 346 iter 3**
+### Phase C: Yarotsky's squaring (~300 lines) — **MOSTLY DONE session 346 iter 4**
 
 Construct `relu_squaring (M : ℝ) (k : ℕ) : ReLUMLPDescription` such
 that `|relu_squaring M k x - x²| ≤ 2^{-2k} · M²` for all `|x| ≤ M`.
@@ -127,53 +127,85 @@ References:
 - Petersen-Voigtlaender, *Neural Networks* 108 (2018) 296-330.
 - Liang-Srikant, *ICLR* 2017 (depth-vs-width separation).
 
-**Status (Stream C iter 3, session 346): Tier 3 outcome — infrastructure
-proved, headline error bound stated with named-referent gap.**
+**Status (Stream C iter 4, session 346): the inductive Yarotsky bound
+is fully proved — only the explicit MLP encoding remains.**
 
-Landed (zero `sorryAx` per `#print axioms`):
-- `Yarotsky.tooth : ℝ → ℝ` — the triangular-wave function defined as a
-  3-ReLU sum `2·relu(x) − 4·relu(x − 1/2) + 2·relu(x − 1)`.
-- `Yarotsky.tooth_eq_left/right` — the canonical `2x` and `2 − 2x` formulas
-  on the two halves of `[0, 1]`.
-- `Yarotsky.tooth_zero/one/half` — boundary and peak values.
-- `Yarotsky.tooth_mapsTo_unit_interval` — `tooth([0, 1]) ⊂ [0, 1]`.
-- `Yarotsky.tooth_continuous` — continuity of `tooth`.
-- `Yarotsky.toothIter : ℕ → ℝ → ℝ` — `s`-fold iterate of `tooth`.
-- `Yarotsky.toothIter_zero/succ` — the recursive defining equations.
-- `Yarotsky.toothIter_mapsTo_unit_interval` — `[0, 1]` invariant under iteration.
-- `Yarotsky.toothIter_continuous` — continuity of every iterate.
+Landed in iter 3 (zero `sorryAx` per `#print axioms`):
+- `Yarotsky.tooth : ℝ → ℝ` — the triangular-wave function.
+- `Yarotsky.tooth_eq_left/right`, `tooth_zero/one/half`, `tooth_continuous`,
+  `tooth_mapsTo_unit_interval`.
+- `Yarotsky.toothIter : ℕ → ℝ → ℝ` — `s`-fold iterate of `tooth`,
+  with `toothIter_zero/succ`, `toothIter_continuous`,
+  `toothIter_mapsTo_unit_interval`.
 - `Yarotsky.yarotskyApprox : ℕ → ℝ → ℝ` — the squaring approximant
   `f_m(x) = x − Σ_{s=1}^m toothIter s x / 4^s`.
-- `Yarotsky.yarotskyApprox_zero` — `f_0 = id`.
-- `Yarotsky.yarotskyApprox_succ` — recursive step.
-- `Yarotsky.yarotskyApprox_continuous` — continuity.
-- `Yarotsky.yarotskyApprox_error_bound_zero_simple` — base case `m = 0`:
-  `|f_0(x) − x²| ≤ 1` on `[0, 1]`.
-- `Yarotsky.yarotskyApprox_error_bound_zero_zpow` — same with right-hand
-  side `(4 : ℝ)^(-(0 : ℤ))`.
-- `relu_squaring_of_yarotsky_k0` — partial retirement: the `k = 0` case
-  of the headline statement is proved by the zero MLP (error bound `M²`
-  is satisfied trivially since `x² ≤ M²` on `|x| ≤ M`).
+- `Yarotsky.yarotskyApprox_zero/succ/continuous`.
+- `Yarotsky.yarotskyApprox_error_bound_zero_simple` and `_zpow` —
+  base case `m = 0`.
+- `relu_squaring_of_yarotsky_k0` — partial retirement: `k = 0` case.
 
-Open (named referents in iter-3's docstrings):
-- `Yarotsky.yarotskyApprox_error_bound` — the inductive step
-  `m → m + 1`. Base case proved; recursion deferred. Two strategy
-  alternatives are documented in the in-source NOTE: PL-interpolant
-  identity + convexity, or direct algebraic invariant induction on
-  `yarotskyApprox m x − x²`.
-- `Yarotsky.yarotskyApprox_eq_PL_interpolant` — the `f_m`-as-PL-interpolant
-  identity (mathematical heart of Yarotsky's Proposition 2).
+**Landed in iter 4 (zero `sorryAx` per `#print axioms`, +14 declarations):**
+
+The clean strategy: avoid PL interpolant entirely. Use the *half-frequency
+recursion* `f_{m+1}(x) − x² = (f_m(tooth x) − (tooth x)²) / 4` as the
+inductive identity. This bypasses gap #2 (`yarotskyApprox_eq_PL_interpolant`)
+because the algebraic recursion is an independent path to the error bound.
+
+Algebraic identities:
+- `Yarotsky.tooth_mul_two_sub_tooth` — `tooth(x) · (2 − tooth(x)) = 4x(1−x)`
+  on `[0, 1]`. The reason `tooth` halves the quadratic gap.
+- `Yarotsky.tooth_quadratic_identity` — the rearrangement
+  `x − x² = tooth(x)/2 − (tooth x)²/4`.
+- `Yarotsky.toothIter_succ_eq` — `toothIter (s+1) x = toothIter s (tooth x)`,
+  the index-shift identity.
+
+Recursion theorems:
+- `Yarotsky.yarotskyApprox_succ_recursion` — the half-frequency recursion
+  `f_{m+1}(x) = x − tooth(x)/2 + f_m(tooth x) / 4`.
+- `Yarotsky.yarotskyApprox_succ_sub_sq` — the error-form recursion
+  `f_{m+1}(x) − x² = (f_m(tooth x) − (tooth x)²) / 4` on `[0, 1]`.
+
+**Headline error bound (gap #1 closed):**
+- `Yarotsky.yarotskyApprox_error_bound` — Yarotsky's Proposition 2:
+  `|f_m(x) − x²| ≤ 4^{−m}` on `[0, 1]`. Proved by induction using the
+  error-form recursion plus `tooth_mapsTo_unit_interval`. The argument
+  is purely algebraic — no PL infrastructure needed.
+
+**Scaling (gap #4 closed):**
+- `Yarotsky.sq_eq_M_sq_mul_abs_div_sq` — `x² = M² · (|x|/M)²` for `M > 0`.
+- `Yarotsky.yarotskyApprox_error_bound_scaled` — the bound on `[-M, M]`:
+  `|M² · f_m(|x|/M) − x²| ≤ M² · 4^{−m}` for `|x| ≤ M`. Proved by
+  scaling the unit-interval bound.
+
+**Knot-value identities (partial gap #2 closure):**
+- `Yarotsky.toothIter_zero_eq_zero` — `toothIter s 0 = 0` for all `s`.
+- `Yarotsky.toothIter_one_eq_zero` — `toothIter s 1 = 0` for `s ≥ 1`.
+- `Yarotsky.yarotskyApprox_at_zero` — `f_m(0) = 0 = 0²`. Boundary knot.
+- `Yarotsky.yarotskyApprox_at_one` — `f_m(1) = 1 = 1²`. Boundary knot.
+- `Yarotsky.yarotskyApprox_at_half` — `f_m(1/2) = 1/4 = (1/2)²` for `m ≥ 1`.
+- `Yarotsky.yarotskyApprox_at_inv_pow_two` — `f_m(1/2^m) = 1/4^m = (1/2^m)²`.
+  These are clean witnesses of the *interpolation* property that `f_m`
+  exactly matches `x²` at certain dyadic knots — partial closure of the
+  full PL-interpolant identity (gap #2).
+
+Iter 4 totals: +14 new sorry-free declarations (~225 LOC), all depending
+ONLY on `[propext, Classical.choice, Quot.sound]`. Build 8294/8294 jobs
+clean.
+
+Open (only one named referent remains for Phase C):
 - `Yarotsky.yarotskyApprox_as_relu_mlp` — explicit MLP encoding of `f_m`
-  with `O(m)` hidden units.
-- `Yarotsky.scale_squaring_to_M` — the `[0, 1] → [−M, M]` scaling
-  step via `x² = M² · (x/M)²` and even symmetry `x² = |x|²`.
+  with `O(m)` hidden units (gap #3, deferred per scope discipline).
 - `relu_squaring_of_yarotsky` — full headline statement; `k ≥ 1` cases
-  composed from the four named-referent sub-targets above.
+  reduce to `yarotskyApprox_as_relu_mlp` plus the now-complete error and
+  scaling theorems.
 
-The Phase C infrastructure totals ≈260 lines of new Lean (≈18 declarations,
-17 of which are sorry-free). The remaining sorrys are well-scoped and live
-inside the `Yarotsky` namespace plus the headline theorem. None of them
-introduces a new axiom.
+**Mathematical insight from iter 4.** The PL-interpolant identity (gap #2,
+`yarotskyApprox_eq_PL_interpolant`) is *not load-bearing* for the error
+bound — the half-frequency recursion is a more direct algebraic path.
+The iter-3 NOTE explicitly listed this as one of the two strategy
+alternatives ("direct algebraic invariant induction"). We took that
+path, which sidesteps formalizing the PL interpolant entirely. This is
+a Lean-engineering improvement over Yarotsky's original PL-based proof.
 
 ### Phase D: Product reduction (~150 lines)
 

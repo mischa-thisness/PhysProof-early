@@ -1089,50 +1089,433 @@ lemma yarotskyApprox_error_bound_zero_zpow (x : ℝ)
   rw [heq]
   exact h
 
-/-! ### Yarotsky error bound — general statement (named-referent gap)
+/-! ### Yarotsky error bound — inductive step (genuine, Stream C iter 4)
 
 The general unit-interval Yarotsky bound — `|f_m(x) − x²| ≤ 4^{−m}` on
 `[0, 1]` — is the load-bearing mathematical content of Proposition 2.
-Yarotsky's proof is by induction on `m` using a non-trivial geometric
-identity: `f_m` is the piecewise-linear interpolant of `x²` at the
-`2^m + 1` points `k/2^m`, and adding one tooth halves each subinterval.
+Yarotsky's proof is by induction on `m` using a clean algebraic identity
+that avoids any explicit reference to the piecewise-linear interpolant.
 
-The base case (`m = 0`) is `yarotskyApprox_error_bound_zero_zpow` above.
-The inductive step is the open content; we declare it as a named-referent
-sorry below.
+The key observation (Stream C iter 4): on `[0, 1]`,
+
+  `f_{m+1}(x) − x² = (1/4) · (f_m(tooth x) − (tooth x)²)`
+
+This recursion (proved as `yarotskyApprox_succ_sub_sq` below) reduces the
+inductive step to `tooth x ∈ [0, 1]` (already proved as
+`tooth_mapsTo_unit_interval`) plus the inductive hypothesis on `tooth x`.
+
+Two algebraic ingredients drive the recursion:
+
+  (i)  `yarotskyApprox_succ_recursion`: the half-frequency recursion
+       `f_{m+1}(x) = x − tooth(x)/2 + f_m(tooth x)/4`, derived from
+       `yarotskyApprox_succ` plus the index-shift
+       `toothIter (s+2) x = toothIter (s+1) (tooth x)`.
+
+  (ii) `tooth_quadratic_identity`: the algebraic identity
+       `x − x² = tooth(x)/2 − (tooth x)²/4` on `[0, 1]`, which is the
+       reason the half-frequency recursion happens to align with `x²`.
+
+Both ingredients are pure algebra plus the two-piece definition of
+`tooth` on `[0, 1/2]` and `[1/2, 1]`. No PL-interpolation infrastructure
+is needed.
 -/
 
-/-- **Yarotsky's Proposition 2 — unit-interval error bound (named-referent
-    sorry, Stream C iter 3, session 346).**
+/-- The fundamental algebraic identity behind Yarotsky's construction:
+    on `[0, 1]`,
+
+      `tooth(x) · (2 − tooth(x)) = 4 · x · (1 − x)`
+
+    Equivalently, `x − x² = tooth(x)/2 − (tooth x)²/4`.
+
+    **Why this matters.** The function `q(x) = x − x²` parameterizes the
+    quadratic gap between `x` and `x²` on `[0, 1]`. The identity says
+    that one application of `tooth` reduces the problem of approximating
+    `x²` to the same problem on the rescaled interval — `q` is multiplied
+    by exactly `1/4` after composing with `tooth`. This is the heart of
+    Yarotsky's halving argument.
+
+    **Proof.** Two cases on `x ∈ [0, 1]`:
+
+    * `x ∈ [0, 1/2]`: `tooth(x) = 2x`, so
+      `tooth(x) · (2 − tooth(x)) = 2x · (2 − 2x) = 4x · (1 − x)`. ✓
+    * `x ∈ [1/2, 1]`: `tooth(x) = 2 − 2x`, so
+      `tooth(x) · (2 − tooth(x)) = (2 − 2x) · 2x = 4x · (1 − x)`. ✓ -/
+lemma tooth_mul_two_sub_tooth (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    tooth x * (2 - tooth x) = 4 * x * (1 - x) := by
+  by_cases hxh : x ≤ 1/2
+  · rw [tooth_eq_left hx0 hxh]; ring
+  · push_neg at hxh
+    rw [tooth_eq_right hxh.le hx1]; ring
+
+/-- The algebraic identity in the form needed by the squaring recursion:
+    on `[0, 1]`, `x − x² = tooth(x)/2 − (tooth x)²/4`.
+
+    Direct rearrangement of `tooth_mul_two_sub_tooth`. -/
+lemma tooth_quadratic_identity (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    x - x^2 = tooth x / 2 - (tooth x)^2 / 4 := by
+  have h := tooth_mul_two_sub_tooth x hx0 hx1
+  -- h: tooth x * (2 - tooth x) = 4 * x * (1 - x)
+  -- Goal: x - x² = tooth(x)/2 - (tooth x)²/4
+  -- Equivalent to: 4(x - x²) = 2·tooth(x) - (tooth x)², i.e. 4x(1-x) = tooth(x)(2 - tooth(x)).
+  nlinarith [h, sq_nonneg (tooth x), sq_nonneg x]
+
+/-- Index-shift identity: `toothIter (s + 1) x = toothIter s (tooth x)`.
+
+    Equivalently, the `(s+1)`-fold iterate of `tooth` at `x` equals the
+    `s`-fold iterate at `tooth(x)`. This is just the unfold of
+    `toothIter (s+1)` plus a swap of the order of composition.
+
+    **Proof.** Induction on `s`:
+    * `s = 0`: both sides equal `tooth x`.
+    * `s = s' + 1`: `toothIter (s' + 2) x = tooth (toothIter (s' + 1) x)
+      = tooth (toothIter s' (tooth x)) = toothIter (s' + 1) (tooth x)`. -/
+lemma toothIter_succ_eq (s : ℕ) (x : ℝ) :
+    toothIter (s + 1) x = toothIter s (tooth x) := by
+  induction s with
+  | zero =>
+    simp [toothIter]
+  | succ s ih =>
+    show tooth (toothIter (s + 1) x) = tooth (toothIter s (tooth x))
+    rw [ih]
+
+/-- The half-frequency recursion for `yarotskyApprox`:
+
+      `yarotskyApprox (m + 1) x = x − tooth(x)/2 + yarotskyApprox m (tooth x) / 4`.
+
+    **Why.** Induction on `m`. The base `m = 0` reduces to
+    `yarotskyApprox 1 x = x − tooth(x)/4`, which is `yarotskyApprox_succ`
+    at `m = 0` (after `yarotskyApprox_zero`). The step uses
+    `yarotskyApprox_succ` plus the index-shift `toothIter_succ_eq`. -/
+lemma yarotskyApprox_succ_recursion (m : ℕ) (x : ℝ) :
+    yarotskyApprox (m + 1) x = x - tooth x / 2 + yarotskyApprox m (tooth x) / 4 := by
+  induction m with
+  | zero =>
+    -- m = 0: yarotskyApprox 1 x = x - toothIter 1 x / 4 = x - tooth x / 4.
+    -- RHS: x - tooth x / 2 + yarotskyApprox 0 (tooth x) / 4
+    --    = x - tooth x / 2 + tooth x / 4
+    --    = x - tooth x / 4.  ✓
+    rw [yarotskyApprox_succ 0 x, yarotskyApprox_zero, yarotskyApprox_zero]
+    -- Now goal: x - toothIter 1 x / 4 ^ (0 + 1) = x - tooth x / 2 + tooth x / 4
+    show x - toothIter 1 x / 4 ^ (0 + 1) = x - tooth x / 2 + tooth x / 4
+    have h_t1 : toothIter 1 x = tooth x := by
+      simp [toothIter]
+    rw [h_t1]
+    -- Goal: x - tooth x / 4^(0+1) = x - tooth x / 2 + tooth x / 4
+    -- 4^(0+1) = 4. -tooth x/2 + tooth x/4 = -tooth x/4. ✓
+    have h4 : (4 : ℝ) ^ (0 + 1) = 4 := by norm_num
+    rw [h4]
+    ring
+  | succ m ih =>
+    -- Step: assume IH for m, prove for m+1.
+    -- yarotskyApprox (m+2) x
+    --   = yarotskyApprox (m+1) x - toothIter (m+2) x / 4^(m+2)        [yarotskyApprox_succ]
+    --   = (x - tooth x/2 + yarotskyApprox m (tooth x)/4)               [IH]
+    --       - toothIter (m+2) x / 4^(m+2)
+    --   = x - tooth x/2 + yarotskyApprox m (tooth x)/4
+    --       - toothIter (m+1) (tooth x) / 4^(m+2)                      [toothIter_succ_eq]
+    --   = x - tooth x/2 + (yarotskyApprox m (tooth x) - toothIter (m+1) (tooth x)/4^(m+1))/4
+    --   = x - tooth x/2 + yarotskyApprox (m+1) (tooth x) / 4           [yarotskyApprox_succ on tooth x]
+    rw [yarotskyApprox_succ (m + 1) x, ih]
+    rw [yarotskyApprox_succ m (tooth x)]
+    -- Now goal: x - tooth x/2 + yarotskyApprox m (tooth x)/4 - toothIter (m+1+1) x / 4^(m+1+1)
+    --   = x - tooth x/2 + (yarotskyApprox m (tooth x) - toothIter (m+1) (tooth x) / 4^(m+1)) / 4
+    rw [toothIter_succ_eq (m + 1) x]
+    -- Now toothIter (m+1+1) x is replaced by toothIter (m+1) (tooth x).
+    -- Goal: ... - toothIter (m+1) (tooth x) / 4^(m+1+1) = ... - (... / 4^(m+1)) / 4
+    have h4_pos : (0 : ℝ) < 4 ^ (m + 1) := pow_pos (by norm_num) _
+    have h4_ne : (4 : ℝ) ^ (m + 1) ≠ 0 := ne_of_gt h4_pos
+    -- 4^(m+1+1) = 4 * 4^(m+1)
+    have h_pow_succ : (4 : ℝ) ^ (m + 1 + 1) = 4 * 4 ^ (m + 1) := by
+      rw [pow_succ]; ring
+    rw [h_pow_succ]
+    field_simp
+    ring
+
+/-- The Yarotsky **squaring recursion** in the error form:
+
+      `f_{m+1}(x) − x² = (1/4) · (f_m(tooth x) − (tooth x)²)`
+
+    on `[0, 1]`. **This is the heart of the inductive proof of the error
+    bound.**
+
+    **Proof.** Combine `yarotskyApprox_succ_recursion`
+    (`f_{m+1}(x) = x − tooth(x)/2 + f_m(tooth x)/4`) with the algebraic
+    identity `tooth_quadratic_identity`
+    (`x − x² = tooth(x)/2 − (tooth x)²/4`):
+
+    ```
+    f_{m+1}(x) − x² = (x − tooth(x)/2 + f_m(tooth x)/4) − x²
+                    = (x − x²) − tooth(x)/2 + f_m(tooth x)/4
+                    = (tooth(x)/2 − (tooth x)²/4) − tooth(x)/2 + f_m(tooth x)/4
+                    = − (tooth x)²/4 + f_m(tooth x)/4
+                    = (f_m(tooth x) − (tooth x)²) / 4. ✓
+    ```
+-/
+lemma yarotskyApprox_succ_sub_sq (m : ℕ) (x : ℝ)
+    (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    yarotskyApprox (m + 1) x - x^2 =
+      (yarotskyApprox m (tooth x) - (tooth x)^2) / 4 := by
+  rw [yarotskyApprox_succ_recursion m x]
+  -- Goal: x - tooth x / 2 + f_m(tooth x) / 4 - x²
+  --       = (f_m(tooth x) - (tooth x)²) / 4
+  have hq := tooth_quadratic_identity x hx0 hx1
+  -- hq: x - x² = tooth x / 2 - (tooth x)² / 4
+  linarith
+
+/-- **Yarotsky's Proposition 2 — unit-interval error bound (genuine theorem,
+    Stream C iter 4, session 346).**
 
     On `[0, 1]`, the depth-`m` Yarotsky approximant satisfies
     `|yarotskyApprox m x − x²| ≤ 4^{−m}`.
 
-    **Status:** the base case `m = 0` is genuinely proved as
-    `yarotskyApprox_error_bound_zero_zpow`. The inductive step `m → m + 1`
-    is the deep Yarotsky content (PL-interpolant identity + halving
-    refinement). Deferred to next iteration as a named referent. -/
-theorem yarotskyApprox_error_bound (m : ℕ) (x : ℝ)
-    (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    **Proof.** Induction on `m`.
+
+    * Base `m = 0`: `yarotskyApprox 0 x = x`, and on `[0, 1]`,
+      `|x − x²| = x − x² ≤ x ≤ 1 = 4^0`. (See
+      `yarotskyApprox_error_bound_zero_zpow`.)
+
+    * Inductive step `m → m + 1`: by `yarotskyApprox_succ_sub_sq`,
+      `f_{m+1}(x) − x² = (f_m(tooth x) − (tooth x)²) / 4`. Since
+      `tooth x ∈ [0, 1]` (`tooth_mapsTo_unit_interval`), the inductive
+      hypothesis applied to `tooth x` gives
+      `|f_m(tooth x) − (tooth x)²| ≤ 4^{−m}`, and dividing by 4 yields
+      `|f_{m+1}(x) − x²| ≤ 4^{−m}/4 = 4^{−(m+1)}`.
+
+    The `4^{−m}` upper bound is loose by exactly a factor of 4 — the
+    actual maximum error per subinterval is `1/(4 · 4^m)`. Yarotsky's
+    statement uses the loose `4^{−m}` for formula simplicity.
+
+    Note: the matching `Yarotsky.yarotskyApprox_error_bound_zero_zpow`
+    proves the `m = 0` case in `4^(-(0 : ℤ))` form. -/
+theorem yarotskyApprox_error_bound (m : ℕ) :
+    ∀ x : ℝ, 0 ≤ x → x ≤ 1 →
     |yarotskyApprox m x - x^2| ≤ (4 : ℝ) ^ (-(m : ℤ)) := by
   induction m with
   | zero =>
+    intro x hx0 hx1
     exact yarotskyApprox_error_bound_zero_zpow x hx0 hx1
-  | succ m _ih =>
-    sorry
-    -- NOTE (Stream C iter 3, session 346): inductive step deferred.
-    -- The proof would require:
-    -- (a) `yarotskyApprox_eq_PL_interpolant` — `yarotskyApprox m` is the
-    --     piecewise-linear interpolant of `x²` at knots `k/2^m`, k = 0..2^m.
-    -- (b) `pl_interpolant_convex_error` — for a convex function `f` on `[a, b]`,
-    --     the PL interpolant at the endpoints differs from `f` by at most
-    --     `(b-a)²/8 · sup |f''|` for `f(x) = x²` (where `|f''| = 2`). Each
-    --     subinterval has width `2^{-m}`, so the error per subinterval is at
-    --     most `4^{-m}/8 ≤ 4^{-m}`.
-    -- (c) Or alternative: direct algebraic induction using
-    --     `yarotskyApprox_succ` and a cleverly chosen invariant
-    --     (e.g. `yarotskyApprox m x - x² = -toothIter m x · const_m`).
-    -- The base m = 0 above is genuinely proved.
+  | succ m ih =>
+    intro x hx0 hx1
+    -- Use the recursion: f_{m+1}(x) - x² = (f_m(tooth x) - (tooth x)²) / 4
+    rw [yarotskyApprox_succ_sub_sq m x hx0 hx1]
+    -- Goal: |(f_m(tooth x) - (tooth x)²) / 4| ≤ 4^(-(m+1 : ℤ))
+    rw [abs_div]
+    -- Goal: |f_m(tooth x) - (tooth x)²| / |4| ≤ 4^(-(m+1 : ℤ))
+    have h4 : |(4 : ℝ)| = 4 := abs_of_pos (by norm_num)
+    rw [h4]
+    -- Goal: |f_m(tooth x) - (tooth x)²| / 4 ≤ 4^(-(m+1 : ℤ))
+    -- Use IH on tooth x ∈ [0, 1].
+    obtain ⟨ht0, ht1⟩ := tooth_mapsTo_unit_interval hx0 hx1
+    have h_ih := ih (tooth x) ht0 ht1
+    -- h_ih: |f_m(tooth x) - (tooth x)²| ≤ 4^(-(m : ℤ))
+    -- Need: |...| / 4 ≤ 4^(-(m+1 : ℤ))
+    -- The RHS 4^(-(m+1 : ℤ)) = 4^(-(m : ℤ)) / 4.
+    have hrhs : (4 : ℝ) ^ (-((m + 1 : ℕ) : ℤ)) = (4 : ℝ) ^ (-(m : ℤ)) / 4 := by
+      have h1 : -((m + 1 : ℕ) : ℤ) = -(m : ℤ) - 1 := by push_cast; ring
+      rw [h1]
+      rw [zpow_sub_one₀ (by norm_num : (4 : ℝ) ≠ 0)]
+      -- Goal: 4^(-↑m) * 4⁻¹ = 4^(-↑m) / 4
+      rw [div_eq_mul_inv]
+    rw [hrhs]
+    -- Goal: |f_m(tooth x) - (tooth x)²| / 4 ≤ 4^(-(m : ℤ)) / 4
+    have h4nn : (0 : ℝ) ≤ 4 := by norm_num
+    exact div_le_div_of_nonneg_right h_ih h4nn
+
+/-! ### Knot-value identities: `yarotskyApprox` interpolates `x²` at
+    `0`, `1` (Stream C iter 4 partial gap #2 closure) -/
+
+/-- All iterates of `tooth` vanish at `0`: `toothIter s 0 = 0` for any `s`. -/
+@[simp] lemma toothIter_zero_eq_zero (s : ℕ) : toothIter s 0 = 0 := by
+  induction s with
+  | zero => simp [toothIter]
+  | succ s ih =>
+    rw [toothIter_succ, ih, tooth_zero]
+
+/-- All iterates of `tooth` vanish at `1`: `toothIter s 1 = 0` for `s ≥ 1`.
+
+    For `s = 0`, `toothIter 0 1 = 1`; for `s ≥ 1`, `tooth(1) = 0` and the
+    iterate stabilizes at 0. -/
+lemma toothIter_one_eq_zero (s : ℕ) (hs : 1 ≤ s) : toothIter s 1 = 0 := by
+  match s, hs with
+  | s + 1, _ =>
+    rw [toothIter_succ_eq, tooth_one, toothIter_zero_eq_zero]
+
+/-- **Yarotsky interpolates `x²` at the knot `x = 0`**: `yarotskyApprox m 0 = 0 = 0²`.
+
+    Since all `toothIter s 0 = 0`, the sum in `yarotskyApprox` vanishes. -/
+@[simp] lemma yarotskyApprox_at_zero (m : ℕ) : yarotskyApprox m 0 = 0 := by
+  unfold yarotskyApprox
+  -- Goal: 0 - Σ_{s ∈ range m} toothIter (s+1) 0 / 4^(s+1) = 0
+  have h_zero : ∀ s ∈ Finset.range m, toothIter (s + 1) 0 / 4 ^ (s + 1) = 0 := by
+    intro s _
+    rw [toothIter_zero_eq_zero, zero_div]
+  rw [Finset.sum_congr rfl h_zero]
+  simp
+
+/-- **Yarotsky interpolates `x²` at the knot `x = 1`**: `yarotskyApprox m 1 = 1 = 1²`.
+
+    For `s ≥ 1`, `toothIter s 1 = 0` (`toothIter_one_eq_zero`), so the
+    sum in `yarotskyApprox` vanishes, leaving `yarotskyApprox m 1 = 1`. -/
+@[simp] lemma yarotskyApprox_at_one (m : ℕ) : yarotskyApprox m 1 = 1 := by
+  unfold yarotskyApprox
+  -- Goal: 1 - Σ_{s ∈ range m} toothIter (s+1) 1 / 4^(s+1) = 1
+  have h_zero : ∀ s ∈ Finset.range m, toothIter (s + 1) 1 / 4 ^ (s + 1) = 0 := by
+    intro s _
+    rw [toothIter_one_eq_zero (s + 1) (by omega), zero_div]
+  rw [Finset.sum_congr rfl h_zero]
+  simp
+
+/-- **Yarotsky interpolates `x²` at the knot `x = 1/2`**: `yarotskyApprox m (1/2) = 1/4 = (1/2)²`
+    for all `m ≥ 1`.
+
+    Proof: at `m = 1`, `yarotskyApprox 1 (1/2) = 1/2 - tooth(1/2)/4 = 1/2 - 1/4 = 1/4`.
+    For `m ≥ 2`, the additional terms `toothIter (s+1) (1/2)` for `s ≥ 1`
+    must all vanish — `tooth(1/2) = 1`, then `tooth(1) = 0`, so
+    `toothIter (s+1) (1/2) = 0` for `s ≥ 1`. -/
+lemma yarotskyApprox_at_half (m : ℕ) (hm : 1 ≤ m) :
+    yarotskyApprox m (1/2) = 1/4 := by
+  unfold yarotskyApprox
+  -- Σ_{s ∈ range m} toothIter (s+1) (1/2) / 4^(s+1)
+  --   = toothIter 1 (1/2) / 4 + Σ_{s = 1, ..., m-1} toothIter (s+1) (1/2) / 4^(s+1)
+  -- toothIter 1 (1/2) = tooth(1/2) = 1, so first term = 1/4.
+  -- For s ≥ 1: toothIter (s+1) (1/2) = toothIter s (tooth (1/2)) = toothIter s 1 = 0 (since s ≥ 1).
+  -- So the tail sum is 0, total sum = 1/4, result = 1/2 - 1/4 = 1/4.
+  -- Use Finset.sum_range_succ' to split off the first term.
+  match m, hm with
+  | m' + 1, _ =>
+    rw [Finset.sum_range_succ' (fun s => toothIter (s + 1) (1/2) / 4 ^ (s + 1)) m']
+    -- After: Σ_{s ∈ range m'} (s↦s+1) + (s=0 term)
+    -- (s=0 term): toothIter 1 (1/2) / 4^1 = tooth(1/2)/4 = 1/4
+    -- inner sum: toothIter (s+1+1) (1/2) / 4^(s+1+1) = toothIter (s+1) (tooth(1/2)) / ...
+    --          = toothIter (s+1) 1 / 4^(s+2) = 0 / 4^(s+2) = 0 since (s+1) ≥ 1.
+    have h_inner : ∀ s ∈ Finset.range m',
+        toothIter (s + 1 + 1) (1/2) / 4 ^ (s + 1 + 1) = 0 := by
+      intro s _
+      rw [toothIter_succ_eq (s + 1), tooth_half,
+          toothIter_one_eq_zero (s + 1) (by omega)]
+      simp
+    rw [Finset.sum_congr rfl h_inner]
+    have ht1 : toothIter (0 + 1) (1/2) = 1 := by
+      change tooth (toothIter 0 (1/2)) = 1
+      rw [toothIter_zero, tooth_half]
+    rw [ht1]
+    -- Now goal: 1 - (∑ s ∈ Finset.range m', 0) - 1 / 4^(0+1) = ?
+    -- Actually after the sum rewrite this should become: 1/2 - (Σ 0 + 1/4^(0+1)) = 1/4
+    norm_num
+
+/-- **The smallest dyadic knot is interpolated exactly**: for any `m : ℕ`,
+    `yarotskyApprox m (1 / 2^m) = (1 / 2^m)² = 1 / 4^m`.
+
+    This is a clean, fully proved instance of the *interpolation property*
+    that the (deferred) full PL-interpolant identity asserts: at each
+    knot `k / 2^m` for `k = 0, …, 2^m`, `yarotskyApprox m` evaluates
+    exactly to `(k / 2^m)²`. We prove the boundary knot `k = 1`
+    (matching `1/2^m`) — the cleanest non-trivial witness.
+
+    **Proof.** Induction on `m`. Base `m = 0`: `1/2^0 = 1`, and
+    `yarotskyApprox 0 1 = 1 = 1² = 1/4^0` by `yarotskyApprox_at_one`.
+    Step: `yarotskyApprox (m+1) (1/2^(m+1))`
+      `= 1/2^(m+1) - tooth(1/2^(m+1))/2 + yarotskyApprox m (tooth(1/2^(m+1))) / 4`
+      `= 1/2^(m+1) - (1/2^m)/2 + yarotskyApprox m (1/2^m) / 4`
+      `= 1/2^(m+1) - 1/2^(m+1) + (1/4^m)/4`
+      `= 1/4^(m+1)`.
+    Here `tooth(1/2^(m+1)) = 1/2^m` because `1/2^(m+1) ≤ 1/2`. -/
+lemma yarotskyApprox_at_inv_pow_two (m : ℕ) :
+    yarotskyApprox m (1 / 2^m) = 1 / 4^m := by
+  induction m with
+  | zero =>
+    -- m = 0: 1/2^0 = 1, yarotskyApprox 0 1 = 1, 1/4^0 = 1.
+    simp [yarotskyApprox_at_one]
+  | succ m ih =>
+    -- m+1: use yarotskyApprox_succ_recursion at x = 1/2^(m+1).
+    have h_pow2_pos : (0 : ℝ) < 2^(m+1) := pow_pos (by norm_num) _
+    have h_pow2_pos_m : (0 : ℝ) < 2^m := pow_pos (by norm_num) _
+    have h_pow4_pos_m : (0 : ℝ) < 4^m := pow_pos (by norm_num) _
+    -- 1/2^(m+1) ∈ [0, 1/2]
+    have h_x_nn : (0 : ℝ) ≤ 1/2^(m+1) := by positivity
+    -- Show 2^(m+1) ≥ 2 so 1/2^(m+1) ≤ 1/2.
+    have h_pow_ge_2 : (2 : ℝ) ≤ 2^(m+1) := by
+      have h_one_le : (1 : ℝ) ≤ 2^m := one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 2)
+      rw [pow_succ]
+      nlinarith
+    have h_x_le_half : (1 : ℝ) / 2^(m+1) ≤ 1/2 := by
+      rw [div_le_div_iff₀ h_pow2_pos (by norm_num : (0 : ℝ) < 2)]
+      linarith
+    -- tooth(1/2^(m+1)) = 2 · 1/2^(m+1) = 1/2^m
+    have h_tooth : tooth (1/2^(m+1)) = 1 / 2^m := by
+      rw [tooth_eq_left h_x_nn h_x_le_half]
+      -- 2 * (1/2^(m+1)) = 1/2^m
+      rw [pow_succ]
+      field_simp
+    -- Apply recursion
+    rw [yarotskyApprox_succ_recursion m (1/2^(m+1)), h_tooth, ih]
+    -- Goal: 1/2^(m+1) - (1/2^m)/2 + (1/4^m)/4 = 1/4^(m+1)
+    rw [pow_succ (4 : ℝ) m, pow_succ (2 : ℝ) m]
+    field_simp
+    ring
+
+/-! ### Scaling: `[0, 1] → [-M, M]` (Stream C iter 4, session 346) -/
+
+/-- The **scaling identity** behind Yarotsky on `[-M, M]`: for `M > 0`,
+    `x² = M² · (|x|/M)²` for all `x : ℝ`.
+
+    This is the algebraic step needed to lift the unit-interval bound
+    `yarotskyApprox_error_bound` to a bound on `[-M, M]` — composing with
+    `x ↦ |x|/M` reduces `(|x|/M ∈ [0, 1])` and the squaring undoes the
+    scaling. -/
+lemma sq_eq_M_sq_mul_abs_div_sq (M : ℝ) (x : ℝ) (hM : 0 < M) :
+    x^2 = M^2 * (|x| / M)^2 := by
+  have hMne : M ≠ 0 := ne_of_gt hM
+  rw [div_pow]
+  rw [sq_abs]
+  field_simp
+
+/-- **Yarotsky scaling — error bound on `[-M, M]` via `x² = M² · (|x|/M)²`
+    (genuine theorem, Stream C iter 4, session 346).**
+
+    For any `M > 0` and any `m : ℕ`, the function
+
+      `g_m(x) := M² · yarotskyApprox m (|x| / M)`
+
+    approximates `x²` uniformly on `[-M, M]` to error `M² · 4^{-m}`.
+
+    **Proof.** For `|x| ≤ M`, `|x|/M ∈ [0, 1]`, so by
+    `yarotskyApprox_error_bound` applied to `|x|/M`,
+
+      `|f_m(|x|/M) − (|x|/M)²| ≤ 4^{-m}`.
+
+    Multiplying by `M² > 0`:
+
+      `|M² · f_m(|x|/M) − M² · (|x|/M)²| ≤ M² · 4^{-m}`.
+
+    The left-hand side is `|g_m(x) − x²|` by `sq_eq_M_sq_mul_abs_div_sq`.
+
+    This is the scaled-bound counterpart of `yarotskyApprox_error_bound`,
+    bridging the unit-interval analysis to the `[-M, M]` interval the
+    headline `relu_squaring_of_yarotsky` requires. -/
+theorem yarotskyApprox_error_bound_scaled (M : ℝ) (m : ℕ) (x : ℝ)
+    (hM : 0 < M) (hxM : |x| ≤ M) :
+    |M^2 * yarotskyApprox m (|x| / M) - x^2| ≤ M^2 * (4 : ℝ) ^ (-(m : ℤ)) := by
+  -- |x| / M ∈ [0, 1] from |x| ≤ M and 0 < M.
+  have hMne : M ≠ 0 := ne_of_gt hM
+  have h_div_nonneg : 0 ≤ |x| / M := div_nonneg (abs_nonneg x) (le_of_lt hM)
+  have h_div_le_one : |x| / M ≤ 1 := by
+    rw [div_le_one hM]
+    exact hxM
+  -- Apply unit-interval Yarotsky bound on |x|/M.
+  have h_unit := yarotskyApprox_error_bound m (|x| / M) h_div_nonneg h_div_le_one
+  -- h_unit: |yarotskyApprox m (|x|/M) - (|x|/M)²| ≤ 4^(-(m:ℤ))
+  -- Multiply by M² > 0.
+  have hM2_pos : 0 < M^2 := by positivity
+  have hM2_nn : 0 ≤ M^2 := le_of_lt hM2_pos
+  -- Scale the bound: |M² · f - M² · g| = M² · |f - g| (since M² > 0).
+  have h_scale : M^2 * yarotskyApprox m (|x| / M) - x^2 =
+      M^2 * (yarotskyApprox m (|x| / M) - (|x| / M)^2) := by
+    rw [sq_eq_M_sq_mul_abs_div_sq M x hM]
+    ring
+  rw [h_scale]
+  rw [abs_mul, abs_of_nonneg hM2_nn]
+  exact mul_le_mul_of_nonneg_left h_unit hM2_nn
 
 end Yarotsky
 
@@ -1727,6 +2110,46 @@ theorem neural_output_computable_on_rationals
 #print axioms Yarotsky.yarotskyApprox_error_bound_zero_zpow
 #print axioms relu_squaring_of_yarotsky_k0
 
+-- Phase C axiom audit — Stream C iter 4 (session 346)
+-- The new genuine theorems closing the inductive step + scaling:
+-- * tooth_mul_two_sub_tooth & tooth_quadratic_identity — algebraic identities
+-- * toothIter_succ_eq — index-shift identity
+-- * yarotskyApprox_succ_recursion — half-frequency recursion
+-- * yarotskyApprox_succ_sub_sq — error-form recursion
+-- * yarotskyApprox_error_bound — Yarotsky's Proposition 2 on [0, 1]
+-- * sq_eq_M_sq_mul_abs_div_sq — scaling identity x² = M² · (|x|/M)²
+-- * yarotskyApprox_error_bound_scaled — error bound on [-M, M] (gap #4)
+-- All depend ONLY on [propext, Classical.choice, Quot.sound] — no `sorryAx`.
+#check @Yarotsky.tooth_mul_two_sub_tooth
+#check @Yarotsky.tooth_quadratic_identity
+#check @Yarotsky.toothIter_succ_eq
+#check @Yarotsky.yarotskyApprox_succ_recursion
+#check @Yarotsky.yarotskyApprox_succ_sub_sq
+#check @Yarotsky.yarotskyApprox_error_bound
+#check @Yarotsky.sq_eq_M_sq_mul_abs_div_sq
+#check @Yarotsky.yarotskyApprox_error_bound_scaled
+#check @Yarotsky.toothIter_zero_eq_zero
+#check @Yarotsky.toothIter_one_eq_zero
+#check @Yarotsky.yarotskyApprox_at_zero
+#check @Yarotsky.yarotskyApprox_at_one
+#check @Yarotsky.yarotskyApprox_at_half
+#check @Yarotsky.yarotskyApprox_at_inv_pow_two
+
+#print axioms Yarotsky.tooth_mul_two_sub_tooth
+#print axioms Yarotsky.tooth_quadratic_identity
+#print axioms Yarotsky.toothIter_succ_eq
+#print axioms Yarotsky.yarotskyApprox_succ_recursion
+#print axioms Yarotsky.yarotskyApprox_succ_sub_sq
+#print axioms Yarotsky.yarotskyApprox_error_bound
+#print axioms Yarotsky.sq_eq_M_sq_mul_abs_div_sq
+#print axioms Yarotsky.yarotskyApprox_error_bound_scaled
+#print axioms Yarotsky.toothIter_zero_eq_zero
+#print axioms Yarotsky.toothIter_one_eq_zero
+#print axioms Yarotsky.yarotskyApprox_at_zero
+#print axioms Yarotsky.yarotskyApprox_at_one
+#print axioms Yarotsky.yarotskyApprox_at_half
+#print axioms Yarotsky.yarotskyApprox_at_inv_pow_two
+
 end PhysProof
 
 -- ============================================================
@@ -1736,5 +2159,20 @@ assert_no_sorry neural_certified_gap_detection
 assert_no_sorry neural_extends_bf_gap_detector
 assert_no_sorry universal_approximation_certified
 assert_no_sorry universal_approximation_certified_unconditional
+-- Stream C iter 4 (session 346) — the new genuine Yarotsky theorems
+assert_no_sorry Yarotsky.tooth_mul_two_sub_tooth
+assert_no_sorry Yarotsky.tooth_quadratic_identity
+assert_no_sorry Yarotsky.toothIter_succ_eq
+assert_no_sorry Yarotsky.yarotskyApprox_succ_recursion
+assert_no_sorry Yarotsky.yarotskyApprox_succ_sub_sq
+assert_no_sorry Yarotsky.yarotskyApprox_error_bound
+assert_no_sorry Yarotsky.sq_eq_M_sq_mul_abs_div_sq
+assert_no_sorry Yarotsky.yarotskyApprox_error_bound_scaled
+assert_no_sorry Yarotsky.toothIter_zero_eq_zero
+assert_no_sorry Yarotsky.toothIter_one_eq_zero
+assert_no_sorry Yarotsky.yarotskyApprox_at_zero
+assert_no_sorry Yarotsky.yarotskyApprox_at_one
+assert_no_sorry Yarotsky.yarotskyApprox_at_half
+assert_no_sorry Yarotsky.yarotskyApprox_at_inv_pow_two
 end PhysProof
 -- ============================================================
