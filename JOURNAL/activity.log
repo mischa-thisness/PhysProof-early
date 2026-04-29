@@ -2998,3 +2998,179 @@
   "session_elapsed_min": 52,
   "ts": "2026-04-29T12:25:30"
 }
+[12:25:32] pipeline_step | phase_d | end: pushed 7ce92dcb to Forgejo
+[12:25:32] session_end | 351 | Iter 4 of the s348 autonomous loop. Iters 1-3 produced solid concrete. 0 open, 0 done
+[12:25:32] context |  | 346291/1000000
+[12:25:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 247,
+  "tokens_per_proof": 309511,
+  "proof_velocity_h": 1.2,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 52,
+  "ts": "2026-04-29T12:25:33"
+}
+[12:26:33] context |  | 346291/1000000
+[12:26:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 309,
+  "tokens_per_proof": 309511,
+  "proof_velocity_h": 1.1,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 53,
+  "ts": "2026-04-29T12:26:35"
+}
+[12:27:32] pipeline_step | complete | session 351 complete: +-778 proofs, 0 done, 147s
+[12:27:32] calibration | loop_iter_5 | [auto] iteration 4 closed: iter 4: cosmology_gravity benchmark +3 entries via ClassicalAndPTATest (Mercury perihelion + NANOGrav 15yr GWB + GW170817 chirp mass), domain 20→23, benchmark 184→187 / 53→54 files. Doc-freshness refreshed across 5 files. 0 new sorrys closed (benchmark + audit iteration).
+[12:27:33] pipeline_step | regime | PROOF: 4 attackable sorry(s) available
+[12:27:34] session_start | session_352 | session 352 starting
+[12:27:37] context |  | 346291/1000000
+[12:27:38] pipeline_step | build | session 352: build clean
+[12:27:38] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 372,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 54,
+  "ts": "2026-04-29T12:27:38"
+}
+[12:27:39] pipeline_step | integrity | session 352: warm start — integrity skipped
+[12:27:46] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[12:27:47] pipeline_step | integrity | session 352: all checks complete (0 failures)
+[12:27:47] briefing | session_352 | compose start
+[12:27:47] briefing | session_352 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[12:27:48] briefing | session_352 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[12:27:48] briefing | session_352 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[12:27:49] briefing | session_352 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[12:27:50] briefing | session_352 | tier: SELF-AUDIT (blind spots · instructions)
+[12:27:50] briefing | session_352 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[12:27:50] briefing | session_352 | REFERENCE tier → .session-briefing.reference.md (43KB, lazy)
+[12:27:50] briefing | session_352 | compose complete · 82KB · 39 sections
+[12:27:50] pipeline_step | briefing | session 352: briefing written (82KB)
+[12:27:56] context |  | 0/1000000
+[12:27:57] context |  | 346291/1000000
+[12:28:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 397,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 55,
+  "ts": "2026-04-29T12:28:03"
+}
+[12:28:04] build | 352 | session start: build clean (32049 lines, 0
+0 sorry)
+[12:28:29] strategy | session_352 | session 352: briefing ingested; specific strategy events to follow as work begins
+[12:28:30] session_start | session_352 | briefing ingested — session 352 active
+[12:28:31] insight | session_352_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0e1008" rx="4"/>
+
+  <!-- Art: circuit -->
+  <path d="M 809,55 L 905,55 L 905,35 L 1000,35" fill="none" stroke="#88ff44" stroke-width="0.8" opacity="0.25"/>
+<path d="M 416,55 L 447,55 L 447,55 L 477,55" fill="none" stroke="#88ff44" stroke-width="0.8" opacity="0.25"/>
+<path d="M 184,55 L 243,55 L 243,45 L 303,45" fill="none" stroke="#335533" stroke-width="0.8" opacity="0.25"/>
+<path d="M 400,35 L 427,35 L 427,35 L 455,35" fill="none" stroke="#335533" stroke-width="0.8" opacity="0.25"/>
+<path d="M 89,55 L 129,55 L 129,55 L 169,55" fill="none" stroke="#335533" stroke-width="0.8" opacity="0.25"/>
+<path d="M 772,45 L 823,45 L 823,25 L 875,25" fill="none" stroke="#335533" stroke-width="0.8" opacity="0.25"/>
+<path d="M 127,45 L 184,45 L 184,35 L 242,35" fill="none" stroke="#335533" stroke-width="0.8" opacity="0.25"/>
+<path d="M 818,55 L 886,55 L 886,15 L 954,15" fill="none" stroke="#335533" stroke-width="0.8" opacity="0.25"/>
+<rect x="438" y="32" width="6" height="6" fill="#44aaff" opacity="0.5" rx="1"/>
+<rect x="834" y="42" width="6" height="6" fill="#44aaff" opacity="0.5" rx="1"/>
+<rect x="221" y="42" width="6" height="6" fill="#44aaff" opacity="0.5" rx="1"/>
+<rect x="219" y="32" width="6" height="6" fill="#44aaff" opacity="0.5" rx="1"/>
+<rect x="359" y="12" width="6" height="6" fill="#44aaff" opacity="0.5" rx="1"/>
+<rect x="178" y="42" width="6" height="6" fill="#ff8844" opacity="0.5" rx="1"/>
+<rect x="830" y="52" width="6" height="6" fill="#88ff44" opacity="0.5" rx="1"/>
+<rect x="156" y="11" width="8" height="8" fill="#ff4444" opacity="0.6" rx="1">
+  <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+</rect>
+<rect x="771" y="51" width="8" height="8" fill="#ff4444" opacity="0.6" rx="1">
+  <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+</rect>
+<rect x="256" y="11" width="8" height="8" fill="#ff4444" opacity="0.6" rx="1">
+  <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+</rect>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#88ff44" font-size="9" font-family="monospace" font-weight="bold">SESSION 352</text>
+  <text x="310" y="14" fill="#44aaff" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff8844" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0e1008" rx="2" stroke="#335533" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#44aaff" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#335533" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#335533" font-size="7" font-family="monospace">compliance: 76/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-29 12:28</text>
+  <text x="700" y="58" fill="#335533" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">one session closer</text>
+</svg>
+[12:28:32] strategy | session-352 | iter 5 of autonomous loop. Iter 4's failed first build attempt surfaced a real Lean parser gotcha worth documenting:  substrings in prose break /- ... -/ comment blocks via comment-nesting. Plan: add to docs/GOTCHAS.md, then assess remaining iter 5 budget.
+[12:28:39] strategy | session-352 | iter 5 of autonomous loop. Iter 4 build failure surfaced a documented Lean comment-nesting gotcha worth pinning down. Plan: add docs/GOTCHAS.md entry, then assess remaining iter 5 budget for further cosmology benchmark or general PL-to-2-layer encoding attempt.
+[12:31:15] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[12:31:17] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[12:31:17] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json

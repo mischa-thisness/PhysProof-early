@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-29T12:25:07.847274",
+  "generated": "2026-04-29T12:30:59.265147",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16161,51 +16161,6 @@
     },
     {
       "type": "strategy",
-      "context": "session-347",
-      "description": "autonomous loop opens: regime PROOF, 5 attackable, 3 permanent. Plan: read briefing tail for top targets + plausible plays; pick one TRIVIAL/EASY tractable proof; ladder it; commit; cycle."
-    },
-    {
-      "type": "strategy",
-      "context": "session-347",
-      "description": "target plan: (A) NeuralGapDetection migration to spectralGapMatrix_continuous_split \u2014 TRIVIAL ~30 LOC, shrinks live mid-index dependency; (B) cold-start ladder on KraftInequalityHolds.placeholder_unconditional \u2014 classical IT result, smallest tractable surface among 5 attackables"
-    },
-    {
-      "type": "discovery",
-      "context": "NeuralGapDetection",
-      "description": "migration succeeded: continuous_gapExtendedScalar/continuous_gapExtended now consume the n-2 axiom slice only; the n-1 (smallest) slice is discharged by hermitian_smallest_eigenvalue_continuous (proven s344). Build clean. Active-surface shrinkage matches s345 plan: \u2200k -> just one specific k."
-    },
-    {
-      "type": "strategy",
-      "context": "session_347",
-      "description": "session 347: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session-347-iter-2",
-      "description": "iter 2 strategy: pick up GaussianCharFunctionHolds decomposition step (A) \u2014 write covarianceMatrix def + IsHermitian + PosSemidef sub-lemmas. Each is bounded scope (~30-50 LOC each). Goal: 1-2 named sub-lemmas committed atomically, structural progress on the Gaussian capstone."
-    },
-    {
-      "type": "discovery",
-      "context": "covarianceMatrix-bridge",
-      "description": "iter 2 win: 2/5 decomposition steps landed sorry-free as named helpers. covarianceMatrix def + IsHermitian + PosSemidef. ~37 LOC, 0 new sorrys. Lifted-vector trick (v := \u2211 x_i \u2022 b_i) reduces matrix quadratic form to operator quadratic form. Next iter picks up step 3 (multivariateGaussian + map_pullb"
-    },
-    {
-      "type": "pattern",
-      "context": "lifted-vector-PSD",
-      "description": "PATTERN: matrix-of-operator PosSemidef via lifted vector. For any orthonormal basis b and operator cov, define M_ij = \u27e8b_i, cov b_j\u27e9. The matrix quadratic form star x \u2b1d\u1d65 M *\u1d65 x equals operator quadratic form \u27e8v, cov v\u27e9 at v = \u2211 x_i \u2022 b_i (via inner_sum + sum_inner + smul-bilinearity). Reusable for a"
-    },
-    {
-      "type": "strategy",
-      "context": "session_347",
-      "description": "session 347: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_347",
-      "description": "session 347: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
       "context": "session_347",
       "description": "session 347: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -16278,6 +16233,21 @@
       "type": "strategy",
       "context": "session-351",
       "description": "iter 4 of autonomous loop. Iters 1-3 produced: _k3 partial + helper + build fix (iter 1), 9 doc-drift refresh (iter 2), L5\u2192L2 audit + reluMLP_apply_1d_1d helper (iter 3). Iter 4 plan: attempt the general parameterized form of relu_squaring_of_yarotsky for k \u2265 1, building on the pattern confirmed by "
+    },
+    {
+      "type": "strategy",
+      "context": "session_352",
+      "description": "session 352: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session-352",
+      "description": "iter 5 of autonomous loop. Iter 4's failed first build attempt surfaced a real Lean parser gotcha worth documenting:  substrings in prose break /- ... -/ comment blocks via comment-nesting. Plan: add to docs/GOTCHAS.md, then assess remaining iter 5 budget."
+    },
+    {
+      "type": "strategy",
+      "context": "session-352",
+      "description": "iter 5 of autonomous loop. Iter 4 build failure surfaced a documented Lean comment-nesting gotcha worth pinning down. Plan: add docs/GOTCHAS.md entry, then assess remaining iter 5 budget for further cosmology benchmark or general PL-to-2-layer encoding attempt."
     }
   ],
   "effectiveness": [
@@ -20258,7 +20228,7 @@
     "journal_insights": 1975,
     "successful_attempts": 287,
     "failed_attempts": 15,
-    "activity_events": 25,
+    "activity_events": 19,
     "effectiveness_scored": 264
   },
   "by_module": {
