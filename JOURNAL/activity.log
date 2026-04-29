@@ -3174,3 +3174,146 @@
 [12:31:15] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [12:31:17] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [12:31:17] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[12:31:20] pipeline_step | phase_d | end: pushed 3c1367f5 to Forgejo
+[12:31:20] session_end | 352 | Iter 5 of the s348 autonomous loop. Iter 4's first build attempt. 0 open, 0 done
+[12:31:20] context |  | 368019/1000000
+[12:31:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 596,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 58,
+  "ts": "2026-04-29T12:31:22"
+}
+[12:33:17] pipeline_step | complete | session 352 complete: +-778 proofs, 0 done, 139s
+[12:33:17] calibration | loop_iter_6 | [auto] iteration 5 closed: iter 5: docs/GOTCHAS.md item 13 — Lean comment-nesting trap (+a/-b in prose breaks /- … -/ blocks via nested-comment open). 0 new sorrys closed (focused gotcha-pin iteration). Open 7 unchanged.
+[12:33:18] pipeline_step | regime | PROOF: 4 attackable sorry(s) available
+[12:33:18] session_start | session_353 | session 353 starting
+[12:33:19] pipeline_step | build | session 353: build clean
+[12:33:20] context |  | 368019/1000000
+[12:33:20] pipeline_step | integrity | session 353: warm start — integrity skipped
+[12:33:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 716,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 60,
+  "ts": "2026-04-29T12:33:22"
+}
+[12:33:28] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[12:33:29] pipeline_step | integrity | session 353: all checks complete (0 failures)
+[12:33:29] briefing | session_353 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[12:33:29] briefing | session_353 | compose start
+[12:33:30] briefing | session_353 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[12:33:30] briefing | session_353 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[12:33:30] briefing | session_353 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[12:33:31] briefing | session_353 | tier: SELF-AUDIT (blind spots · instructions)
+[12:33:31] briefing | session_353 | REFERENCE tier → .session-briefing.reference.md (43KB, lazy)
+[12:33:31] briefing | session_353 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[12:33:31] briefing | session_353 | compose complete · 83KB · 39 sections
+[12:33:31] pipeline_step | briefing | session 353: briefing written (83KB)
+[12:33:34] context |  | 0/1000000
+[12:33:35] context |  | 368019/1000000
+[12:33:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 730,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    1,
+    0,
+    7
+  ],
+  "session_elapsed_min": 60,
+  "ts": "2026-04-29T12:33:35"
+}
+[12:33:36] build | 353 | session start: build clean (32049 lines, 0
+0 sorry)
+[12:34:05] strategy | session_353 | session 353: briefing ingested; specific strategy events to follow as work begins
+[12:34:05] session_start | session_353 | briefing ingested — session 353 active
+[12:34:06] insight | session_353_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#1a0a0a" rx="4"/>
+
+  <!-- Art: compass -->
+  <circle cx="87" cy="35" r="22" fill="none" stroke="#ff8866" stroke-width="0.8" opacity="0.3"/>
+<text x="87" y="9" text-anchor="middle" font-family="monospace" font-size="6" fill="#553333" opacity="0.5">N</text>
+<text x="115" y="37" text-anchor="middle" font-family="monospace" font-size="6" fill="#553333" opacity="0.5">E</text>
+<text x="87" y="65" text-anchor="middle" font-family="monospace" font-size="6" fill="#553333" opacity="0.5">S</text>
+<text x="59" y="37" text-anchor="middle" font-family="monospace" font-size="6" fill="#553333" opacity="0.5">W</text>
+<line x1="87" y1="35" x2="88" y2="53" stroke="#ffcc44" stroke-width="2" opacity="0.6"/>
+<circle cx="87" cy="35" r="3" fill="#ff8866" opacity="0.7"/>
+<line x1="107" y1="35" x2="109" y2="35" stroke="#553333" stroke-width="0.5" opacity="0.3"/>
+<line x1="105" y1="45" x2="106" y2="46" stroke="#553333" stroke-width="0.5" opacity="0.3"/>
+<line x1="97" y1="52" x2="98" y2="54" stroke="#553333" stroke-width="0.5" opacity="0.3"/>
+<line x1="87" y1="55" x2="87" y2="57" stroke="#553333" stroke-width="0.5" opacity="0.3"/>
+<line x1="77" y1="52" x2="76" y2="54" stroke="#553333" stroke-width="0.5" opacity="0.3"/>
+<line x1="70" y1="45" x2="68" y2="46" stroke="#553333" stroke-width="0.5" opacity="0.3"/>
+<line x1="67" y1="35" x2="65" y2="35" stroke="#553333" stroke-width="0.5" opacity="0.3"/>
+<line x1="70" y1="25" x2="68" y2="24" stroke="#553333" stroke-width="0.5" opacity="0.3"/>
+<line x1="77" y1="18" x2="76" y2="16" stroke="#553333" stroke-width="0.5" opacity="0.3"/>
+<line x1="87" y1="15" x2="87" y2="13" stroke="#553333" stroke-width="0.5" opacity="0.3"/>
+<line x1="97" y1="18" x2="98" y2="16" stroke="#553333" stroke-width="0.5" opacity="0.3"/>
+<line x1="105" y1="25" x2="106" y2="24" stroke="#553333" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#ff8866" font-size="9" font-family="monospace" font-weight="bold">SESSION 353</text>
+  <text x="310" y="14" fill="#ffcc44" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#88ccff" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#1a0a0a" rx="2" stroke="#553333" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ffcc44" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#553333" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#553333" font-size="7" font-family="monospace">compliance: 76/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-29 12:34</text>
+  <text x="700" y="58" fill="#553333" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">context loaded, ready</text>
+</svg>
+[12:35:59] insight | heartbeat_137 | <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 70' font-family='ui-monospace, Menlo, monospace'><defs><linearGradient id='hb_bg' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#0c1320'/><stop offset='1' stop-color='#0e1626'/></linearGradient></defs><rect width='900' height='70' fill='url(#hb_bg)'/><text x='14' y='20' font-size='10' fill='#9ab1d6' letter-spacing='0.5'>heartbeat 137 · session 348 · 5 loop iters · the loop's signature is audit-hygiene next to one solid proof</text><g transform='translate(14, 30)'><circle cx='6' cy='10' r='4' fill='#56e07a'/><text x='16' y='14' font-size='9' fill='#7fdb98'>iter 1: _k3 partial sorry-free + helper + build fix</text><circle cx='176' cy='10' r='3' fill='#5b8def'/><text x='184' y='14' font-size='9' fill='#9ab1d6'>iter 2: 9 doc-drift</text><circle cx='284' cy='10' r='4' fill='#f0a05c'/><text x='292' y='14' font-size='9' fill='#f5b67c'>iter 3: L5→L2 audit + reluMLP_apply_1d_1d</text><circle cx='524' cy='10' r='3' fill='#5b8def'/><text x='532' y='14' font-size='9' fill='#9ab1d6'>iter 4: cosmology +3 (Mercury · NANOGrav · GW170817)</text><circle cx='764' cy='10' r='3' fill='#f0a05c'/><text x='772' y='14' font-size='9' fill='#f5b67c'>iter 5: GOTCHAS pin</text></g><text x='14' y='58' font-size='9' fill='#7388ad' letter-spacing='0.4'>the leveraged general PL-to-2-layer encoding remains undone · the loop systematically prefers bounded scope · noticed</text></svg>
+[12:39:56] code | statement_finding_classifier | extended _sorry_classify.py with statement_finding bucket. Walks attempt_history for the most recent failed attempt's reason; if it starts with STATEMENT/ARCHITECTURE-BLOCKED/VACUOUS, routes to a 4th bucket. Closes heartbeat 136's architectural gap. State: 1 attackable + 3 statement_finding + 3 permanent (was 4 attackable + 3 permanent).
+[12:43:20] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[12:43:22] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[12:43:22] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
