@@ -1897,6 +1897,16 @@ lemma uniformPLApprox_zero_eq (y : ℝ) : uniformPLApprox 0 y = y := by
   unfold uniformPLApprox plReluSum
   simp
 
+/-- Sanity check: `uniformPLApprox 1 y = y/2 + relu (y − 1/2)` (the `_k2`-level
+    approximant). At `k = 1`, `2^k = 2`, mesh size `1/2`, jump amount `1`,
+    and `List.range (2^1 − 1) = [0]`, giving a single relu term at threshold
+    `1/2` with jump `1`. -/
+lemma uniformPLApprox_one_eq (y : ℝ) :
+    uniformPLApprox 1 y = y / 2 + relu (y - 1 / 2) := by
+  unfold uniformPLApprox plReluSum
+  simp [List.range_succ, List.range_zero, pow_succ]
+  ring
+
 end Yarotsky
 
 /-! ### Phase C — Yarotsky squaring as a ReLU MLP -/
@@ -3799,6 +3809,7 @@ theorem neural_output_computable_on_rationals
 #check @Yarotsky.uniformPLApprox
 #check @Yarotsky.plReluSum_nil
 #check @Yarotsky.uniformPLApprox_zero_eq
+#check @Yarotsky.uniformPLApprox_one_eq
 #check @relu_add_relu_neg
 #check @relu_pos_neg_offset
 #check @reluMLP_apply_1d_1d
