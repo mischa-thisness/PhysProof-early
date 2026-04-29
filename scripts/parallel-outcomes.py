@@ -91,6 +91,12 @@ def collect_outcomes(sorry_db, last_n_sessions=None):
         lambda: {'success': 0, 'partial': 0, 'fail': 0, 'total': 0,
                  'targets_seen': set()})
     per_session = defaultdict(lambda: {'dispatches': 0, 'landings': 0})
+    # Session-356 instrumentation: track strategy diversity per (target, session)
+    # so we can observe whether the post-s356 ASSIGNED-strategy framing in
+    # parallel-prove.sh produces the intended 3-distinct-families on hot
+    # targets, vs. the pre-s356 FORBIDDEN framing's convergence failure mode.
+    # `per_dispatch[(target, session)] = set(family, family, ...)`
+    per_dispatch = defaultdict(set)
 
     for s in sorry_db.get('sorrys', []):
         name = s.get('decl_name', s.get('name', ''))
@@ -131,10 +137,12 @@ def collect_outcomes(sorry_db, last_n_sessions=None):
             if bucket == 'success':
                 per_session[sess]['landings'] += 1
 
-    return per_target, per_family, per_session
+            per_dispatch[(name, sess)].add(family)
+
+    return per_target, per_family, per_session, per_dispatch
 
 
-def render_markdown(per_target, per_family, per_session, last_n_sessions):
+def render_markdown(per_target, per_family, per_session, per_dispatch, last_n_sessions):
     lines = []
     scope = (f"last {last_n_sessions} sessions"
              if last_n_sessions else "all sessions")
@@ -194,11 +202,53 @@ def render_markdown(per_target, per_family, per_session, last_n_sessions):
             lines.append("_(no hot targets — all targets either proved or not yet dispatched)_")
         lines.append('')
 
+    # Strategy-diversity per dispatch (session-356 instrumentation).
+    # Hot-target dispatches (≥3 agents) target diversity = 3. Pre-s356 the
+    # FORBIDDEN-strategy framing produced convergence (multiple agents
+    # collapsing to one family); post-s356 the ASSIGNED-strategy framing
+    # is intended to produce 3 distinct families. Watch the rolling average
+    # across the next ~10 hot-target dispatches.
+    if per_dispatch:
+        recent = sorted(per_dispatch.items(),
+                        key=lambda kv: (-kv[0][1], kv[0][0]))[:15]
+        # Filter to dispatches with ≥3 agents (i.e. ≥3 attempt rows in
+        # parallel:* in the same session; collapsed sets reveal convergence).
+        # Approximation: a dispatch with ≥2 entries can show diversity.
+        hot_dispatches = [
+            ((target, sess), fams) for (target, sess), fams in recent
+            if len(per_target.get(target, {})) >= 1
+        ]
+        if hot_dispatches:
+            lines.append("## Strategy diversity per dispatch (s356 watch)")
+            lines.append('')
+            lines.append("Target diversity = 3 distinct families per hot-target dispatch. "
+                         "Convergence (diversity = 1) is the failure mode the s356 "
+                         "ASSIGNED framing was intended to fix.")
+            lines.append('')
+            lines.append("| Session | Target | Families fired | Diversity |")
+            lines.append("|---------|--------|----------------|-----------|")
+            for (target, sess), fams in hot_dispatches[:12]:
+                fams_str = ', '.join(sorted(fams)) or '-'
+                lines.append(
+                    f"| {sess} | `{target}` | {fams_str} | {len(fams)} |"
+                )
+            lines.append('')
+
     return '\n'.join(lines)
 
 
-def build_json_output(per_target, per_family, per_session, last_n_sessions):
+def build_json_output(per_target, per_family, per_session, per_dispatch,
+                      last_n_sessions):
     """Produce the JSON payload for briefing-helper consumption."""
+    # Diversity rolling average — watch s356 ASSIGNED framing's effect.
+    diversity_samples = sorted(
+        ((sess, target, sorted(fams)) for (target, sess), fams in per_dispatch.items()),
+        key=lambda t: -t[0],
+    )
+    avg_diversity = (
+        sum(len(s[2]) for s in diversity_samples) / len(diversity_samples)
+        if diversity_samples else 0.0
+    )
     return {
         'scope': (f'last-{last_n_sessions}-sessions'
                   if last_n_sessions else 'all-sessions'),
@@ -239,6 +289,21 @@ def build_json_output(per_target, per_family, per_session, last_n_sessions):
             if (sum(f['fail'] for f in families.values()) >= 2
                 and sum(f['success'] for f in families.values()) == 0)
         ],
+        # Session-356 instrumentation: strategy diversity per dispatch.
+        # Hot-target dispatches target diversity = 3. Convergence to 1 was
+        # the FORBIDDEN-framing failure mode the s356 audit reframed.
+        'dispatch_diversity': {
+            'samples': [
+                {'session': sess, 'target': target, 'families': fams,
+                 'diversity': len(fams)}
+                for sess, target, fams in diversity_samples[:30]
+            ],
+            'avg_diversity_recent': round(avg_diversity, 2),
+            'sample_count': len(diversity_samples),
+            'note': ('s356 baseline. Watch the rolling avg as new '
+                     'parallel:* dispatches accumulate; ASSIGNED-strategy '
+                     'framing intends diversity → 3 on hot targets.'),
+        },
     }
 
 
@@ -258,18 +323,20 @@ def main():
         return 1
 
     sorry_db = load_sorry_db()
-    per_target, per_family, per_session = collect_outcomes(
+    per_target, per_family, per_session, per_dispatch = collect_outcomes(
         sorry_db, last_n_sessions=args.last)
 
     # Always write JSON (cheap, briefing helpers read it).
-    payload = build_json_output(per_target, per_family, per_session, args.last)
+    payload = build_json_output(per_target, per_family, per_session,
+                                per_dispatch, args.last)
     with open('.parallel-outcomes.json', 'w') as f:
         json.dump(payload, f, indent=2)
 
     if args.json_only:
         return 0
 
-    print(render_markdown(per_target, per_family, per_session, args.last))
+    print(render_markdown(per_target, per_family, per_session, per_dispatch,
+                          args.last))
 
     if args.json:
         print(f"\n(.parallel-outcomes.json written — "
