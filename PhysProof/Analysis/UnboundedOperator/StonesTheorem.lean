@@ -2381,8 +2381,7 @@ theorem StonesBijectionNontrivialProperty.equiv_apply_injective
 /-- **Path β: the Stone-bijection image is a strongly continuous
     one-parameter unitary group.** Specifically, the map
     `t ↦ ((equiv A).U t).toClm x` is continuous in `t`. Pure
-    structural consequence of `StronglyContUnitaryGroup.strong_continuity`.
-    -/
+    structural consequence of `StronglyContUnitaryGroup.strong_continuity`. -/
 theorem StonesBijectionNontrivialProperty.equiv_apply_strong_continuity
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] {hH : ¬ Subsingleton H}
@@ -2409,7 +2408,7 @@ private def zeroUnboundedOperator_ofSubsingleton [Subsingleton H] :
     UnboundedOperator H where
   domain := ⊤
   domain_dense := by
-    show Dense (Set.univ : Set H)
+    change Dense (Set.univ : Set H)
     exact dense_univ
   toFun := 0
 
