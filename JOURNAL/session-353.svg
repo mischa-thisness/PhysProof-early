@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, Menlo, monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1320"/>
+      <stop offset="1" stop-color="#070b14"/>
+    </linearGradient>
+    <linearGradient id="permGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a02c44"/>
+      <stop offset="1" stop-color="#5e1828"/>
+    </linearGradient>
+    <linearGradient id="fatGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7388ad"/>
+      <stop offset="1" stop-color="#3b4a66"/>
+    </linearGradient>
+    <linearGradient id="stmtGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0a05c"/>
+      <stop offset="1" stop-color="#a06834"/>
+    </linearGradient>
+    <linearGradient id="attGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#56e07a"/>
+      <stop offset="1" stop-color="#2d7a40"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <text x="20" y="26" font-size="12" fill="#9ab1d6" letter-spacing="0.6">
+    PhysProof · session 348 iter 6 · sorry classifier extended · 4 buckets · heartbeat-136 architectural gap closed
+  </text>
+  <text x="20" y="44" font-size="10" fill="#7388ad">
+    "the regime classifier doesn't distinguish tractable proof from open sorry awaiting reformulation" — fixed
+  </text>
+
+  <!-- Sorry-flow diagram: incoming sorrys → classifier → 4 buckets -->
+  <g transform="translate(50, 80)">
+    <text x="0" y="0" font-size="11" fill="#e8eef9" letter-spacing="0.4">7 open sorrys → classify() →</text>
+
+    <!-- Input set -->
+    <g transform="translate(0, 30)">
+      <rect x="0" y="0" width="120" height="120" fill="#1a2540" rx="6" stroke="#3b4a66" stroke-width="0.5"/>
+      <text x="60" y="20" font-size="10" fill="#9ab1d6" text-anchor="middle">.sorry-db</text>
+      <text x="60" y="38" font-size="9" fill="#7388ad" text-anchor="middle">7 open</text>
+      <text x="10" y="60" font-size="9" fill="#9ab1d6">• is_implies_ought</text>
+      <text x="10" y="74" font-size="9" fill="#9ab1d6">• predicate_extension</text>
+      <text x="10" y="88" font-size="9" fill="#9ab1d6">• vagueness_ontolog…</text>
+      <text x="10" y="102" font-size="9" fill="#9ab1d6">• clebschGordan…</text>
+      <text x="10" y="116" font-size="9" fill="#9ab1d6">+ 3 more</text>
+    </g>
+
+    <!-- Arrow -->
+    <path d="M 130 90 L 175 90" stroke="#9ab1d6" stroke-width="1" fill="none"/>
+    <polygon points="175,90 167,86 167,94" fill="#9ab1d6"/>
+
+    <!-- Classifier diamond -->
+    <g transform="translate(180, 30)">
+      <polygon points="60,0 120,60 60,120 0,60" fill="#1a2540" stroke="#5b8def" stroke-width="1"/>
+      <text x="60" y="46" font-size="10" fill="#9bc2ff" text-anchor="middle">classify()</text>
+      <text x="60" y="62" font-size="8" fill="#7388ad" text-anchor="middle">tags +</text>
+      <text x="60" y="76" font-size="8" fill="#7388ad" text-anchor="middle">attempt</text>
+      <text x="60" y="90" font-size="8" fill="#7388ad" text-anchor="middle">history</text>
+    </g>
+
+    <!-- Outputs: 4 buckets -->
+    <g transform="translate(330, 0)">
+      <!-- Permanent: 3 -->
+      <rect x="0" y="20" width="120" height="50" fill="url(#permGrad)" rx="4"/>
+      <text x="60" y="38" font-size="10" fill="#fce8c4" text-anchor="middle" font-weight="bold">permanent</text>
+      <text x="60" y="56" font-size="11" fill="#fff" text-anchor="middle">3 (paper-§8)</text>
+
+      <!-- Statement-finding: 3 (NEW) -->
+      <rect x="0" y="78" width="120" height="50" fill="url(#stmtGrad)" rx="4"/>
+      <text x="60" y="96" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">statement_finding</text>
+      <text x="60" y="114" font-size="11" fill="#fff" text-anchor="middle">3 (NEW)</text>
+      <text x="125" y="108" font-size="9" fill="#56e07a">← added</text>
+
+      <!-- Fatigued: 0 -->
+      <rect x="0" y="136" width="120" height="40" fill="url(#fatGrad)" rx="4" opacity="0.5"/>
+      <text x="60" y="151" font-size="10" fill="#9ab1d6" text-anchor="middle">fatigued_blocker</text>
+      <text x="60" y="167" font-size="11" fill="#9ab1d6" text-anchor="middle">0</text>
+
+      <!-- Attackable: 1 -->
+      <rect x="0" y="184" width="120" height="50" fill="url(#attGrad)" rx="4"/>
+      <text x="60" y="202" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">attackable</text>
+      <text x="60" y="220" font-size="11" fill="#fff" text-anchor="middle">1 (relu_squaring)</text>
+    </g>
+
+    <!-- Detection rule -->
+    <g transform="translate(490, 90)">
+      <text x="0" y="0" font-size="10" fill="#e8eef9">how it detects:</text>
+      <text x="0" y="16" font-size="9" fill="#9ab1d6">latest_fail_reason.lower() starts with</text>
+      <text x="0" y="32" font-size="9" fill="#f5b67c">  "statement"</text>
+      <text x="0" y="46" font-size="9" fill="#f5b67c">  "architecture-blocked"</text>
+      <text x="0" y="60" font-size="9" fill="#f5b67c">  "vacuous"</text>
+      <text x="0" y="80" font-size="9" fill="#56e07a">→ route to reformulation</text>
+      <text x="0" y="94" font-size="9" fill="#56e07a">  (PR-grade work, not</text>
+      <text x="0" y="108" font-size="9" fill="#56e07a">   autonomous-loop proof)</text>
+    </g>
+
+    <!-- Cascading consumers -->
+    <g transform="translate(720, 90)">
+      <text x="0" y="0" font-size="10" fill="#e8eef9">consumers updated:</text>
+      <text x="0" y="16" font-size="9" fill="#9ab1d6">• effort-check.py</text>
+      <text x="0" y="30" font-size="9" fill="#7388ad">  summary line</text>
+      <text x="0" y="46" font-size="9" fill="#9ab1d6">• strategy-card.py</text>
+      <text x="0" y="60" font-size="9" fill="#7388ad">  new section</text>
+      <text x="0" y="76" font-size="9" fill="#9ab1d6">• compose-briefing.py</text>
+      <text x="0" y="90" font-size="9" fill="#7388ad">  awareness block</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="20" y="278" font-size="9" fill="#5e6f8d" letter-spacing="0.4">
+    iter 6 · 3 commits · 4 files · was: 4 RED + 3 permanent · now: 1 RED + 3 statement-finding + 3 permanent · gap closed end-to-end
+  </text>
+</svg>
