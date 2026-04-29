@@ -2,7 +2,7 @@
 """
 _sorry_classify.py — Shared classifier for sorry-db entries.
 
-Three target classes, used across effort-check.py, strategy-card.py,
+Four target classes, used across effort-check.py, strategy-card.py,
 plausible-plays.py, compose-briefing.py:
 
 - `permanent` — tagged as an intentional open gap (paper-§8 admissions,
@@ -16,6 +16,16 @@ plausible-plays.py, compose-briefing.py:
   heuristic: tag list contains `mathlib-blocker` AND status is `stuck`.
   These should be surfaced tersely ("attempt unchanged since session X,
   named blocker: Y") rather than with the full RED / KEEP TRYING framing.
+
+- `statement_finding` — the most recent failed attempt's `reason` begins
+  with `STATEMENT`, `ARCHITECTURE-BLOCKED`, or `VACUOUS` (case-insensitive,
+  whitespace-trimmed). The proof-pool RED/KEEP-TRYING framing is wrong
+  here — the issue is that the theorem statement is malformed (false
+  hypothesis, vacuous existential, opaque-type wrapper, etc.). These
+  need REFORMULATION (PR-grade work, not autonomous-loop proof effort).
+  Heuristic added session 348 iter 6 to address heartbeat 136's gap:
+  "the regime classifier doesn't distinguish 'tractable proof' from
+  'open sorry awaiting reformulation'."
 
 - `attackable` — everything else. Full existing treatment (effort ladder,
   attempt logging, RED verdict carries its usual meaning).
@@ -47,6 +57,17 @@ MATHLIB_BLOCKER_TAGS: Set[str] = {
 # Sorry-db statuses treated as "stuck" for fatigued-blocker detection.
 STUCK_STATUSES: Set[str] = {"stuck"}
 
+# Reason-prefixes that mark a sorry as a statement-level finding (s348 iter 6).
+# When the most recent failed attempt's `reason` begins with any of these
+# (case-insensitive, whitespace-trimmed), the issue is the theorem STATEMENT,
+# not the proof effort. Treat as `statement_finding` and route to
+# reformulation (PR-grade work) rather than RED/KEEP-TRYING proof retries.
+STATEMENT_FINDING_PREFIXES: tuple = (
+    "statement",
+    "architecture-blocked",
+    "vacuous",
+)
+
 
 def _normalize_tags(sorry: Dict[str, Any]) -> Set[str]:
     raw = sorry.get("tags") or []
@@ -74,12 +95,57 @@ def is_fatigued_blocker(sorry: Dict[str, Any]) -> bool:
     return bool(tags & MATHLIB_BLOCKER_TAGS) and status in STUCK_STATUSES
 
 
+def _latest_fail_reason(sorry: Dict[str, Any]) -> str:
+    """Return the `reason` of the most recent attempt with result='fail',
+    or empty string if no such attempt is recorded.
+
+    Iterates from newest to oldest in `attempt_history`. Falls back to
+    looking at `last_attempt` if `attempt_history` isn't present (older
+    sorry-db schema).
+    """
+    history = sorry.get("attempt_history") or []
+    for entry in reversed(history):
+        if not isinstance(entry, dict):
+            continue
+        result = str(entry.get("result", "")).strip().lower()
+        if result == "fail":
+            return str(entry.get("reason", "") or "").strip()
+    last = sorry.get("last_attempt")
+    if isinstance(last, dict):
+        if str(last.get("result", "")).strip().lower() == "fail":
+            return str(last.get("reason", "") or "").strip()
+    return ""
+
+
+def is_statement_finding(sorry: Dict[str, Any]) -> bool:
+    """True if the latest failed attempt's reason begins with a
+    statement-level prefix (`STATEMENT`, `ARCHITECTURE-BLOCKED`,
+    `VACUOUS`). Indicates the theorem STATEMENT is malformed and
+    needs reformulation, not more proof effort.
+
+    Permanent + fatigued classes win over this — they're stronger
+    handles. A statement-finding is still attackable in principle
+    (via reformulation), just not via the autonomous-loop's proof
+    effort path.
+    """
+    if is_permanent(sorry):
+        return False  # permanent wins
+    if is_fatigued_blocker(sorry):
+        return False  # fatigued wins (named referent already)
+    reason = _latest_fail_reason(sorry).lower()
+    if not reason:
+        return False
+    return any(reason.startswith(p) for p in STATEMENT_FINDING_PREFIXES)
+
+
 def classify(sorry: Dict[str, Any]) -> str:
-    """Return one of: 'permanent', 'fatigued_blocker', 'attackable'."""
+    """Return one of: 'permanent', 'fatigued_blocker', 'statement_finding', 'attackable'."""
     if is_permanent(sorry):
         return "permanent"
     if is_fatigued_blocker(sorry):
         return "fatigued_blocker"
+    if is_statement_finding(sorry):
+        return "statement_finding"
     return "attackable"
 
 
@@ -88,6 +154,7 @@ def partition(sorrys: Iterable[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]
     buckets: Dict[str, List[Dict[str, Any]]] = {
         "permanent": [],
         "fatigued_blocker": [],
+        "statement_finding": [],
         "attackable": [],
     }
     for s in sorrys:
@@ -99,8 +166,10 @@ __all__ = [
     "PERMANENT_TAGS",
     "MATHLIB_BLOCKER_TAGS",
     "STUCK_STATUSES",
+    "STATEMENT_FINDING_PREFIXES",
     "is_permanent",
     "is_fatigued_blocker",
+    "is_statement_finding",
     "classify",
     "partition",
 ]

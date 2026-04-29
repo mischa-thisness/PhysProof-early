@@ -212,9 +212,10 @@ def main() -> int:
         return 0
 
     # Split by class so the attackable set (the ones worth strategising on) is
-    # surfaced first, fatigued is surfaced as context, and permanent is surfaced
-    # only as a policy reminder.
+    # surfaced first, statement-findings + fatigued are surfaced as context,
+    # and permanent is surfaced only as a policy reminder.
     attackable = [s for s in opens if classify(s) == "attackable"]
+    statement_findings = [s for s in opens if classify(s) == "statement_finding"]
     fatigued = [s for s in opens if is_fatigued_blocker(s)]
     permanent = [s for s in opens if is_permanent(s)]
 
@@ -225,6 +226,13 @@ def main() -> int:
             print()
     else:
         print("*No attackable sorrys this session.*\n")
+
+    if statement_findings:
+        print(f"*Statement-level findings ({len(statement_findings)}) — need REFORMULATION, not proof effort:*\n")
+        print("*The most recent failed attempt's reason begins with `STATEMENT`, `ARCHITECTURE-BLOCKED`, or `VACUOUS`. The theorem statement is malformed (false hypothesis, vacuous existential, opaque-type wrapper, etc.). These need editing the theorem statement to bind/strengthen the open variable — PR-grade work, not autonomous-loop proof effort.*\n")
+        for s in statement_findings:
+            print(render_card(s, db, sidx))
+            print()
 
     if fatigued:
         print(f"*Fatigued Mathlib blockers ({len(fatigued)}) — context only, not for the attempt ladder:*\n")

@@ -485,6 +485,7 @@ def cmd_summary(args: argparse.Namespace, db: dict) -> int:
     # on targets where effort isn't the bottleneck.
     permanent = [s for s in all_non_done if is_permanent(s)]
     fatigued = [s for s in all_non_done if is_fatigued_blocker(s)]
+    statement_findings = [s for s in all_non_done if classify(s) == "statement_finding"]
     attackable = [s for s in all_non_done if classify(s) == "attackable"]
 
     by_v: Counter = Counter()
@@ -506,6 +507,8 @@ def cmd_summary(args: argparse.Namespace, db: dict) -> int:
         )
     else:
         msg = "Effort: no attackable sorrys (all open entries are permanent admissions or fatigued blockers)"
+    if statement_findings:
+        msg += f" · {len(statement_findings)} statement-level findings (need reformulation, not proof effort)"
     if fatigued:
         msg += f" · {len(fatigued)} fatigued Mathlib blockers (informational)"
     if permanent:
