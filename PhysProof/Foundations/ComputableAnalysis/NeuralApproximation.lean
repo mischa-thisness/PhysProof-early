@@ -2099,6 +2099,95 @@ lemma relu_pos_neg_offset (x c : ℝ) (hc : 0 ≤ c) :
     have hpos : max 0 (x - c) = 0 := max_eq_left (by linarith)
     rw [abs_of_neg hx, hpos, zero_add]
 
+/-- **Non-negative scalar passes through ReLU** (session 357).
+
+    For `c ≥ 0`, `c · relu(t) = relu(c · t)`. This is the
+    homogeneity of `max 0 (·)` under non-negative scalars: scaling commutes
+    with truncation-at-zero exactly when the scalar preserves sign.
+
+    Useful for rescaling `relu(y/M)` to `relu(y)` after pulling out the `M`,
+    which is the key step in the encoding of `M² · plReluSum slope0 terms (|x|/M)`
+    as a ReLU MLP. -/
+lemma relu_smul_nonneg (c t : ℝ) (hc : 0 ≤ c) : c * relu t = relu (c * t) := by
+  unfold relu
+  rw [mul_max_of_nonneg 0 t hc]
+  simp
+
+/-- **Encoding identity: scaled `plReluSum` as a sum of pos-neg ReLU pairs**
+    (session 357).
+
+    For `M > 0`, `slope0 ∈ ℝ`, and a list of (jump, threshold) pairs each with
+    non-negative threshold, the rescaled-input `plReluSum` evaluated at `|x|/M`
+    and scaled by `M²` equals the natural pos-neg ReLU decomposition that a
+    2-layer ReLU MLP can compute:
+
+      `M² · plReluSum slope0 terms (|x|/M)
+       = slope0·M·(relu(x) + relu(-x))
+         + Σⱼ M·jⱼ·(relu(x - tⱼ·M) + relu(-x - tⱼ·M))`.
+
+    Each `relu(x ± c)` is a single hidden unit `relu(W₁·x + b₁)` with `W₁ = ±1`
+    and `b₁ = -c`; the output weights are `slope0·M` (slope0 pair) and `M·jⱼ`
+    (each (jump, threshold) pair). This is the **mathematical core** of the
+    PL-to-2-layer encoding. The Matrix-form encoding (with explicit `W₁/b₁/W₂/b₂`)
+    is one inferenceable transcription away.
+
+    **Proof sketch.** `M² · plReluSum slope0 terms (|x|/M)` distributes over the
+    sum, yielding `slope0·M·|x| + Σⱼ M²·jⱼ·relu(|x|/M - tⱼ)`. The first term
+    becomes `slope0·M·(relu(x) + relu(-x))` via `relu_add_relu_neg`. For each
+    term in the sum, `M²·jⱼ·relu(|x|/M - tⱼ) = M·jⱼ·(M·relu(|x|/M - tⱼ))` and
+    `M·relu(|x|/M - tⱼ) = relu(|x| - tⱼ·M)` (via `relu_smul_nonneg`); finally
+    `relu(|x| - tⱼ·M) = relu(x - tⱼ·M) + relu(-x - tⱼ·M)` (via
+    `relu_pos_neg_offset`, requires `tⱼ·M ≥ 0`). -/
+lemma plReluSum_scaled_eq_pos_neg_form (slope0 M : ℝ) (hM : 0 < M)
+    (terms : List (ℝ × ℝ)) (hterms : ∀ p ∈ terms, 0 ≤ p.2) (x : ℝ) :
+    M^2 * Yarotsky.plReluSum slope0 terms (|x| / M)
+    = slope0 * M * (relu x + relu (-x))
+      + (terms.map (fun (jt : ℝ × ℝ) =>
+          M * jt.1 * (relu (x - jt.2 * M) + relu (-x - jt.2 * M)))).sum := by
+  have hMne : (M : ℝ) ≠ 0 := ne_of_gt hM
+  unfold Yarotsky.plReluSum
+  -- LHS distributes: M² · slope0 · (|x|/M) + M² · Σⱼ jⱼ · relu(|x|/M - tⱼ)
+  rw [mul_add]
+  -- Reduce the slope0 part: M² · slope0 · (|x|/M) = slope0·M·|x|.
+  have h_slope_eq : M ^ 2 * (slope0 * (|x| / M)) = slope0 * M * |x| := by
+    field_simp
+  rw [h_slope_eq]
+  -- Reduce the slope0 RHS via relu_add_relu_neg.
+  rw [relu_add_relu_neg]
+  -- Goal: slope0*M*|x| + M² · (terms.map ...).sum
+  --     = slope0*M*|x| + (terms.map ...).sum
+  congr 1
+  -- Goal: M² * Σⱼ jⱼ · relu(|x|/M - tⱼ) = Σⱼ M·jⱼ·(relu(x - tⱼM) + relu(-x - tⱼM))
+  -- List induction.
+  induction terms with
+  | nil => simp
+  | cons p ts ih =>
+    simp only [List.map_cons, List.sum_cons]
+    -- Goal: M² · (f₁ p + (ts.map f₁).sum) = f₂ p + (ts.map f₂).sum.
+    -- Distribute M² over the (head + tail) on LHS only.
+    rw [mul_add]
+    -- Apply IH to the tail.
+    rw [ih (fun q hq => hterms q (List.mem_cons_of_mem p hq))]
+    -- Goal: M² · f₁ p + (ts.map f₂).sum = f₂ p + (ts.map f₂).sum
+    congr 1
+    -- Goal: M² · (p.1 · relu(|x|/M - p.2))
+    --     = M · p.1 · (relu(x - p.2*M) + relu(-x - p.2*M))
+    have h_thresh_nn : 0 ≤ p.2 := hterms p (by simp)
+    have h_thresh_M_nn : 0 ≤ p.2 * M := mul_nonneg h_thresh_nn hM.le
+    -- Collapse pos-neg pair on the RHS.
+    rw [relu_pos_neg_offset x (p.2 * M) h_thresh_M_nn]
+    -- Rescale via relu_smul_nonneg: M·relu(|x|/M - p.2) = relu(M·(|x|/M - p.2)).
+    have hM_relu : M * relu (|x| / M - p.2) = relu (M * (|x| / M - p.2)) :=
+      relu_smul_nonneg M (|x| / M - p.2) hM.le
+    have h_inner : M * (|x| / M - p.2) = |x| - p.2 * M := by
+      field_simp
+    rw [h_inner] at hM_relu
+    -- hM_relu: M · relu(|x|/M - p.2) = relu(|x| - p.2*M)
+    -- Goal: M² · (p.1 · relu(|x|/M - p.2)) = M · p.1 · relu(|x| - p.2*M)
+    have h_assoc : M ^ 2 * (p.1 * relu (|x| / M - p.2))
+                 = M * p.1 * (M * relu (|x| / M - p.2)) := by ring
+    rw [h_assoc, hM_relu]
+
 /-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 1` case
     (genuine theorem, Stream C iter 5, session 346).**
 
