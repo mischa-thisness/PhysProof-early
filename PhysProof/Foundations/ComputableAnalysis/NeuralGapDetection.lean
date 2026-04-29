@@ -715,6 +715,223 @@ theorem hermitian_largest_eigenvalue_continuous {n : ℕ} (hn : 1 ≤ n) :
   -- Apply Lemma A' to identify the iSup with the largest eigenvalue.
   rw [← hermitian_eigenvalues₀_first_eq_iSup_rayleigh hn p.1 p.2]
 
+/-! ## Trace decomposition: middle eigenvalue for `n = 3` (session 346)
+
+The smallest (`eigenvalues₀ ⟨n-1⟩`) and largest (`eigenvalues₀ ⟨0⟩`)
+eigenvalue continuity slices were closed in sessions 344 and 345 via
+`iInf` / `iSup` Rayleigh-quotient characterizations. Mid-index slices
+remain Mathlib-blocked on Courant–Fischer min-max with subspace
+constraints — for general `n ≥ 4`, no `iInf`/`iSup` characterization
+is reachable from the Mathlib v4.30 API.
+
+For the **specific case `n = 3, k = 1`** (the second-smallest slice
+when the matrix is `3 × 3`), there is a third route that does NOT
+require Courant–Fischer at all:
+
+    eigenvalues₀ ⟨0⟩ + eigenvalues₀ ⟨1⟩ + eigenvalues₀ ⟨2⟩ = trace(A)
+
+so
+
+    eigenvalues₀ ⟨1⟩ = trace(A) − eigenvalues₀ ⟨0⟩ − eigenvalues₀ ⟨2⟩
+
+with three continuous summands on the right-hand side: trace via
+`Continuous.matrix_trace`, smallest/largest via the s344/s345
+sub-lemmas. Hence `eigenvalues₀ ⟨1⟩` is continuous as a function of
+the matrix entries on the Hermitian subtype, with `n = 3`.
+
+This is a SLICE of `hermitian_eigenvalues₀_continuous` retired by
+genuine proof: the **mid-index slice for `n = 3, k = 1`**. Combined
+with the s344 (`k = ⟨n − 1⟩`, smallest) and s345
+(`k = ⟨0⟩`, largest) slices, this proves *full*
+eigenvalue continuity for `n = 3` Hermitian matrices, hence full
+spectral-gap continuity for `n = 3`.
+
+For `n ≥ 4` the trace decomposition only yields continuity of the
+SUM `eigenvalues₀ ⟨1⟩ + … + eigenvalues₀ ⟨n − 2⟩` (the middle band),
+not of the individual eigenvalues. Genuine continuity for individual
+mid-indices `1 ≤ k ≤ n − 2` with `n ≥ 4` remains Mathlib-blocked.
+
+Mathlib referent: `Matrix.IsHermitian.trace_eq_sum_eigenvalues`
+(`Mathlib/Analysis/Matrix/Spectrum.lean:240`) — uses the
+`n`-indexed `eigenvalues`, not the `Fin`-indexed `eigenvalues₀`.
+The bridging is via `Fintype.sum_equiv` along
+`Fintype.equivOfCardEq (Fintype.card_fin n)`.
+
+References: Newton's identity for elementary symmetric functions /
+Vieta's relations; sum of roots of a real polynomial = − coefficient
+of next-to-leading term, which for the characteristic polynomial of
+a Hermitian matrix is `trace`. -/
+
+/-- Bridging lemma: the trace of a Hermitian real matrix equals the sum
+    of its `eigenvalues₀` entries (the `Fin (Fintype.card (Fin n))`-
+    indexed antitone-sorted eigenvalues).
+
+    Proof: combines Mathlib's `Matrix.IsHermitian.trace_eq_sum_eigenvalues`
+    (which uses the `n`-indexed `eigenvalues`) with `Fintype.sum_equiv`
+    along the canonical bijection `Fin n ≃ Fin (Fintype.card (Fin n))`
+    given by `Fintype.equivOfCardEq (Fintype.card_fin n)`. -/
+lemma trace_eq_sum_eigenvalues₀ {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsHermitian) :
+    A.trace = ∑ i : Fin (Fintype.card (Fin n)), hA.eigenvalues₀ i := by
+  -- Mathlib gives `A.trace = ∑ i : Fin n, hA.eigenvalues i`.
+  rw [hA.trace_eq_sum_eigenvalues]
+  -- The 𝕜-coercion is real-to-real, so it disappears.
+  -- Goal shape: `∑ i, (hA.eigenvalues i : ℝ) = ∑ j : Fin (...), hA.eigenvalues₀ j`.
+  -- Definitional unfold: `eigenvalues i = eigenvalues₀ ((equivOfCardEq).symm i)`.
+  -- Bridge via `Fintype.sum_equiv` along `(equivOfCardEq).symm`.
+  set e : Fin n ≃ Fin (Fintype.card (Fin n)) :=
+    (Fintype.equivOfCardEq (Fintype.card_fin _)).symm with he_def
+  symm
+  -- ∑ j, eigenvalues₀ j = ∑ i, eigenvalues₀ (e i) = ∑ i, eigenvalues i
+  refine (Fintype.sum_equiv e _ _ ?_).symm
+  intro i
+  -- Goal: hA.eigenvalues₀ (e i) = hA.eigenvalues i
+  show hA.eigenvalues₀ ((Fintype.equivOfCardEq (Fintype.card_fin _)).symm i) =
+       hA.eigenvalues i
+  rfl
+
+/-- Trace continuity on the Hermitian-subtype.
+
+    Auxiliary: `(p : { H // H.IsHermitian }) ↦ trace p.1` is continuous in
+    the entries. Pulled back through subtype projection from
+    `Continuous.matrix_trace`. -/
+private lemma continuous_trace_hermitian_subtype (n : ℕ) :
+    Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+      p.1.trace) :=
+  Continuous.matrix_trace continuous_subtype_val
+
+/-- For the specific case `n = 3` and `k = 1` (the middle, second-smallest
+    eigenvalue), the mid-index slice of `hermitian_eigenvalues₀_continuous`
+    is provable via trace decomposition: the middle eigenvalue equals
+    `trace − largest − smallest`, and all three terms are continuous.
+
+    This is a SLICE of the existing axiom `hermitian_eigenvalues₀_continuous`
+    retired by genuine proof — specifically the mid-index `n = 3, k = 1`
+    case. For `n = 3`, this is also the consumer-relevant slice:
+    `spectralGapMatrix` consumes `k = n − 2 = 1` for the second-smallest
+    eigenvalue.
+
+    Proof: composition of `continuous_trace_hermitian_subtype`,
+    `hermitian_largest_eigenvalue_continuous`, and
+    `hermitian_smallest_eigenvalue_continuous`, with the algebraic
+    identity `λ₁ = trace − λ₀ − λ₂` derived from Vieta's relation
+    `trace = ∑ eigenvalues₀ i` (Lemma `trace_eq_sum_eigenvalues₀`). -/
+theorem hermitian_eigenvalues₀_continuous_n3_middle :
+    Continuous (fun (p : { H : Matrix (Fin 3) (Fin 3) ℝ // H.IsHermitian }) =>
+      p.2.eigenvalues₀ ⟨1, by rw [Fintype.card_fin]; omega⟩) := by
+  -- Step 1: name the three continuous functions we will combine.
+  have h_trace : Continuous
+      (fun (p : { H : Matrix (Fin 3) (Fin 3) ℝ // H.IsHermitian }) =>
+        p.1.trace) :=
+    continuous_trace_hermitian_subtype 3
+  have h_largest : Continuous
+      (fun (p : { H : Matrix (Fin 3) (Fin 3) ℝ // H.IsHermitian }) =>
+        p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩) :=
+    hermitian_largest_eigenvalue_continuous (by omega : (1 : ℕ) ≤ 3)
+  have h_smallest : Continuous
+      (fun (p : { H : Matrix (Fin 3) (Fin 3) ℝ // H.IsHermitian }) =>
+        p.2.eigenvalues₀ ⟨3 - 1, by rw [Fintype.card_fin]; omega⟩) :=
+    hermitian_smallest_eigenvalue_continuous (by omega : (1 : ℕ) ≤ 3)
+  -- Step 2: pointwise identity `eigenvalues₀ ⟨1⟩ = trace − eigenvalues₀ ⟨0⟩ − eigenvalues₀ ⟨2⟩`.
+  -- Apply Continuous.congr after subtracting the largest+smallest from trace.
+  have h_combined : Continuous
+      (fun (p : { H : Matrix (Fin 3) (Fin 3) ℝ // H.IsHermitian }) =>
+        p.1.trace
+          - p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩
+          - p.2.eigenvalues₀ ⟨3 - 1, by rw [Fintype.card_fin]; omega⟩) :=
+    (h_trace.sub h_largest).sub h_smallest
+  apply h_combined.congr
+  intro p
+  -- Goal: trace − eigenvalues₀ ⟨0⟩ − eigenvalues₀ ⟨3-1⟩ = eigenvalues₀ ⟨1⟩.
+  -- Strategy: avoid the `(0 : Fin 3)` literal vs `⟨0, _⟩` distinction by
+  -- using ONE canonical Fin-mk form throughout. Specifically, build h_sum
+  -- in the `⟨0, _⟩`/`⟨1, _⟩`/`⟨3 - 1, _⟩` shape that matches the goal.
+  have h_sum := trace_eq_sum_eigenvalues₀ p.1 p.2
+  -- Canonical Fin elements with the proofs that match the goal/hypothesis shape.
+  set i0 : Fin (Fintype.card (Fin 3)) := ⟨0, by rw [Fintype.card_fin]; omega⟩
+    with hi0_def
+  set i1 : Fin (Fintype.card (Fin 3)) := ⟨1, by rw [Fintype.card_fin]; omega⟩
+    with hi1_def
+  set i2 : Fin (Fintype.card (Fin 3)) := ⟨3 - 1, by rw [Fintype.card_fin]; omega⟩
+    with hi2_def
+  -- Sum-expansion in the named-index form. Use `Finset.sum_insert` /
+  -- enumerate `Fin (Fintype.card (Fin 3))` as `{i0, i1, i2}` directly.
+  have h_three : (∑ i : Fin (Fintype.card (Fin 3)), p.2.eigenvalues₀ i) =
+      p.2.eigenvalues₀ i0 + p.2.eigenvalues₀ i1 + p.2.eigenvalues₀ i2 := by
+    -- The carrier is Fin 3 (definitionally, since Fintype.card (Fin 3) = 3).
+    -- Use Fin.sum_univ_three on the Fin 3 reading.
+    show ∑ i : Fin 3, p.2.eigenvalues₀ i =
+        p.2.eigenvalues₀ i0 + p.2.eigenvalues₀ i1 + p.2.eigenvalues₀ i2
+    -- The `(0 : Fin 3)` from `Fin.sum_univ_three` is definitionally `i0`,
+    -- and similarly for `1`, `2`. After the rewrite, the goal reduces to
+    -- `eigenvalues₀ 0 + eigenvalues₀ 1 + eigenvalues₀ 2 = eigenvalues₀ i0 + ...`,
+    -- and `congr 1` (followed by closing each subgoal) establishes the index
+    -- equalities via `Fin.ext rfl` since the underlying `.val`s match.
+    rw [Fin.sum_univ_three]
+    congr 1
+  rw [h_three] at h_sum
+  -- h_sum : trace = eigenvalues₀ i0 + eigenvalues₀ i1 + eigenvalues₀ i2.
+  -- Goal: trace - eigenvalues₀ i0 - eigenvalues₀ i2 = eigenvalues₀ i1.
+  -- Direct linear algebra now that h_sum and goal use the same `i0/i1/i2`.
+  linarith [h_sum]
+
+/-- Trace-band continuity (general `n`): for any `n ≥ 2`, the SUM of the
+    middle band of eigenvalues — `eigenvalues₀ ⟨1⟩ + … + eigenvalues₀ ⟨n − 2⟩` —
+    is continuous in the matrix entries, equal to
+    `trace − eigenvalues₀ ⟨0⟩ − eigenvalues₀ ⟨n − 1⟩`.
+
+    For `n = 2` the band is empty (sum is 0). For `n = 3` the band is a
+    single eigenvalue (`⟨1⟩`), so this is exactly
+    `hermitian_eigenvalues₀_continuous_n3_middle`. For `n ≥ 4` the
+    individual mid-indices are NOT separable by trace alone — only the
+    sum is. -/
+theorem hermitian_middle_eigenvalues_sum_continuous {n : ℕ} (_hn : 2 ≤ n) :
+    Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+      p.1.trace
+        - p.2.eigenvalues₀ ⟨0, by rw [Fintype.card_fin]; omega⟩
+        - p.2.eigenvalues₀ ⟨n - 1, by rw [Fintype.card_fin]; omega⟩) := by
+  have h_trace : Continuous
+      (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+        p.1.trace) :=
+    continuous_trace_hermitian_subtype n
+  have h_largest := hermitian_largest_eigenvalue_continuous (by omega : 1 ≤ n)
+  have h_smallest := hermitian_smallest_eigenvalue_continuous (by omega : 1 ≤ n)
+  exact (h_trace.sub h_largest).sub h_smallest
+
+/-! ## Spectral-gap continuity for `n = 3`, unconditionally
+
+For `n = 3`, `spectralGapMatrix_continuous_split` consumes
+`eigenvalues₀ ⟨n − 2, _⟩ = eigenvalues₀ ⟨1, _⟩` and
+`eigenvalues₀ ⟨n − 1, _⟩ = eigenvalues₀ ⟨2, _⟩`. With session 346's
+`hermitian_eigenvalues₀_continuous_n3_middle` (the ⟨1⟩ slice via trace
+decomposition) and session 344's `hermitian_smallest_eigenvalue_continuous`
+(the ⟨n − 1⟩ slice via Courant-Fischer min-max for the smallest), both
+hypotheses are discharged sorry-free. The result is the first
+`n`-specific full-band closure of `spectralGapMatrix_continuous` without
+the Mathlib-debt axiom `hermitian_eigenvalues₀_continuous`.
+-/
+
+/-- The spectral-gap continuity for `n = 3` Hermitian matrices, unconditionally.
+
+    Composes `spectralGapMatrix_continuous_split 3 (by omega)` with the
+    s346 mid-index slice (`hermitian_eigenvalues₀_continuous_n3_middle`)
+    and the s344 smallest-eigenvalue slice
+    (`hermitian_smallest_eigenvalue_continuous`). Pure-kernel deps —
+    no use of the Mathlib-debt axiom `hermitian_eigenvalues₀_continuous`. -/
+theorem spectralGapMatrix_n3_continuous_unconditional :
+    Continuous (fun (p : { H : Matrix (Fin 3) (Fin 3) ℝ // H.IsHermitian }) =>
+      spectralGapMatrix p.1 p.2) := by
+  -- The n=3 ⟨n-2, _⟩ slice = ⟨1, _⟩ via the s346 trace-decomposition lemma.
+  have h_eig_1 : Continuous
+      (fun (p : { H : Matrix (Fin 3) (Fin 3) ℝ // H.IsHermitian }) =>
+        p.2.eigenvalues₀ ⟨3 - 2, by rw [Fintype.card_fin]; omega⟩) := by
+    -- ⟨3 - 2, _⟩ = ⟨1, _⟩ as Fin (Fintype.card (Fin 3)) elements.
+    convert hermitian_eigenvalues₀_continuous_n3_middle using 2
+  -- The n=3 ⟨n-1, _⟩ slice = ⟨2, _⟩ via the s344 smallest-eigenvalue lemma.
+  have h_eig_2 := hermitian_smallest_eigenvalue_continuous (by omega : (1 : ℕ) ≤ 3)
+  -- Compose via spectralGapMatrix_continuous_split.
+  exact spectralGapMatrix_continuous_split 3 (by omega) h_eig_1 h_eig_2
+
 /-! ## Symmetrization
 
 The entry-wise symmetrization of a square real matrix.
@@ -948,5 +1165,16 @@ namespace PhysProof
 assert_no_sorry neural_extends_bf_gap_detection_unconditional
 assert_no_sorry hermitian_smallest_eigenvalue_continuous
 assert_no_sorry hermitian_largest_eigenvalue_continuous
+assert_no_sorry hermitian_eigenvalues₀_continuous_n3_middle
+assert_no_sorry hermitian_middle_eigenvalues_sum_continuous
+assert_no_sorry spectralGapMatrix_n3_continuous_unconditional
+assert_no_sorry trace_eq_sum_eigenvalues₀
 end PhysProof
 -- ============================================================
+
+-- Axiom audit: session 346 trace-decomposition theorems should be
+-- pure-kernel (no use of `hermitian_eigenvalues₀_continuous` axiom).
+#print axioms PhysProof.trace_eq_sum_eigenvalues₀
+#print axioms PhysProof.hermitian_eigenvalues₀_continuous_n3_middle
+#print axioms PhysProof.hermitian_middle_eigenvalues_sum_continuous
+#print axioms PhysProof.spectralGapMatrix_n3_continuous_unconditional

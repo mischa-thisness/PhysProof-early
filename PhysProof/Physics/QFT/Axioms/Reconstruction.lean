@@ -1613,9 +1613,55 @@ each invoke this axiom through an honest projection / composition step
 (case split or existential weakening).
 -/
 
-/-- **Mathlib-debt axiom (session 250):** Osterwalder-Schrader
-    reconstruction with mass-gap transfer and nontriviality, parameterized
-    over the target field-index type `FI`.
+/-- **Structural property: OS reconstruction with mass-gap transfer and
+    nontriviality** (session 346 iter 11, mirroring CPTTheorem.lean's
+    iter-6 treatment of `WightmanReconstructionAntiunitaryProperty`).
+
+    Given an OS Euclidean theory `os` and a candidate gap value `Δ > 0`
+    such that `os` exhibits exponential decay at rate `Δ` (i.e.
+    `os.hasMassGap Δ`), the property asserts the existence of a complete
+    complex Hilbert space `H`, a Wightman theory `qft : WightmanTheory
+    FI H`, and that this `qft` is **both** nontrivial **and** has spectral
+    mass gap `Δ`.
+
+    **Why a named def.** Pre-iter-11 the axiom's conclusion was a bare
+    five-binder existential (`∃ H, ..., qft.isNontrivial ∧
+    qft.hasMassGap Δ`). The iter-11 upgrade names this conclusion as
+    `OSReconstructionWithMassGapProperty`, mirroring the iter-6 pattern
+    in `CPTTheorem.lean` for `WightmanReconstructionAntiunitaryProperty`.
+
+    Logically equivalent to the previous existential — but structurally
+    typed via the named def. Path β projection theorems (extract `H`,
+    extract `qft`, extract `isNontrivial`, extract `hasMassGap`) become
+    stable surface for downstream consumers.
+
+    **References.** Osterwalder & Schrader, Commun. Math. Phys. 31
+    (1973), 83-112; 42 (1975), 281-305 (reconstruction theorem);
+    Glimm & Jaffe, *Quantum Physics: A Functional Integral Point of
+    View* (Springer 1981), Ch. 6 (reconstruction) + Ch. 7 (mass-gap
+    transfer); Nelson, J. Math. Phys. 14 (1973), 1373-1378 (Euclidean
+    approach). -/
+def OSReconstructionWithMassGapProperty
+    (FI : Type) [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    (os : OSTheory) (Δ : ℝ) (_hΔ : 0 < Δ) (_hos : os.hasMassGap Δ) : Prop :=
+  ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+    (_ : CompleteSpace H) (qft : WightmanTheory FI H),
+    qft.isNontrivial ∧ qft.hasMassGap Δ
+
+/-- **Mathlib-debt axiom (session 250; iter-11 restated 2026-04-28):**
+    Osterwalder-Schrader reconstruction with mass-gap transfer and
+    nontriviality, parameterized over the target field-index type `FI`.
+
+    **Statement (post-iter-11).**
+    `OSReconstructionWithMassGapProperty FI os Δ hΔ hos` — the conclusion
+    is the named property `OSReconstructionWithMassGapProperty`, which
+    unfolds to `∃ H, ..., qft.isNontrivial ∧ qft.hasMassGap Δ`. The
+    iter-11 restatement is logically equivalent to the iter-5 form
+    (a bare existential) but typed via the named `def` for structural
+    consistency with the iter-6 treatment of
+    `WightmanReconstructionAntiunitaryProperty` in `CPTTheorem.lean`.
+    The axiom's content — the OS → Wightman reconstruction Mathlib gap
+    — is unchanged.
 
     Given any OS Euclidean theory `os` satisfying all OS axioms and having
     mass gap `Δ > 0` (i.e. exponential decay of the two-point Schwinger
@@ -1648,6 +1694,18 @@ each invoke this axiom through an honest projection / composition step
     replace this axiom with a direct proof composing those tools. See
     `mathlibDebtItems` in `PhysProof/Axioms/MathLibDebt.lean`.
 
+    **Why iter-11 cannot retire this axiom the way iter-7 retired
+    `bargmann_hall_wightman_extension_axiom`.** The OS reconstruction
+    axiom's content is a multi-step GNS-style operator-algebraic
+    construction (reflection-positivity quotient + Hille-Yosida +
+    analytic continuation + Perron-Frobenius gap transfer). No
+    sorry-free witness exists in Mathlib for *any* of the four steps;
+    the structural-typing half of the iter-7 pattern is achievable
+    (named `def`) but the proof half (sorry-free witness) is not. This
+    is the same situation as iter-6 with
+    `wightman_reconstruction_antiunitary_axiom`, where Path β
+    consequences became the deliverable.
+
     **References:**
     - Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), 83-112;
       42 (1975), 281-305 (reconstruction theorem).
@@ -1658,9 +1716,121 @@ each invoke this axiom through an honest projection / composition step
 axiom os_reconstruction_with_mass_gap_and_nontriviality_axiom
     {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
     (_os : OSTheory) (_Δ : ℝ) (_hΔ : 0 < _Δ) (_hos : _os.hasMassGap _Δ) :
-    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
-      (_ : CompleteSpace H) (qft : WightmanTheory FI H),
-      qft.isNontrivial ∧ qft.hasMassGap _Δ
+    OSReconstructionWithMassGapProperty FI _os _Δ _hΔ _hos
+
+/-! ### Path β — sub-statements provable from any
+`OSReconstructionWithMassGapProperty` witness
+
+The iter-11 upgrade enables several pure-kernel theorems on the data
+extracted from the property. These are not proved against the axiom; they
+are proved against any `OSReconstructionWithMassGapProperty` witness via
+existential projection. None of these introduce new axioms.
+
+Following the iter-6 pattern: the projections give a stable property
+surface that survives axiom retirement — when Mathlib eventually lands
+the OS-reconstruction infrastructure and the axiom retires, these
+projections remain valid without modification.
+-/
+
+/-- **Path β: extract the underlying Hilbert space type** from an
+    `OSReconstructionWithMassGapProperty` witness. -/
+noncomputable def OSReconstructionWithMassGapProperty.hilbertSpace
+    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}
+    (h : OSReconstructionWithMassGapProperty FI os Δ hΔ hos) : Type :=
+  h.choose
+
+/-- **Path β: the extracted Hilbert space is a normed additive
+    commutative group.** Pure structural projection. -/
+noncomputable instance OSReconstructionWithMassGapProperty.hilbertSpace_normedAddCommGroup
+    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}
+    (h : OSReconstructionWithMassGapProperty FI os Δ hΔ hos) :
+    NormedAddCommGroup h.hilbertSpace :=
+  h.choose_spec.choose
+
+/-- **Path β: the extracted Hilbert space carries a complex inner-product
+    structure.** Pure structural projection. -/
+noncomputable instance OSReconstructionWithMassGapProperty.hilbertSpace_innerProductSpace
+    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}
+    (h : OSReconstructionWithMassGapProperty FI os Δ hΔ hos) :
+    InnerProductSpace ℂ h.hilbertSpace :=
+  h.choose_spec.choose_spec.choose
+
+/-- **Path β: the extracted Hilbert space is complete.** Pure structural
+    projection — together with the previous two projections, this exhibits
+    `h.hilbertSpace` as a (complex) Hilbert space. -/
+noncomputable instance OSReconstructionWithMassGapProperty.hilbertSpace_completeSpace
+    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}
+    (h : OSReconstructionWithMassGapProperty FI os Δ hΔ hos) :
+    CompleteSpace h.hilbertSpace :=
+  h.choose_spec.choose_spec.choose_spec.choose
+
+/-- **Path β: extract the reconstructed Wightman theory** from an
+    `OSReconstructionWithMassGapProperty` witness. -/
+noncomputable def OSReconstructionWithMassGapProperty.qft
+    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}
+    (h : OSReconstructionWithMassGapProperty FI os Δ hΔ hos) :
+    WightmanTheory FI h.hilbertSpace :=
+  h.choose_spec.choose_spec.choose_spec.choose_spec.choose
+
+/-- **Path β: the reconstructed Wightman theory is nontrivial.** Pure
+    structural projection of the property's first conjunct. -/
+theorem OSReconstructionWithMassGapProperty.qft_isNontrivial
+    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}
+    (h : OSReconstructionWithMassGapProperty FI os Δ hΔ hos) :
+    h.qft.isNontrivial :=
+  h.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.1
+
+/-- **Path β: the reconstructed Wightman theory has spectral mass gap
+    `Δ`** — the same gap value `Δ` exhibited by the input OS theory. Pure
+    structural projection of the property's second conjunct. This is the
+    canonical mass-gap-transfer property: the Euclidean decay rate of the
+    Schwinger functions equals the spectrum-of-Hamiltonian gap of the
+    reconstructed Wightman theory. -/
+theorem OSReconstructionWithMassGapProperty.qft_hasMassGap
+    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}
+    (h : OSReconstructionWithMassGapProperty FI os Δ hΔ hos) :
+    h.qft.hasMassGap Δ :=
+  h.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.2
+
+/-- **Path β: the gap value is positive.** Trivially extracted from the
+    input `hΔ`, but stated against the property witness for uniformity
+    of the projection surface. -/
+theorem OSReconstructionWithMassGapProperty.gap_pos
+    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}
+    (_h : OSReconstructionWithMassGapProperty FI os Δ hΔ hos) :
+    0 < Δ :=
+  hΔ
+
+/-- **Path β: existence of a positive mass gap value** for the
+    reconstructed Wightman theory. Combines `qft_hasMassGap` with
+    `gap_pos` into the existential form consumed by
+    `os_reconstruction_with_mass_gap_unconditional` in
+    `MassGapFromOS.lean`. -/
+theorem OSReconstructionWithMassGapProperty.exists_pos_gap
+    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}
+    (h : OSReconstructionWithMassGapProperty FI os Δ hΔ hos) :
+    ∃ Δ' : ℝ, 0 < Δ' ∧ h.qft.hasMassGap Δ' :=
+  ⟨Δ, hΔ, h.qft_hasMassGap⟩
+
+/-- **Path β: nontriviality + existence-of-positive-gap** packaged as
+    a conjunction. This is the exact shape consumed by the
+    `os_reconstruction_with_mass_gap_unconditional` capstone, so it
+    serves as a packaging lemma for that consumer. -/
+theorem OSReconstructionWithMassGapProperty.qft_isNontrivial_and_exists_pos_gap
+    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}
+    (h : OSReconstructionWithMassGapProperty FI os Δ hΔ hos) :
+    h.qft.isNontrivial ∧ ∃ Δ' : ℝ, 0 < Δ' ∧ h.qft.hasMassGap Δ' :=
+  ⟨h.qft_isNontrivial, h.exists_pos_gap⟩
 
 /-- **UNCONDITIONAL OS mass gap → Wightman mass gap.**
 
@@ -1813,5 +1983,14 @@ assert_no_sorry OS_reconstruction
 -- Mathlib gap. Stale guard introduced by auto session-update, re-added by
 -- 7851ad9e (session 319 close-out no-op resume), removed in s320.
 assert_no_sorry OS_reconstruction_unconditional
+-- Iter-11 (session 346 Stream D): Path β projections of
+-- `OSReconstructionWithMassGapProperty`. All depend transitively on the
+-- reconstruction axiom (via the witness consumed) but are themselves
+-- sorry-free (pure structural projections of the named property).
+assert_no_sorry OSReconstructionWithMassGapProperty.qft_isNontrivial
+assert_no_sorry OSReconstructionWithMassGapProperty.qft_hasMassGap
+assert_no_sorry OSReconstructionWithMassGapProperty.gap_pos
+assert_no_sorry OSReconstructionWithMassGapProperty.exists_pos_gap
+assert_no_sorry OSReconstructionWithMassGapProperty.qft_isNontrivial_and_exists_pos_gap
 end PhysProof
 -- ============================================================
