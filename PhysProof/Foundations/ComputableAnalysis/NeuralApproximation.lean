@@ -1959,6 +1959,31 @@ theorem relu_squaring_of_yarotsky_k0 (M : ℝ) (_hM : 0 < M) :
   rw [hx_eq]
   exact pow_le_pow_left₀ (abs_nonneg x) hxM 2
 
+/-- **Single-input single-output 2-layer ReLU MLP — closed form**
+    (session 348 iter 3, lifted to clean up `_kN` partial-retirement proofs).
+
+    For 1D input → 1D output, a 2-layer ReLU MLP `reluMLP W₁ b₁ W₂ b₂` evaluated
+    on the constant function `fun _ => x` and projected to coordinate 0 equals
+    the canonical sum
+
+      `b₂[0] + Σ_{i : Fin m} W₂[0, i] · relu (W₁[i, 0] · x + b₁[i])`.
+
+    This is just unfolding `reluMLP` over `Fin 1`. Stated as a public lemma
+    because `_k2`/`_k3` (and any future `_kN`) need this exact transformation
+    inline; using a single named lemma avoids per-proof manual unfolding. -/
+lemma reluMLP_apply_1d_1d {m : ℕ}
+    (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
+    (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ)
+    (x : ℝ) :
+    reluMLP W₁ b₁ W₂ b₂ (fun _ : Fin 1 => x) 0
+    = (∑ i : Fin m, W₂ 0 i * relu (W₁ i 0 * x + b₁ i)) + b₂ 0 := by
+  unfold reluMLP
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i _
+  congr 2
+  rw [show (Finset.univ : Finset (Fin 1)) = {0} from rfl, Finset.sum_singleton]
+
 /-- The pos-neg ReLU identity for the absolute value:
     `|t| = relu(t) + relu(-t)` for any `t : ℝ`.
 
@@ -3718,6 +3743,7 @@ theorem neural_output_computable_on_rationals
 #check @Yarotsky.yarotskyDeepMLP_eq_yarotskyApprox
 #check @relu_add_relu_neg
 #check @relu_pos_neg_offset
+#check @reluMLP_apply_1d_1d
 #check @relu_squaring_of_yarotsky_k1
 #check @relu_squaring_of_yarotsky_k2
 #check @relu_squaring_of_yarotsky_k3
@@ -3729,6 +3755,7 @@ theorem neural_output_computable_on_rationals
 #print axioms Yarotsky.yarotskyDeepMLP_eq_yarotskyApprox
 #print axioms relu_add_relu_neg
 #print axioms relu_pos_neg_offset
+#print axioms reluMLP_apply_1d_1d
 #print axioms relu_squaring_of_yarotsky_k1
 #print axioms relu_squaring_of_yarotsky_k2
 #print axioms relu_squaring_of_yarotsky_k3
