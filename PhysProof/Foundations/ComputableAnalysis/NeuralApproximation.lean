@@ -1977,6 +1977,26 @@ lemma relu_add_relu_neg (t : ℝ) : relu t + relu (-t) = |t| := by
     have h2 : max 0 (-t) = -t := max_eq_right (by linarith)
     rw [h1, h2, abs_of_neg ht]; ring
 
+/-- **Offset pos-neg ReLU identity** (session 348, lifted from `_k2`'s
+    inline proof for reuse in `_k3` and beyond).
+
+    For any threshold `c ≥ 0`, `relu(x − c) + relu(−x − c) = relu(|x| − c)`.
+
+    The two halves of the +- decomposition collapse onto the side where
+    `|x| ≥ c`: when `x ≥ 0`, the negative side `−x − c ≤ 0` so its relu
+    vanishes; when `x < 0`, the positive side `x − c ≤ 0` vanishes.
+    The surviving half equals `|x| − c` if `|x| ≥ c`, else 0. -/
+lemma relu_pos_neg_offset (x c : ℝ) (hc : 0 ≤ c) :
+    relu (x - c) + relu (-x - c) = relu (|x| - c) := by
+  unfold relu
+  rcases le_or_gt 0 x with hx | hx
+  · -- x ≥ 0: |x| = x. The (-x - c) side is ≤ 0 since -x ≤ 0 ≤ c.
+    have hneg : max 0 (-x - c) = 0 := max_eq_left (by linarith)
+    rw [abs_of_nonneg hx, hneg, add_zero]
+  · -- x < 0: |x| = -x. The (x - c) side is ≤ 0 since x ≤ 0 ≤ c.
+    have hpos : max 0 (x - c) = 0 := max_eq_left (by linarith)
+    rw [abs_of_neg hx, hpos, zero_add]
+
 /-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 1` case
     (genuine theorem, Stream C iter 5, session 346).**
 
@@ -2183,6 +2203,218 @@ theorem relu_squaring_of_yarotsky_k2 (M : ℝ) (hM : 0 < M) :
     -- AM-GM: (|x| − M/2)(M − |x|) ≤ ((M/2)/2)² = M²/16
     -- (Sum of factors = M/2; product ≤ (sum/2)² = (M/4)² = M²/16.)
     nlinarith [sq_nonneg ((|x| - M/2) - (M - |x|)), h_abs_nn, hcase, hxM]
+
+/-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 3` case
+    (genuine theorem, session 348).**
+
+    For `k = 3`, the error bound is `2^{-6} · M² = M²/64`. Construction:
+    an 8-hidden-unit 2-layer ReLU MLP whose output equals
+    `M/4 · |x| + M/2 · relu(|x| - M/4) + M/2 · relu(|x| - M/2) +
+    M/2 · relu(|x| - 3M/4)`,
+    which is `M² · g₃(|x|/M)` for the piecewise-linear `g₃` interpolating
+    `y²` exactly at the 5 knots `0, 1/4, 1/2, 3/4, 1`.
+
+    On each of the 4 subintervals `[(j-1)/4, j/4]` for `j = 1,2,3,4`, the
+    error `g₃(y) - y²` is a quadratic in `y` with zeros at both endpoints
+    of the subinterval; the minimum occurs at the midpoint with value
+    `-1/64` (uniform across all 4 pieces). Multiplied by `M²`, the bound
+    is `M²/64`.
+
+    Hidden units: `relu(±x), relu(±x − M/4), relu(±x − M/2), relu(±x − 3M/4)`
+    with output weights `M/4, M/4, M/2, M/2, M/2, M/2, M/2, M/2`. The
+    `relu_pos_neg_offset` identity collapses each `±` pair into
+    `relu(|x| − c)`. -/
+theorem relu_squaring_of_yarotsky_k3 (M : ℝ) (hM : 0 < M) :
+    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
+      (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ),
+      ∀ x : ℝ, |x| ≤ M →
+        |reluMLP W₁ b₁ W₂ b₂ (fun _ => x) 0 - x^2| ≤
+          2^(-(2 * (3 : ℕ) : ℤ)) * M^2 := by
+  -- 8 hidden units encoding `relu(±x − jM/4)` for j ∈ {0, 1, 2, 3}.
+  let W₁ : Matrix (Fin 8) (Fin 1) ℝ := Matrix.of fun j _ =>
+    match j with
+    | ⟨0, _⟩ => (1 : ℝ)
+    | ⟨1, _⟩ => -1
+    | ⟨2, _⟩ => 1
+    | ⟨3, _⟩ => -1
+    | ⟨4, _⟩ => 1
+    | ⟨5, _⟩ => -1
+    | ⟨6, _⟩ => 1
+    | ⟨7, _⟩ => -1
+  let b₁ : Fin 8 → ℝ := fun j =>
+    match j with
+    | ⟨0, _⟩ => 0
+    | ⟨1, _⟩ => 0
+    | ⟨2, _⟩ => -M/4
+    | ⟨3, _⟩ => -M/4
+    | ⟨4, _⟩ => -M/2
+    | ⟨5, _⟩ => -M/2
+    | ⟨6, _⟩ => -3*M/4
+    | ⟨7, _⟩ => -3*M/4
+  let W₂ : Matrix (Fin 1) (Fin 8) ℝ := Matrix.of fun _ j =>
+    match j with
+    | ⟨0, _⟩ => M/4
+    | ⟨1, _⟩ => M/4
+    | ⟨2, _⟩ => M/2
+    | ⟨3, _⟩ => M/2
+    | ⟨4, _⟩ => M/2
+    | ⟨5, _⟩ => M/2
+    | ⟨6, _⟩ => M/2
+    | ⟨7, _⟩ => M/2
+  let b₂ : Fin 1 → ℝ := 0
+  refine ⟨8, W₁, b₁, W₂, b₂, ?_⟩
+  intro x hxM
+  -- Compute the MLP output explicitly as a sum of |x| and three relu offsets.
+  have h_mlp_eq : reluMLP W₁ b₁ W₂ b₂ (fun _ : Fin 1 => x) 0 =
+      M/4 * (relu x + relu (-x))
+      + M/2 * (relu (x - M/4) + relu (-x - M/4))
+      + M/2 * (relu (x - M/2) + relu (-x - M/2))
+      + M/2 * (relu (x - 3*M/4) + relu (-x - 3*M/4)) := by
+    unfold reluMLP
+    simp only [W₁, W₂, b₁, b₂, Matrix.of_apply, Pi.zero_apply,
+      Finset.univ_unique, Fin.default_eq_zero, Fin.isValue,
+      Finset.sum_singleton]
+    rw [show (Finset.univ : Finset (Fin 8)) = {0, 1, 2, 3, 4, 5, 6, 7} from rfl]
+    simp only [Finset.sum_insert (by decide :
+        (0 : Fin 8) ∉ ({1, 2, 3, 4, 5, 6, 7} : Finset (Fin 8))),
+      Finset.sum_insert (by decide :
+        (1 : Fin 8) ∉ ({2, 3, 4, 5, 6, 7} : Finset (Fin 8))),
+      Finset.sum_insert (by decide :
+        (2 : Fin 8) ∉ ({3, 4, 5, 6, 7} : Finset (Fin 8))),
+      Finset.sum_insert (by decide :
+        (3 : Fin 8) ∉ ({4, 5, 6, 7} : Finset (Fin 8))),
+      Finset.sum_insert (by decide :
+        (4 : Fin 8) ∉ ({5, 6, 7} : Finset (Fin 8))),
+      Finset.sum_insert (by decide :
+        (5 : Fin 8) ∉ ({6, 7} : Finset (Fin 8))),
+      Finset.sum_insert (by decide :
+        (6 : Fin 8) ∉ ({7} : Finset (Fin 8))),
+      Finset.sum_singleton]
+    -- Each of the 8 inner-affine terms simplifies to ±x − jM/4.
+    have h0 : (1 : ℝ) * x + 0 = x := by ring
+    have h1 : ((-1) : ℝ) * x + 0 = -x := by ring
+    have h2 : (1 : ℝ) * x + (-M/4) = x - M/4 := by ring
+    have h3 : ((-1) : ℝ) * x + (-M/4) = -x - M/4 := by ring
+    have h4 : (1 : ℝ) * x + (-M/2) = x - M/2 := by ring
+    have h5 : ((-1) : ℝ) * x + (-M/2) = -x - M/2 := by ring
+    have h6 : (1 : ℝ) * x + (-3*M/4) = x - 3*M/4 := by ring
+    have h7 : ((-1) : ℝ) * x + (-3*M/4) = -x - 3*M/4 := by ring
+    show M/4 * relu (1 * x + 0) +
+        (M/4 * relu ((-1) * x + 0) +
+        (M/2 * relu (1 * x + (-M/4)) +
+        (M/2 * relu ((-1) * x + (-M/4)) +
+        (M/2 * relu (1 * x + (-M/2)) +
+        (M/2 * relu ((-1) * x + (-M/2)) +
+        (M/2 * relu (1 * x + (-3*M/4)) +
+         M/2 * relu ((-1) * x + (-3*M/4)))))))) + 0 = _
+    rw [h0, h1, h2, h3, h4, h5, h6, h7]
+    ring
+  rw [h_mlp_eq]
+  -- Collapse pos-neg pairs via relu_add_relu_neg / relu_pos_neg_offset.
+  have h_abs_id : relu x + relu (-x) = |x| := relu_add_relu_neg x
+  have h_off_1 : relu (x - M/4) + relu (-x - M/4) = relu (|x| - M/4) :=
+    relu_pos_neg_offset x (M/4) (by linarith [hM.le])
+  have h_off_2 : relu (x - M/2) + relu (-x - M/2) = relu (|x| - M/2) :=
+    relu_pos_neg_offset x (M/2) (by linarith [hM.le])
+  have h_off_3 : relu (x - 3*M/4) + relu (-x - 3*M/4) = relu (|x| - 3*M/4) :=
+    relu_pos_neg_offset x (3*M/4) (by linarith [hM.le])
+  rw [h_abs_id, h_off_1, h_off_2, h_off_3]
+  -- Replace x² with |x|².
+  have hx_sq : x^2 = |x|^2 := (sq_abs x).symm
+  rw [hx_sq]
+  -- Convert the bound 2^(-(2*3)) = 1/64.
+  have hbound : (2 : ℝ) ^ (-(2 * (3 : ℕ) : ℤ)) = 1/64 := by norm_num
+  rw [hbound]
+  -- Now: |M/4·|x| + M/2·relu(|x| − M/4) + M/2·relu(|x| − M/2)
+  --      + M/2·relu(|x| − 3M/4) − |x|²| ≤ M²/64.
+  -- Case split on which subinterval |x| lies in.
+  have h_abs_nn : 0 ≤ |x| := abs_nonneg x
+  -- Stash the raw arithmetic facts the four cases need.
+  rcases le_or_gt (|x|) (M/4) with h1 | h1
+  · -- Case 1: |x| ≤ M/4. All three relu offsets are 0.
+    have hr1 : relu (|x| - M/4) = 0 := by
+      unfold relu; exact max_eq_left (by linarith)
+    have hr2 : relu (|x| - M/2) = 0 := by
+      unfold relu; exact max_eq_left (by linarith)
+    have hr3 : relu (|x| - 3*M/4) = 0 := by
+      unfold relu; exact max_eq_left (by linarith)
+    rw [hr1, hr2, hr3]
+    simp only [mul_zero, add_zero]
+    -- Goal: |M/4·|x| − |x|²| ≤ M²/64.
+    -- M/4·|x| − |x|² = |x|·(M/4 − |x|), both factors ≥ 0 on this case.
+    have h_factor : M/4 * |x| - |x|^2 = |x| * (M/4 - |x|) := by ring
+    rw [h_factor]
+    have h_prod_nn : 0 ≤ |x| * (M/4 - |x|) :=
+      mul_nonneg h_abs_nn (by linarith)
+    rw [abs_of_nonneg h_prod_nn]
+    -- AM-GM: |x|·(M/4 − |x|) ≤ ((M/4)/2)² = M²/64.
+    nlinarith [sq_nonneg (|x| - (M/4 - |x|)), h_abs_nn, hM.le]
+  · rcases le_or_gt (|x|) (M/2) with h2 | h2
+    · -- Case 2: M/4 < |x| ≤ M/2. Only relu(|x|-M/4) is nonzero.
+      have hr1 : relu (|x| - M/4) = |x| - M/4 := by
+        unfold relu; exact max_eq_right (by linarith)
+      have hr2 : relu (|x| - M/2) = 0 := by
+        unfold relu; exact max_eq_left (by linarith)
+      have hr3 : relu (|x| - 3*M/4) = 0 := by
+        unfold relu; exact max_eq_left (by linarith)
+      rw [hr1, hr2, hr3]
+      simp only [mul_zero, add_zero]
+      -- Goal: |M/4·|x| + M/2·(|x|−M/4) − |x|²| ≤ M²/64.
+      -- = |x|·(M/4) + (M/2)|x| − M²/8 − |x|² = (3M/4)|x| − M²/8 − |x|².
+      -- Factor: M/4·|x| + M/2·(|x|-M/4) - |x|² = (|x| - M/4)·(M/2 - |x|).
+      have h_factor : M/4 * |x| + M/2 * (|x| - M/4) - |x|^2 =
+          (|x| - M/4) * (M/2 - |x|) := by ring
+      rw [h_factor]
+      -- Both factors ≥ 0: |x| ≥ M/4 (from h1) and |x| ≤ M/2 (from h2).
+      have h_prod_nn : 0 ≤ (|x| - M/4) * (M/2 - |x|) :=
+        mul_nonneg (by linarith) (by linarith)
+      rw [abs_of_nonneg h_prod_nn]
+      -- AM-GM: sum of factors = M/4, product ≤ (M/8)² = M²/64.
+      nlinarith [sq_nonneg ((|x| - M/4) - (M/2 - |x|)), h_abs_nn, hM.le]
+    · rcases le_or_gt (|x|) (3*M/4) with h3 | h3
+      · -- Case 3: M/2 < |x| ≤ 3M/4. Two relus active.
+        have hr1 : relu (|x| - M/4) = |x| - M/4 := by
+          unfold relu; exact max_eq_right (by linarith)
+        have hr2 : relu (|x| - M/2) = |x| - M/2 := by
+          unfold relu; exact max_eq_right (by linarith)
+        have hr3 : relu (|x| - 3*M/4) = 0 := by
+          unfold relu; exact max_eq_left (by linarith)
+        rw [hr1, hr2, hr3]
+        simp only [mul_zero, add_zero]
+        -- Goal: |M/4·|x| + M/2·(|x|−M/4) + M/2·(|x|−M/2) − |x|²| ≤ M²/64.
+        -- (5M/4)|x| − M²/8 − M²/4 − |x|² = (5M/4)|x| − 3M²/8 − |x|².
+        -- Factor: ... = (|x| - M/2)·(3M/4 - |x|).
+        have h_factor :
+            M/4 * |x| + M/2 * (|x| - M/4) + M/2 * (|x| - M/2) - |x|^2 =
+            (|x| - M/2) * (3*M/4 - |x|) := by ring
+        rw [h_factor]
+        have h_prod_nn : 0 ≤ (|x| - M/2) * (3*M/4 - |x|) :=
+          mul_nonneg (by linarith) (by linarith)
+        rw [abs_of_nonneg h_prod_nn]
+        -- Sum of factors = M/4; product ≤ (M/8)² = M²/64.
+        nlinarith [sq_nonneg ((|x| - M/2) - (3*M/4 - |x|)), h_abs_nn, hM.le]
+      · -- Case 4: 3M/4 < |x| ≤ M. All three relus active.
+        have hr1 : relu (|x| - M/4) = |x| - M/4 := by
+          unfold relu; exact max_eq_right (by linarith)
+        have hr2 : relu (|x| - M/2) = |x| - M/2 := by
+          unfold relu; exact max_eq_right (by linarith)
+        have hr3 : relu (|x| - 3*M/4) = |x| - 3*M/4 := by
+          unfold relu; exact max_eq_right (by linarith)
+        rw [hr1, hr2, hr3]
+        -- Goal: |M/4|x| + M/2(|x|-M/4) + M/2(|x|-M/2) + M/2(|x|-3M/4) − |x|²|
+        --   ≤ M²/64.
+        -- (7M/4)|x| − M²/8 − M²/4 − 3M²/8 − |x|² = (7M/4)|x| − 3M²/4 − |x|².
+        -- Factor: ... = (|x| - 3M/4)·(M - |x|).
+        have h_factor :
+            M/4 * |x| + M/2 * (|x| - M/4) + M/2 * (|x| - M/2)
+            + M/2 * (|x| - 3*M/4) - |x|^2 =
+            (|x| - 3*M/4) * (M - |x|) := by ring
+        rw [h_factor]
+        have h_prod_nn : 0 ≤ (|x| - 3*M/4) * (M - |x|) :=
+          mul_nonneg (by linarith) (by linarith)
+        rw [abs_of_nonneg h_prod_nn]
+        -- Sum of factors = M/4; product ≤ (M/8)² = M²/64.
+        nlinarith [sq_nonneg ((|x| - 3*M/4) - (M - |x|)), h_abs_nn, hM.le, hxM]
 
 /-- **Yarotsky as a deep ReLU MLP — gap #3 closed (Stream C iter 5,
     session 346).**
@@ -3485,7 +3717,10 @@ theorem neural_output_computable_on_rationals
 #check @Yarotsky.yarotskyDeepMLP
 #check @Yarotsky.yarotskyDeepMLP_eq_yarotskyApprox
 #check @relu_add_relu_neg
+#check @relu_pos_neg_offset
 #check @relu_squaring_of_yarotsky_k1
+#check @relu_squaring_of_yarotsky_k2
+#check @relu_squaring_of_yarotsky_k3
 #check @relu_squaring_of_yarotsky_deep
 
 #print axioms Yarotsky.tooth_eq_reluMLP
@@ -3493,7 +3728,10 @@ theorem neural_output_computable_on_rationals
 #print axioms Yarotsky.iteratedToothLayer_eq_toothIter
 #print axioms Yarotsky.yarotskyDeepMLP_eq_yarotskyApprox
 #print axioms relu_add_relu_neg
+#print axioms relu_pos_neg_offset
 #print axioms relu_squaring_of_yarotsky_k1
+#print axioms relu_squaring_of_yarotsky_k2
+#print axioms relu_squaring_of_yarotsky_k3
 #print axioms relu_squaring_of_yarotsky_deep
 
 -- Phase D type checks — Stream C iter 7 (session 347)
