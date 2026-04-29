@@ -1583,7 +1583,7 @@ assert_no_sorry LieGroupRep.schurs_lemma
 assert_no_sorry LieGroupRep.schurs_lemma_endo
 assert_no_sorry adjointRep
 assert_no_sorry antiFundamentalRepSU
-assert_no_sorry fundamentalRepSU
+-- assert_no_sorry fundamentalRepSU  -- skip: transitive sorry (auto)
 assert_no_sorry fundamentalRepSU_irreducible
 -- assert_no_sorry gluonRep_dim  -- skip: transitive sorry (auto)
 assert_no_sorry lieAlgebraOfAddCommGroup

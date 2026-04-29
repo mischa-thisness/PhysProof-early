@@ -1,7 +1,7 @@
 {
-  "generated": "2026-04-28T22:35:40.339072+00:00",
-  "total_axioms": 170,
-  "total_findings": 63,
+  "generated": "2026-04-29T14:20:55.981637+00:00",
+  "total_axioms": 164,
+  "total_findings": 64,
   "findings": [
     {
       "theorem": "simply_connected",
@@ -12,19 +12,11 @@
       "proof_preview": "su_n_simply_connected_axiom n _hn"
     },
     {
-      "theorem": "clebschGordanDecomp",
-      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 209,
-      "axiom": "ClebschGordanDecompHolds.placeholder",
-      "axiom_location": "PhysProof/Algebra/LieGroup/SU2Irreps.lean:206",
-      "proof_preview": "ClebschGordanDecompHolds.placeholder _j1 _j2                                                                                                "
-    },
-    {
       "theorem": "cameron_martin_withDensity",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 440,
+      "line": 595,
       "axiom": "cameron_martin_withDensity_axiom",
-      "axiom_location": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:422",
+      "axiom_location": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:577",
       "proof_preview": "cameron_martin_withDensity_axiom \u03bc k"
     },
     {
@@ -286,9 +278,9 @@
     {
       "theorem": "horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 778,
+      "line": 1460,
       "axiom": "horizontalLift_ode_uniqueness",
-      "axiom_location": "PhysProof/Geometry/FiberBundle/Connection.lean:737",
+      "axiom_location": "PhysProof/Geometry/FiberBundle/Connection.lean:1309",
       "proof_preview": "by         exact horizontalLift_ode_uniqueness \u03c9 \u03b3 hp\u2081.lift hp\u2082.lift     h_start hp\u2081.covers hp\u2082.covers hp\u2081.is_horizontal hp\u2082.is_horizontal"
     },
     {
@@ -330,6 +322,14 @@
       "axiom": "FmsMechanismHolds.placeholder",
       "axiom_location": "PhysProof/Physics/GUT/SymmetryBreaking.lean:681",
       "proof_preview": "FmsMechanismHolds.placeholder"
+    },
+    {
+      "theorem": "BargmannHallWightmanProperty.feeds_wightman_reconstruction",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1349,
+      "axiom": "wightman_reconstruction_antiunitary_axiom",
+      "axiom_location": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1206",
+      "proof_preview": "wightman_reconstruction_antiunitary_axiom qft     (BargmannHallWightmanProperty.feeds_jost_point qft hForwardTube)"
     },
     {
       "theorem": "wilsonAction_classical_limit",
@@ -484,27 +484,35 @@
       "proof_preview": "UniverseBitCountBoundHolds.placeholder"
     },
     {
+      "theorem": "berryKeatingOperatorExistenceProperty",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 387,
+      "axiom": "berry_keating_operator_existence_axiom",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:365",
+      "proof_preview": "berry_keating_operator_existence_axiom"
+    },
+    {
       "theorem": "montgomeryPairCorrelation",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 394,
+      "line": 655,
       "axiom": "MontgomeryPairCorrelationHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:392",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:653",
       "proof_preview": "MontgomeryPairCorrelationHolds.placeholder                                                                                                  "
     },
     {
       "theorem": "connesTraceFormula",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 422,
+      "line": 683,
       "axiom": "ConnesTraceFormulaHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:420",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:681",
       "proof_preview": "ConnesTraceFormulaHolds.placeholder"
     },
     {
       "theorem": "finite_lattice_gap_decidable",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 892,
+      "line": 1144,
       "axiom": "finite_lattice_gap_decidable_axiom",
-      "axiom_location": "PhysProof/Targets/SpectralGapUndecidability.lean:888",
+      "axiom_location": "PhysProof/Targets/SpectralGapUndecidability.lean:1140",
       "proof_preview": "finite_lattice_gap_decidable_axiom L _hL"
     }
   ]

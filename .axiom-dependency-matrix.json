@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-28T21:12:45.438869+00:00",
+  "generated": "2026-04-29T14:20:54.201616+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -31,7 +31,7 @@
     {
       "name": "PhysProof.LieGroupRepIsSmooth.placeholder",
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 149,
+      "line": 191,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -174,44 +174,9 @@
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.SU2Irreps.ClebschGordanDecompHolds.placeholder",
-      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 206,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
       "line": 237,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "electron_mass",
-        "holometer_null_result",
-        "jpsi_mass",
-        "kaon_charged_mass",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "muon_lifetime",
-        "muon_mass",
-        "neutron_lifetime",
-        "neutron_mass",
-        "pion_charged_mass",
-        "pion_neutral_mass",
-        "planck_length_codata",
-        "proton_mass",
-        "tau_lepton_mass",
-        "upsilon_mass",
-        "z_boson_mass",
-        "z_boson_width"
-      ]
-    },
-    {
-      "name": "PhysProof.GaussianCharFunctionHolds.placeholder",
-      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 181,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -273,7 +238,7 @@
     {
       "name": "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2122,
+      "line": 2194,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -300,31 +265,15 @@
     {
       "name": "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 839,
+      "line": 899,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.KraftInequalityHolds.placeholder",
-      "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-      "line": 157,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.TruncationEigenvalueUpperBoundHolds.placeholder",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 746,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.multivariate_UAT_relu_mlp_certified",
+      "name": "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 380,
+      "line": 632,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -736,36 +685,9 @@
       ]
     },
     {
-      "name": "PhysProof.pathVelocity_coords",
+      "name": "PhysProof.pathVelocity_coords_property",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 548,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "electron_mass",
-        "holometer_null_result",
-        "jpsi_mass",
-        "kaon_charged_mass",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "muon_lifetime",
-        "muon_mass",
-        "neutron_lifetime",
-        "neutron_mass",
-        "pion_charged_mass",
-        "pion_neutral_mass",
-        "planck_length_codata",
-        "proton_mass",
-        "tau_lepton_mass",
-        "upsilon_mass",
-        "z_boson_mass",
-        "z_boson_width"
-      ]
-    },
-    {
-      "name": "PhysProof.pathVelocity_const_coords",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 577,
+      "line": 636,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -792,7 +714,7 @@
     {
       "name": "PhysProof.horizontalLift_ode_existence",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 677,
+      "line": 1085,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -819,7 +741,7 @@
     {
       "name": "PhysProof.horizontalLift_ode_uniqueness",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 737,
+      "line": 1309,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -846,7 +768,7 @@
     {
       "name": "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 233,
+      "line": 264,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1078,9 +1000,17 @@
       ]
     },
     {
-      "name": "PhysProof.jost_cpt_theorem",
+      "name": "PhysProof.wightman_forward_tube_analyticity_axiom",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 436,
+      "line": 717,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.wightman_reconstruction_antiunitary_axiom",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1206,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1101,7 +1031,7 @@
     {
       "name": "PhysProof.borchers_wightman_hk_gap_transfer",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 758,
+      "line": 792,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1146,7 +1076,7 @@
     {
       "name": "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1658,
+      "line": 1716,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1197,7 +1127,7 @@
     {
       "name": "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 780,
+      "line": 848,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1220,7 +1150,7 @@
     {
       "name": "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 820,
+      "line": 1086,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1243,7 +1173,7 @@
     {
       "name": "PhysProof.Constructive.mathlib_debt_limit_temperedness",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 862,
+      "line": 1128,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1266,7 +1196,7 @@
     {
       "name": "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 471,
+      "line": 528,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1471,7 +1401,7 @@
     {
       "name": "PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 262,
+      "line": 365,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1479,7 +1409,7 @@
     {
       "name": "PhysProof.RiemannHypothesis.MontgomeryPairCorrelationHolds.placeholder",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 392,
+      "line": 653,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1487,7 +1417,7 @@
     {
       "name": "PhysProof.RiemannHypothesis.ConnesTraceFormulaHolds.placeholder",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 420,
+      "line": 681,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1596,7 +1526,6 @@
       "axioms_required": [
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.E\u2088",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -1616,8 +1545,7 @@
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -1628,7 +1556,6 @@
       "axioms_required": [
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.E\u2088",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -1648,8 +1575,7 @@
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -1786,7 +1712,6 @@
       "axioms_required": [
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.E\u2088",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -1805,8 +1730,7 @@
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -1817,7 +1741,6 @@
       "axioms_required": [
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.E\u2088",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -1836,8 +1759,7 @@
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -1889,7 +1811,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -1910,8 +1831,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -1928,7 +1848,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -1949,8 +1868,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -1967,7 +1885,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -1988,8 +1905,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -2006,7 +1922,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -2027,8 +1942,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -2045,7 +1959,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -2066,8 +1979,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -2084,7 +1996,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -2105,8 +2016,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -2123,7 +2033,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -2144,8 +2053,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -2162,7 +2070,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -2183,8 +2090,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -2201,7 +2107,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -2222,8 +2127,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -2240,7 +2144,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -2261,8 +2164,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -2279,7 +2181,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -2300,8 +2201,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -2318,7 +2218,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -2339,8 +2238,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -2357,7 +2255,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -2378,8 +2275,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -2396,7 +2292,6 @@
         "PhysProof.ElitzurTheoremHolds.placeholder",
         "PhysProof.E\u2088",
         "PhysProof.FmsMechanismHolds.placeholder",
-        "PhysProof.GaussianCharFunctionHolds.placeholder",
         "PhysProof.G\u2082",
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
@@ -2417,8 +2312,7 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.pathVelocity_const_coords",
-        "PhysProof.pathVelocity_coords"
+        "PhysProof.pathVelocity_coords_property"
       ]
     },
     {
@@ -2560,28 +2454,7 @@
     "PhysProof.instGroupE\u2088": [],
     "PhysProof.instT2SpaceE\u2088": [],
     "PhysProof.instCompactSimpleLieGroupE\u2088": [],
-    "PhysProof.SU2Irreps.ClebschGordanDecompHolds.placeholder": [],
     "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom": [
-      "electron_mass",
-      "holometer_null_result",
-      "jpsi_mass",
-      "kaon_charged_mass",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "muon_lifetime",
-      "muon_mass",
-      "neutron_lifetime",
-      "neutron_mass",
-      "pion_charged_mass",
-      "pion_neutral_mass",
-      "planck_length_codata",
-      "proton_mass",
-      "tau_lepton_mass",
-      "upsilon_mass",
-      "z_boson_mass",
-      "z_boson_width"
-    ],
-    "PhysProof.GaussianCharFunctionHolds.placeholder": [
       "electron_mass",
       "holometer_null_result",
       "jpsi_mass",
@@ -2643,9 +2516,7 @@
       "z_boson_width"
     ],
     "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure": [],
-    "PhysProof.KraftInequalityHolds.placeholder": [],
-    "PhysProof.TruncationEigenvalueUpperBoundHolds.placeholder": [],
-    "PhysProof.multivariate_UAT_relu_mlp_certified": [],
+    "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom": [],
     "PhysProof.hermitian_eigenvalues\u2080_continuous": [],
     "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [],
     "PhysProof.Metatheory.Lean4LeanAdapter.uniq_through_adapter": [],
@@ -2716,27 +2587,7 @@
       "z_boson_mass",
       "z_boson_width"
     ],
-    "PhysProof.pathVelocity_coords": [
-      "electron_mass",
-      "holometer_null_result",
-      "jpsi_mass",
-      "kaon_charged_mass",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "muon_lifetime",
-      "muon_mass",
-      "neutron_lifetime",
-      "neutron_mass",
-      "pion_charged_mass",
-      "pion_neutral_mass",
-      "planck_length_codata",
-      "proton_mass",
-      "tau_lepton_mass",
-      "upsilon_mass",
-      "z_boson_mass",
-      "z_boson_width"
-    ],
-    "PhysProof.pathVelocity_const_coords": [
+    "PhysProof.pathVelocity_coords_property": [
       "electron_mass",
       "holometer_null_result",
       "jpsi_mass",
@@ -2960,7 +2811,8 @@
       "z_boson_mass",
       "z_boson_width"
     ],
-    "PhysProof.jost_cpt_theorem": [],
+    "PhysProof.wightman_forward_tube_analyticity_axiom": [],
+    "PhysProof.wightman_reconstruction_antiunitary_axiom": [],
     "PhysProof.borchers_wightman_hk_net": [
       "holometer_null_result",
       "landauer_erasure_berut",
@@ -3163,14 +3015,14 @@
     ]
   },
   "stats": {
-    "total_axioms": 124,
+    "total_axioms": 120,
     "total_experiments": 52,
-    "axioms_with_experiment_coverage": 37,
-    "coverage_pct": 29.8,
-    "axioms_with_any_usage": 64,
-    "reachable_coverage_pct": 51.6,
-    "dead_axioms": 60,
-    "reserved_axioms": 27,
+    "axioms_with_experiment_coverage": 35,
+    "coverage_pct": 29.2,
+    "axioms_with_any_usage": 61,
+    "reachable_coverage_pct": 50.8,
+    "dead_axioms": 59,
+    "reserved_axioms": 26,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -3181,8 +3033,8 @@
         "covered": 0
       },
       "physics": {
-        "count": 122,
-        "covered": 37
+        "count": 118,
+        "covered": 35
       },
       "placeholder": {
         "count": 1,

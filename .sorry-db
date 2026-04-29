@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-28T19:42:44.770664",
+  "generated": "2026-04-29T08:20:39.850123",
   "stats": {
-    "total": 5,
-    "total_sorry_tokens": 5,
-    "done": 775,
+    "total": 8,
+    "total_sorry_tokens": 8,
+    "done": 777,
     "vacuous": 1,
-    "ready": 2,
+    "ready": 5,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -17,9 +17,9 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 0,
+        "open": 1,
         "done": 159,
-        "open_tokens": 0,
+        "open_tokens": 1,
         "done_tokens": 159
       },
       "2": {
@@ -30,9 +30,9 @@
       },
       "3": {
         "open": 0,
-        "done": 119,
+        "done": 120,
         "open_tokens": 0,
-        "done_tokens": 119
+        "done_tokens": 120
       },
       "4": {
         "open": 0,
@@ -47,9 +47,9 @@
         "done_tokens": 10
       },
       "6": {
-        "open": 0,
+        "open": 1,
         "done": 62,
-        "open_tokens": 0,
+        "open_tokens": 1,
         "done_tokens": 62
       },
       "7": {
@@ -65,16 +65,16 @@
         "done_tokens": 26
       },
       "9": {
-        "open": 0,
+        "open": 1,
         "done": 36,
-        "open_tokens": 0,
+        "open_tokens": 1,
         "done_tokens": 36
       },
       "10": {
         "open": 3,
-        "done": 11,
+        "done": 12,
         "open_tokens": 3,
-        "done_tokens": 11
+        "done_tokens": 12
       }
     }
   },
@@ -2192,7 +2192,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681117",
       "last_attempt_notes": "",
-      "line": 169,
+      "line": 211,
       "missing_typeclasses": [],
       "name": "structure LieGroupRep",
       "reference": "",
@@ -2236,7 +2236,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 50] [success] intertwiner between irreducible reps is zero or bijection",
-      "line": 252,
+      "line": 294,
       "missing_typeclasses": [],
       "name": "theorem schurs_lemma",
       "reference": "[Fulton-Harris, \u00a71.1](https://link.springer.com/book/10.1007/978-1-4612-0979-9)",
@@ -2280,7 +2280,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 50] [success] over \u2102, intertwining endomorphism is scalar multiple of identity",
-      "line": 331,
+      "line": 373,
       "missing_typeclasses": [],
       "name": "theorem schurs_lemma_endo",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2324,7 +2324,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 50] [success] AddCommGroup instance for LieAlgebraOf",
-      "line": 427,
+      "line": 469,
       "missing_typeclasses": [],
       "name": "instance lieAlgebraOfAddCommGroup",
       "reference": "",
@@ -2358,7 +2358,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:02:01.768335",
       "last_attempt_notes": "",
-      "line": 522,
+      "line": 564,
       "missing_typeclasses": [],
       "name": "instance lieAlgebraOfModuleC",
       "reference": "",
@@ -2392,7 +2392,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:02:01.768359",
       "last_attempt_notes": "",
-      "line": 579,
+      "line": 621,
       "missing_typeclasses": [],
       "name": "def adjointRep",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2426,7 +2426,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T17:10:04.081771",
       "last_attempt_notes": "",
-      "line": 652,
+      "line": 694,
       "missing_typeclasses": [],
       "name": "def fundamentalRepSU",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2470,7 +2470,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] fundamentalRepSU_irreducible now sorry-free",
-      "line": 720,
+      "line": 762,
       "missing_typeclasses": [],
       "name": "def mkRotationSU",
       "reference": "",
@@ -2514,7 +2514,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 67] [success] (from journal)",
-      "line": 1004,
+      "line": 1046,
       "missing_typeclasses": [],
       "name": "theorem fundamentalRepSU_irreducible",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2548,7 +2548,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T21:35:01.531264",
       "last_attempt_notes": "",
-      "line": 1052,
+      "line": 1094,
       "missing_typeclasses": [],
       "name": "def antiFundamentalRepSU",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2592,7 +2592,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] fixes s081 regression",
-      "line": 1107,
+      "line": 1149,
       "missing_typeclasses": [],
       "name": "theorem character_conj_class",
       "reference": "",
@@ -2607,7 +2607,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1159,
+      "line": 1201,
       "name": "theorem highest_weight_classification",
       "kind": "theorem",
       "decl_name": "highest_weight_classification",
@@ -2678,7 +2678,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 1266,
+      "line": 1308,
       "missing_typeclasses": [],
       "name": "theorem character_orthogonality",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2712,7 +2712,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T10:22:33.271108",
       "last_attempt_notes": "TAUTOLOGICAL: definitional rfl \u2014 DynkinType.dim (.A 2) unfolds to 2*(2+2)=8 by definition. When LieAlgebraOf gets tangent space structure, replace with Module.finrank R (LieAlgebraOf SU(3)) = 8.",
-      "line": 1528,
+      "line": 1570,
       "missing_typeclasses": [],
       "name": "theorem gluonRep_dim",
       "reference": "",
@@ -2937,7 +2937,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 209,
+      "line": 245,
       "name": "theorem clebschGordanDecomp",
       "kind": "theorem",
       "decl_name": "clebschGordanDecomp",
@@ -2970,7 +2970,41 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "attempt_history": [],
-      "proof_kind": "axiom_discharged"
+      "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 322,
+      "name": "theorem clebschGordanDecomp_unconditional",
+      "kind": "theorem",
+      "decl_name": "clebschGordanDecomp_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "Hall, *Lie Groups, Lie Algebras, and Representations* Thm 4.18.",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "representations"
+      ],
+      "blocks": [
+        "spin_network"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -3309,6 +3343,39 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "line": 287,
+      "name": "theorem GaussianCharFunctionHolds.placeholder_unconditional",
+      "kind": "theorem",
+      "decl_name": "GaussianCharFunctionHolds.placeholder_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "refl_pos"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempts": 0,
       "blocked_by": [],
       "blocks": [
@@ -3328,7 +3395,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681165",
       "last_attempt_notes": "",
-      "line": 193,
+      "line": 340,
       "missing_typeclasses": [],
       "name": "structure GaussianMeasure",
       "reference": "[Bogachev, Gaussian Measures, Ch. 2](https://bookstore.ams.org/surv-62)",
@@ -3371,7 +3438,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 134] [success] (4 lines). ENNReal.ofReal composed with Real.exp composed with measurable inner product. Added SecondCountableTopology hypothesis.",
-      "line": 325,
+      "line": 477,
       "missing_typeclasses": [],
       "name": "theorem cameronMartinDensity_measurable",
       "reference": "Standard measurability argument",
@@ -3404,7 +3471,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T10:54:16.214565",
       "last_attempt_notes": "proved session 151: mgf field + mean correction + factored density (30 lines)",
-      "line": 344,
+      "line": 496,
       "missing_typeclasses": [],
       "name": "theorem cameronMartinDensity_integral_one",
       "reference": "Bogachev, Gaussian Measures, Thm 2.4.1",
@@ -3419,7 +3486,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 440,
+      "line": 595,
       "name": "theorem cameron_martin_withDensity",
       "kind": "theorem",
       "decl_name": "cameron_martin_withDensity",
@@ -3470,7 +3537,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.060529",
       "last_attempt_notes": "",
-      "line": 467,
+      "line": 622,
       "missing_typeclasses": [],
       "name": "theorem cameron_martin",
       "reference": "[Bogachev, Gaussian Measures, Thm 2.6.1](https://bookstore.ams.org/surv-62)",
@@ -8650,7 +8717,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2364,
+      "line": 2588,
       "name": "theorem stones_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "stones_theorem_unconditional",
@@ -8689,6 +8756,40 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "line": 223,
+      "name": "theorem KraftInequalityHolds.placeholder_unconditional",
+      "kind": "theorem",
+      "decl_name": "KraftInequalityHolds.placeholder_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "kolmogorov_complexity"
+      ],
+      "blocks": [
+        "born_rule_from_bits"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempt_history": [
         {
           "reason": "",
@@ -8720,7 +8821,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] statement fix + proof",
-      "line": 293,
+      "line": 397,
       "missing_typeclasses": [],
       "name": "theorem solomonoff_dominance",
       "reference": "Li & Vitanyi (2019), Theorem 4.3.3",
@@ -9928,7 +10029,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
@@ -9967,7 +10069,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1736,
+      "line": 1896,
       "name": "theorem relu_squaring_of_yarotsky",
       "kind": "theorem",
       "decl_name": "relu_squaring_of_yarotsky",
@@ -9998,11 +10100,12 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2073,
+      "line": 2953,
       "name": "theorem universal_approximation_certified_unconditional",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified_unconditional",
@@ -10093,7 +10196,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 8 lines. approx_bound is component-wise, abs_le.mp extracts gap_fn \u2265 network - \u03b5 > 2\u03b5 - \u03b5 > 0.",
-      "line": 2285,
+      "line": 3165,
       "missing_typeclasses": [],
       "name": "theorem neural_certified_gap_detection",
       "reference": "",
@@ -10139,7 +10242,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 5 lines. Zero network trivially approximates zero placeholder target function.",
-      "line": 2321,
+      "line": 3201,
       "missing_typeclasses": [],
       "name": "theorem neural_extends_bf_gap_detector",
       "reference": "Hornik, Neural Networks 4 (1991) 251-257",
@@ -12888,7 +12991,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -12924,7 +13028,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -12960,7 +13065,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "attempt_history": [
@@ -16449,7 +16555,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T23:11:00.994039",
       "last_attempt_notes": "",
-      "line": 564,
+      "line": 788,
       "missing_typeclasses": [],
       "name": "def pathVelocity",
       "reference": "Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors of curves)",
@@ -16485,7 +16591,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681342",
       "last_attempt_notes": "",
-      "line": 604,
+      "line": 933,
       "missing_typeclasses": [],
       "name": "structure HorizontalPath",
       "reference": "",
@@ -16532,7 +16638,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-11T12:42:48.894123",
       "last_attempt_notes": "[session 78] [success] +5 cascade",
-      "line": 760,
+      "line": 1442,
       "missing_typeclasses": [],
       "name": "theorem horizontalLift_exists",
       "reference": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1",
@@ -16586,7 +16692,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [fail] (from journal)",
-      "line": 778,
+      "line": 1460,
       "missing_typeclasses": [],
       "name": "theorem horizontalLift_unique",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -16633,7 +16739,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 809,
+      "line": 1491,
       "missing_typeclasses": [],
       "name": "def parallelTransport",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.3.1](https://doi.org/10.1002/9781118165584)",
@@ -16680,7 +16786,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 862,
+      "line": 1544,
       "missing_typeclasses": [],
       "name": "def holonomy",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -16726,7 +16832,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 890,
+      "line": 1572,
       "missing_typeclasses": [],
       "name": "def holonomyGroup",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -16773,7 +16879,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] via constant horizontal path + lift uniqueness",
-      "line": 911,
+      "line": 1593,
       "missing_typeclasses": [],
       "name": "theorem parallelTransport_const_loop",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -16819,7 +16925,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] constant loop",
-      "line": 949,
+      "line": 1631,
       "missing_typeclasses": [],
       "name": "theorem holonomyGroup_one_mem",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -16854,7 +16960,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906193",
       "last_attempt_notes": "",
-      "line": 322,
+      "line": 353,
       "missing_typeclasses": [],
       "name": "def CurvatureForm",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -16889,7 +16995,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341571",
       "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 359,
+      "line": 390,
       "missing_typeclasses": [],
       "name": "theorem CurvatureForm.is_horizontal",
       "reference": "[Kobayashi-Nomizu Vol. I, Proposition II.5.1](https://doi.org/10.1002/9781118165584)",
@@ -16924,7 +17030,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341577",
       "last_attempt_notes": "",
-      "line": 383,
+      "line": 414,
       "missing_typeclasses": [],
       "name": "theorem CurvatureForm.equivariant",
       "reference": "Kobayashi & Nomizu, Vol. I, Ch. II (https://doi.org/10.1002/9781118165584)",
@@ -16959,7 +17065,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T21:47:58.073225",
       "last_attempt_notes": "",
-      "line": 414,
+      "line": 445,
       "missing_typeclasses": [],
       "name": "def localFieldStrength",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -16994,7 +17100,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341588",
       "last_attempt_notes": "",
-      "line": 454,
+      "line": 485,
       "missing_typeclasses": [],
       "name": "theorem localFieldStrength_eq_dA_plus_AwedgeA",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17029,7 +17135,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906223",
       "last_attempt_notes": "",
-      "line": 503,
+      "line": 534,
       "missing_typeclasses": [],
       "name": "def covariantExteriorDerivative",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17064,7 +17170,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906229",
       "last_attempt_notes": "",
-      "line": 529,
+      "line": 560,
       "missing_typeclasses": [],
       "name": "theorem bianchi_identity_bundle",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.5.4](https://doi.org/10.1002/9781118165584)",
@@ -17109,7 +17215,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 566,
+      "line": 597,
       "missing_typeclasses": [],
       "name": "def RiemannianMetricPlaceholder",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17144,7 +17250,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906241",
       "last_attempt_notes": "",
-      "line": 591,
+      "line": 622,
       "missing_typeclasses": [],
       "name": "def hodgeStarLieAlg2Form",
       "reference": "Nakahara, Ch. 7.9",
@@ -17179,7 +17285,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906254",
       "last_attempt_notes": "",
-      "line": 621,
+      "line": 652,
       "missing_typeclasses": [],
       "name": "def yangMillsActionBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17214,7 +17320,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 642,
+      "line": 673,
       "missing_typeclasses": [],
       "name": "def IsYangMillsBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17249,7 +17355,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 660,
+      "line": 691,
       "missing_typeclasses": [],
       "name": "def IsSelfDualBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17284,7 +17390,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 673,
+      "line": 704,
       "missing_typeclasses": [],
       "name": "def IsAntiSelfDualBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17319,7 +17425,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 686,
+      "line": 717,
       "missing_typeclasses": [],
       "name": "theorem selfDual_is_yangMills",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17365,7 +17471,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] def, FILE SORRY-FREE",
-      "line": 781,
+      "line": 812,
       "missing_typeclasses": [],
       "name": "def secondChernNumber",
       "reference": "Milnor & Stasheff, Characteristic Classes; Donaldson & Kronheimer, Ch. 2",
@@ -17411,7 +17517,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] FILE SORRY-FREE",
-      "line": 819,
+      "line": 850,
       "missing_typeclasses": [],
       "name": "theorem yangMills_topological_bound",
       "reference": "[Atiyah-Hitchin-Singer 1978, or Donaldson-Kronheimer Ch. 2](https://scholar.google.com/scholar?q=Atiyah-Hitchin-Singer%201978%2C%20or%20Donaldson-Kronheimer%20Ch.%202)",
@@ -21010,7 +21116,44 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 871,
+      "line": 1349,
+      "name": "theorem BargmannHallWightmanProperty.feeds_wightman_reconstruction",
+      "kind": "theorem",
+      "decl_name": "BargmannHallWightmanProperty.feeds_wightman_reconstruction",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "**Path \u03b2: bridge to ingredient D \u2014 the BHW + Jost-point chain extracted from any forward-tube input is consumable by ingredient D's axiom.** Given a forward-tube input, the full A \u2192 B \u2192 C \u2192 D chain co",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "wightman"
+      ],
+      "blocks": [
+        "spin_statistics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: wightman_reconstruction_antiunitary_axiom",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1526,
       "name": "theorem cpt_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_theorem_unconditional",
@@ -21078,7 +21221,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] restructured cpt_theorem conclusion",
-      "line": 957,
+      "line": 1612,
       "missing_typeclasses": [],
       "name": "theorem cpt_implies_equal_masses",
       "reference": "Streater & Wightman, Thm 4-4",
@@ -21093,7 +21236,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 991,
+      "line": 1646,
       "name": "theorem cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses_unconditional",
@@ -21158,7 +21301,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 1124,
+      "line": 1779,
       "missing_typeclasses": [],
       "name": "theorem cpt_preserves_mass_gap",
       "reference": "Streater & Wightman, Thm 4-3, property (2)",
@@ -21397,7 +21540,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 794,
+      "line": 865,
       "name": "theorem wightman_to_haagKastler_unconditional",
       "kind": "theorem",
       "decl_name": "wightman_to_haagKastler_unconditional",
@@ -22158,7 +22301,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
@@ -22190,7 +22334,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "genuine"
     },
     {
       "attempt_history": [
@@ -22669,7 +22814,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1684,
+      "line": 1854,
       "name": "theorem OS_massGap_implies_Wightman_massGap_unconditional",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap_unconditional",
@@ -22709,7 +22854,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1713,
+      "line": 1883,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -22745,7 +22890,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1754,
+      "line": 1924,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -24410,7 +24555,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 1002,
+      "line": 1279,
       "name": "theorem thermodynamic_limit_exists_unconditional",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_exists_unconditional",
@@ -24457,7 +24602,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 1026,
+      "line": 1303,
       "name": "theorem thermodynamic_limit_preserves_OS_unconditional",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_OS_unconditional",
@@ -24504,7 +24649,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 1050,
+      "line": 1327,
       "name": "theorem thermodynamic_limit_preserves_gap_unconditional",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_gap_unconditional",
@@ -24669,7 +24814,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 500,
+      "line": 728,
       "name": "theorem transferMatrix_positive_unconditional",
       "kind": "theorem",
       "decl_name": "transferMatrix_positive_unconditional",
@@ -24728,7 +24873,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342090",
       "last_attempt_notes": "",
-      "line": 618,
+      "line": 846,
       "missing_typeclasses": [],
       "name": "def partitionFunction",
       "reference": "[Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](https://doi.org/10.1017/CBO9780511564048)",
@@ -31314,7 +31459,44 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 292,
+      "line": 387,
+      "name": "theorem berryKeatingOperatorExistenceProperty",
+      "kind": "theorem",
+      "decl_name": "berryKeatingOperatorExistenceProperty",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm",
+        "stones_thm",
+        "unbounded_basic"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: berry_keating_operator_existence_axiom",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 427,
       "name": "theorem berryKeatingConjecture_unconditional",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture_unconditional",
@@ -31350,7 +31532,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 337,
+      "line": 598,
       "name": "theorem spectralBridge",
       "kind": "theorem",
       "decl_name": "spectralBridge",
@@ -31384,7 +31566,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 394,
+      "line": 655,
       "name": "theorem montgomeryPairCorrelation",
       "kind": "theorem",
       "decl_name": "montgomeryPairCorrelation",
@@ -31421,7 +31603,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 422,
+      "line": 683,
       "name": "theorem connesTraceFormula",
       "kind": "theorem",
       "decl_name": "connesTraceFormula",
@@ -32136,7 +32318,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 808,
+      "line": 927,
       "name": "theorem spectral_gap_halting_reduction_unconditional",
       "kind": "theorem",
       "decl_name": "spectral_gap_halting_reduction_unconditional",
@@ -32196,7 +32378,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T21:02:32.515432",
       "last_attempt_notes": "",
-      "line": 824,
+      "line": 1076,
       "missing_typeclasses": [],
       "name": "theorem gap_detector_correct_but_not_universal",
       "reference": "[Hastings & Koma, Commun. Math. Phys. 265 (2006); Nachtergaele & Sims](https://arxiv.org/abs/math-ph/0507008)",
@@ -32232,7 +32414,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:40:24.255097",
       "last_attempt_notes": "",
-      "line": 851,
+      "line": 1103,
       "missing_typeclasses": [],
       "name": "def LatticeHamiltonianDesc.finiteVolumeHasGap",
       "reference": "Standard quantum mechanics, e.g., Sakurai Ch. 1",
@@ -32247,7 +32429,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 892,
+      "line": 1144,
       "name": "theorem finite_lattice_gap_decidable",
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
@@ -32921,9 +33103,9 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 1,
-      "status": "done",
-      "sorry_count": 0
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
@@ -33243,9 +33425,9 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 1,
-      "status": "done",
-      "sorry_count": 0
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
@@ -34391,9 +34573,9 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 1,
-      "status": "done",
-      "sorry_count": 0
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
@@ -37403,7 +37585,7 @@
           "type": "textbook"
         }
       ],
-      "axiom_count": 5,
+      "axiom_count": 4,
       "status": "done",
       "sorry_count": 0
     },
@@ -39027,7 +39209,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 3,
+      "axiom_count": 2,
       "status": "done",
       "sorry_count": 0
     },
@@ -43653,5 +43835,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 20
+  }
 }

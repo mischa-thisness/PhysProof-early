@@ -1,10 +1,69 @@
 {
-  "generated": "2026-04-28T15:47:37.800253",
-  "total_triaged": 3,
+  "generated": "2026-04-29T08:20:40.442168",
+  "total_triaged": 8,
   "verdicts": {
-    "UNKNOWN": 3
+    "SUSPICIOUS": 1,
+    "UNKNOWN": 6,
+    "LIKELY_TRUE": 1
   },
   "results": [
+    {
+      "name": "truncation_eigenvalue_upper_bound_unconditional",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 823,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 1
+    },
+    {
+      "name": "relu_squaring_of_yarotsky",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 1896,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
+    },
+    {
+      "name": "clebschGordanDecomp_unconditional",
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 322,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
+      "name": "KraftInequalityHolds.placeholder_unconditional",
+      "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "line": 223,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
     {
       "name": "is_implies_ought_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -40,6 +99,21 @@
       "findings": [],
       "good_patterns": [],
       "blocks_count": 0
+    },
+    {
+      "name": "GaussianCharFunctionHolds.placeholder_unconditional",
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "line": 287,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has measurability condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 2
     }
   ]
 }

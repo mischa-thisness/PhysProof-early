@@ -1,8 +1,88 @@
 {
-  "generated": "2026-04-28T15:47:37.795552",
-  "total_scored": 3,
+  "generated": "2026-04-29T08:20:40.700083",
+  "total_scored": 8,
   "frontier_count": 0,
   "targets": [
+    {
+      "name": "GaussianCharFunctionHolds.placeholder_unconditional",
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "line": 287,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 23,
+      "components": {
+        "base": 8,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 15,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "LIKELY_TRUE"
+    },
+    {
+      "name": "relu_squaring_of_yarotsky",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 1896,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 8,
+      "components": {
+        "base": 8,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "clebschGordanDecomp_unconditional",
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 322,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": -2,
+      "components": {
+        "base": -2,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "KraftInequalityHolds.placeholder_unconditional",
+      "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "line": 223,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": -2,
+      "components": {
+        "base": -2,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
     {
       "name": "is_implies_ought_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -62,6 +142,26 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "truncation_eigenvalue_upper_bound_unconditional",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 823,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": -30,
+      "components": {
+        "base": -5,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -25,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "SUSPICIOUS"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-28T22:35:38.760013+00:00",
+  "generated": "2026-04-29T14:20:47.173697+00:00",
   "conditional_form": [
     {
       "name": "stones_theorem",
@@ -13,7 +13,7 @@
     {
       "name": "universal_approximation_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 123,
+      "line": 124,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: approx, h\u03b5_bound",
       "self_annotated": true,
@@ -40,7 +40,7 @@
     {
       "name": "cpt_implies_equal_masses",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 872,
+      "line": 1612,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: \u0398, h_intertwine",
       "self_annotated": true,
@@ -72,6 +72,15 @@
       "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hgap",
       "self_annotated": true,
       "counted_as_done": true
+    },
+    {
+      "name": "OSReconstructionWithMassGapProperty",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1817,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/3 elements from hypotheses: \u0394, h\u0394, h.qft_hasMassGap",
+      "self_annotated": false,
+      "counted_as_done": false
     },
     {
       "name": "yang_mills_continuum_limit",
@@ -184,8 +193,8 @@
   ],
   "tautological": [],
   "stats": {
-    "total_theorems": 1894,
-    "conditional_count": 20,
+    "total_theorems": 2064,
+    "conditional_count": 21,
     "tautological_count": 0
   },
   "done_count_adjustment": "20 theorems counted as 'done' are actually conditional-form"

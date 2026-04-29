@@ -1,12 +1,69 @@
 {
-  "generated": "2026-04-28T15:12:49.250639",
+  "generated": "2026-04-29T08:20:58.245051",
   "stats": {
-    "total": 0,
-    "likely_bug": 0,
+    "total": 5,
+    "likely_bug": 1,
     "suspicious": 0,
-    "valid": 0,
+    "valid": 4,
     "duplicate_sets": 0
   },
-  "results": [],
+  "results": [
+    {
+      "name": "clebschGordanDecomp_unconditional",
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 322,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem clebschGordanDecomp_unconditional (j1 j2 : SpinLabel) : Nonempty (ClebschGordanEquivariantIso j1 j2) := by",
+      "goal_state": null
+    },
+    {
+      "name": "GaussianCharFunctionHolds.placeholder_unconditional",
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "line": 287,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem GaussianCharFunctionHolds.placeholder_unconditional {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] [BorelSpace H] [FiniteDimensional \u211d H] (mean : H) (covariance : H \u2192L[\u211d] H) (_hpos : \u2200 x : H, 0 \u2264 @inner \u211d H _ x (covariance x)) (_hsym : \u2200 x y : H, @inner \u211d H _ x (covariance y) = @inner \u211d H _ (covariance x) y) : \u2203 measure : Measure H, IsProbabilityMeasure measure \u2227 GaussianCharFunctionHolds mean covariance measure := by",
+      "goal_state": null
+    },
+    {
+      "name": "KraftInequalityHolds.placeholder_unconditional",
+      "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "line": 223,
+      "status": "open",
+      "verdict": "LIKELY_BUG",
+      "findings": [
+        {
+          "check": "true_conclusion",
+          "verdict": "LIKELY_BUG",
+          "reason": "Existential with True body \u2014 witness is trivial"
+        }
+      ],
+      "extracted_signature": "theorem KraftInequalityHolds.placeholder_unconditional (programs : Set \u2115) (length : \u2115 \u2192 \u2115) (_h_uniquely_decodable : \u2203 (\u03b1 : Type) (_ : Fintype \u03b1) (_ : Nonempty \u03b1) (S : Finset (List \u03b1)), InformationTheory.UniquelyDecodable (S : Set (List \u03b1)) \u2227 Fintype.card \u03b1 = 2 \u2227 -- The bridge: programs and length are realized by S's codewords. -- Stated existentially because the realization map is part of -- the open Mathlib gap. \u2203 _f : programs \u2192 S, True) : KraftInequalityHolds programs length := by",
+      "goal_state": null
+    },
+    {
+      "name": "truncation_eigenvalue_upper_bound_unconditional",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 823,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem truncation_eigenvalue_upper_bound_unconditional {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] [FiniteDimensional \u2102 H] (T : H \u2192L[\u2102] H) (_hsa : IsSelfAdjoint T) (k : \u2115) (_hk : k < Module.finrank \u2102 H) : -- The k-th smallest eigenvalue of T (whatever sorted indexing one -- chooses) equals the inf over (k+1)-dimensional subspaces V of the -- sup over nonzero x in V of the Rayleigh quotient. Stated as the -- existence of such a sup-inf characterization for the ei",
+      "goal_state": null
+    },
+    {
+      "name": "relu_squaring_of_yarotsky",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 1896,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem relu_squaring_of_yarotsky (M : \u211d) (k : \u2115) (hM : 0 < M) : \u2203 (m : \u2115) (W\u2081 : Matrix (Fin m) (Fin 1) \u211d) (b\u2081 : Fin m \u2192 \u211d) (W\u2082 : Matrix (Fin 1) (Fin m) \u211d) (b\u2082 : Fin 1 \u2192 \u211d), \u2200 x : \u211d, |x| \u2264 M \u2192 |reluMLP W\u2081 b\u2081 W\u2082 b\u2082 (fun _ => x) 0 - x^2| \u2264 2^(-(2 * k : \u2124)) * M^2 := by",
+      "goal_state": null
+    }
+  ],
   "duplicates": {}
 }

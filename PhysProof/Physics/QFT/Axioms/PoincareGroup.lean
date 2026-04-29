@@ -1366,5 +1366,7 @@ assert_no_sorry sl2cToLorentzMatrix_det
 assert_no_sorry sl2cToLorentzMatrix_mul
 assert_no_sorry sl2cToLorentzMatrix_orthochronous
 assert_no_sorry sl2cToLorentzMatrix_preserves_metric
+assert_no_sorry jostPath_metric_preserve
+assert_no_sorry negI_in_identityComponent
 end PhysProof
 -- ============================================================

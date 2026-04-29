@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-28T22:35:41.226428+00:00",
+  "generated": "2026-04-29T14:20:55.325958+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -125,7 +125,7 @@
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 937,
+      "line": 1677,
       "unused": [
         "hv"
       ],
@@ -178,6 +178,17 @@
       "proof_preview": "by   obtain \u27e8\u0394, hgap, _\u27e9 := h_continuum   exact \u27e8\u0394, hgap\u27e9"
     },
     {
+      "name": "polyEvalBound_pointwise",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 2421,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "high",
+      "proof_preview": "by   unfold polyEvalBound   rw [MvPolynomial.eval_eq]   calc |\u2211 s \u2208 p.support, MvPolynomial.coeff s p *           \u220f i \u2208 s.support, x i ^ s i|       \u2264 \u2211 s \u2208 p.su"
+    },
+    {
       "name": "positiveSelfAdjoint_sqrtExists",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
       "line": 288,
@@ -187,6 +198,17 @@
       "total_hypotheses": 1,
       "confidence": "high",
       "proof_preview": "by                                            have hTsym : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa   have hTsa : IsSelfAdjoint T := hTsym.isSelfAdjoint   have hTpos "
+    },
+    {
+      "name": "relu_squaring_of_yarotsky",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 1896,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "high",
+      "proof_preview": "by   sorry"
     },
     {
       "name": "spectralGenerator_extends",
@@ -361,7 +383,7 @@
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 872,
+      "line": 3165,
       "unused": [
         "hn",
         "h\u03b5"
@@ -381,6 +403,18 @@
       "total_hypotheses": 4,
       "confidence": "low",
       "proof_preview": "by   unfold ryuTakayanagiEntropy   rw [\u2190 add_div]   apply div_le_div_of_nonneg_right hmin   linarith [setup.G_pos]"
+    },
+    {
+      "name": "tooth_eq_right",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 1098,
+      "unused": [
+        "hx0",
+        "hx1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "proof_preview": "by   unfold tooth   have h1 : relu x = x := relu_eq_of_pos (by linarith)   have h2 : relu (x - 1/2) = x - 1/2 := relu_eq_of_pos (by linarith)   have h3 : relu ("
     },
     {
       "name": "universal_approximation_scalar_unconditional",
@@ -549,9 +583,20 @@
       "proof_preview": "by         refine \u27e8H.toFiniteSpectrum scale, rfl, ?_, ?_\u27e9   \u00b7      simp [RatHermitian.toFiniteSpectrum]   \u00b7      intro i     have hlen : (H.toFiniteSpectrum sca"
     },
     {
+      "name": "coordPolynomialFunction_uniform_relu_approximable_affine",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 980,
+      "unused": [
+        "h\u03b5"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "proof_preview": "by   refine \u27e8n + n, affineW\u2081 n, (0 : Fin (n + n) \u2192 \u211d), affineW\u2082 W, b, ?_\u27e9   intro x _ i      rw [reluMLP_affine_exact n k W b x i]   simp   linarith"
+    },
+    {
       "name": "coordPolynomialFunction_uniform_relu_approximable_zero",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 503,
+      "line": 779,
       "unused": [
         "h\u03b5"
       ],
@@ -624,6 +669,17 @@
       "total_hypotheses": 4,
       "confidence": "low",
       "proof_preview": "by   field_simp"
+    },
+    {
+      "name": "exists_yarotsky_precision",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 2370,
+      "unused": [
+        "hC"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "proof_preview": "by      obtain \u27e8k, hk\u27e9 := pow_unbounded_of_one_lt ((C + 1) / \u03b5) (by norm_num : (1 : \u211d) < 4)      refine \u27e8k, ?_\u27e9      have h_pow_eq : (2 : \u211d)^(-(2 * k : \u2124)) = (4"
     },
     {
       "name": "gapDetectorBitmap_correct",
@@ -793,7 +849,7 @@
     {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 592,
+      "line": 2885,
       "unused": [
         "hn"
       ],
@@ -837,7 +893,7 @@
     {
       "name": "petzRecoveryBound_antitone",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 919,
+      "line": 1150,
       "unused": [
         "hm"
       ],
@@ -877,6 +933,28 @@
       "total_hypotheses": 6,
       "confidence": "low",
       "proof_preview": "by      unfold reluMLP cybenkoMLP cybenkoW\u2081 cybenkoB\u2081 cybenkoW\u2082 cybenkoB\u2082   simp only [Fin.sum_univ_one, Fin.val_zero]         set G : \u2115 \u2192 \u211d := fun j =>     (if"
+    },
+    {
+      "name": "relu_multiplication_of_yarotsky",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 2235,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by   intro x y hxM hyM      have h2M : 0 < 2 * M := by linarith   have h_sum_bound : |x + y| \u2264 2 * M := abs_add_le_two_mul_M M x y hxM hyM   have h_diff_bound :"
+    },
+    {
+      "name": "relu_squaring_of_yarotsky_k1",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 1996,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "proof_preview": "by               let W\u2081 : Matrix (Fin 2) (Fin 1) \u211d := Matrix.of fun j _ =>     match j with     | \u27e80, _\u27e9 => (1 : \u211d)     | \u27e81, _\u27e9 => -1   let b\u2081 : Fin 2 \u2192 \u211d := 0"
     },
     {
       "name": "resolventSet_mem_of_dist_lt",
@@ -978,6 +1056,17 @@
       "proof_preview": "by   intro x hx            unfold ReflPos.timeTranslateTestFn at hx   simp only [neg_neg] at hx   have hsupp := hf _ hx      rw [ReflPos.positiveTimeHalfSpace, "
     },
     {
+      "name": "tooth_eq_left",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 1087,
+      "unused": [
+        "hx1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "proof_preview": "by   unfold tooth   have h1 : relu x = x := relu_eq_of_pos hx0   have h2 : relu (x - 1/2) = 0 := relu_eq_zero_of_neg (by linarith)   have h3 : relu (x - 1) = 0 "
+    },
+    {
       "name": "wilsonAction_trivialConfig",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
       "line": 441,
@@ -990,10 +1079,10 @@
     }
   ],
   "stats": {
-    "total_findings": 87,
+    "total_findings": 95,
     "findings_with_3plus": 7,
-    "high_confidence": 19,
-    "low_confidence": 68,
+    "high_confidence": 21,
+    "low_confidence": 74,
     "high_confidence_3plus": 3
   }
 }

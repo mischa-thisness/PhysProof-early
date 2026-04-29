@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-28T15:47:33.677668",
+  "generated": "2026-04-29T08:20:40.388158",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -13921,6 +13921,56 @@
       "session": 344,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Decompose first, dispatch atomically (s344 pattern, second instance).**",
+      "session": 345,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Per-target prompt enrichment.** Each agent received: target name,",
+      "session": 345,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Tier-aware reporting.** For the multi-session targets (C, D), the",
+      "session": 345,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worktree symlinking workaround.** All 5 worktrees had bare `.lake/packages`",
+      "session": 345,
+      "heading": "What worked",
+      "sorry_refs": [
+        ".lake/packages"
+      ]
+    },
+    {
+      "description": "**Pattern 1 (s344, confirmed).** \"Decompose first, dispatch atomically.\"",
+      "session": 345,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern 2 (NEW).** \"Tier the acceptable outcomes for hard targets.\"",
+      "session": 345,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern 3 (NEW, from Stream C).** \"Promote axiom to theorem by",
+      "session": 345,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern 4 (NEW, from Stream E).** \"Vacuous opaque-as-Prop antipattern.\"",
+      "session": 345,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -16011,6 +16061,16 @@
       "type": "strategy",
       "context": "session-344",
       "description": "Mischa directives: (1) refuse external Mathlib PR \u2014 solve internally. (2) attack hermitian_smallest_eigenvalue_continuous with unlimited budget. (3) execute, evaluate, verify. Plan: prove the three sub-lemmas (A: matrix-side eigenvector-basis bridge, B: Berge max theorem, C: rayleigh sphere\u2194nonzero "
+    },
+    {
+      "type": "strategy",
+      "context": "session_345",
+      "description": "session 345: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "5-stream-parallel-dispatch",
+      "description": "Mischa override of LAND: attack 5 surveyed proof targets in parallel. Stream A: hermitian_largest_eigenvalue_continuous (EASY twin of s344). Stream B: spectralGapMatrix_continuous refactor (TRIVIAL). Stream C: multivariate_UAT_relu_mlp_certified (Stone-Weierstrass, multi-session). Stream D: jost_cpt"
     }
   ],
   "effectiveness": [
@@ -19852,10 +19912,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 1957,
+    "journal_insights": 1965,
     "successful_attempts": 282,
     "failed_attempts": 10,
-    "activity_events": 8,
+    "activity_events": 10,
     "effectiveness_scored": 255
   },
   "by_module": {

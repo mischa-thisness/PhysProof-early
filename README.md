@@ -154,16 +154,16 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Metric | Value |
 |--------|-------|
 | Lean source files | 224 |
-| Lines of Lean | 137853 |
+| Lines of Lean | 146429 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
-| Open sorrys | 3 (precisely typed) |
+| Open sorrys | 8 (precisely typed) |
 | Headline done | 774 = 688 genuine + 20 specified + 65 axiom-discharged + 1 vacuous |
 | Axioms | 124 across ≈54 files; ~33% with experimental coverage; trust-weighted avg 1.89 (target ≤ 2.20) |
 | Experiments | 184 across 53 Validation/ files (7 domains — the "PDG for proof assistants") |
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 222 (across 11 phases, 0–10) |
 | Heartbeats (Claude.Nature.md) | 88 |
-| Development sessions | 343 |
+| Development sessions | 345 |
 | Integrity checks | 22 dimensions (automated) |
 | Build status | Clean (`lake build` passes, 8519 jobs) |
 | Lean / Mathlib | 4.30.0-rc1 |

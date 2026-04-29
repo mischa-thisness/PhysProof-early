@@ -1,17 +1,100 @@
 {
-  "generated": "2026-04-28T21:12:47.598939+00:00",
+  "generated": "2026-04-29T14:20:56.589944+00:00",
   "stats": {
-    "companions_total": 26,
+    "companions_total": 36,
     "by_classification": {
-      "axiom-shim": 8,
+      "kind-divergent": 1,
+      "smuggle-only": 6,
+      "axiom-shim": 11,
       "type-equivalent": 2,
       "specification": 11,
-      "smuggle-only": 3,
-      "no-conditional": 2
+      "no-conditional": 5
     },
-    "orphan_specified_count": 1
+    "orphan_specified_count": 2
   },
   "pairs": [
+    {
+      "pair_name": "GaussianCharFunctionHolds.placeholder",
+      "conditional": {
+        "name": "GaussianCharFunctionHolds.placeholder",
+        "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+        "line": 322,
+        "kind": "?",
+        "hypotheses": [
+          "covariance",
+          "h_isGaussian_witness",
+          "mean",
+          "measure"
+        ],
+        "conclusion_preview": "GaussianCharFunctionHolds mean covariance measure"
+      },
+      "unconditional": {
+        "name": "GaussianCharFunctionHolds.placeholder_unconditional",
+        "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+        "line": 287,
+        "status": "open",
+        "tags": [],
+        "hypotheses": [
+          "covariance",
+          "mean"
+        ],
+        "conclusion_preview": "Measure H, IsProbabilityMeasure measure \u2227\n      GaussianCharFunctionHolds mean covariance measure"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_isGaussian_witness",
+          "measure"
+        ],
+        "shared_hypotheses": [
+          "covariance",
+          "mean"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
+    {
+      "pair_name": "KraftInequalityHolds.placeholder",
+      "conditional": {
+        "name": "KraftInequalityHolds.placeholder",
+        "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+        "line": 249,
+        "kind": "?",
+        "hypotheses": [
+          "h_uniquely_decodable",
+          "length",
+          "programs"
+        ],
+        "conclusion_preview": "KraftInequalityHolds programs length"
+      },
+      "unconditional": {
+        "name": "KraftInequalityHolds.placeholder_unconditional",
+        "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+        "line": 223,
+        "status": "open",
+        "tags": [],
+        "hypotheses": [
+          "length",
+          "programs"
+        ],
+        "conclusion_preview": "KraftInequalityHolds programs length"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_uniquely_decodable"
+        ],
+        "shared_hypotheses": [
+          "length",
+          "programs"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
     {
       "pair_name": "OS_massGap_implies_Wightman_massGap",
       "conditional": {
@@ -30,7 +113,7 @@
       "unconditional": {
         "name": "OS_massGap_implies_Wightman_massGap_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-        "line": 1684,
+        "line": 1854,
         "status": "done",
         "tags": [
           "capstone",
@@ -162,7 +245,7 @@
       "unconditional": {
         "name": "berryKeatingConjecture_unconditional",
         "file": "PhysProof/Targets/RiemannHypothesis.lean",
-        "line": 292,
+        "line": 427,
         "status": "done",
         "tags": [
           "millennium-prize",
@@ -181,9 +264,11 @@
         "shared_hypotheses": [
           "H"
         ],
-        "witness_axioms": [],
+        "witness_axioms": [
+          "berry_keating_operator_existence_axiom"
+        ],
         "is_specified_conditional": true,
-        "classification": "specification"
+        "classification": "axiom-shim"
       },
       "discovery_source": "sorry-db-tag"
     },
@@ -223,11 +308,120 @@
       "discovery_source": "sorry-db-suffix"
     },
     {
+      "pair_name": "clebschGordanDecomp",
+      "conditional": {
+        "name": "clebschGordanDecomp",
+        "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+        "line": 245,
+        "kind": "genuine",
+        "hypotheses": [
+          "j1",
+          "j2"
+        ],
+        "conclusion_preview": "ClebschGordanDecompHolds j1 j2"
+      },
+      "unconditional": {
+        "name": "clebschGordanDecomp_unconditional",
+        "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+        "line": 322,
+        "status": "open",
+        "tags": [],
+        "hypotheses": [
+          "j1",
+          "j2"
+        ],
+        "conclusion_preview": "Nonempty (ClebschGordanEquivariantIso j1 j2)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [
+          "j1",
+          "j2"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "kind-divergent"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
+    {
+      "pair_name": "continuous_gapExtended",
+      "conditional": {
+        "name": "continuous_gapExtended",
+        "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+        "line": 1479,
+        "kind": "?",
+        "hypotheses": [
+          "n"
+        ],
+        "conclusion_preview": "Continuous (gapExtended n)"
+      },
+      "unconditional": {
+        "name": "continuous_gapExtended_unconditional",
+        "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+        "line": 1631,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "n"
+        ],
+        "conclusion_preview": "Continuous (gapExtended n)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [
+          "n"
+        ],
+        "witness_axioms": [
+          "hermitian_eigenvalues\u2080_continuous"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "source-only"
+    },
+    {
+      "pair_name": "continuous_gapExtendedScalar",
+      "conditional": {
+        "name": "continuous_gapExtendedScalar",
+        "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+        "line": 1473,
+        "kind": "?",
+        "hypotheses": [
+          "n"
+        ],
+        "conclusion_preview": "Continuous (gapExtendedScalar n)"
+      },
+      "unconditional": {
+        "name": "continuous_gapExtendedScalar_unconditional",
+        "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+        "line": 1622,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "n"
+        ],
+        "conclusion_preview": "Continuous (gapExtendedScalar n)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [
+          "n"
+        ],
+        "witness_axioms": [
+          "hermitian_eigenvalues\u2080_continuous"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "source-only"
+    },
+    {
       "pair_name": "cpt_implies_equal_masses",
       "conditional": {
         "name": "cpt_implies_equal_masses",
         "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "line": 553,
+        "line": 1612,
         "kind": "specified",
         "hypotheses": [
           "-a",
@@ -242,7 +436,7 @@
       "unconditional": {
         "name": "cpt_implies_equal_masses_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "line": 587,
+        "line": 1646,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -267,11 +461,9 @@
           "v",
           "\u0398"
         ],
-        "witness_axioms": [
-          "jost_cpt_theorem"
-        ],
+        "witness_axioms": [],
         "is_specified_conditional": true,
-        "classification": "axiom-shim"
+        "classification": "specification"
       },
       "discovery_source": "sorry-db-tag"
     },
@@ -297,7 +489,7 @@
       "unconditional": {
         "name": "cpt_theorem_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "line": 467,
+        "line": 1526,
         "status": "done",
         "tags": [
           "capstone",
@@ -433,7 +625,7 @@
       "conditional": {
         "name": "neural_extends_bf_gap_detection",
         "file": "PhysProof/Targets/NeuralVerification.lean",
-        "line": 1036,
+        "line": 1084,
         "kind": "specified",
         "hypotheses": [
           "H",
@@ -453,7 +645,7 @@
       "unconditional": {
         "name": "neural_extends_bf_gap_detection_unconditional",
         "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
-        "line": 699,
+        "line": 1716,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -489,8 +681,7 @@
           "\u03b5"
         ],
         "witness_axioms": [
-          "hermitian_eigenvalues\u2080_continuous",
-          "multivariate_UAT_relu_mlp_certified"
+          "hermitian_eigenvalues\u2080_continuous"
         ],
         "is_specified_conditional": true,
         "classification": "axiom-shim"
@@ -608,6 +799,138 @@
       "discovery_source": "sorry-db-suffix"
     },
     {
+      "pair_name": "spectralGapMatrix_continuous",
+      "conditional": {
+        "name": "spectralGapMatrix_continuous",
+        "file": "PhysProof/Targets/NeuralVerification.lean",
+        "line": 975,
+        "kind": "genuine",
+        "hypotheses": [
+          "fun",
+          "h_eig_cont",
+          "n",
+          "p"
+        ],
+        "conclusion_preview": "Continuous (fun (p : { H : Matrix (Fin n) (Fin n) \u211d // H.IsHermitian }) =>\n      spectralGapMatrix p.1 p.2)"
+      },
+      "unconditional": {
+        "name": "spectralGapMatrix_continuous_unconditional",
+        "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+        "line": 1609,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "fun",
+          "n",
+          "p"
+        ],
+        "conclusion_preview": "Continuous (fun (p : { H : Matrix (Fin n) (Fin n) \u211d // H.IsHermitian }) =>\n      spectralGapMatrix p.1 p.2)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_eig_cont"
+        ],
+        "shared_hypotheses": [
+          "fun",
+          "n",
+          "p"
+        ],
+        "witness_axioms": [
+          "hermitian_eigenvalues\u2080_continuous"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "source-only"
+    },
+    {
+      "pair_name": "spectralGapMatrix_n2_continuous",
+      "conditional": {
+        "name": "spectralGapMatrix_n2_continuous",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "spectralGapMatrix_n2_continuous_unconditional",
+        "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+        "line": 1363,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "fun",
+          "p"
+        ],
+        "conclusion_preview": "Continuous (fun (p : { H : Matrix (Fin 2) (Fin 2) \u211d // H.IsHermitian }) =>\n      spectralGapMatrix p.1 p.2)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "source-only"
+    },
+    {
+      "pair_name": "spectralGapMatrix_n3_continuous",
+      "conditional": {
+        "name": "spectralGapMatrix_n3_continuous",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "spectralGapMatrix_n3_continuous_unconditional",
+        "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+        "line": 1318,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "fun",
+          "p"
+        ],
+        "conclusion_preview": "Continuous (fun (p : { H : Matrix (Fin 3) (Fin 3) \u211d // H.IsHermitian }) =>\n      spectralGapMatrix p.1 p.2)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "source-only"
+    },
+    {
+      "pair_name": "spectralGapMatrix_n4_continuous",
+      "conditional": {
+        "name": "spectralGapMatrix_n4_continuous",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "spectralGapMatrix_n4_continuous_unconditional",
+        "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+        "line": 1339,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "fun",
+          "p"
+        ],
+        "conclusion_preview": "Continuous (fun (p : { H : Matrix (Fin 4) (Fin 4) \u211d // H.IsHermitian }) =>\n      spectralGapMatrix p.1 p.2)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "source-only"
+    },
+    {
       "pair_name": "spectral_gap_halting_reduction",
       "conditional": {
         "name": "spectral_gap_halting_reduction",
@@ -625,7 +948,7 @@
       "unconditional": {
         "name": "spectral_gap_halting_reduction_unconditional",
         "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-        "line": 808,
+        "line": 927,
         "status": "done",
         "tags": [
           "capstone",
@@ -740,7 +1063,7 @@
       "unconditional": {
         "name": "stones_theorem_unconditional",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2364,
+        "line": 2588,
         "status": "done",
         "tags": [
           "capstone",
@@ -796,7 +1119,7 @@
       "unconditional": {
         "name": "thermodynamic_limit_exists_unconditional",
         "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-        "line": 1002,
+        "line": 1279,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -849,7 +1172,7 @@
       "unconditional": {
         "name": "thermodynamic_limit_preserves_OS_unconditional",
         "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-        "line": 1026,
+        "line": 1303,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -901,7 +1224,7 @@
       "unconditional": {
         "name": "thermodynamic_limit_preserves_gap_unconditional",
         "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-        "line": 1050,
+        "line": 1327,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -953,7 +1276,7 @@
       "unconditional": {
         "name": "transferMatrix_positive_unconditional",
         "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-        "line": 500,
+        "line": 728,
         "status": "done",
         "tags": [
           "capstone",
@@ -988,11 +1311,51 @@
       "discovery_source": "sorry-db-tag"
     },
     {
+      "pair_name": "truncation_eigenvalue_upper_bound",
+      "conditional": {
+        "name": "truncation_eigenvalue_upper_bound",
+        "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+        "line": 796,
+        "kind": "genuine",
+        "hypotheses": [
+          "N",
+          "T"
+        ],
+        "conclusion_preview": "TruncationEigenvalueUpperBoundHolds T N"
+      },
+      "unconditional": {
+        "name": "truncation_eigenvalue_upper_bound_unconditional",
+        "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+        "line": 823,
+        "status": "open",
+        "tags": [],
+        "hypotheses": [
+          "T",
+          "k",
+          "lam",
+          "x"
+        ],
+        "conclusion_preview": "{ x : V.val // (x : H) \u2260 0 },\n          T.rayleighQuotient (x : H)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "N"
+        ],
+        "shared_hypotheses": [
+          "T"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
+    {
       "pair_name": "universal_approximation_certified",
       "conditional": {
         "name": "universal_approximation_certified",
         "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-        "line": 122,
+        "line": 124,
         "kind": "specified",
         "hypotheses": [
           "K",
@@ -1008,7 +1371,7 @@
       "unconditional": {
         "name": "universal_approximation_certified_unconditional",
         "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-        "line": 397,
+        "line": 2953,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1098,7 +1461,7 @@
       "unconditional": {
         "name": "wightman_to_haagKastler_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-        "line": 794,
+        "line": 865,
         "status": "done",
         "tags": [
           "capstone",
@@ -1288,6 +1651,13 @@
       "line": 207,
       "classification": "CONDITIONAL-FORM",
       "expected_companion": "state_to_measurement_closure_via_A2_A3_unconditional"
+    },
+    {
+      "conditional_name": "OSReconstructionWithMassGapProperty",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1817,
+      "classification": "CONDITIONAL-FORM",
+      "expected_companion": "OSReconstructionWithMassGapProperty_unconditional"
     }
   ],
   "methodology": "For each `_unconditional` companion (tagged honest-unconditional or named with the suffix), compute the conditional partner and extract the depth gap: smuggled hypotheses, witness axioms, and proof-kind delta. Orphan-specified are conditional-form capstones with no `_unconditional` companion; the session-247 convention requires every conditional-form capstone to have one."

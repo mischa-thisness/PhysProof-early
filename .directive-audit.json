@@ -1,20 +1,19 @@
 {
   "version": 1,
-  "generated_at": "2026-04-28T21:47:55Z",
+  "generated_at": "2026-04-29T14:21:00Z",
   "sessions_audited": 10,
   "directives_total": 37,
   "counts_by_status": {
-    "fail": 1,
     "warn": 3,
-    "unaudited": 29,
-    "pass": 4
+    "pass": 5,
+    "unaudited": 29
   },
   "results": [
     {
       "directive": "[pre-s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session.",
-      "status": "fail",
-      "evidence": "~3 manual events/session (target 15-25)",
-      "count": 2,
+      "status": "warn",
+      "evidence": "~7 manual events/session (below 15 target)",
+      "count": 7,
       "rule": "audit_emission_count"
     },
     {
@@ -26,9 +25,9 @@
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
-      "status": "warn",
-      "evidence": "~1.1 SVG emissions/session (target 3)",
-      "count": 1,
+      "status": "pass",
+      "evidence": "~3.4 SVG emissions/session + 340 session SVGs",
+      "count": 3,
       "rule": "audit_svg_emissions"
     },
     {
