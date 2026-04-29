@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-29T12:10:41.387804",
+  "generated": "2026-04-29T12:25:07.298103",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -42689,6 +42689,32 @@
       "relevance": "The CMB temperature T = 2.7255 \u00b1 0.0006 K (Planck 2018) constrains the",
       "ref": "Planck Collaboration, A&A 641, A6 (2020)",
       "url": "https://doi.org/10.1051/0004-6361/201833910",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "body": "/- @experiment\n- name: mercury_perihelion_precession_arcsec_per_century\n  display_name: \"Mercury perihelion residual (Park et al. 2017)\"\n  lean_def: mercury_perihelion_residual\n  value: 42.9799\n  uncertainty: 0.0009\n  unit: \"arcseconds per Julian century\"\n  theory_bound: \"[42.5, 43.5]\"\n  theory_bound_name: \"GR: 42.98 arcsec/century\"\n  pass: true\n  reference: \"Park, Folkner, Konopliv, Williams, Smith, Zuber, AJ 153, 121 (2017)\"\n  doi: \"10.3847/1538-3881/aa5be2\"\n  year: 2017\n  lab: \"JPL / Mercury MESSENGER ranging\"\n- name: nanograv_15yr_gwb_amplitude\n  display_name: \"NANOGrav 15-yr stochastic GWB amplitude at f = 1/yr\"\n  lean_def: nanograv_15yr_amplitude\n  value: 2.4e-15\n  uncertainty: 0.7e-15\n  unit: \"dimensionless characteristic strain\"\n  theory_bound: \"[1e-15, 5e-15]\"\n  theory_bound_name: \"SMBHB inspiral envelope (1-5)\u00d710\u207b\u00b9\u2075\"\n  pass: true\n  reference: \"Agazie et al. (NANOGrav), ApJ Lett 951, L8 (2023)\"\n  doi: \"10.3847/2041-8213/acdac6\"\n  year: 2023\n  lab: \"NANOGrav 15-yr pulsar timing array\"\n- name: gw170817_chirp_mass_solar\n  display_name: \"GW170817 binary neutron star chirp mass\"\n  lean_def: gw170817_chirp_mass\n  value: 1.188\n  uncertainty: 0.004\n  unit: \"solar masses\"\n  theory_bound: \"[1.0, 2.0]\"\n  theory_bound_name: \"BNS-class chirp-mass envelope\"\n  pass: true\n  reference: \"Abbott et al. (LIGO-Virgo), PRL 119, 161101 (2017)\"\n  doi: \"10.1103/PhysRevLett.119.161101\"\n  year: 2017\n  lab: \"LIGO-Virgo / GW170817\"",
+      "id": "classical_and_pta_test",
+      "label": "Classical GR + Pulsar Timing Array Tests",
+      "domain": "cosmology_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction"
+      ],
+      "desc": "Three independent tests of strong-field GR \u2014 Mercury perihelion precession (Le Verrier-Einstein), NANOGrav 15-year stochastic gravitational-wave background (2023 detection), and the GW170817 binary neutron star chirp mass.",
+      "relevance": "Mercury's 43\"/century anomalous perihelion precession was one of GR's first three classical tests (Einstein 1915); modern radar ranging has driven the precision to milli-arcsecond level (Park et al. 2017). The NANOGrav 15-year data release (Agazie et al. 2023) reported the first evidence for a Hellings-Downs angular correlation, consistent with a stochastic gravitational-wave background at f = 1 yr\u207b\u00b9. GW170817's binary neutron star inspiral (Abbott et al. 2017) gave a precision chirp mass measurement consistent with two NS-class component masses. Domain cosmology_gravity expands from 20 to 23 benchmarks.",
+      "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems, each closed by norm_num after unfolding. No sorrys, no axiom dependencies beyond the kernel.",
+      "ref": "Park et al. (2017), Agazie et al. (NANOGrav 2023), Abbott et al. (LIGO-Virgo 2017)",
+      "url": "https://doi.org/10.3847/1538-3881/aa5be2",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
