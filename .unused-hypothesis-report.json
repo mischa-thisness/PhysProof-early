@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-29T17:28:29.519123+00:00",
+  "generated": "2026-04-29T17:58:27.150994+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -180,7 +180,7 @@
     {
       "name": "polyEvalBound_pointwise",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2542,
+      "line": 2774,
       "unused": [
         "hM"
       ],
@@ -383,7 +383,7 @@
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3286,
+      "line": 3518,
       "unused": [
         "hn",
         "h\u03b5"
@@ -673,7 +673,7 @@
     {
       "name": "exists_yarotsky_precision",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2491,
+      "line": 2723,
       "unused": [
         "hC"
       ],
@@ -849,7 +849,7 @@
     {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3006,
+      "line": 3238,
       "unused": [
         "hn"
       ],
@@ -937,7 +937,7 @@
     {
       "name": "relu_multiplication_of_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2356,
+      "line": 2588,
       "unused": [
         "hM"
       ],
@@ -946,9 +946,20 @@
       "proof_preview": "by   intro x y hxM hyM      have h2M : 0 < 2 * M := by linarith   have h_sum_bound : |x + y| \u2264 2 * M := abs_add_le_two_mul_M M x y hxM hyM   have h_diff_bound :"
     },
     {
+      "name": "relu_pos_neg_offset",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 1989,
+      "unused": [
+        "hc"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by   unfold relu   rcases le_or_gt 0 x with hx | hx   \u00b7      have hneg : max 0 (-x - c) = 0 := max_eq_left (by linarith)     rw [abs_of_nonneg hx, hneg, add_zer"
+    },
+    {
       "name": "relu_squaring_of_yarotsky_k1",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1996,
+      "line": 2016,
       "unused": [
         "hM"
       ],
@@ -1079,10 +1090,10 @@
     }
   ],
   "stats": {
-    "total_findings": 95,
+    "total_findings": 96,
     "findings_with_3plus": 7,
     "high_confidence": 21,
-    "low_confidence": 74,
+    "low_confidence": 75,
     "high_confidence_3plus": 3
   }
 }

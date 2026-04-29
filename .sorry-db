@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-29T11:28:13.959000",
+  "generated": "2026-04-29T11:58:11.410679",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -8784,7 +8784,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2588,
+      "line": 2587,
       "name": "theorem stones_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "stones_theorem_unconditional",
@@ -10173,9 +10173,9 @@
         "neural_gap_detection",
         "prediction_equiv"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-29T11:12:11.302755",
-      "last_attempt_notes": "[partial] decomposition:next-partial-retirement-plan: PLAN: relu_squaring_of_yarotsky_k2 is the next natural partial retirement following _k0, _k1. Construction (~80-120 LOC): 4 hidden ReLU units with W\u2081 = [[1],[-1],[1],[-1]], b\u2081 = [0, 0, -M/2, -M/2], W\u2082 = [M/2, M/2, M, M], b\u2082 = 0. Output reduces to M/2\u00b7|x| + M\u00b7relu(|x| - M/2) = M\u00b2\u00b7g(|x|/M) where g(y) = y/2 on [0, 1/2] and 3y/2 - 1/2 on [1/2, 1]. Error |g(y) - y\u00b2| \u2264 1/16 on [0, 1] (max at y = 1/4 and y = 3/4, both give 1/16). Multiply by M\u00b2 to get the M\u00b2/16 = 2^(-4) M\u00b2 bound. Deferred to next iteration; analogous proof to _k1 but with 4 hidden units and 2-piece case split.",
+      "attempts": 3,
+      "last_attempt": "2026-04-29T11:44:29.751736",
+      "last_attempt_notes": "[success] decomposition:_k3-completed: _k3 partial retirement landed sorry-free (8 hidden units, 4-case proof, AM-GM closure per case). Helper relu_pos_neg_offset lifted public for k\u22652 reuse. Pattern now confirmed scales: each k requires 2^(k+1) hidden units, 2^k cases, same AM-GM-per-case closure. The general PL-to-2-layer encoding remains the structural target for the headline.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10193,13 +10193,27 @@
           "result": "partial",
           "reason": "PLAN: relu_squaring_of_yarotsky_k2 is the next natural partial retirement following _k0, _k1. Construction (~80-120 LOC): 4 hidden ReLU units with W\u2081 = [[1],[-1],[1],[-1]], b\u2081 = [0, 0, -M/2, -M/2], W\u2082 = [M/2, M/2, M, M], b\u2082 = 0. Output reduces to M/2\u00b7|x| + M\u00b7relu(|x| - M/2) = M\u00b2\u00b7g(|x|/M) where g(y) = y/2 on [0, 1/2] and 3y/2 - 1/2 on [1/2, 1]. Error |g(y) - y\u00b2| \u2264 1/16 on [0, 1] (max at y = 1/4 and y = 3/4, both give 1/16). Multiply by M\u00b2 to get the M\u00b2/16 = 2^(-4) M\u00b2 bound. Deferred to next iteration; analogous proof to _k1 but with 4 hidden units and 2-piece case split.",
           "timestamp": "2026-04-29T11:12:11.302755"
+        },
+        {
+          "session": 348,
+          "strategy": "decomposition:_k3-construction",
+          "result": "partial",
+          "reason": "approach: 8-hidden-unit 2-layer MLP encoding M\u00b2\u00b7g\u2083(|x|/M) where g\u2083 interpolates y\u00b2 at knots 0,1/4,1/2,3/4,1. Following _k2 template with 4 cases instead of 2. Helper lemma relu_pos_neg_offset to be lifted public.",
+          "timestamp": "2026-04-29T11:39:13.485468"
+        },
+        {
+          "session": 348,
+          "strategy": "decomposition:_k3-completed",
+          "result": "success",
+          "reason": "_k3 partial retirement landed sorry-free (8 hidden units, 4-case proof, AM-GM closure per case). Helper relu_pos_neg_offset lifted public for k\u22652 reuse. Pattern now confirmed scales: each k requires 2^(k+1) hidden units, 2^k cases, same AM-GM-per-case closure. The general PL-to-2-layer encoding remains the structural target for the headline.",
+          "timestamp": "2026-04-29T11:44:29.751736"
         }
       ],
       "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3074,
+      "line": 3306,
       "name": "theorem universal_approximation_certified_unconditional",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified_unconditional",
@@ -10290,7 +10304,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 8 lines. approx_bound is component-wise, abs_le.mp extracts gap_fn \u2265 network - \u03b5 > 2\u03b5 - \u03b5 > 0.",
-      "line": 3286,
+      "line": 3518,
       "missing_typeclasses": [],
       "name": "theorem neural_certified_gap_detection",
       "reference": "",
@@ -10336,7 +10350,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 5 lines. Zero network trivially approximates zero placeholder target function.",
-      "line": 3322,
+      "line": 3554,
       "missing_typeclasses": [],
       "name": "theorem neural_extends_bf_gap_detector",
       "reference": "Hornik, Neural Networks 4 (1991) 251-257",
