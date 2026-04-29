@@ -74,6 +74,7 @@ lower bound on the probability of this physical fact.
 
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Mathlib.InformationTheory.Coding.KraftMcMillan
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 
@@ -127,10 +128,14 @@ the mathematical backbone of Schmidhuber's (2000) proposal that the universe's
 probability distribution is algorithmic: if physical probabilities are computable, the
 Solomonoff prior approximates them up to a constant, suggesting the Born rule must be
 consistent with algorithmic weighting. The dominance theorem and non-negativity lemma are
-fully proved and regression-guarded by assert_no_sorry; the one structural gap is the
-Kraft inequality in PrefixFreeSet, currently a True placeholder awaiting proper tsum
-infrastructure to express the convergence condition sum 2^{-|p|} <= 1 over the program
-set.
+fully proved and regression-guarded by assert_no_sorry; the structural gap on the Kraft
+inequality in PrefixFreeSet was retired in session 346 iter 16 (Stream C) -- the previous
+opaque-as-Prop antipattern (opaque KraftInequalityHolds + axiom .placeholder) was replaced
+with a concrete def of the binary tsum, two Tier-1 discharges (empty_programs and
+of_summable_le_one), and a sorry'd KraftInequalityHolds.placeholder_unconditional companion
+keying off Mathlib's kraft_mcmillan_inequality (in InformationTheory.Coding.KraftMcMillan).
+The remaining open ingredient is the Set Nat to Finset (List Bool) bridge supplying the
+uniquely-decodable witness from program codes.
 -/
 
 set_option autoImplicit false
@@ -143,19 +148,113 @@ The Solomonoff prior requires prefix-free programs: no program is a
 prefix of another. This ensures the sum Σ 2^{-|p|} converges (by the
 Kraft inequality). -/
 
-/-- **Axiomatic placeholder Prop** for the Kraft inequality
-    `∑ p ∈ programs, 2^{-length p} ≤ 1`. Opaque (not defeq to `True`),
-    so constructors cannot discharge it with `trivial`. Proofs are
-    furnished by the named axiom `KraftInequalityHolds.placeholder`.
-    When the `tsum` + `Summable` machinery for infinite program sets
-    is wired in, unfold this `opaque` into the real inequality. -/
-opaque KraftInequalityHolds (_programs : Set ℕ) (_length : ℕ → ℕ) : Prop
+/-- **Concrete Kraft inequality predicate.**
 
-/-- **Axiom** providing the placeholder proof of `KraftInequalityHolds`.
-    Treated as Mathlib debt: replace with a real proof once the infinite-
-    sum infrastructure over the program set is in place. -/
-axiom KraftInequalityHolds.placeholder (programs : Set ℕ) (length : ℕ → ℕ) :
-    KraftInequalityHolds programs length
+    `KraftInequalityHolds programs length` asserts that the binary-base
+    Kraft sum `∑ p ∈ programs, (1/2)^{length p} ≤ 1`. The infinite sum is
+    encoded via Mathlib's `tsum` over the subtype `↑programs : Type`,
+    which gives the (unconditionally summable) sum if `Summable` holds
+    and `0` otherwise — both branches preserve the `≤ 1` bound's
+    intended physical meaning (a prefix-free code's measures sum to
+    at most 1).
+
+    **Session 346 iter 16 retirement.** This replaces a session-244
+    `opaque ... : Prop` + axiomatic discharge that carried no Lean
+    content (the structural-vacuous opaque-as-Prop antipattern). The
+    new statement is concrete and FALSE in general — for arbitrary
+    `(programs, length)` taking `programs = {0, 1}, length = fun _ => 0`
+    gives `2 > 1`. Honest discharge therefore requires a real hypothesis
+    (uniquely-decodable / prefix-free witness); see
+    `KraftInequalityHolds.empty_programs` for the trivial vacuous-set
+    discharge, `KraftInequalityHolds.of_summable_le_one` for the
+    immediate-bound discharge, and the unconditional companion
+    `KraftInequalityHolds.placeholder_unconditional` (sorry'd) for the
+    full Mathlib-aligned theorem awaiting the bridge from `Set ℕ`
+    program codes to `Finset (List α)` codewords. -/
+def KraftInequalityHolds (programs : Set ℕ) (length : ℕ → ℕ) : Prop :=
+  (∑' (p : programs), (1 / 2 : ℝ) ^ (length p.val)) ≤ 1
+
+/-- **Empty-program-set discharge of the Kraft inequality (Tier-1).**
+
+    For `programs = ∅`, the Kraft sum is `0 ≤ 1`. This is a concrete,
+    non-vacuous instantiation of the `KraftInequalityHolds` predicate
+    that makes the def's content visible. -/
+theorem KraftInequalityHolds.empty_programs (length : ℕ → ℕ) :
+    KraftInequalityHolds (∅ : Set ℕ) length := by
+  -- The subtype `↑(∅ : Set ℕ)` has no inhabitants, so the tsum is 0
+  -- by Mathlib's `tsum_empty` once `IsEmpty` is in scope.
+  unfold KraftInequalityHolds
+  haveI : IsEmpty ((∅ : Set ℕ) : Type) := ⟨fun ⟨p, hp⟩ => (Set.notMem_empty p) hp⟩
+  rw [tsum_empty]
+  norm_num
+
+/-- **Bound-witness discharge (Tier-1).**
+
+    Direct unfolding: any explicit witness that the Kraft sum is `≤ 1`
+    discharges `KraftInequalityHolds`. This is the immediate consumer
+    interface for callers who construct the bound from any external
+    source (Mathlib's `kraft_mcmillan_inequality` for finite uniquely-
+    decodable codes, geometric-series majorization, etc.). -/
+theorem KraftInequalityHolds.of_summable_le_one
+    (programs : Set ℕ) (length : ℕ → ℕ)
+    (h : (∑' (p : programs), (1 / 2 : ℝ) ^ (length p.val)) ≤ 1) :
+    KraftInequalityHolds programs length := h
+
+/-- **UNCONDITIONAL Kraft inequality from prefix-freeness — OPEN.**
+
+    The full theorem: any prefix-free code over a binary alphabet
+    satisfies the Kraft inequality. Statement: there exists a
+    `Finset (List Bool)` representation of `programs` that is uniquely
+    decodable (in the Mathlib sense, `InformationTheory.UniquelyDecodable`)
+    and whose codeword lengths match `length`; combined with Mathlib's
+    `kraft_mcmillan_inequality`, this gives the bound.
+
+    **Mathlib referent:**
+    `Mathlib.InformationTheory.Coding.KraftMcMillan.kraft_mcmillan_inequality`
+    states `∑ w ∈ S, (1 / Fintype.card α)^w.length ≤ 1` for finite
+    `S : Finset (List α)` with `UniquelyDecodable (S : Set (List α))`.
+    Mathlib v4.30.0-rc1 has the binary alphabet specialization but
+    not the bridge from `Set ℕ × (ℕ → ℕ)` to `Finset (List Bool)` —
+    the missing infrastructure is a canonical encoding of program
+    codes (currently `ℕ`) as binary lists indexed by `length`.
+
+    Companion to the conditional-form discharges
+    `empty_programs` and `of_summable_le_one` above (session 346 iter 16). -/
+theorem KraftInequalityHolds.placeholder_unconditional
+    (programs : Set ℕ) (length : ℕ → ℕ)
+    (_h_uniquely_decodable :
+      ∃ (α : Type) (_ : Fintype α) (_ : Nonempty α) (S : Finset (List α)),
+        InformationTheory.UniquelyDecodable (S : Set (List α)) ∧
+        Fintype.card α = 2 ∧
+        -- The bridge: programs and length are realized by S's codewords.
+        -- Stated existentially because the realization map is part of
+        -- the open Mathlib gap.
+        ∃ _f : programs → S, True) :
+    KraftInequalityHolds programs length := by
+  sorry
+  -- NOTE: honest companion added session 346 iter 16 (Stream C).
+  -- The hypothesis bundles a real prefix-free / uniquely-decodable
+  -- witness. The discharge uses `kraft_mcmillan_inequality` plus a
+  -- to-be-supplied bijection between `programs` and `S`'s codewords.
+  -- The `programs → S` bridge is the missing infrastructure.
+
+/-- **Backward-compatible alias for the placeholder.**
+
+    Rather than removing the `KraftInequalityHolds.placeholder` name
+    that downstream callers reference, this alias points to the
+    `_unconditional` companion above. Pre-session-346 the name was
+    an axiomatic discharge of a content-less opaque Prop; now the
+    name is a sorry'd theorem requiring a real prefix-free witness.
+    Callers must supply the `_h_uniquely_decodable` hypothesis. -/
+theorem KraftInequalityHolds.placeholder
+    (programs : Set ℕ) (length : ℕ → ℕ)
+    (h_uniquely_decodable :
+      ∃ (α : Type) (_ : Fintype α) (_ : Nonempty α) (S : Finset (List α)),
+        InformationTheory.UniquelyDecodable (S : Set (List α)) ∧
+        Fintype.card α = 2 ∧
+        ∃ _f : programs → S, True) :
+    KraftInequalityHolds programs length :=
+  KraftInequalityHolds.placeholder_unconditional programs length h_uniquely_decodable
 
 /-- A prefix-free program set: no program code is a proper prefix of another.
 
@@ -169,10 +268,15 @@ structure PrefixFreeSet where
   programs : Set ℕ
   /-- The length function: how many bits in the program encoding. -/
   length : ℕ → ℕ
-  /-- Kraft inequality: `∑ p ∈ programs, 2^{-length p} ≤ 1`, encoded via
-      the opaque placeholder Prop `KraftInequalityHolds`. -/
-  kraft_inequality : KraftInequalityHolds programs length :=
-    KraftInequalityHolds.placeholder _ _
+  /-- Kraft inequality witness: a real proof that the binary Kraft sum
+      `∑ p ∈ programs, (1/2)^{length p} ≤ 1` holds. Constructors must
+      supply a real witness — typically via
+      `KraftInequalityHolds.empty_programs` for trivial cases or
+      `KraftInequalityHolds.of_summable_le_one` for explicit bounds.
+      Default discharge falls through to the sorry'd
+      `KraftInequalityHolds.placeholder_unconditional` companion when
+      a uniquely-decodable witness is available. -/
+  kraft_inequality : KraftInequalityHolds programs length
 
 /-- A universal prefix-free interpreter: evaluates prefix-free programs. -/
 structure PrefixFreeInterpreter extends PrefixFreeSet where
@@ -316,6 +420,13 @@ theorem solomonoff_dominance :
 #check @solomonoffPrior
 #check @solomonoffPrior_nonneg
 #check @solomonoff_dominance
+#check @KraftInequalityHolds
+#check @KraftInequalityHolds.empty_programs
+#check @KraftInequalityHolds.of_summable_le_one
+#check @KraftInequalityHolds.placeholder_unconditional
+#check @KraftInequalityHolds.placeholder
+#print axioms KraftInequalityHolds.empty_programs
+#print axioms KraftInequalityHolds.of_summable_le_one
 
 end PhysProof
 

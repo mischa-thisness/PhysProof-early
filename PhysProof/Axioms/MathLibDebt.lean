@@ -324,11 +324,16 @@ def mathlibDebtItems : List String :=
       -- has 1d Gaussians; Hilbert-space-valued char fn awaits
       -- functional-analytic Mathlib expansion. Bogachev "Gaussian
       -- Measures" 1998 Ch I.
-    "KraftInequalityHolds.placeholder"
-      -- Kraft 1949 inequality for prefix-free codes: Σᵢ 2^(-lᵢ) ≤ 1.
-      -- Mathlib referent: Mathlib.Combinatorics has tree theory but
-      -- not the prefix-code-correspondence theorem. Cover-Thomas
-      -- "Elements of Information Theory" §5.2.
+    -- KraftInequalityHolds.placeholder retired session 346 iter 16:
+    --   the opaque + axiom pair was vacuously closeable (the antipattern
+    --   that iter 5 retired for TruncationEigenvalueUpperBoundHolds).
+    --   Replaced with a concrete `def` capturing the Kraft tsum bound,
+    --   plus Tier-1 honest theorems for empty-programs and
+    --   summable-le-one cases, plus a sorry'd `_unconditional` companion
+    --   keyed to Mathlib's `kraft_mcmillan_inequality` (which exists in
+    --   `Mathlib.InformationTheory.Coding.KraftMcMillan` but requires
+    --   `Finset (List α) + UniquelyDecodable`, while PhysProof has
+    --   `Set ℕ + (ℕ → ℕ)` — the bridge is the named retirement step).
     -- TruncationEigenvalueUpperBoundHolds.placeholder retired session 344:
     --   the opaque + axiom pair was vacuously closeable; replaced with a
     --   concrete `def` (trivial direction of Courant-Fischer) and a
