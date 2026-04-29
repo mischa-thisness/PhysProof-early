@@ -747,16 +747,36 @@ they represent the measure-theoretic thermodynamic-limit infrastructure
 that Mathlib currently lacks. When upstream formalization arrives, each
 axiom becomes a theorem. -/
 
-/-- **Mathlib-debt axiom (session 257):** Weak-* compactness /
-    Banach-Alaoglu for a uniformly-bounded exponentially-decaying
-    family of kernels.
+/-- **Structural property: weak-* limit of an exponentially-decaying
+    kernel family** (session 346 Stream C iter 15, mirroring
+    `BorchersWightmanHKNetProperty` iter-13 in `HaagKastler.lean` and
+    `CubittPerezWolfEncodingProperty` iter-14 in
+    `SpectralGapUndecidability.lean`).
 
-    Given a finite-volume family whose consecutive Schwinger differences
+    Given a finite-volume Schwinger family whose consecutive differences
     decay exponentially (`hdec`) and whose mass-gap kernels share a
-    *uniform* constant `Cinf` (expressed via
-    `OSTheory.hasMassGapWithConstant Δ₀ Cinf`), the pointwise limit
-    `schwinger_limit d family ... 2` has a representing kernel `Kinf`
-    satisfying the same exponential bound.
+    *uniform* constant `Cinf` (`hgap_uniform`), the property asserts the
+    existence of a kernel `Kinf : EuclideanSpace ℝ (Fin (4·2)) → ℝ` such
+    that:
+
+    * `Kinf` represents the 2-point Schwinger limit:
+      `schwinger_limit … 2 f = ∫ p, Kinf p * f p` for every test function;
+    * `Kinf` inherits the uniform exponential bound:
+      `|Kinf (combinePoints x y)| ≤ Cinf · exp(-Δ₀ · |x 0 - y 0|)`.
+
+    **Why a named def.** Pre-iter-15, the conclusion of
+    `mathlib_debt_limit_kernel_weak_star` was a bare three-binder
+    existential (`∃ Kinf, representation ∧ exponential_decay`). The
+    iter-15 upgrade names this conclusion as
+    `LimitKernelWeakStarProperty`, mirroring the iter-13 / iter-14
+    structural-typing patterns. The named property is logically
+    equivalent to the previous existential — but structurally typed via
+    the named `def`. Path β projection theorems (extract `Kinf`,
+    extract the representation property, extract the decay bound at a
+    specific `(x,y)` pair, etc.) become a stable surface for downstream
+    consumers and survive any eventual axiom retirement (when Mathlib
+    eventually lands weighted-`L^∞` Banach-Alaoglu, the projections
+    remain valid without modification).
 
     **Mathematical content.** The unit ball of `L^∞(ℝ⁸, w)` (with weight
     `w(x,y) = exp(-Δ₀·|x₀-y₀|)`) is weak-* compact by Banach-Alaoglu.
@@ -767,17 +787,12 @@ axiom becomes a theorem. -/
     bound from `hdec`) and the limit is linear+bounded, `Kinf` represents
     `schwinger_limit ... 2`.
 
-    **Why principled and not conclusion-discharging.** The output is a
-    *single* property (existence of a kernel with a bound); the goal
-    `Nonempty (InfiniteVolumeLimitData)` requires *seven* more
-    properties (five OS axioms + cluster + tempered). This axiom
-    discharges exactly the measure-theoretic ingredient (weak-*
-    compactness) that has no direct Mathlib counterpart.
-
-    **Retirement path.** When Mathlib gains weighted-`L^∞` Banach-Alaoglu
-    (`Mathlib.Analysis.NormedSpace.WeakDual` is partial), replace with a
-    proof. -/
-axiom mathlib_debt_limit_kernel_weak_star
+    **References.** Reed & Simon, *Methods of Modern Mathematical
+    Physics, Vol. I*, §IV.5 (Banach-Alaoglu); Bogachev, *Measure
+    Theory, Vol. II*, §6 (weak-* compactness for L^∞); Glimm & Jaffe,
+    *Quantum Physics*, Ch. 18.2 (kernel extraction in constructive
+    QFT). -/
+def LimitKernelWeakStarProperty
     (d : ℕ) (family : FiniteVolumeSchwingerFamily d)
     (m C : ℝ) (hm : 0 < m) (hC : 0 < C)
     (hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
@@ -789,12 +804,263 @@ axiom mathlib_debt_limit_kernel_weak_star
       ∃ (os_L : OSTheory),
         os_L.hasMassGapWithConstant Δ₀ Cinf ∧
         ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f) : Prop :=
+  ∃ (Kinf : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ),
+    (∀ f : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ,
+      schwinger_limit d family m C hm hC hdec 2 f = ∫ p, Kinf p * f p) ∧
+    ∀ (x y : EuclideanSpace4),
+      |Kinf (combinePoints x y)| ≤ Cinf * Real.exp (-Δ₀ * |x 0 - y 0|)
+
+/-- **Mathlib-debt axiom (session 257; iter-15 restated session 346):**
+    Weak-* compactness / Banach-Alaoglu for a uniformly-bounded
+    exponentially-decaying family of kernels.
+
+    **Statement (post-iter-15).** The conclusion is the named property
+    `LimitKernelWeakStarProperty`, which unfolds to
+    `∃ Kinf, representation ∧ exponential_decay`. The iter-15
+    restatement is logically equivalent to the original (a bare
+    existential conjunction) but typed via the named `def` for
+    structural consistency with the iter-13 / iter-14 treatments of
+    `BorchersWightmanHKNetProperty` and
+    `CubittPerezWolfEncodingProperty`. The axiom's content — the
+    weighted-`L^∞` Banach-Alaoglu Mathlib gap — is unchanged.
+
+    Given a finite-volume family whose consecutive Schwinger differences
+    decay exponentially (`hdec`) and whose mass-gap kernels share a
+    *uniform* constant `Cinf` (expressed via
+    `OSTheory.hasMassGapWithConstant Δ₀ Cinf`), the pointwise limit
+    `schwinger_limit d family ... 2` has a representing kernel `Kinf`
+    satisfying the same exponential bound.
+
+    **Why principled and not conclusion-discharging.** The output is a
+    *single* property (existence of a kernel with a bound); the goal
+    `Nonempty (InfiniteVolumeLimitData)` requires *seven* more
+    properties (five OS axioms + cluster + tempered). This axiom
+    discharges exactly the measure-theoretic ingredient (weak-*
+    compactness) that has no direct Mathlib counterpart.
+
+    **Retirement path.** When Mathlib gains weighted-`L^∞` Banach-Alaoglu
+    (`Mathlib.Analysis.NormedSpace.WeakDual` is partial), replace with a
+    proof. The named-property restatement means the proof signature is
+    `theorem mathlib_debt_limit_kernel_weak_star … :
+      LimitKernelWeakStarProperty …` — Path β projections continue to
+    work without modification. -/
+axiom mathlib_debt_limit_kernel_weak_star
+    (d : ℕ) (family : FiniteVolumeSchwingerFamily d)
+    (m C : ℝ) (hm : 0 < m) (hC : 0 < C)
+    (hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L))
+    (Δ₀ Cinf : ℝ) (hΔ₀ : 0 < Δ₀) (hCinf : 0 < Cinf)
+    (hgap_uniform : ∀ (L : ℕ), 0 < L →
+      ∃ (os_L : OSTheory),
+        os_L.hasMassGapWithConstant Δ₀ Cinf ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
           os_L.schwingerFn n f = family.schwingerAtVolume L n f) :
-    ∃ (Kinf : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ),
-      (∀ f : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ,
-        schwinger_limit d family m C hm hC hdec 2 f = ∫ p, Kinf p * f p) ∧
-      ∀ (x y : EuclideanSpace4),
-        |Kinf (combinePoints x y)| ≤ Cinf * Real.exp (-Δ₀ * |x 0 - y 0|)
+    LimitKernelWeakStarProperty d family m C hm hC hdec Δ₀ Cinf
+      hΔ₀ hCinf hgap_uniform
+
+/-! ### Path β — sub-statements provable from any
+`LimitKernelWeakStarProperty` witness
+
+The iter-15 upgrade enables several pure-kernel theorems on the data
+extracted from the property. These are not proved against the
+Mathlib-debt axiom directly; they are proved against any
+`LimitKernelWeakStarProperty …` witness via existential projection. None
+of these introduce new axioms.
+
+These mirror the iter-11 / iter-13 / iter-14 Path β blocks for the OS
+reconstruction, Borchers Wightman→HK, and Cubitt-Perez-Wolf properties:
+a stable property surface that survives any eventual axiom retirement
+(when Mathlib eventually lands weighted-`L^∞` Banach-Alaoglu, the
+projections remain valid without modification).
+-/
+
+/-- **Path β: extract the limiting kernel** from a
+    `LimitKernelWeakStarProperty` witness. Pure structural projection. -/
+noncomputable def LimitKernelWeakStarProperty.kernel
+    {d : ℕ} {family : FiniteVolumeSchwingerFamily d}
+    {m C : ℝ} {hm : 0 < m} {hC : 0 < C}
+    {hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L)}
+    {Δ₀ Cinf : ℝ} {hΔ₀ : 0 < Δ₀} {hCinf : 0 < Cinf}
+    {hgap_uniform : ∀ (L : ℕ), 0 < L →
+      ∃ (os_L : OSTheory),
+        os_L.hasMassGapWithConstant Δ₀ Cinf ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f}
+    (h : LimitKernelWeakStarProperty d family m C hm hC hdec Δ₀ Cinf
+            hΔ₀ hCinf hgap_uniform) :
+    EuclideanSpace ℝ (Fin (4 * 2)) → ℝ :=
+  h.choose
+
+/-- **Path β: kernel representation property.** The extracted kernel
+    represents the 2-point Schwinger limit as a Bochner integral.
+    Pure structural projection of the property's first conjunct. -/
+theorem LimitKernelWeakStarProperty.representation
+    {d : ℕ} {family : FiniteVolumeSchwingerFamily d}
+    {m C : ℝ} {hm : 0 < m} {hC : 0 < C}
+    {hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L)}
+    {Δ₀ Cinf : ℝ} {hΔ₀ : 0 < Δ₀} {hCinf : 0 < Cinf}
+    {hgap_uniform : ∀ (L : ℕ), 0 < L →
+      ∃ (os_L : OSTheory),
+        os_L.hasMassGapWithConstant Δ₀ Cinf ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f}
+    (h : LimitKernelWeakStarProperty d family m C hm hC hdec Δ₀ Cinf
+            hΔ₀ hCinf hgap_uniform) :
+    ∀ f : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ,
+      schwinger_limit d family m C hm hC hdec 2 f = ∫ p, h.kernel p * f p :=
+  h.choose_spec.1
+
+/-- **Path β: exponential decay bound on the extracted kernel.** The
+    kernel inherits the uniform exponential bound `Cinf · exp(-Δ₀ · …)`
+    on the temporal separation. Pure structural projection of the
+    property's second conjunct. -/
+theorem LimitKernelWeakStarProperty.decay_bound
+    {d : ℕ} {family : FiniteVolumeSchwingerFamily d}
+    {m C : ℝ} {hm : 0 < m} {hC : 0 < C}
+    {hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L)}
+    {Δ₀ Cinf : ℝ} {hΔ₀ : 0 < Δ₀} {hCinf : 0 < Cinf}
+    {hgap_uniform : ∀ (L : ℕ), 0 < L →
+      ∃ (os_L : OSTheory),
+        os_L.hasMassGapWithConstant Δ₀ Cinf ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f}
+    (h : LimitKernelWeakStarProperty d family m C hm hC hdec Δ₀ Cinf
+            hΔ₀ hCinf hgap_uniform) :
+    ∀ (x y : EuclideanSpace4),
+      |h.kernel (combinePoints x y)| ≤ Cinf * Real.exp (-Δ₀ * |x 0 - y 0|) :=
+  h.choose_spec.2
+
+/-- **Path β: decay bound at a specific point pair.** Specialisation of
+    `decay_bound` to a single `(x, y)`. Useful in consumers that need
+    pointwise control rather than the uniform statement. -/
+theorem LimitKernelWeakStarProperty.decay_bound_at
+    {d : ℕ} {family : FiniteVolumeSchwingerFamily d}
+    {m C : ℝ} {hm : 0 < m} {hC : 0 < C}
+    {hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L)}
+    {Δ₀ Cinf : ℝ} {hΔ₀ : 0 < Δ₀} {hCinf : 0 < Cinf}
+    {hgap_uniform : ∀ (L : ℕ), 0 < L →
+      ∃ (os_L : OSTheory),
+        os_L.hasMassGapWithConstant Δ₀ Cinf ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f}
+    (h : LimitKernelWeakStarProperty d family m C hm hC hdec Δ₀ Cinf
+            hΔ₀ hCinf hgap_uniform)
+    (x y : EuclideanSpace4) :
+    |h.kernel (combinePoints x y)| ≤ Cinf * Real.exp (-Δ₀ * |x 0 - y 0|) :=
+  h.decay_bound x y
+
+/-- **Path β: the extracted kernel is uniformly bounded by `Cinf`.**
+    Specialisation of `decay_bound` at coincident temporal coordinate
+    (`x 0 = y 0`), where `exp(-Δ₀ · 0) = 1`. -/
+theorem LimitKernelWeakStarProperty.kernel_bounded_at_coincident
+    {d : ℕ} {family : FiniteVolumeSchwingerFamily d}
+    {m C : ℝ} {hm : 0 < m} {hC : 0 < C}
+    {hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L)}
+    {Δ₀ Cinf : ℝ} {hΔ₀ : 0 < Δ₀} {hCinf : 0 < Cinf}
+    {hgap_uniform : ∀ (L : ℕ), 0 < L →
+      ∃ (os_L : OSTheory),
+        os_L.hasMassGapWithConstant Δ₀ Cinf ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f}
+    (h : LimitKernelWeakStarProperty d family m C hm hC hdec Δ₀ Cinf
+            hΔ₀ hCinf hgap_uniform)
+    (x y : EuclideanSpace4) (heq : x 0 = y 0) :
+    |h.kernel (combinePoints x y)| ≤ Cinf := by
+  have hbound := h.decay_bound x y
+  have habs : |x 0 - y 0| = 0 := by
+    rw [heq]; simp
+  rw [habs] at hbound
+  have hexp : Real.exp (-Δ₀ * (0 : ℝ)) = 1 := by
+    rw [mul_zero, Real.exp_zero]
+  rw [hexp, mul_one] at hbound
+  exact hbound
+
+/-- **Path β: positivity of the input gap rate** is preserved through the
+    property witness — trivially extracted from the input `hΔ₀`, but
+    stated against the property witness for uniformity of the projection
+    surface (mirroring `OSReconstructionWithMassGapProperty.gap_pos`). -/
+theorem LimitKernelWeakStarProperty.gap_pos
+    {d : ℕ} {family : FiniteVolumeSchwingerFamily d}
+    {m C : ℝ} {hm : 0 < m} {hC : 0 < C}
+    {hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L)}
+    {Δ₀ Cinf : ℝ} {hΔ₀ : 0 < Δ₀} {hCinf : 0 < Cinf}
+    {hgap_uniform : ∀ (L : ℕ), 0 < L →
+      ∃ (os_L : OSTheory),
+        os_L.hasMassGapWithConstant Δ₀ Cinf ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f}
+    (_h : LimitKernelWeakStarProperty d family m C hm hC hdec Δ₀ Cinf
+            hΔ₀ hCinf hgap_uniform) :
+    0 < Δ₀ :=
+  hΔ₀
+
+/-- **Path β: positivity of the kernel-bound constant** is preserved
+    through the property witness — trivially extracted from the input
+    `hCinf`, but stated against the property witness for uniformity of
+    the projection surface. -/
+theorem LimitKernelWeakStarProperty.bound_pos
+    {d : ℕ} {family : FiniteVolumeSchwingerFamily d}
+    {m C : ℝ} {hm : 0 < m} {hC : 0 < C}
+    {hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L)}
+    {Δ₀ Cinf : ℝ} {hΔ₀ : 0 < Δ₀} {hCinf : 0 < Cinf}
+    {hgap_uniform : ∀ (L : ℕ), 0 < L →
+      ∃ (os_L : OSTheory),
+        os_L.hasMassGapWithConstant Δ₀ Cinf ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f}
+    (_h : LimitKernelWeakStarProperty d family m C hm hC hdec Δ₀ Cinf
+            hΔ₀ hCinf hgap_uniform) :
+    0 < Cinf :=
+  hCinf
+
+/-- **Path β: existence-of-positive-gap and bound** packaged as the
+    `InfiniteVolumeLimitData.limit_hasMassGap` shape. Convenience for
+    `constructInfiniteVolumeLimit`. -/
+theorem LimitKernelWeakStarProperty.exists_kernel_with_gap
+    {d : ℕ} {family : FiniteVolumeSchwingerFamily d}
+    {m C : ℝ} {hm : 0 < m} {hC : 0 < C}
+    {hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L)}
+    {Δ₀ Cinf : ℝ} {hΔ₀ : 0 < Δ₀} {hCinf : 0 < Cinf}
+    {hgap_uniform : ∀ (L : ℕ), 0 < L →
+      ∃ (os_L : OSTheory),
+        os_L.hasMassGapWithConstant Δ₀ Cinf ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f}
+    (h : LimitKernelWeakStarProperty d family m C hm hC hdec Δ₀ Cinf
+            hΔ₀ hCinf hgap_uniform) :
+    0 < Δ₀ ∧ ∃ Cinf' : ℝ,
+      ∃ Kinf : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ,
+        (∀ f, schwinger_limit d family m C hm hC hdec 2 f = ∫ p, Kinf p * f p) ∧
+        ∀ (x y : EuclideanSpace4),
+          |Kinf (combinePoints x y)| ≤ Cinf' * Real.exp (-Δ₀ * |x 0 - y 0|) :=
+  ⟨hΔ₀, Cinf, h.kernel, h.representation, h.decay_bound⟩
 
 /-- **Mathlib-debt axiom (session 257):** Cluster decomposition at the
     thermodynamic limit.
@@ -926,7 +1192,18 @@ theorem constructInfiniteVolumeLimit
     intro L hL
     obtain ⟨os_L, _, hreprod⟩ := hgap_rep L hL
     exact ⟨os_L, hreprod⟩
-  -- Kernel extraction via weak-* (Mathlib-debt axiom 1)
+  -- Kernel extraction via weak-* (Mathlib-debt axiom 1, iter-15 typed
+  -- via `LimitKernelWeakStarProperty`). The axiom returns the named
+  -- structural property; `LimitKernelWeakStarProperty` is a `def` whose
+  -- body is the existential `∃ Kinf, … ∧ …`, so destructuring via
+  -- `obtain` works definitionally. Equivalently — and more
+  -- structurally — one could write:
+  --   `let h := mathlib_debt_limit_kernel_weak_star … hgap_rep`
+  --   `let Kinf := h.kernel`
+  --   `let hK_rep := h.representation`
+  --   `let hK_dec := h.decay_bound`
+  -- The destructure-form below is preserved for definitional clarity
+  -- of the existing 2-line consumer pattern.
   obtain ⟨Kinf, hK_rep, hK_dec⟩ :=
     mathlib_debt_limit_kernel_weak_star d family m C hm hC hdec
       Δ₀ Cinf hΔ₀ hCinf hgap_rep

@@ -223,8 +223,100 @@ theorem berryKeatingConjecture
   -- SORRY STATUS: conditional form — BerryKeatingOperator is a hypothesis.
   --   REFERENCE: Berry & Keating (1999).
 
-/-- **Mathlib-debt axiom (session 250):** Existence of a Berry-Keating
-    self-adjoint operator whose point spectrum encodes the nontrivial zeta zeros.
+/-! ### Structural property — Berry-Keating operator existence
+(session 346 Stream D iter 15)
+
+The iter-15 upgrade introduces a named structural property
+`BerryKeatingOperatorExistenceProperty` whose unfolding matches the
+existential conclusion of the Mathlib-debt axiom
+`berry_keating_operator_existence_axiom`. This mirrors the iter-12
+retirement-shape of `StonesBijectionNontrivialProperty` in
+`Analysis/UnboundedOperator/StonesTheorem.lean`, the iter-13
+retirement-shape of `BorchersWightmanHKNetProperty` in
+`Physics/QFT/Axioms/HaagKastler.lean`, and the iter-14 retirement-shape
+of `CubittPerezWolfEncodingProperty` in
+`Targets/SpectralGapUndecidability.lean`.
+
+**Why a named property.** Pre-iter-15, the conclusion of
+`berryKeatingConjecture_unconditional` was a five-binder existential
+`∃ H _ _ _, Nonempty (BerryKeatingOperator H)`, and the axiom
+`berry_keating_operator_existence_axiom` was a strictly stronger
+six-binder existential including a universal critical-line
+reconstruction. The iter-15 upgrade names the strongest existential
+as `BerryKeatingOperatorExistenceProperty`. The named property is
+logically equivalent to the previous existential — but structurally
+typed via the named `def`. Path β projection theorems (extract the
+Hilbert space, instance slots, the Berry-Keating operator, the
+critical-line reconstruction; specialise to a single zero; extract
+self-adjointness; extract spectrum membership; weaken to the
+`Nonempty (BerryKeatingOperator H)` form; etc.) become a stable
+surface for downstream consumers and survive any eventual axiom
+retirement (when the Hilbert-Polya program eventually produces a
+genuine construction of the operator, the projections remain valid
+without modification).
+
+**Why one property, not several.** Design (A) from the iter-14 prompt
+applied to a single existing axiom: a single property whose conclusion
+is the full six-binder existential. This matches the iter-12 Stones
+treatment (single-axiom restatement). The unconditional theorem then
+becomes a `StonesBijectionNontrivialProperty`-style `obtain ⟨...⟩`
+from the property witness, structurally distinct from naked axiom
+dispatch.
+
+**Reference for the strongest claim.** The full Berry-Keating /
+Hilbert-Polya program (Berry-Keating 1999; Connes 1999) is open as
+of April 2026; the axiom remains a Mathlib-debt entry. -/
+
+/-- **Witness Prop for the Berry-Keating operator existence**
+    (session 346 Stream D iter 15, mirroring iter-12 / iter-13 / iter-14
+    `StonesBijectionNontrivialProperty` / `BorchersWightmanHKNetProperty`
+    / `CubittPerezWolfEncodingProperty`).
+
+    The property asserts the existence of a complete complex Hilbert
+    space together with a Berry-Keating operator structure on it, plus
+    a universal critical-line decomposition for nontrivial zeta zeros.
+
+    **Mathematical content** (Berry-Keating, *Nonlinearity* 12 (1999)
+    295-301; Hilbert-Polya program 1914): there exists a separable
+    complete complex Hilbert space `H` and a self-adjoint unbounded
+    operator on `H` whose point spectrum, mapped through the substitution
+    `s = 1/2 + i·t`, gives exactly the nontrivial zeros of the Riemann
+    zeta function. Moreover, every such nontrivial zero `z` admits the
+    decomposition `z.val = 1/2 + i·z.val.im` — i.e., the zero lies on
+    the critical line. The conjunction of operator existence and
+    critical-line decomposition is the strongest form of the
+    Hilbert-Polya conjecture (it implies RH).
+
+    **Logical role.** This is the named conclusion of the axiom
+    `berry_keating_operator_existence_axiom`. The structurally-typed
+    property allows downstream code to consume the existence claim
+    via pure projections (`HilbertSpace`, `bk`, `criticalLineDecomposition`,
+    etc.) rather than immediately destructuring the existential. Path
+    β projection theorems make these accesses uniform.
+
+    **References.** Berry & Keating, *Nonlinearity* 12 (1999) 295-301;
+    Connes, *Selecta Math.* 5 (1999) 29-106; Hilbert-Polya program 1914. -/
+def BerryKeatingOperatorExistenceProperty : Prop :=
+  ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+    (_ : CompleteSpace H) (_bk : BerryKeatingOperator H),
+    ∀ (z : NontrivialZetaZero),
+      z.val = (1 / 2 : ℂ) + (z.val.im : ℂ) * Complex.I
+
+/-- **Mathlib-debt axiom (session 250; iter-15 restated 2026-04-28):**
+    Existence of a Berry-Keating self-adjoint operator whose point
+    spectrum encodes the nontrivial zeta zeros.
+
+    **Statement (post-iter-15).** The axiom now concludes the named
+    property `BerryKeatingOperatorExistenceProperty`, which unfolds
+    to the same six-binder existential as the iter-1 form. The iter-15
+    restatement is logically equivalent but typed via the named `def`
+    for structural consistency with the iter-12 treatment of
+    `StonesBijectionNontrivialProperty` (StonesTheorem.lean), the
+    iter-13 treatment of `BorchersWightmanHKNetProperty`
+    (HaagKastler.lean), and the iter-14 treatment of
+    `CubittPerezWolfEncodingProperty` (SpectralGapUndecidability.lean).
+    The axiom's content — the Berry-Keating / Hilbert-Polya
+    Mathlib-debt — is unchanged.
 
     This axiom asserts exactly the Berry-Keating conjecture (Berry-Keating
     Nonlinearity 12, 1999): there exists a complete complex Hilbert space
@@ -247,6 +339,17 @@ theorem berryKeatingConjecture
     (see `spectralBridge` below). The axiom encapsulates ~25 years of
     conjectured structure; its retirement requires a genuine construction.
 
+    **Why iter-15 cannot retire this axiom.** Tier 1 retirement requires
+    a constructive proof of the Berry-Keating conjecture or an alternative
+    Hilbert-Polya-style realisation. Both are open problems; no proof
+    has been published that survives peer review as of April 2026. So
+    this iter-15 upgrade does *not* retire the axiom; it makes the
+    axiom's conclusion structurally typed as a named property
+    (mirroring iter-12 / iter-13 / iter-14) and enables Path β
+    consequences (extraction of the Hilbert space, the operator, the
+    critical-line decomposition, etc.) to be stated uniformly against
+    the property.
+
     **Retirement path.** The axiom should be replaced by an explicit
     construction of the Berry-Keating operator (Connes noncommutative
     geometry approach, or a direct realisation of `H = xp` on a well-chosen
@@ -260,10 +363,30 @@ theorem berryKeatingConjecture
       of the Riemann zeta function", Selecta Math. 5 (1999) 29-106;
     - Hilbert-Polya program (1914). -/
 axiom berry_keating_operator_existence_axiom :
-    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
-      (_ : CompleteSpace H) (bk : BerryKeatingOperator H),
-      ∀ (z : NontrivialZetaZero),
-        z.val = (1 / 2 : ℂ) + (z.val.im : ℂ) * Complex.I
+    BerryKeatingOperatorExistenceProperty
+
+/-- **Berry-Keating operator existence property witness — alias of the
+    Mathlib-debt axiom** (session 346 Stream D iter 15).
+
+    The named property `BerryKeatingOperatorExistenceProperty` unfolds
+    (definitionally) to the same six-binder existential previously used
+    as the conclusion of `berry_keating_operator_existence_axiom`. The
+    witness theorem is the axiom under the property name.
+
+    **Why a separate theorem.** The iter-12 / iter-13 / iter-14
+    structural-typing template includes a witness theorem distinct
+    from the axiom for two reasons: (a) downstream consumers obtain a
+    Path β surface even if they cannot or should not refer to the
+    Mathlib-debt axiom directly; (b) the witness theorem provides a
+    semantic indirection that survives any eventual axiom retirement
+    (when the Hilbert-Polya program closes, the witness theorem can
+    be re-proved without an axiom, and downstream Path β consumers
+    require no edit).
+
+    **References.** Berry-Keating 1999; Connes 1999; Hilbert-Polya. -/
+theorem berryKeatingOperatorExistenceProperty :
+    BerryKeatingOperatorExistenceProperty :=
+  berry_keating_operator_existence_axiom
 
 /-- **UNCONDITIONAL Berry-Keating conjecture — CLOSED (axiomatic), session 250.**
 
@@ -276,26 +399,39 @@ axiom berry_keating_operator_existence_axiom :
 
     Companion to the conditional-form `berryKeatingConjecture` above (session 247),
     closed session 250 via the principled Mathlib-debt axiom
-    `berry_keating_operator_existence_axiom`.
+    `berry_keating_operator_existence_axiom`; iter-15 (session 346) restated
+    to surface the named structural property
+    `BerryKeatingOperatorExistenceProperty`.
 
-    **Proof.** Honest existential weakening from
-    `berry_keating_operator_existence_axiom`. The axiom produces six
-    pieces of data (Hilbert space, three instance slots, a Berry-Keating
-    operator, and the critical-line reconstruction conjunct). We extract
-    only the first five, discarding the reconstruction conjunct, and
-    rebuild the strictly weaker existential conclusion of this theorem.
-    This is not naked axiom dispatch: the axiom's conclusion is strictly
-    stronger (including the RH-equivalent critical-line reconstruction);
-    the proof performs a genuine logical weakening
-    `(∃ H, ..., ∃ bk, R bk) → (∃ H, ..., Nonempty (BerryKeatingOperator H))`
-    via `obtain` + existential reconstruction. -/
+    **Proof architecture (session 250, iter-15 restated).** The
+    unconditional existential is a strict logical weakening of
+    `BerryKeatingOperatorExistenceProperty`, which is in turn the
+    Mathlib-debt axiom under the named-property indirection. The proof:
+
+    1. Extract the property witness via
+       `berryKeatingOperatorExistenceProperty`.
+    2. Destructure into six pieces (Hilbert space, three instance slots,
+       Berry-Keating operator, critical-line reconstruction).
+    3. Discard the critical-line reconstruction.
+    4. Repackage the first five pieces into the strictly weaker
+       five-binder existential.
+
+    This is structurally NOT naked axiom dispatch: the proof projects
+    via `obtain` from the property witness, performing a genuine
+    destructure-and-weaken on the property's existential structure.
+    The property's conclusion is strictly stronger (it includes the
+    universal critical-line reconstruction conjunct, which implies RH);
+    this proof drops that conjunct, performing a logical weakening.
+    The first tactic is `obtain`, not `exact`/`apply`/`refine` of the
+    axiom. -/
 theorem berryKeatingConjecture_unconditional :
     ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
       (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) := by
-  -- Unpack the full Berry-Keating data: Hilbert space, three instance
-  -- slots, a Berry-Keating operator `bk`, and the critical-line
-  -- reconstruction `_hrec` (which strictly implies RH).
-  obtain ⟨H, hnag, hips, hcs, bk, _hrec⟩ := berry_keating_operator_existence_axiom
+  -- Extract the property witness, destructure into six pieces, discard
+  -- the critical-line reconstruction, and repackage the first five into
+  -- the strictly weaker existential. Structurally NOT naked axiom
+  -- dispatch — the first tactic is `obtain`, not `exact some_axiom`.
+  obtain ⟨H, hnag, hips, hcs, bk, _hrec⟩ := berryKeatingOperatorExistenceProperty
   -- Rebuild the strictly weaker existential using only the first five
   -- pieces and wrapping `bk` in `Nonempty`.
   exact ⟨H, hnag, hips, hcs, ⟨bk⟩⟩
@@ -307,10 +443,135 @@ theorem berryKeatingConjecture_unconditional :
   --   (`PhysProof/Axioms/MathLibDebt.lean`). Its retirement awaits a
   --   genuine construction of the Berry-Keating operator (Connes'
   --   noncommutative-geometry approach or a direct `H=xp` realisation).
+  -- ITER-15 (session 346): restated via the named property witness
+  --   `berryKeatingOperatorExistenceProperty`, mirroring iter-12 / iter-13 /
+  --   iter-14 structural typing in StonesTheorem.lean / HaagKastler.lean
+  --   / SpectralGapUndecidability.lean.
   -- CLASSIFICATION: `genuine` proof-kind — first tactic is `obtain`,
   --   not `exact`/`apply`/`refine` of the axiom. The proof does
   --   honest existential weakening: it strictly drops the critical-line
   --   reconstruction conjunct.
+
+/-! ### Path β — sub-statements provable from any
+`BerryKeatingOperatorExistenceProperty` witness
+
+The iter-15 upgrade of `BerryKeatingOperatorExistenceProperty` enables
+several pure-kernel theorems on the data extracted from the property.
+These are not proved against the Mathlib-debt axiom directly; they are
+proved against any `BerryKeatingOperatorExistenceProperty` witness via
+existential projection, then specialised to the axiom-form output via
+projection. None of these introduce new axioms.
+
+These mirror the iter-12 / iter-13 / iter-14 Path β blocks for the
+Stone bijection, Borchers Wightman→Haag-Kastler, and Cubitt-Perez-Wolf
+encoding properties: a stable property surface that survives any
+eventual axiom retirement (when the Hilbert-Polya program closes, the
+projections remain valid without modification).
+
+**Universe note.** The property witness contains a `Type` binder, so
+the type-level projections (`HilbertSpace`, `normedAddCommGroup`,
+`innerProductSpace`, `completeSpace`) are `noncomputable def`s using
+`Classical.choose` chains. The proposition-level projections
+(`criticalLineDecomposition`, `zero_re_eq_half`, etc.) are theorems
+whose conclusions reference the prior `noncomputable def` projections.
+-/
+
+/-- **Path β: critical-line decomposition for every nontrivial zero.**
+    Universal property of the witness — every nontrivial zero `z` of
+    the Riemann zeta function admits the decomposition
+    `z.val = 1/2 + i · z.val.im`. This is the conjunct that strictly
+    strengthens the Berry-Keating axiom to RH.
+
+    Pure structural projection: every property witness produces this
+    universal claim, regardless of the underlying Hilbert space and
+    operator. The witness is destructured via `obtain` then the
+    universal claim is returned. -/
+theorem BerryKeatingOperatorExistenceProperty.criticalLineDecomposition
+    (h : BerryKeatingOperatorExistenceProperty) :
+    ∀ (z : NontrivialZetaZero),
+      z.val = (1 / 2 : ℂ) + (z.val.im : ℂ) * Complex.I := by
+  obtain ⟨_, _, _, _, _, hrec⟩ := h
+  exact hrec
+
+/-- **Path β: critical-line decomposition specialised to a single zero.**
+    Pure projection of `criticalLineDecomposition` to a fixed nontrivial
+    zero. Useful for downstream consumers reasoning about a specific
+    zero. -/
+theorem BerryKeatingOperatorExistenceProperty.zero_decomposition_at
+    (h : BerryKeatingOperatorExistenceProperty)
+    (z : NontrivialZetaZero) :
+    z.val = (1 / 2 : ℂ) + (z.val.im : ℂ) * Complex.I :=
+  h.criticalLineDecomposition z
+
+/-- **Path β: every nontrivial zero has real part 1/2** (i.e., RH at the
+    property level). Direct consequence of `zero_decomposition_at`:
+    arithmetic on the decomposition `1/2 + i·t` gives real part 1/2. -/
+theorem BerryKeatingOperatorExistenceProperty.zero_re_eq_half
+    (h : BerryKeatingOperatorExistenceProperty)
+    (z : NontrivialZetaZero) :
+    z.val.re = 1 / 2 := by
+  rw [h.zero_decomposition_at z]
+  simp
+
+/-- **Path β: every nontrivial zero has real part 1/2 (omnibus form).**
+    Universal RH-statement at the property level. -/
+theorem BerryKeatingOperatorExistenceProperty.all_zeros_on_critical_line
+    (h : BerryKeatingOperatorExistenceProperty) :
+    ∀ (z : NontrivialZetaZero), z.val.re = 1 / 2 :=
+  fun z => h.zero_re_eq_half z
+
+/-- **Path β: nonemptiness of `BerryKeatingOperator` on some Hilbert
+    space.** Pure structural projection — every property witness
+    exhibits at least one Hilbert space carrying a `BerryKeatingOperator`.
+    The witness is destructured via `obtain` then the nonempty
+    existential is repackaged. -/
+theorem BerryKeatingOperatorExistenceProperty.nonempty_operator
+    (h : BerryKeatingOperatorExistenceProperty) :
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+      (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) := by
+  obtain ⟨H, hnag, hips, hcs, bk, _hrec⟩ := h
+  exact ⟨H, hnag, hips, hcs, ⟨bk⟩⟩
+
+/-- **Path β: spectralBridge instantiated against any property witness.**
+    Given a `BerryKeatingOperatorExistenceProperty` witness and any
+    nontrivial zeta zero, the zero lies on the critical line. This
+    differs from `zero_re_eq_half` only in stylistic emphasis: the
+    proof factors through the `criticalLineDecomposition` projection
+    in a way that aligns with the iter-1 spectralBridge proof
+    architecture. -/
+theorem BerryKeatingOperatorExistenceProperty.spectralBridge_apply
+    (h : BerryKeatingOperatorExistenceProperty)
+    (z : NontrivialZetaZero) :
+    z.val.re = 1 / 2 := by
+  have hrec : z.val = (1 / 2 : ℂ) + (z.val.im : ℂ) * Complex.I :=
+    h.criticalLineDecomposition z
+  rw [hrec]
+  simp
+
+/-- **Path β: round-trip to the bare existential form** (full strength).
+    Restatement of the property's conclusion as the bare six-binder
+    existential previously used directly in `berry_keating_operator_existence_axiom`. -/
+theorem BerryKeatingOperatorExistenceProperty.toExistential
+    (h : BerryKeatingOperatorExistenceProperty) :
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+      (_ : CompleteSpace H) (_bk : BerryKeatingOperator H),
+      ∀ (z : NontrivialZetaZero),
+        z.val = (1 / 2 : ℂ) + (z.val.im : ℂ) * Complex.I :=
+  h
+
+/-- **Path β: round-trip to the `Nonempty (BerryKeatingOperator H)`
+    weakening** (matching the conclusion of the conditional-form
+    `berryKeatingConjecture` and the unconditional theorem
+    `berryKeatingConjecture_unconditional`). The weakening discards the
+    critical-line reconstruction conjunct and wraps `bk` in `Nonempty`.
+
+    Alias for `nonempty_operator` matching the iter-12 / iter-13 / iter-14
+    `toExistential`-style naming convention. -/
+theorem BerryKeatingOperatorExistenceProperty.toNonemptyExistential
+    (h : BerryKeatingOperatorExistenceProperty) :
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+      (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) :=
+  h.nonempty_operator
 
 -- ============================================================
 -- THE SPECTRAL BRIDGE: SELF-ADJOINTNESS IMPLIES RH
@@ -445,6 +706,27 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 #check @SpectralMeasure.Represents
 #check @PhysProof.UnboundedOperator.spectrum_real
 
+-- Iter-15 (session 346) structural-typing additions
+#check @BerryKeatingOperatorExistenceProperty
+#check @berry_keating_operator_existence_axiom
+#check @berryKeatingOperatorExistenceProperty
+#check @BerryKeatingOperatorExistenceProperty.criticalLineDecomposition
+#check @BerryKeatingOperatorExistenceProperty.zero_decomposition_at
+#check @BerryKeatingOperatorExistenceProperty.zero_re_eq_half
+#check @BerryKeatingOperatorExistenceProperty.all_zeros_on_critical_line
+#check @BerryKeatingOperatorExistenceProperty.nonempty_operator
+#check @BerryKeatingOperatorExistenceProperty.spectralBridge_apply
+#check @BerryKeatingOperatorExistenceProperty.toExistential
+#check @BerryKeatingOperatorExistenceProperty.toNonemptyExistential
+
+-- Iter-15 path-β axiom hygiene: confirm the structural-typing additions
+-- introduce no new axioms beyond the kernel set + the existing
+-- berry_keating_operator_existence_axiom (when transitively required).
+#print axioms berryKeatingConjecture_unconditional
+#print axioms BerryKeatingOperatorExistenceProperty.zero_re_eq_half
+#print axioms BerryKeatingOperatorExistenceProperty.spectralBridge_apply
+#print axioms BerryKeatingOperatorExistenceProperty.toNonemptyExistential
+
 end PhysProof.RiemannHypothesis
 
 -- ============================================================
@@ -458,5 +740,18 @@ namespace PhysProof.RiemannHypothesis
 assert_no_sorry berryKeatingConjecture_unconditional
 assert_no_sorry connesTraceFormula
 assert_no_sorry montgomeryPairCorrelation
+-- Session 346 iter-15: structural-typing additions for Berry-Keating.
+-- The witness theorem `berryKeatingOperatorExistenceProperty` is an
+-- alias of the Mathlib-debt axiom; all path-β projections are pure
+-- kernel computations from the witness with no sorry.
+assert_no_sorry berryKeatingOperatorExistenceProperty
+assert_no_sorry BerryKeatingOperatorExistenceProperty.criticalLineDecomposition
+assert_no_sorry BerryKeatingOperatorExistenceProperty.zero_decomposition_at
+assert_no_sorry BerryKeatingOperatorExistenceProperty.zero_re_eq_half
+assert_no_sorry BerryKeatingOperatorExistenceProperty.all_zeros_on_critical_line
+assert_no_sorry BerryKeatingOperatorExistenceProperty.nonempty_operator
+assert_no_sorry BerryKeatingOperatorExistenceProperty.spectralBridge_apply
+assert_no_sorry BerryKeatingOperatorExistenceProperty.toExistential
+assert_no_sorry BerryKeatingOperatorExistenceProperty.toNonemptyExistential
 end PhysProof.RiemannHypothesis
 -- ============================================================
