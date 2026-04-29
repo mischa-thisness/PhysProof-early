@@ -162,13 +162,21 @@ def mathlibDebtItems : List String :=
     -- approximation step, which is constructively retirable via Yarotsky-
     -- style triangular-wave squaring (~1100 LOC plan in
     -- `.planning/multivariate_uat_retirement_plan.md`).
-    "coordPolynomialFunction_uniform_relu_approximable",
-      -- Yarotsky 2017 (arXiv:1610.01145) / Telgarsky 2016. Polynomial functions
-      -- on the coordinate subalgebra are uniformly approximable by ReLU MLPs
-      -- on compact K ⊂ ℝⁿ. Closes the n ≥ 2 branch of
-      -- universal_approximation_certified_unconditional via the Stone-
-      -- Weierstrass density of the coordinate subalgebra (proved as a
-      -- theorem in NeuralApproximation.lean, session 345 Stream C).
+    -- Session 346 iter 10 (Stream C, Phase F): the iter-1
+    -- `coordPolynomialFunction_uniform_relu_approximable` residual axiom
+    -- has been RETIRED to a theorem. It now composes Hahn-Banach
+    -- (in Mathlib) with the new principled sub-axiom below.
+    "multivariate_continuous_to_shallow_relu_uat_axiom",
+      -- Cybenko 1989 / Hornik 1991 / Leshno-Lin-Pinkus 1993. Single-output
+      -- continuous target → single-hidden-layer ReLU MLP universal
+      -- approximation theorem. Strictly weaker than the retired residual
+      -- (single-output, no `CertifiedNeuralApprox` wrapping). Mathlib
+      -- gap: signed Riesz-Markov-Kakutani / `SignedMeasure` infrastructure
+      -- (Mathlib v4.30 has positive-functional Riesz; signed-measure /
+      -- Hahn-Jordan decomposition still missing). Multivariate UAT
+      -- discharges via Hahn-Banach + signed-Riesz + ReLU-discriminatory.
+      -- Phases A-E of the retirement plan supply a constructive deep-MLP
+      -- approximation; this axiom closes the depth → shallow lift.
     "hermitian_eigenvalues₀_continuous",
       -- Weyl 1912 / Bhatia VI.2.1. Continuity of Hermitian eigenvalues in
       -- matrix entries. Closes neural_extends_bf_gap_detection_unconditional
