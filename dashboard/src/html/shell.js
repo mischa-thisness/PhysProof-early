@@ -15281,13 +15281,14 @@ window.addEventListener('resize', function() {
     transition: background 0.2s, color 0.2s;
   }
   .hyp-panel-toggle:hover { background: var(--amber); color: #000; }
-  .hyp-panel-toggle.open { right: 320px; }
+  .hyp-panel-toggle.open { right: 360px; }
   .hyp-panel {
-    position: fixed; top: 0; right: -320px; z-index: 9998;
-    width: 320px; height: 100vh;
+    position: fixed; top: 0; right: -360px; z-index: 9998;
+    width: 360px; height: 100vh;
     background: var(--bg1); border-left: 1px solid var(--border);
     transition: right 0.25s ease;
     overflow: hidden;
+    display: flex; flex-direction: column;
   }
   .hyp-panel.open { right: 0; }
   .hyp-panel-header {
@@ -15295,65 +15296,220 @@ window.addEventListener('resize', function() {
     padding: 10px 14px; border-bottom: 1px solid var(--border);
     font-size: 11px; color: var(--text2); text-transform: uppercase;
     letter-spacing: 0.06em;
+    flex: 0 0 auto;
   }
   .hyp-panel-header a {
     color: var(--amber); text-decoration: none; font-size: 10px;
+    text-transform: none; letter-spacing: 0;
   }
   .hyp-panel-header a:hover { text-decoration: underline; }
-  #hypothesis-container {
-    height: calc(100vh - 38px); overflow: hidden;
+  .hyp-panel-meta {
+    padding: 6px 14px; border-bottom: 1px solid var(--border);
+    font-size: 10px; color: var(--text2);
+    display: flex; gap: 10px; align-items: center;
+    flex: 0 0 auto;
   }
-  #hypothesis-container > iframe,
-  #hypothesis-container > div {
-    width: 125% !important; height: 125% !important;
-    border: none !important;
-    filter: invert(0.92) hue-rotate(180deg);
-    transform: scale(0.8);
-    transform-origin: top left;
+  .hyp-panel-meta input {
+    flex: 1; background: var(--bg2); border: 1px solid var(--border);
+    color: var(--text1); padding: 4px 8px; font-size: 11px;
+    border-radius: 3px;
+    font-family: "JetBrains Mono", "SF Mono", monospace;
   }
+  .hyp-panel-meta input:focus {
+    outline: none; border-color: var(--amber);
+  }
+  .hyp-panel-list {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 8px 12px 16px 12px;
+  }
+  .hyp-empty, .hyp-loading {
+    color: var(--text2); font-size: 11px; padding: 14px 4px;
+    text-align: center; line-height: 1.6;
+  }
+  .hyp-empty a { color: var(--amber); }
+  .hyp-card {
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--amber);
+    background: var(--bg2);
+    border-radius: 3px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .hyp-card-meta {
+    display: flex; justify-content: space-between; align-items: baseline;
+    color: var(--text2); font-size: 9px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .hyp-card-meta a {
+    color: var(--text2); text-decoration: none;
+    max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .hyp-card-meta a:hover { color: var(--amber); }
+  .hyp-card-quote {
+    color: var(--text2); font-style: italic;
+    border-left: 1px solid var(--border);
+    padding-left: 8px; margin: 4px 0;
+    font-size: 10px;
+  }
+  .hyp-card-text {
+    color: var(--text1);
+    white-space: pre-wrap;
+    margin-top: 4px;
+  }
+  .hyp-card-text a { color: var(--amber); }
+  .hyp-card-tags {
+    margin-top: 6px;
+    display: flex; flex-wrap: wrap; gap: 4px;
+  }
+  .hyp-card-tag {
+    font-size: 9px; padding: 1px 6px; border-radius: 8px;
+    background: var(--bg1); color: var(--text2);
+    border: 1px solid var(--border);
+  }
+  .hyp-card.is-reply { border-left-color: var(--cyan); opacity: 0.85; }
 </style>
 
 <button class="hyp-panel-toggle" id="hyp-toggle" title="Annotations">&#9998;</button>
 <div class="hyp-panel" id="hyp-panel">
   <div class="hyp-panel-header">
     <span>Annotations</span>
-    <a href="https://web.hypothes.is/start/" target="_blank" rel="noopener noreferrer">Get Hypothesis</a>
+    <a href="https://hypothes.is/users/mischa" target="_blank" rel="noopener noreferrer">Open in Hypothesis &#x2197;</a>
   </div>
-  <div id="hypothesis-container"></div>
+  <div class="hyp-panel-meta" id="hyp-meta">
+    <input type="text" id="hyp-search" placeholder="filter by text/tag/uri..." />
+  </div>
+  <div class="hyp-panel-list" id="hyp-list">
+    <div class="hyp-loading">Click the pencil to load annotations</div>
+  </div>
 </div>
 
 <script>
   (function() {
-    var toggle = document.getElementById('hyp-toggle');
-    var panel = document.getElementById('hyp-panel');
+    var toggle = document.getElementById("hyp-toggle");
+    var panel = document.getElementById("hyp-panel");
+    var listEl = document.getElementById("hyp-list");
+    var searchEl = document.getElementById("hyp-search");
+    var allAnnotations = null;
     var loaded = false;
-    toggle.addEventListener('click', function() {
-      var open = panel.classList.toggle('open');
-      toggle.classList.toggle('open', open);
-      toggle.innerHTML = open ? '&#10005;' : '&#9998;';
+
+    function escapeHtml(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function linkify(s) {
+      return escapeHtml(s).replace(
+        /(https?:\/\/[^\s<>"]+)/g,
+        function (u) { return "<a href=\"" + u + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + u + "</a>"; }
+      );
+    }
+
+    function relTime(iso) {
+      if (!iso) return "";
+      var t = new Date(iso).getTime();
+      if (!t) return "";
+      var diff = (Date.now() - t) / 1000;
+      if (diff < 60) return Math.floor(diff) + "s";
+      if (diff < 3600) return Math.floor(diff / 60) + "m";
+      if (diff < 86400) return Math.floor(diff / 3600) + "h";
+      if (diff < 86400 * 30) return Math.floor(diff / 86400) + "d";
+      if (diff < 86400 * 365) return Math.floor(diff / 86400 / 30) + "mo";
+      return Math.floor(diff / 86400 / 365) + "y";
+    }
+
+    function shortenUri(uri) {
+      try {
+        var u = new URL(uri);
+        var path = u.pathname;
+        if (path.length > 40) path = "..." + path.slice(-37);
+        return u.host + path;
+      } catch (e) { return uri || ""; }
+    }
+
+    function renderCard(a) {
+      var quote = a.quote ? "<div class=\"hyp-card-quote\">" + escapeHtml(a.quote) + "</div>" : "";
+      var text = a.text ? "<div class=\"hyp-card-text\">" + linkify(a.text) + "</div>" : "";
+      var tags = (a.tags && a.tags.length)
+        ? "<div class=\"hyp-card-tags\">" + a.tags.map(function (t) {
+            return "<span class=\"hyp-card-tag\">" + escapeHtml(t) + "</span>";
+          }).join("") + "</div>"
+        : "";
+      var rel = relTime(a.updated || a.created);
+      var uri = a.uri || "";
+      var cls = a.is_reply ? "hyp-card is-reply" : "hyp-card";
+      return "<div class=\"" + cls + "\">"
+           + "<div class=\"hyp-card-meta\">"
+           +   "<a href=\"" + escapeHtml(uri) + "\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"" + escapeHtml(uri) + "\">" + escapeHtml(shortenUri(uri)) + "</a>"
+           +   "<span>" + escapeHtml(rel) + "</span>"
+           + "</div>"
+           + quote + text + tags
+           + "</div>";
+    }
+
+    function annotationMatches(a, query) {
+      if (!query) return true;
+      query = query.toLowerCase();
+      if ((a.text || "").toLowerCase().indexOf(query) !== -1) return true;
+      if ((a.quote || "").toLowerCase().indexOf(query) !== -1) return true;
+      if ((a.uri || "").toLowerCase().indexOf(query) !== -1) return true;
+      if ((a.tags || []).some(function (t) { return t.toLowerCase().indexOf(query) !== -1; })) return true;
+      return false;
+    }
+
+    function render(query) {
+      if (!allAnnotations || !allAnnotations.length) {
+        listEl.innerHTML = "<div class=\"hyp-empty\">No annotations synced yet.<br>Run <code>python3 scripts/sync-annotations.py</code> to populate.</div>";
+        return;
+      }
+      var filtered = query ? allAnnotations.filter(function (a) { return annotationMatches(a, query); }) : allAnnotations;
+      if (!filtered.length) {
+        listEl.innerHTML = "<div class=\"hyp-empty\">No annotations match the filter.</div>";
+        return;
+      }
+      listEl.innerHTML = filtered.map(renderCard).join("");
+    }
+
+    function loadAnnotations() {
+      listEl.innerHTML = "<div class=\"hyp-loading\">Loading annotations...</div>";
+      fetch("/api/annotations")
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          allAnnotations = (d && d.annotations) || [];
+          var meta = document.getElementById("hyp-meta");
+          var existingCount = meta.querySelector(".hyp-count");
+          if (existingCount) existingCount.remove();
+          var span = document.createElement("span");
+          span.className = "hyp-count";
+          span.style.color = "var(--text2)";
+          span.style.fontSize = "10px";
+          span.textContent = allAnnotations.length + " loaded";
+          meta.appendChild(span);
+          render(searchEl.value || "");
+        })
+        .catch(function (err) {
+          listEl.innerHTML = "<div class=\"hyp-empty\">Fetch failed: " + escapeHtml(String(err)) + "</div>";
+        });
+    }
+
+    toggle.addEventListener("click", function () {
+      var open = panel.classList.toggle("open");
+      toggle.classList.toggle("open", open);
+      toggle.innerHTML = open ? "&#10005;" : "&#9998;";
       if (open && !loaded) {
         loaded = true;
-        window.hypothesisConfig = function () {
-          return {
-            openSidebar: true,
-            showHighlights: "always",
-            theme: "clean",
-            externalContainerSelector: "#hypothesis-container",
-            branding: {
-              appBackgroundColor: "white",
-              ctaBackgroundColor: "#a28de8",
-              ctaTextColor: "#ffffff",
-              accentColor: "#a28de8",
-              selectionFontFamily: "'JetBrains Mono', 'SF Mono', 'Fira Code', monospace",
-              annotationFontFamily: "'JetBrains Mono', 'SF Mono', 'Fira Code', monospace"
-            }
-          };
-        };
-        var s = document.createElement('script');
-        s.src = 'https://hypothes.is/embed.js';
-        s.async = true;
-        document.body.appendChild(s);
+        loadAnnotations();
       }
+    });
+
+    var searchTimer = null;
+    searchEl.addEventListener("input", function () {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () { render(searchEl.value); }, 120);
     });
   })();
 </script>

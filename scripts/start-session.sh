@@ -442,6 +442,13 @@ PID_GIT=$!
 ) > "$TMPDIR_SESSION/hypothesis.md" &
 PID_HYPOTHESIS=$!
 
+# 7b. Sync annotations to dashboard sidebar (session 356 — native sidebar
+# replaced the iframe-embed). Fast, idempotent, non-blocking.
+(
+    python3 scripts/sync-annotations.py 2>"$TMPDIR_SESSION/sync-annotations-errors" >/dev/null || echo ""
+) &
+PID_ANNOTATIONS_SYNC=$!
+
 # 8. History synthesis (last 10 sessions full bodies — doubled from 5 in session 274
 # for comprehensive chained reasoning). The composer's s_history_synthesis()
 # regenerates in-process to dodge the parallel-write race; this TMPDIR write
@@ -506,9 +513,10 @@ wait $PID_PROOF_KIND  || echo "   (proof-kind failed)"
 # Emit honesty events to the live feed (counts + deltas + alarms)
 bash scripts/emit-honesty-events.sh "$SESSION_NUM" 2>/dev/null || true
 
-wait $PID_GIT         || { echo "   (git context failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
-wait $PID_HYPOTHESIS  || { echo "   (hypothesis failed)";  PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
-wait $PID_HISTORY     || { echo "   (history failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_GIT              || { echo "   (git context failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_HYPOTHESIS       || { echo "   (hypothesis failed)";  PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_ANNOTATIONS_SYNC || { echo "   (annotations sync failed — non-fatal, sidebar may show stale data)"; }
+wait $PID_HISTORY          || { echo "   (history failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
 # Log hypothesis errors if any
 if [ -s "$TMPDIR_SESSION/hypothesis-errors" ]; then

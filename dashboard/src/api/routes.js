@@ -222,6 +222,27 @@ export async function handleApiRequest(request, env, path, url) {
         return Response.json(data || {}, { headers: apiHeaders });
       }
 
+      if (path === "/api/annotations" && request.method === "POST") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const limited = checkRateLimit("/api/annotations:POST");
+        if (limited) return limited;
+        const body = await request.json().catch(() => null);
+        if (!body || !Array.isArray(body.annotations)) {
+          return new Response(JSON.stringify({ error: "Expected { annotations: [...] }" }),
+                              { status: 400, headers: apiHeaders });
+        }
+        await env.PHYSPROOF.put("annotations", JSON.stringify(body));
+        return Response.json({ ok: true, count: body.annotations.length },
+                             { headers: apiHeaders });
+      }
+
+      if (path === "/api/annotations") {
+        const data = await env.PHYSPROOF.get("annotations", "json")
+                     || { annotations: [], fetched_at: null, total: 0 };
+        return Response.json(data, { headers: apiHeaders });
+      }
+
       if (path === "/atom.xml" || path === "/api/atom.xml") {
         // ATOM feed of recently-proved theorems (session 253 redesign task #18).
         const state = await env.PHYSPROOF.get("current-state", "json") || {};
