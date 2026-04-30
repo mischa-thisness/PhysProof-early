@@ -1920,6 +1920,53 @@ lemma uniformPLApprox_two_eq (y : ℝ) :
   simp [List.range_succ, List.range_zero, pow_succ, show (2 : ℝ) ^ 2 = 4 from by norm_num]
   ring
 
+/-- **Step C base case (K = 0): the trivial-depth scaled error bound**
+    (session 362). For any `M > 0` and `x` with `|x| ≤ M`,
+
+      `|M² · uniformPLApprox 0 (|x|/M) − x²| ≤ M² / 4 = M² / 4^(0+1)`.
+
+    Since `uniformPLApprox 0 y = y` (the linear interpolant of `y²` between
+    the two endpoints `(0, 0)` and `(1, 1)`), this reduces to the AM-GM
+    bound `|x| · (M − |x|) ≤ M²/4` on `[0, M]`. The result is the canonical
+    "depth-0" bound and matches `relu_squaring_of_yarotsky_k1`'s error
+    analysis (which uses the same `M·|x|` MLP, equivalent to
+    `M² · uniformPLApprox 0 (|x|/M)`).
+
+    This is the base case for the variable-`K` error bound theorem
+    `uniformPLApprox_error_bound_scaled` (Step C, multi-iteration target). -/
+lemma uniformPLApprox_zero_error_bound (M : ℝ) (hM : 0 < M) (x : ℝ)
+    (hxM : |x| ≤ M) :
+    |M ^ 2 * uniformPLApprox 0 (|x| / M) - x ^ 2| ≤ M ^ 2 / 4 := by
+  rw [uniformPLApprox_zero_eq]
+  -- Goal: |M² · (|x|/M) − x²| ≤ M²/4
+  -- Simplify M² · (|x|/M) = M · |x|.
+  have hMne : M ≠ 0 := ne_of_gt hM
+  have h_simp : M ^ 2 * (|x| / M) = M * |x| := by
+    field_simp
+  rw [h_simp]
+  -- Goal: |M·|x| − x²| ≤ M²/4
+  -- Substitute x² = |x|².
+  have hx_sq : x ^ 2 = |x| ^ 2 := (sq_abs x).symm
+  rw [hx_sq]
+  -- Goal: |M·|x| − |x|²| ≤ M²/4
+  -- Factor: M·|x| − |x|² = |x|·(M − |x|) ≥ 0 since 0 ≤ |x| ≤ M.
+  have h_abs_nn : 0 ≤ |x| := abs_nonneg x
+  have h_factor : M * |x| - |x| ^ 2 = |x| * (M - |x|) := by ring
+  rw [h_factor]
+  -- ||x|·(M − |x|)| = |x|·(M − |x|) since both factors ≥ 0.
+  have h_M_sub_x_nn : 0 ≤ M - |x| := by linarith
+  have h_prod_nn : 0 ≤ |x| * (M - |x|) := mul_nonneg h_abs_nn h_M_sub_x_nn
+  rw [abs_of_nonneg h_prod_nn]
+  -- AM-GM: a·b ≤ ((a + b)/2)². With a = |x|, b = M − |x|, a + b = M,
+  -- so |x| · (M − |x|) ≤ (M/2)² = M²/4.
+  have h_amgm : |x| * (M - |x|) ≤ ((|x| + (M - |x|)) / 2) ^ 2 := by
+    have : 0 ≤ (|x| - (M - |x|)) ^ 2 := sq_nonneg _
+    nlinarith
+  have h_sum : |x| + (M - |x|) = M := by ring
+  rw [h_sum] at h_amgm
+  calc |x| * (M - |x|) ≤ (M / 2) ^ 2 := h_amgm
+    _ = M ^ 2 / 4 := by ring
+
 end Yarotsky
 
 /-! ### Phase C — Yarotsky squaring as a ReLU MLP -/
