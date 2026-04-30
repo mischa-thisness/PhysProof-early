@@ -2254,6 +2254,80 @@ lemma uniformPLApprox_two_scaled_pos_neg (M : ℝ) (hM : 0 < M) (x : ℝ) :
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
   ring
 
+/-- The `uniformPLApprox K`'s underlying terms list, defined in the same
+    pre-cast shape as the original `Yarotsky.uniformPLApprox` so that
+    `unfold` followed by `rfl` connects them. The elements are
+    `((2 / 2^K), ((j + 1) / 2^K))` for `j = 0, …, 2^K − 2` — each a
+    (jump, threshold) pair. -/
+noncomputable def yarotskyTerms (K : ℕ) : List (ℝ × ℝ) :=
+  (do let a ← List.range (2 ^ K - 1); pure (↑a : ℝ)).map
+    (fun (j : ℝ) => ((2 : ℝ) / 2 ^ K, (j + 1) / 2 ^ K))
+
+/-- `Yarotsky.uniformPLApprox K y` rewritten as a `plReluSum` over the
+    factored-out `yarotskyTerms K`. -/
+lemma uniformPLApprox_eq_plReluSum (K : ℕ) (y : ℝ) :
+    Yarotsky.uniformPLApprox K y
+    = Yarotsky.plReluSum (1 / 2 ^ K) (yarotskyTerms K) y := by
+  rfl
+
+/-- **Variable-`K` scaled pos-neg form for `uniformPLApprox`** (session 358).
+
+    Generalizes the `K = 1` / `K = 2` sanity bridges
+    (`uniformPLApprox_one_scaled_pos_neg`, `uniformPLApprox_two_scaled_pos_neg`)
+    to arbitrary `K : ℕ`. For any `M > 0`, `K : ℕ`, and `x : ℝ`,
+
+      `M² · uniformPLApprox K (|x|/M)
+        = (M / 2^K) · (relu(x) + relu(-x))
+          + Σⱼ ∈ List.range (2^K - 1),
+              (2M / 2^K) · (relu(x − (j+1)·M/2^K) + relu(-x − (j+1)·M/2^K))`.
+
+    This is the **mathematical core** of the variable-`K` PL-to-2-layer
+    encoding for `relu_squaring_of_yarotsky`. The RHS is exactly the output
+    of a 2-layer ReLU MLP with `2 · 2^K` hidden units: 2 for the slope0 pair
+    `(relu x, relu(-x))` with output weight `M/2^K`, and 2 for each of the
+    `2^K − 1` offset pairs `(relu(x − jM/2^K), relu(−x − jM/2^K))` for
+    `j = 1, …, 2^K − 1`, each with output weight `2M/2^K`.
+
+    **Proof.** Direct specialization of the s357 math identity
+    `plReluSum_scaled_eq_pos_neg_form` to `yarotskyTerms K`. The thresholds
+    are non-negative because `((j : ℝ) + 1) / 2^K ≥ 0` for every
+    `j ∈ List.range (2^K - 1)`. -/
+lemma uniformPLApprox_scaled_pos_neg (M : ℝ) (hM : 0 < M) (K : ℕ) (x : ℝ) :
+    M ^ 2 * Yarotsky.uniformPLApprox K (|x| / M)
+    = (1 / 2 ^ K) * M * (relu x + relu (-x))
+      + ((yarotskyTerms K).map
+          (fun (jt : ℝ × ℝ) =>
+            M * jt.1 *
+              (relu (x - jt.2 * M) + relu (-x - jt.2 * M)))).sum := by
+  -- Step 1: rewrite uniformPLApprox K as plReluSum over yarotskyTerms K.
+  rw [uniformPLApprox_eq_plReluSum]
+  -- Step 2: thresholds in yarotskyTerms K are non-negative. The witness
+  -- is `j : ℝ` because the underlying do-block already cast through
+  -- `Nat.cast`. Re-derive `0 ≤ j` from membership of `j` in the casted
+  -- range list.
+  have h_thresh_nn :
+      ∀ p ∈ yarotskyTerms K, 0 ≤ p.2 := by
+    intro p hp
+    unfold yarotskyTerms at hp
+    rcases List.mem_map.mp hp with ⟨(j : ℝ), hj_mem, hjp⟩
+    rw [← hjp]
+    -- Goal: 0 ≤ (j + 1) / 2^K.
+    -- hj_mem says j ∈ (do let a ← List.range _; pure ↑a), i.e. j is the cast
+    -- of some natural number. So j ≥ 0.
+    have hj_nn : (0 : ℝ) ≤ j := by
+      -- The do-block `do let a ← l; pure ↑a` desugars to flatMap; membership
+      -- there gives a natural-number witness `n` with j = ↑n, hence j ≥ 0.
+      simp only [List.bind_eq_flatMap, List.mem_flatMap, List.mem_singleton,
+                 List.pure_def] at hj_mem
+      rcases hj_mem with ⟨n, _, rfl⟩
+      exact Nat.cast_nonneg n
+    have hsum_nn : (0 : ℝ) ≤ j + 1 := by linarith
+    have hpow_nn : (0 : ℝ) ≤ (2 : ℝ) ^ K := pow_nonneg (by norm_num) K
+    exact div_nonneg hsum_nn hpow_nn
+  -- Step 3: apply the math identity.
+  exact plReluSum_scaled_eq_pos_neg_form (1 / 2 ^ K) M hM
+    (yarotskyTerms K) h_thresh_nn x
+
 /-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 1` case
     (genuine theorem, Stream C iter 5, session 346).**
 
