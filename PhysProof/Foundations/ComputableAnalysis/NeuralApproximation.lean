@@ -2328,6 +2328,70 @@ lemma uniformPLApprox_scaled_pos_neg (M : ℝ) (hM : 0 < M) (K : ℕ) (x : ℝ) 
   exact plReluSum_scaled_eq_pos_neg_form (1 / 2 ^ K) M hM
     (yarotskyTerms K) h_thresh_nn x
 
+/-- **Variable-`K` scaled pos-neg form, indexed by `Finset.range (2^K - 1)`**
+    (session 359, Step A continuation).
+
+    Companion to `uniformPLApprox_scaled_pos_neg`. The right-hand side reshapes
+    the offset sum from `List.sum ((yarotskyTerms K).map _)` into the more
+    natural `Finset.sum` form
+
+      `∑ j ∈ Finset.range (2^K − 1),
+          M · (2 / 2^K) · (relu(x − ((j+1)/2^K)·M) + relu(−x − ((j+1)/2^K)·M))`.
+
+    The Finset shape is the input shape needed for matrix-form re-indexing
+    via `finProdFinEquiv` in Step B of the variable-`K` MLP encoding (the
+    `yarotskyMLP K M` matrix definitions feeding `relu_squaring_of_yarotsky`).
+
+    **Proof.** Apply `uniformPLApprox_scaled_pos_neg` to convert the LHS to
+    a list-sum over `yarotskyTerms K`. The first additive term matches; for
+    the second, unfold `yarotskyTerms`, collapse the do-block desugaring
+    (`List.bind_eq_flatMap` + `List.flatMap_singleton` + `List.map_map`) to
+    obtain a single `(List.range (2^K − 1)).map _`, then bridge to
+    `Finset.range (2^K − 1)` by induction on `n := 2^K − 1`
+    (`Finset.sum_range_succ` + `List.range_succ` together). -/
+lemma uniformPLApprox_scaled_pos_neg_finset (M : ℝ) (hM : 0 < M) (K : ℕ)
+    (x : ℝ) :
+    M ^ 2 * Yarotsky.uniformPLApprox K (|x| / M)
+    = (1 / 2 ^ K) * M * (relu x + relu (-x))
+      + ∑ j ∈ Finset.range (2 ^ K - 1),
+          M * (2 / 2 ^ K) *
+            (relu (x - (((j : ℝ) + 1) / 2 ^ K) * M) +
+             relu (-x - (((j : ℝ) + 1) / 2 ^ K) * M)) := by
+  rw [uniformPLApprox_scaled_pos_neg M hM K x]
+  -- The first additive term `(1/2^K) * M * (relu x + relu (-x))` matches both
+  -- sides; reduce to the second additive term.
+  congr 1
+  -- Goal: ((yarotskyTerms K).map outer).sum = ∑ j ∈ Finset.range (2^K - 1), inner j
+  -- Step 1: rewrite `yarotskyTerms K` as a clean `(List.range _).map`.
+  -- The do-block `do let a ← l; pure (↑a : ℝ)` desugars to
+  -- `l.flatMap (fun a => [↑a])` which equals `l.map Nat.cast` via
+  -- `flatMap_pure_eq_map`. Composing with the outer pair-builder collapses
+  -- the double map via `List.map_map`.
+  have h_terms : yarotskyTerms K
+              = (List.range (2 ^ K - 1)).map
+                  (fun (a : ℕ) =>
+                    ((2 : ℝ) / 2 ^ K, ((a : ℝ) + 1) / 2 ^ K)) := by
+    unfold yarotskyTerms
+    -- Goal: (do let a ← List.range _; pure (↑a : ℝ)).map (fun j : ℝ => ...)
+    --     = (List.range _).map (fun a : ℕ => ...)
+    rw [show ((do let a ← List.range (2 ^ K - 1); pure (↑a : ℝ)) : List ℝ)
+            = (List.range (2 ^ K - 1)).flatMap (pure ∘ (Nat.cast : ℕ → ℝ))
+          from rfl]
+    rw [List.flatMap_pure_eq_map, List.map_map]
+    rfl
+  rw [h_terms, List.map_map]
+  -- Goal: ((List.range (2^K - 1)).map (outer ∘ inner)).sum
+  --     = ∑ j ∈ Finset.range (2^K - 1), M * (2/2^K) * (...)
+  -- The composition simplifies via `Function.comp_apply`.
+  -- Step 2: list-sum to finset-sum bridge by induction on n := 2^K - 1.
+  generalize (2 ^ K - 1 : ℕ) = n
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [List.range_succ, List.map_append, List.sum_append, List.map_cons,
+        List.map_nil, List.sum_cons, List.sum_nil, add_zero,
+        Finset.sum_range_succ, ih, Function.comp_apply]
+
 /-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 1` case
     (genuine theorem, Stream C iter 5, session 346).**
 
