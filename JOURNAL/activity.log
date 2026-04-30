@@ -3408,3 +3408,368 @@
 [22:20:15] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [22:20:17] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [22:20:17] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[22:20:23] pipeline_step | phase_d | end: pushed 5c710f9e to Forgejo
+[22:20:23] session_end | 361 | Session 360 landed Step B foundations: the four matrix definitions. 0 open, 0 done
+[22:20:23] context |  | 378886/1000000
+[22:20:24] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 4,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 235,
+  "tokens_per_proof": 84019,
+  "proof_velocity_h": 4.4,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 55,
+  "ts": "2026-04-29T22:20:24"
+}
+[22:22:19] pipeline_step | complete | session 361 complete: +-778 proofs, 0 done, 142s
+[22:22:19] calibration | loop_iter_4 | [auto] iteration 3 closed: STEP B CLOSED: yarotskyMLP_apply_eq_uniformPLApprox PROVED sorry-free (~80 LOC across 3 resolver lemmas + inner_sum_eq + 8-step main theorem). Variable-K matrix-form encoding equals M² · uniformPLApprox K (|x|/M) for ALL K, M>0, x. Headline relu_squaring_of_yarotsky now ONE STEP AWAY — Step C (variable-K error bound, MEDIUM-HARD ~200-300 LOC) is the only remaining piece, then ~30 LOC composition.
+[22:22:20] pipeline_step | regime | PROOF: 1 attackable sorry(s) available
+[22:22:21] session_start | session_362 | session 362 starting
+[22:22:23] context |  | 378886/1000000
+[22:22:25] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 356,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 57,
+  "ts": "2026-04-29T22:22:25"
+}
+[22:22:25] pipeline_step | build | session 362: build clean
+[22:22:27] pipeline_step | integrity | session 362: warm start — integrity skipped
+[22:22:34] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[22:22:35] pipeline_step | integrity | session 362: all checks complete (0 failures)
+[22:22:35] briefing | session_362 | compose start
+[22:22:35] briefing | session_362 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[22:22:36] briefing | session_362 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[22:22:36] briefing | session_362 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[22:22:36] briefing | session_362 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[22:22:37] briefing | session_362 | tier: SELF-AUDIT (blind spots · instructions)
+[22:22:37] briefing | session_362 | REFERENCE tier → .session-briefing.reference.md (42KB, lazy)
+[22:22:37] briefing | session_362 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[22:22:37] briefing | session_362 | compose complete · 93KB · 40 sections
+[22:22:37] pipeline_step | briefing | session 362: briefing written (93KB)
+[22:22:40] context |  | 0/1000000
+[22:22:41] context |  | 378886/1000000
+[22:22:41] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 372,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 57,
+  "ts": "2026-04-29T22:22:41"
+}
+[22:22:42] build | 362 | session start: build clean (32107 lines, 0
+0 sorry)
+[22:22:44] context |  | 378886/1000000
+[22:22:45] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 376,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 57,
+  "ts": "2026-04-29T22:22:45"
+}
+[22:22:56] strategy | session_362 | session 362: briefing ingested; specific strategy events to follow as work begins
+[22:22:57] session_start | session_362 | briefing ingested — session 362 active
+[22:22:57] insight | session_362_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#1a0a0a" rx="4"/>
+
+  <!-- Art: circuit -->
+  <path d="M 575,25 L 601,25 L 601,15 L 626,15" fill="none" stroke="#ff8866" stroke-width="0.8" opacity="0.25"/>
+<path d="M 738,35 L 831,35 L 831,45 L 925,45" fill="none" stroke="#553333" stroke-width="0.8" opacity="0.25"/>
+<path d="M 37,25 L 114,25 L 114,25 L 191,25" fill="none" stroke="#ff8866" stroke-width="0.8" opacity="0.25"/>
+<path d="M 402,55 L 495,55 L 495,55 L 589,55" fill="none" stroke="#ff8866" stroke-width="0.8" opacity="0.25"/>
+<path d="M 11,25 L 94,25 L 94,25 L 176,25" fill="none" stroke="#553333" stroke-width="0.8" opacity="0.25"/>
+<path d="M 363,25 L 440,25 L 440,35 L 518,35" fill="none" stroke="#553333" stroke-width="0.8" opacity="0.25"/>
+<path d="M 699,35 L 799,35 L 799,45 L 898,45" fill="none" stroke="#ff8866" stroke-width="0.8" opacity="0.25"/>
+<path d="M 632,25 L 713,25 L 713,25 L 793,25" fill="none" stroke="#ff8866" stroke-width="0.8" opacity="0.25"/>
+<path d="M 301,45 L 323,45 L 323,35 L 344,35" fill="none" stroke="#ff8866" stroke-width="0.8" opacity="0.25"/>
+<path d="M 716,45 L 744,45 L 744,55 L 771,55" fill="none" stroke="#ff8866" stroke-width="0.8" opacity="0.25"/>
+<path d="M 826,15 L 905,15 L 905,15 L 985,15" fill="none" stroke="#553333" stroke-width="0.8" opacity="0.25"/>
+<path d="M 112,35 L 135,35 L 135,35 L 157,35" fill="none" stroke="#ff8866" stroke-width="0.8" opacity="0.25"/>
+<path d="M 28,45 L 103,45 L 103,45 L 178,45" fill="none" stroke="#ff8866" stroke-width="0.8" opacity="0.25"/>
+<path d="M 206,55 L 305,55 L 305,25 L 405,25" fill="none" stroke="#ff8866" stroke-width="0.8" opacity="0.25"/>
+<rect x="430" y="22" width="6" height="6" fill="#ffcc44" opacity="0.5" rx="1"/>
+<rect x="123" y="12" width="6" height="6" fill="#ffcc44" opacity="0.5" rx="1"/>
+<rect x="822" y="52" width="6" height="6" fill="#ffcc44" opacity="0.5" rx="1"/>
+<rect x="248" y="32" width="6" height="6" fill="#ffcc44" opacity="0.5" rx="1"/>
+<rect x="351" y="52" width="6" height="6" fill="#ffcc44" opacity="0.5" rx="1"/>
+<rect x="331" y="12" width="6" height="6" fill="#88ccff" opacity="0.5" rx="1"/>
+<rect x="227" y="22" width="6" height="6" fill="#ff8866" opacity="0.5" rx="1"/>
+<rect x="402" y="31" width="8" height="8" fill="#ff4444" opacity="0.6" rx="1">
+  <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+</rect>
+<rect x="82" y="41" width="8" height="8" fill="#ff4444" opacity="0.6" rx="1">
+  <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+</rect>
+<rect x="164" y="31" width="8" height="8" fill="#ff4444" opacity="0.6" rx="1">
+  <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+</rect>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#ff8866" font-size="9" font-family="monospace" font-weight="bold">SESSION 362</text>
+  <text x="310" y="14" fill="#ffcc44" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#88ccff" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#1a0a0a" rx="2" stroke="#553333" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ffcc44" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#553333" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#553333" font-size="7" font-family="monospace">compliance: 86/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-29 22:22</text>
+  <text x="700" y="58" fill="#553333" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">from bits to theorems</text>
+</svg>
+[22:23:47] context |  | 386951/1000000
+[22:23:49] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 440,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 58,
+  "ts": "2026-04-29T22:23:49"
+}
+[22:24:52] context |  | 387675/1000000
+[22:24:54] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 505,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 60,
+  "ts": "2026-04-29T22:24:54"
+}
+[22:25:57] context |  | 397755/1000000
+[22:25:59] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 570,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 61,
+  "ts": "2026-04-29T22:25:59"
+}
+[22:26:11] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | FAIL 12s · 3 errors · error: NeuralApproximation.lean:1946:4: No goals to be solved error: Lean exited with code 1 
+[22:27:02] context |  | 403826/1000000
+[22:27:04] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 635,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 62,
+  "ts": "2026-04-29T22:27:04"
+}
+[22:27:07] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 12s · 20260 lines · 822 warn · 0 sorry
+[22:28:07] context |  | 406029/1000000
+[22:28:09] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 700,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 63,
+  "ts": "2026-04-29T22:28:09"
+}
+[22:28:58] insight | heartbeat_140 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" width="900" height="70" font-family="ui-sans-serif, system-ui, sans-serif"><defs><linearGradient id="hb140" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#06b6d4" stop-opacity="0.4"/><stop offset="0.33" stop-color="#a78bfa" stop-opacity="0.5"/><stop offset="0.66" stop-color="#f59e0b" stop-opacity="0.5"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0.4"/></linearGradient></defs><rect width="900" height="70" fill="#0a1018"/><text x="20" y="20" font-size="11" fill="#a78bfa" font-weight="600">heartbeat 140 · the four-iteration arc</text><text x="20" y="38" font-size="9.5" fill="#9ca3af">Step A → Step B → Step C base · single sustained target · headline one error-bound theorem away</text><line x1="20" y1="55" x2="880" y2="55" stroke="url(#hb140)" stroke-width="1"/><circle cx="100" cy="55" r="5" fill="#06b6d4"/><text x="100" y="68" font-size="8" fill="#06b6d4" text-anchor="middle">s359</text><text x="100" y="48" font-size="7.5" fill="#6b7280" text-anchor="middle">finset form</text><circle cx="320" cy="55" r="5" fill="#a78bfa"/><text x="320" y="68" font-size="8" fill="#a78bfa" text-anchor="middle">s360</text><text x="320" y="48" font-size="7.5" fill="#6b7280" text-anchor="middle">4 matrices + apply + equiv</text><circle cx="540" cy="55" r="5" fill="#f59e0b"/><text x="540" y="68" font-size="8" fill="#f59e0b" text-anchor="middle">s361</text><text x="540" y="48" font-size="7.5" fill="#6b7280" text-anchor="middle">8-step equivalence proof</text><circle cx="760" cy="55" r="5" fill="#06b6d4"/><text x="760" y="68" font-size="8" fill="#06b6d4" text-anchor="middle">s362</text><text x="760" y="48" font-size="7.5" fill="#6b7280" text-anchor="middle">Step C base case (K=0)</text><text x="860" y="55" font-size="11" fill="#a78bfa">→</text></svg>
+[22:29:12] context |  | 417127/1000000
+[22:29:14] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 765,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 64,
+  "ts": "2026-04-29T22:29:14"
+}
+[22:29:18] proved | uniformPLApprox_zero_error_bound | Step C base case: K=0 error bound. uniformPLApprox 0 y = y, so M²·(|x|/M) = M·|x|, error |M·|x| − x²| = |x|·(M − |x|) ≤ M²/4 by AM-GM. ~30 LOC sorry-free.
+[22:29:19] insight | celebration_uniformPLApprox_zero_error_bound | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#0a0e1a" rx="4"/>
+
+  <!-- Art: crystal -->
+  <polygon points="63.6,35.5 59.9,37.6 56.2,39.8 52.2,39.1 49.2,36.8 46.2,33.3 51.0,30.2 57.6,28.4 61.7,31.0" fill="none" stroke="#aaeeff" stroke-width="0.8" opacity="0.60">
+  <animate attributeName="opacity" values="0;0.60" dur="5.8s" fill="freeze"/>
+</polygon>
+<line x1="55" y1="35" x2="56.2" y2="39.8" stroke="#aaeeff" stroke-width="0.3" opacity="0.30"/>
+<line x1="55" y1="35" x2="63.6" y2="35.5" stroke="#aaeeff" stroke-width="0.3" opacity="0.30"/>
+<line x1="55" y1="35" x2="52.2" y2="39.1" stroke="#aaeeff" stroke-width="0.3" opacity="0.30"/>
+<polygon points="70.0,38.6 62.4,43.8 52.4,46.1 42.7,42.8 40.1,35.9 44.8,29.2 51.2,24.2 63.3,25.6 67.2,31.3" fill="none" stroke="#ffb86c" stroke-width="0.6" opacity="0.48">
+  <animate attributeName="opacity" values="0;0.48" dur="3.3s" fill="freeze"/>
+</polygon>
+<line x1="55" y1="35" x2="44.8" y2="29.2" stroke="#ffb86c" stroke-width="0.3" opacity="0.24"/>
+<line x1="55" y1="35" x2="63.3" y2="25.6" stroke="#ffb86c" stroke-width="0.3" opacity="0.24"/>
+<line x1="55" y1="35" x2="67.2" y2="31.3" stroke="#ffb86c" stroke-width="0.3" opacity="0.24"/>
+<polygon points="71.8,44.6 60.3,50.6 46.5,48.5 36.7,41.8 34.2,30.1 43.9,22.1 56.4,20.0 69.7,24.0 78.8,34.7" fill="none" stroke="#ffb86c" stroke-width="0.7" opacity="0.36">
+  <animate attributeName="opacity" values="0;0.36" dur="4.3s" fill="freeze"/>
+</polygon>
+<line x1="55" y1="35" x2="43.9" y2="22.1" stroke="#ffb86c" stroke-width="0.3" opacity="0.18"/>
+<line x1="55" y1="35" x2="56.4" y2="20.0" stroke="#ffb86c" stroke-width="0.3" opacity="0.18"/>
+<line x1="55" y1="35" x2="71.8" y2="44.6" stroke="#ffb86c" stroke-width="0.3" opacity="0.18"/>
+<circle cx="55" cy="35" r="3" fill="#8be9fd" opacity="0.85" filter="url(#celebGlow)"/>
+
+  <!-- Text overlay -->
+  <text x="135" y="20" fill="#8be9fd" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
+  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">uniformPLApprox_zero_error_bound</text>
+  <text x="135" y="52" fill="#ffb86c" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
+
+  <line x1="450" y1="8" x2="450" y2="62" stroke="#ffb86c" stroke-width="0.3" opacity="0.2"/>
+  <text x="470" y="38" fill="#aaeeff" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">the type checker smiles</text>
+</svg>
+[22:30:17] context |  | 421472/1000000
+[22:30:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 831,
+  "tokens_per_proof": 382161,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 65,
+  "ts": "2026-04-29T22:30:20"
+}
+[22:31:16] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[22:31:18] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[22:31:18] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[22:31:23] context |  | 424604/1000000

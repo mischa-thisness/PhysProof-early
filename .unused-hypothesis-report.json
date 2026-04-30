@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T04:20:14.479945+00:00",
+  "generated": "2026-04-30T04:31:15.463799+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -180,7 +180,7 @@
     {
       "name": "polyEvalBound_pointwise",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3422,
+      "line": 3469,
       "unused": [
         "hM"
       ],
@@ -202,7 +202,7 @@
     {
       "name": "relu_squaring_of_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1973,
+      "line": 2020,
       "unused": [
         "hM"
       ],
@@ -383,7 +383,7 @@
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4166,
+      "line": 4213,
       "unused": [
         "hn",
         "h\u03b5"
@@ -673,7 +673,7 @@
     {
       "name": "exists_yarotsky_precision",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3371,
+      "line": 3418,
       "unused": [
         "hC"
       ],
@@ -849,7 +849,7 @@
     {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3886,
+      "line": 3933,
       "unused": [
         "hn"
       ],
@@ -937,7 +937,7 @@
     {
       "name": "relu_multiplication_of_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3236,
+      "line": 3283,
       "unused": [
         "hM"
       ],
@@ -948,7 +948,7 @@
     {
       "name": "relu_pos_neg_offset",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2091,
+      "line": 2138,
       "unused": [
         "hc"
       ],
@@ -959,7 +959,7 @@
     {
       "name": "relu_squaring_of_yarotsky_k1",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2664,
+      "line": 2711,
       "unused": [
         "hM"
       ],
@@ -1078,6 +1078,17 @@
       "proof_preview": "by   unfold tooth   have h1 : relu x = x := relu_eq_of_pos hx0   have h2 : relu (x - 1/2) = 0 := relu_eq_zero_of_neg (by linarith)   have h3 : relu (x - 1) = 0 "
     },
     {
+      "name": "uniformPLApprox_zero_error_bound",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 1937,
+      "unused": [
+        "hxM"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "proof_preview": "by   rw [uniformPLApprox_zero_eq]         have hMne : M \u2260 0 := ne_of_gt hM   have h_simp : M ^ 2 * (|x| / M) = M * |x| := by     field_simp   rw [h_simp]       "
+    },
+    {
       "name": "wilsonAction_trivialConfig",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
       "line": 441,
@@ -1091,7 +1102,7 @@
     {
       "name": "yarotskyMLP_apply_eq_finSum",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2461,
+      "line": 2508,
       "unused": [
         "fun"
       ],
@@ -1101,10 +1112,10 @@
     }
   ],
   "stats": {
-    "total_findings": 97,
+    "total_findings": 98,
     "findings_with_3plus": 7,
     "high_confidence": 21,
-    "low_confidence": 76,
+    "low_confidence": 77,
     "high_confidence_3plus": 3
   }
 }

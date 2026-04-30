@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-29T22:19:59.138913",
+  "generated": "2026-04-29T22:30:59.968055",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16578,6 +16578,11 @@
       "type": "pattern",
       "context": "yarotskyMLP_apply_eq_uniformPLApprox",
       "description": "matrix-equivalence-via-resolver-lemmas: when a matrix definition uses if-then-else on i.val % 2 / i.val / 2 etc., proving '(matrix at equiv-mapped index) = (clean form)' as separate resolver lemmas (one per matrix entry) cleanly handles the simp-elaborator friction on the (k, 1) sign branch. Reusabl"
+    },
+    {
+      "type": "strategy",
+      "context": "session_362",
+      "description": "session 362: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -20588,7 +20593,7 @@
     "journal_insights": 2015,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 18,
+    "activity_events": 19,
     "effectiveness_scored": 266
   },
   "by_module": {
