@@ -2727,6 +2727,41 @@ lemma yarotskyTerms_thresholds_in_unit (K : ℕ) :
   unfold yarotskyTerms
   simp [List.length_map]
 
+/-- **List-sum to Finset.sum bridge for `yarotskyTerms` at `y = 1`** (session 373).
+
+    The active-only sum at `y = 1` (every threshold ≤ 1) over
+    `yarotskyTerms K` reshapes from `List.sum` to the natural
+    `Finset.sum (Finset.range (2^K - 1))` form.
+
+    This is the bridge step extracted from the s371-s372
+    `_at_one` retry attempts — it landed cleanly in the failed proofs;
+    only the surrounding arithmetic (`Finset.sum_range_id` + `field_simp`)
+    cascaded. Extracting as a public lemma decouples the structural
+    bridge from the brittle arithmetic.
+
+    **Proof.** Mirrors the s359 `uniformPLApprox_scaled_pos_neg_finset`
+    bridge pattern (lines 2772-2812): unfold `yarotskyTerms`, collapse
+    the do-block via `flatMap_pure_eq_map`, apply `List.map_map` twice,
+    then bridge by induction on `n := 2^K - 1` using `List.range_succ`
+    and `Finset.sum_range_succ`. -/
+lemma yarotskyTerms_at_one_sum_finset (K : ℕ) :
+    ((yarotskyTerms K).map (fun p : ℝ × ℝ => p.1 * (1 - p.2))).sum
+    = ∑ j ∈ Finset.range (2 ^ K - 1),
+        (2 / (2 : ℝ) ^ K) * (1 - ((j : ℝ) + 1) / 2 ^ K) := by
+  unfold yarotskyTerms
+  rw [show ((do let a ← List.range (2 ^ K - 1); pure (↑a : ℝ)) : List ℝ)
+          = (List.range (2 ^ K - 1)).flatMap (pure ∘ (Nat.cast : ℕ → ℝ))
+        from rfl]
+  rw [List.flatMap_pure_eq_map, List.map_map, List.map_map]
+  generalize (2 ^ K - 1 : ℕ) = n
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [List.range_succ, List.map_append, List.sum_append, List.map_cons,
+        List.map_nil, List.sum_cons, List.sum_nil, add_zero,
+        Finset.sum_range_succ, ih]
+    simp [Function.comp_apply]
+
 /-- `Yarotsky.uniformPLApprox K y` rewritten as a `plReluSum` over the
     factored-out `yarotskyTerms K`. -/
 lemma uniformPLApprox_eq_plReluSum (K : ℕ) (y : ℝ) :
