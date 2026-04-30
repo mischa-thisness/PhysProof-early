@@ -1987,6 +1987,32 @@ lemma plReluSum_continuous (slope0 : ℝ) (terms : List (ℝ × ℝ)) :
     exact continuous_const.mul
       (relu_continuous.comp (continuous_id.sub continuous_const))
 
+/-- **`plReluSum` is linear below all thresholds** (session 368).
+
+    When the input `y` lies below every threshold in `terms`, every relu
+    fires zero, and `plReluSum slope0 terms y` reduces to the affine
+    `slope0 · y`. Generalizes `uniformPLApprox_at_zero` (which is the
+    `slope0 = 1/2^K`, `terms = yarotskyTerms K`, `y = 0` instance —
+    every threshold `(j+1)/2^K > 0`).
+
+    Useful for evaluating `plReluSum` on the leftmost subinterval when
+    proving piecewise-linearity properties of `uniformPLApprox K` (the
+    Path A and Path B endgame for `relu_squaring_of_yarotsky`). -/
+lemma plReluSum_below_thresholds (slope0 y : ℝ) (terms : List (ℝ × ℝ))
+    (h : ∀ p ∈ terms, y ≤ p.2) :
+    plReluSum slope0 terms y = slope0 * y := by
+  unfold plReluSum
+  have h_zero_sum : (terms.map (fun p : ℝ × ℝ => p.1 * relu (y - p.2))).sum = 0 := by
+    apply List.sum_eq_zero
+    intro x hx
+    obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hx
+    have h_le : y ≤ p.2 := h p hp
+    have h_relu : relu (y - p.2) = 0 := by
+      unfold relu
+      exact max_eq_left (by linarith)
+    rw [h_relu, mul_zero]
+  rw [h_zero_sum, add_zero]
+
 /-- **Continuity of `uniformPLApprox K`** (session 366).
 
     The variable-`K` PL interpolant of `y²` on `[0, 1]` is continuous on

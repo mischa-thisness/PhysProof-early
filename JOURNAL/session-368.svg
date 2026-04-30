@@ -1,0 +1,103 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#161e30"/>
+    </linearGradient>
+    <linearGradient id="leftSubintervalShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7afcb0" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#7afcb0" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <text x="450" y="22" text-anchor="middle" font-family="monospace" font-size="13" fill="#cfd6e0">
+    session 368 · plReluSum_below_thresholds · the leftmost subinterval
+  </text>
+
+  <g transform="translate(40, 50)">
+    <line x1="0" y1="180" x2="395" y2="180" stroke="#4a5568" stroke-width="1"/>
+    <line x1="0" y1="180" x2="0" y2="0" stroke="#4a5568" stroke-width="1"/>
+
+    <text x="-13" y="186" font-family="monospace" font-size="10" fill="#7a849a">0</text>
+    <text x="-13" y="14" font-family="monospace" font-size="10" fill="#7a849a">1</text>
+    <text x="378" y="196" font-family="monospace" font-size="10" fill="#7a849a">1</text>
+
+    <rect x="0" y="30" width="48" height="150" fill="url(#leftSubintervalShade)" stroke="none"/>
+
+    <line x1="48" y1="180" x2="48" y2="30" stroke="#7afcb0" stroke-width="1" stroke-dasharray="3,3" opacity="0.7"/>
+    <text x="14" y="196" font-family="monospace" font-size="9" fill="#7afcb0">[0, 1/2^K]</text>
+
+    <line x1="190" y1="180" x2="190" y2="30" stroke="#2a3148" stroke-width="0.5" stroke-dasharray="2,3"/>
+    <line x1="285" y1="180" x2="285" y2="30" stroke="#2a3148" stroke-width="0.5" stroke-dasharray="2,3"/>
+
+    <line x1="48" y1="180" x2="48" y2="173" stroke="#a06bff" stroke-width="2"/>
+    <circle cx="48" cy="173" r="2.5" fill="#a06bff"/>
+    <line x1="190" y1="180" x2="190" y2="135" stroke="#a06bff" stroke-width="2"/>
+    <circle cx="190" cy="135" r="2.5" fill="#a06bff"/>
+    <line x1="285" y1="180" x2="285" y2="78.75" stroke="#a06bff" stroke-width="2"/>
+    <circle cx="285" cy="78.75" r="2.5" fill="#a06bff"/>
+    <line x1="380" y1="180" x2="380" y2="0" stroke="#a06bff" stroke-width="2"/>
+    <circle cx="380" cy="0" r="2.5" fill="#a06bff"/>
+    <text x="50" y="172" font-family="monospace" font-size="8" fill="#a06bff">t₁=1/2^K</text>
+    <text x="194" y="135" font-family="monospace" font-size="8" fill="#a06bff">t_mid</text>
+    <text x="289" y="79" font-family="monospace" font-size="8" fill="#a06bff">t_late</text>
+    <text x="356" y="0" font-family="monospace" font-size="8" fill="#a06bff">t_max</text>
+
+    <path d="M 0 180 L 48 173" fill="none" stroke="#7afcb0" stroke-width="2.5"/>
+
+    <path d="M 48 173 L 95 168.75 L 190 135 L 285 78.75 L 380 0" fill="none" stroke="#a06bff" stroke-width="1.5" opacity="0.55"/>
+
+    <text x="60" y="208" font-family="monospace" font-size="9" fill="#7afcb0">on this subinterval, every relu fires zero</text>
+    <text x="60" y="220" font-family="monospace" font-size="9" fill="#7afcb0">⇒ uniformPLApprox K y = (1/2^K) · y  (linear)</text>
+  </g>
+
+  <g transform="translate(490, 50)">
+    <text x="0" y="0" font-family="monospace" font-size="12" fill="#cfd6e0" font-weight="bold">
+      Path A · Iteration 3 · Below thresholds
+    </text>
+
+    <text x="0" y="24" font-family="monospace" font-size="10" fill="#a0aab8">
+      plReluSum_below_thresholds:
+    </text>
+    <text x="14" y="42" font-family="monospace" font-size="9" fill="#7a8a9a">
+      ∀ p ∈ terms, y ≤ p.2  ⇒
+    </text>
+    <text x="14" y="56" font-family="monospace" font-size="9" fill="#7a8a9a">
+      plReluSum slope0 terms y  =  slope0 · y
+    </text>
+
+    <text x="0" y="80" font-family="monospace" font-size="10" fill="#cfd6e0">
+      Why each relu vanishes:
+    </text>
+    <text x="14" y="98" font-family="monospace" font-size="9" fill="#7a8a9a">
+      y ≤ p.2  ⇒  y - p.2 ≤ 0  ⇒  relu(y - p.2) = 0
+    </text>
+    <text x="14" y="112" font-family="monospace" font-size="9" fill="#7a8a9a">
+      ⇒ p.1 · 0 = 0 contribution from each term
+    </text>
+    <text x="0" y="134" font-family="monospace" font-size="10" fill="#7afcb0">
+      ⇒  the inner list-sum collapses to 0       ∎
+    </text>
+
+    <line x1="0" y1="152" x2="395" y2="152" stroke="#3a4458" stroke-width="0.5"/>
+
+    <text x="0" y="172" font-family="monospace" font-size="10" fill="#cfd6e0">
+      Generalizes:
+    </text>
+    <text x="14" y="190" font-family="monospace" font-size="9" fill="#a0aab8">
+      uniformPLApprox_at_zero  (s366) — y=0 instance
+    </text>
+    <text x="14" y="204" font-family="monospace" font-size="9" fill="#a0aab8">
+      every threshold (j+1)/2^K &gt; 0  ⇒  y=0 ≤ each
+    </text>
+
+    <text x="0" y="228" font-family="monospace" font-size="9" fill="#7afcb0">
+      iter 4 — extend to subinterval-by-subinterval linearity
+    </text>
+  </g>
+
+  <g transform="translate(40, 296)" font-family="monospace" font-size="9" fill="#5a6478">
+    <text x="0" y="0">scope pivot from `uniformPLApprox_at_one` (~150 LOC arithmetic-series cascade) to structural lemma `plReluSum_below_thresholds` (~17 LOC) — same downstream value.</text>
+  </g>
+</svg>
