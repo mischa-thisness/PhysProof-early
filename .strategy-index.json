@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-29T20:55:14.922968",
+  "generated": "2026-04-29T21:45:09.676882",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16548,6 +16548,31 @@
       "type": "pattern",
       "context": "uniformPLApprox",
       "description": "PATTERN: type-ascription-vs-coercion in Lean lambdas. fun j with (j : R) coercion in body when binder type is unknown causes Lean to infer j : R AND insert implicit Nat.cast over input list via do-notation desugaring. The List monad pure resolves to singleton; membership extraction uses simp [List.b"
+    },
+    {
+      "type": "strategy",
+      "context": "session_359",
+      "description": "session 359: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_359",
+      "description": "selected target: uniformPLApprox_scaled_pos_neg_finset. carry-forward from s358 names this as Step A continuation, EASY-MEDIUM ~50 LOC. The do-block \u2194 List.map Nat.cast desugaring is the hard part; once settled, Finset.sum_range closes."
+    },
+    {
+      "type": "strategy",
+      "context": "uniformPLApprox_scaled_pos_neg_finset",
+      "description": "approach: rewrite via uniformPLApprox_scaled_pos_neg, congr 1 to focus on second additive term, unfold yarotskyTerms, collapse do-block via List.bind_eq_flatMap+List.flatMap_singleton+List.map_map, then list-to-finset bridge via Multiset.sum_coe (or local induction helper)."
+    },
+    {
+      "type": "discovery",
+      "context": "uniformPLApprox_scaled_pos_neg_finset",
+      "description": "key lemma: List.flatMap_pure_eq_map. The do-block 'do let a \u2190 l; pure (\u2191a)' = l.flatMap (pure \u2218 Nat.cast) = l.map Nat.cast. The 'fun a => [\u2191a]' lambda needs explicit 'pure \u2218 Nat.cast' framing for simp to fire. Pattern: when do-block fights simp, use 'show ... = ...flatMap (pure \u2218 f) from rfl' to for"
+    },
+    {
+      "type": "pattern",
+      "context": "session_359",
+      "description": "do-block-pure-bridge: when 'do let a \u2190 l; pure (f a)' fights simp, force the shape via 'show ... = l.flatMap (pure \u2218 f) from rfl' THEN apply List.flatMap_pure_eq_map. Reusable for all monad-laws \u2194 map collapses in noncomputable List defs."
     }
   ],
   "effectiveness": [
@@ -20558,7 +20583,7 @@
     "journal_insights": 2015,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 12,
+    "activity_events": 17,
     "effectiveness_scored": 266
   },
   "by_module": {
