@@ -1966,6 +1966,42 @@ lemma uniformPLApprox_two_eq (y : ℝ) :
   show ((2 : ℝ) / 2 ^ k) * relu ((0 : ℝ) - ((n : ℝ) + 1) / 2 ^ k) = 0
   rw [h_relu, mul_zero]
 
+/-- **Continuity of `plReluSum`** (session 366).
+
+    The PL function `slope0 · y + Σⱼ jumpⱼ · relu(y - tⱼ)` is continuous
+    in `y` for any `slope0` and any list of (jump, threshold) pairs. The
+    proof inducts on `terms`: empty case is the linear `slope0 · y`;
+    cons case adds one continuous term `p.1 · relu(y - p.2)` to the IH.
+    Foundation for `uniformPLApprox_continuous`. -/
+lemma plReluSum_continuous (slope0 : ℝ) (terms : List (ℝ × ℝ)) :
+    Continuous (fun y : ℝ => plReluSum slope0 terms y) := by
+  unfold plReluSum
+  refine Continuous.add (continuous_const.mul continuous_id) ?_
+  induction terms with
+  | nil =>
+    simp only [List.map_nil, List.sum_nil]
+    exact continuous_const
+  | cons p ts ih =>
+    simp only [List.map_cons, List.sum_cons]
+    refine Continuous.add ?_ ih
+    exact continuous_const.mul
+      (relu_continuous.comp (continuous_id.sub continuous_const))
+
+/-- **Continuity of `uniformPLApprox K`** (session 366).
+
+    The variable-`K` PL interpolant of `y²` on `[0, 1]` is continuous on
+    all of `ℝ`. This is a prerequisite for the Path A equality
+    `uniformPLApprox K = yarotskyApprox K` on `[0, 1]` via PL-interpolant
+    uniqueness — both functions are continuous PL interpolants through
+    the same dyadic knots `j / 2^K`, so they coincide once knot-value
+    agreement is established (`uniformPLApprox_at_zero` ✓,
+    `uniformPLApprox_at_one`, `uniformPLApprox_at_knot` upcoming).
+    Companion to `yarotskyApprox_continuous` (line 1206). -/
+lemma uniformPLApprox_continuous (K : ℕ) :
+    Continuous (uniformPLApprox K) := by
+  unfold uniformPLApprox
+  exact plReluSum_continuous _ _
+
 /-- **Step C base case (K = 0): the trivial-depth scaled error bound**
     (session 362). For any `M > 0` and `x` with `|x| ≤ M`,
 

@@ -1,0 +1,106 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#161e30"/>
+    </linearGradient>
+    <radialGradient id="knotGlow" cx="0" cy="0" r="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7afff0" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#7afff0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <text x="450" y="22" text-anchor="middle" font-family="monospace" font-size="13" fill="#cfd6e0">
+    session 367 · uniformPLApprox K is continuous · the bridge to PL uniqueness
+  </text>
+
+  <g transform="translate(40, 50)">
+    <line x1="0" y1="180" x2="395" y2="180" stroke="#4a5568" stroke-width="1"/>
+    <line x1="0" y1="180" x2="0" y2="0" stroke="#4a5568" stroke-width="1"/>
+
+    <text x="-13" y="186" font-family="monospace" font-size="10" fill="#7a849a">0</text>
+    <text x="-13" y="14" font-family="monospace" font-size="10" fill="#7a849a">1</text>
+    <text x="378" y="196" font-family="monospace" font-size="10" fill="#7a849a">1</text>
+
+    <line x1="95" y1="180" x2="95" y2="30" stroke="#2a3148" stroke-width="0.5" stroke-dasharray="2,3"/>
+    <line x1="190" y1="180" x2="190" y2="30" stroke="#2a3148" stroke-width="0.5" stroke-dasharray="2,3"/>
+    <line x1="285" y1="180" x2="285" y2="30" stroke="#2a3148" stroke-width="0.5" stroke-dasharray="2,3"/>
+
+    <path d="M 0 180 L 95 168.75 L 190 135 L 285 78.75 L 380 0" fill="none" stroke="#a06bff" stroke-width="2"/>
+
+    <path d="M 0 180 L 95 168.75 L 190 135 L 285 78.75 L 380 0" fill="none" stroke="#7afff0" stroke-width="1" stroke-dasharray="6,4" stroke-opacity="0.85"/>
+
+    <g>
+      <circle cx="0" cy="180" r="14" fill="url(#knotGlow)"/>
+      <circle cx="0" cy="180" r="3.5" fill="#7afff0"/>
+      <circle cx="95" cy="168.75" r="14" fill="url(#knotGlow)"/>
+      <circle cx="95" cy="168.75" r="3.5" fill="#7afff0"/>
+      <circle cx="190" cy="135" r="14" fill="url(#knotGlow)"/>
+      <circle cx="190" cy="135" r="3.5" fill="#7afff0"/>
+      <circle cx="285" cy="78.75" r="14" fill="url(#knotGlow)"/>
+      <circle cx="285" cy="78.75" r="3.5" fill="#7afff0"/>
+      <circle cx="380" cy="0" r="14" fill="url(#knotGlow)"/>
+      <circle cx="380" cy="0" r="3.5" fill="#7afff0"/>
+    </g>
+
+    <text x="60" y="208" font-family="monospace" font-size="9" fill="#a0aab8">two continuous PL paths through the same dyadic knots</text>
+    <text x="60" y="220" font-family="monospace" font-size="9" fill="#7afff0">⇒ they must coincide on [0, 1]  (PL uniqueness)</text>
+
+    <g transform="translate(8, 8)" font-family="monospace" font-size="9">
+      <rect x="-2" y="-9" width="160" height="38" fill="#0a0e1a" fill-opacity="0.55" stroke="#2a3148" stroke-width="0.5"/>
+      <line x1="0" y1="0" x2="14" y2="0" stroke="#a06bff" stroke-width="2"/>
+      <text x="20" y="3" fill="#cfd6e0">uniformPLApprox K</text>
+      <line x1="0" y1="14" x2="14" y2="14" stroke="#7afff0" stroke-width="1" stroke-dasharray="6,4"/>
+      <text x="20" y="17" fill="#cfd6e0">yarotskyApprox K  (target)</text>
+    </g>
+  </g>
+
+  <g transform="translate(490, 50)">
+    <text x="0" y="0" font-family="monospace" font-size="12" fill="#cfd6e0" font-weight="bold">
+      Path A · Iteration 2 · Continuity
+    </text>
+
+    <text x="0" y="24" font-family="monospace" font-size="10" fill="#a0aab8">
+      plReluSum_continuous (slope0 terms):
+    </text>
+    <text x="14" y="42" font-family="monospace" font-size="10" fill="#7a8a9a">
+      Continuous (fun y ↦ slope₀·y + Σ p∈terms, p₁·relu(y-p₂))
+    </text>
+
+    <text x="0" y="66" font-family="monospace" font-size="10" fill="#cfd6e0">
+      Inductive proof on terms list:
+    </text>
+    <text x="14" y="84" font-family="monospace" font-size="9" fill="#7a8a9a">
+      base [] :  slope₀·y  is linear, hence continuous
+    </text>
+    <text x="14" y="98" font-family="monospace" font-size="9" fill="#7a8a9a">
+      cons p::ts :  add  p₁·relu(y - p₂)  to the IH on ts
+    </text>
+    <text x="14" y="112" font-family="monospace" font-size="9" fill="#7a8a9a">
+      relu_continuous · sub-continuous · const-mul · add
+    </text>
+    <text x="0" y="134" font-family="monospace" font-size="10" fill="#7afff0">
+      ⇒  Continuous (uniformPLApprox K)  ∀ K       ∎
+    </text>
+
+    <line x1="0" y1="152" x2="395" y2="152" stroke="#3a4458" stroke-width="0.5"/>
+
+    <text x="0" y="172" font-family="monospace" font-size="10" fill="#cfd6e0">
+      Why continuity matters here:
+    </text>
+    <text x="14" y="188" font-family="monospace" font-size="9" fill="#a0aab8">
+      uniqueness theorem — two continuous functions agreeing at
+    </text>
+    <text x="14" y="200" font-family="monospace" font-size="9" fill="#a0aab8">
+      every dyadic knot j/2^K and linear in between coincide on [0,1].
+    </text>
+    <text x="14" y="216" font-family="monospace" font-size="9" fill="#7afff0">
+      ⇒  Path A iter 4 reduces to knot identities (iters 1, 3, …)
+    </text>
+  </g>
+
+  <g transform="translate(40, 296)" font-family="monospace" font-size="9" fill="#5a6478">
+    <text x="0" y="0">iteration cadence: scope-pivot from arithmetic-heavy `uniformPLApprox_at_one` (~150 LOC) to structurally cleaner continuity (~25 LOC) — both feed Path A iter 4.</text>
+  </g>
+</svg>
