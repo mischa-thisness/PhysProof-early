@@ -2468,6 +2468,21 @@ lemma yarotskyMLP_apply_eq_finSum (M : ℝ) (K : ℕ) (x : ℝ) :
   rw [reluMLP_apply_1d_1d]
   simp [yarotskyMLP_b₂]
 
+/-- The pair index `(k, s) ↦ 2k + s` packed as an `Equiv` from
+    `Fin (2^K) × Fin 2` to `Fin (2 · 2^K)`. Composes `finProdFinEquiv` with
+    a `Nat.mul_comm` cast. Used by the (next-iteration) equivalence theorem
+    to re-index the Fin sum into a (knot, sign) double sum. -/
+noncomputable def yarotskyMLPIndexEquiv (K : ℕ) :
+    Fin (2 ^ K) × Fin 2 ≃ Fin (2 * 2 ^ K) :=
+  finProdFinEquiv.trans (finCongr (Nat.mul_comm (2 ^ K) 2))
+
+/-- The forward map of `yarotskyMLPIndexEquiv` sends `(k, s) ↦ 2k + s`. -/
+@[simp] lemma yarotskyMLPIndexEquiv_apply_val (K : ℕ)
+    (k : Fin (2 ^ K)) (s : Fin 2) :
+    ((yarotskyMLPIndexEquiv K) (k, s)).val = 2 * k.val + s.val := by
+  simp [yarotskyMLPIndexEquiv, finProdFinEquiv, finCongr]
+  ring
+
 /-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 1` case
     (genuine theorem, Stream C iter 5, session 346).**
 
