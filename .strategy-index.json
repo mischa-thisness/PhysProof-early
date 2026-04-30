@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T11:13:37.458033",
+  "generated": "2026-04-30T11:21:29.446525",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16491,66 +16491,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_360",
-      "description": "session 360: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_360",
-      "description": "Step B: matrix-form encoding for variable-K Yarotsky MLP. Layout: index i = 2k+s where k \u2208 Fin(2^K) is knot, s \u2208 Fin 2 is sign. Slope-0 pair (k=0) gets weight M/2^K; offset pairs (k\u22651) get weight M\u00b72/2^K with bias -k/2^K\u00b7M. The equivalence proof composes reluMLP_apply_1d_1d \u2192 re-index via finProdFin"
-    },
-    {
-      "type": "strategy",
-      "context": "session_361",
-      "description": "session 361: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_361",
-      "description": "Step B equivalence theorem yarotskyMLP_apply_eq_uniformPLApprox. s360 carry-forward names a concrete 8-step plan: (1) rw via apply_eq_finSum + uniformPLApprox_scaled_pos_neg_finset, (2) rw via Equiv.sum_comp on yarotskyMLPIndexEquiv, (3) Fintype.sum_prod_type, (4) Fin.sum_univ_two with by_cases on s"
-    },
-    {
-      "type": "pattern",
-      "context": "yarotskyMLP_apply_eq_uniformPLApprox",
-      "description": "matrix-equivalence-via-resolver-lemmas: when a matrix definition uses if-then-else on i.val % 2 / i.val / 2 etc., proving '(matrix at equiv-mapped index) = (clean form)' as separate resolver lemmas (one per matrix entry) cleanly handles the simp-elaborator friction on the (k, 1) sign branch. Reusabl"
-    },
-    {
-      "type": "strategy",
-      "context": "session_362",
-      "description": "session 362: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_363",
-      "description": "session 363: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_363",
-      "description": "Step C path A (preferred): try to prove uniformPLApprox K = yarotskyApprox K on [0,1] by induction. If equality holds, Step C closes via existing yarotskyApprox_error_bound. Risk: requires uniformPLApprox_succ recursion lemma. Budget: 30-45 min, commit smaller piece if blocked."
-    },
-    {
-      "type": "strategy",
-      "context": "session_364",
-      "description": "session 364: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_364",
-      "description": "Step C path B iteration 1: prove uniformPLApprox_one_error_bound (K=1 case). Structurally analogous to K=0 (s362) but with case-split on [0, M/2] vs [M/2, M] subintervals. Target ~50-80 LOC. Sets the template for the variable-K inductive proof."
-    },
-    {
-      "type": "strategy",
-      "context": "session_365",
-      "description": "session 365: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_365",
-      "description": "Step C K=2 case: mechanical extension of K=0/K=1 template. Four subintervals [0, M/4], [M/4, M/2], [M/2, 3M/4], [3M/4, M], each a quadratic with zeros at the boundaries, AM-GM caps at M\u00b2/64 = M\u00b2/4\u00b3. Estimated ~80-120 LOC."
-    },
-    {
-      "type": "strategy",
       "context": "session_366",
       "description": "session 366: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -16628,6 +16568,11 @@
       "type": "strategy",
       "context": "session_374",
       "description": "session 374: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_375",
+      "description": "session 375: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -20638,7 +20583,7 @@
     "journal_insights": 2015,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 28,
+    "activity_events": 17,
     "effectiveness_scored": 266
   },
   "by_module": {

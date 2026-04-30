@@ -2998,3 +2998,263 @@
 [11:13:54] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [11:13:56] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [11:13:56] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[11:14:02] pipeline_step | phase_d | end: pushed b1d509d3 to Forgejo
+[11:14:02] session_end | 374 | Iter 9 of the Path A campaign. With the s373 bridge in place, the. 0 open, 0 done
+[11:14:02] context |  | 502982/1000000
+[11:14:03] context |  | 502982/1000000
+[11:14:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 114,
+  "tokens_per_proof": 720337,
+  "proof_velocity_h": 0.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 123,
+  "ts": "2026-04-30T11:14:03"
+}
+[11:14:04] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 115,
+  "tokens_per_proof": 720337,
+  "proof_velocity_h": 0.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 123,
+  "ts": "2026-04-30T11:14:04"
+}
+[11:15:07] context |  | 502982/1000000
+[11:15:09] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 180,
+  "tokens_per_proof": 720337,
+  "proof_velocity_h": 0.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 124,
+  "ts": "2026-04-30T11:15:09"
+}
+[11:16:03] pipeline_step | complete | session 374 complete: +-778 proofs, 0 done, 148s
+[11:16:03] calibration | loop_iter_10 | [auto] iteration 9 closed: session 374 iter 9: K=0/1/2 specific cases of _at_one (3 trivial lemmas, ~10 LOC). Three confirming instances mirroring s363-365 pattern. Variable-K still awaits arithmetic iter. 12 sorry-free lemmas across s366-374.
+[11:16:04] pipeline_step | regime | PROOF: 1 attackable sorry(s) available
+[11:16:04] session_start | session_375 | session 375 starting
+[11:16:07] context |  | 502982/1000000
+[11:16:08] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 239,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 125,
+  "ts": "2026-04-30T11:16:08"
+}
+[11:16:08] pipeline_step | build | session 375: build clean
+[11:16:09] pipeline_step | integrity | session 375: warm start — integrity skipped
+[11:16:17] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[11:16:18] pipeline_step | integrity | session 375: all checks complete (0 failures)
+[11:16:18] briefing | session_375 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[11:16:18] briefing | session_375 | compose start
+[11:16:19] briefing | session_375 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[11:16:19] briefing | session_375 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[11:16:19] briefing | session_375 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[11:16:20] briefing | session_375 | tier: SELF-AUDIT (blind spots · instructions)
+[11:16:20] briefing | session_375 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[11:16:20] briefing | session_375 | compose complete · 91KB · 40 sections
+[11:16:20] briefing | session_375 | REFERENCE tier → .session-briefing.reference.md (37KB, lazy)
+[11:16:20] pipeline_step | briefing | session 375: briefing written (91KB)
+[11:16:23] context |  | 0/1000000
+[11:16:24] context |  | 502982/1000000
+[11:16:25] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 256,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 125,
+  "ts": "2026-04-30T11:16:25"
+}
+[11:16:26] build | 375 | session start: build clean (32111 lines, 0
+0 sorry)
+[11:16:27] context |  | 502982/1000000
+[11:16:29] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 259,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 125,
+  "ts": "2026-04-30T11:16:29"
+}
+[11:17:08] strategy | session_375 | session 375: briefing ingested; specific strategy events to follow as work begins
+[11:17:09] session_start | session_375 | briefing ingested — session 375 active
+[11:17:09] insight | session_375_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0d1117" rx="4"/>
+
+  <!-- Art: starchart -->
+  <line x1="0" y1="0" x2="0" y2="70" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="100" y1="0" x2="100" y2="70" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="200" y1="0" x2="200" y2="70" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="300" y1="0" x2="300" y2="70" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="400" y1="0" x2="400" y2="70" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="500" y1="0" x2="500" y2="70" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="600" y1="0" x2="600" y2="70" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="700" y1="0" x2="700" y2="70" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="800" y1="0" x2="800" y2="70" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="900" y1="0" x2="900" y2="70" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="0" y1="0" x2="900" y2="0" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="0" y1="14" x2="900" y2="14" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="0" y1="28" x2="900" y2="28" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="0" y1="42" x2="900" y2="42" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="0" y1="56" x2="900" y2="56" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<line x1="0" y1="70" x2="900" y2="70" stroke="#44475a" stroke-width="0.3" opacity="0.15"/>
+<circle cx="180" cy="47" r="4" fill="#50fa7b" opacity="0.8" filter="url(#briefGlow)"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#50fa7b" font-size="9" font-family="monospace" font-weight="bold">SESSION 375</text>
+  <text x="310" y="14" fill="#ffb86c" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff79c6" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0d1117" rx="2" stroke="#44475a" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ffb86c" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#44475a" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#44475a" font-size="7" font-family="monospace">compliance: 73/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-30 11:17</text>
+  <text x="700" y="58" fill="#44475a" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">the proof engine awakens</text>
+</svg>
+[11:17:31] context |  | 503393/1000000
+[11:17:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 324,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 126,
+  "ts": "2026-04-30T11:17:33"
+}
+[11:18:27] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | FAIL 12s · 4 errors · error: NeuralApproximation.lean:2819:10: Type mismatch error: NeuralApproximation.lean:2809:31: unsolved goals 
+[11:18:36] context |  | 513094/1000000
+[11:18:37] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 388,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 128,
+  "ts": "2026-04-30T11:18:37"
+}
+[11:18:50] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 13s · 20264 lines · 823 warn · 0 sorry
+[11:19:41] context |  | 513094/1000000
+[11:19:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 454,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 129,
+  "ts": "2026-04-30T11:19:43"
+}
+[11:20:46] context |  | 521701/1000000
+[11:20:47] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 518,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [],
+  "session_elapsed_min": 130,
+  "ts": "2026-04-30T11:20:47"
+}
+[11:21:46] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[11:21:47] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[11:21:48] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[11:21:50] context |  | 523860/1000000
