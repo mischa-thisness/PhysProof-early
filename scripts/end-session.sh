@@ -758,6 +758,21 @@ if [ -n "$LATEST_J" ]; then
         echo "  SVG: $(basename "$LATEST_SVG") ($SIZE bytes, hand-authored)"
         # Smoke-check the latest SVG for template-smell / overflow (non-blocking).
         python3 scripts/smoke-session-svg.py "$LATEST_SVG" 2>/dev/null | sed 's/^/  /' || true
+        # Banner if overlap/font findings exist — sessions 340-357 silently
+        # shipped 12 broken SVGs because the warnings above were buried in
+        # the end log. Surface a prompt the next session can't miss.
+        SVG_COUNTS=$(python3 scripts/smoke-session-svg.py --counts "$LATEST_SVG" 2>/dev/null || true)
+        SVG_OVERLAPS=$(echo "$SVG_COUNTS" | sed -n 's/.*overlaps=\([0-9]*\).*/\1/p')
+        SVG_FONT=$(echo "$SVG_COUNTS" | sed -n 's/.*font=\([0-9]*\).*/\1/p')
+        if [ "${SVG_OVERLAPS:-0}" -gt 0 ] || [ "${SVG_FONT:-0}" -gt 0 ]; then
+            echo ""
+            echo "  ╭─────────────────────────────────────────────────────────────╮"
+            echo "  │  ⚠ SVG TEXT OVERLAP: $(basename "$LATEST_SVG")"
+            echo "  │  overlaps=${SVG_OVERLAPS:-0} font-floor=${SVG_FONT:-0} — fix before cycling."
+            echo "  │  See docs/SVG-PROTOCOL.md (text-overlap rules, 8pt floor)."
+            echo "  │  Run: python3 scripts/smoke-session-svg.py $LATEST_SVG"
+            echo "  ╰─────────────────────────────────────────────────────────────╯"
+        fi
     else
         echo ""
         echo "  ⚠ MISSING: $(basename "$LATEST_SVG")"

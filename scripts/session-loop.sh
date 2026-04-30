@@ -322,6 +322,31 @@ PROTOCOL
             echo "-> Journal exists: $EXPECTED_JOURNAL"
         fi
 
+        # SVG smoke gate (added 2026-04-29). Sessions 340-357 silently
+        # shipped 12 SVGs with text overlaps because end-session.sh's
+        # warning was buried in the log. Block the cycle here when the
+        # latest session SVG has overlaps or sub-floor fonts. Hand-fixing
+        # the SVG before resume is the cost; over-the-shoulder review of
+        # past sessions has been the actual cost.
+        SVG_GATE_LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+        if [ -n "$SVG_GATE_LATEST_J" ]; then
+            SVG_GATE_LATEST_SVG="${SVG_GATE_LATEST_J%.md}.svg"
+            if [ -f "$SVG_GATE_LATEST_SVG" ]; then
+                if ! python3 scripts/smoke-session-svg.py --strict "$SVG_GATE_LATEST_SVG" >/dev/null 2>&1; then
+                    echo ""
+                    echo "  ╭─────────────────────────────────────────────────────────────╮"
+                    echo "  │  ⚠ LOOP BLOCKED — SVG TEXT OVERLAP"
+                    echo "  │  $(basename "$SVG_GATE_LATEST_SVG") has overlap or sub-floor font findings."
+                    echo "  │  Fix the SVG (see docs/SVG-PROTOCOL.md) before resuming."
+                    echo "  │  Run: python3 scripts/smoke-session-svg.py $SVG_GATE_LATEST_SVG"
+                    echo "  ╰─────────────────────────────────────────────────────────────╯"
+                    log_stop_reason "svg_overlap" "latest session SVG has unresolved text overlap"
+                    bash scripts/emit.sh stuck "svg_smoke" "loop paused: $(basename "$SVG_GATE_LATEST_SVG") text overlap" 2>/dev/null || true
+                    exit 1
+                fi
+            fi
+        fi
+
         # End current session (warm = skip redundant integrity checks)
         bash scripts/end-session.sh --warm "$MSG"
 

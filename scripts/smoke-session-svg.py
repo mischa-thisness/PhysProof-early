@@ -19,6 +19,8 @@ Usage:
     python3 scripts/smoke-session-svg.py              # check all JOURNAL/session-*.svg
     python3 scripts/smoke-session-svg.py --latest     # check only the most recent
     python3 scripts/smoke-session-svg.py PATH.svg ... # check specific files
+    python3 scripts/smoke-session-svg.py --strict ... # exit 1 if any overlap/font-floor
+    python3 scripts/smoke-session-svg.py --counts ... # one-line count summary, exit 0
 """
 import re
 import sys
@@ -331,6 +333,15 @@ def check_svg(path: Path) -> list:
 
 def main():
     args = sys.argv[1:]
+    strict = False
+    counts_only = False
+    if '--strict' in args:
+        strict = True
+        args = [a for a in args if a != '--strict']
+    if '--counts' in args:
+        counts_only = True
+        args = [a for a in args if a != '--counts']
+
     if not args:
         paths = sorted(glob.glob('JOURNAL/session-*.svg'))
     elif args == ['--latest']:
@@ -340,6 +351,9 @@ def main():
 
     total_warnings = 0
     flagged_files = 0
+    overlap_count = 0
+    band_count = 0
+    font_count = 0
     for p in paths:
         path = Path(p)
         if not path.exists():
@@ -349,19 +363,41 @@ def main():
         if findings:
             flagged_files += 1
             total_warnings += len(findings)
-            print(f"{path.name}:")
             for f in findings:
-                print(f)
+                if 'TEXT-OVERLAP' in f:
+                    overlap_count += 1
+                elif 'BAND-GUTTER' in f:
+                    band_count += 1
+                elif 'FONT-TOO-SMALL' in f:
+                    font_count += 1
+            if not counts_only:
+                print(f"{path.name}:")
+                for f in findings:
+                    print(f)
 
-    if flagged_files == 0:
+    if counts_only:
+        # One-line summary suitable for end-session.sh banner.
+        if flagged_files == 0:
+            print(f"smoke-session-svg: clean ({len(paths)} SVG)")
+        else:
+            print(
+                f"smoke-session-svg: {flagged_files}/{len(paths)} flagged · "
+                f"overlaps={overlap_count} band={band_count} font={font_count}"
+            )
+    elif flagged_files == 0:
         print(f"smoke-session-svg: {len(paths)} SVG(s) clean")
     else:
         print(
             f"smoke-session-svg: {flagged_files}/{len(paths)} SVG(s) flagged, "
-            f"{total_warnings} warning(s)"
+            f"{total_warnings} warning(s) "
+            f"(overlap={overlap_count} band={band_count} font={font_count})"
         )
 
-    # Always exit 0 — smoke warnings don't block the end flow.
+    # Strict mode: exit 1 if any overlap or font-floor finding.
+    # Band-gutter alone is advisory (1px crossings are common); the gating
+    # signal is collisions + sub-floor text, which always indicate a real bug.
+    if strict and (overlap_count > 0 or font_count > 0):
+        return 1
     return 0
 
 
