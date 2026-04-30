@@ -3198,3 +3198,807 @@
 [17:29:32] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [17:29:34] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [17:29:34] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[17:29:39] pipeline_step | phase_d | end: pushed 173f0122 to Forgejo
+[17:29:39] session_end | 357 | Continue the multi-session arc on `relu_squaring_of_yarotsky` — the headline 2-layer Yarotsky squaring approximation theorem with a single open `sorry` (named referent: PL-to-2-layer width-blowup enco. 0 open, 0 done
+[17:29:40] context |  | 300119/1000000
+[17:29:41] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 11966,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 31,
+  "ts": "2026-04-29T17:29:41"
+}
+[17:31:34] pipeline_step | complete | session 357 complete: +-778 proofs, 0 done, 140s
+[20:22:24] session_start | session_358 | session 358 starting
+[20:22:27] context |  | 57758/1000000
+[20:22:29] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 22333,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 0,
+  "ts": "2026-04-29T20:22:29"
+}
+[20:22:38] pipeline_step | build | session 358: build clean
+[20:22:47] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[20:22:56] pipeline_step | integrity | session 358: all checks complete (0 failures)
+[20:22:56] briefing | session_358 | compose start
+[20:22:56] briefing | session_358 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[20:22:57] briefing | session_358 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[20:22:57] briefing | session_358 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[20:22:58] briefing | session_358 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[20:22:59] briefing | session_358 | tier: SELF-AUDIT (blind spots · instructions)
+[20:22:59] briefing | session_358 | REFERENCE tier → .session-briefing.reference.md (41KB, lazy)
+[20:22:59] briefing | session_358 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[20:22:59] briefing | session_358 | compose complete · 94KB · 40 sections
+[20:22:59] pipeline_step | briefing | session 358: briefing written (94KB)
+[20:23:02] context |  | 0/1000000
+[20:23:02] context |  | 57758/1000000
+[20:23:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 25,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 1,
+  "ts": "2026-04-29T20:23:03"
+}
+[20:23:04] build | 358 | session start: build clean (32098 lines, 0
+0 sorry)
+[20:23:06] context |  | 57758/1000000
+[20:23:07] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 29,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 1,
+  "ts": "2026-04-29T20:23:07"
+}
+[20:23:25] strategy | session_358 | session 358: briefing ingested; specific strategy events to follow as work begins
+[20:23:26] session_start | session_358 | briefing ingested — session 358 active
+[20:23:27] insight | session_358_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0d1117" rx="4"/>
+
+  <!-- Art: compass -->
+  <circle cx="96" cy="35" r="22" fill="none" stroke="#50fa7b" stroke-width="0.8" opacity="0.3"/>
+<text x="96" y="9" text-anchor="middle" font-family="monospace" font-size="6" fill="#44475a" opacity="0.5">N</text>
+<text x="124" y="37" text-anchor="middle" font-family="monospace" font-size="6" fill="#44475a" opacity="0.5">E</text>
+<text x="96" y="65" text-anchor="middle" font-family="monospace" font-size="6" fill="#44475a" opacity="0.5">S</text>
+<text x="68" y="37" text-anchor="middle" font-family="monospace" font-size="6" fill="#44475a" opacity="0.5">W</text>
+<line x1="96" y1="35" x2="96" y2="53" stroke="#ffb86c" stroke-width="2" opacity="0.6"/>
+<circle cx="96" cy="35" r="3" fill="#50fa7b" opacity="0.7"/>
+<line x1="116" y1="35" x2="118" y2="35" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="113" y1="45" x2="115" y2="46" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="106" y1="52" x2="107" y2="54" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="96" y1="55" x2="96" y2="57" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="86" y1="52" x2="85" y2="54" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="79" y1="45" x2="77" y2="46" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="76" y1="35" x2="74" y2="35" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="79" y1="25" x2="77" y2="24" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="86" y1="18" x2="85" y2="16" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="96" y1="15" x2="96" y2="13" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="106" y1="18" x2="107" y2="16" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="113" y1="25" x2="115" y2="24" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#50fa7b" font-size="9" font-family="monospace" font-weight="bold">SESSION 358</text>
+  <text x="310" y="14" fill="#ffb86c" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff79c6" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0d1117" rx="2" stroke="#44475a" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ffb86c" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#44475a" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#44475a" font-size="7" font-family="monospace">compliance: 45/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-29 20:23</text>
+  <text x="700" y="58" fill="#44475a" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">reality check in progress</text>
+</svg>
+[20:24:09] context |  | 113621/1000000
+[20:24:12] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 94,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 2,
+  "ts": "2026-04-29T20:24:12"
+}
+[20:25:15] context |  | 163621/1000000
+[20:25:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 159,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 3,
+  "ts": "2026-04-29T20:25:17"
+}
+[20:26:20] context |  | 171981/1000000
+[20:26:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 224,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 4,
+  "ts": "2026-04-29T20:26:22"
+}
+[20:26:37] session_start | 358 | PROOF: variable-K scaled pos-neg form lemma — generalize s357 sanity bridges to arbitrary K via list induction; sets up matrix-form encoding for relu_squaring_of_yarotsky
+[20:26:45] strategy | relu_squaring_of_yarotsky | Building on s357 math identity (plReluSum_scaled_eq_pos_neg_form). Step A: generalize the K=1/K=2 sanity bridges to a single variable-K lemma 'uniformPLApprox_scaled_pos_neg' via list induction over uniformPLApprox's terms list. Direct specialization of s357 identity. Step B (next iter): matrix-form encoding via finProdFinEquiv re-indexing.
+[20:27:25] context |  | 173995/1000000
+[20:27:27] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 289,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 5,
+  "ts": "2026-04-29T20:27:27"
+}
+[20:28:17] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | FAIL 12s · 3 errors · error: NeuralApproximation.lean:2303:45: failed to prove positivity/nonnegativity/nonzeroness error: Lean exited with code 1 
+[20:28:30] context |  | 182609/1000000
+[20:28:32] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 354,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 6,
+  "ts": "2026-04-29T20:28:32"
+}
+[20:29:35] context |  | 190916/1000000
+[20:29:37] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 419,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 7,
+  "ts": "2026-04-29T20:29:37"
+}
+[20:30:39] context |  | 196664/1000000
+[20:30:41] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 483,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 8,
+  "ts": "2026-04-29T20:30:41"
+}
+[20:31:44] context |  | 199553/1000000
+[20:31:46] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 548,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 9,
+  "ts": "2026-04-29T20:31:46"
+}
+[20:32:49] context |  | 205056/1000000
+[20:32:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 613,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 11,
+  "ts": "2026-04-29T20:32:51"
+}
+[20:33:28] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | FAIL 11s · 3 errors · error: NeuralApproximation.lean:2292:29: unsolved goals error: Lean exited with code 1 
+[20:33:54] context |  | 207391/1000000
+[20:33:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 678,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 12,
+  "ts": "2026-04-29T20:33:56"
+}
+[20:34:59] context |  | 215254/1000000
+[20:35:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 743,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 13,
+  "ts": "2026-04-29T20:35:00"
+}
+[20:36:03] context |  | 217487/1000000
+[20:36:05] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 807,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 14,
+  "ts": "2026-04-29T20:36:05"
+}
+[20:37:08] context |  | 225963/1000000
+[20:37:10] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 872,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 15,
+  "ts": "2026-04-29T20:37:10"
+}
+[20:38:13] context |  | 229322/1000000
+[20:38:15] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 937,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 16,
+  "ts": "2026-04-29T20:38:15"
+}
+[20:38:42] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | FAIL 11s · 3 errors · error: NeuralApproximation.lean:2309:37: Tactic `rcases` failed: scrutinee has type error: Lean exited with code 1 
+[20:39:18] context |  | 233566/1000000
+[20:39:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1003,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 17,
+  "ts": "2026-04-29T20:39:20"
+}
+[20:40:26] context |  | 238230/1000000
+[20:40:28] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1070,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 18,
+  "ts": "2026-04-29T20:40:28"
+}
+[20:41:31] context |  | 243663/1000000
+[20:41:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1135,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 19,
+  "ts": "2026-04-29T20:41:33"
+}
+[20:42:27] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 13s · 20251 lines · 821 warn · 0 sorry
+[20:42:36] context |  | 247246/1000000
+[20:42:38] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1200,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 20,
+  "ts": "2026-04-29T20:42:38"
+}
+[20:42:43] discovery | relu_squaring_of_yarotsky | Step A landed: uniformPLApprox_scaled_pos_neg generalizes the K=1/K=2 sanity bridges to arbitrary K via direct specialization of the s357 math identity. ~50 LOC, sorry-free. Plus helper yarotskyTerms + uniformPLApprox_eq_plReluSum bridge lemma. Path forward: matrix-form encoding via finProdFinEquiv re-indexing.
+[20:43:41] context |  | 248619/1000000
+[20:43:43] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1265,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 21,
+  "ts": "2026-04-29T20:43:43"
+}
+[20:44:46] context |  | 258882/1000000
+[20:44:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1330,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 23,
+  "ts": "2026-04-29T20:44:48"
+}
+[20:45:51] context |  | 263760/1000000
+[20:45:54] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1396,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 24,
+  "ts": "2026-04-29T20:45:54"
+}
+[20:46:16] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | FAIL 12s · 5 errors · error: NeuralApproximation.lean:2371:59: unexpected token '='; expected 'by' or 'from' error: NeuralApproximation.lean:2367:11: type expected, got 
+[20:47:01] context |  | 271529/1000000
+[20:47:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1465,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 25,
+  "ts": "2026-04-29T20:47:03"
+}
+[20:48:06] context |  | 274771/1000000
+[20:48:08] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1530,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 26,
+  "ts": "2026-04-29T20:48:08"
+}
+[20:49:11] context |  | 280731/1000000
+[20:49:11] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 13s · 20251 lines · 821 warn · 0 sorry
+[20:49:12] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1594,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 27,
+  "ts": "2026-04-29T20:49:12"
+}
+[20:49:32] lakebuild | full | PASS 12s · 32098 lines · 2602 warn · 0 sorry
+[20:49:58] pattern | uniformPLApprox | PATTERN: type-ascription-vs-coercion in Lean lambdas. fun j with (j : R) coercion in body when binder type is unknown causes Lean to infer j : R AND insert implicit Nat.cast over input list via do-notation desugaring. The List monad pure resolves to singleton; membership extraction uses simp [List.bind_eq_flatMap, List.mem_flatMap, List.mem_singleton, List.pure_def] to recover the natural witness.
+[20:50:15] context |  | 282269/1000000
+[20:50:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 44,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 28,
+  "ts": "2026-04-29T20:50:17"
+}
+[20:51:19] context |  | 291099/1000000
+[20:51:21] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 108,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 29,
+  "ts": "2026-04-29T20:51:21"
+}
+[20:52:25] context |  | 298098/1000000
+[20:52:27] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 175,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 30,
+  "ts": "2026-04-29T20:52:27"
+}
+[20:53:31] context |  | 298278/1000000
+[20:53:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 241,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 31,
+  "ts": "2026-04-29T20:53:33"
+}
+[20:54:37] context |  | 298278/1000000
+[20:54:39] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 306,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 32,
+  "ts": "2026-04-29T20:54:39"
+}
+[20:55:31] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[20:55:33] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[20:55:33] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json

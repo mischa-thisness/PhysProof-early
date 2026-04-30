@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-29T17:29:35-06:00 -->
+<!-- Last updated: 2026-04-29T20:55:34-06:00 -->
 
 ## Current Project State
 
@@ -691,11 +691,16 @@ Build completed successfully.
 - `annihilationComponent_adjoint` — session 237
 
 ### Sessions Completed
-       357 sessions
+       358 sessions
 
 ### Next Priority
-The natural next pieces are independent and either could land first:
+### Predictions for next session
 
-1. **Matrix-form encoding for variable `K`.** Define `yarotskyMLP K M` as four explicit matrices, prove `reluMLP yarotskyMLP K M (fun _ => x) 0 = M^2 · uniformPLApprox K (|x|/M)` using `finProdFinEquiv` re-indexing + this session's math identity.
+- **`uniformPLApprox_scaled_pos_neg_finset`** (NeuralApproximation.lean,
+  near line 2330): EASY-MEDIUM, ~50 LOC. The conversion from `List.sum
+  ((yarotskyTerms K).map f)` to `Finset.sum (Finset.range (2^K - 1)) g`.
+  The do-block ↔ `List.map Nat.cast` translation is the only hard part;
+  once settled, `Finset.sum_range` closes it. Risk: figuring out the
+  right simp lemma sequence to handle the do-block desugaring. 30-60 min.
 
-2. **Variable-K error bound.** `|M² · uniformPLApprox K (|x|/M) - x²| ≤ M²/4^(K+1)` for `|x| ≤ M`. Proof: case-split-by-find on which subinterval, factor, AM-GM. Estimated 200–300 LO
+- **`yarotskyMLP_W₁` etc.** (Step

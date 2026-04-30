@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-29T17:29:15.453520",
+  "generated": "2026-04-29T20:55:14.373502",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -10173,9 +10173,9 @@
         "neural_gap_detection",
         "prediction_equiv"
       ],
-      "attempts": 5,
-      "last_attempt": "2026-04-29T17:14:52.372868",
-      "last_attempt_notes": "[success] decomposition:math-identity-pos-neg-form: Math identity plReluSum_scaled_eq_pos_neg_form proved sorry-free (~50 LOC). Plus relu_smul_nonneg helper. Identity: M\u00b2 \u00b7 plReluSum slope0 terms (|x|/M) = pos-neg ReLU decomposition. The mathematical core that lets the matrix-form encoding be derived mechanically. Build clean (8294 jobs).",
+      "attempts": 7,
+      "last_attempt": "2026-04-29T20:42:52.359985",
+      "last_attempt_notes": "[success] decomposition:variable-K-scaled-pos-neg: Landed uniformPLApprox_scaled_pos_neg + yarotskyTerms + uniformPLApprox_eq_plReluSum (~70 LOC sorry-free). Generalizes s357 sanity bridges to arbitrary K. Tricky: original uniformPLApprox uses do-notation that auto-coerces List \u2115 \u2192 List \u211d via pure \u2191a; resolved by matching this shape in yarotskyTerms def. Step A complete; next is matrix-form encoding (Step B).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10221,13 +10221,27 @@
           "result": "success",
           "reason": "Math identity plReluSum_scaled_eq_pos_neg_form proved sorry-free (~50 LOC). Plus relu_smul_nonneg helper. Identity: M\u00b2 \u00b7 plReluSum slope0 terms (|x|/M) = pos-neg ReLU decomposition. The mathematical core that lets the matrix-form encoding be derived mechanically. Build clean (8294 jobs).",
           "timestamp": "2026-04-29T17:14:52.372868"
+        },
+        {
+          "session": 358,
+          "strategy": "decomposition:variable-K-scaled-pos-neg-list",
+          "result": "partial",
+          "reason": "Started: generalizing s357 sanity bridges (uniformPLApprox_one/two_scaled_pos_neg) to arbitrary K via direct specialization of plReluSum_scaled_eq_pos_neg_form on the uniformPLApprox K terms list. Builds on s357 math identity and the K=1/K=2 templates.",
+          "timestamp": "2026-04-29T20:27:35.051316"
+        },
+        {
+          "session": 358,
+          "strategy": "decomposition:variable-K-scaled-pos-neg",
+          "result": "success",
+          "reason": "Landed uniformPLApprox_scaled_pos_neg + yarotskyTerms + uniformPLApprox_eq_plReluSum (~70 LOC sorry-free). Generalizes s357 sanity bridges to arbitrary K. Tricky: original uniformPLApprox uses do-notation that auto-coerces List \u2115 \u2192 List \u211d via pure \u2191a; resolved by matching this shape in yarotskyTerms def. Step A complete; next is matrix-form encoding (Step B).",
+          "timestamp": "2026-04-29T20:42:52.359985"
         }
       ],
       "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3563,
+      "line": 3637,
       "name": "theorem universal_approximation_certified_unconditional",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified_unconditional",
@@ -10318,7 +10332,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 8 lines. approx_bound is component-wise, abs_le.mp extracts gap_fn \u2265 network - \u03b5 > 2\u03b5 - \u03b5 > 0.",
-      "line": 3775,
+      "line": 3849,
       "missing_typeclasses": [],
       "name": "theorem neural_certified_gap_detection",
       "reference": "",
@@ -10364,7 +10378,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 5 lines. Zero network trivially approximates zero placeholder target function.",
-      "line": 3811,
+      "line": 3885,
       "missing_typeclasses": [],
       "name": "theorem neural_extends_bf_gap_detector",
       "reference": "Hornik, Neural Networks 4 (1991) 251-257",

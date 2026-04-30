@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-04-29T23:29:22Z",
+  "generated_at": "2026-04-30T02:55:21Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -45,7 +45,7 @@
       "class": "attackable",
       "verdict": "RED",
       "raw_verdict": "RED",
-      "attempts": 5,
+      "attempts": 7,
       "distinct_families": 1,
       "probes": 0,
       "mathlib_searches": 0,
@@ -53,12 +53,13 @@
       "postmortem_written": false,
       "ladder_max_step": 3,
       "family_counts": {
-        "decomposition": 5
+        "decomposition": 7
       },
       "sessions_touched": [
         347,
         348,
-        357
+        357,
+        358
       ],
       "unmet": [
         "strategy families 1/3",
