@@ -2998,3 +2998,413 @@
 [22:04:07] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [22:04:09] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [22:04:09] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[22:04:15] pipeline_step | phase_d | end: pushed 333cb5f9 to Forgejo
+[22:04:15] session_end | 360 | Session 359 closed Step A (the math identity, the list form, the finset. 0 open, 0 done
+[22:04:15] context |  | 323430/1000000
+[22:04:16] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1586,
+  "tokens_per_proof": 88813,
+  "proof_velocity_h": 4.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 39,
+  "ts": "2026-04-29T22:04:16"
+}
+[22:04:23] context |  | 323430/1000000
+[22:04:25] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1595,
+  "tokens_per_proof": 88813,
+  "proof_velocity_h": 4.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 39,
+  "ts": "2026-04-29T22:04:25"
+}
+[22:05:28] context |  | 323430/1000000
+[22:05:30] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1660,
+  "tokens_per_proof": 88813,
+  "proof_velocity_h": 4.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 40,
+  "ts": "2026-04-29T22:05:30"
+}
+[22:06:17] pipeline_step | complete | session 360 complete: +-778 proofs, 0 done, 149s
+[22:06:17] calibration | loop_iter_3 | [auto] iteration 2 closed: 1 proved + foundations: yarotskyMLP_W₁/b₁/W₂/b₂ matrices, yarotskyMLP_apply_eq_finSum, yarotskyMLPIndexEquiv (Step B foundations, ~50 LOC sorry-free). Equivalence theorem yarotskyMLP_apply_eq_uniformPLApprox is concrete-plan carry-forward — first attempt hit simp-elaborator friction on (k,1) sign branch, fix is by_cases earlier. Next iter: 100-150 LOC equivalence theorem.
+[22:06:18] pipeline_step | regime | PROOF: 1 attackable sorry(s) available
+[22:06:19] session_start | session_361 | session 361 starting
+[22:06:21] context |  | 323430/1000000
+[22:06:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1712,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 41,
+  "ts": "2026-04-29T22:06:22"
+}
+[22:06:33] pipeline_step | build | session 361: build clean
+[22:06:34] pipeline_step | integrity | session 361: warm start — integrity skipped
+[22:06:41] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[22:06:43] pipeline_step | integrity | session 361: all checks complete (0 failures)
+[22:06:43] briefing | session_361 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[22:06:43] briefing | session_361 | compose start
+[22:06:44] briefing | session_361 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[22:06:44] briefing | session_361 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[22:06:44] briefing | session_361 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[22:06:45] briefing | session_361 | tier: SELF-AUDIT (blind spots · instructions)
+[22:06:45] briefing | session_361 | REFERENCE tier → .session-briefing.reference.md (43KB, lazy)
+[22:06:45] briefing | session_361 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[22:06:45] briefing | session_361 | compose complete · 93KB · 40 sections
+[22:06:45] pipeline_step | briefing | session 361: briefing written (93KB)
+[22:06:48] context |  | 0/1000000
+[22:06:49] context |  | 323430/1000000
+[22:06:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 18,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7
+  ],
+  "session_elapsed_min": 41,
+  "ts": "2026-04-29T22:06:51"
+}
+[22:06:51] build | 361 | session start: build clean (32098 lines, 0
+0 sorry)
+[22:06:59] strategy | session_361 | session 361: briefing ingested; specific strategy events to follow as work begins
+[22:07:00] session_start | session_361 | briefing ingested — session 361 active
+[22:07:05] emit_queued | session_start | dashboard unreachable
+[22:07:05] insight | session_361_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0e1008" rx="4"/>
+
+  <!-- Art: terrain -->
+  <polygon points="0,70 0,22 75,16 150,22 225,12 300,10 375,31 450,16 525,28 600,26 675,23 750,27 825,20 900,22 900,70" fill="#88ff44" opacity="0.12"/>
+<polyline points="0,22 75,16 150,22 225,12 300,10 375,31 450,16 525,28 600,26 675,23 750,27 825,20 900,22" fill="none" stroke="#88ff44" stroke-width="1.5" opacity="0.4"/>
+<circle cx="0" cy="22" r="1.8" fill="#ffffff" opacity="0.4"/>
+<circle cx="75" cy="16" r="2.0" fill="#ffffff" opacity="0.4"/>
+<circle cx="150" cy="22" r="1.8" fill="#ffffff" opacity="0.4"/>
+<circle cx="225" cy="12" r="2.4" fill="#ffffff" opacity="0.4"/>
+<circle cx="300" cy="10" r="2.5" fill="#ffffff" opacity="0.4"/>
+<circle cx="450" cy="16" r="2.7" fill="#ffffff" opacity="0.4"/>
+<circle cx="675" cy="23" r="1.6" fill="#ffffff" opacity="0.4"/>
+<circle cx="825" cy="20" r="2.2" fill="#ffffff" opacity="0.4"/>
+<circle cx="900" cy="22" r="2.2" fill="#ffffff" opacity="0.4"/>
+<circle cx="350" cy="6" r="0.5" fill="#f8f8f2" opacity="0.39"/>
+<circle cx="261" cy="29" r="0.5" fill="#f8f8f2" opacity="0.36"/>
+<circle cx="558" cy="8" r="0.8" fill="#f8f8f2" opacity="0.32"/>
+<circle cx="74" cy="25" r="0.8" fill="#f8f8f2" opacity="0.47"/>
+<circle cx="179" cy="30" r="0.7" fill="#f8f8f2" opacity="0.34"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#88ff44" font-size="9" font-family="monospace" font-weight="bold">SESSION 361</text>
+  <text x="310" y="14" fill="#44aaff" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff8844" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0e1008" rx="2" stroke="#335533" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#44aaff" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#335533" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#335533" font-size="7" font-family="monospace">compliance: 86/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-29 22:07</text>
+  <text x="700" y="58" fill="#335533" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">the gap narrows</text>
+</svg>
+[22:07:06] queue_flush | 1 sent, 0 remain
+[22:07:22] strategy | session_361 | Step B equivalence theorem yarotskyMLP_apply_eq_uniformPLApprox. s360 carry-forward names a concrete 8-step plan: (1) rw via apply_eq_finSum + uniformPLApprox_scaled_pos_neg_finset, (2) rw via Equiv.sum_comp on yarotskyMLPIndexEquiv, (3) Fintype.sum_prod_type, (4) Fin.sum_univ_two with by_cases on s BEFORE matrix substitution, (5) Fin.sum_univ_eq_sum_range, (6) split off k=0, (7) reindex j=k-1, (8) match coefficients via ring.
+[22:08:26] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 12s · 20251 lines · 821 warn · 0 sorry
+[22:08:44] proved | yarotskyMLP_W₁_at | Resolver lemma 1/3: W₁ at equiv-mapped index resolves by sign bit s. Uses omega + Nat reduction. ~10 LOC.
+[22:08:44] insight | celebration_yarotskyMLP_W₁_at | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#0d1117" rx="4"/>
+
+  <!-- Art: galaxy -->
+  <g style="transform-origin:55px 35px; animation: celebSpin 39s linear infinite">
+<circle cx="58.9" cy="34.6" r="1.0" fill="#ff79c6" opacity="0.57"/>
+<circle cx="60.2" cy="36.4" r="0.9" fill="#ff79c6" opacity="0.67"/>
+<circle cx="58.2" cy="38.4" r="1.0" fill="#ffffaa" opacity="0.56"/>
+<circle cx="54.2" cy="39.9" r="1.0" fill="#f1fa8c" opacity="0.63"/>
+<circle cx="50.7" cy="39.2" r="1.2" fill="#ffffaa" opacity="0.21"/>
+<circle cx="44.0" cy="38.9" r="0.9" fill="#ffffaa" opacity="0.42"/>
+<circle cx="41.1" cy="35.1" r="0.5" fill="#f1fa8c" opacity="0.43"/>
+<circle cx="39.3" cy="29.6" r="0.9" fill="#f1fa8c" opacity="0.65"/>
+<circle cx="48.3" cy="27.7" r="1.0" fill="#ffffaa" opacity="0.54"/>
+<circle cx="54.3" cy="24.9" r="1.2" fill="#f1fa8c" opacity="0.35"/>
+<circle cx="66.1" cy="23.9" r="0.9" fill="#ffffaa" opacity="0.51"/>
+<circle cx="76.6" cy="27.7" r="0.3" fill="#ffffaa" opacity="0.37"/>
+<circle cx="76.7" cy="35.4" r="0.8" fill="#ff79c6" opacity="0.55"/>
+<circle cx="73.6" cy="40.8" r="0.6" fill="#f1fa8c" opacity="0.67"/>
+<circle cx="67.6" cy="46.8" r="1.2" fill="#ff79c6" opacity="0.49"/>
+<circle cx="55.4" cy="56.1" r="0.6" fill="#ffffaa" opacity="0.28"/>
+<circle cx="41.7" cy="48.2" r="1.0" fill="#f1fa8c" opacity="0.36"/>
+<circle cx="27.2" cy="44.5" r="0.5" fill="#f1fa8c" opacity="0.25"/>
+<circle cx="55.9" cy="36.7" r="0.4" fill="#ff79c6" opacity="0.53"/>
+<circle cx="52.2" cy="37.4" r="0.5" fill="#ffffaa" opacity="0.66"/>
+<circle cx="50.4" cy="37.1" r="0.7" fill="#f1fa8c" opacity="0.26"/>
+<circle cx="47.6" cy="36.3" r="0.5" fill="#ffffaa" opacity="0.59"/>
+<circle cx="47.5" cy="34.0" r="1.1" fill="#f1fa8c" opacity="0.36"/>
+<circle cx="46.9" cy="31.2" r="0.4" fill="#f1fa8c" opacity="0.42"/>
+<circle cx="48.5" cy="26.9" r="0.9" fill="#ffffaa" opacity="0.60"/>
+<circle cx="55.9" cy="25.9" r="1.1" fill="#f1fa8c" opacity="0.33"/>
+<circle cx="62.3" cy="26.6" r="0.8" fill="#f1fa8c" opacity="0.46"/>
+<circle cx="66.6" cy="28.9" r="0.4" fill="#ffffaa" opacity="0.43"/>
+<circle cx="72.6" cy="33.2" r="0.7" fill="#ff79c6" opacity="0.53"/>
+<circle cx="69.7" cy="37.4" r="0.7" fill="#ffffaa" opacity="0.57"/>
+<circle cx="69.6" cy="41.2" r="0.5" fill="#ffffaa" opacity="0.25"/>
+<circle cx="66.3" cy="48.5" r="0.6" fill="#f1fa8c" opacity="0.38"/>
+<circle cx="55.9" cy="53.1" r="0.6" fill="#ffffaa" opacity="0.58"/>
+<circle cx="46.1" cy="46.5" r="0.3" fill="#f1fa8c" opacity="0.41"/>
+<circle cx="32.3" cy="45.6" r="0.9" fill="#ff79c6" opacity="0.29"/>
+<circle cx="26.3" cy="39.2" r="0.3" fill="#ffffaa" opacity="0.51"/>
+<circle cx="17.3" cy="29.9" r="0.8" fill="#ff79c6" opacity="0.55"/>
+<circle cx="25.8" cy="21.0" r="0.8" fill="#f1fa8c" opacity="0.45"/>
+<circle cx="37.2" cy="12.9" r="0.5" fill="#ffffaa" opacity="0.32"/>
+<circle cx="52.1" cy="35.2" r="0.9" fill="#ffffaa" opacity="0.56"/>
+<circle cx="51.1" cy="32.9" r="0.7" fill="#f1fa8c" opacity="0.30"/>
+<circle cx="54.4" cy="29.5" r="0.6" fill="#ffffaa" opacity="0.65"/>
+<circle cx="61.2" cy="31.5" r="1.1" fill="#ffffaa" opacity="0.63"/>
+<circle cx="67.6" cy="34.6" r="0.7" fill="#ffffaa" opacity="0.64"/>
+<circle cx="69.5" cy="43.0" r="0.6" fill="#ffffaa" opacity="0.56"/>
+<circle cx="55.9" cy="46.9" r="1.2" fill="#ffffaa" opacity="0.35"/>
+<circle cx="40.1" cy="44.1" r="0.7" fill="#ff79c6" opacity="0.66"/>
+<circle cx="26.5" cy="34.6" r="1.1" fill="#ff79c6" opacity="0.28"/>
+<circle cx="31.6" cy="21.2" r="0.8" fill="#ffffaa" opacity="0.50"/>
+<circle cx="55.2" cy="16.9" r="1.0" fill="#ffffaa" opacity="0.35"/>
+<circle cx="80.5" cy="19.5" r="1.2" fill="#ffffaa" opacity="0.67"/>
+<circle cx="54.6" cy="33.2" r="1.1" fill="#ffffaa" opacity="0.35"/>
+<circle cx="58.1" cy="32.8" r="1.1" fill="#ffffaa" opacity="0.32"/>
+<circle cx="60.7" cy="33.2" r="0.8" fill="#ff79c6" opacity="0.62"/>
+<circle cx="62.9" cy="34.7" r="0.7" fill="#ffffaa" opacity="0.36"/>
+<circle cx="63.7" cy="37.4" r="0.8" fill="#ff79c6" opacity="0.41"/>
+<circle cx="62.5" cy="41.2" r="0.8" fill="#f1fa8c" opacity="0.42"/>
+<circle cx="57.0" cy="42.2" r="0.8" fill="#ffffaa" opacity="0.32"/>
+<circle cx="50.7" cy="42.7" r="0.6" fill="#ff79c6" opacity="0.52"/>
+<circle cx="44.3" cy="40.9" r="0.8" fill="#ff79c6" opacity="0.45"/>
+<circle cx="34.7" cy="37.5" r="0.3" fill="#ff79c6" opacity="0.68"/>
+<circle cx="34.1" cy="32.2" r="0.8" fill="#f1fa8c" opacity="0.32"/>
+<circle cx="39.7" cy="26.4" r="1.2" fill="#f1fa8c" opacity="0.67"/>
+<circle cx="48.3" cy="23.3" r="0.6" fill="#f1fa8c" opacity="0.27"/>
+<circle cx="58.9" cy="21.1" r="1.1" fill="#ff79c6" opacity="0.24"/>
+<circle cx="72.3" cy="21.6" r="1.1" fill="#ff79c6" opacity="0.31"/>
+<circle cx="83.1" cy="27.6" r="1.2" fill="#f1fa8c" opacity="0.49"/>
+<circle cx="87.1" cy="36.2" r="0.8" fill="#f1fa8c" opacity="0.39"/>
+<circle cx="76.6" cy="43.1" r="1.2" fill="#f1fa8c" opacity="0.61"/>
+<circle cx="74.4" cy="57.0" r="1.0" fill="#ff79c6" opacity="0.57"/>
+<circle cx="55" cy="35" r="4" fill="#f1fa8c" opacity="0.85" filter="url(#celebGlow)">
+  <animate attributeName="r" values="4;6;4" dur="3s" repeatCount="indefinite"/>
+</circle>
+</g>
+
+  <!-- Text overlay -->
+  <text x="135" y="20" fill="#f1fa8c" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
+  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">yarotskyMLP_W₁_at</text>
+  <text x="135" y="52" fill="#ff79c6" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
+
+  <line x1="450" y1="8" x2="450" y2="62" stroke="#ff79c6" stroke-width="0.3" opacity="0.2"/>
+  <text x="470" y="38" fill="#ffffaa" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">the sorry graph shrinks</text>
+</svg>
+[22:08:44] proved | yarotskyMLP_b₁_at | Resolver lemma 2/3: b₁ at equiv-mapped index resolves by knot k. Uses omega + Nat reduction. ~10 LOC.
+[22:08:45] insight | celebration_yarotskyMLP_b₁_at | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#0e1008" rx="4"/>
+
+  <!-- Art: bloom -->
+  <path d="M 55,35 Q 67,31 80,35 Q 67,39 55,35" fill="#bbff77" opacity="0.30" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.30" dur="3.8s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 64,39 69,49 Q 60,44 55,35" fill="#ff8844" opacity="0.29" stroke="#ff8844" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.29" dur="5.5s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 58,43 57,51 Q 53,43 55,35" fill="#bbff77" opacity="0.33" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.33" dur="5.7s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 53,43 46,49 Q 49,40 55,35" fill="#88ff44" opacity="0.23" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.23" dur="4.8s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 50,39 42,40 Q 48,36 55,35" fill="#88ff44" opacity="0.20" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.20" dur="5.6s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 44,34 36,26 Q 47,28 55,35" fill="#bbff77" opacity="0.27" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.27" dur="3.0s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 47,28 44,17 Q 53,25 55,35" fill="#ff8844" opacity="0.39" stroke="#ff8844" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.39" dur="3.9s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 54,26 58,18 Q 59,27 55,35" fill="#88ff44" opacity="0.19" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.19" dur="3.4s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 60,27 69,22 Q 64,31 55,35" fill="#ff8844" opacity="0.18" stroke="#ff8844" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.18" dur="5.3s" fill="freeze"/>
+</path>
+<circle cx="50.2" cy="34.8" r="0.5" fill="#bbff77" opacity="0.69"/>
+<circle cx="55.0" cy="38.9" r="0.8" fill="#bbff77" opacity="0.60"/>
+<circle cx="55.4" cy="31.4" r="1.1" fill="#bbff77" opacity="0.41"/>
+<circle cx="52.9" cy="35.0" r="0.5" fill="#bbff77" opacity="0.68"/>
+<circle cx="55" cy="35" r="3" fill="#88ff44" opacity="0.9" filter="url(#celebGlow)"/>
+
+  <!-- Text overlay -->
+  <text x="135" y="20" fill="#88ff44" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
+  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">yarotskyMLP_b₁_at</text>
+  <text x="135" y="52" fill="#ff8844" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
+
+  <line x1="450" y1="8" x2="450" y2="62" stroke="#ff8844" stroke-width="0.3" opacity="0.2"/>
+  <text x="470" y="38" fill="#bbff77" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">one less gap in reality</text>
+</svg>
+[22:08:45] proved | yarotskyMLP_W₂_at | Resolver lemma 3/3: W₂ at equiv-mapped index resolves by knot k (slope-0 vs offset). Uses omega + Nat reduction. ~10 LOC.
+[22:08:46] insight | celebration_yarotskyMLP_W₂_at | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#0a0a1e" rx="4"/>
+
+  <!-- Art: aurora -->
+  <polyline points="0,19.7 5,19.9 10,20.1 15,20.4 20,20.6 25,20.8 30,20.8 35,20.5 40,20.0 45,19.1 50,17.9 55,16.3 60,14.5 65,12.5 70,10.3 75,8.1 80,6.1 85,4.3 90,2.9 95,2.0 100,1.7 105,1.9 110,2.8 115,4.3 120,6.3 125,8.7 130,11.5 135,14.4 140,17.3 145,20.1 150,22.5 155,24.6 160,26.2 165,27.2 170,27.6 175,27.4 180,26.7 185,25.5 190,24.0 195,22.2 200,20.3 205,18.4 210,16.6 215,15.0 220,13.7 225,12.6 230,11.8 235,11.3 240,11.0 245,10.9 250,10.9 255,10.9 260,10.9 265,10.8 270,10.5 275,10.2 280,9.7 285,9.2 290,8.7 295,8.2 300,7.9 305,7.8 310,7.9 315,8.5 320,9.4 325,10.7 330,12.4 335,14.4 340,16.7 345,19.0 350,21.4 355,23.7 360,25.6 365,27.2 370,28.3 375,28.8 380,28.6 385,27.8 390,26.4 395,24.5 400,22.1 405,19.4 410,16.6 415,13.7 420,11.0 425,8.5 430,6.4 435,4.8 440,3.8 445,3.3 450,3.3 455,3.9 460,4.9 465,6.2 470,7.7 475,9.3 480,11.0 485,12.5 490,13.9 495,15.0 500,15.9 505,16.6 510,17.1 515,17.3 520,17.5 525,17.7 530,17.9 535,18.1 540,18.5 545,19.0 550,19.7 555,20.5 560,21.3 565,22.1 570,22.8 575,23.3 580,23.6 585,23.5 590,22.9 595,22.0 600,20.6 605,18.8 610,16.7 615,14.2 620,11.7 625,9.1 630,6.7 635,4.6 640,2.9 645,1.6 650,1.0 655,1.0 660,1.7 665,3.0 670,4.8 675,7.1 680,9.7 685,12.4 690,15.3 695,17.9 700,20.4 705,22.4 710,24.0 715,25.1 720,25.7 725,25.7 730,25.3 735,24.5 740,23.5 745,22.2 750,20.8 755,19.5 760,18.2 765,17.1 770,16.2 775,15.5 780,15.0 785,14.6 790,14.3 795,14.1 800,13.8 805,13.5 810,13.0 815,12.3 820,11.5 825,10.6 830,9.5 835,8.4 840,7.3 845,6.3 850,5.6 855,5.2 860,5.2 865,5.7 870,6.6 875,8.1 880,10.0 885,12.2 890,14.7 895,17.4 900,20.1" fill="none" stroke="#ffaadd" stroke-width="2.0" opacity="0.34">
+  <animate attributeName="opacity" values="0.34;0.68;0.34" dur="6.2s" repeatCount="indefinite"/>
+</polyline>
+<polyline points="0,42.3 5,43.5 10,44.4 15,45.3 20,45.9 25,46.4 30,46.7 35,46.9 40,46.9 45,46.8 50,46.6 55,46.3 60,46.0 65,45.5 70,45.1 75,44.6 80,44.1 85,43.7 90,43.2 95,42.8 100,42.5 105,42.2 110,41.9 115,41.8 120,41.6 125,41.5 130,41.4 135,41.4 140,41.3 145,41.3 150,41.2 155,41.1 160,40.9 165,40.6 170,40.3 175,39.9 180,39.4 185,38.8 190,38.1 195,37.3 200,36.3 205,35.3 210,34.2 215,33.0 220,31.8 225,30.6 230,29.3 235,28.1 240,26.8 245,25.7 250,24.7 255,23.7 260,22.9 265,22.3 270,21.9 275,21.6 280,21.6 285,21.8 290,22.2 295,22.9 300,23.8 305,24.8 310,26.1 315,27.6 320,29.3 325,31.1 330,33.0 335,35.0 340,37.0 345,39.1 350,41.1 355,43.1 360,45.0 365,46.8 370,48.4 375,49.9 380,51.2 385,52.2 390,53.1 395,53.7 400,54.0 405,54.1 410,53.9 415,53.5 420,52.9 425,52.1 430,51.0 435,49.8 440,48.5 445,47.1 450,45.5 455,44.0 460,42.4 465,40.7 470,39.2 475,37.6 480,36.2 485,34.9 490,33.6 495,32.5 500,31.6 505,30.8 510,30.1 515,29.6 520,29.2 525,29.0 530,28.8 535,28.8 540,28.9 545,29.0 550,29.2 555,29.5 560,29.8 565,30.0 570,30.3 575,30.6 580,30.8 585,31.0 590,31.1 595,31.2 600,31.2 605,31.2 610,31.2 615,31.1 620,31.0 625,31.0 630,30.9 635,30.8 640,30.8 645,30.9 650,31.0 655,31.2 660,31.5 665,31.9 670,32.5 675,33.1 680,33.9 685,34.8 690,35.9 695,37.0 700,38.2 705,39.6 710,40.9 715,42.4 720,43.8 725,45.2 730,46.6 735,47.9 740,49.2 745,50.3 750,51.3 755,52.1 760,52.7 765,53.1 770,53.3 775,53.3 780,53.0 785,52.4 790,51.7 795,50.7 800,49.5 805,48.1 810,46.5 815,44.7 820,42.9 825,40.9 830,38.9 835,36.8 840,34.7 845,32.7 850,30.7 855,28.9 860,27.1 865,25.6 870,24.2 875,23.0 880,22.1 885,21.3 890,20.9 895,20.6 900,20.6" fill="none" stroke="#88ccff" stroke-width="2.2" opacity="0.22">
+  <animate attributeName="opacity" values="0.22;0.44;0.22" dur="6.3s" repeatCount="indefinite"/>
+</polyline>
+<polyline points="0,43.7 5,45.7 10,47.4 15,48.9 20,50.1 25,50.9 30,51.4 35,51.6 40,51.6 45,51.3 50,50.9 55,50.3 60,49.6 65,48.9 70,48.2 75,47.6 80,47.1 85,46.6 90,46.3 95,46.0 100,45.8 105,45.7 110,45.6 115,45.5 120,45.3 125,45.1 130,44.7 135,44.1 140,43.4 145,42.4 150,41.3 155,40.0 160,38.6 165,37.0 170,35.4 175,33.8 180,32.2 185,30.8 190,29.5 195,28.5 200,27.9 205,27.5 210,27.6 215,28.1 220,29.1 225,30.4 230,32.2 235,34.2 240,36.6 245,39.2 250,41.9 255,44.6 260,47.3 265,49.8 270,52.2 275,54.2 280,55.9 285,57.1 290,57.9 295,58.2 300,58.1 305,57.4 310,56.4 315,55.0 320,53.3 325,51.4 330,49.3 335,47.1 340,44.9 345,42.8 350,40.8 355,39.0 360,37.5 365,36.2 370,35.2 375,34.5 380,34.0 385,33.8 390,33.8 395,34.0 400,34.3 405,34.7 410,35.1 415,35.5 420,35.9 425,36.2 430,36.5 435,36.6 440,36.6 445,36.6 450,36.5 455,36.5 460,36.4 465,36.5 470,36.6 475,36.9 480,37.4 485,38.1 490,39.0 495,40.1 500,41.5 505,43.1 510,44.8 515,46.6 520,48.5 525,50.3 530,52.1 535,53.7 540,55.1 545,56.1 550,56.9 555,57.2 560,57.1 565,56.5 570,55.5 575,54.1 580,52.3 585,50.1 590,47.7 595,45.0 600,42.3 605,39.5 610,36.8 615,34.3 620,32.0 625,30.0 630,28.4 635,27.2 640,26.5 645,26.2 650,26.4 655,27.0 660,27.9 665,29.3 670,30.9 675,32.7 680,34.6 685,36.6 690,38.5 695,40.4 700,42.2 705,43.7 710,45.1 715,46.2 720,47.0 725,47.7 730,48.0 735,48.2 740,48.3 745,48.2 750,48.0 755,47.9 760,47.7 765,47.6 770,47.5 775,47.5 780,47.6 785,47.8 790,48.1 795,48.4 800,48.6 805,48.9 810,49.1 815,49.1 820,49.0 825,48.7 830,48.1 835,47.2 840,46.1 845,44.8 850,43.2 855,41.4 860,39.4 865,37.4 870,35.3 875,33.2 880,31.3 885,29.6 890,28.1 895,27.0 900,26.2" fill="none" stroke="#ff88cc" stroke-width="2.2" opacity="0.26">
+  <animate attributeName="opacity" values="0.26;0.53;0.26" dur="7.3s" repeatCount="indefinite"/>
+</polyline>
+<circle cx="56" cy="35" r="5" fill="#ff88cc" opacity="0.9" filter="url(#celebGlow)"/>
+
+  <!-- Text overlay -->
+  <text x="135" y="20" fill="#ff88cc" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
+  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">yarotskyMLP_W₂_at</text>
+  <text x="135" y="52" fill="#88ccff" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
+
+  <line x1="450" y1="8" x2="450" y2="62" stroke="#88ccff" stroke-width="0.3" opacity="0.2"/>
+  <text x="470" y="38" fill="#ffaadd" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">from conjecture to truth</text>
+</svg>
+[22:10:07] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | FAIL 12s · 4 errors · error: NeuralApproximation.lean:2555:17: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: NeuralApproximation.lean:2600:8: invalid 'ext' conv tactic, function or arrow expected 
+[22:15:16] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | FAIL 11s · 4 errors · error: NeuralApproximation.lean:2630:38: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: NeuralApproximation.lean:2636:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern 
+[22:16:01] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 13s · 20260 lines · 822 warn · 0 sorry
+[22:16:29] lakebuild | full | PASS 12s · 32107 lines · 2603 warn · 0 sorry
+[22:16:50] proved | yarotskyMLP_apply_eq_uniformPLApprox | STEP B HEADLINE: yarotskyMLP_apply_eq_uniformPLApprox proved sorry-free, ~80 LOC. The variable-K matrix-form encoding equals M² · uniformPLApprox K (|x|/M) for ALL K, M>0, x. Path: yarotskyMLP_apply_eq_finSum → Equiv.sum_comp via yarotskyMLPIndexEquiv → Fintype.sum_prod_type → yarotskyMLP_inner_sum_eq → Fin.sum_univ_eq_sum_range → Finset.sum_range_succ' to peel k=0 → match j+1 reindex to s359's finset form.
+[22:16:51] insight | celebration_yarotskyMLP_apply_eq_uniformPLApprox | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#0d1117" rx="4"/>
+
+  <!-- Art: constellation -->
+  <circle cx="44.9" cy="21.6" r="1.5" fill="#ff79c6" opacity="0.27"/>
+<circle cx="32.7" cy="43.9" r="1.0" fill="#ff79c6" opacity="0.27"/>
+<circle cx="46.6" cy="46.3" r="1.2" fill="#ff79c6" opacity="0.44"/>
+<circle cx="113.6" cy="54.1" r="1.2" fill="#ff79c6" opacity="0.26"/>
+<circle cx="106.2" cy="46.8" r="1.4" fill="#ff79c6" opacity="0.45"/>
+<circle cx="58.5" cy="54.1" r="1.0" fill="#ff79c6" opacity="0.30"/>
+<circle cx="70.7" cy="25.9" r="1.4" fill="#ff79c6" opacity="0.41"/>
+<circle cx="54.9" cy="16.3" r="1.3" fill="#ff79c6" opacity="0.35"/>
+<circle cx="51.0" cy="49.0" r="1.3" fill="#ff79c6" opacity="0.22"/>
+<circle cx="34.8" cy="31.7" r="0.6" fill="#ff79c6" opacity="0.49"/>
+<circle cx="108.9" cy="19.6" r="0.9" fill="#ff79c6" opacity="0.30"/>
+<circle cx="18.4" cy="15.5" r="1.0" fill="#ff79c6" opacity="0.43"/>
+<circle cx="73.1" cy="58.1" r="1.1" fill="#ff79c6" opacity="0.44"/>
+<circle cx="98.2" cy="47.8" r="1.1" fill="#ff79c6" opacity="0.45"/>
+<line x1="50.9" y1="28.1" x2="44.9" y2="21.6" stroke="#50fa7b" stroke-width="0.5" opacity="0" stroke-dasharray="3 2">
+  <animate attributeName="opacity" values="0;0.4;0.3" dur="2.7s" fill="freeze"/>
+</line>
+<line x1="50.9" y1="28.1" x2="54.9" y2="16.3" stroke="#50fa7b" stroke-width="0.5" opacity="0" stroke-dasharray="3 2">
+  <animate attributeName="opacity" values="0;0.4;0.3" dur="1.7s" fill="freeze"/>
+</line>
+<circle cx="50.9" cy="28.1" r="0" fill="#50fa7b" opacity="0.95" filter="url(#celebGlow)">
+  <animate attributeName="r" values="0;8;4" dur="2s" fill="freeze"/>
+</circle>
+<circle cx="50.9" cy="28.1" r="0" fill="#88ffaa" opacity="0.3">
+  <animate attributeName="r" values="0;16;12" dur="2.5s" fill="freeze"/>
+</circle>
+
+  <!-- Text overlay -->
+  <text x="135" y="20" fill="#50fa7b" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
+  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">yarotskyMLP_apply_eq_uniformPLApprox</text>
+  <text x="135" y="52" fill="#ff79c6" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
+
+  <line x1="450" y1="8" x2="450" y2="62" stroke="#ff79c6" stroke-width="0.3" opacity="0.2"/>
+  <text x="470" y="38" fill="#88ffaa" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">the type checker smiles</text>
+</svg>
+[22:17:02] milestone | session_361 | Step B closure: variable-K Yarotsky 2-layer ReLU MLP encoding theorem PROVED. The matrix-form encoding (yarotskyMLP_W₁/b₁/W₂/b₂) outputs M² · uniformPLApprox K (|x|/M) exactly for any K. This unblocks Step C (variable-K error bound) which closes the headline relu_squaring_of_yarotsky in ~30 LOC of composition.
+[22:17:13] explain | yarotskyMLP_apply_eq_uniformPLApprox | Step B is the matrix-form encoding theorem. We showed: a 2-layer ReLU neural network with EXPLICIT weights and biases (computed from K, M) outputs exactly the K-th-order piecewise-linear approximant to x² scaled by M². This is the constructive bridge between Yarotsky's mathematical PL hierarchy and what an actual finite-width MLP can compute. The proof composes 8 structural moves: re-indexing the Fin sum into a (knot, sign) double-sum, collapsing the Fin 2 inner sum into pos-neg ReLU pairs, splitting off the slope-0 term, reindexing the offsets to match the Finset form. With Step B in hand, th
+[22:17:23] pattern | yarotskyMLP_apply_eq_uniformPLApprox | matrix-equivalence-via-resolver-lemmas: when a matrix definition uses if-then-else on i.val % 2 / i.val / 2 etc., proving '(matrix at equiv-mapped index) = (clean form)' as separate resolver lemmas (one per matrix entry) cleanly handles the simp-elaborator friction on the (k, 1) sign branch. Reusable for any matrix-form encoding of a structured combinatorial object.
+[22:20:15] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[22:20:17] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[22:20:17] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json

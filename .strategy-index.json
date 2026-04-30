@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-29T22:03:50.766906",
+  "generated": "2026-04-29T22:19:59.138913",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16491,26 +16491,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_355",
-      "description": "session 355: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_356",
-      "description": "session 356: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_356",
-      "description": "session 356: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "doc-refactor",
-      "description": "Affirmative-framing audit: reframe NEVER/DO NOT/AVOID into positive directives across CLAUDE.md, AUTONOMY.md, DIRECTIVES.md, docs/*. Mischa's intent: orient toward best WORK, not toward what to fear."
-    },
-    {
-      "type": "strategy",
       "context": "session_357",
       "description": "session 357: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -16583,6 +16563,21 @@
       "type": "strategy",
       "context": "session_360",
       "description": "Step B: matrix-form encoding for variable-K Yarotsky MLP. Layout: index i = 2k+s where k \u2208 Fin(2^K) is knot, s \u2208 Fin 2 is sign. Slope-0 pair (k=0) gets weight M/2^K; offset pairs (k\u22651) get weight M\u00b72/2^K with bias -k/2^K\u00b7M. The equivalence proof composes reluMLP_apply_1d_1d \u2192 re-index via finProdFin"
+    },
+    {
+      "type": "strategy",
+      "context": "session_361",
+      "description": "session 361: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_361",
+      "description": "Step B equivalence theorem yarotskyMLP_apply_eq_uniformPLApprox. s360 carry-forward names a concrete 8-step plan: (1) rw via apply_eq_finSum + uniformPLApprox_scaled_pos_neg_finset, (2) rw via Equiv.sum_comp on yarotskyMLPIndexEquiv, (3) Fintype.sum_prod_type, (4) Fin.sum_univ_two with by_cases on s"
+    },
+    {
+      "type": "pattern",
+      "context": "yarotskyMLP_apply_eq_uniformPLApprox",
+      "description": "matrix-equivalence-via-resolver-lemmas: when a matrix definition uses if-then-else on i.val % 2 / i.val / 2 etc., proving '(matrix at equiv-mapped index) = (clean form)' as separate resolver lemmas (one per matrix entry) cleanly handles the simp-elaborator friction on the (k, 1) sign branch. Reusabl"
     }
   ],
   "effectiveness": [
@@ -20593,7 +20588,7 @@
     "journal_insights": 2015,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 19,
+    "activity_events": 18,
     "effectiveness_scored": 266
   },
   "by_module": {
