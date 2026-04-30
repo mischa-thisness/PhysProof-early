@@ -2998,3 +2998,264 @@
 [09:56:25] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [09:56:26] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [09:56:26] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[09:56:32] pipeline_step | phase_d | end: pushed 4f46c5b3 to Forgejo
+[09:56:32] session_end | 366 | After s359–365 closed the K=0/K=1/K=2 base cases of the. 0 open, 0 done
+[09:56:32] context |  | 242846/1000000
+[09:56:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 338,
+  "tokens_per_proof": 201922,
+  "proof_velocity_h": 1.3,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 45,
+  "ts": "2026-04-30T09:56:33"
+}
+[09:56:49] context |  | 242846/1000000
+[09:56:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 356,
+  "tokens_per_proof": 201922,
+  "proof_velocity_h": 1.3,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 46,
+  "ts": "2026-04-30T09:56:51"
+}
+[09:57:54] context |  | 242846/1000000
+[09:57:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 421,
+  "tokens_per_proof": 201922,
+  "proof_velocity_h": 1.3,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 47,
+  "ts": "2026-04-30T09:57:56"
+}
+[09:58:29] pipeline_step | complete | session 366 complete: +-778 proofs, 0 done, 143s
+[09:58:29] calibration | loop_iter_2 | [auto] iteration 1 closed: session 366 iter 1: proved uniformPLApprox_at_zero — variable-K knot value at y=0, sorry-free, ~32 LOC, navigates s358 do-block trap via flatMap_pure_eq_map simp set. First step on Path A ladder toward uniformPLApprox K = yarotskyApprox K on [0,1] equality (would inherit yarotskyApprox_error_bound for relu_squaring_of_yarotsky).
+[09:58:29] pipeline_step | regime | PROOF: 1 attackable sorry(s) available
+[09:58:30] session_start | session_367 | session 367 starting
+[09:58:33] context |  | 242846/1000000
+[09:58:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 458,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 47,
+  "ts": "2026-04-30T09:58:33"
+}
+[09:58:34] pipeline_step | build | session 367: build clean
+[09:58:35] pipeline_step | integrity | session 367: warm start — integrity skipped
+[09:58:42] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[09:58:43] pipeline_step | integrity | session 367: all checks complete (0 failures)
+[09:58:43] briefing | session_367 | compose start
+[09:58:43] briefing | session_367 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[09:58:44] briefing | session_367 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[09:58:44] briefing | session_367 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[09:58:45] briefing | session_367 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[09:58:46] briefing | session_367 | tier: SELF-AUDIT (blind spots · instructions)
+[09:58:46] briefing | session_367 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[09:58:46] briefing | session_367 | REFERENCE tier → .session-briefing.reference.md (37KB, lazy)
+[09:58:46] briefing | session_367 | compose complete · 96KB · 40 sections
+[09:58:46] pipeline_step | briefing | session 367: briefing written (96KB)
+[09:58:49] context |  | 0/1000000
+[09:58:50] context |  | 242846/1000000
+[09:58:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 475,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 48,
+  "ts": "2026-04-30T09:58:50"
+}
+[09:58:51] build | 367 | session start: build clean (32111 lines, 0
+0 sorry)
+[09:59:07] strategy | session_367 | session 367: briefing ingested; specific strategy events to follow as work begins
+[09:59:07] session_start | session_367 | briefing ingested — session 367 active
+[09:59:08] insight | session_367_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0d1117" rx="4"/>
+
+  <!-- Art: compass -->
+  <circle cx="61" cy="35" r="22" fill="none" stroke="#50fa7b" stroke-width="0.8" opacity="0.3"/>
+<text x="61" y="9" text-anchor="middle" font-family="monospace" font-size="6" fill="#44475a" opacity="0.5">N</text>
+<text x="89" y="37" text-anchor="middle" font-family="monospace" font-size="6" fill="#44475a" opacity="0.5">E</text>
+<text x="61" y="65" text-anchor="middle" font-family="monospace" font-size="6" fill="#44475a" opacity="0.5">S</text>
+<text x="33" y="37" text-anchor="middle" font-family="monospace" font-size="6" fill="#44475a" opacity="0.5">W</text>
+<line x1="61" y1="35" x2="61" y2="53" stroke="#ffb86c" stroke-width="2" opacity="0.6"/>
+<circle cx="61" cy="35" r="3" fill="#50fa7b" opacity="0.7"/>
+<line x1="81" y1="35" x2="83" y2="35" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="78" y1="45" x2="80" y2="46" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="71" y1="52" x2="72" y2="54" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="61" y1="55" x2="61" y2="57" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="51" y1="52" x2="50" y2="54" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="43" y1="45" x2="42" y2="46" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="41" y1="35" x2="39" y2="35" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="43" y1="25" x2="42" y2="24" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="51" y1="18" x2="50" y2="16" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="61" y1="15" x2="61" y2="13" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="71" y1="18" x2="72" y2="16" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+<line x1="78" y1="25" x2="80" y2="24" stroke="#44475a" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#50fa7b" font-size="9" font-family="monospace" font-weight="bold">SESSION 367</text>
+  <text x="310" y="14" fill="#ffb86c" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff79c6" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0d1117" rx="2" stroke="#44475a" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ffb86c" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#44475a" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#44475a" font-size="7" font-family="monospace">compliance: 45/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-30 09:59</text>
+  <text x="700" y="58" fill="#44475a" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">back to the frontier</text>
+</svg>
+[09:59:16] strategy | uniformPLApprox_at_one | iter 2 of session 366 PROOF regime: right-knot identity uniformPLApprox K 1 = 1. Harder than y=0 — every relu fires since 1 - (j+1)/2^k > 0 ∀ j ∈ [0, 2^k - 2]. Sum collapses via arithmetic series identity. Pattern from iter 1 (do-block-aware destructure) + Finset.sum_range_id.
+[10:06:12] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 13s · 20270 lines · 824 warn · 0 sorry
+[10:06:54] lakebuild | full | PASS 23s · 32111 lines · 2604 warn · 0 sorry
+[10:07:09] proved | uniformPLApprox_continuous | proved via plReluSum_continuous + induction on terms list. ~25 LOC (plReluSum_continuous ~12, uniformPLApprox_continuous ~3, docstrings ~10). Useful for Path A iter 4 PL interpolant uniqueness — both uniformPLApprox K and yarotskyApprox K are continuous PL interpolants; once they agree at all dyadic knots, they coincide on [0,1].
+[10:07:10] insight | celebration_uniformPLApprox_continuous | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#0a0e1a" rx="4"/>
+
+  <!-- Art: firework -->
+  <path d="M 47,31 Q 65,31 80,28" fill="none" stroke="#ffb86c" stroke-width="1.3" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.7s" begin="0.5s" repeatCount="indefinite"/>
+</path>
+<circle cx="80" cy="28" r="1.3" fill="#ffb86c" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="1.7s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<path d="M 47,31 Q 64,38 75,47" fill="none" stroke="#8be9fd" stroke-width="0.9" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.7s" begin="0.1s" repeatCount="indefinite"/>
+</path>
+<circle cx="75" cy="47" r="1.7" fill="#8be9fd" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.7s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<path d="M 47,31 Q 51,41 50,46" fill="none" stroke="#aaeeff" stroke-width="0.8" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.4s" begin="0.1s" repeatCount="indefinite"/>
+</path>
+<circle cx="50" cy="46" r="0.9" fill="#aaeeff" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.4s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<path d="M 47,31 Q 43,40 43,51" fill="none" stroke="#aaeeff" stroke-width="0.7" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.0s" begin="0.6s" repeatCount="indefinite"/>
+</path>
+<circle cx="43" cy="51" r="1.7" fill="#aaeeff" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.0s" begin="0.6s" repeatCount="indefinite"/>
+</circle>
+<path d="M 47,31 Q 24,45 10,54" fill="none" stroke="#aaeeff" stroke-width="1.3" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.8s" begin="0.0s" repeatCount="indefinite"/>
+</path>
+<circle cx="10" cy="54" r="1.2" fill="#aaeeff" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="1.8s" begin="0.0s" repeatCount="indefinite"/>
+</circle>
+<path d="M 47,31 Q 21,31 6,30" fill="none" stroke="#8be9fd" stroke-width="1.0" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.7s" begin="0.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="6" cy="30" r="1.8" fill="#8be9fd" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="1.7s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<path d="M 47,31 Q 34,14 20,6" fill="none" stroke="#8be9fd" stroke-width="1.2" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
+</path>
+<circle cx="20" cy="6" r="1.1" fill="#8be9fd" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
+</circle>
+<path d="M 47,31 Q 46,15 42,1" fill="none" stroke="#8be9fd" stroke-width="0.5" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.5s" begin="0.0s" repeatCount="indefinite"/>
+</path>
+<circle cx="42" cy="1" r="1.7" fill="#8be9fd" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.5s" begin="0.0s" repeatCount="indefinite"/>
+</circle>
+<path d="M 47,31 Q 53,15 56,7" fill="none" stroke="#ffb86c" stroke-width="1.0" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.7s" begin="0.0s" repeatCount="indefinite"/>
+</path>
+<circle cx="56" cy="7" r="1.2" fill="#ffb86c" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.7s" begin="0.0s" repeatCount="indefinite"/>
+</circle>
+<path d="M 47,31 Q 62,15 73,6" fill="none" stroke="#ffb86c" stroke-width="1.3" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.9s" begin="0.0s" repeatCount="indefinite"/>
+</path>
+<circle cx="73" cy="6" r="0.9" fill="#ffb86c" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.9s" begin="0.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="47" cy="31" r="3" fill="#8be9fd" opacity="0.9" filter="url(#celebGlow)">
+  <animate attributeName="opacity" values="1;0.5;1" dur="1s" repeatCount="indefinite"/>
+</circle>
+
+  <!-- Text overlay -->
+  <text x="135" y="20" fill="#8be9fd" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
+  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">uniformPLApprox_continuous</text>
+  <text x="135" y="52" fill="#ffb86c" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
+
+  <line x1="450" y1="8" x2="450" y2="62" stroke="#ffb86c" stroke-width="0.3" opacity="0.2"/>
+  <text x="470" y="38" fill="#aaeeff" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">the constellation grows</text>
+</svg>
+[10:07:12] pivot | uniformPLApprox_at_one | scope pivot in iter 2: deferred uniformPLApprox_at_one (estimated 80-150 LOC for arithmetic series) in favor of structurally simpler uniformPLApprox_continuous (~25 LOC). Continuity is on the Path A iter 4 critical path (PL interpolant uniqueness). _at_one stays as iter 3 candidate when arithmetic-series tooling is ready.
+[10:10:18] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[10:10:19] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[10:10:19] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json

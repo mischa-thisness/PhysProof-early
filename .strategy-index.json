@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T09:56:08.655243",
+  "generated": "2026-04-30T10:10:01.661928",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16491,71 +16491,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_357",
-      "description": "session 357: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "relu_squaring_of_yarotsky",
-      "description": "Effort Stage 0: statement verified across 3 prior attempts. Stage 3 decomposition: split headline into (E) general encoding lemma \u2014 'plReluSum-shaped data with non-negative thresholds becomes explicit reluMLP via pos-neg ReLU pairs'; (B) error bound \u2014 '|M\u00b2\u00b7uniformPLApprox K (|x|/M) - x\u00b2| \u2264 M\u00b2/4^(K+1"
-    },
-    {
-      "type": "discovery",
-      "context": "relu_squaring_of_yarotsky",
-      "description": "Stage 3 partial-progress: math identity 'plReluSum_scaled_eq_pos_neg_form' landed (~50 LOC, sorry-free). Plus helper 'relu_smul_nonneg' (5 LOC). The identity says: M\u00b2 \u00b7 plReluSum slope0 terms (|x|/M) = slope0\u00b7M\u00b7(relu(x) + relu(-x)) + \u03a3\u2c7c M\u00b7j\u2c7c\u00b7(relu(x - t\u2c7c\u00b7M) + relu(-x - t\u2c7c\u00b7M)). This is the *mathemati"
-    },
-    {
-      "type": "pattern",
-      "context": "PL-encoding",
-      "description": "PATTERN: scaled-PL-as-pos-neg-ReLU-sum. For M > 0, M\u00b2 \u00b7 plReluSum slope0 terms (|x|/M) = slope0\u00b7M\u00b7(relu(x) + relu(-x)) + \u03a3\u2c7c M\u00b7j\u2c7c\u00b7(relu(x - t\u2c7c\u00b7M) + relu(-x - t\u2c7c\u00b7M)). Each term in the list becomes 2 hidden ReLU units in the equivalent 2-layer MLP. The proof: list induction + relu_smul_nonneg (rescalin"
-    },
-    {
-      "type": "strategy",
-      "context": "session_358",
-      "description": "session 358: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "relu_squaring_of_yarotsky",
-      "description": "Building on s357 math identity (plReluSum_scaled_eq_pos_neg_form). Step A: generalize the K=1/K=2 sanity bridges to a single variable-K lemma 'uniformPLApprox_scaled_pos_neg' via list induction over uniformPLApprox's terms list. Direct specialization of s357 identity. Step B (next iter): matrix-form"
-    },
-    {
-      "type": "discovery",
-      "context": "relu_squaring_of_yarotsky",
-      "description": "Step A landed: uniformPLApprox_scaled_pos_neg generalizes the K=1/K=2 sanity bridges to arbitrary K via direct specialization of the s357 math identity. ~50 LOC, sorry-free. Plus helper yarotskyTerms + uniformPLApprox_eq_plReluSum bridge lemma. Path forward: matrix-form encoding via finProdFinEquiv "
-    },
-    {
-      "type": "pattern",
-      "context": "uniformPLApprox",
-      "description": "PATTERN: type-ascription-vs-coercion in Lean lambdas. fun j with (j : R) coercion in body when binder type is unknown causes Lean to infer j : R AND insert implicit Nat.cast over input list via do-notation desugaring. The List monad pure resolves to singleton; membership extraction uses simp [List.b"
-    },
-    {
-      "type": "strategy",
-      "context": "session_359",
-      "description": "session 359: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_359",
-      "description": "selected target: uniformPLApprox_scaled_pos_neg_finset. carry-forward from s358 names this as Step A continuation, EASY-MEDIUM ~50 LOC. The do-block \u2194 List.map Nat.cast desugaring is the hard part; once settled, Finset.sum_range closes."
-    },
-    {
-      "type": "strategy",
-      "context": "uniformPLApprox_scaled_pos_neg_finset",
-      "description": "approach: rewrite via uniformPLApprox_scaled_pos_neg, congr 1 to focus on second additive term, unfold yarotskyTerms, collapse do-block via List.bind_eq_flatMap+List.flatMap_singleton+List.map_map, then list-to-finset bridge via Multiset.sum_coe (or local induction helper)."
-    },
-    {
-      "type": "discovery",
-      "context": "uniformPLApprox_scaled_pos_neg_finset",
-      "description": "key lemma: List.flatMap_pure_eq_map. The do-block 'do let a \u2190 l; pure (\u2191a)' = l.flatMap (pure \u2218 Nat.cast) = l.map Nat.cast. The 'fun a => [\u2191a]' lambda needs explicit 'pure \u2218 Nat.cast' framing for simp to fire. Pattern: when do-block fights simp, use 'show ... = ...flatMap (pure \u2218 f) from rfl' to for"
-    },
-    {
-      "type": "pattern",
-      "context": "session_359",
-      "description": "do-block-pure-bridge: when 'do let a \u2190 l; pure (f a)' fights simp, force the shape via 'show ... = l.flatMap (pure \u2218 f) from rfl' THEN apply List.flatMap_pure_eq_map. Reusable for all monad-laws \u2194 map collapses in noncomputable List defs."
-    },
-    {
-      "type": "strategy",
       "context": "session_360",
       "description": "session 360: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -16648,6 +16583,16 @@
       "type": "pattern",
       "context": "uniformPLApprox",
       "description": "PATTERN: Path A iteration scaffold for uniformPLApprox_value_at_X. (1) unfold uniformPLApprox plReluSum, (2) simp only [mul_zero, zero_add] (NOT rw \u2014 rw fails on let-bindings), (3) apply List.sum_eq_zero or analyze sum directly, (4) destructure outer mem_map, (5) destructure inner with (j:\u211d), (6) ex"
+    },
+    {
+      "type": "strategy",
+      "context": "session_367",
+      "description": "session 367: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "uniformPLApprox_at_one",
+      "description": "iter 2 of session 366 PROOF regime: right-knot identity uniformPLApprox K 1 = 1. Harder than y=0 \u2014 every relu fires since 1 - (j+1)/2^k > 0 \u2200 j \u2208 [0, 2^k - 2]. Sum collapses via arithmetic series identity. Pattern from iter 1 (do-block-aware destructure) + Finset.sum_range_id."
     }
   ],
   "effectiveness": [
@@ -20658,7 +20603,7 @@
     "journal_insights": 2015,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 32,
+    "activity_events": 21,
     "effectiveness_scored": 266
   },
   "by_module": {
