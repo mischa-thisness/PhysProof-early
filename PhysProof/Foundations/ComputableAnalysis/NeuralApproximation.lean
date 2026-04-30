@@ -2058,6 +2058,33 @@ lemma plReluSum_split_active (slope0 y : ℝ) (terms : List (ℝ × ℝ)) :
       exact max_eq_left (by linarith)
     rw [h_relu, mul_zero]
 
+/-- **`plReluSum` is fully active above all thresholds** (session 370).
+
+    When the input `y` lies at or above every threshold in `terms`,
+    every relu fires positively, and `plReluSum slope0 terms y` equals
+
+      `slope0 · y + Σ p ∈ terms, p.1 · (y - p.2)`.
+
+    The dual of `plReluSum_below_thresholds`. Direct corollary of
+    `plReluSum_split_active` (every `if-then-else` collapses to the
+    `then` branch).
+
+    Useful for the rightmost-subinterval evaluation of
+    `uniformPLApprox K`. At `y = 1`, every threshold `(j+1)/2^K ≤ 1`
+    (with `j ≤ 2^K − 2`), so this lemma applies — the sum becomes a
+    clean Σ over (j+1)/2^K terms. Foundation for
+    `uniformPLApprox_at_one`. -/
+lemma plReluSum_above_thresholds (slope0 y : ℝ) (terms : List (ℝ × ℝ))
+    (h : ∀ p ∈ terms, p.2 ≤ y) :
+    plReluSum slope0 terms y
+    = slope0 * y + (terms.map (fun p : ℝ × ℝ => p.1 * (y - p.2))).sum := by
+  rw [plReluSum_split_active]
+  congr 1
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intros p hp
+  rw [if_pos (h p hp)]
+
 /-- **Continuity of `uniformPLApprox K`** (session 366).
 
     The variable-`K` PL interpolant of `y²` on `[0, 1]` is continuous on

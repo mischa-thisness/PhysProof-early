@@ -1,0 +1,100 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#161e30"/>
+    </linearGradient>
+    <linearGradient id="activeShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffaa3a" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#ffaa3a" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <text x="450" y="22" text-anchor="middle" font-family="monospace" font-size="13" fill="#cfd6e0">
+    session 370 · plReluSum_above_thresholds · the rightmost subinterval
+  </text>
+
+  <g transform="translate(40, 50)">
+    <line x1="0" y1="180" x2="395" y2="180" stroke="#4a5568" stroke-width="1"/>
+    <line x1="0" y1="180" x2="0" y2="0" stroke="#4a5568" stroke-width="1"/>
+
+    <text x="-13" y="186" font-family="monospace" font-size="10" fill="#7a849a">0</text>
+    <text x="-13" y="14" font-family="monospace" font-size="10" fill="#7a849a">1</text>
+
+    <rect x="0" y="40" width="320" height="140" fill="url(#activeShade)" stroke="none"/>
+
+    <line x1="50" y1="180" x2="50" y2="40" stroke="#ffaa3a" stroke-width="1.5"/>
+    <text x="42" y="196" font-family="monospace" font-size="9" fill="#ffaa3a">t₁</text>
+    <line x1="120" y1="180" x2="120" y2="40" stroke="#ffaa3a" stroke-width="1.5"/>
+    <text x="112" y="196" font-family="monospace" font-size="9" fill="#ffaa3a">t₂</text>
+    <line x1="190" y1="180" x2="190" y2="40" stroke="#ffaa3a" stroke-width="1.5"/>
+    <text x="182" y="196" font-family="monospace" font-size="9" fill="#ffaa3a">t_mid</text>
+    <line x1="260" y1="180" x2="260" y2="40" stroke="#ffaa3a" stroke-width="1.5"/>
+    <text x="248" y="196" font-family="monospace" font-size="9" fill="#ffaa3a">t_late</text>
+    <line x1="320" y1="180" x2="320" y2="40" stroke="#ffaa3a" stroke-width="1.5"/>
+    <text x="306" y="196" font-family="monospace" font-size="9" fill="#ffaa3a">t_max</text>
+
+    <line x1="370" y1="180" x2="370" y2="40" stroke="#7afff0" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="362" y="36" font-family="monospace" font-size="10" fill="#7afff0">y</text>
+    <text x="335" y="170" font-family="monospace" font-size="9" fill="#7afff0">y &gt; all tᵢ</text>
+
+    <text x="40" y="60" font-family="monospace" font-size="10" fill="#ffaa3a" font-weight="bold">ALL ACTIVE</text>
+    <text x="40" y="74" font-family="monospace" font-size="9" fill="#ffaa3a">every relu(y - tᵢ) = y - tᵢ &gt; 0</text>
+    <text x="40" y="86" font-family="monospace" font-size="9" fill="#ffaa3a">contribute jumpᵢ · (y - tᵢ)</text>
+
+    <text x="60" y="208" font-family="monospace" font-size="9" fill="#7afff0">at y = 1, every (j+1)/2^K ≤ (2^K - 1)/2^K &lt; 1 ⇒ all active</text>
+    <text x="60" y="220" font-family="monospace" font-size="9" fill="#7afff0">⇒ direct path to uniformPLApprox K 1 = 1</text>
+  </g>
+
+  <g transform="translate(490, 50)">
+    <text x="0" y="0" font-family="monospace" font-size="12" fill="#cfd6e0" font-weight="bold">
+      Path A · Iteration 5 · Above thresholds
+    </text>
+
+    <text x="0" y="24" font-family="monospace" font-size="10" fill="#a0aab8">
+      plReluSum_above_thresholds (h: ∀ p, p.2 ≤ y):
+    </text>
+    <text x="14" y="42" font-family="monospace" font-size="9" fill="#7a8a9a">
+      plReluSum slope0 terms y
+    </text>
+    <text x="14" y="54" font-family="monospace" font-size="9" fill="#7a8a9a">
+      = slope0 · y + Σ p ∈ terms, p.1 · (y - p.2)
+    </text>
+
+    <text x="0" y="78" font-family="monospace" font-size="10" fill="#cfd6e0">
+      Proof — corollary of split_active:
+    </text>
+    <text x="14" y="94" font-family="monospace" font-size="9" fill="#7a8a9a">
+      rw [plReluSum_split_active]
+    </text>
+    <text x="14" y="106" font-family="monospace" font-size="9" fill="#7a8a9a">
+      every if-then-else collapses to (then) branch via h
+    </text>
+    <text x="0" y="128" font-family="monospace" font-size="10" fill="#ffaa3a">
+      ⇒  ~10 LOC clean corollary       ∎
+    </text>
+
+    <line x1="0" y1="146" x2="395" y2="146" stroke="#3a4458" stroke-width="0.5"/>
+
+    <text x="0" y="160" font-family="monospace" font-size="10" fill="#cfd6e0">
+      The s368 → s369 → s370 ladder:
+    </text>
+    <text x="14" y="174" font-family="monospace" font-size="9" fill="#a0aab8">
+      s368 — _below_thresholds   (y ≤ all)
+    </text>
+    <text x="14" y="186" font-family="monospace" font-size="9" fill="#a0aab8">
+      s369 — _split_active        (mixed)
+    </text>
+    <text x="14" y="198" font-family="monospace" font-size="9" fill="#a0aab8">
+      s370 — _above_thresholds   (all ≤ y)
+    </text>
+    <text x="14" y="214" font-family="monospace" font-size="9" fill="#7afff0">
+      iter 6 — uniformPLApprox K 1 = 1 (Finset.sum_range_id)
+    </text>
+  </g>
+
+  <g transform="translate(40, 296)" font-family="monospace" font-size="9" fill="#5a6478">
+    <text x="0" y="0">three iterations completing the structural picture: y below all / mixed / y above all. Path A iter 6 has the full toolkit for the deferred _at_one.</text>
+  </g>
+</svg>
