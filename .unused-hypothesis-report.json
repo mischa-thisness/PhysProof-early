@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T03:45:25.425081+00:00",
+  "generated": "2026-04-30T04:04:06.164940+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -180,7 +180,7 @@
     {
       "name": "polyEvalBound_pointwise",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3169,
+      "line": 3260,
       "unused": [
         "hM"
       ],
@@ -383,7 +383,7 @@
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3913,
+      "line": 4004,
       "unused": [
         "hn",
         "h\u03b5"
@@ -673,7 +673,7 @@
     {
       "name": "exists_yarotsky_precision",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3118,
+      "line": 3209,
       "unused": [
         "hC"
       ],
@@ -849,7 +849,7 @@
     {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3633,
+      "line": 3724,
       "unused": [
         "hn"
       ],
@@ -937,7 +937,7 @@
     {
       "name": "relu_multiplication_of_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2983,
+      "line": 3074,
       "unused": [
         "hM"
       ],
@@ -959,7 +959,7 @@
     {
       "name": "relu_squaring_of_yarotsky_k1",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2411,
+      "line": 2502,
       "unused": [
         "hM"
       ],
@@ -1087,13 +1087,24 @@
       "total_hypotheses": 4,
       "confidence": "low",
       "proof_preview": "by   simp only [wilsonAction, plaquetteVariable_trivialConfig, htr_id]   have hdimR : (dimRep : \u211d) \u2260 0 := Nat.cast_ne_zero.mpr (by omega)   simp [hdimR]"
+    },
+    {
+      "name": "yarotskyMLP_apply_eq_finSum",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 2461,
+      "unused": [
+        "fun"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "proof_preview": "by   rw [reluMLP_apply_1d_1d]   simp [yarotskyMLP_b\u2082]"
     }
   ],
   "stats": {
-    "total_findings": 96,
+    "total_findings": 97,
     "findings_with_3plus": 7,
     "high_confidence": 21,
-    "low_confidence": 75,
+    "low_confidence": 76,
     "high_confidence_3plus": 3
   }
 }

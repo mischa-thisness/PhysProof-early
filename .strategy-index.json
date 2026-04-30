@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-29T21:45:09.676882",
+  "generated": "2026-04-29T22:03:50.766906",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16573,6 +16573,16 @@
       "type": "pattern",
       "context": "session_359",
       "description": "do-block-pure-bridge: when 'do let a \u2190 l; pure (f a)' fights simp, force the shape via 'show ... = l.flatMap (pure \u2218 f) from rfl' THEN apply List.flatMap_pure_eq_map. Reusable for all monad-laws \u2194 map collapses in noncomputable List defs."
+    },
+    {
+      "type": "strategy",
+      "context": "session_360",
+      "description": "session 360: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_360",
+      "description": "Step B: matrix-form encoding for variable-K Yarotsky MLP. Layout: index i = 2k+s where k \u2208 Fin(2^K) is knot, s \u2208 Fin 2 is sign. Slope-0 pair (k=0) gets weight M/2^K; offset pairs (k\u22651) get weight M\u00b72/2^K with bias -k/2^K\u00b7M. The equivalence proof composes reluMLP_apply_1d_1d \u2192 re-index via finProdFin"
     }
   ],
   "effectiveness": [
@@ -20583,7 +20593,7 @@
     "journal_insights": 2015,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 17,
+    "activity_events": 19,
     "effectiveness_scored": 266
   },
   "by_module": {

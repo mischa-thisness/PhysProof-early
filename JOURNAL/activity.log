@@ -1,2008 +1,3 @@
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    1,
-    0,
-    7
-  ],
-  "session_elapsed_min": 84,
-  "ts": "2026-04-29T12:57:13"
-}
-[12:57:32] strategy | session_355 | session 355: briefing ingested; specific strategy events to follow as work begins
-[12:57:32] session_start | session_355 | briefing ingested — session 355 active
-[12:57:33] insight | session_355_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <rect width="900" height="70" fill="#1a0a0a" rx="4"/>
-
-  <!-- Art: starchart -->
-  <line x1="0" y1="0" x2="0" y2="70" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="100" y1="0" x2="100" y2="70" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="200" y1="0" x2="200" y2="70" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="300" y1="0" x2="300" y2="70" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="400" y1="0" x2="400" y2="70" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="500" y1="0" x2="500" y2="70" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="600" y1="0" x2="600" y2="70" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="700" y1="0" x2="700" y2="70" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="800" y1="0" x2="800" y2="70" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="900" y1="0" x2="900" y2="70" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="0" y1="0" x2="900" y2="0" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="0" y1="14" x2="900" y2="14" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="0" y1="28" x2="900" y2="28" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="0" y1="42" x2="900" y2="42" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="0" y1="56" x2="900" y2="56" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<line x1="0" y1="70" x2="900" y2="70" stroke="#553333" stroke-width="0.3" opacity="0.15"/>
-<circle cx="196" cy="47" r="4" fill="#ff8866" opacity="0.8" filter="url(#briefGlow)"/>
-
-  <!-- Data overlay -->
-  <text x="180" y="14" fill="#ff8866" font-size="9" font-family="monospace" font-weight="bold">SESSION 355</text>
-  <text x="310" y="14" fill="#ffcc44" font-size="7" font-family="monospace">BUILD: CLEAN</text>
-  <text x="180" y="30" fill="#88ccff" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
-
-  <!-- Progress bar -->
-  <rect x="180" y="38" width="300" height="7" fill="#1a0a0a" rx="2" stroke="#553333" stroke-width="0.3" opacity="0.5"/>
-  <rect x="180" y="38" width="297" height="7" fill="#ffcc44" rx="2" opacity="0.65"/>
-  <text x="490" y="44" fill="#553333" font-size="7" font-family="monospace">99% complete</text>
-
-  <text x="700" y="14" fill="#553333" font-size="7" font-family="monospace">compliance: 50/100</text>
-  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-29 12:57</text>
-  <text x="700" y="58" fill="#553333" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">back to the frontier</text>
-</svg>
-[12:58:07] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 12s · 20206 lines · 816 warn · 0 sorry
-[12:58:16] context |  | 451534/1000000
-[12:58:18] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 86,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    1,
-    0,
-    7
-  ],
-  "session_elapsed_min": 85,
-  "ts": "2026-04-29T12:58:18"
-}
-[12:58:49] proved | uniformPLApprox_one_eq | uniformPLApprox 1 y = y/2 + relu(y - 1/2). The _k2-level sanity check: confirms the parameterized def reduces correctly at k=1. Bridge to the encoding theorem (M²·uniformPLApprox 1 (|x|/M) = M/2·|x| + M·relu(|x|-M/2) = _k2's MLP output).
-[12:58:50] insight | celebration_uniformPLApprox_one_eq | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <style>
-      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    </style>
-  </defs>
-  <rect width="900" height="70" fill="#0a1a1a" rx="4"/>
-
-  <!-- Art: firework -->
-  <path d="M 56,28 Q 76,29 90,33" fill="none" stroke="#77ffdd" stroke-width="0.5" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.9s" begin="0.3s" repeatCount="indefinite"/>
-</path>
-<circle cx="90" cy="33" r="1.8" fill="#77ffdd" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.9s" begin="0.3s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 69,32 73,34" fill="none" stroke="#ff5599" stroke-width="0.7" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.7s" begin="0.2s" repeatCount="indefinite"/>
-</path>
-<circle cx="73" cy="34" r="1.3" fill="#ff5599" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.7s" begin="0.2s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 71,39 85,45" fill="none" stroke="#ff5599" stroke-width="1.0" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.7s" begin="0.6s" repeatCount="indefinite"/>
-</path>
-<circle cx="85" cy="45" r="1.9" fill="#ff5599" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.7s" begin="0.6s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 66,39 68,49" fill="none" stroke="#77ffdd" stroke-width="1.2" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.0s" begin="0.1s" repeatCount="indefinite"/>
-</path>
-<circle cx="68" cy="49" r="1.3" fill="#77ffdd" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.0s" begin="0.1s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 59,41 62,53" fill="none" stroke="#44ddbb" stroke-width="1.1" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.9s" begin="0.4s" repeatCount="indefinite"/>
-</path>
-<circle cx="62" cy="53" r="1.4" fill="#44ddbb" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.9s" begin="0.4s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 59,44 55,56" fill="none" stroke="#44ddbb" stroke-width="0.6" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.2s" begin="0.7s" repeatCount="indefinite"/>
-</path>
-<circle cx="55" cy="56" r="1.4" fill="#44ddbb" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.2s" begin="0.7s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 54,38 50,48" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.9s" begin="0.8s" repeatCount="indefinite"/>
-</path>
-<circle cx="50" cy="48" r="0.6" fill="#44ddbb" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.9s" begin="0.8s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 44,45 39,58" fill="none" stroke="#44ddbb" stroke-width="1.3" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.7s" begin="0.7s" repeatCount="indefinite"/>
-</path>
-<circle cx="39" cy="58" r="1.3" fill="#44ddbb" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="1.7s" begin="0.7s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 50,34 40,38" fill="none" stroke="#77ffdd" stroke-width="0.9" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.9s" begin="0.2s" repeatCount="indefinite"/>
-</path>
-<circle cx="40" cy="38" r="1.5" fill="#77ffdd" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.9s" begin="0.2s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 44,32 31,34" fill="none" stroke="#ff5599" stroke-width="1.3" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.0s" begin="0.3s" repeatCount="indefinite"/>
-</path>
-<circle cx="31" cy="34" r="1.7" fill="#ff5599" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.0s" begin="0.3s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 40,33 27,32" fill="none" stroke="#ff5599" stroke-width="1.2" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.6s" begin="0.4s" repeatCount="indefinite"/>
-</path>
-<circle cx="27" cy="32" r="1.8" fill="#ff5599" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.6s" begin="0.4s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 48,24 42,24" fill="none" stroke="#44ddbb" stroke-width="1.4" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.7s" begin="0.3s" repeatCount="indefinite"/>
-</path>
-<circle cx="42" cy="24" r="0.6" fill="#44ddbb" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.7s" begin="0.3s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 36,16 26,8" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
-</path>
-<circle cx="26" cy="8" r="1.9" fill="#44ddbb" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 45,9 38,2" fill="none" stroke="#ff5599" stroke-width="0.9" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.9s" begin="0.3s" repeatCount="indefinite"/>
-</path>
-<circle cx="38" cy="2" r="0.8" fill="#ff5599" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.9s" begin="0.3s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 49,12 45,4" fill="none" stroke="#ff5599" stroke-width="1.4" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.8s" begin="0.5s" repeatCount="indefinite"/>
-</path>
-<circle cx="45" cy="4" r="0.9" fill="#ff5599" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="1.8s" begin="0.5s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 55,11 52,-1" fill="none" stroke="#ff5599" stroke-width="0.5" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.5s" begin="0.5s" repeatCount="indefinite"/>
-</path>
-<circle cx="52" cy="-1" r="0.9" fill="#ff5599" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.5s" begin="0.5s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 60,18 61,12" fill="none" stroke="#77ffdd" stroke-width="0.8" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.6s" begin="0.3s" repeatCount="indefinite"/>
-</path>
-<circle cx="61" cy="12" r="1.4" fill="#77ffdd" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.6s" begin="0.3s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 67,15 72,10" fill="none" stroke="#ff5599" stroke-width="0.5" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.5s" begin="0.3s" repeatCount="indefinite"/>
-</path>
-<circle cx="72" cy="10" r="1.2" fill="#ff5599" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="1.5s" begin="0.3s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 68,18 79,13" fill="none" stroke="#44ddbb" stroke-width="0.8" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.7s" begin="0.7s" repeatCount="indefinite"/>
-</path>
-<circle cx="79" cy="13" r="0.9" fill="#44ddbb" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="1.7s" begin="0.7s" repeatCount="indefinite"/>
-</circle>
-<path d="M 56,28 Q 82,20 94,15" fill="none" stroke="#44ddbb" stroke-width="1.3" opacity="0">
-  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.7s" begin="0.5s" repeatCount="indefinite"/>
-</path>
-<circle cx="94" cy="15" r="1.0" fill="#44ddbb" opacity="0">
-  <animate attributeName="opacity" values="0;0.9;0" dur="2.7s" begin="0.5s" repeatCount="indefinite"/>
-</circle>
-<circle cx="56" cy="28" r="3" fill="#44ddbb" opacity="0.9" filter="url(#celebGlow)">
-  <animate attributeName="opacity" values="1;0.5;1" dur="1s" repeatCount="indefinite"/>
-</circle>
-
-  <!-- Text overlay -->
-  <text x="135" y="20" fill="#44ddbb" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
-  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">uniformPLApprox_one_eq</text>
-  <text x="135" y="52" fill="#ff5599" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
-
-  <line x1="450" y1="8" x2="450" y2="62" stroke="#ff5599" stroke-width="0.3" opacity="0.2"/>
-  <text x="470" y="38" fill="#77ffdd" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">one less gap in reality</text>
-</svg>
-[12:59:21] context |  | 453918/1000000
-[12:59:23] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 1,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 151,
-  "tokens_per_proof": 434337,
-  "proof_velocity_h": 0.7,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 86,
-  "ts": "2026-04-29T12:59:23"
-}
-[13:00:26] context |  | 458810/1000000
-[13:00:28] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 1,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 216,
-  "tokens_per_proof": 439066,
-  "proof_velocity_h": 0.7,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 87,
-  "ts": "2026-04-29T13:00:28"
-}
-[13:00:30] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
-[13:00:32] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
-[13:00:32] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
-[13:00:38] pipeline_step | phase_d | end: pushed 2dfd10c0 to Forgejo
-[13:00:38] session_end | 355 | Iter 8 of the s348 autonomous loop. Iter 7 landed the structural. 0 open, 0 done
-[13:00:38] context |  | 458810/1000000
-[13:00:39] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 1,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 227,
-  "tokens_per_proof": 439066,
-  "proof_velocity_h": 0.7,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 87,
-  "ts": "2026-04-29T13:00:39"
-}
-[13:01:31] context |  | 458810/1000000
-[13:01:33] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 1,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 281,
-  "tokens_per_proof": 439066,
-  "proof_velocity_h": 0.7,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 88,
-  "ts": "2026-04-29T13:01:33"
-}
-[13:02:36] context |  | 458810/1000000
-[13:02:37] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 1,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 345,
-  "tokens_per_proof": 439066,
-  "proof_velocity_h": 0.7,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 89,
-  "ts": "2026-04-29T13:02:37"
-}
-[13:02:39] pipeline_step | complete | session 355 complete: +-778 proofs, 0 done, 147s
-[13:02:39] calibration | loop_iter_3 | [auto] iteration 2 closed: iter 8: uniformPLApprox_one_eq sanity bridge confirms parameterized def matches _k2's g_2 (y/2 + relu(y-1/2)). 11 LOC, foundational axioms only. The k=0 and k=1 bridges are now confirmed; encoding theorem remains the leveraged goal.
-[13:02:40] pipeline_step | regime | PROOF: 1 attackable sorry(s) available
-[13:02:40] session_start | session_356 | session 356 starting
-[13:02:43] context |  | 458810/1000000
-[13:02:44] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 352,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 89,
-  "ts": "2026-04-29T13:02:44"
-}
-[13:03:04] pipeline_step | build | session 356: build clean
-[13:03:06] pipeline_step | integrity | session 356: warm start — integrity skipped
-[13:03:13] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
-[13:03:14] pipeline_step | integrity | session 356: all checks complete (0 failures)
-[13:03:14] briefing | session_356 | compose start
-[13:03:14] briefing | session_356 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
-[13:03:15] briefing | session_356 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
-[13:03:15] briefing | session_356 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
-[13:03:15] briefing | session_356 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
-[13:03:16] briefing | session_356 | tier: SELF-AUDIT (blind spots · instructions)
-[13:03:16] briefing | session_356 | REFERENCE tier → .session-briefing.reference.md (43KB, lazy)
-[13:03:16] briefing | session_356 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
-[13:03:16] briefing | session_356 | compose complete · 85KB · 40 sections
-[13:03:16] pipeline_step | briefing | session 356: briefing written (85KB)
-[13:03:20] context |  | 0/1000000
-[13:03:20] context |  | 458810/1000000
-[13:03:21] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 17,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 90,
-  "ts": "2026-04-29T13:03:21"
-}
-[13:03:22] build | 356 | session start: build clean (32054 lines, 0
-0 sorry)
-[13:03:24] context |  | 458810/1000000
-[13:03:24] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 20,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 90,
-  "ts": "2026-04-29T13:03:24"
-}
-[13:03:37] strategy | session_356 | session 356: briefing ingested; specific strategy events to follow as work begins
-[13:03:37] session_start | session_356 | briefing ingested — session 356 active
-[13:03:38] insight | session_356_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <rect width="900" height="70" fill="#0e1008" rx="4"/>
-
-  <!-- Art: compass -->
-  <circle cx="92" cy="35" r="22" fill="none" stroke="#88ff44" stroke-width="0.8" opacity="0.3"/>
-<text x="92" y="9" text-anchor="middle" font-family="monospace" font-size="6" fill="#335533" opacity="0.5">N</text>
-<text x="120" y="37" text-anchor="middle" font-family="monospace" font-size="6" fill="#335533" opacity="0.5">E</text>
-<text x="92" y="65" text-anchor="middle" font-family="monospace" font-size="6" fill="#335533" opacity="0.5">S</text>
-<text x="64" y="37" text-anchor="middle" font-family="monospace" font-size="6" fill="#335533" opacity="0.5">W</text>
-<line x1="92" y1="35" x2="92" y2="53" stroke="#44aaff" stroke-width="2" opacity="0.6"/>
-<circle cx="92" cy="35" r="3" fill="#88ff44" opacity="0.7"/>
-<line x1="112" y1="35" x2="114" y2="35" stroke="#335533" stroke-width="0.5" opacity="0.3"/>
-<line x1="109" y1="45" x2="111" y2="46" stroke="#335533" stroke-width="0.5" opacity="0.3"/>
-<line x1="102" y1="52" x2="103" y2="54" stroke="#335533" stroke-width="0.5" opacity="0.3"/>
-<line x1="92" y1="55" x2="92" y2="57" stroke="#335533" stroke-width="0.5" opacity="0.3"/>
-<line x1="82" y1="52" x2="81" y2="54" stroke="#335533" stroke-width="0.5" opacity="0.3"/>
-<line x1="74" y1="45" x2="73" y2="46" stroke="#335533" stroke-width="0.5" opacity="0.3"/>
-<line x1="72" y1="35" x2="70" y2="35" stroke="#335533" stroke-width="0.5" opacity="0.3"/>
-<line x1="74" y1="25" x2="73" y2="24" stroke="#335533" stroke-width="0.5" opacity="0.3"/>
-<line x1="82" y1="18" x2="81" y2="16" stroke="#335533" stroke-width="0.5" opacity="0.3"/>
-<line x1="92" y1="15" x2="92" y2="13" stroke="#335533" stroke-width="0.5" opacity="0.3"/>
-<line x1="102" y1="18" x2="103" y2="16" stroke="#335533" stroke-width="0.5" opacity="0.3"/>
-<line x1="109" y1="25" x2="111" y2="24" stroke="#335533" stroke-width="0.5" opacity="0.3"/>
-
-  <!-- Data overlay -->
-  <text x="180" y="14" fill="#88ff44" font-size="9" font-family="monospace" font-weight="bold">SESSION 356</text>
-  <text x="310" y="14" fill="#44aaff" font-size="7" font-family="monospace">BUILD: CLEAN</text>
-  <text x="180" y="30" fill="#ff8844" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
-
-  <!-- Progress bar -->
-  <rect x="180" y="38" width="300" height="7" fill="#0e1008" rx="2" stroke="#335533" stroke-width="0.3" opacity="0.5"/>
-  <rect x="180" y="38" width="297" height="7" fill="#44aaff" rx="2" opacity="0.65"/>
-  <text x="490" y="44" fill="#335533" font-size="7" font-family="monospace">99% complete</text>
-
-  <text x="700" y="14" fill="#335533" font-size="7" font-family="monospace">compliance: 50/100</text>
-  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-29 13:03</text>
-  <text x="700" y="58" fill="#335533" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">fresh eyes on old sorrys</text>
-</svg>
-[13:04:16] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 12s · 20213 lines · 816 warn · 0 sorry
-[13:04:27] context |  | 462601/1000000
-[13:04:29] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 85,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 91,
-  "ts": "2026-04-29T13:04:29"
-}
-[13:05:07] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
-[13:05:08] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
-[13:05:09] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
-[13:05:14] pipeline_step | phase_d | end: pushed e9aa76eb to Forgejo
-[13:05:14] session_end | 355 | Iter 8 of the s348 autonomous loop. Iter 7 landed the structural. 0 open, 0 done
-[13:05:14] context |  | 464399/1000000
-[13:05:15] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 131,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 92,
-  "ts": "2026-04-29T13:05:15"
-}
-[13:05:32] context |  | 464399/1000000
-[13:05:33] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 149,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 92,
-  "ts": "2026-04-29T13:05:33"
-}
-[13:06:36] context |  | 464399/1000000
-[13:06:38] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 214,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 93,
-  "ts": "2026-04-29T13:06:38"
-}
-[13:07:14] pipeline_step | complete | session 355 complete: +-778 proofs, 0 done, 144s
-[13:16:42] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
-[13:16:43] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
-[13:16:43] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
-[13:16:46] pipeline_step | phase_d | end: pushed bd53a47f to Forgejo
-[13:16:46] session_end | 355 | Iter 8 of the s348 autonomous loop. Iter 7 landed the structural. 0 open, 0 done
-[13:16:46] context |  | 466487/1000000
-[13:16:48] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 824,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 103,
-  "ts": "2026-04-29T13:16:48"
-}
-[13:18:43] pipeline_step | complete | session 355 complete: +-778 proofs, 0 done, 140s
-[14:10:02] session_start | session_356 | session 356 starting
-[14:10:04] context |  | 58095/1000000
-[14:10:06] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 4022,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 46,
-  "ts": "2026-04-29T14:10:06"
-}
-[14:10:15] pipeline_step | build | session 356: build clean
-[14:10:25] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
-[14:10:34] pipeline_step | integrity | session 356: all checks complete (0 failures)
-[14:10:34] briefing | session_356 | compose start
-[14:10:34] briefing | session_356 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
-[14:10:35] briefing | session_356 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
-[14:10:35] briefing | session_356 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
-[14:10:35] briefing | session_356 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
-[14:10:36] briefing | session_356 | tier: SELF-AUDIT (blind spots · instructions)
-[14:10:36] briefing | session_356 | REFERENCE tier → .session-briefing.reference.md (41KB, lazy)
-[14:10:36] briefing | session_356 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
-[14:10:36] briefing | session_356 | compose complete · 85KB · 40 sections
-[14:10:36] pipeline_step | briefing | session 356: briefing written (85KB)
-[14:10:40] context |  | 0/1000000
-[14:10:40] context |  | 58095/1000000
-[14:10:41] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 26,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 46,
-  "ts": "2026-04-29T14:10:41"
-}
-[14:10:42] build | 356 | session start: build clean (32060 lines, 0
-0 sorry)
-[14:10:44] context |  | 58095/1000000
-[14:10:45] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 29,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 46,
-  "ts": "2026-04-29T14:10:45"
-}
-[14:10:47] strategy | session_356 | session 356: briefing ingested; specific strategy events to follow as work begins
-[14:10:48] session_start | session_356 | briefing ingested — session 356 active
-[14:10:49] insight | session_356_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <rect width="900" height="70" fill="#0d1117" rx="4"/>
-
-  <!-- Art: rings -->
-  <circle cx="100" cy="35" r="5" fill="none" stroke="#ffb86c" stroke-width="0.9" opacity="0.40"/>
-<circle cx="100" cy="35" r="10" fill="none" stroke="#ffb86c" stroke-width="1.9" opacity="0.40"/>
-<circle cx="100" cy="35" r="16" fill="none" stroke="#ffb86c" stroke-width="1.5" opacity="0.40"/>
-<circle cx="100" cy="35" r="24" fill="none" stroke="#ffb86c" stroke-width="0.8" opacity="0.40"/>
-<circle cx="100" cy="35" r="23" fill="none" stroke="#ffb86c" stroke-width="1.4" opacity="0.40"/>
-<circle cx="100" cy="35" r="25" fill="none" stroke="#ffb86c" stroke-width="1.1" opacity="0.40"/>
-<circle cx="100" cy="35" r="34" fill="none" stroke="#ffb86c" stroke-width="1.4" opacity="0.40"/>
-<circle cx="100" cy="35" r="53" fill="none" stroke="#ffb86c" stroke-width="1.8" opacity="0.40"/>
-<circle cx="100" cy="35" r="4" fill="#ffb86c" opacity="0.7" filter="url(#briefGlow)"/>
-<text x="100" y="93" text-anchor="middle" font-family="monospace" font-size="7" fill="#44475a" opacity="0.5">99%</text>
-
-  <!-- Data overlay -->
-  <text x="180" y="14" fill="#50fa7b" font-size="9" font-family="monospace" font-weight="bold">SESSION 356</text>
-  <text x="310" y="14" fill="#ffb86c" font-size="7" font-family="monospace">BUILD: CLEAN</text>
-  <text x="180" y="30" fill="#ff79c6" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
-
-  <!-- Progress bar -->
-  <rect x="180" y="38" width="300" height="7" fill="#0d1117" rx="2" stroke="#44475a" stroke-width="0.3" opacity="0.5"/>
-  <rect x="180" y="38" width="297" height="7" fill="#ffb86c" rx="2" opacity="0.65"/>
-  <text x="490" y="44" fill="#44475a" font-size="7" font-family="monospace">99% complete</text>
-
-  <text x="700" y="14" fill="#44475a" font-size="7" font-family="monospace">compliance: 45/100</text>
-  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-29 14:10</text>
-  <text x="700" y="58" fill="#44475a" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">another session begins</text>
-</svg>
-[14:10:49] context |  | 59828/1000000
-[14:10:50] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 34,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 47,
-  "ts": "2026-04-29T14:10:50"
-}
-[14:11:47] context |  | 72163/1000000
-[14:11:49] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 94,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 48,
-  "ts": "2026-04-29T14:11:49"
-}
-[14:12:24] strategy | doc-refactor | Affirmative-framing audit: reframe NEVER/DO NOT/AVOID into positive directives across CLAUDE.md, AUTONOMY.md, DIRECTIVES.md, docs/*. Mischa's intent: orient toward best WORK, not toward what to fear.
-[14:12:52] context |  | 76533/1000000
-[14:12:54] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 158,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 49,
-  "ts": "2026-04-29T14:12:54"
-}
-[14:13:57] context |  | 76533/1000000
-[14:13:59] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 223,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 50,
-  "ts": "2026-04-29T14:13:59"
-}
-[14:15:01] context |  | 111280/1000000
-[14:15:03] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 288,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 51,
-  "ts": "2026-04-29T14:15:03"
-}
-[14:16:06] context |  | 118872/1000000
-[14:16:08] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 353,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 52,
-  "ts": "2026-04-29T14:16:08"
-}
-[14:17:11] context |  | 126004/1000000
-[14:17:13] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 417,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 53,
-  "ts": "2026-04-29T14:17:13"
-}
-[14:18:15] context |  | 137293/1000000
-[14:18:17] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 482,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 54,
-  "ts": "2026-04-29T14:18:17"
-}
-[14:19:20] context |  | 146533/1000000
-[14:19:23] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 548,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 55,
-  "ts": "2026-04-29T14:19:23"
-}
-[14:20:26] context |  | 153999/1000000
-[14:20:28] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 612,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 56,
-  "ts": "2026-04-29T14:20:28"
-}
-[14:21:31] context |  | 166125/1000000
-[14:21:32] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 677,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 57,
-  "ts": "2026-04-29T14:21:32"
-}
-[14:22:35] context |  | 171985/1000000
-[14:22:37] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 742,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 58,
-  "ts": "2026-04-29T14:22:37"
-}
-[14:23:40] context |  | 185012/1000000
-[14:23:42] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 807,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 59,
-  "ts": "2026-04-29T14:23:42"
-}
-[14:24:45] context |  | 195784/1000000
-[14:24:47] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 871,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 61,
-  "ts": "2026-04-29T14:24:47"
-}
-[14:25:50] context |  | 202835/1000000
-[14:25:52] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 936,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 62,
-  "ts": "2026-04-29T14:25:52"
-}
-[14:26:55] context |  | 212629/1000000
-[14:27:01] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1005,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 63,
-  "ts": "2026-04-29T14:27:01"
-}
-[14:28:04] context |  | 224452/1000000
-[14:28:06] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1070,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 64,
-  "ts": "2026-04-29T14:28:06"
-}
-[14:29:08] context |  | 239807/1000000
-[14:29:12] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1137,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 65,
-  "ts": "2026-04-29T14:29:12"
-}
-[14:30:17] context |  | 249437/1000000
-[14:30:19] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1203,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 66,
-  "ts": "2026-04-29T14:30:19"
-}
-[14:31:22] context |  | 259131/1000000
-[14:31:23] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1268,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 67,
-  "ts": "2026-04-29T14:31:23"
-}
-[14:32:26] context |  | 271168/1000000
-[14:32:28] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1333,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 68,
-  "ts": "2026-04-29T14:32:28"
-}
-[14:33:31] context |  | 283876/1000000
-[14:33:33] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1397,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 69,
-  "ts": "2026-04-29T14:33:33"
-}
-[14:34:36] context |  | 293803/1000000
-[14:34:38] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1463,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 70,
-  "ts": "2026-04-29T14:34:38"
-}
-[14:35:39] briefing | session_??? | compose start
-[14:35:39] briefing | session_??? | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
-[14:35:40] briefing | session_??? | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
-[14:35:40] briefing | session_??? | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
-[14:35:41] briefing | session_??? | tier: REFERENCE (koans · docs · intelligence · history · git · index)
-[14:35:41] context |  | 302036/1000000
-[14:35:42] briefing | session_??? | tier: SELF-AUDIT (blind spots · instructions)
-[14:35:42] briefing | session_??? | REFERENCE tier → .session-briefing.reference.md (41KB, lazy)
-[14:35:42] briefing | session_??? | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
-[14:35:42] briefing | session_??? | compose complete · 79KB · 40 sections
-[14:35:43] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1528,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 71,
-  "ts": "2026-04-29T14:35:43"
-}
-[14:36:46] context |  | 308939/1000000
-[14:36:48] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1593,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 73,
-  "ts": "2026-04-29T14:36:48"
-}
-[14:37:04] briefing | session_??? | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
-[14:37:04] briefing | session_??? | compose start
-[14:37:05] briefing | session_??? | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
-[14:37:05] briefing | session_??? | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
-[14:37:06] briefing | session_??? | tier: REFERENCE (koans · docs · intelligence · history · git · index)
-[14:37:07] briefing | session_??? | tier: SELF-AUDIT (blind spots · instructions)
-[14:37:07] briefing | session_??? | REFERENCE tier → .session-briefing.reference.md (41KB, lazy)
-[14:37:07] briefing | session_??? | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
-[14:37:07] briefing | session_??? | compose complete · 79KB · 40 sections
-[14:37:51] context |  | 312278/1000000
-[14:37:53] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1658,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 74,
-  "ts": "2026-04-29T14:37:53"
-}
-[14:38:56] context |  | 312797/1000000
-[14:38:58] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1723,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 75,
-  "ts": "2026-04-29T14:38:58"
-}
-[14:40:01] context |  | 325192/1000000
-[14:40:03] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1788,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 76,
-  "ts": "2026-04-29T14:40:03"
-}
-[14:40:24] insight | doc-refactor | Affirmative-framing audit landed (s356): ~80 edits across 19 files reframing NEVER/DO NOT/AVOID into positive directives. AUTONOMY.md v1.2 — Invariants section retitled 'commitments Claude upholds at every level'. CLAUDE.md Core Principle 5 reframed as 'Honesty is non-negotiable'. parallel-prove.sh agent prompts now ASSIGN strategies rather than FORBID them. Briefing composer no longer surfaces 'DO NOT DISCHARGE' — permanent admissions are 'preserve as written'. Voice as load-bearing infrastructure.
-[14:41:06] context |  | 328919/1000000
-[14:41:08] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1853,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 77,
-  "ts": "2026-04-29T14:41:08"
-}
-[14:42:11] context |  | 332140/1000000
-[14:42:13] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1917,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 78,
-  "ts": "2026-04-29T14:42:13"
-}
-[14:43:16] context |  | 332345/1000000
-[14:43:17] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 1982,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 79,
-  "ts": "2026-04-29T14:43:17"
-}
-[14:44:20] context |  | 332345/1000000
-[14:44:22] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2046,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 80,
-  "ts": "2026-04-29T14:44:22"
-}
-[14:45:24] context |  | 332345/1000000
-[14:45:26] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2110,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 81,
-  "ts": "2026-04-29T14:45:26"
-}
-[14:46:28] context |  | 332345/1000000
-[14:46:30] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2174,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 82,
-  "ts": "2026-04-29T14:46:30"
-}
-[14:47:34] context |  | 341611/1000000
-[14:47:36] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2240,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 83,
-  "ts": "2026-04-29T14:47:36"
-}
-[14:48:38] context |  | 344264/1000000
-[14:48:40] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2304,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 84,
-  "ts": "2026-04-29T14:48:40"
-}
-[14:49:43] context |  | 353430/1000000
-[14:49:44] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2368,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 85,
-  "ts": "2026-04-29T14:49:44"
-}
-[14:50:46] context |  | 362250/1000000
-[14:50:48] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2433,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 87,
-  "ts": "2026-04-29T14:50:48"
-}
-[14:51:51] context |  | 368465/1000000
-[14:51:53] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2498,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 88,
-  "ts": "2026-04-29T14:51:53"
-}
-[14:52:56] context |  | 368709/1000000
-[14:52:58] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2562,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 89,
-  "ts": "2026-04-29T14:52:58"
-}
-[14:54:01] context |  | 373278/1000000
-[14:54:03] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2627,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 90,
-  "ts": "2026-04-29T14:54:03"
-}
-[14:55:05] context |  | 375069/1000000
-[14:55:07] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2691,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 91,
-  "ts": "2026-04-29T14:55:07"
-}
-[14:56:10] context |  | 375069/1000000
-[14:56:11] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2755,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 92,
-  "ts": "2026-04-29T14:56:11"
-}
-[14:57:14] context |  | 381838/1000000
-[14:57:15] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2819,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 93,
-  "ts": "2026-04-29T14:57:15"
-}
-[14:58:18] context |  | 388594/1000000
-[14:58:19] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2883,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 94,
-  "ts": "2026-04-29T14:58:19"
-}
-[14:59:22] context |  | 398362/1000000
-[14:59:23] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 2948,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 95,
-  "ts": "2026-04-29T14:59:23"
-}
-[15:00:26] context |  | 403263/1000000
-[15:00:29] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 3013,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 96,
-  "ts": "2026-04-29T15:00:29"
-}
-[15:01:32] context |  | 407554/1000000
-[15:01:33] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 3078,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 97,
-  "ts": "2026-04-29T15:01:33"
-}
-[15:02:36] context |  | 412726/1000000
-[15:02:38] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 3142,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 98,
-  "ts": "2026-04-29T15:02:38"
-}
-[15:03:41] context |  | 412726/1000000
-[15:03:42] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 3207,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 99,
-  "ts": "2026-04-29T15:03:42"
-}
-[15:04:45] context |  | 413863/1000000
-[15:04:47] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 3271,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 101,
-  "ts": "2026-04-29T15:04:47"
-}
-[15:05:50] context |  | 413863/1000000
-[15:05:51] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 3335,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 102,
-  "ts": "2026-04-29T15:05:51"
-}
-[15:06:54] context |  | 413863/1000000
-[15:06:56] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 3400,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 103,
-  "ts": "2026-04-29T15:06:56"
-}
-[15:07:59] context |  | 419882/1000000
-[15:08:00] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 3465,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 104,
-  "ts": "2026-04-29T15:08:00"
-}
-[15:09:03] context |  | 422774/1000000
-[15:09:05] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 3530,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 105,
-  "ts": "2026-04-29T15:09:05"
-}
-[15:10:08] context |  | 422774/1000000
-[15:10:10] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 3595,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 106,
-  "ts": "2026-04-29T15:10:10"
-}
-[15:11:13] context |  | 422774/1000000
-[15:11:15] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 3659,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 107,
-  "ts": "2026-04-29T15:11:15"
-}
-[15:12:17] context |  | 422774/1000000
-[15:12:19] vitals |  | {
-  "active_agents": 0,
-  "total_agents": 0,
-  "session_proofs": 0,
-  "sorrys_open": 7,
-  "sorrys_done": 778,
-  "build_status": "clean",
-  "build_age_s": 3724,
-  "tokens_per_proof": 0,
-  "proof_velocity_h": 0.0,
-  "max_agent_ctx_pct": 0,
-  "max_agent_name": "",
-  "compressions": 0,
-  "contagion_count": 5,
-  "sorry_trajectory": [
-    0,
-    7
-  ],
-  "session_elapsed_min": 108,
-  "ts": "2026-04-29T15:12:19"
-}
-[15:13:22] context |  | 422774/1000000
-[15:13:23] vitals |  | {
-  "active_agents": 0,
   "total_agents": 0,
   "session_proofs": 0,
   "sorrys_open": 7,
@@ -4266,3 +2261,740 @@
 [21:45:26] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [21:45:28] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [21:45:28] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[21:45:34] pipeline_step | phase_d | end: pushed 0b5261f5 to Forgejo
+[21:45:34] session_end | 359 | Session 358 landed Step A: `uniformPLApprox_scaled_pos_neg` rewrites. 0 open, 0 done
+[21:45:34] context |  | 222229/1000000
+[21:45:36] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 466,
+  "tokens_per_proof": 132477,
+  "proof_velocity_h": 3.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 20,
+  "ts": "2026-04-29T21:45:36"
+}
+[21:47:39] pipeline_step | complete | session 359 complete: +-778 proofs, 0 done, 152s
+[21:47:39] calibration | loop_iter_2 | [auto] iteration 1 closed: 1 proved: uniformPLApprox_scaled_pos_neg_finset (s359 step A continuation, ~33 LOC, sorry-free). Carry-forward: Step B yarotskyMLP_W₁ matrix-form encoding (multi-iteration, MEDIUM).
+[21:47:40] pipeline_step | regime | PROOF: 1 attackable sorry(s) available
+[21:47:41] session_start | session_360 | session 360 starting
+[21:47:44] context |  | 228648/1000000
+[21:47:46] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 595,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 22,
+  "ts": "2026-04-29T21:47:46"
+}
+[21:47:46] pipeline_step | build | session 360: build clean
+[21:47:47] pipeline_step | integrity | session 360: warm start — integrity skipped
+[21:47:55] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[21:47:56] pipeline_step | integrity | session 360: all checks complete (0 failures)
+[21:47:56] briefing | session_360 | compose start
+[21:47:56] briefing | session_360 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[21:47:56] briefing | session_360 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[21:47:57] briefing | session_360 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[21:47:57] briefing | session_360 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[21:47:58] briefing | session_360 | tier: SELF-AUDIT (blind spots · instructions)
+[21:47:58] briefing | session_360 | REFERENCE tier → .session-briefing.reference.md (42KB, lazy)
+[21:47:58] briefing | session_360 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[21:47:58] briefing | session_360 | compose complete · 93KB · 40 sections
+[21:47:58] pipeline_step | briefing | session 360: briefing written (93KB)
+[21:48:01] context |  | 0/1000000
+[21:48:02] context |  | 228648/1000000
+[21:48:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 612,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 23,
+  "ts": "2026-04-29T21:48:03"
+}
+[21:48:03] build | 360 | session start: build clean (32098 lines, 0
+0 sorry)
+[21:48:05] context |  | 228648/1000000
+[21:48:06] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 616,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 23,
+  "ts": "2026-04-29T21:48:06"
+}
+[21:48:11] strategy | session_360 | session 360: briefing ingested; specific strategy events to follow as work begins
+[21:48:12] session_start | session_360 | briefing ingested — session 360 active
+[21:48:12] insight | session_360_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#0a0e1a" rx="4"/>
+
+  <!-- Art: strata -->
+  <rect x="0" y="16" width="900" height="54" fill="#ffcc44" opacity="0.12"/>
+<polyline points="0,19.4 10,19.0 20,19.5 30,19.1 40,19.1 50,18.7 60,19.2 70,18.5 80,18.8 90,19.0 100,19.2 110,19.0 120,19.1 130,19.0 140,18.6 150,19.2 160,18.8 170,19.2 180,18.6 190,19.3 200,18.5 210,19.5 220,19.1 230,19.1 240,18.8 250,19.3 260,19.4 270,18.8 280,19.0 290,19.4 300,19.3 310,18.6 320,19.3 330,19.0 340,19.1 350,18.9 360,19.4 370,19.2 380,18.6 390,18.8 400,19.0 410,19.0 420,18.7 430,18.9 440,19.2 450,19.1 460,18.6 470,19.5 480,19.4 490,18.6 500,18.5 510,19.3 520,19.1 530,19.4 540,18.5 550,18.7 560,19.5 570,18.5 580,19.5 590,19.1 600,19.2 610,19.4 620,19.4 630,18.8 640,19.1 650,19.4 660,18.5 670,19.1 680,19.2 690,19.2 700,19.5 710,19.3 720,18.6 730,19.2 740,18.9 750,18.5 760,19.0 770,19.4 780,18.7 790,18.8 800,19.1 810,19.4 820,19.2 830,18.7 840,19.0 850,18.8 860,18.8 870,18.7 880,19.1 890,19.1 900,18.7" fill="none" stroke="#ffcc44" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,24.7 10,25.0 20,24.9 30,24.8 40,24.9 50,25.5 60,25.2 70,24.7 80,25.4 90,24.9 100,25.4 110,24.7 120,25.3 130,24.8 140,25.4 150,25.4 160,24.9 170,25.2 180,25.5 190,25.1 200,25.5 210,25.0 220,25.2 230,25.4 240,24.9 250,25.5 260,24.5 270,25.3 280,24.7 290,25.3 300,24.8 310,25.5 320,25.4 330,25.2 340,24.9 350,25.0 360,24.8 370,25.0 380,24.8 390,24.8 400,25.0 410,25.3 420,24.8 430,25.3 440,25.0 450,24.5 460,24.7 470,25.0 480,24.8 490,25.1 500,24.9 510,25.0 520,25.1 530,24.7 540,24.9 550,24.7 560,25.3 570,25.0 580,24.6 590,25.0 600,25.5 610,24.8 620,25.2 630,25.4 640,25.0 650,24.7 660,25.3 670,24.9 680,25.5 690,25.5 700,25.1 710,25.2 720,24.7 730,24.9 740,25.5 750,25.3 760,25.3 770,25.3 780,25.2 790,24.9 800,24.6 810,24.7 820,24.7 830,25.5 840,24.7 850,24.7 860,24.8 870,24.5 880,25.0 890,24.6 900,25.2" fill="none" stroke="#ffcc44" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,31.0 10,31.1 20,31.3 30,31.4 40,30.6 50,31.3 60,30.7 70,31.1 80,31.4 90,31.0 100,31.5 110,30.5 120,31.1 130,30.7 140,30.8 150,30.7 160,30.7 170,30.7 180,30.5 190,30.6 200,31.1 210,31.1 220,31.1 230,30.5 240,31.3 250,31.3 260,31.2 270,31.0 280,31.0 290,30.7 300,31.3 310,31.3 320,31.5 330,30.9 340,30.6 350,31.1 360,31.3 370,30.9 380,31.2 390,30.7 400,31.3 410,30.9 420,31.1 430,31.0 440,30.7 450,31.5 460,30.8 470,31.4 480,30.6 490,31.1 500,31.3 510,30.6 520,30.6 530,31.2 540,30.9 550,30.8 560,31.0 570,30.8 580,31.3 590,31.0 600,31.4 610,30.7 620,31.0 630,30.9 640,31.2 650,31.2 660,30.7 670,31.0 680,30.7 690,31.1 700,30.9 710,30.8 720,30.8 730,31.3 740,31.1 750,30.8 760,30.9 770,30.7 780,30.7 790,30.7 800,31.1 810,31.1 820,30.8 830,31.4 840,31.1 850,30.8 860,31.3 870,31.0 880,31.5 890,30.6 900,30.8" fill="none" stroke="#ffcc44" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,37.5 10,37.4 20,37.0 30,37.0 40,37.0 50,37.1 60,36.9 70,36.6 80,37.0 90,36.9 100,37.4 110,36.8 120,37.5 130,37.4 140,36.7 150,36.7 160,37.3 170,37.4 180,36.8 190,36.7 200,37.3 210,36.6 220,36.7 230,37.2 240,37.1 250,37.2 260,37.1 270,36.9 280,37.3 290,36.6 300,37.3 310,36.8 320,36.7 330,36.9 340,37.2 350,36.6 360,36.9 370,36.6 380,37.0 390,37.2 400,36.8 410,36.5 420,37.0 430,37.2 440,36.9 450,37.2 460,37.5 470,37.4 480,36.7 490,36.9 500,37.3 510,36.9 520,37.2 530,36.9 540,36.7 550,36.6 560,37.4 570,37.2 580,37.4 590,37.2 600,37.4 610,37.2 620,36.9 630,36.7 640,37.0 650,37.3 660,37.1 670,37.2 680,36.9 690,37.0 700,36.7 710,36.8 720,37.1 730,37.2 740,37.1 750,37.4 760,36.6 770,36.8 780,36.6 790,37.2 800,37.4 810,36.8 820,37.0 830,36.8 840,36.6 850,37.3 860,37.2 870,37.3 880,36.7 890,37.4 900,37.0" fill="none" stroke="#ffcc44" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,43.0 10,43.1 20,42.7 30,43.3 40,42.9 50,43.0 60,42.8 70,42.6 80,43.2 90,42.8 100,42.7 110,42.9 120,42.5 130,43.3 140,42.5 150,42.7 160,43.4 170,43.2 180,43.1 190,42.6 200,42.9 210,42.7 220,43.0 230,42.8 240,43.1 250,43.4 260,43.3 270,42.9 280,42.6 290,42.9 300,43.3 310,42.6 320,42.5 330,42.8 340,42.8 350,42.8 360,43.1 370,43.3 380,43.1 390,43.4 400,43.1 410,43.4 420,43.1 430,42.6 440,43.3 450,43.2 460,43.2 470,43.4 480,43.4 490,43.0 500,43.5 510,43.2 520,42.9 530,43.3 540,43.0 550,43.1 560,43.0 570,42.8 580,43.4 590,43.0 600,42.9 610,43.5 620,43.3 630,43.5 640,42.9 650,42.6 660,43.0 670,42.9 680,43.1 690,43.3 700,42.8 710,42.7 720,43.4 730,42.7 740,43.0 750,42.7 760,42.6 770,43.1 780,42.6 790,43.2 800,43.0 810,43.2 820,42.8 830,43.1 840,42.8 850,43.5 860,43.2 870,43.4 880,43.2 890,43.3 900,43.0" fill="none" stroke="#ffcc44" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,49.1 10,49.4 20,49.5 30,49.2 40,49.2 50,49.2 60,48.9 70,49.2 80,48.5 90,48.6 100,49.2 110,49.0 120,48.9 130,49.2 140,48.7 150,48.9 160,49.2 170,48.9 180,49.1 190,49.0 200,49.1 210,49.0 220,48.9 230,49.3 240,48.7 250,49.2 260,48.8 270,49.0 280,49.0 290,49.4 300,49.1 310,48.9 320,48.6 330,48.7 340,49.0 350,49.2 360,48.7 370,49.4 380,49.5 390,48.9 400,49.3 410,48.7 420,48.7 430,49.2 440,49.3 450,49.4 460,48.9 470,48.5 480,49.2 490,49.1 500,49.4 510,49.2 520,49.2 530,48.9 540,49.0 550,49.5 560,48.8 570,49.2 580,48.5 590,49.4 600,49.3 610,49.0 620,48.7 630,48.6 640,49.3 650,49.3 660,49.0 670,49.2 680,49.5 690,49.5 700,48.9 710,49.4 720,49.1 730,48.8 740,49.4 750,49.4 760,49.0 770,49.1 780,49.0 790,49.4 800,48.7 810,49.5 820,49.4 830,49.3 840,49.3 850,48.6 860,48.8 870,49.1 880,49.4 890,49.4 900,48.6" fill="none" stroke="#ffcc44" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,54.8 10,55.3 20,54.7 30,55.4 40,55.1 50,54.5 60,55.0 70,55.3 80,55.0 90,55.4 100,54.5 110,54.7 120,54.6 130,54.9 140,54.6 150,54.9 160,55.0 170,55.1 180,55.4 190,55.1 200,54.6 210,54.6 220,54.7 230,55.5 240,55.5 250,55.3 260,55.3 270,55.2 280,54.9 290,54.6 300,55.2 310,55.0 320,54.8 330,55.4 340,55.3 350,54.9 360,54.7 370,55.1 380,55.1 390,55.1 400,54.6 410,55.0 420,54.8 430,54.8 440,55.1 450,55.4 460,55.0 470,55.4 480,54.6 490,54.9 500,55.4 510,55.5 520,54.6 530,55.5 540,55.4 550,54.5 560,54.5 570,55.0 580,54.6 590,55.5 600,54.7 610,54.8 620,54.6 630,54.6 640,55.3 650,55.5 660,55.4 670,55.0 680,55.4 690,55.3 700,54.7 710,55.3 720,55.4 730,55.5 740,55.5 750,54.7 760,55.1 770,55.1 780,54.5 790,54.6 800,54.6 810,55.0 820,54.6 830,55.2 840,54.9 850,55.3 860,55.0 870,54.8 880,54.7 890,55.5 900,55.3" fill="none" stroke="#ffcc44" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,61.1 10,60.7 20,61.2 30,61.3 40,60.7 50,61.0 60,60.7 70,60.5 80,60.7 90,60.9 100,60.8 110,61.1 120,61.2 130,61.3 140,61.1 150,61.4 160,60.8 170,61.5 180,61.4 190,61.0 200,60.8 210,61.1 220,60.9 230,61.5 240,61.3 250,60.6 260,61.0 270,60.8 280,61.1 290,61.4 300,60.9 310,61.0 320,61.2 330,60.7 340,60.6 350,60.8 360,61.1 370,61.1 380,60.7 390,60.6 400,60.7 410,60.7 420,60.5 430,60.6 440,60.8 450,61.4 460,61.4 470,60.9 480,61.5 490,60.8 500,60.7 510,60.9 520,61.1 530,60.9 540,61.1 550,61.3 560,61.1 570,60.5 580,61.1 590,61.2 600,61.2 610,61.0 620,61.1 630,61.2 640,61.1 650,61.4 660,60.9 670,61.0 680,61.4 690,61.1 700,61.3 710,60.9 720,61.2 730,60.8 740,61.0 750,61.1 760,60.9 770,60.7 780,61.4 790,60.6 800,60.7 810,61.3 820,60.6 830,61.5 840,61.4 850,61.3 860,61.2 870,60.6 880,61.4 890,61.2 900,61.1" fill="none" stroke="#ffcc44" stroke-width="0.3" opacity="0.15"/>
+<polyline points="0,66.8 10,67.4 20,67.0 30,67.4 40,67.0 50,67.2 60,67.1 70,67.3 80,67.5 90,66.5 100,67.2 110,67.1 120,67.3 130,67.3 140,66.7 150,67.3 160,67.5 170,67.3 180,67.1 190,67.3 200,66.8 210,66.8 220,67.3 230,67.0 240,67.4 250,66.6 260,66.9 270,66.8 280,66.8 290,66.7 300,66.6 310,66.6 320,66.7 330,67.2 340,67.0 350,67.1 360,67.0 370,66.8 380,66.7 390,67.0 400,67.0 410,66.7 420,66.7 430,67.4 440,67.4 450,66.7 460,66.6 470,67.2 480,66.5 490,67.0 500,67.2 510,66.6 520,67.1 530,66.9 540,66.7 550,66.7 560,66.8 570,67.2 580,67.1 590,66.6 600,67.4 610,67.1 620,66.9 630,66.9 640,67.1 650,67.2 660,67.2 670,67.4 680,67.2 690,67.4 700,66.8 710,67.4 720,66.6 730,67.2 740,66.9 750,66.6 760,67.3 770,67.5 780,67.1 790,67.4 800,67.0 810,66.9 820,67.4 830,67.5 840,66.6 850,67.5 860,66.9 870,67.1 880,66.7 890,66.9 900,66.8" fill="none" stroke="#ffcc44" stroke-width="0.3" opacity="0.15"/>
+<rect x="0" y="13" width="900" height="3" fill="#ff5599" opacity="0.08"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#44ddbb" font-size="9" font-family="monospace" font-weight="bold">SESSION 360</text>
+  <text x="310" y="14" fill="#ffcc44" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#ff5599" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#0a0e1a" rx="2" stroke="#3d5577" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ffcc44" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#3d5577" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#3d5577" font-size="7" font-family="monospace">compliance: 94/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-29 21:48</text>
+  <text x="700" y="58" fill="#3d5577" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">formalization continues</text>
+</svg>
+[21:49:13] context |  | 237204/1000000
+[21:49:16] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 686,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 24,
+  "ts": "2026-04-29T21:49:16"
+}
+[21:50:19] context |  | 251780/1000000
+[21:50:21] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 750,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 25,
+  "ts": "2026-04-29T21:50:21"
+}
+[21:50:40] strategy | session_360 | Step B: matrix-form encoding for variable-K Yarotsky MLP. Layout: index i = 2k+s where k ∈ Fin(2^K) is knot, s ∈ Fin 2 is sign. Slope-0 pair (k=0) gets weight M/2^K; offset pairs (k≥1) get weight M·2/2^K with bias -k/2^K·M. The equivalence proof composes reluMLP_apply_1d_1d → re-index via finProdFinEquiv → split off k=0 → reindex j=k-1 → apply s359 finset form.
+[21:51:23] context |  | 257864/1000000
+[21:51:25] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 815,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 26,
+  "ts": "2026-04-29T21:51:25"
+}
+[21:52:28] context |  | 266575/1000000
+[21:52:30] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 880,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 27,
+  "ts": "2026-04-29T21:52:30"
+}
+[21:53:14] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 12s · 20251 lines · 821 warn · 0 sorry
+[21:53:31] proved | yarotskyMLP_def | Step B foundations: 4 matrix definitions (yarotskyMLP_W₁/b₁/W₂/b₂) for variable-K Yarotsky MLP. Indexed by Fin (2 · 2^K) with i = 2k+s convention. Two example sanity checks at K=2 confirm matches _k3's 8-unit layout. Sorry-free, ~30 LOC.
+[21:53:31] insight | celebration_yarotskyMLP_def | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#0a0a1e" rx="4"/>
+
+  <!-- Art: lightning -->
+  <path d="M 54,10 L 57,27 L 62,40" fill="none" stroke="#ff88cc" stroke-width="1.8" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.5s" begin="1.0s" repeatCount="indefinite"/>
+</path>
+<path d="M 59,40 L 63,42 L 65,45 L 66,50 L 74,52" fill="none" stroke="#ffaadd" stroke-width="1.1" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.5s" begin="0.4s" repeatCount="indefinite"/>
+</path>
+<path d="M 71,53 L 76,56 L 76,58 L 80,59 L 78,61" fill="none" stroke="#ffaadd" stroke-width="0.7" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.4s" begin="0.1s" repeatCount="indefinite"/>
+</path>
+<path d="M 71,53 L 71,59 L 75,63" fill="none" stroke="#ff88cc" stroke-width="0.7" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.6s" begin="0.6s" repeatCount="indefinite"/>
+</path>
+<path d="M 59,40 L 61,46 L 66,52" fill="none" stroke="#ffaadd" stroke-width="1.1" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.1s" begin="0.5s" repeatCount="indefinite"/>
+</path>
+<path d="M 65,52 L 63,55 L 65,54 L 65,57 L 68,58" fill="none" stroke="#ff88cc" stroke-width="0.7" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.1s" begin="0.8s" repeatCount="indefinite"/>
+</path>
+<path d="M 59,40 L 64,47 L 70,52" fill="none" stroke="#ffaadd" stroke-width="1.1" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.8s" begin="0.3s" repeatCount="indefinite"/>
+</path>
+<path d="M 68,54 L 66,55 L 71,54 L 78,57" fill="none" stroke="#ffaadd" stroke-width="0.7" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="0.6s" begin="0.8s" repeatCount="indefinite"/>
+</path>
+<path d="M 42,10 L 39,16 L 32,27 L 27,33 L 25,44" fill="none" stroke="#ff88cc" stroke-width="1.8" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="0.5s" begin="0.7s" repeatCount="indefinite"/>
+</path>
+<path d="M 27,43 L 24,52 L 21,59" fill="none" stroke="#ff88cc" stroke-width="1.1" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.9s" begin="0.2s" repeatCount="indefinite"/>
+</path>
+<path d="M 22,59 L 18,61 L 17,62 L 20,62 L 16,67" fill="none" stroke="#ffaadd" stroke-width="0.6" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.7s" begin="0.1s" repeatCount="indefinite"/>
+</path>
+<path d="M 17,66 L 20,65 L 14,67 L 14,70 L 17,68" fill="none" stroke="#ffaadd" stroke-width="0.4" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.6s" begin="0.5s" repeatCount="indefinite"/>
+</path>
+<path d="M 17,66 L 15,65 L 12,68 L 16,67 L 13,67" fill="none" stroke="#ff88cc" stroke-width="0.4" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="0.6s" begin="0.0s" repeatCount="indefinite"/>
+</path>
+<path d="M 17,66 L 17,66 L 19,68 L 18,69 L 17,70" fill="none" stroke="#ff88cc" stroke-width="0.4" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="0.5s" begin="0.1s" repeatCount="indefinite"/>
+</path>
+<path d="M 22,59 L 24,60 L 17,63 L 19,67 L 19,67" fill="none" stroke="#ff88cc" stroke-width="0.6" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.5s" begin="0.8s" repeatCount="indefinite"/>
+</path>
+<path d="M 17,69 L 17,70 L 15,74" fill="none" stroke="#ff88cc" stroke-width="0.4" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.5s" begin="0.8s" repeatCount="indefinite"/>
+</path>
+<path d="M 17,69 L 19,71 L 12,70 L 15,72 L 9,70" fill="none" stroke="#ff88cc" stroke-width="0.4" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="0.8s" begin="0.1s" repeatCount="indefinite"/>
+</path>
+<path d="M 22,59 L 16,60 L 22,62 L 17,66" fill="none" stroke="#ffaadd" stroke-width="0.6" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="0.6s" begin="0.5s" repeatCount="indefinite"/>
+</path>
+<path d="M 17,65 L 18,64 L 13,66 L 14,65" fill="none" stroke="#ffaadd" stroke-width="0.4" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.4s" begin="0.4s" repeatCount="indefinite"/>
+</path>
+<path d="M 17,65 L 16,66 L 17,67 L 16,65 L 13,69" fill="none" stroke="#ff88cc" stroke-width="0.4" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0.3;0.7;0.2" dur="1.0s" begin="0.5s" repeatCount="indefinite"/>
+</path>
+<circle cx="50" cy="10" r="3" fill="#ff88cc" opacity="0.9" filter="url(#celebGlow)"/>
+
+  <!-- Text overlay -->
+  <text x="135" y="20" fill="#ff88cc" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
+  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">yarotskyMLP_def</text>
+  <text x="135" y="52" fill="#88ccff" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
+
+  <line x1="450" y1="8" x2="450" y2="62" stroke="#88ccff" stroke-width="0.3" opacity="0.2"/>
+  <text x="470" y="38" fill="#ffaadd" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">the type checker smiles</text>
+</svg>
+[21:53:33] context |  | 271511/1000000
+[21:53:34] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 944,
+  "tokens_per_proof": 181301,
+  "proof_velocity_h": 2.1,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 28,
+  "ts": "2026-04-29T21:53:34"
+}
+[21:54:37] context |  | 271911/1000000
+[21:54:40] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1009,
+  "tokens_per_proof": 181485,
+  "proof_velocity_h": 2.1,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 29,
+  "ts": "2026-04-29T21:54:40"
+}
+[21:55:31] proved | yarotskyMLP_apply_eq_finSum | Step B intermediate: yarotskyMLP eval = Fin (2·2^K) sum via reluMLP_apply_1d_1d. Direct application; b₂=0 collapses the trailing addition. Sets up the finProdFinEquiv re-indexing that splits the sum into (knot, sign) pairs. ~7 LOC.
+[21:55:31] insight | celebration_yarotskyMLP_apply_eq_finSum | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#0d1117" rx="4"/>
+
+  <!-- Art: bloom -->
+  <path d="M 55,35 Q 66,31 79,33 Q 67,37 55,35" fill="#50fa7b" opacity="0.31" stroke="#50fa7b" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.31" dur="5.5s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 62,39 67,47 Q 59,42 55,35" fill="#50fa7b" opacity="0.18" stroke="#50fa7b" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.18" dur="5.6s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 55,47 48,58 Q 48,45 55,35" fill="#50fa7b" opacity="0.40" stroke="#50fa7b" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.40" dur="3.5s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 50,39 43,41 Q 49,36 55,35" fill="#ff79c6" opacity="0.33" stroke="#ff79c6" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.33" dur="4.7s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 48,33 43,28 Q 50,30 55,35" fill="#ff79c6" opacity="0.35" stroke="#ff79c6" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.35" dur="5.2s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 52,28 53,20 Q 56,27 55,35" fill="#50fa7b" opacity="0.35" stroke="#50fa7b" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.35" dur="3.4s" fill="freeze"/>
+</path>
+<path d="M 55,35 Q 58,26 66,19 Q 63,29 55,35" fill="#88ffaa" opacity="0.30" stroke="#88ffaa" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.30" dur="3.1s" fill="freeze"/>
+</path>
+<circle cx="57.8" cy="31.3" r="0.8" fill="#88ffaa" opacity="0.55"/>
+<circle cx="52.5" cy="35.0" r="0.8" fill="#88ffaa" opacity="0.47"/>
+<circle cx="51.7" cy="36.5" r="1.1" fill="#88ffaa" opacity="0.53"/>
+<circle cx="55" cy="35" r="3" fill="#50fa7b" opacity="0.9" filter="url(#celebGlow)"/>
+
+  <!-- Text overlay -->
+  <text x="135" y="20" fill="#50fa7b" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
+  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">yarotskyMLP_apply_eq_finSum</text>
+  <text x="135" y="52" fill="#ff79c6" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
+
+  <line x1="450" y1="8" x2="450" y2="62" stroke="#ff79c6" stroke-width="0.3" opacity="0.2"/>
+  <text x="470" y="38" fill="#88ffaa" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">certainty crystallizes</text>
+</svg>
+[21:55:43] context |  | 279671/1000000
+[21:55:45] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1074,
+  "tokens_per_proof": 99146,
+  "proof_velocity_h": 4.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 30,
+  "ts": "2026-04-29T21:55:45"
+}
+[21:56:48] context |  | 279784/1000000
+[21:56:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1139,
+  "tokens_per_proof": 103391,
+  "proof_velocity_h": 3.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 31,
+  "ts": "2026-04-29T21:56:50"
+}
+[21:57:53] context |  | 291545/1000000
+[21:57:55] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1204,
+  "tokens_per_proof": 110510,
+  "proof_velocity_h": 3.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 33,
+  "ts": "2026-04-29T21:57:55"
+}
+[21:58:58] context |  | 301001/1000000
+[21:59:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1270,
+  "tokens_per_proof": 115122,
+  "proof_velocity_h": 3.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 34,
+  "ts": "2026-04-29T21:59:00"
+}
+[21:59:10] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | FAIL 12s · 5 errors · error: NeuralApproximation.lean:2560:17: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: NeuralApproximation.lean:2568:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern 
+[22:00:03] context |  | 302631/1000000
+[22:00:05] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1335,
+  "tokens_per_proof": 116699,
+  "proof_velocity_h": 3.4,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 35,
+  "ts": "2026-04-29T22:00:05"
+}
+[22:00:47] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 12s · 20251 lines · 821 warn · 0 sorry
+[22:01:08] context |  | 312043/1000000
+[22:01:10] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1400,
+  "tokens_per_proof": 121080,
+  "proof_velocity_h": 3.3,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 36,
+  "ts": "2026-04-29T22:01:10"
+}
+[22:01:25] proved | yarotskyMLPIndexEquiv | Step B index equiv: Fin (2^K) × Fin 2 ≃ Fin (2 · 2^K) via finProdFinEquiv + finCongr Nat.mul_comm cast. yarotskyMLPIndexEquiv_apply_val proves (k,s).val = 2k+s. Foundation for next iteration's equivalence theorem. ~10 LOC.
+[22:01:26] insight | celebration_yarotskyMLPIndexEquiv | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#0d0a17" rx="4"/>
+
+  <!-- Art: firework -->
+  <path d="M 56,22 Q 80,20 93,19" fill="none" stroke="#50fa7b" stroke-width="1.0" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.2s" begin="0.2s" repeatCount="indefinite"/>
+</path>
+<circle cx="93" cy="19" r="1.7" fill="#50fa7b" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.2s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 67,25 75,26" fill="none" stroke="#bd93f9" stroke-width="1.5" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.3s" begin="0.7s" repeatCount="indefinite"/>
+</path>
+<circle cx="75" cy="26" r="1.3" fill="#bd93f9" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.3s" begin="0.7s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 67,31 76,41" fill="none" stroke="#bd93f9" stroke-width="1.4" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.2s" begin="0.5s" repeatCount="indefinite"/>
+</path>
+<circle cx="76" cy="41" r="1.2" fill="#bd93f9" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.2s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 60,31 65,41" fill="none" stroke="#ddaaff" stroke-width="0.9" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.5s" begin="0.2s" repeatCount="indefinite"/>
+</path>
+<circle cx="65" cy="41" r="0.6" fill="#ddaaff" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.5s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 59,39 60,53" fill="none" stroke="#ddaaff" stroke-width="1.2" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.7s" begin="0.5s" repeatCount="indefinite"/>
+</path>
+<circle cx="60" cy="53" r="0.5" fill="#ddaaff" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.7s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 52,42 52,55" fill="none" stroke="#ddaaff" stroke-width="0.9" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.0s" begin="0.1s" repeatCount="indefinite"/>
+</path>
+<circle cx="52" cy="55" r="1.3" fill="#ddaaff" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.0s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 48,36 40,46" fill="none" stroke="#50fa7b" stroke-width="0.6" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.9s" begin="0.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="40" cy="46" r="0.7" fill="#50fa7b" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.9s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 40,39 25,46" fill="none" stroke="#ddaaff" stroke-width="0.8" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.2s" begin="0.2s" repeatCount="indefinite"/>
+</path>
+<circle cx="25" cy="46" r="1.0" fill="#ddaaff" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.2s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 33,24 22,30" fill="none" stroke="#50fa7b" stroke-width="0.6" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.7s" begin="0.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="22" cy="30" r="1.5" fill="#50fa7b" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="1.7s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 38,22 30,18" fill="none" stroke="#bd93f9" stroke-width="0.6" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.5s" begin="0.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="30" cy="18" r="1.2" fill="#bd93f9" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.5s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 30,17 15,10" fill="none" stroke="#bd93f9" stroke-width="1.4" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.1s" begin="0.8s" repeatCount="indefinite"/>
+</path>
+<circle cx="15" cy="10" r="1.2" fill="#bd93f9" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.1s" begin="0.8s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 39,8 32,-1" fill="none" stroke="#50fa7b" stroke-width="0.9" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.6s" begin="0.5s" repeatCount="indefinite"/>
+</path>
+<circle cx="32" cy="-1" r="0.7" fill="#50fa7b" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.6s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 47,6 45,-2" fill="none" stroke="#ddaaff" stroke-width="1.2" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.1s" begin="0.2s" repeatCount="indefinite"/>
+</path>
+<circle cx="45" cy="-2" r="1.0" fill="#ddaaff" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.1s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 56,10 51,3" fill="none" stroke="#ddaaff" stroke-width="1.1" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.9s" begin="0.5s" repeatCount="indefinite"/>
+</path>
+<circle cx="51" cy="3" r="1.3" fill="#ddaaff" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="1.9s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 55,7 58,-2" fill="none" stroke="#50fa7b" stroke-width="1.2" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="58" cy="-2" r="1.8" fill="#50fa7b" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 59,11 62,7" fill="none" stroke="#ddaaff" stroke-width="1.3" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.9s" begin="0.1s" repeatCount="indefinite"/>
+</path>
+<circle cx="62" cy="7" r="1.0" fill="#ddaaff" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="1.9s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 68,10 75,5" fill="none" stroke="#ddaaff" stroke-width="1.3" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.9s" begin="0.5s" repeatCount="indefinite"/>
+</path>
+<circle cx="75" cy="5" r="1.1" fill="#ddaaff" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="1.9s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<path d="M 56,22 Q 71,15 77,15" fill="none" stroke="#bd93f9" stroke-width="1.0" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.1s" begin="0.2s" repeatCount="indefinite"/>
+</path>
+<circle cx="77" cy="15" r="1.2" fill="#bd93f9" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.1s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="56" cy="22" r="3" fill="#bd93f9" opacity="0.9" filter="url(#celebGlow)">
+  <animate attributeName="opacity" values="1;0.5;1" dur="1s" repeatCount="indefinite"/>
+</circle>
+
+  <!-- Text overlay -->
+  <text x="135" y="20" fill="#bd93f9" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
+  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">yarotskyMLPIndexEquiv</text>
+  <text x="135" y="52" fill="#50fa7b" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
+
+  <line x1="450" y1="8" x2="450" y2="62" stroke="#50fa7b" stroke-width="0.3" opacity="0.2"/>
+  <text x="470" y="38" fill="#ddaaff" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">cascade ripple</text>
+</svg>
+[22:01:34] stuck | yarotskyMLP_apply_eq_uniformPLApprox | first attempt hit Lean elaborator friction on (k,1) sign branch: simp [yarotskyMLP_W₁] left 'if 1 = 0 then 1 else -1' un-reduced. classified: tactic-level (the proof structure is right, simp invocation needs better orchestration). next iteration approach: by_cases on sign EARLIER, before substituting matrix entries. Named referent: simp orchestration on the (k,1) sign-bit branch.
+[22:02:13] context |  | 314589/1000000
+[22:02:15] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1465,
+  "tokens_per_proof": 81761,
+  "proof_velocity_h": 4.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 37,
+  "ts": "2026-04-29T22:02:15"
+}
+[22:03:18] context |  | 319260/1000000
+[22:03:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1530,
+  "tokens_per_proof": 86300,
+  "proof_velocity_h": 4.7,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 38,
+  "ts": "2026-04-29T22:03:20"
+}
+[22:04:07] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[22:04:09] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[22:04:09] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
