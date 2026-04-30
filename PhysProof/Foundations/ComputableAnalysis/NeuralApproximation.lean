@@ -2712,6 +2712,21 @@ lemma yarotskyTerms_thresholds_in_unit (K : ℕ) :
     have h_le : (n + 1 : ℕ) ≤ 2 ^ K := by omega
     exact_mod_cast h_le
 
+/-- **Length of `yarotskyTerms`** (session 372).
+
+    `(yarotskyTerms K).length = 2^K - 1` — the number of (jump, threshold)
+    pairs in the Yarotsky depth-`K` PL representation, equal to the number
+    of interior knots `(j+1)/2^K` for `j ∈ {0, …, 2^K - 2}`.
+
+    Companion to `yarotskyTerms_thresholds_in_unit` (s371). Useful for
+    `Finset.sum`-based knot-identity proofs (`uniformPLApprox_at_one`,
+    `uniformPLApprox_at_knot`) — converts list-length manipulations to
+    arithmetic over `Nat`. -/
+@[simp] lemma yarotskyTerms_length (K : ℕ) :
+    (yarotskyTerms K).length = 2 ^ K - 1 := by
+  unfold yarotskyTerms
+  simp [List.length_map]
+
 /-- `Yarotsky.uniformPLApprox K y` rewritten as a `plReluSum` over the
     factored-out `yarotskyTerms K`. -/
 lemma uniformPLApprox_eq_plReluSum (K : ℕ) (y : ℝ) :

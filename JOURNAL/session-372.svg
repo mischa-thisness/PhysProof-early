@@ -1,0 +1,80 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#161e30"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <text x="450" y="24" text-anchor="middle" font-family="monospace" font-size="13" fill="#cfd6e0">
+    sessions 366 — 372 · seven helpers, three cascades, one named gate
+  </text>
+
+  <g transform="translate(60, 60)">
+    <line x1="0" y1="80" x2="780" y2="80" stroke="#3a4458" stroke-width="0.5" stroke-dasharray="3,3"/>
+
+    <g transform="translate(0, 0)">
+      <circle cx="40" cy="80" r="8" fill="#7afcb0"/>
+      <text x="40" y="105" text-anchor="middle" font-family="monospace" font-size="9" fill="#7afcb0">s366</text>
+      <text x="40" y="118" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">_at_zero</text>
+    </g>
+
+    <g transform="translate(110, 0)">
+      <circle cx="40" cy="80" r="8" fill="#7afff0"/>
+      <text x="40" y="105" text-anchor="middle" font-family="monospace" font-size="9" fill="#7afff0">s367</text>
+      <text x="40" y="118" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afff0">continuity</text>
+    </g>
+
+    <g transform="translate(220, 0)">
+      <circle cx="40" cy="80" r="8" fill="#7afcb0"/>
+      <text x="40" y="105" text-anchor="middle" font-family="monospace" font-size="9" fill="#7afcb0">s368</text>
+      <text x="40" y="118" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">_below</text>
+    </g>
+
+    <g transform="translate(330, 0)">
+      <circle cx="40" cy="80" r="13" fill="#ffaa3a"/>
+      <circle cx="40" cy="80" r="19" fill="none" stroke="#ffaa3a" stroke-width="0.7" opacity="0.4"/>
+      <text x="40" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffaa3a">★</text>
+      <text x="40" y="105" text-anchor="middle" font-family="monospace" font-size="9" fill="#ffaa3a">s369</text>
+      <text x="40" y="118" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffaa3a">_split_active</text>
+    </g>
+
+    <g transform="translate(440, 0)">
+      <circle cx="40" cy="80" r="8" fill="#7afcb0"/>
+      <text x="40" y="105" text-anchor="middle" font-family="monospace" font-size="9" fill="#7afcb0">s370</text>
+      <text x="40" y="118" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">_above</text>
+    </g>
+
+    <g transform="translate(550, 0)">
+      <circle cx="40" cy="80" r="8" fill="#7afcb0"/>
+      <text x="40" y="105" text-anchor="middle" font-family="monospace" font-size="9" fill="#7afcb0">s371</text>
+      <text x="40" y="118" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">bounds</text>
+    </g>
+
+    <g transform="translate(660, 0)">
+      <circle cx="40" cy="80" r="8" fill="#7afcb0"/>
+      <text x="40" y="105" text-anchor="middle" font-family="monospace" font-size="9" fill="#7afcb0">s372</text>
+      <text x="40" y="118" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">length</text>
+    </g>
+
+    <g transform="translate(770, 0)">
+      <circle cx="20" cy="80" r="6" fill="none" stroke="#5a6478" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="20" y="105" text-anchor="middle" font-family="monospace" font-size="9" fill="#5a6478">_at_one</text>
+      <text x="20" y="118" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6478">(named)</text>
+    </g>
+  </g>
+
+  <g transform="translate(60, 200)">
+    <text x="0" y="0" font-family="monospace" font-size="10" fill="#cfd6e0">
+      The shape: 7 sorry-free helpers · ~125 LOC content · 3 cascades · ~205 LOC graveyard
+    </text>
+    <text x="0" y="16" font-family="monospace" font-size="9" fill="#7afff0">
+      discipline turned a marathon failure into 7 commits — the named gate (_at_one) waits.
+    </text>
+  </g>
+
+  <g transform="translate(60, 290)" font-family="monospace" font-size="9" fill="#5a6478">
+    <text x="0" y="0">_at_one needs concentrated tactic-tooling attention, not iterative scope-pivot — a different operating mode.</text>
+  </g>
+</svg>
