@@ -2682,6 +2682,36 @@ noncomputable def yarotskyTerms (K : ℕ) : List (ℝ × ℝ) :=
   (do let a ← List.range (2 ^ K - 1); pure (↑a : ℝ)).map
     (fun (j : ℝ) => ((2 : ℝ) / 2 ^ K, (j + 1) / 2 ^ K))
 
+/-- **Threshold bounds for `yarotskyTerms`** (session 371).
+
+    Every threshold `p.2` of every term in `yarotskyTerms K` lies in
+    `[0, 1]`. Specifically: `p.2 = (j+1)/2^K` for some `j ∈ List.range
+    (2^K - 1)`, so `0 ≤ p.2 ≤ (2^K - 1)/2^K ≤ 1`.
+
+    Extracts the inline arguments from `uniformPLApprox_scaled_pos_neg`
+    (s358) and from the `_above_thresholds` hypothesis at `y = 1`. The
+    "≤ 1" half is the precise hypothesis needed to apply
+    `plReluSum_above_thresholds` at `y = 1` for `Yarotsky.uniformPLApprox K 1`. -/
+lemma yarotskyTerms_thresholds_in_unit (K : ℕ) :
+    ∀ p ∈ yarotskyTerms K, (0 : ℝ) ≤ p.2 ∧ p.2 ≤ (1 : ℝ) := by
+  intros p hp
+  unfold yarotskyTerms at hp
+  rcases List.mem_map.mp hp with ⟨(j : ℝ), hj_mem, rfl⟩
+  simp only [List.bind_eq_flatMap, List.mem_flatMap, List.mem_singleton,
+             List.pure_def] at hj_mem
+  rcases hj_mem with ⟨n, hn_mem, rfl⟩
+  have hpow : (0 : ℝ) < (2 : ℝ) ^ K := by positivity
+  refine ⟨?_, ?_⟩
+  · -- 0 ≤ ((↑n : ℝ) + 1) / 2^K
+    apply div_nonneg
+    · linarith [Nat.cast_nonneg (n : ℕ) (α := ℝ)]
+    · linarith
+  · -- ((↑n : ℝ) + 1) / 2^K ≤ 1
+    rw [div_le_one hpow]
+    have hn_lt : n < 2 ^ K - 1 := List.mem_range.mp hn_mem
+    have h_le : (n + 1 : ℕ) ≤ 2 ^ K := by omega
+    exact_mod_cast h_le
+
 /-- `Yarotsky.uniformPLApprox K y` rewritten as a `plReluSum` over the
     factored-out `yarotskyTerms K`. -/
 lemma uniformPLApprox_eq_plReluSum (K : ℕ) (y : ℝ) :
