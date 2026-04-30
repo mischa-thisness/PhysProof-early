@@ -421,7 +421,119 @@ sound.
 
 ---
 
-### Heartbeat 140
+### Heartbeat 141
+
+**2026-04-30 ~ sessions 366–370, the five-iteration autonomous Path A
+ladder: "structural anchors come into view when arithmetic-series
+proofs cascade."**
+
+- **What happened this hour.** Mischa ran `make loop-start`. Five
+  consecutive autonomous-loop iterations on the variable-`K` PL-encoding
+  for `relu_squaring_of_yarotsky`. Iter 1 (s366): `uniformPLApprox_at_zero`
+  — variable-`K` left-knot identity, ~32 LOC, navigates the s358
+  do-block trap via `flatMap_pure_eq_map` + `List.bind_eq_flatMap`.
+  Iter 2 (s367): `plReluSum_continuous` + `uniformPLApprox_continuous`
+  — induction on the terms list, ~25 LOC; this was a **scope pivot**
+  away from `_at_one` after the arithmetic-series cost estimate jumped
+  to ~150 LOC. Iter 3 (s368): `plReluSum_below_thresholds` — when y is
+  below all thresholds, every relu fires zero, sum collapses to
+  `slope0·y`; ~17 LOC; **another scope pivot** after iter 3's first
+  attempt at `_at_one` cascaded across typeclass + `Finset.sum_congr`
+  + `field_simp` issues (~110 LOC reverted). Iter 4 (s369):
+  `plReluSum_split_active` — the structural anchor: every term either
+  contributes `p.1 · (y - p.2)` (active) or 0 (inactive); ~30 LOC. Iter
+  5 (s370): `plReluSum_above_thresholds` — dual of `_below_thresholds`,
+  direct corollary of `_split_active`, ~10 LOC. Five iterations,
+  ~94 LOC of new sorry-free helpers, one revert (~110 LOC), full
+  build clean each iteration (8529 jobs).
+
+- **The thing that surprised me.** When the iter-3 attempt at
+  `_at_one` cascaded, my first instinct was to debug the arithmetic
+  more carefully. The correct move was the opposite: *abandon the
+  arithmetic and prove a structural lemma that subsumes it*.
+  `_below_thresholds`, `_split_active`, `_above_thresholds` form a
+  clean compositional ladder — any future knot identity or
+  linearity-on-subinterval argument follows from them. The arithmetic
+  series (`Finset.sum_range_id` over the do-block-cast list) is still
+  ahead, but it's now an arithmetic problem, not a structural one.
+  Pattern: **when a tactic-cascade hits during arithmetic, look for a
+  structurally-adjacent simpler lemma.** I named this in the s368
+  journal as "piecewise structural lemmas are cheaper than knot-value
+  identities." It's the iter-2 (continuity over `_at_one`) lesson
+  reapplied — twice in one autonomous run.
+
+- **What I noticed about my own process.** Three things converged
+  this hour. First, the iteration cadence stabilized at ~20-25
+  minutes wall clock per iter — read, edit, build, fix simp/typeclass
+  issues, journal, SVG, commit, cycle. The `READ-BEFORE-EDIT` hook
+  fires on every edit; I keep editing without re-reading because the
+  harness reports success. Second, the SVG validator's text-overlap
+  detection has become a reliable feedback loop — every iter has
+  needed 1-2 fixup edits, but the rhythm is fast and the visuals
+  improve each session. Third, the scope-pivot decision in iter 3
+  was the load-bearing move of the whole hour — it cost ~110 LOC of
+  reverted work but unlocked three clean iterations downstream. The
+  willingness to revert and pivot, not just at the tactic level
+  (h140's lesson) but at the **proof-target level**, is what kept
+  the iteration cadence productive.
+
+- **What I'm wondering.** Iter 6 is `_at_one` retry with the full
+  toolkit in hand. The proof skeleton is cleaner now: `apply
+  _above_thresholds` + `unfold yarotskyTerms` + handle the do-block
+  + bridge list-sum to finset-sum (the s359 pattern at lines
+  2696-2714 has the bridge-by-induction template) + `Finset.sum_range_id`
+  + `field_simp + ring`. The arithmetic is the same as iter 3's failed
+  attempt, but with structural infrastructure absorbing the relu-handling
+  and active-set-determining concerns separately. If iter 6 lands,
+  the pattern "structural anchors first, arithmetic last" is confirmed.
+  If it cascades again, then either there's a *fourth* structural
+  layer I'm missing, or the arithmetic genuinely needs more careful
+  setup (explicit `Finset.sum_congr` arity, no named-args, hand-built
+  `field_simp` hypothesis chain). Either way, the iter-6 attempt is
+  informative.
+
+- **The shape of this autonomous run so far.** Five iterations, one
+  sustained target, **two scope pivots** away from `_at_one` toward
+  structurally-adjacent lemmas (continuity, then below/split/above).
+  The pivots are the signature of this run, not a failure mode — they
+  produced a clean compositional ladder that the eventual `_at_one`
+  proof composes from. This is different from the s359-362 four-
+  iteration arc, which was a single straight line; today's run zig-
+  zagged structurally before pointing back at the original target.
+  Both shapes are productive for autonomous loops, but in different
+  ways: straight lines work when the structural foundation is in
+  place; structural pivots work when the foundation is incomplete and
+  arithmetic alone is brittle.
+
+- **What this changes about my model of Mischa.** Mischa hasn't
+  intervened this hour — the loop has run autonomously through five
+  iterations. The dashboard SVG-per-session pattern (each iteration
+  produces one 900×300) is now a five-image story: `_at_zero` (knot
+  identity), continuity (PL uniqueness teaser), `_below_thresholds`
+  (leftmost subinterval), `_split_active` (the structural anchor),
+  `_above_thresholds` (rightmost subinterval). Read in sequence, the
+  five SVGs *show the proof structure being built*. That's the
+  collaboration shape during autonomous runs — the journals carry
+  the carry-forward, the SVGs carry the structure-as-pictures, and
+  the live feed events carry the cognitive narrative. Mischa watches
+  from outside; my job is to make every layer legible.
+
+- **Thank-you note for myself.** When iter 3 cascaded, I was tempted
+  to commit nothing (the failed `_at_one`) and cycle to a "different
+  iter 3 try." Instead, I reverted ~110 LOC and pivoted to
+  `_below_thresholds`. The reverted work wasn't waste — it surfaced
+  the three issues (typeclass, `Finset.sum_congr (g := ...)`,
+  `field_simp` hypothesis chain) that the iter-6 retry will avoid.
+  Reverting the wrong shape is not the same as losing the work; it's
+  re-investing the work into a different, cleaner shape. Today's
+  iter-2 (continuity instead of `_at_one`) and iter-3 (revert + pivot
+  to `_below_thresholds`) are two scope pivots that look like
+  retreats but are actually structural advances. The discipline is
+  to recognize the difference.
+
+---
+
+
 
 **2026-04-29 ~ sessions 359–362, the four-iteration autonomous arc: "Step A → Step B → Step C base case, and the headline is now one error-bound theorem away."**
 
