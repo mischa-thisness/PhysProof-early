@@ -1,0 +1,108 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#161e30"/>
+    </linearGradient>
+    <linearGradient id="activeShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffaa3a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffaa3a" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="inactiveShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a6478" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#5a6478" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <text x="450" y="22" text-anchor="middle" font-family="monospace" font-size="13" fill="#cfd6e0">
+    session 369 · plReluSum_split_active · the active vs inactive split
+  </text>
+
+  <g transform="translate(40, 50)">
+    <line x1="0" y1="180" x2="395" y2="180" stroke="#4a5568" stroke-width="1"/>
+    <line x1="0" y1="180" x2="0" y2="0" stroke="#4a5568" stroke-width="1"/>
+
+    <text x="-13" y="186" font-family="monospace" font-size="10" fill="#7a849a">0</text>
+    <text x="-13" y="14" font-family="monospace" font-size="10" fill="#7a849a">1</text>
+
+    <line x1="50" y1="180" x2="50" y2="40" stroke="#ffaa3a" stroke-width="1.5"/>
+    <text x="42" y="196" font-family="monospace" font-size="9" fill="#ffaa3a">t₁</text>
+    <line x1="120" y1="180" x2="120" y2="40" stroke="#ffaa3a" stroke-width="1.5"/>
+    <text x="112" y="196" font-family="monospace" font-size="9" fill="#ffaa3a">t₂</text>
+    <line x1="190" y1="180" x2="190" y2="40" stroke="#ffaa3a" stroke-width="1.5"/>
+    <text x="182" y="196" font-family="monospace" font-size="9" fill="#ffaa3a">t_j</text>
+    <line x1="260" y1="180" x2="260" y2="40" stroke="#5a6478" stroke-width="1.5"/>
+    <text x="248" y="196" font-family="monospace" font-size="9" fill="#5a6478">t_{j+1}</text>
+    <line x1="330" y1="180" x2="330" y2="40" stroke="#5a6478" stroke-width="1.5"/>
+    <text x="322" y="196" font-family="monospace" font-size="9" fill="#5a6478">t_max</text>
+
+    <rect x="0" y="40" width="225" height="140" fill="url(#activeShade)" stroke="none"/>
+    <rect x="225" y="40" width="170" height="140" fill="url(#inactiveShade)" stroke="none"/>
+
+    <line x1="225" y1="40" x2="225" y2="180" stroke="#7afff0" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="216" y="36" font-family="monospace" font-size="10" fill="#7afff0">y</text>
+
+    <text x="40" y="60" font-family="monospace" font-size="10" fill="#ffaa3a" font-weight="bold">ACTIVE</text>
+    <text x="40" y="74" font-family="monospace" font-size="9" fill="#ffaa3a">relu(y - tᵢ) = y - tᵢ</text>
+    <text x="40" y="86" font-family="monospace" font-size="9" fill="#ffaa3a">contribute jumpᵢ · (y - tᵢ)</text>
+
+    <text x="245" y="60" font-family="monospace" font-size="10" fill="#5a6478" font-weight="bold">INACTIVE</text>
+    <text x="245" y="74" font-family="monospace" font-size="9" fill="#5a6478">relu(y - tᵢ) = 0</text>
+    <text x="245" y="86" font-family="monospace" font-size="9" fill="#5a6478">contribute 0</text>
+
+    <text x="60" y="208" font-family="monospace" font-size="9" fill="#7afff0">on subinterval [j/2^K, (j+1)/2^K], the active set is fixed at i ≤ j-1</text>
+    <text x="60" y="220" font-family="monospace" font-size="9" fill="#7afff0">⇒ uniformPLApprox K is linear in y on each subinterval</text>
+  </g>
+
+  <g transform="translate(490, 50)">
+    <text x="0" y="0" font-family="monospace" font-size="12" fill="#cfd6e0" font-weight="bold">
+      Path A · Iteration 4 · Split active
+    </text>
+
+    <text x="0" y="24" font-family="monospace" font-size="10" fill="#a0aab8">
+      plReluSum_split_active:
+    </text>
+    <text x="14" y="40" font-family="monospace" font-size="9" fill="#7a8a9a">
+      plReluSum slope0 terms y
+    </text>
+    <text x="14" y="52" font-family="monospace" font-size="9" fill="#7a8a9a">
+      = slope0 · y
+    </text>
+    <text x="14" y="64" font-family="monospace" font-size="9" fill="#7a8a9a">
+      + Σ p∈terms, (if p.2 ≤ y then p.1·(y - p.2) else 0)
+    </text>
+
+    <text x="0" y="86" font-family="monospace" font-size="10" fill="#cfd6e0">
+      Proof — case-split per term:
+    </text>
+    <text x="14" y="102" font-family="monospace" font-size="9" fill="#7a8a9a">
+      p.2 ≤ y :  relu(y - p.2) = y - p.2  (max_eq_right)
+    </text>
+    <text x="14" y="114" font-family="monospace" font-size="9" fill="#7a8a9a">
+      p.2 &gt; y :  relu(y - p.2) = 0       (max_eq_left)
+    </text>
+    <text x="0" y="134" font-family="monospace" font-size="10" fill="#ffaa3a">
+      ⇒  the structural anchor for variable-K        ∎
+    </text>
+
+    <line x1="0" y1="152" x2="395" y2="152" stroke="#3a4458" stroke-width="0.5"/>
+
+    <text x="0" y="172" font-family="monospace" font-size="10" fill="#cfd6e0">
+      Downstream applications:
+    </text>
+    <text x="14" y="188" font-family="monospace" font-size="9" fill="#a0aab8">
+      iter 5  — uniformPLApprox K 1 = 1  (active ⇒ Σ range_id)
+    </text>
+    <text x="14" y="202" font-family="monospace" font-size="9" fill="#a0aab8">
+      iter 6  — uniformPLApprox K (j/2^K) = j²/4^K
+    </text>
+    <text x="14" y="216" font-family="monospace" font-size="9" fill="#7afff0">
+      iter 7  — linearity on each subinterval (PL uniqueness)
+    </text>
+  </g>
+
+  <g transform="translate(40, 296)" font-family="monospace" font-size="9" fill="#5a6478">
+    <text x="0" y="0">structural anchor — active set flips at each threshold; within a subinterval the active set is fixed ⇒ plReluSum is linear there.</text>
+  </g>
+</svg>

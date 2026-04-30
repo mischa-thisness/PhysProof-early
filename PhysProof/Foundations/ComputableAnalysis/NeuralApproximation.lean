@@ -2013,6 +2013,51 @@ lemma plReluSum_below_thresholds (slope0 y : ℝ) (terms : List (ℝ × ℝ))
     rw [h_relu, mul_zero]
   rw [h_zero_sum, add_zero]
 
+/-- **`plReluSum` splits into active and inactive terms** (session 369).
+
+    For any `slope0`, list of (jump, threshold) pairs `terms`, and input
+    `y`, the `plReluSum` evaluates as
+
+      `slope0 · y +
+       Σ p ∈ terms, (if p.2 ≤ y then p.1 · (y - p.2) else 0)`
+
+    — the slope-0 term plus a sum where each "active" term (threshold
+    ≤ `y`) contributes `p.1 · (y - p.2)`, and each "inactive" term
+    (threshold > `y`) contributes 0.
+
+    This is the **structural anchor** for variable-`K`
+    linearity-on-subinterval. On any subinterval `[j/2^K, (j+1)/2^K]`,
+    the active terms are exactly those with threshold `(i+1)/2^K ≤ y`,
+    i.e., `i ≤ j-1`. Within the subinterval, the active sum is linear
+    in `y`, so `plReluSum` is linear there.
+
+    Generalizes `plReluSum_below_thresholds` (the case where every
+    term is inactive). -/
+lemma plReluSum_split_active (slope0 y : ℝ) (terms : List (ℝ × ℝ)) :
+    plReluSum slope0 terms y
+    = slope0 * y
+      + (terms.map
+          (fun p : ℝ × ℝ =>
+            if p.2 ≤ y then p.1 * (y - p.2) else 0)).sum := by
+  unfold plReluSum
+  congr 1
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intros p _hp
+  rcases le_or_gt p.2 y with h | h
+  · -- Active term: relu(y - p.2) = y - p.2.
+    rw [if_pos h]
+    have h_relu : relu (y - p.2) = y - p.2 := by
+      unfold relu
+      exact max_eq_right (by linarith)
+    rw [h_relu]
+  · -- Inactive term: relu(y - p.2) = 0.
+    rw [if_neg (not_le_of_gt h)]
+    have h_relu : relu (y - p.2) = 0 := by
+      unfold relu
+      exact max_eq_left (by linarith)
+    rw [h_relu, mul_zero]
+
 /-- **Continuity of `uniformPLApprox K`** (session 366).
 
     The variable-`K` PL interpolant of `y²` on `[0, 1]` is continuous on
