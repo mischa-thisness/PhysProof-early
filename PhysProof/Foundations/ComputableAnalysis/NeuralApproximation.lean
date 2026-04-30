@@ -2483,6 +2483,168 @@ noncomputable def yarotskyMLPIndexEquiv (K : ℕ) :
   simp [yarotskyMLPIndexEquiv, finProdFinEquiv, finCongr]
   ring
 
+/-- `W₁` at the equiv-mapped index resolves by sign bit `s`. -/
+@[simp] lemma yarotskyMLP_W₁_at (K : ℕ) (k : Fin (2 ^ K)) (s : Fin 2) :
+    (yarotskyMLP_W₁ K) (yarotskyMLPIndexEquiv K (k, s)) 0
+    = if s.val = 0 then (1 : ℝ) else -1 := by
+  simp only [yarotskyMLP_W₁, Matrix.of_apply]
+  have h : ((yarotskyMLPIndexEquiv K) (k, s)).val % 2 = s.val := by
+    rw [yarotskyMLPIndexEquiv_apply_val]
+    have hs : s.val < 2 := s.isLt
+    omega
+  rw [h]
+
+/-- `b₁` at the equiv-mapped index resolves by knot index `k`. -/
+@[simp] lemma yarotskyMLP_b₁_at (K : ℕ) (M : ℝ) (k : Fin (2 ^ K))
+    (s : Fin 2) :
+    (yarotskyMLP_b₁ K M) (yarotskyMLPIndexEquiv K (k, s))
+    = -((k.val : ℝ)) / (2 ^ K) * M := by
+  simp only [yarotskyMLP_b₁]
+  have h : ((yarotskyMLPIndexEquiv K) (k, s)).val / 2 = k.val := by
+    rw [yarotskyMLPIndexEquiv_apply_val]
+    have hs : s.val < 2 := s.isLt
+    omega
+  rw [h]
+
+/-- `W₂` at the equiv-mapped index resolves by knot index `k`
+    (slope-0 vs offset). -/
+@[simp] lemma yarotskyMLP_W₂_at (K : ℕ) (M : ℝ) (k : Fin (2 ^ K))
+    (s : Fin 2) :
+    (yarotskyMLP_W₂ K M) 0 (yarotskyMLPIndexEquiv K (k, s))
+    = if k.val = 0 then M / (2 ^ K) else M * 2 / (2 ^ K) := by
+  simp only [yarotskyMLP_W₂, Matrix.of_apply]
+  have h : ((yarotskyMLPIndexEquiv K) (k, s)).val / 2 = k.val := by
+    rw [yarotskyMLPIndexEquiv_apply_val]
+    have hs : s.val < 2 := s.isLt
+    omega
+  rw [h]
+
+/-- Inner-sum-over-`Fin 2` resolves to a pos-neg pair.
+
+    For each knot `k : Fin (2^K)`, summing over the sign bit `s : Fin 2`
+    of the matrix-form encoding produces the same `(relu(x − thr·M) +
+    relu(−x − thr·M))` pos-neg pair structure that `uniformPLApprox`'s
+    finset form has, weighted by `M/2^K` (slope-0 knot) or `M·2/2^K`
+    (offset knot).
+
+    This isolates the inner-sum reduction (sign-bit collapse) from the
+    outer-sum reduction (knot-index walk), so the equivalence theorem
+    decomposes into clean structural pieces. -/
+lemma yarotskyMLP_inner_sum_eq (M : ℝ) (K : ℕ) (x : ℝ) (k : Fin (2 ^ K)) :
+    ∑ s : Fin 2,
+        (yarotskyMLP_W₂ K M) 0 (yarotskyMLPIndexEquiv K (k, s)) *
+          relu ((yarotskyMLP_W₁ K) (yarotskyMLPIndexEquiv K (k, s)) 0 * x +
+            (yarotskyMLP_b₁ K M) (yarotskyMLPIndexEquiv K (k, s)))
+    = (if k.val = 0 then M / (2 ^ K) else M * 2 / (2 ^ K)) *
+        (relu (x - ((k.val : ℝ) / 2 ^ K) * M) +
+         relu (-x - ((k.val : ℝ) / 2 ^ K) * M)) := by
+  rw [Fin.sum_univ_two]
+  -- Substitute resolver lemmas at (k, 0) and (k, 1). The sign-bit ifs
+  -- reduce: at (k, 0), `if 0 = 0` → 1; at (k, 1), `if 1 = 0` → -1.
+  -- Force the s=1 case via `decide`-able numeric equality.
+  simp only [yarotskyMLP_W₁_at, yarotskyMLP_b₁_at, yarotskyMLP_W₂_at,
+             show (0 : Fin 2).val = 0 from rfl,
+             show (1 : Fin 2).val = 1 from rfl,
+             show ((1 : ℕ) = 0) = False from by decide,
+             if_true, if_false, ite_eq_right_iff]
+  -- Both relu arguments now have explicit ±1 coefficients.
+  have h_aff_pos : (1 : ℝ) * x + -((k.val : ℝ)) / 2 ^ K * M
+                 = x - ((k.val : ℝ) / 2 ^ K) * M := by ring
+  have h_aff_neg : (-1 : ℝ) * x + -((k.val : ℝ)) / 2 ^ K * M
+                 = -x - ((k.val : ℝ) / 2 ^ K) * M := by ring
+  rw [h_aff_pos, h_aff_neg]
+  ring
+
+/-- **Equivalence theorem: variable-`K` Yarotsky MLP equals scaled
+    `uniformPLApprox`** (session 361, Step B closure).
+
+    For any `M > 0`, `K : ℕ`, and `x : ℝ`,
+
+      `reluMLP yarotskyMLP_W₁ K · yarotskyMLP_b₁ K M ·
+              yarotskyMLP_W₂ K M · yarotskyMLP_b₂ K (fun _ => x) 0
+       = M² · uniformPLApprox K (|x|/M)`.
+
+    This is **Step B's headline**: the matrix-form encoding of the
+    variable-`K` Yarotsky 2-layer ReLU MLP outputs exactly the scaled
+    `uniformPLApprox` value, for every `K`, every `M > 0`, every `x`.
+
+    **Proof.** The proof composes:
+    - `yarotskyMLP_apply_eq_finSum` (LHS as `Fin (2·2^K)` sum),
+    - `uniformPLApprox_scaled_pos_neg_finset` (RHS as
+      `Finset.range (2^K - 1)` sum),
+    - re-indexing via `yarotskyMLPIndexEquiv` (knot, sign) decomposition,
+    - `yarotskyMLP_inner_sum_eq` for the per-knot pos-neg pair,
+    - `Finset.sum_range_succ'` to split off the slope-0 knot `k = 0`
+      from the offset knots `k = 1, …, 2^K − 1`,
+    - reindexing offsets `j = k - 1` to match `Finset.range (2^K - 1)`.
+
+    With Step B in hand, Step C (variable-`K` error bound) closes the
+    headline `relu_squaring_of_yarotsky` in `~30 LOC` of composition. -/
+theorem yarotskyMLP_apply_eq_uniformPLApprox (M : ℝ) (hM : 0 < M) (K : ℕ)
+    (x : ℝ) :
+    reluMLP (yarotskyMLP_W₁ K) (yarotskyMLP_b₁ K M)
+            (yarotskyMLP_W₂ K M) (yarotskyMLP_b₂ K)
+            (fun _ : Fin 1 => x) 0
+    = M ^ 2 * Yarotsky.uniformPLApprox K (|x| / M) := by
+  rw [yarotskyMLP_apply_eq_finSum,
+      uniformPLApprox_scaled_pos_neg_finset M hM K x]
+  -- Re-index the Fin (2 * 2^K) sum via yarotskyMLPIndexEquiv.
+  rw [← (yarotskyMLPIndexEquiv K).sum_comp
+        (fun i : Fin (2 * 2 ^ K) =>
+          (yarotskyMLP_W₂ K M) 0 i *
+            relu ((yarotskyMLP_W₁ K) i 0 * x + (yarotskyMLP_b₁ K M) i))]
+  -- Split the Fin (2^K) × Fin 2 product sum.
+  rw [Fintype.sum_prod_type]
+  -- Apply the inner-sum lemma to each k.
+  simp_rw [yarotskyMLP_inner_sum_eq M K x]
+  -- Now LHS = ∑ k : Fin (2^K), F k where F k = (W₂[k]) * (relu(x - thr·M) + relu(-x - thr·M)).
+  -- Convert outer Fin (2^K) sum to Finset.range (2^K). Provide the function
+  -- explicitly so Lean can match against `f ↑i`.
+  rw [Fin.sum_univ_eq_sum_range fun (k : ℕ) =>
+        (if k = 0 then M / (2 ^ K) else M * 2 / (2 ^ K)) *
+          (relu (x - ((k : ℝ) / 2 ^ K) * M) +
+           relu (-x - ((k : ℝ) / 2 ^ K) * M))]
+  -- LHS = ∑ k ∈ Finset.range (2^K), F k
+  -- Split off k = 0 via Finset.sum_range_succ' (peels off the *first* term).
+  have h_pos : 0 < 2 ^ K := Nat.pos_iff_ne_zero.mpr (pow_ne_zero K (by decide))
+  -- Use Finset.sum_range_succ' to peel k = 0.
+  rcases Nat.exists_eq_succ_of_ne_zero h_pos.ne.symm with ⟨n, hn⟩
+  -- Now 2^K = n + 1, so Finset.range (2^K) = Finset.range (n + 1).
+  rw [hn]
+  rw [Finset.sum_range_succ' (fun k =>
+      (if k = 0 then M / (2 ^ K) else M * 2 / (2 ^ K)) *
+        (relu (x - ((k : ℝ) / 2 ^ K) * M) +
+         relu (-x - ((k : ℝ) / 2 ^ K) * M))) n]
+  -- After peel: LHS = (∑ k ∈ Finset.range n, F (k+1)) + F 0.
+  -- We want: RHS_first + RHS_offset_sum where
+  --   RHS_first = (1/2^K) * M * (relu x + relu (-x))
+  --   RHS_offset_sum = ∑ j ∈ Finset.range (2^K - 1), M * (2/2^K) * (...)
+  -- And 2^K - 1 = n + 1 - 1 = n via hn.
+  -- Match the F 0 term to RHS_first.
+  have h_F0 : (if (0 : ℕ) = 0 then M / (2 ^ K) else M * 2 / (2 ^ K)) *
+        (relu (x - ((0 : ℕ) : ℝ) / 2 ^ K * M) +
+         relu (-x - ((0 : ℕ) : ℝ) / 2 ^ K * M))
+      = 1 / (2 ^ K) * M * (relu x + relu (-x)) := by
+    rw [if_pos rfl]
+    simp only [Nat.cast_zero, zero_div, zero_mul, sub_zero]
+    ring
+  -- After peel: ∑ + (M/2^K) · (relu x + relu (-x)). Reorder + match.
+  rw [h_F0]
+  -- Reduce n.succ - 1 = n on the RHS (after the earlier `rw [hn]` rewrote 2^K to n.succ).
+  rw [Nat.succ_sub_one, add_comm]
+  -- LHS = 1/(2^K)·M·(...) + ∑ k ∈ Finset.range n, F (k+1)
+  -- RHS = 1/(2^K)·M·(...) + ∑ j ∈ Finset.range n, (M·2/2^K) · (...)
+  congr 1
+  apply Finset.sum_congr rfl
+  intro k _
+  -- F (k + 1) = (if k+1 = 0 then ... else M·2/2^K) * (relu(x - ((k+1)/2^K)·M) + ...)
+  -- Since k + 1 ≠ 0, the if reduces to M·2/2^K.
+  have hk_ne_zero : k + 1 ≠ 0 := Nat.succ_ne_zero k
+  rw [if_neg hk_ne_zero]
+  -- Match coefficients and the cast on (k+1).
+  push_cast
+  ring
+
 /-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 1` case
     (genuine theorem, Stream C iter 5, session 346).**
 
