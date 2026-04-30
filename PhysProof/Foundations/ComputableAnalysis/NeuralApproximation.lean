@@ -1920,6 +1920,52 @@ lemma uniformPLApprox_two_eq (y : ℝ) :
   simp [List.range_succ, List.range_zero, pow_succ, show (2 : ℝ) ^ 2 = 4 from by norm_num]
   ring
 
+/-- **Variable-`K` knot value at `y = 0`** (session 366).
+
+    `uniformPLApprox K 0 = 0` — the PL interpolant agrees with `y²` at the
+    left endpoint of `[0, 1]`. Mechanism: the slope-0 term `(1/2^K)·0` is 0,
+    and every threshold `(j+1)/2^K` is positive, so each
+    `relu(0 - (j+1)/2^K) = 0`.
+
+    Companion to `yarotskyApprox_at_zero` (line 1506) on the Path A ladder
+    toward `uniformPLApprox K = yarotskyApprox K` on `[0, 1]` —
+    once that equality is proved, the variable-`K` error bound for
+    `relu_squaring_of_yarotsky` inherits from `yarotskyApprox_error_bound`.
+    Companion: `uniformPLApprox_at_one`. -/
+@[simp] lemma uniformPLApprox_at_zero (k : ℕ) : uniformPLApprox k 0 = 0 := by
+  -- Inline the proof — `yarotskyTerms` is defined later in the file (line ~2537).
+  -- The do-block desugaring handling mirrors the s358 type-ascription-vs-coercion
+  -- pattern (`uniformPLApprox_scaled_pos_neg` step 2 at line ~2587).
+  unfold uniformPLApprox plReluSum
+  -- `simp only` is required (not `rw`) because the unfolded form has let-bindings.
+  simp only [mul_zero, zero_add]
+  -- Goal: ((List.map (fun p => p.1 * relu (0 - p.2))
+  --        (List.map (fun (j : ℝ) => (2/2^k, (j+1)/2^k))
+  --          (do let a ← List.range (2^k - 1); pure ↑a))).sum = 0
+  apply List.sum_eq_zero
+  intro x hx
+  -- Outer map: x = p.1 * relu (0 - p.2) for some pair p.
+  obtain ⟨p, hp_mem, rfl⟩ := List.mem_map.mp hx
+  -- Inner map: p = (2/2^k, ((j:ℝ)+1)/2^k) for some j : ℝ (binder is ℝ because of
+  -- `(j : ℝ)` ascription in the original lambda body — s358 trap).
+  rcases List.mem_map.mp hp_mem with ⟨(j : ℝ), hj_mem, rfl⟩
+  -- Recover j ≥ 0 by extracting the underlying Nat witness from the do-block.
+  simp only [List.bind_eq_flatMap, List.mem_flatMap, List.mem_singleton,
+             List.pure_def] at hj_mem
+  rcases hj_mem with ⟨n, _hn_mem, rfl⟩
+  -- Now the substituted pair is (2/2^k, ((↑n : ℝ) + 1) / 2^k);
+  -- goal reduces to (2/2^k) * relu (0 - ((↑n + 1)/2^k)) = 0.
+  have hpow : (0 : ℝ) < (2 : ℝ) ^ k := by positivity
+  have hsum_pos : (0 : ℝ) < (n : ℝ) + 1 := by
+    have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+    linarith
+  have h_thresh_pos : (0 : ℝ) < ((n : ℝ) + 1) / (2 : ℝ) ^ k := div_pos hsum_pos hpow
+  have h_relu : relu ((0 : ℝ) - ((n : ℝ) + 1) / (2 : ℝ) ^ k) = 0 := by
+    unfold relu
+    exact max_eq_left (by linarith)
+  show ((2 : ℝ) / 2 ^ k) * relu ((0 : ℝ) - ((n : ℝ) + 1) / 2 ^ k) = 0
+  rw [h_relu, mul_zero]
+
 /-- **Step C base case (K = 0): the trivial-depth scaled error bound**
     (session 362). For any `M > 0` and `x` with `|x| ≤ M`,
 

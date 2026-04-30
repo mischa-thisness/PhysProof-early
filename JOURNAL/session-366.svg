@@ -1,0 +1,112 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#161e30"/>
+    </linearGradient>
+    <radialGradient id="originGlow" cx="0" cy="200" r="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffea7a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffea7a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <text x="450" y="22" text-anchor="middle" font-family="monospace" font-size="13" fill="#cfd6e0">
+    session 366 · uniformPLApprox K 0 = 0 · the left-knot identity
+  </text>
+
+  <g transform="translate(40, 50)">
+    <line x1="0" y1="200" x2="395" y2="200" stroke="#4a5568" stroke-width="1"/>
+    <line x1="0" y1="200" x2="0" y2="0" stroke="#4a5568" stroke-width="1"/>
+
+    <text x="-13" y="206" font-family="monospace" font-size="10" fill="#7a849a">0</text>
+    <text x="-13" y="6" font-family="monospace" font-size="10" fill="#7a849a">1</text>
+    <text x="378" y="218" font-family="monospace" font-size="10" fill="#7a849a">1</text>
+    <text x="190" y="222" font-family="monospace" font-size="10" fill="#7a849a">y</text>
+    <text x="-32" y="105" font-family="monospace" font-size="10" fill="#7a849a">y²</text>
+
+    <line x1="95" y1="200" x2="95" y2="50" stroke="#2a3148" stroke-width="0.5" stroke-dasharray="2,3"/>
+    <line x1="190" y1="200" x2="190" y2="50" stroke="#2a3148" stroke-width="0.5" stroke-dasharray="2,3"/>
+    <line x1="285" y1="200" x2="285" y2="50" stroke="#2a3148" stroke-width="0.5" stroke-dasharray="2,3"/>
+
+    <path d="M 0 200 Q 95 175 190 100 Q 285 25 380 0" fill="none" stroke="#4a9eff" stroke-width="1.7"/>
+
+    <line x1="0" y1="200" x2="380" y2="0" stroke="#7a8a9a" stroke-width="1" stroke-dasharray="5,3"/>
+
+    <path d="M 0 200 L 190 150 L 380 0" fill="none" stroke="#a06bff" stroke-width="1.5"/>
+
+    <path d="M 0 200 L 95 187.5 L 190 150 L 285 87.5 L 380 0" fill="none" stroke="#ff7a52" stroke-width="1.5"/>
+
+    <path d="M 0 200 L 47.5 196.875 L 95 187.5 L 142.5 171.875 L 190 150 L 237.5 121.875 L 285 87.5 L 332.5 46.875 L 380 0" fill="none" stroke="#ffd75a" stroke-width="1"/>
+
+    <circle cx="0" cy="200" r="20" fill="url(#originGlow)"/>
+    <circle cx="0" cy="200" r="5" fill="#ffea7a"/>
+    <text x="6" y="235" font-family="monospace" font-size="9" fill="#ffea7a">left knot · all K agree</text>
+
+    <g transform="translate(258, 92)" font-family="monospace" font-size="9">
+      <rect x="-4" y="-9" width="138" height="74" fill="#0a0e1a" fill-opacity="0.55" stroke="#2a3148" stroke-width="0.5"/>
+      <line x1="0" y1="0" x2="14" y2="0" stroke="#4a9eff" stroke-width="1.7"/>
+      <text x="20" y="3" fill="#cfd6e0">y²  (target)</text>
+      <line x1="0" y1="14" x2="14" y2="14" stroke="#7a8a9a" stroke-width="1" stroke-dasharray="5,3"/>
+      <text x="20" y="17" fill="#cfd6e0">K=0 · linear</text>
+      <line x1="0" y1="28" x2="14" y2="28" stroke="#a06bff" stroke-width="1.5"/>
+      <text x="20" y="31" fill="#cfd6e0">K=1 · 2 pieces</text>
+      <line x1="0" y1="42" x2="14" y2="42" stroke="#ff7a52" stroke-width="1.5"/>
+      <text x="20" y="45" fill="#cfd6e0">K=2 · 4 pieces</text>
+      <line x1="0" y1="56" x2="14" y2="56" stroke="#ffd75a" stroke-width="1"/>
+      <text x="20" y="59" fill="#cfd6e0">K=3 · 8 pieces</text>
+    </g>
+  </g>
+
+  <g transform="translate(490, 60)">
+    <text x="0" y="0" font-family="monospace" font-size="12" fill="#cfd6e0" font-weight="bold">
+      Path A · Iteration 1
+    </text>
+
+    <text x="0" y="28" font-family="monospace" font-size="10" fill="#a0aab8">
+      uniformPLApprox K y  :=
+    </text>
+    <text x="14" y="44" font-family="monospace" font-size="10" fill="#a0aab8">
+      y / 2^K  +  Σⱼ (2/2^K)·relu(y - (j+1)/2^K)
+    </text>
+
+    <text x="0" y="74" font-family="monospace" font-size="10" fill="#cfd6e0">
+      At y = 0 every gate is closed:
+    </text>
+
+    <text x="14" y="94" font-family="monospace" font-size="10" fill="#7a8a9a">
+      slope₀ · 0  =  0
+    </text>
+    <text x="14" y="110" font-family="monospace" font-size="10" fill="#7a8a9a">
+      threshold  (j+1)/2^K  &gt; 0  ∀ j ≥ 0
+    </text>
+    <text x="14" y="126" font-family="monospace" font-size="10" fill="#7a8a9a">
+      relu(0 - t)  =  max(0, -t)  =  0
+    </text>
+    <text x="0" y="148" font-family="monospace" font-size="10" fill="#ffea7a">
+      ⇒  uniformPLApprox K 0  =  0      ∎
+    </text>
+
+    <line x1="0" y1="166" x2="395" y2="166" stroke="#3a4458" stroke-width="0.5"/>
+
+    <text x="0" y="186" font-family="monospace" font-size="10" fill="#cfd6e0">
+      Toward Path A closure (multi-iteration):
+    </text>
+    <text x="14" y="204" font-family="monospace" font-size="9" fill="#a0aab8">
+      iter 2:  uniformPLApprox K 1 = 1
+    </text>
+    <text x="14" y="218" font-family="monospace" font-size="9" fill="#a0aab8">
+      iter 3:  knot identity at j/2^K
+    </text>
+    <text x="14" y="232" font-family="monospace" font-size="9" fill="#a0aab8">
+      iter 4:  uniformPLApprox K = yarotskyApprox K  on [0,1]
+    </text>
+    <text x="14" y="246" font-family="monospace" font-size="9" fill="#cfd6e0">
+      iter 5:  inherit yarotskyApprox_error_bound
+    </text>
+  </g>
+
+  <g transform="translate(40, 280)" font-family="monospace" font-size="9" fill="#5a6478">
+    <text x="0" y="0">do-block trap (s358):  list ℕ ──↑──&gt; list ℝ  ⇒  binder rebinds j : ℝ  ⇒  flatMap_pure_eq_map / List.bind_eq_flatMap simp set extracts the underlying ℕ witness.</text>
+  </g>
+</svg>
