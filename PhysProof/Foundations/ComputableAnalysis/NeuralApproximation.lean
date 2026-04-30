@@ -2044,6 +2044,121 @@ lemma uniformPLApprox_one_error_bound (M : ℝ) (hM : 0 < M) (x : ℝ)
     -- AM-GM: (M − |x|) + (|x| − M/2) = M/2, so product ≤ (M/4)² = M²/16.
     nlinarith [sq_nonneg ((M - |x|) - (|x| - M/2))]
 
+/-- **Step C K=2 case: scaled error bound at depth 2** (session 365).
+    For `M > 0` and `|x| ≤ M`,
+
+      `|M² · uniformPLApprox 2 (|x|/M) − x²| ≤ M² / 64 = M² / 4³`.
+
+    The K=2 PL interpolant has 4 subintervals on `[0, M]`. Each
+    subinterval contributes a quadratic-error bound capped at
+    `(M/4)²/4 = M²/64` via AM-GM. Mechanical extension of the K=1
+    proof (s364). -/
+lemma uniformPLApprox_two_error_bound (M : ℝ) (hM : 0 < M) (x : ℝ)
+    (hxM : |x| ≤ M) :
+    |M ^ 2 * uniformPLApprox 2 (|x| / M) - x ^ 2| ≤ M ^ 2 / 64 := by
+  rw [uniformPLApprox_two_eq]
+  have hMne : M ≠ 0 := ne_of_gt hM
+  have hMpos : 0 < M := hM
+  have h_abs_nn : 0 ≤ |x| := abs_nonneg x
+  have hx_sq : x ^ 2 = |x| ^ 2 := (sq_abs x).symm
+  rw [hx_sq]
+  -- Helper: subinterval boundaries on [0, 1] are 1/4, 2/4, 3/4.
+  -- Multiply by M to get [0, M/4, M/2, 3M/4, M] on [0, M].
+  -- Four subintervals: [0, M/4], [M/4, M/2], [M/2, 3M/4], [3M/4, M].
+  rcases le_or_gt (|x|) (M / 4) with h1 | h1
+  · -- |x| ≤ M/4: all relus are 0.
+    have h_y_le : |x| / M ≤ 1/4 := by rw [div_le_iff₀ hMpos]; linarith
+    have h_r1 : relu (|x| / M - 1 / 4) = 0 := by
+      unfold relu; apply max_eq_left; linarith
+    have h_r2 : relu (|x| / M - 2 / 4) = 0 := by
+      unfold relu; apply max_eq_left; linarith
+    have h_r3 : relu (|x| / M - 3 / 4) = 0 := by
+      unfold relu; apply max_eq_left; linarith
+    rw [h_r1, h_r2, h_r3]
+    -- Goal: |M²·(|x|/M/4 + 0 + 0 + 0) − |x|²| ≤ M²/64.
+    have h_simp : M ^ 2 * (|x| / M / 4 + 1 / 2 * 0 + 1 / 2 * 0 + 1 / 2 * 0)
+                = M * |x| / 4 := by field_simp; ring
+    rw [h_simp]
+    have h_factor : M * |x| / 4 - |x| ^ 2 = |x| * (M / 4 - |x|) := by ring
+    rw [h_factor]
+    have h_M4_sub_x_nn : 0 ≤ M / 4 - |x| := by linarith
+    rw [abs_of_nonneg (mul_nonneg h_abs_nn h_M4_sub_x_nn)]
+    nlinarith [sq_nonneg (|x| - (M/4 - |x|))]
+  · rcases le_or_gt (|x|) (M / 2) with h2 | h2
+    · -- M/4 < |x| ≤ M/2: relu(y-1/4) active, others 0.
+      have h_y_gt1 : 1/4 < |x| / M := by rw [lt_div_iff₀ hMpos]; linarith
+      have h_y_le2 : |x| / M ≤ 2/4 := by rw [div_le_iff₀ hMpos]; linarith
+      have h_r1 : relu (|x| / M - 1 / 4) = |x| / M - 1 / 4 := by
+        unfold relu; apply max_eq_right; linarith
+      have h_r2 : relu (|x| / M - 2 / 4) = 0 := by
+        unfold relu; apply max_eq_left; linarith
+      have h_r3 : relu (|x| / M - 3 / 4) = 0 := by
+        unfold relu; apply max_eq_left; linarith
+      rw [h_r1, h_r2, h_r3]
+      -- M²·(|x|/M/4 + (1/2)·(|x|/M − 1/4)) = 3·M·|x|/4 − M²/8.
+      have h_simp : M ^ 2 * (|x| / M / 4 + 1 / 2 * (|x| / M - 1 / 4)
+                              + 1 / 2 * 0 + 1 / 2 * 0)
+                  = 3 * M * |x| / 4 - M ^ 2 / 8 := by field_simp; ring
+      rw [h_simp]
+      have h_factor : 3 * M * |x| / 4 - M ^ 2 / 8 - |x| ^ 2
+                    = (M / 2 - |x|) * (|x| - M / 4) := by ring
+      rw [h_factor]
+      have h_a_nn : 0 ≤ M / 2 - |x| := by linarith
+      have h_b_nn : 0 ≤ |x| - M / 4 := by linarith
+      rw [abs_of_nonneg (mul_nonneg h_a_nn h_b_nn)]
+      nlinarith [sq_nonneg ((M/2 - |x|) - (|x| - M/4))]
+    · rcases le_or_gt (|x|) (3 * M / 4) with h3 | h3
+      · -- M/2 < |x| ≤ 3M/4: relu(y-1/4), relu(y-2/4) active, relu(y-3/4) = 0.
+        have h_y_gt1 : 1/4 < |x| / M := by rw [lt_div_iff₀ hMpos]; linarith
+        have h_y_gt2 : 2/4 < |x| / M := by rw [lt_div_iff₀ hMpos]; linarith
+        have h_y_le3 : |x| / M ≤ 3/4 := by rw [div_le_iff₀ hMpos]; linarith
+        have h_r1 : relu (|x| / M - 1 / 4) = |x| / M - 1 / 4 := by
+          unfold relu; apply max_eq_right; linarith
+        have h_r2 : relu (|x| / M - 2 / 4) = |x| / M - 2 / 4 := by
+          unfold relu; apply max_eq_right; linarith
+        have h_r3 : relu (|x| / M - 3 / 4) = 0 := by
+          unfold relu; apply max_eq_left; linarith
+        rw [h_r1, h_r2, h_r3]
+        -- M²·(|x|/M/4 + (1/2)·(|x|/M − 1/4) + (1/2)·(|x|/M − 1/2)) = 5M·|x|/4 − 3M²/8.
+        have h_simp : M ^ 2 * (|x| / M / 4 + 1 / 2 * (|x| / M - 1 / 4)
+                                + 1 / 2 * (|x| / M - 2 / 4) + 1 / 2 * 0)
+                    = 5 * M * |x| / 4 - 3 * M ^ 2 / 8 := by field_simp; ring
+        rw [h_simp]
+        -- Error: 5M·|x|/4 − 3M²/8 − |x|² = (3M/4 − |x|)·(|x| − M/2).
+        have h_factor : 5 * M * |x| / 4 - 3 * M ^ 2 / 8 - |x| ^ 2
+                      = (3 * M / 4 - |x|) * (|x| - M / 2) := by ring
+        rw [h_factor]
+        have h_a_nn : 0 ≤ 3 * M / 4 - |x| := by linarith
+        have h_b_nn : 0 ≤ |x| - M / 2 := by linarith
+        rw [abs_of_nonneg (mul_nonneg h_a_nn h_b_nn)]
+        nlinarith [sq_nonneg ((3*M/4 - |x|) - (|x| - M/2))]
+      · -- 3M/4 < |x| ≤ M: all three relus active.
+        have h_y_gt1 : 1/4 < |x| / M := by rw [lt_div_iff₀ hMpos]; linarith
+        have h_y_gt2 : 2/4 < |x| / M := by rw [lt_div_iff₀ hMpos]; linarith
+        have h_y_gt3 : 3/4 < |x| / M := by rw [lt_div_iff₀ hMpos]; linarith
+        have h_r1 : relu (|x| / M - 1 / 4) = |x| / M - 1 / 4 := by
+          unfold relu; apply max_eq_right; linarith
+        have h_r2 : relu (|x| / M - 2 / 4) = |x| / M - 2 / 4 := by
+          unfold relu; apply max_eq_right; linarith
+        have h_r3 : relu (|x| / M - 3 / 4) = |x| / M - 3 / 4 := by
+          unfold relu; apply max_eq_right; linarith
+        rw [h_r1, h_r2, h_r3]
+        -- M²·(|x|/M/4 + (1/2)·(|x|/M − 1/4) + (1/2)·(|x|/M − 1/2)
+        --                + (1/2)·(|x|/M − 3/4)) = 7M·|x|/4 − 3M²/4.
+        have h_simp : M ^ 2 * (|x| / M / 4 + 1 / 2 * (|x| / M - 1 / 4)
+                                + 1 / 2 * (|x| / M - 2 / 4)
+                                + 1 / 2 * (|x| / M - 3 / 4))
+                    = 7 * M * |x| / 4 - 3 * M ^ 2 / 4 := by field_simp; ring
+        rw [h_simp]
+        -- Error: 7M·|x|/4 − 3M²/4 − |x|² = (M − |x|)·(|x| − 3M/4).
+        have h_factor : 7 * M * |x| / 4 - 3 * M ^ 2 / 4 - |x| ^ 2
+                      = (M - |x|) * (|x| - 3 * M / 4) := by ring
+        rw [h_factor]
+        have h_a_nn : 0 ≤ M - |x| := by linarith
+        have h_b_nn : 0 ≤ |x| - 3 * M / 4 := by linarith
+        rw [abs_of_nonneg (mul_nonneg h_a_nn h_b_nn)]
+        nlinarith [sq_nonneg ((M - |x|) - (|x| - 3*M/4))]
+
 end Yarotsky
 
 /-! ### Phase C — Yarotsky squaring as a ReLU MLP -/
