@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-29T23:01:21.691230",
+  "generated": "2026-04-30T09:56:08.655243",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16618,6 +16618,36 @@
       "type": "strategy",
       "context": "session_366",
       "description": "session 366: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_366",
+      "description": "session 366: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_366",
+      "description": "PROOF regime, 1 attackable. Heartbeat 140 carry-forward: K=0/1/2 base cases done s362-365. Iteration 1 plan: pick smallest tractable sub-target on the variable-K linearity-on-subinterval ladder. Path A (uniformPLApprox = yarotskyApprox equality on [0,1]) preferred over Path B (case-split). Start by "
+    },
+    {
+      "type": "strategy",
+      "context": "uniformPLApprox_at_zero",
+      "description": "selected: variable-K knot-value at y=0. smallest first step on Path A (heartbeat 140 wondering). targets the equality uniformPLApprox K = yarotskyApprox K on [0,1] which would inherit yarotskyApprox_error_bound by composition. parallel to existing yarotskyApprox_at_zero (line 1506)"
+    },
+    {
+      "type": "strategy",
+      "context": "uniformPLApprox_at_one",
+      "description": "next sub-target: y=1 knot value. Path A continuation. Harder than y=0 because the relu sum is non-trivial \u2014 \u03a3\u2c7c (2/2^k)\u00b7relu(1 - (j+1)/2^k) for j=0..2^k-2 equals \u03a3\u2c7c (2/2^k)\u00b7(1 - (j+1)/2^k) = (2/2^k)\u00b7\u03a3\u2c7c((2^k - j - 1)/2^k). Combined with slope0 term 1/2^k must equal 1."
+    },
+    {
+      "type": "discovery",
+      "context": "uniformPLApprox_at_zero",
+      "description": "the do-block desugaring trap from h140 confirmed: when uniformPLApprox's inner lambda has (j:\u211d) ascription on a List \u2115, Lean inserts a do-block \u2191 cast; obtain destructures bind j:\u211d instead of j:\u2115. Workaround: simp [List.bind_eq_flatMap, List.mem_flatMap, List.mem_singleton, List.pure_def] to extract"
+    },
+    {
+      "type": "pattern",
+      "context": "uniformPLApprox",
+      "description": "PATTERN: Path A iteration scaffold for uniformPLApprox_value_at_X. (1) unfold uniformPLApprox plReluSum, (2) simp only [mul_zero, zero_add] (NOT rw \u2014 rw fails on let-bindings), (3) apply List.sum_eq_zero or analyze sum directly, (4) destructure outer mem_map, (5) destructure inner with (j:\u211d), (6) ex"
     }
   ],
   "effectiveness": [
@@ -20628,7 +20658,7 @@
     "journal_insights": 2015,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 26,
+    "activity_events": 32,
     "effectiveness_scored": 266
   },
   "by_module": {
