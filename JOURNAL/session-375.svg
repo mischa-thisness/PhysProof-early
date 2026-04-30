@@ -1,0 +1,104 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#161e30"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <text x="450" y="22" text-anchor="middle" font-family="monospace" font-size="13" fill="#cfd6e0">
+    session 375 · 10-iteration arc · 12 helpers · 4 cascades · 1 named gate
+  </text>
+
+  <g transform="translate(40, 50)">
+    <text x="0" y="14" font-family="monospace" font-size="11" fill="#cfd6e0" font-weight="bold">
+      Sessions 366 — 375
+    </text>
+
+    <line x1="0" y1="40" x2="500" y2="40" stroke="#3a4458" stroke-width="0.5" stroke-dasharray="3,3"/>
+
+    <g transform="translate(20, 0)">
+      <circle cx="0" cy="40" r="6" fill="#7afcb0"/>
+      <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s366</text>
+    </g>
+    <g transform="translate(75, 0)">
+      <circle cx="0" cy="40" r="6" fill="#7afff0"/>
+      <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afff0">s367</text>
+    </g>
+    <g transform="translate(130, 0)">
+      <circle cx="0" cy="40" r="6" fill="#7afcb0"/>
+      <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s368</text>
+    </g>
+    <g transform="translate(185, 0)">
+      <circle cx="0" cy="40" r="9" fill="#ffaa3a"/>
+      <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffaa3a">s369 ★</text>
+    </g>
+    <g transform="translate(240, 0)">
+      <circle cx="0" cy="40" r="6" fill="#7afcb0"/>
+      <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s370</text>
+    </g>
+    <g transform="translate(295, 0)">
+      <circle cx="0" cy="40" r="6" fill="#7afcb0"/>
+      <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s371</text>
+    </g>
+    <g transform="translate(350, 0)">
+      <circle cx="0" cy="40" r="6" fill="#7afcb0"/>
+      <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s372</text>
+    </g>
+    <g transform="translate(405, 0)">
+      <circle cx="0" cy="40" r="6" fill="#7afcb0"/>
+      <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s373</text>
+    </g>
+    <g transform="translate(460, 0)">
+      <circle cx="0" cy="40" r="6" fill="#7afcb0"/>
+      <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s374</text>
+    </g>
+
+    <text x="0" y="90" font-family="monospace" font-size="9" fill="#a0aab8">12 sorry-free helpers · ~150 LOC committed</text>
+    <text x="0" y="104" font-family="monospace" font-size="9" fill="#a0aab8">4 _at_one cascades · ~300 LOC reverted (informative graveyard)</text>
+    <text x="0" y="118" font-family="monospace" font-size="9" fill="#7afff0">structural concerns isolated from arithmetic remaining</text>
+  </g>
+
+  <g transform="translate(560, 50)">
+    <text x="0" y="14" font-family="monospace" font-size="11" fill="#cfd6e0" font-weight="bold">
+      The remaining gate
+    </text>
+
+    <text x="0" y="36" font-family="monospace" font-size="10" fill="#a0aab8">
+      uniformPLApprox K 1 = 1
+    </text>
+    <text x="14" y="50" font-family="monospace" font-size="9" fill="#7a8a9a">
+      4 of 5 steps are one-liners
+    </text>
+    <text x="14" y="62" font-family="monospace" font-size="9" fill="#ffaa3a">
+      step 5 — Finset.sum_range_id arithmetic
+    </text>
+
+    <line x1="0" y1="82" x2="320" y2="82" stroke="#3a4458" stroke-width="0.5"/>
+
+    <text x="0" y="100" font-family="monospace" font-size="10" fill="#cfd6e0">
+      Cascade signatures (4 attempts):
+    </text>
+    <text x="14" y="116" font-family="monospace" font-size="9" fill="#7a8a9a">
+      1. typeclass + sum_congr (g:=) + field_simp
+    </text>
+    <text x="14" y="128" font-family="monospace" font-size="9" fill="#7a8a9a">
+      2. pow_ne_zero · sum_sub_distrib · field_simp
+    </text>
+    <text x="14" y="140" font-family="monospace" font-size="9" fill="#7a8a9a">
+      3. Function.comp_apply unification
+    </text>
+    <text x="14" y="152" font-family="monospace" font-size="9" fill="#7a8a9a">
+      4. Nat.cast_div arg order · sum_add_distrib
+    </text>
+
+    <text x="0" y="170" font-family="monospace" font-size="10" fill="#7afff0">
+      ⇒ concentrated tooling attention, not scope-pivot
+    </text>
+  </g>
+
+  <g transform="translate(40, 290)" font-family="monospace" font-size="9" fill="#5a6478">
+    <text x="0" y="0">10-iteration discipline turned a 300+ LOC marathon into 12 small successful proofs and a documented cascade pattern · honest hand-off.</text>
+  </g>
+</svg>
