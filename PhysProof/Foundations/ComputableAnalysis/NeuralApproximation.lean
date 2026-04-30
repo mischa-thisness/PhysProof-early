@@ -1967,6 +1967,83 @@ lemma uniformPLApprox_zero_error_bound (M : ℝ) (hM : 0 < M) (x : ℝ)
   calc |x| * (M - |x|) ≤ (M / 2) ^ 2 := h_amgm
     _ = M ^ 2 / 4 := by ring
 
+/-- **Step C K=1 case: scaled error bound at depth 1** (session 364).
+    For `M > 0` and `|x| ≤ M`,
+
+      `|M² · uniformPLApprox 1 (|x|/M) − x²| ≤ M² / 16 = M² / 4²`.
+
+    This is the K=1 case of the variable-`K` inductive bound. The proof
+    case-splits on whether `|x| ≤ M/2` or `M/2 < |x| ≤ M`:
+
+    - **Lower half (`|x| ≤ M/2`):** `relu(|x|/M − 1/2) = 0`, so
+      `M² · uniformPLApprox 1 (|x|/M) = M·|x|/2`. Error `M·|x|/2 − x²
+      = |x|·(M/2 − |x|)`, AM-GM caps at `(M/2)²/4 = M²/16`.
+
+    - **Upper half (`M/2 < |x| ≤ M`):** `relu(|x|/M − 1/2) = |x|/M − 1/2`, so
+      `M² · uniformPLApprox 1 (|x|/M) = 3M·|x|/2 − M²/2`. Error
+      `3M·|x|/2 − M²/2 − x² = (M − |x|)·(|x| − M/2)`, AM-GM caps at
+      `(M/4)² = M²/16`. -/
+lemma uniformPLApprox_one_error_bound (M : ℝ) (hM : 0 < M) (x : ℝ)
+    (hxM : |x| ≤ M) :
+    |M ^ 2 * uniformPLApprox 1 (|x| / M) - x ^ 2| ≤ M ^ 2 / 16 := by
+  rw [uniformPLApprox_one_eq]
+  -- Goal: |M² · (|x|/M / 2 + relu(|x|/M − 1/2)) − x²| ≤ M²/16
+  have hMne : M ≠ 0 := ne_of_gt hM
+  have hMpos : 0 < M := hM
+  have h_abs_nn : 0 ≤ |x| := abs_nonneg x
+  -- Substitute x² = |x|²
+  have hx_sq : x ^ 2 = |x| ^ 2 := (sq_abs x).symm
+  rw [hx_sq]
+  -- Case split: |x| ≤ M/2 vs M/2 < |x|.
+  rcases le_or_gt (|x|) (M / 2) with h_low | h_high
+  · -- Lower half: |x|/M ≤ 1/2, so relu(|x|/M − 1/2) = 0.
+    have h_div_le : |x| / M ≤ 1/2 := by
+      rw [div_le_iff₀ hMpos]
+      linarith
+    have h_relu_zero : relu (|x| / M - 1 / 2) = 0 := by
+      unfold relu
+      apply max_eq_left
+      linarith
+    rw [h_relu_zero, add_zero]
+    -- Goal: |M² · (|x|/M / 2) − |x|²| ≤ M²/16
+    have h_simp : M ^ 2 * (|x| / M / 2) = M * |x| / 2 := by
+      field_simp
+    rw [h_simp]
+    -- Goal: |M·|x|/2 − |x|²| ≤ M²/16
+    have h_factor : M * |x| / 2 - |x| ^ 2 = |x| * (M / 2 - |x|) := by ring
+    rw [h_factor]
+    have h_M2_sub_x_nn : 0 ≤ M / 2 - |x| := by linarith
+    have h_prod_nn : 0 ≤ |x| * (M / 2 - |x|) := mul_nonneg h_abs_nn h_M2_sub_x_nn
+    rw [abs_of_nonneg h_prod_nn]
+    -- AM-GM: |x| · (M/2 − |x|) ≤ ((M/2)/2)² = M²/16.
+    nlinarith [sq_nonneg (|x| - (M/2 - |x|))]
+  · -- Upper half: |x|/M > 1/2, so relu(|x|/M − 1/2) = |x|/M − 1/2.
+    have h_div_gt : 1/2 < |x| / M := by
+      rw [lt_div_iff₀ hMpos]
+      linarith
+    have h_inner_nn : 0 ≤ |x| / M - 1 / 2 := by linarith
+    have h_relu_eq : relu (|x| / M - 1 / 2) = |x| / M - 1 / 2 := by
+      unfold relu
+      apply max_eq_right h_inner_nn
+    rw [h_relu_eq]
+    -- Goal: |M² · (|x|/M/2 + (|x|/M − 1/2)) − |x|²| ≤ M²/16
+    have h_simp : M ^ 2 * (|x| / M / 2 + (|x| / M - 1 / 2))
+                = 3 * M * |x| / 2 - M ^ 2 / 2 := by
+      field_simp; ring
+    rw [h_simp]
+    -- Goal: |3M·|x|/2 − M²/2 − |x|²| ≤ M²/16
+    -- 3M·|x|/2 − M²/2 − |x|² = (M − |x|)·(|x| − M/2)
+    have h_factor : 3 * M * |x| / 2 - M ^ 2 / 2 - |x| ^ 2
+                  = (M - |x|) * (|x| - M / 2) := by ring
+    rw [h_factor]
+    have h_M_sub_x_nn : 0 ≤ M - |x| := by linarith
+    have h_x_sub_M2_nn : 0 ≤ |x| - M / 2 := by linarith
+    have h_prod_nn : 0 ≤ (M - |x|) * (|x| - M / 2) :=
+      mul_nonneg h_M_sub_x_nn h_x_sub_M2_nn
+    rw [abs_of_nonneg h_prod_nn]
+    -- AM-GM: (M − |x|) + (|x| − M/2) = M/2, so product ≤ (M/4)² = M²/16.
+    nlinarith [sq_nonneg ((M - |x|) - (|x| - M/2))]
+
 end Yarotsky
 
 /-! ### Phase C — Yarotsky squaring as a ReLU MLP -/
