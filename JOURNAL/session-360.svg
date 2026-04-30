@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="ui-sans-serif, system-ui, sans-serif">
+<!--
+  session 360 · Step B foundations: matrix-form encoding
+  Four explicit matrices yarotskyMLP_W₁/b₁/W₂/b₂ for the variable-K
+  Yarotsky 2-layer ReLU MLP. Indexed by Fin (2 · 2^K) with i = 2k+s
+  convention. yarotskyMLP_apply_eq_finSum collapses reluMLP eval to
+  the Fin sum form. yarotskyMLPIndexEquiv (k,s) ↦ 2k+s sets up the
+  re-indexing for the next-iteration equivalence theorem.
+
+  Composition: tensor-cube on the left showing the four matrix
+  components packed into a single MLP layer; index lattice in the
+  middle showing the (knot, sign) decomposition; equivalence-target
+  on the right showing the Fin (2^K) × Fin 2 ↔ Fin (2 · 2^K) bridge.
+-->
+<defs>
+  <linearGradient id="bg360" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0a1018"/>
+    <stop offset="1" stop-color="#0e1620"/>
+  </linearGradient>
+  <linearGradient id="cube" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#06b6d4" stop-opacity="0.25"/>
+    <stop offset="1" stop-color="#a78bfa" stop-opacity="0.25"/>
+  </linearGradient>
+  <marker id="arr360" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+    <path d="M0,0 L9,4.5 L0,9 z" fill="#a78bfa"/>
+  </marker>
+</defs>
+<rect width="900" height="300" fill="url(#bg360)"/>
+
+<!-- header -->
+<text x="20" y="28" font-size="13" fill="#a78bfa" font-weight="600">session 360</text>
+<text x="105" y="28" font-size="13" fill="#9ca3af">step B foundations · matrix-form encoding for variable-K MLP</text>
+<text x="880" y="28" font-size="11" fill="#4b5563" text-anchor="end">2026-04-29</text>
+
+<text x="20" y="48" font-size="11" fill="#6b7280">reluMLP yarotskyMLP_W₁ K · yarotskyMLP_b₁ K M · yarotskyMLP_W₂ K M · yarotskyMLP_b₂ K  ⇒  M² · uniformPLApprox K (|x|/M)</text>
+<text x="20" y="62" font-size="11" fill="#6b7280">  4 matrices · indexed by Fin (2 · 2ᴷ) · convention i = 2k + s (knot k, sign s ∈ {0,1})</text>
+
+<!-- LEFT BAND: the four matrices as a tensor-cube -->
+<g transform="translate(40,90)">
+  <text x="100" y="0" font-size="11" fill="#06b6d4" font-weight="600" text-anchor="middle">four matrices · scaffolding</text>
+
+  <!-- W₁ box -->
+  <g transform="translate(0,20)">
+    <rect x="0" y="0" width="80" height="35" fill="url(#cube)" stroke="#06b6d4" stroke-width="0.7" rx="3"/>
+    <text x="40" y="14" font-size="9.5" fill="#a78bfa" text-anchor="middle">yarotskyMLP_W₁</text>
+    <text x="40" y="26" font-size="8" fill="#9ca3af" text-anchor="middle">±1 by sign</text>
+  </g>
+
+  <!-- b₁ box -->
+  <g transform="translate(110,20)">
+    <rect x="0" y="0" width="80" height="35" fill="url(#cube)" stroke="#06b6d4" stroke-width="0.7" rx="3"/>
+    <text x="40" y="14" font-size="9.5" fill="#a78bfa" text-anchor="middle">yarotskyMLP_b₁</text>
+    <text x="40" y="26" font-size="8" fill="#9ca3af" text-anchor="middle">−(k/2ᴷ)·M</text>
+  </g>
+
+  <!-- W₂ box -->
+  <g transform="translate(0,68)">
+    <rect x="0" y="0" width="80" height="35" fill="url(#cube)" stroke="#f59e0b" stroke-width="0.7" rx="3"/>
+    <text x="40" y="14" font-size="9.5" fill="#a78bfa" text-anchor="middle">yarotskyMLP_W₂</text>
+    <text x="40" y="26" font-size="8" fill="#9ca3af" text-anchor="middle">M/2ᴷ or 2M/2ᴷ</text>
+  </g>
+
+  <!-- b₂ box -->
+  <g transform="translate(110,68)">
+    <rect x="0" y="0" width="80" height="35" fill="url(#cube)" stroke="#f59e0b" stroke-width="0.7" rx="3"/>
+    <text x="40" y="14" font-size="9.5" fill="#a78bfa" text-anchor="middle">yarotskyMLP_b₂</text>
+    <text x="40" y="26" font-size="8" fill="#9ca3af" text-anchor="middle">0</text>
+  </g>
+
+  <!-- arrow from boxes to MLP eval -->
+  <path d="M195 75 L240 75" stroke="#a78bfa" stroke-width="1.2" fill="none" marker-end="url(#arr360)"/>
+  <text x="217" y="68" font-size="9" fill="#a78bfa" text-anchor="middle">apply</text>
+</g>
+
+<!-- CENTER BAND: the Fin sum form -->
+<g transform="translate(330,90)">
+  <text x="100" y="0" font-size="11" fill="#a78bfa" font-weight="600" text-anchor="middle">apply_eq_finSum</text>
+
+  <rect x="0" y="20" width="200" height="83" fill="none" stroke="#374151" stroke-width="0.7" rx="3"/>
+  <text x="100" y="40" font-size="9.5" fill="#9ca3af" text-anchor="middle">∑ i : Fin (2 · 2ᴷ),</text>
+  <text x="100" y="55" font-size="9.5" fill="#9ca3af" text-anchor="middle">W₂[0,i] · relu(</text>
+  <text x="100" y="70" font-size="9.5" fill="#9ca3af" text-anchor="middle">W₁[i,0]·x + b₁[i] )</text>
+  <text x="100" y="92" font-size="8.5" fill="#6b7280" text-anchor="middle" font-style="italic">via reluMLP_apply_1d_1d</text>
+
+  <!-- arrow to RIGHT band -->
+  <path d="M205 60 L255 60" stroke="#a78bfa" stroke-width="1.2" fill="none" marker-end="url(#arr360)"/>
+  <text x="232" y="53" font-size="9" fill="#a78bfa" text-anchor="middle">re-index</text>
+</g>
+
+<!-- RIGHT BAND: the index equiv (yarotskyMLPIndexEquiv) -->
+<g transform="translate(615,90)">
+  <text x="120" y="0" font-size="11" fill="#f59e0b" font-weight="600" text-anchor="middle">yarotskyMLPIndexEquiv</text>
+
+  <!-- equiv visualization: Fin (2^K) × Fin 2 ≃ Fin (2 · 2^K) -->
+  <g font-size="10" fill="#9ca3af">
+    <text x="20" y="35">Fin (2ᴷ) ×</text>
+    <text x="20" y="50">Fin 2</text>
+    <text x="100" y="42" font-size="14" fill="#f59e0b">≃</text>
+    <text x="125" y="42">Fin (2 · 2ᴷ)</text>
+  </g>
+
+  <!-- formula: (k, s) ↦ 2k + s -->
+  <rect x="20" y="64" width="220" height="27" fill="none" stroke="#f59e0b" stroke-width="0.7" stroke-dasharray="3,2" rx="3"/>
+  <text x="130" y="82" font-size="10" fill="#f59e0b" text-anchor="middle">(k, s) ↦ 2k + s</text>
+
+  <text x="130" y="105" font-size="8.5" fill="#6b7280" text-anchor="middle" font-style="italic">finProdFinEquiv ∘ finCongr Nat.mul_comm</text>
+</g>
+
+<!-- footer band -->
+<g transform="translate(0,260)">
+  <line x1="20" y1="0" x2="880" y2="0" stroke="#1f2937" stroke-width="0.5"/>
+  <text x="20" y="14" font-size="10" fill="#6b7280">+ 4 matrix defs · apply_eq_finSum · yarotskyMLPIndexEquiv · ~50 LOC · sorry-free</text>
+  <text x="20" y="28" font-size="9.5" fill="#4b5563">sanity: K=2 layout matches relu_squaring_of_yarotsky_k3 · examples W₂[0,0]=M/4, b₁[6]=-3M/4</text>
+  <text x="880" y="14" font-size="10" fill="#9ca3af" text-anchor="end">step B: foundations</text>
+  <text x="880" y="28" font-size="9.5" fill="#4b5563" text-anchor="end">→ next iter: equivalence theorem</text>
+</g>
+</svg>
