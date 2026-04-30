@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T10:23:03.732342",
+  "generated": "2026-04-30T10:30:32.582577",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16603,6 +16603,16 @@
       "type": "discovery",
       "context": "uniformPLApprox_at_one",
       "description": "iter 3 attempt at uniformPLApprox_at_one via uniformPLApprox_scaled_pos_neg_finset specialization (M=1, x=1) hit cascade: typeclass instance metavar in 2^K, Finset.sum_congr (g := ...) syntax not supported in current Mathlib, field_simp not closing the final 1/2^K + (2^K-1)/2^K = 1 step. Reverted, p"
+    },
+    {
+      "type": "strategy",
+      "context": "session_369",
+      "description": "session 369: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "plReluSum_split_active",
+      "description": "iter 4 / s369: structural anchor \u2014 plReluSum splits into slope0\u00b7y + sum over active terms. Generalizes both _at_zero and _below_thresholds. Foundation for linearity-on-subinterval (the heart of variable-K Path A and Path B)."
     }
   ],
   "effectiveness": [
@@ -20613,7 +20623,7 @@
     "journal_insights": 2015,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 23,
+    "activity_events": 25,
     "effectiveness_scored": 266
   },
   "by_module": {
