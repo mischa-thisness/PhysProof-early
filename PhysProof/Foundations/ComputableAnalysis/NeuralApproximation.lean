@@ -2392,6 +2392,82 @@ lemma uniformPLApprox_scaled_pos_neg_finset (M : ℝ) (hM : 0 < M) (K : ℕ)
         List.map_nil, List.sum_cons, List.sum_nil, add_zero,
         Finset.sum_range_succ, ih, Function.comp_apply]
 
+/-! ## Variable-`K` matrix-form encoding (Step B, session 360)
+
+    Four explicit matrices `yarotskyMLP_W₁`, `yarotskyMLP_b₁`,
+    `yarotskyMLP_W₂`, `yarotskyMLP_b₂` indexed by `Fin (2 · 2^K)`, encoding
+    the 2-layer ReLU MLP whose output equals
+    `M² · uniformPLApprox K (|x|/M)`.
+
+    Index convention: `i ∈ Fin (2 · 2^K)` decomposes as `i = 2k + s`
+    where `k = i.val / 2 ∈ {0, …, 2^K − 1}` is the knot index and
+    `s = i.val % 2 ∈ {0, 1}` is the sign bit (0 = positive offset, 1 =
+    negative offset). The slope-0 knot is `k = 0` (threshold 0); the
+    interior knots are `k = 1, …, 2^K − 1` (threshold `k / 2^K`).
+
+    This follows the layout established by `relu_squaring_of_yarotsky_k3`
+    for the `K = 2` case (8 hidden units) and generalizes to arbitrary `K`.
+    The companion lemma `yarotskyMLP_apply_eq_uniformPLApprox` (next
+    iteration) discharges the headline equality via re-indexing through
+    `finProdFinEquiv : Fin (2^K) × Fin 2 ≃ Fin (2^K · 2)`. -/
+
+/-- **First-layer weight matrix for the variable-`K` Yarotsky MLP.**
+    `W₁[i, 0] = +1` if `i.val % 2 = 0` (positive-offset unit) else `−1`. -/
+noncomputable def yarotskyMLP_W₁ (K : ℕ) : Matrix (Fin (2 * 2 ^ K)) (Fin 1) ℝ :=
+  Matrix.of fun i _ => if i.val % 2 = 0 then (1 : ℝ) else -1
+
+/-- **First-layer bias vector for the variable-`K` Yarotsky MLP.**
+    `b₁[i] = −(k / 2^K) · M` where `k = i.val / 2` is the knot index.
+    Slope-0 knot (`k = 0`) gets bias 0. -/
+noncomputable def yarotskyMLP_b₁ (K : ℕ) (M : ℝ) : Fin (2 * 2 ^ K) → ℝ :=
+  fun i => -((i.val / 2 : ℕ) : ℝ) / (2 ^ K) * M
+
+/-- **Second-layer weight matrix for the variable-`K` Yarotsky MLP.**
+    `W₂[0, i] = M / 2^K` for the slope-0 knot (`k = 0`); `W₂[0, i] = M · 2 / 2^K`
+    for offset knots (`k ≥ 1`). The weight depends only on the knot index
+    `k = i.val / 2`, not on the sign. -/
+noncomputable def yarotskyMLP_W₂ (K : ℕ) (M : ℝ) :
+    Matrix (Fin 1) (Fin (2 * 2 ^ K)) ℝ :=
+  Matrix.of fun _ i =>
+    if i.val / 2 = 0 then M / (2 ^ K) else M * 2 / (2 ^ K)
+
+/-- **Output bias for the variable-`K` Yarotsky MLP.** Identically zero. -/
+noncomputable def yarotskyMLP_b₂ (_ : ℕ) : Fin 1 → ℝ := 0
+
+/-- Sanity check at `K = 2`: the variable-`K` matrices match the layout that
+    `relu_squaring_of_yarotsky_k3` constructs by hand (8 hidden units,
+    weights `M/4, M/4, M/2, …, M/2`, biases `0, 0, −M/4, −M/4, …, −3M/4`). -/
+example (M : ℝ) :
+    (yarotskyMLP_W₂ 2 M : Matrix (Fin 1) (Fin (2 * 2 ^ 2)) ℝ) 0 ⟨0, by decide⟩
+      = M / 4 := by
+  simp [yarotskyMLP_W₂]
+  ring
+
+example (M : ℝ) :
+    (yarotskyMLP_b₁ 2 M : Fin (2 * 2 ^ 2) → ℝ) ⟨6, by decide⟩
+      = -3 * M / 4 := by
+  simp [yarotskyMLP_b₁]
+  ring
+
+/-- **The variable-`K` Yarotsky MLP, evaluated, as a Fin sum** (session 360).
+
+    Direct application of `reluMLP_apply_1d_1d` to the variable-`K` matrices.
+    The output collapses to
+
+      `∑ i : Fin (2 · 2^K), W₂[0, i] · relu (W₁[i, 0] · x + b₁[i])`
+
+    since `b₂ = 0`. This is the entry point for the subsequent re-indexing
+    via `finProdFinEquiv` that splits the sum into `(knot, sign)` pairs. -/
+lemma yarotskyMLP_apply_eq_finSum (M : ℝ) (K : ℕ) (x : ℝ) :
+    reluMLP (yarotskyMLP_W₁ K) (yarotskyMLP_b₁ K M)
+            (yarotskyMLP_W₂ K M) (yarotskyMLP_b₂ K)
+            (fun _ : Fin 1 => x) 0
+    = ∑ i : Fin (2 * 2 ^ K),
+        (yarotskyMLP_W₂ K M) 0 i *
+          relu ((yarotskyMLP_W₁ K) i 0 * x + (yarotskyMLP_b₁ K M) i) := by
+  rw [reluMLP_apply_1d_1d]
+  simp [yarotskyMLP_b₂]
+
 /-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 1` case
     (genuine theorem, Stream C iter 5, session 346).**
 
