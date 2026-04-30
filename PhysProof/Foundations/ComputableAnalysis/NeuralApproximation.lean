@@ -2013,6 +2013,32 @@ lemma plReluSum_below_thresholds (slope0 y : ℝ) (terms : List (ℝ × ℝ))
     rw [h_relu, mul_zero]
   rw [h_zero_sum, add_zero]
 
+/-- **Specific-case knot-value at y=1, K=0** (session 374).
+
+    `uniformPLApprox 0 1 = 1` via the K=0 closed form. Confirming
+    instance for the variable-K knot identity. -/
+@[simp] lemma uniformPLApprox_zero_at_one : uniformPLApprox 0 1 = 1 := by
+  rw [uniformPLApprox_zero_eq]
+
+/-- **Specific-case knot-value at y=1, K=1** (session 374).
+
+    `uniformPLApprox 1 1 = 1` via the K=1 closed form
+    `y/2 + relu(y - 1/2)` evaluated at y=1: `1/2 + relu(1/2) = 1/2 + 1/2 = 1`. -/
+@[simp] lemma uniformPLApprox_one_at_one : uniformPLApprox 1 1 = 1 := by
+  rw [uniformPLApprox_one_eq]
+  unfold relu
+  norm_num
+
+/-- **Specific-case knot-value at y=1, K=2** (session 374).
+
+    `uniformPLApprox 2 1 = 1` via the K=2 closed form. At y=1,
+    each relu fires: `relu(1 - 1/4) = 3/4`, `relu(1 - 1/2) = 1/2`,
+    `relu(1 - 3/4) = 1/4`. Total: `1/4 + (1/2)·(3/4 + 1/2 + 1/4) = 1/4 + 3/4 = 1`. -/
+@[simp] lemma uniformPLApprox_two_at_one : uniformPLApprox 2 1 = 1 := by
+  rw [uniformPLApprox_two_eq]
+  unfold relu
+  norm_num
+
 /-- **`plReluSum` splits into active and inactive terms** (session 369).
 
     For any `slope0`, list of (jump, threshold) pairs `terms`, and input

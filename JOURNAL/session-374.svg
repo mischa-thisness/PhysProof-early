@@ -1,0 +1,78 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#161e30"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <text x="450" y="22" text-anchor="middle" font-family="monospace" font-size="13" fill="#cfd6e0">
+    session 374 · K=0,1,2 specific cases of _at_one · three confirming instances
+  </text>
+
+  <g transform="translate(40, 60)">
+    <text x="0" y="14" font-family="monospace" font-size="11" fill="#cfd6e0" font-weight="bold">
+      Three concrete K-fixed cases
+    </text>
+
+    <g transform="translate(0, 32)">
+      <rect x="0" y="0" width="240" height="56" fill="#0a0e1a" fill-opacity="0.55" stroke="#7afcb0" stroke-width="0.5"/>
+      <text x="14" y="16" font-family="monospace" font-size="10" fill="#7afcb0" font-weight="bold">K = 0</text>
+      <text x="14" y="32" font-family="monospace" font-size="9" fill="#a0aab8">uniformPLApprox 0 1 = 1</text>
+      <text x="14" y="46" font-family="monospace" font-size="9" fill="#7a8a9a">closed form: y · ⇒ 1</text>
+    </g>
+
+    <g transform="translate(0, 100)">
+      <rect x="0" y="0" width="380" height="60" fill="#0a0e1a" fill-opacity="0.55" stroke="#7afcb0" stroke-width="0.5"/>
+      <text x="14" y="16" font-family="monospace" font-size="10" fill="#7afcb0" font-weight="bold">K = 1</text>
+      <text x="14" y="32" font-family="monospace" font-size="9" fill="#a0aab8">uniformPLApprox 1 1 = 1/2 + relu(1 - 1/2)</text>
+      <text x="14" y="46" font-family="monospace" font-size="9" fill="#7a8a9a">= 1/2 + 1/2 = 1</text>
+    </g>
+
+    <g transform="translate(0, 172)">
+      <rect x="0" y="0" width="510" height="64" fill="#0a0e1a" fill-opacity="0.55" stroke="#7afcb0" stroke-width="0.5"/>
+      <text x="14" y="16" font-family="monospace" font-size="10" fill="#7afcb0" font-weight="bold">K = 2</text>
+      <text x="14" y="32" font-family="monospace" font-size="9" fill="#a0aab8">uniformPLApprox 2 1 = 1/4 + (1/2)·(3/4 + 1/2 + 1/4)</text>
+      <text x="14" y="46" font-family="monospace" font-size="9" fill="#7a8a9a">= 1/4 + 3/4 = 1</text>
+    </g>
+  </g>
+
+  <g transform="translate(560, 60)">
+    <text x="0" y="14" font-family="monospace" font-size="11" fill="#cfd6e0" font-weight="bold">
+      Variable-K still awaits
+    </text>
+
+    <text x="0" y="38" font-family="monospace" font-size="10" fill="#a0aab8">
+      uniformPLApprox K 1 = 1
+    </text>
+    <text x="0" y="54" font-family="monospace" font-size="9" fill="#7a8a9a">
+      Skeleton 4/5 one-liners (s358 + s370 + s371 + s373).
+    </text>
+    <text x="0" y="68" font-family="monospace" font-size="9" fill="#7a8a9a">
+      Step 5: pure Finset arithmetic, ~30-50 LOC.
+    </text>
+
+    <line x1="0" y1="88" x2="320" y2="88" stroke="#3a4458" stroke-width="0.5"/>
+
+    <text x="0" y="106" font-family="monospace" font-size="10" fill="#cfd6e0">
+      The 9-iter arc:
+    </text>
+    <text x="14" y="120" font-family="monospace" font-size="9" fill="#a0aab8">
+      12 sorry-free lemmas committed
+    </text>
+    <text x="14" y="132" font-family="monospace" font-size="9" fill="#a0aab8">
+      ~150 LOC of new content
+    </text>
+    <text x="14" y="144" font-family="monospace" font-size="9" fill="#a0aab8">
+      ~205 LOC of revert (3 _at_one cascades)
+    </text>
+    <text x="14" y="160" font-family="monospace" font-size="9" fill="#7afff0">
+      structural pivots completed; arithmetic awaits focus.
+    </text>
+  </g>
+
+  <g transform="translate(40, 290)" font-family="monospace" font-size="9" fill="#5a6478">
+    <text x="0" y="0">3 confirming K-fixed instances + variable-K named gate ⇒ same shape as s363-s365 K=0/K=1/K=2 error bounds preceding the variable-K version.</text>
+  </g>
+</svg>
