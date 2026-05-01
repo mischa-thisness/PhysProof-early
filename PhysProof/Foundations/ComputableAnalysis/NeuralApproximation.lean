@@ -2808,6 +2808,30 @@ noncomputable def yarotskyTerms (K : ℕ) : List (ℝ × ℝ) :=
   (do let a ← List.range (2 ^ K - 1); pure (↑a : ℝ)).map
     (fun (j : ℝ) => ((2 : ℝ) / 2 ^ K, (j + 1) / 2 ^ K))
 
+/-- **Clean structural form for `yarotskyTerms K`** (session 382).
+
+    `yarotskyTerms K = (List.range (2^K − 1)).map (fun n : ℕ =>
+      (2/2^K, (n+1)/2^K))`.
+
+    Decouples list-shape reasoning from the do-block desugaring used in
+    the original definition. The do-block `do let a ← List.range _; pure (↑a)`
+    expands to `(List.range _).flatMap (pure ∘ Nat.cast)` which collapses
+    via `List.flatMap_pure_eq_map` to `(List.range _).map Nat.cast`.
+    Composing with the outer `.map` and applying `List.map_map` gives
+    the clean range-map form.
+
+    Auxiliary for future take/drop-based active-set reasoning toward
+    the interior `uniformPLApprox_at_knot K j` lemma. -/
+lemma yarotskyTerms_eq_range_map (K : ℕ) :
+    yarotskyTerms K = (List.range (2 ^ K - 1)).map (fun n : ℕ =>
+        ((2 : ℝ) / 2 ^ K, ((n : ℝ) + 1) / 2 ^ K)) := by
+  unfold yarotskyTerms
+  rw [show ((do let a ← List.range (2 ^ K - 1); pure (↑a : ℝ)) : List ℝ)
+          = (List.range (2 ^ K - 1)).flatMap (pure ∘ (Nat.cast : ℕ → ℝ))
+        from rfl]
+  rw [List.flatMap_pure_eq_map, List.map_map]
+  rfl
+
 /-- **Threshold bounds for `yarotskyTerms`** (session 371).
 
     Every threshold `p.2` of every term in `yarotskyTerms K` lies in
