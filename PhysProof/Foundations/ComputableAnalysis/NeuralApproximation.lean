@@ -2039,6 +2039,58 @@ lemma plReluSum_below_thresholds (slope0 y : ℝ) (terms : List (ℝ × ℝ))
   unfold relu
   norm_num
 
+/-- **Specific-case interior-knot value, K=1, j=1** (session 378).
+
+    `uniformPLApprox 1 (1/2) = (1/2)²` — the K=1 PL interpolant agrees
+    with `y²` at the interior knot `1/2`. Confirming instance for the
+    upcoming variable-`K` knot identity `uniformPLApprox_at_knot`.
+
+    Mechanism: K=1 closed form `y/2 + relu(y - 1/2)` at `y = 1/2` gives
+    `1/4 + relu(0) = 1/4 + 0 = 1/4 = (1/2)²`. -/
+@[simp] lemma uniformPLApprox_one_at_half : uniformPLApprox 1 (1/2) = (1/2)^2 := by
+  rw [uniformPLApprox_one_eq]
+  unfold relu
+  norm_num
+
+/-- **Specific-case interior-knot value, K=2, j=1** (session 378).
+
+    `uniformPLApprox 2 (1/4) = (1/4)²` at the leftmost interior knot.
+    Mechanism: K=2 closed form at `y = 1/4`: only the slope-0 term
+    contributes (every relu is exactly 0 since each threshold ≥ 1/4
+    with strict inequality except at `relu(1/4 - 1/4) = 0`). Total
+    `1/16 + 0 + 0 + 0 = 1/16 = (1/4)²`. -/
+@[simp] lemma uniformPLApprox_two_at_quarter :
+    uniformPLApprox 2 (1/4) = (1/4 : ℝ)^2 := by
+  rw [uniformPLApprox_two_eq]
+  unfold relu
+  norm_num
+
+/-- **Specific-case interior-knot value, K=2, j=2** (session 378).
+
+    `uniformPLApprox 2 (1/2) = (1/2)²` at the central interior knot.
+    Mechanism: K=2 closed form at `y = 1/2`: the slope-0 term contributes
+    `1/8`, the first relu fires `relu(1/2 - 1/4) = 1/4` for `(1/2)·(1/4)
+    = 1/8`, the second is `relu(0) = 0`, the third is `relu(-1/4) = 0`.
+    Total `1/8 + 1/8 + 0 + 0 = 1/4 = (1/2)²`. -/
+@[simp] lemma uniformPLApprox_two_at_half :
+    uniformPLApprox 2 (1/2) = (1/2 : ℝ)^2 := by
+  rw [uniformPLApprox_two_eq]
+  unfold relu
+  norm_num
+
+/-- **Specific-case interior-knot value, K=2, j=3** (session 378).
+
+    `uniformPLApprox 2 (3/4) = (3/4)²` at the rightmost interior knot.
+    Mechanism: K=2 closed form at `y = 3/4`: slope-0 `3/16`, relu(1/2)
+    contributes `(1/2)·(1/2) = 1/4`, relu(1/4) contributes
+    `(1/2)·(1/4) = 1/8`, relu(0) is 0. Total `3/16 + 1/4 + 1/8 + 0 =
+    3/16 + 4/16 + 2/16 = 9/16 = (3/4)²`. -/
+@[simp] lemma uniformPLApprox_two_at_three_quarters :
+    uniformPLApprox 2 (3/4) = (3/4 : ℝ)^2 := by
+  rw [uniformPLApprox_two_eq]
+  unfold relu
+  norm_num
+
 /-- **`plReluSum` splits into active and inactive terms** (session 369).
 
     For any `slope0`, list of (jump, threshold) pairs `terms`, and input
