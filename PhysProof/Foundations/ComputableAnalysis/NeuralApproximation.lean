@@ -3249,6 +3249,39 @@ theorem uniformPLApprox_at_knot_le_pred (K j : ℕ) (hj : j ≤ 2 ^ K - 1) :
   field_simp
   ring
 
+/-- **Variable-`K` dyadic knot identity (full range)** (session 384, iter 2).
+
+    `uniformPLApprox K (j/2^K) = (j/2^K)²` for **every** dyadic knot
+    `j ∈ {0, 1, …, 2^K}`. Unified ergonomic form combining
+    `uniformPLApprox_at_knot_le_pred` (interior + leftmost knots) and
+    `uniformPLApprox_at_one` (rightmost knot `j = 2^K`).
+
+    Case-splits internally: `j < 2^K` reduces to `_at_knot_le_pred`
+    via `j ≤ 2^K - 1`; `j = 2^K` reduces to `_at_one` after the cast
+    `((2^K : ℕ) : ℝ) / 2^K = 1`.
+
+    With this lemma, every dyadic knot of the variable-`K` Yarotsky PL
+    interpolant is pinned in one place. Foundation for the upcoming
+    PL-interpolant uniqueness argument that bridges
+    `uniformPLApprox K = yarotskyApprox K` on `[0, 1]`. -/
+theorem uniformPLApprox_at_knot (K j : ℕ) (hj : j ≤ 2 ^ K) :
+    Yarotsky.uniformPLApprox K ((j : ℝ) / 2 ^ K) = ((j : ℝ) / 2 ^ K) ^ 2 := by
+  rcases lt_or_eq_of_le hj with hj_lt | hj_eq
+  · -- j < 2^K, so j ≤ 2^K - 1
+    exact uniformPLApprox_at_knot_le_pred K j (by omega)
+  · -- j = 2^K (the rightmost knot)
+    subst hj_eq
+    have hpow_pos : (0 : ℝ) < (2 : ℝ) ^ K := by positivity
+    have hpow_ne : (2 : ℝ) ^ K ≠ 0 := ne_of_gt hpow_pos
+    have hcast : ((2 ^ K : ℕ) : ℝ) = (2 : ℝ) ^ K := by push_cast; rfl
+    rw [hcast, div_self hpow_ne, Yarotsky.uniformPLApprox]
+    -- After unfolding, K=2^K case: plReluSum (1/2^K) (terms) 1 = 1
+    -- Use existing _at_one (which states this directly via the same plReluSum).
+    have h_at_one : Yarotsky.uniformPLApprox K 1 = 1 := uniformPLApprox_at_one K
+    rw [Yarotsky.uniformPLApprox] at h_at_one
+    rw [h_at_one]
+    norm_num
+
 /-- **Variable-`K` first-knot identity** (session 379).
 
     `uniformPLApprox K (1/2^K) = (1/2^K)²` — the PL interpolant agrees
