@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">
+  <defs>
+    <linearGradient id="bg7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#1a2240"/>
+    </linearGradient>
+    <linearGradient id="leftG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#7be0ff" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="rightG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg7)"/>
+
+  <!-- Title -->
+  <text x="20" y="28" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="#e2e8f0" font-weight="600">
+    session 390 · yarotskyApprox 1 — two slopes, one parabola
+  </text>
+  <text x="880" y="28" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#94a3b8">
+    iter 7 · 2 proved · sorry-free
+  </text>
+
+  <!-- Visualize yarotskyApprox 1 on [0, 1] vs y² -->
+  <!-- yarotskyApprox 1 (y) = y/2 on [0, 1/2], (3y-1)/2 on [1/2, 1] -->
+  <!-- y² for reference -->
+  <!-- coordinate system: x from 80 to 800 (width 720), y from 220 to 60 (height 160) -->
+  <line x1="80" y1="220" x2="800" y2="220" stroke="#475569" stroke-width="1"/>
+  <line x1="80" y1="220" x2="80" y2="60" stroke="#475569" stroke-width="1"/>
+
+  <!-- y² parabola (smooth, dashed reference) -->
+  <path d="M 80 220 Q 260 218 440 180 Q 620 120 800 60"
+        stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-dasharray="3 3" opacity="0.7"/>
+
+  <!-- yarotskyApprox 1 (y) = y/2 on [0, 1/2]: from (0,0) to (1/2, 1/4) -->
+  <!-- y/2 at y=0 is 0; y/2 at y=1/2 is 1/4; map y=1/2 to x_px=440, y=1/4 to y_px=180 -->
+  <line x1="80" y1="220" x2="440" y2="180" stroke="url(#leftG)" stroke-width="3"/>
+
+  <!-- (3y-1)/2 on [1/2, 1]: at y=1/2, val=1/4; at y=1, val=1 -->
+  <line x1="440" y1="180" x2="800" y2="60" stroke="url(#rightG)" stroke-width="3"/>
+
+  <!-- Halfway divider -->
+  <line x1="440" y1="220" x2="440" y2="55" stroke="#fbbf24" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="440" y="50" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#fbbf24">y = 1/2</text>
+
+  <!-- Knots highlighted -->
+  <circle cx="80" cy="220" r="5" fill="#fef3c7"/>
+  <circle cx="440" cy="180" r="5" fill="#fef3c7"/>
+  <circle cx="800" cy="60" r="5" fill="#fef3c7"/>
+
+  <!-- Formula labels -->
+  <text x="260" y="160" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#22c55e" font-weight="600">
+    y / 2
+  </text>
+  <text x="260" y="175" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#22c55e">
+    on [0, 1/2]
+  </text>
+
+  <text x="620" y="100" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#a78bfa" font-weight="600">
+    (3y − 1) / 2
+  </text>
+  <text x="620" y="115" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#a78bfa">
+    on [1/2, 1]
+  </text>
+
+  <!-- y² label -->
+  <text x="650" y="200" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#94a3b8">y² (reference)</text>
+
+  <!-- Axis labels -->
+  <text x="80" y="238" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">0</text>
+  <text x="440" y="238" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">1/2</text>
+  <text x="800" y="238" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">1</text>
+  <text x="74" y="64" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">1</text>
+  <text x="74" y="222" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">0</text>
+
+  <!-- Bottom captions -->
+  <text x="80" y="265" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#7be0ff">
+    yarotskyApprox 1 = y − tooth(y)/4  ·  via tooth_on_left/right_dyadic_subinterval (s389)
+  </text>
+  <text x="80" y="277" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#64748b">
+    matches y² at knots {0, 1/2, 1}: 0, 1/4, 1   ✓   max error 1/4 = 4^(−1) at midpoint of each piece
+  </text>
+  <text x="80" y="290" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#64748b">
+    m=1 confirming case of yarotskyApprox m linearity on dyadic subintervals
+  </text>
+</svg>
