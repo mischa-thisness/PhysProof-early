@@ -2859,6 +2859,21 @@ lemma yarotskyTerms_drop_eq (K j : ℕ) :
         (fun n : ℕ => ((2 : ℝ) / 2 ^ K, ((n : ℝ) + 1) / 2 ^ K)) := by
   rw [yarotskyTerms_eq_range_map, List.map_drop]
 
+/-- **Take of `List.range m`** (session 384).
+
+    `(List.range m).take j = List.range (min j m)`. The Mathlib gap
+    noted in session 383's commit (the iter 7 cascade hit exactly this
+    missing identity). Proof: `List.ext_getElem` reduces to length
+    agreement (`length_take`/`length_range` give `min j m` on both
+    sides) plus pointwise agreement (`getElem_take` + `getElem_range`
+    twice). -/
+lemma list_range_take_eq (m j : ℕ) :
+    (List.range m).take j = List.range (min j m) := by
+  apply List.ext_getElem
+  · simp [List.length_take, List.length_range]
+  · intros i h1 h2
+    simp [List.getElem_take, List.getElem_range]
+
 /-- **Take-prefix threshold bound for `yarotskyTerms`** (session 384).
 
     Every threshold `p.2` in the first `j` entries of `yarotskyTerms K`
@@ -2963,6 +2978,41 @@ lemma yarotskyTerms_active_sum_split (K j : ℕ) :
       yarotskyTerms_drop_thresholds_gt K j p hp_mem
     rw [if_neg (not_le.mpr h_gt)]
   rw [take_eq, drop_eq, add_zero]
+
+/-- **Take-prefix sum-to-Finset bridge for `yarotskyTerms` at variable `y`**
+    (session 384).
+
+    `(((yarotskyTerms K).take j).map (fun p => p.1·(y - p.2))).sum
+      = ∑ i ∈ Finset.range (min j (2^K - 1)), (2/2^K) · (y − (i + 1)/2^K)`.
+
+    Take-prefix companion to `yarotskyTerms_at_y_sum_finset` (s380). The
+    Finset upper bound is `min j (2^K - 1)`: when `j ≤ 2^K - 1` the
+    minimum is `j` (true interior knot); when `j = 2^K` the minimum is
+    `2^K - 1` (matches the full-list `_at_y_sum_finset` and `_at_one`).
+
+    Proof. Apply `yarotskyTerms_take_eq` to expose the take of
+    `List.range (2^K - 1)`, then `list_range_take_eq` collapses to
+    `List.range (min j (2^K - 1))`. The same induction template as
+    `yarotskyTerms_at_y_sum_finset` closes the bridge.
+
+    Combined with `yarotskyTerms_active_sum_split`, this is the final
+    structural rung before the variable-`K` interior knot identity:
+    `Σ p ∈ yarotskyTerms K, if-then-else` collapses to
+    `Σ i ∈ Finset.range (min j (2^K-1)), (2/2^K)·(j/2^K - (i+1)/2^K)`,
+    which is the form `aux_sum_y_minus_succ_div` (s380) closes. -/
+lemma yarotskyTerms_take_at_y_sum_finset (K j : ℕ) (y : ℝ) :
+    (((yarotskyTerms K).take j).map (fun p : ℝ × ℝ => p.1 * (y - p.2))).sum
+    = ∑ i ∈ Finset.range (min j (2 ^ K - 1)),
+        (2 / (2 : ℝ) ^ K) * (y - ((i : ℝ) + 1) / 2 ^ K) := by
+  rw [yarotskyTerms_take_eq, list_range_take_eq, List.map_map]
+  generalize (min j (2 ^ K - 1) : ℕ) = n
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [List.range_succ, List.map_append, List.sum_append, List.map_cons,
+        List.map_nil, List.sum_cons, List.sum_nil, add_zero,
+        Finset.sum_range_succ, ih]
+    simp [Function.comp_apply]
 
 /-- **Threshold bounds for `yarotskyTerms`** (session 371).
 
