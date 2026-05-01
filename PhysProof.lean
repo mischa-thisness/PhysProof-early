@@ -65,6 +65,7 @@ import PhysProof.Validation.CosmologyGravity.BlackHoleShadowTest
 import PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest
 import PhysProof.Validation.QuantumInfo.HBTCoherenceTest
 import PhysProof.Validation.PageWoottersTimeEmergenceTest
+import PhysProof.Validation.UltimateLaptopTest
 import PhysProof.Validation.CrossValidation
 import PhysProof.Foundations.InformationThermodynamics.ThermoTriangle
 import PhysProof.Foundations.InformationThermodynamics.UltimateLaptop
