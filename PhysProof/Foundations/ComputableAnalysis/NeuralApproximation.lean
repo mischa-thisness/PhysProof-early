@@ -3365,6 +3365,49 @@ lemma yarotskyTerms_at_y_sum_finset (K : ℕ) (y : ℝ) :
         Finset.sum_range_succ, ih]
     simp [Function.comp_apply]
 
+/-- **Explicit affine form for `uniformPLApprox K` on each dyadic
+    subinterval** (session 388, iter 5).
+
+    For `j ≤ 2^K - 1` and `y ∈ [j/2^K, (j+1)/2^K]`,
+
+      `uniformPLApprox K y = ((2j + 1) / 2^K) · y − j(j + 1) / 4^K`.
+
+    The slope is `(2j + 1)/2^K` and the intercept is `−j(j + 1)/4^K`.
+    Direct corollary of `uniformPLApprox_eq_active_sum_on_subinterval`
+    (s387) + `yarotskyTerms_take_at_y_sum_finset` (s384) +
+    `aux_sum_y_minus_succ_div` (s380) + `field_simp` + `ring`.
+
+    Sanity: at the left endpoint `y = j/2^K`,
+    `((2j+1)/2^K)·(j/2^K) − j(j+1)/4^K = (2j² + j)/4^K − (j² + j)/4^K
+      = j²/4^K = (j/2^K)²`, matching `uniformPLApprox_at_knot K j`.
+
+    Slopes between adjacent subintervals: at depth-`K` subinterval
+    `[j/2^K, (j+1)/2^K]`, slope is `(2j+1)/2^K`. Between subintervals
+    `j` and `j+1`, the slope jumps by `2/2^K` — exactly the jump
+    each ReLU term contributes when activated. Confirms the
+    plReluSum encoding's slope-additivity at each breakpoint. -/
+lemma uniformPLApprox_affine_on_subinterval
+    (K j : ℕ) (hj : j ≤ 2 ^ K - 1) (y : ℝ)
+    (h_left : (j : ℝ) / 2 ^ K ≤ y)
+    (h_right : y ≤ ((j : ℝ) + 1) / 2 ^ K) :
+    Yarotsky.uniformPLApprox K y
+    = ((2 * (j : ℝ) + 1) / 2 ^ K) * y - (j : ℝ) * ((j : ℝ) + 1) / 4 ^ K := by
+  rw [uniformPLApprox_eq_active_sum_on_subinterval K j hj y h_left h_right]
+  rw [yarotskyTerms_take_at_y_sum_finset K j y]
+  rw [min_eq_left hj]
+  have hpow_pos : (0 : ℝ) < (2 : ℝ) ^ K := by positivity
+  have hpow_ne : (2 : ℝ) ^ K ≠ 0 := ne_of_gt hpow_pos
+  rw [← Finset.mul_sum]
+  rw [aux_sum_y_minus_succ_div _ _ _ hpow_ne]
+  -- Goal: (1/2^K)*y + (2/2^K)*(j*y - j*(j+1)/(2*2^K))
+  --     = ((2j+1)/2^K)*y - j*(j+1)/4^K
+  -- Convert 4^K = 2^K * 2^K for field_simp.
+  have h4 : (4 : ℝ) ^ K = (2 : ℝ) ^ K * (2 : ℝ) ^ K := by
+    rw [show (4 : ℝ) = 2 * 2 from by norm_num, mul_pow]
+  rw [h4]
+  field_simp
+  ring
+
 /-- **`uniformPLApprox K 1 = 1`** — the right-knot identity (session 377).
 
     The Yarotsky depth-`K` PL interpolant equals 1 at `y = 1` for every
