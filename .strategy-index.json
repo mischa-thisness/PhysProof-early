@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T18:56:30.548896",
+  "generated": "2026-04-30T19:04:10.573283",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16603,6 +16603,16 @@
       "type": "strategy",
       "context": "yarotskyTerms_eq_range_map",
       "description": "iter 6: prove the clean structural form yarotskyTerms K = (List.range (2^K-1)).map f. Decouples list-shape reasoning from do-block desugaring. Sets up future take/drop lemmas for the active-set bridge toward interior _at_knot K j."
+    },
+    {
+      "type": "strategy",
+      "context": "session_383",
+      "description": "session 383: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "yarotskyTerms_active_sum_split",
+      "description": "iter 7 continuation: with take_eq and drop_eq in hand, prove the conditional list-sum splits cleanly into take-active + drop-inactive. The drop-inactive part vanishes (every threshold > y). The take-active part has unconditional form. ~50 LOC."
     }
   ],
   "effectiveness": [
@@ -20613,7 +20623,7 @@
     "journal_insights": 2019,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 17,
+    "activity_events": 19,
     "effectiveness_scored": 266
   },
   "by_module": {

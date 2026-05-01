@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-30T18:56:50-06:00 -->
+<!-- Last updated: 2026-04-30T19:04:30-06:00 -->
 
 ## Current Project State
 
@@ -691,20 +691,20 @@ Build completed successfully.
 - `annihilationComponent_adjoint` — session 237
 
 ### Sessions Completed
-       382 sessions
+       383 sessions
 
 ### Next Priority
-Continuing the loop, options for iter 7:
+For a future focused session:
 
-1. **Use today's lemma to prove `yarotskyTerms_take_eq` or
-   `yarotskyTerms_drop_eq`** — the next piece of the active-set bridge
-   stack. ~15-25 LOC.
+1. **`yarotskyTerms_take_thresholds_le`** — search Mathlib for the
+   right `List.range`-`take` lemma (or prove the auxiliary inline).
+   ~20 LOC.
 
-2. **Try interior `uniformPLApprox_at_knot K j` directly** — using
-   today's structural form + plReluSum_split_active. ~80-150 LOC,
-   risky.
+2. **`yarotskyTerms_drop_thresholds_gt`** — companion: every
+   threshold in the drop suffix is > `j/2^K`. ~20 LOC.
 
-3. **Pivot to PL interpolant uniqueness** — independent lemma that
-   doesn't need `_at_knot`. ~40 LOC.
+3. **`yarotskyTerms_active_sum_split`** — the conditional list-sum
+   bridges to take.sum + 0 (drop has no active terms). ~30 LOC.
 
-4. **Continue K-axis** to K=4 closed form + cases. ~30 L
+4. **Variable-K interior `_at_knot K j`** — applies the
+   active_sum_sp
