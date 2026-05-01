@@ -1,0 +1,72 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg379" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0a0e14"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="parab379" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ef476f" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg379)"/>
+
+  <!-- Title -->
+  <text x="20" y="28" font-family="ui-monospace, monospace" font-size="13" fill="#06d6a0" font-weight="bold">session 379 · uniformPLApprox K (1/2ᴷ) = (1/2ᴷ)²</text>
+  <text x="20" y="46" font-family="ui-monospace, monospace" font-size="10" fill="#8b949e">variable-K first-knot identity · y=1/2ᴷ at-or-below every threshold · plReluSum collapses</text>
+
+  <!-- Left: Schematic — three knots at variable K -->
+  <!-- The number line [0, 1] with j-knots marked; j=0 (yellow), j=1 (green), j=2^K (yellow) -->
+
+  <text x="20" y="80" font-family="ui-monospace, monospace" font-size="11" fill="#c9d1d9" font-weight="bold">three j-values pinned at variable K:</text>
+
+  <!-- Number line for K=2 case (4 subintervals) as schematic -->
+  <line x1="50" y1="120" x2="450" y2="120" stroke="#30363d" stroke-width="1.5"/>
+  <!-- Knot ticks at j=0, 1, 2, 3, 4 (positions 50, 150, 250, 350, 450) -->
+  <line x1="50" y1="115" x2="50" y2="125" stroke="#888" stroke-width="1"/>
+  <line x1="150" y1="115" x2="150" y2="125" stroke="#888" stroke-width="1"/>
+  <line x1="250" y1="115" x2="250" y2="125" stroke="#444" stroke-width="1"/>
+  <line x1="350" y1="115" x2="350" y2="125" stroke="#444" stroke-width="1"/>
+  <line x1="450" y1="115" x2="450" y2="125" stroke="#888" stroke-width="1"/>
+
+  <!-- Highlight pinned knots -->
+  <circle cx="50" cy="120" r="6" fill="#ffd166" stroke="#0a0e14" stroke-width="1.5"/>
+  <circle cx="150" cy="120" r="6" fill="#06d6a0" stroke="#0a0e14" stroke-width="1.5"/>
+  <circle cx="450" cy="120" r="6" fill="#ffd166" stroke="#0a0e14" stroke-width="1.5"/>
+
+  <!-- Unpinned interior knots -->
+  <circle cx="250" cy="120" r="4" fill="none" stroke="#444" stroke-width="1.5"/>
+  <circle cx="350" cy="120" r="4" fill="none" stroke="#444" stroke-width="1.5"/>
+
+  <!-- Labels -->
+  <text x="38" y="142" font-family="ui-monospace, monospace" font-size="10" fill="#ffd166">0</text>
+  <text x="130" y="142" font-family="ui-monospace, monospace" font-size="10" fill="#06d6a0">1/2ᴷ</text>
+  <text x="234" y="142" font-family="ui-monospace, monospace" font-size="10" fill="#444">2/2ᴷ</text>
+  <text x="334" y="142" font-family="ui-monospace, monospace" font-size="10" fill="#444">3/2ᴷ</text>
+  <text x="442" y="142" font-family="ui-monospace, monospace" font-size="10" fill="#ffd166">1</text>
+
+  <text x="20" y="170" font-family="ui-monospace, monospace" font-size="9" fill="#888">y = j/2ᴷ for j = 0, 1, 2ᴷ pinned via variable-K lemmas</text>
+  <text x="20" y="183" font-family="ui-monospace, monospace" font-size="9" fill="#444">y = j/2ᴷ for j ∈ (1, 2ᴷ) — open (interior, awaits _at_knot K j)</text>
+
+  <!-- Middle: the proof skeleton -->
+  <text x="20" y="200" font-family="ui-monospace, monospace" font-size="10" fill="#c9d1d9">proof skeleton:</text>
+  <text x="20" y="216" font-family="ui-monospace, monospace" font-size="10" fill="#8b949e">  uniformPLApprox K (1/2ᴷ)</text>
+  <text x="20" y="248" font-family="ui-monospace, monospace" font-size="10" fill="#8b949e">  = plReluSum (1/2ᴷ) (yarotskyTerms K) (1/2ᴷ)     [eq_plReluSum]</text>
+  <text x="20" y="262" font-family="ui-monospace, monospace" font-size="10" fill="#8b949e">  = (1/2ᴷ) · (1/2ᴷ)                              [_below_thresholds]</text>
+  <text x="20" y="275" font-family="ui-monospace, monospace" font-size="10" fill="#06d6a0">  = (1/2ᴷ)²                                      [ring]   ✓</text>
+
+  <!-- Right: the lemma plus context -->
+  <text x="500" y="80" font-family="ui-monospace, monospace" font-size="11" fill="#c9d1d9" font-weight="bold">@[simp] uniformPLApprox_at_first_knot</text>
+  <text x="500" y="100" font-family="ui-monospace, monospace" font-size="10" fill="#06d6a0">  uniformPLApprox K (1/2ᴷ) = (1/2ᴷ)²</text>
+
+  <text x="500" y="130" font-family="ui-monospace, monospace" font-size="10" fill="#c9d1d9" font-weight="bold">key inequality:</text>
+  <text x="500" y="148" font-family="ui-monospace, monospace" font-size="10" fill="#8b949e">  1/2ᴷ ≤ (n+1)/2ᴷ for n ≥ 0</text>
+  <text x="500" y="162" font-family="ui-monospace, monospace" font-size="10" fill="#8b949e">  → plReluSum_below_thresholds applies</text>
+
+  <text x="500" y="195" font-family="ui-monospace, monospace" font-size="10" fill="#c9d1d9" font-weight="bold">remaining structural piece:</text>
+  <text x="500" y="210" font-family="ui-monospace, monospace" font-size="10" fill="#8b949e">  uniformPLApprox_at_knot K j</text>
+  <text x="500" y="240" font-family="ui-monospace, monospace" font-size="9" fill="#666">  for j ∈ (1, 2ᴷ) via filter→Finset bridge</text>
+
+  <text x="500" y="270" font-family="ui-monospace, monospace" font-size="9" fill="#666" font-style="italic">3-iter arc s377-379: 1+4+1 = 6 lemmas, 100 LOC</text>
+</svg>
