@@ -3794,6 +3794,88 @@ theorem uniformPLApprox_eq_yarotskyApprox_at_knot
       = Yarotsky.yarotskyApprox K ((j : ℝ) / 2 ^ K) := by
   rw [uniformPLApprox_at_knot K j hj, ← Yarotsky.yarotskyApprox_at_knot K j hj]
 
+/-- **Subinterval equality `uniformPLApprox K = yarotskyApprox K`** (session 392).
+
+    On every dyadic subinterval `[j/2^K, (j+1)/2^K]` for
+    `j ∈ {0, …, 2^K − 1}`, the two depth-`K` Yarotsky PL approximants
+    agree pointwise:
+
+      `uniformPLApprox K y = yarotskyApprox K y`.
+
+    **Proof.** Both functions are affine on this subinterval with the
+    **same** closed form `((2j+1)/2^K) · y − j(j+1)/4^K`:
+    `uniformPLApprox_affine_on_subinterval` (line 3508, session 384) and
+    `yarotskyApprox_affine_on_subinterval` (today's lemma).
+
+    Subsumes `uniformPLApprox_eq_yarotskyApprox_at_knot` (s386) at the
+    interior knots, and extends agreement from the discrete knot lattice
+    to the full subinterval. Foundation for the
+    `uniformPLApprox K = yarotskyApprox K` equality on all of `[0, 1]`. -/
+theorem uniformPLApprox_eq_yarotskyApprox_on_subinterval
+    (K j : ℕ) (hj : j ≤ 2 ^ K - 1) (y : ℝ)
+    (h_left : (j : ℝ) / 2 ^ K ≤ y)
+    (h_right : y ≤ ((j : ℝ) + 1) / 2 ^ K) :
+    Yarotsky.uniformPLApprox K y = Yarotsky.yarotskyApprox K y := by
+  rw [uniformPLApprox_affine_on_subinterval K j hj y h_left h_right,
+      Yarotsky.yarotskyApprox_affine_on_subinterval K j hj y h_left h_right]
+
+/-- **Unit-interval equality `uniformPLApprox K = yarotskyApprox K`** (session 392).
+
+    The depth-`K` plReluSum-based PL interpolant `uniformPLApprox K`
+    coincides with the recursive Yarotsky approximant `yarotskyApprox K`
+    on the entire unit interval `[0, 1]`.
+
+    **Proof.** For `y ∈ [0, 1]`, locate the dyadic subinterval index
+    `j ∈ {0, …, 2^K − 1}` such that `y ∈ [j/2^K, (j+1)/2^K]` (using
+    `Nat.floor (y * 2^K)` clamped to `2^K − 1`), then apply
+    `uniformPLApprox_eq_yarotskyApprox_on_subinterval`.
+
+    **Significance.** This is the **load-bearing bridge** between the
+    explicit 2-layer ReLU encoding (`uniformPLApprox K`, used by
+    `uniformPLApprox_scaled_pos_neg`) and the recursive Yarotsky
+    approximant (`yarotskyApprox K`, used by
+    `yarotskyApprox_error_bound_scaled`). The headline
+    `relu_squaring_of_yarotsky` retires by composition once both
+    sides of this equation can be invoked. -/
+theorem uniformPLApprox_eq_yarotskyApprox_on_unit_interval
+    (K : ℕ) (y : ℝ) (h0 : 0 ≤ y) (h1 : y ≤ 1) :
+    Yarotsky.uniformPLApprox K y = Yarotsky.yarotskyApprox K y := by
+  -- Locate the subinterval index j for y.
+  have h_pow_pos : (0 : ℝ) < 2 ^ K := by positivity
+  have h_pow_ne : (2 : ℝ) ^ K ≠ 0 := ne_of_gt h_pow_pos
+  -- Use Nat.floor to find j such that j ≤ y · 2^K < j + 1.
+  by_cases h1_strict : y < 1
+  · -- y ∈ [0, 1). Find j = ⌊y · 2^K⌋, which is in [0, 2^K - 1].
+    have h_y2K_nn : (0 : ℝ) ≤ y * 2 ^ K := mul_nonneg h0 (le_of_lt h_pow_pos)
+    have h_y2K_lt : y * 2 ^ K < 2 ^ K := by
+      calc y * 2 ^ K < 1 * 2 ^ K :=
+              (mul_lt_mul_iff_of_pos_right h_pow_pos).mpr h1_strict
+        _ = 2 ^ K := one_mul _
+    have h_floor_lt : ⌊y * 2 ^ K⌋₊ < 2 ^ K := by
+      rw [Nat.floor_lt h_y2K_nn]
+      exact_mod_cast h_y2K_lt
+    have hj_le : ⌊y * 2 ^ K⌋₊ ≤ 2 ^ K - 1 := by omega
+    have h_floor_le : ((⌊y * 2 ^ K⌋₊ : ℕ) : ℝ) ≤ y * 2 ^ K := Nat.floor_le h_y2K_nn
+    have h_lt_floor_succ : y * 2 ^ K < ((⌊y * 2 ^ K⌋₊ : ℕ) : ℝ) + 1 :=
+      Nat.lt_floor_add_one (y * 2 ^ K)
+    have h_left : ((⌊y * 2 ^ K⌋₊ : ℕ) : ℝ) / 2 ^ K ≤ y := by
+      rw [div_le_iff₀ h_pow_pos]
+      exact h_floor_le
+    have h_right : y ≤ (((⌊y * 2 ^ K⌋₊ : ℕ) : ℝ) + 1) / 2 ^ K := by
+      rw [le_div_iff₀ h_pow_pos]
+      exact le_of_lt h_lt_floor_succ
+    exact uniformPLApprox_eq_yarotskyApprox_on_subinterval K
+      ⌊y * 2 ^ K⌋₊ hj_le y h_left h_right
+  · -- y = 1. Use the rightmost knot (j = 2^K).
+    push_neg at h1_strict
+    have hy_eq : y = 1 := le_antisymm h1 h1_strict
+    rw [hy_eq]
+    have h_one_eq : (1 : ℝ) = ((2 ^ K : ℕ) : ℝ) / 2 ^ K := by
+      rw [show ((2 ^ K : ℕ) : ℝ) = (2 : ℝ) ^ K from by push_cast; rfl,
+          div_self h_pow_ne]
+    rw [h_one_eq]
+    exact uniformPLApprox_eq_yarotskyApprox_at_knot K (2 ^ K) (le_refl _)
+
 /-- **Variable-`K` first-knot identity** (session 379).
 
     `uniformPLApprox K (1/2^K) = (1/2^K)²` — the PL interpolant agrees
