@@ -3071,6 +3071,108 @@ lemma yarotskyTerms_active_sum_split (K j : ℕ) :
     rw [if_neg (not_le.mpr h_gt)]
   rw [take_eq, drop_eq, add_zero]
 
+/-- **Drop-suffix tight-bound lower threshold** (session 386, iter 4).
+
+    Strengthens `yarotskyTerms_drop_thresholds_gt` from `> j/2^K` to
+    `≥ (j+1)/2^K`: every threshold in the drop suffix is at least the
+    next dyadic knot. This is the precise bound needed for the closed
+    subinterval `[j/2^K, (j+1)/2^K]`: at the right endpoint, the
+    minimal drop threshold equals `y`, so `relu(y - p.2) = 0` still
+    holds at the boundary.
+
+    Same proof template as `_drop_thresholds_gt` but with `n + 1 ≥ j + 1`
+    (from `n ≥ j` via `mem_drop_iff_getElem`). -/
+lemma yarotskyTerms_drop_thresholds_ge (K j : ℕ) :
+    ∀ p ∈ (yarotskyTerms K).drop j, ((j : ℝ) + 1) / 2 ^ K ≤ p.2 := by
+  intros p hp
+  rw [yarotskyTerms_drop_eq] at hp
+  rcases List.mem_map.mp hp with ⟨n, hn_mem, rfl⟩
+  have hpow : (0 : ℝ) < 2 ^ K := by positivity
+  have hj_le_n : j ≤ n := by
+    rcases List.mem_drop_iff_getElem.mp hn_mem with ⟨i, hi, hi_eq⟩
+    rw [List.length_range] at hi
+    rw [List.getElem_range] at hi_eq
+    omega
+  have hcast : ((j : ℝ) + 1) ≤ ((n : ℝ) + 1) := by
+    have : j + 1 ≤ n + 1 := by omega
+    exact_mod_cast this
+  exact div_le_div_of_nonneg_right hcast hpow.le
+
+/-- **Subinterval-linear active-sum form for `uniformPLApprox K`**
+    (session 386, iter 4).
+
+    On the closed dyadic subinterval `[j/2^K, (j+1)/2^K]` (with
+    `j ≤ 2^K - 1`), the depth-`K` PL interpolant equals an explicit
+    affine-in-`y` form parameterized by `j`:
+
+      `uniformPLApprox K y = (1/2^K) · y +
+          Σ p ∈ (yarotskyTerms K).take j, p.1 · (y - p.2)`.
+
+    The right-hand side is linear in `y` (the `(yarotskyTerms K).take j`
+    is a `y`-independent list, so each summand is `p.1 · (y - p.2)` —
+    affine in `y`). This is the **uniformPL side of PL uniqueness**:
+    `uniformPLApprox K` is provably linear on each dyadic subinterval.
+
+    **Proof.** Reshape via `uniformPLApprox_eq_plReluSum` + `plReluSum`
+    unfold. Split the sum via `List.take_append_drop`:
+    - **Take side**: every `p ∈ take j` satisfies `p.2 ≤ j/2^K ≤ y`
+      (using `_take_thresholds_le` + `h_left`), so
+      `relu(y - p.2) = y - p.2`. Drop the relu.
+    - **Drop side**: every `p ∈ drop j` satisfies `p.2 ≥ (j+1)/2^K ≥ y`
+      (using the new `_drop_thresholds_ge` + `h_right`), so
+      `relu(y - p.2) = 0`. Sum collapses to `0`.
+
+    With this lemma + an analogous result for `yarotskyApprox` (currently
+    open — needs `toothIter` linearity on subintervals), PL-interpolant
+    uniqueness gives `uniformPLApprox K = yarotskyApprox K` on `[0, 1]`. -/
+lemma uniformPLApprox_eq_active_sum_on_subinterval
+    (K j : ℕ) (hj : j ≤ 2 ^ K - 1) (y : ℝ)
+    (h_left : (j : ℝ) / 2 ^ K ≤ y)
+    (h_right : y ≤ ((j : ℝ) + 1) / 2 ^ K) :
+    Yarotsky.uniformPLApprox K y
+    = (1 / (2 : ℝ) ^ K) * y +
+        (((yarotskyTerms K).take j).map
+          (fun p : ℝ × ℝ => p.1 * (y - p.2))).sum := by
+  -- uniformPLApprox K y = plReluSum (1/2^K) (yarotskyTerms K) y by defeq
+  show Yarotsky.plReluSum (1 / (2 : ℝ) ^ K) (yarotskyTerms K) y
+      = (1 / (2 : ℝ) ^ K) * y +
+        (((yarotskyTerms K).take j).map
+          (fun p : ℝ × ℝ => p.1 * (y - p.2))).sum
+  rw [Yarotsky.plReluSum]
+  -- Goal: (1/2^K) * y + (yarotskyTerms K).map (fun p => p.1 * relu(y - p.2)).sum
+  --     = (1/2^K) * y + ((take j).map (fun p => p.1 * (y - p.2))).sum
+  congr 1
+  conv_lhs => rw [← List.take_append_drop j (yarotskyTerms K)]
+  rw [List.map_append, List.sum_append]
+  -- Take side: relu(y - p.2) = y - p.2 since p.2 ≤ j/2^K ≤ y.
+  have take_eq : (((yarotskyTerms K).take j).map
+        (fun p : ℝ × ℝ => p.1 * relu (y - p.2))).sum
+      = (((yarotskyTerms K).take j).map
+          (fun p : ℝ × ℝ => p.1 * (y - p.2))).sum := by
+    apply congrArg List.sum
+    apply List.map_congr_left
+    intros p hp
+    have h1 : p.2 ≤ y :=
+      le_trans (yarotskyTerms_take_thresholds_le K j p hp) h_left
+    have h_relu : relu (y - p.2) = y - p.2 := by
+      unfold relu
+      exact max_eq_right (by linarith)
+    rw [h_relu]
+  -- Drop side: relu(y - p.2) = 0 since p.2 ≥ (j+1)/2^K ≥ y.
+  have drop_zero : (((yarotskyTerms K).drop j).map
+        (fun p : ℝ × ℝ => p.1 * relu (y - p.2))).sum = 0 := by
+    apply List.sum_eq_zero
+    intros x hx
+    rcases List.mem_map.mp hx with ⟨p, hp_mem, rfl⟩
+    have h_p2_ge : ((j : ℝ) + 1) / 2 ^ K ≤ p.2 :=
+      yarotskyTerms_drop_thresholds_ge K j p hp_mem
+    have h_y_le_p2 : y ≤ p.2 := le_trans h_right h_p2_ge
+    have h_relu : relu (y - p.2) = 0 := by
+      unfold relu
+      exact max_eq_left (by linarith)
+    rw [h_relu, mul_zero]
+  rw [take_eq, drop_zero, add_zero]
+
 /-- **Take-prefix sum-to-Finset bridge for `yarotskyTerms` at variable `y`**
     (session 384).
 
