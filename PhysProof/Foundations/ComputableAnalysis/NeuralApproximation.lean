@@ -1774,6 +1774,57 @@ theorem yarotskyApprox_at_knot :
       field_simp
       ring
 
+/-- **`yarotskyApprox 1 y = y/2` on left-half dyadic subintervals**
+    (session 390, iter 7).
+
+    For `K ≥ 1` and `j + 1 ≤ 2^(K-1)` (subinterval entirely in
+    `[0, 1/2]`), `yarotskyApprox 1 y = y/2` on `[j/2^K, (j+1)/2^K]`.
+
+    Direct corollary of `yarotskyApprox_succ_recursion` (s346) +
+    `tooth_on_left_dyadic_subinterval` (s389) + algebra:
+    `yarotskyApprox 1 y = y - tooth(y)/4 = y - 2y/4 = y/2`.
+
+    First confirming instance of `yarotskyApprox m` linearity on each
+    dyadic subinterval at the matching depth. -/
+lemma yarotskyApprox_one_on_left_dyadic_subinterval (K j : ℕ) (hK : 1 ≤ K)
+    (hj : j + 1 ≤ 2 ^ (K - 1))
+    (y : ℝ) (h_left : (j : ℝ) / 2 ^ K ≤ y)
+    (h_right : y ≤ ((j : ℝ) + 1) / 2 ^ K) :
+    yarotskyApprox 1 y = y / 2 := by
+  rw [yarotskyApprox_succ 0 y, yarotskyApprox_zero]
+  -- Goal: y - toothIter 1 y / 4^(0+1) = y / 2
+  show y - toothIter 1 y / 4 ^ (0 + 1) = y / 2
+  have h_t1 : toothIter 1 y = tooth y := by simp [toothIter]
+  rw [h_t1]
+  rw [tooth_on_left_dyadic_subinterval K j hK hj y h_left h_right]
+  -- Goal: y - 2*y / 4^(0+1) = y / 2
+  norm_num
+  ring
+
+/-- **`yarotskyApprox 1 y = (3y - 1)/2` on right-half dyadic subintervals**
+    (session 390, iter 7).
+
+    For `K ≥ 1` and `2^(K-1) ≤ j ≤ 2^K - 1` (subinterval entirely in
+    `[1/2, 1]`), `yarotskyApprox 1 y = (3y - 1)/2` on
+    `[j/2^K, (j+1)/2^K]`.
+
+    Companion to `yarotskyApprox_one_on_left_dyadic_subinterval`.
+    Algebra: `yarotskyApprox 1 y = y - tooth(y)/4 = y - (2 - 2y)/4
+      = y - 1/2 + y/2 = (3y - 1)/2`. -/
+lemma yarotskyApprox_one_on_right_dyadic_subinterval (K j : ℕ) (hK : 1 ≤ K)
+    (hj_lo : 2 ^ (K - 1) ≤ j) (hj_hi : j ≤ 2 ^ K - 1)
+    (y : ℝ) (h_left : (j : ℝ) / 2 ^ K ≤ y)
+    (h_right : y ≤ ((j : ℝ) + 1) / 2 ^ K) :
+    yarotskyApprox 1 y = (3 * y - 1) / 2 := by
+  rw [yarotskyApprox_succ 0 y, yarotskyApprox_zero]
+  show y - toothIter 1 y / 4 ^ (0 + 1) = (3 * y - 1) / 2
+  have h_t1 : toothIter 1 y = tooth y := by simp [toothIter]
+  rw [h_t1]
+  rw [tooth_on_right_dyadic_subinterval K j hK hj_lo hj_hi y h_left h_right]
+  -- Goal: y - (2 - 2y) / 4^(0+1) = (3y - 1) / 2
+  norm_num
+  ring
+
 /-! ### Scaling: `[0, 1] → [-M, M]` (Stream C iter 4, session 346) -/
 
 /-- The **scaling identity** behind Yarotsky on `[-M, M]`: for `M > 0`,
