@@ -2795,6 +2795,68 @@ lemma uniformPLApprox_eq_plReluSum (K : ℕ) (y : ℝ) :
     = Yarotsky.plReluSum (1 / 2 ^ K) (yarotskyTerms K) y := by
   rfl
 
+/-- **Auxiliary arithmetic-series identity** (session 377).
+
+    For any `n : ℕ` and any nonzero `D : ℝ`,
+
+      `∑ j ∈ Finset.range n, (1 - (↑j + 1) / D) = ↑n - ↑n * (↑n + 1) / (2 * D)`.
+
+    The Σⱼ ∈ range n of (j+1) = n(n+1)/2 identity over ℝ, with the cast
+    distributed and divided by `D`. Closed by induction on `n`; the
+    inductive step uses `field_simp` (with `D ≠ 0`) plus `ring` to
+    normalize the AddGroupExpr. Auxiliary for `uniformPLApprox_at_one`. -/
+private lemma aux_sum_one_minus_succ_div (n : ℕ) (D : ℝ) (hD : D ≠ 0) :
+    ∑ j ∈ Finset.range n, (1 - ((j : ℝ) + 1) / D)
+    = (n : ℝ) - (n : ℝ) * ((n : ℝ) + 1) / (2 * D) := by
+  induction n with
+  | zero => simp
+  | succ m ih =>
+    rw [Finset.sum_range_succ, ih]
+    push_cast
+    field_simp
+    ring
+
+/-- **`uniformPLApprox K 1 = 1`** — the right-knot identity (session 377).
+
+    The Yarotsky depth-`K` PL interpolant equals 1 at `y = 1` for every
+    `K : ℕ`. Generalizes the K=0/1/2 specific cases (session 374) to
+    arbitrary K via the s366–s373 toolkit:
+
+    1. `uniformPLApprox_eq_plReluSum` reshapes to `plReluSum`.
+    2. `plReluSum_above_thresholds` (with `yarotskyTerms_thresholds_in_unit`)
+       collapses every relu since each threshold ≤ 1.
+    3. `yarotskyTerms_at_one_sum_finset` bridges `List.sum` → `Finset.sum`.
+    4. `aux_sum_one_minus_succ_div` evaluates the arithmetic series
+       `∑ j ∈ range (2^K - 1), (1 - (j+1)/2^K) = (2^K - 1) - (2^K-1)·2^K / (2·2^K)`.
+    5. `field_simp` + `ring` close the `1/2^K + (2^K-1)/2^K = 1` step.
+
+    Closes the s366–s375 ten-iteration arc (heartbeat 142). Companion to
+    `uniformPLApprox_at_zero` (s366). Foundation for the upcoming
+    `uniformPLApprox_at_knot K j` general dyadic identity. -/
+@[simp] lemma uniformPLApprox_at_one (K : ℕ) :
+    Yarotsky.uniformPLApprox K 1 = 1 := by
+  rw [uniformPLApprox_eq_plReluSum]
+  rw [Yarotsky.plReluSum_above_thresholds _ _ _
+      (fun p hp => (yarotskyTerms_thresholds_in_unit K p hp).2)]
+  rw [yarotskyTerms_at_one_sum_finset]
+  -- Goal: 1/2^K * 1 + ∑ j ∈ Finset.range (2^K - 1), (2/2^K) * (1 - (j+1)/2^K) = 1
+  have hpow_pos : (0 : ℝ) < (2 : ℝ) ^ K := by positivity
+  have hpow_ne : (2 : ℝ) ^ K ≠ 0 := ne_of_gt hpow_pos
+  have hpow_one_le : (1 : ℕ) ≤ 2 ^ K := Nat.one_le_two_pow
+  -- Cast bridge: ((2^K - 1 : ℕ) : ℝ) = 2^K - 1 (as reals).
+  have hcast : ((2 ^ K - 1 : ℕ) : ℝ) = (2 : ℝ) ^ K - 1 := by
+    rw [Nat.cast_sub hpow_one_le]
+    push_cast
+    ring
+  -- Step 1: Pull (2/2^K) out of the sum.
+  rw [← Finset.mul_sum]
+  -- Step 2: Apply the auxiliary arithmetic-series identity.
+  rw [aux_sum_one_minus_succ_div _ _ hpow_ne]
+  -- Step 3: Bridge the cast and close by field_simp + ring.
+  rw [hcast]
+  field_simp
+  ring
+
 /-- **Variable-`K` scaled pos-neg form for `uniformPLApprox`** (session 358).
 
     Generalizes the `K = 1` / `K = 2` sanity bridges
