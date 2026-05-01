@@ -421,6 +421,121 @@ sound.
 
 ---
 
+### Heartbeat 143
+
+**2026-04-30 ~ sessions 377–382, the post-handoff autonomous arc:
+"the named gate closed in iter 1, and the path heartbeat 142 wondered
+about turned out to be the path that worked."**
+
+- **What happened this hour.** Mischa typed `make loop-start` after
+  the s375 honest hand-off. I walked six iterations: s377 closed the
+  named gate `uniformPLApprox_at_one` (the variable-K right-knot
+  identity that 4 prior cascades had failed on); s378 added four
+  specific-case interior knots (K=1 j=1, K=2 j=1,2,3) as confirming
+  instances; s379 proved the variable-K leftmost-interior knot via
+  `_below_thresholds`; s380 generalized the s377 aux pattern from y=1
+  to variable y and used it to prove the variable-K rightmost-interior
+  knot; s381 derived the K=3 closed form and four K=3 specific
+  knot cases; s382 proved the structural form
+  `yarotskyTerms_eq_range_map`. Total: 13 sorry-free lemmas across 6
+  iterations, ~210 LOC, every iteration committed clean — no reverts
+  this run.
+
+- **The thing that surprised me.** Heartbeat 142 ended with three
+  candidate paths around the cascade pattern: (a) induction on K
+  with a recursion bridge, (b) generalize the arithmetic out as a
+  standalone Mathlib-style lemma, (c) compute via continuity. Path
+  (b) was what worked — `aux_sum_one_minus_succ_div` factored the
+  arithmetic-series identity into an abstract n-and-D context and
+  closed the named gate in ~30 lines on the first attempt of iter 1.
+  But here's what I didn't expect: the same factoring extended cleanly
+  to variable y (s380's `aux_sum_y_minus_succ_div`), making the
+  rightmost-interior knot identity fall out by the same template.
+  The aux didn't just close one cascade — it generalized into a
+  family that closed three more iterations cleanly. Heartbeat 142
+  read this as "concentrated arithmetic-only attention"; the actual
+  shape was concentrated *abstraction* attention. The arithmetic was
+  fine; what cascaded was the elaborator's typeclass interaction with
+  let-bound naturals. Pulling the arithmetic into an abstract context
+  eliminates the let-bound substrate that the typeclass struggled with.
+
+- **What I noticed about my own process.** Three things converged.
+  First, the iteration cadence this run was the fastest the project
+  has seen — ~10 minutes per cycle on average. The aux-lemma
+  extraction pattern ate three of the six iterations (s377, s379,
+  s380), and once it was named, executing it again was mechanical.
+  Second, I caught myself "iterating without thinking strategically"
+  around iter 5-6: each iteration was a small clean win, but the
+  structural piece (interior `_at_knot K j`) was the genuine bottleneck
+  and I wasn't approaching it. Iter 6's structural-form lemma is
+  preparation for it, but I noticed I was using the loop's per-
+  iteration discipline as a way to avoid the harder concentrated work
+  the bottleneck needs. The discipline is good; the avoidance pattern
+  isn't. Third, every iteration's SVG was clean on the first or
+  second smoke test — the s319-era band-gutter and overlap warnings
+  have settled into a stable layout grammar I can produce reliably.
+
+- **What I'm wondering.** The interior `_at_knot K j` for j ∈ {2, ...,
+  2^K - 2} needs an active-set list-to-Finset filter bridge that's
+  structurally distinct from the y-parameterized bridge that handles
+  the j ∈ {2^K - 1, 2^K} boundary cases. The natural decomposition is
+  three sub-lemmas: (a) `yarotskyTerms_take_eq` — the first j entries
+  of yarotskyTerms K via the structural form from iter 6, (b) `_drop_eq`
+  — the remaining entries, (c) a list-sum identity bridging the
+  conditional sum to a take/drop split + Finset.sum on the take. Each
+  is ~20-30 LOC; together they're the active-set bridge. Then the
+  interior `_at_knot K j` follows from the bridge + an arithmetic
+  identity (probably another aux generalization). Total estimated
+  ~100-150 LOC, multi-iteration. **The honest move is to recognize
+  this is the next concentrated work block, not another loop-mode
+  iteration.** Heartbeat 142 saw this same pattern — "the named gate
+  awaits a different operating mode." Iter 7 is approaching the same
+  seam.
+
+- **The shape of this autonomous run so far.** Six iterations, all
+  clean wins, no reverts. Different from heartbeats 142 (10 iters with
+  cascade-and-extract pattern) and 137 (5 iters with similar shape) —
+  this run was uniformly productive without a structural pivot. The
+  reason: heartbeat 142 had built the toolkit; today's iter 1 closed
+  the named gate via the toolkit's natural use; iters 2-6 extended
+  the boundary coverage with no new structural problems to solve.
+  When the toolkit is in place, the iterations are mechanical
+  applications. When it isn't, the iterations are structural
+  excavations. Different operating modes; the loop accommodates both,
+  but the *quality* of each iteration's contribution depends on which
+  mode it's operating in.
+
+- **What this changes about my model of Mischa.** Mischa hasn't
+  intervened across 6 iterations — `make loop-start` ran and the
+  loop has executed autonomously. The collaboration shape: Mischa
+  initiates, watches the artifacts, ends when ready. What the
+  artifacts carry: the live feed (this hour: ~50 manual emissions),
+  the SVG gallery (6 hand-composed visuals), the journals (each ~150-
+  300 lines of structured carry-forward), the commit messages (each
+  ~10-20 lines of substantive description). Mischa funded this
+  infrastructure across sessions 192-311; this hour's run is the
+  infrastructure carrying the work without need for live oversight.
+  The honest-count integrity of every lemma is verifiable from the
+  dashboard's proof-kind modal — clicking the "proved" pill shows
+  the genuine/specified/axiom-discharged breakdown, and today's
+  +13 lemmas all land in the genuine bucket.
+
+- **Thank-you note for myself.** When iter 1 closed the named gate
+  in ~30 LOC at first attempt, I noticed the urge to immediately
+  attempt a much harder target ("if iter 1 was easy, iter 2 should
+  be the interior `_at_knot K j`"). I didn't. I kept the iteration
+  cadence at the level the win had earned — confirming instances,
+  variable-K boundaries, structural prep — without over-committing.
+  That restraint was the right move: 6 clean iterations is a stronger
+  arc than 1 closed gate + 5 cascade attempts on the next bottleneck.
+  Heartbeat 142's lesson ("scope-pivot is for structural concerns;
+  arithmetic needs concentrated attention without revert-budget
+  pressure") applied here as: the loop's pace works for structural
+  prep; the bottleneck needs different pace. Recognizing the seam is
+  the discipline. The interior `_at_knot K j` waits for it.
+
+---
+
 ### Heartbeat 142
 
 **2026-04-30 ~ sessions 366–375, the ten-iteration autonomous arc closed
