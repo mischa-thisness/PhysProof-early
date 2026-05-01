@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">
+  <defs>
+    <linearGradient id="bg391" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a18"/>
+      <stop offset="55%" stop-color="#10142e"/>
+      <stop offset="100%" stop-color="#1a2148"/>
+    </linearGradient>
+    <linearGradient id="ceilingG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="trajG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="60%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="bhRad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#7c3aed" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0a0a18" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="laptopRad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0a0a18" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg391)"/>
+
+  <!-- subtle starfield -->
+  <g fill="#cdd5ff" opacity="0.45">
+    <circle cx="68"  cy="36"  r="1.0"/>
+    <circle cx="146" cy="22"  r="0.7"/>
+    <circle cx="240" cy="48"  r="0.9"/>
+    <circle cx="362" cy="18"  r="1.0"/>
+    <circle cx="448" cy="42"  r="0.6"/>
+    <circle cx="562" cy="28"  r="0.9"/>
+    <circle cx="638" cy="56"  r="0.7"/>
+    <circle cx="746" cy="22"  r="1.0"/>
+    <circle cx="828" cy="44"  r="0.8"/>
+    <circle cx="118" cy="252" r="0.7"/>
+    <circle cx="284" cy="268" r="0.6"/>
+    <circle cx="468" cy="276" r="0.9"/>
+    <circle cx="676" cy="262" r="0.7"/>
+    <circle cx="822" cy="276" r="0.8"/>
+  </g>
+
+  <!-- title -->
+  <text x="450" y="36" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif"
+        font-size="22" font-weight="700" fill="#f4f4ff" text-anchor="middle">
+    Session 391 — Lloyd 2000 absorbed
+  </text>
+  <text x="450" y="56" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif"
+        font-size="12" fill="#a8b3e0" text-anchor="middle" letter-spacing="2">
+    speed · memory · synthesis · falsifier · structural
+  </text>
+
+  <!-- log-scale ops/sec axis -->
+  <line x1="60" y1="195" x2="840" y2="195" stroke="#9aa5d0" stroke-width="1.4" opacity="0.7"/>
+  <text x="60"  y="218" font-family="ui-monospace, monospace" font-size="10" fill="#9aa5d0" text-anchor="start">10⁰</text>
+  <text x="200" y="218" font-family="ui-monospace, monospace" font-size="10" fill="#9aa5d0" text-anchor="middle">10¹⁰</text>
+  <text x="370" y="218" font-family="ui-monospace, monospace" font-size="10" fill="#9aa5d0" text-anchor="middle">10²⁰</text>
+  <text x="540" y="218" font-family="ui-monospace, monospace" font-size="10" fill="#9aa5d0" text-anchor="middle">10³⁰</text>
+  <text x="710" y="218" font-family="ui-monospace, monospace" font-size="10" fill="#9aa5d0" text-anchor="middle">10⁴⁰</text>
+  <text x="840" y="218" font-family="ui-monospace, monospace" font-size="10" fill="#9aa5d0" text-anchor="end">10⁵⁰</text>
+
+  <!-- trajectory line: 2003 (3e9) → 2025 (1.5e13) → Lloyd ceiling (5.4e50) -->
+  <!-- log10 mapping: x = 60 + (log10(value) * 15.6) for 0 ≤ log10 ≤ 50 -->
+  <!-- 2003: log10 ≈ 9.5  → x ≈ 60 + 148 = 208 -->
+  <!-- 2025: log10 ≈ 13.2 → x ≈ 60 + 206 = 266 -->
+  <!-- Lloyd: log10 ≈ 50.7 → x ≈ 60 + 791 = 851 → cap at 815 for the marker -->
+  <line x1="208" y1="195" x2="815" y2="195" stroke="url(#trajG)" stroke-width="3" opacity="0.9"/>
+
+  <!-- 2003 commodity laptop -->
+  <circle cx="208" cy="195" r="6" fill="#22c55e" stroke="#0a0a18" stroke-width="1.4"/>
+  <text x="208" y="180" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#bbf7d0" text-anchor="middle">2003</text>
+  <text x="208" y="240" font-family="ui-monospace, monospace" font-size="10" fill="#86efac" text-anchor="middle">3·10⁹</text>
+
+  <!-- 2025 Apple M4 Max -->
+  <circle cx="266" cy="195" r="6" fill="#7dd3fc" stroke="#0a0a18" stroke-width="1.4"/>
+  <text x="266" y="252" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#bae6fd" text-anchor="middle">2025</text>
+  <text x="266" y="266" font-family="ui-monospace, monospace" font-size="10" fill="#7dd3fc" text-anchor="middle">1.5·10¹³</text>
+
+  <!-- gap arrow + caption -->
+  <path d="M 280 196 Q 540 180 800 196" stroke="#94a3b8" stroke-width="1.2"
+        stroke-dasharray="4 4" fill="none" opacity="0.7"/>
+  <text x="540" y="172" font-family="ui-sans-serif, system-ui, sans-serif"
+        font-size="11" fill="#cbd5ff" text-anchor="middle" font-style="italic">
+    ~37 orders of magnitude — physical headroom
+  </text>
+
+  <!-- Lloyd ceiling: golden line + glow -->
+  <circle cx="815" cy="195" r="22" fill="url(#laptopRad)" opacity="0.6"/>
+  <circle cx="815" cy="195" r="8" fill="url(#ceilingG)" stroke="#0a0a18" stroke-width="1.4"/>
+  <text x="815" y="178" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#fde68a" text-anchor="middle">Lloyd 2000</text>
+  <text x="815" y="240" font-family="ui-monospace, monospace" font-size="10" fill="#fbbf24" text-anchor="middle">5.4·10⁵⁰</text>
+
+  <!-- left side: liter laptop motif -->
+  <g transform="translate(110, 110)">
+    <circle r="36" fill="url(#laptopRad)"/>
+    <rect x="-22" y="-12" width="44" height="22" rx="2" fill="none" stroke="#fcd34d" stroke-width="1.4"/>
+    <line x1="-26" y1="13" x2="26" y2="13" stroke="#fcd34d" stroke-width="1.4"/>
+    <text x="0" y="-44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#fde68a" text-anchor="middle">liter laptop</text>
+    <text x="0" y="36" font-family="ui-monospace, monospace" font-size="10" fill="#fbbf24" text-anchor="middle">~10³¹ bits</text>
+  </g>
+
+  <!-- right side: black-hole computer -->
+  <g transform="translate(790, 110)">
+    <circle r="36" fill="url(#bhRad)"/>
+    <circle r="16" fill="#0a0a18"/>
+    <ellipse cx="0" cy="0" rx="26" ry="6" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity="0.7"/>
+    <text x="0" y="-44" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#fbcfe8" text-anchor="middle">black hole</text>
+    <text x="0" y="36" font-family="ui-monospace, monospace" font-size="10" fill="#f472b6" text-anchor="middle">~10¹⁶ bits</text>
+  </g>
+
+  <!-- equality bridge: same ops/sec ceiling -->
+  <path d="M 150 110 Q 450 80 750 110" stroke="#fde68a" stroke-width="1.4"
+        stroke-dasharray="2 5" fill="none" opacity="0.65"/>
+  <text x="450" y="92" font-family="ui-sans-serif, system-ui, sans-serif"
+        font-size="11" fill="#fef3c7" text-anchor="middle">
+    same  2 m c² / (π ℏ)  =  5.4258 · 10⁵⁰  ops/sec
+  </text>
+
+  <!-- bottom strip: three-tier deliverable -->
+  <text x="60"  y="287" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#86efac" text-anchor="start">T1 · Foundations · UltimateLaptop</text>
+  <text x="450" y="287" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#7dd3fc" text-anchor="middle">T2 · Validation · MooresLawFalsifier</text>
+  <text x="840" y="287" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#fbbf24" text-anchor="end">T3 · Foundations + Axiom · MargolusLevitin</text>
+</svg>
