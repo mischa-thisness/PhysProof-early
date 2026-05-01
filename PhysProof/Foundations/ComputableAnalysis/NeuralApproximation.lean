@@ -2808,79 +2808,14 @@ lemma uniformPLApprox_two_error_bound (M : ℝ) (hM : 0 < M) (x : ℝ)
 
 end Yarotsky
 
-/-! ### Phase C — Yarotsky squaring as a ReLU MLP -/
+/-! ### Phase C — Yarotsky squaring as a ReLU MLP
 
-/-- **Phase C — Yarotsky squaring approximation by a 2-layer ReLU MLP.**
-
-    For any `M > 0` and any `k : ℕ`, there exists a single-hidden-layer
-    ReLU MLP that approximates `x ↦ x²` uniformly on `[−M, M]` to error
-    at most `2^{−2k} · M²`.
-
-    **Status (Stream C iter 5, session 346): mathematical content fully
-    delivered in deep form; 2-layer width-blowup is the remaining
-    Lean-engineering gap.**
-
-    The error bound itself (`yarotskyApprox_error_bound_scaled`) and the
-    explicit MLP encoding (`yarotskyDeepMLP_eq_yarotskyApprox`) are
-    proved in `namespace Yarotsky` above. The composition closes the
-    theorem in **deep-MLP form** — see `relu_squaring_of_yarotsky_deep`,
-    which states the same bound for the deep ReLU MLP `yarotskyDeepMLP k`
-    (`O(k)` ReLU units, `O(k)` depth). The deep form is the natural
-    Yarotsky 2017 statement.
-
-    The remaining gap for the present 2-layer (single-hidden-layer)
-    statement is the **width-blowup encoding**: any 1D continuous
-    piecewise-linear function with `n` breakpoints is exactly representable
-    as a 2-layer ReLU MLP with `O(n)` hidden units. The Yarotsky depth-`k`
-    approximant has `2^k + 1` breakpoints in `[0, 1]`, so the 2-layer
-    encoding requires `O(2^k)` hidden units — exponentially worse than the
-    deep encoding for the same precision, but the same approximation
-    power. Constructing this explicit knot-and-slope decomposition is
-    deferred.
-
-    **Named referents (gap #3 status):**
-
-    * `Yarotsky.yarotskyApprox_error_bound` (proved iter 4): on `[0, 1]`,
-      `|yarotskyApprox m x − x²| ≤ 4^{−m}`.
-    * `Yarotsky.yarotskyApprox_error_bound_scaled` (proved iter 4):
-      `[-M, M]` version, error `M² · 4^{−m}`.
-    * `Yarotsky.yarotskyDeepMLP` (proved iter 5): explicit deep MLP for
-      `yarotskyApprox m`.
-    * `Yarotsky.yarotskyDeepMLP_eq_yarotskyApprox` (proved iter 5).
-    * `relu_squaring_of_yarotsky_deep` (proved iter 5): the headline in
-      its natural deep-MLP form.
-
-    Partial retirements of the 2-layer form (proved sorry-free):
-    * `relu_squaring_of_yarotsky_k0` — `k = 0` (zero MLP, bound `M²`).
-    * `relu_squaring_of_yarotsky_k1` — `k = 1` (MLP `M·|x|` via 2 hidden
-      units, bound `M²/4` exactly via AM-GM).
-
-    Reference: Yarotsky, *Neural Networks* 94 (2017) 103–114, Proposition 2. -/
-theorem relu_squaring_of_yarotsky (M : ℝ) (k : ℕ) (hM : 0 < M) :
-    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
-      (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ),
-      ∀ x : ℝ, |x| ≤ M →
-        |reluMLP W₁ b₁ W₂ b₂ (fun _ => x) 0 - x^2| ≤ 2^(-(2 * k : ℤ)) * M^2 := by
-  sorry
-  -- NOTE (Stream C iter 5, session 346): the deep-MLP form is closed
-  -- (`relu_squaring_of_yarotsky_deep`). The 2-layer single-hidden-layer
-  -- form requires the **width-blowup PL-to-2-layer encoding**: write
-  --   `M² · yarotskyApprox k (|x|/M)`
-  -- as a 2-layer ReLU MLP with `2^(k+1)` hidden units, using the identity
-  --   `relu(|x| − cM) = relu(x − cM) + relu(−x − cM)`  for `c ≥ 0`
-  -- to expand each `tooth(toothIter (s−1) (|x|/M))` term as a sum of
-  -- `relu(±x − jM/2^s)` terms with explicit slopes ±2^s alternating.
-  -- The construction is fully explicit but requires:
-  --   (a) A general PL-to-2-layer encoding lemma (any 1D continuous PL
-  --       function with `n` breakpoints in `[a, b]` is a 2-layer ReLU MLP
-  --       with `O(n)` hidden units).
-  --   (b) The specific PL representation of `M² · yarotskyApprox k (|x|/M)`
-  --       on `[-M, M]` — knots `±jM/2^k` for `j = 0, ..., 2^k`.
-  -- See iter 5 partial retirements `_k0`, `_k1` for the `k = 0, 1` cases
-  -- (each proved sorry-free with explicit MLPs of width 2 and 4
-  -- respectively). The deep form `relu_squaring_of_yarotsky_deep`
-  -- delivers the mathematical content of Yarotsky 2017 with the natural
-  -- deep architecture.
+    The headline `relu_squaring_of_yarotsky` lives further down in this
+    file (session 392), AFTER the explicit `yarotskyMLP_*` matrix
+    definitions and `yarotskyMLP_apply_eq_uniformPLApprox` whose
+    declarations are required by the headline's proof. The partial
+    retirements `_k0`, `_k1`, `_k2`, `_k3`, `_deep`, and the explicit
+    matrices `yarotskyMLP_W₁`, etc. continue immediately below. -/
 
 /-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 0` case
     (genuine theorem, Stream C iter 3, session 346).**
@@ -4338,6 +4273,87 @@ theorem yarotskyMLP_apply_eq_uniformPLApprox (M : ℝ) (hM : 0 < M) (K : ℕ)
   -- Match coefficients and the cast on (k+1).
   push_cast
   ring
+
+/-- **Phase C — Yarotsky squaring approximation by a 2-layer ReLU MLP**
+    (sorry-free retirement, session 392).
+
+    For any `M > 0` and any `k : ℕ`, there exists a single-hidden-layer
+    ReLU MLP that approximates `x ↦ x²` uniformly on `[−M, M]` to error
+    at most `2^{−2k} · M²`.
+
+    **Proof outline (composition).** The explicit 2-layer ReLU MLP
+    constructed by session 358 (`yarotskyMLP_W₁`, `yarotskyMLP_b₁`,
+    `yarotskyMLP_W₂`, `yarotskyMLP_b₂` — `2 · 2^k` hidden units)
+    computes `M² · uniformPLApprox k (|x|/M)` exactly
+    (`yarotskyMLP_apply_eq_uniformPLApprox`, session 358). On the
+    unit interval `[0, 1]`, `uniformPLApprox k = yarotskyApprox k`
+    pointwise (`uniformPLApprox_eq_yarotskyApprox_on_unit_interval`,
+    session 392). The recursive Yarotsky approximant satisfies the
+    error bound `|M² · yarotskyApprox k (|x|/M) − x²| ≤ M² · 4^{−k}`
+    on `[−M, M]` (`yarotskyApprox_error_bound_scaled`, session 346).
+    Composing the three steps and rewriting `4^{−k} = 2^{−2k}` closes
+    the theorem.
+
+    **Closed bridge stack (session 384/385/392).**
+    1. `yarotskyApprox_at_knot` (s385) + `uniformPLApprox_at_knot` (s385):
+       knot-value agreement.
+    2. `uniformPLApprox_affine_on_subinterval` (s384) +
+       `yarotskyApprox_affine_on_subinterval` (s392): both functions
+       are affine on each dyadic subinterval with identical closed form.
+    3. `uniformPLApprox_eq_yarotskyApprox_on_subinterval` (s392):
+       direct equality on each subinterval.
+    4. `uniformPLApprox_eq_yarotskyApprox_on_unit_interval` (s392):
+       pointwise equality on `[0, 1]` via `Nat.floor (y · 2^k)`.
+
+    **Named referents (sorry-free):**
+
+    * `Yarotsky.yarotskyApprox_error_bound` (s346 iter 4): on `[0, 1]`,
+      `|yarotskyApprox m x − x²| ≤ 4^{−m}`.
+    * `Yarotsky.yarotskyApprox_error_bound_scaled` (s346 iter 4):
+      `[−M, M]` version, error `M² · 4^{−m}`.
+    * `Yarotsky.yarotskyDeepMLP` (s346 iter 5): explicit deep MLP for
+      `yarotskyApprox m`.
+    * `Yarotsky.yarotskyDeepMLP_eq_yarotskyApprox` (s346 iter 5).
+    * `relu_squaring_of_yarotsky_deep` (s346 iter 5): the headline in
+      its natural deep-MLP form.
+
+    Partial retirements (sorry-free, kept for sanity):
+    * `relu_squaring_of_yarotsky_k0` — `k = 0` (zero MLP, bound `M²`).
+    * `relu_squaring_of_yarotsky_k1` — `k = 1` (MLP `M·|x|` via 2 hidden
+      units, bound `M²/4` exactly via AM-GM).
+    * `relu_squaring_of_yarotsky_k2`, `_k3` — `k = 2, 3` cases.
+
+    Reference: Yarotsky, *Neural Networks* 94 (2017) 103–114, Proposition 2. -/
+theorem relu_squaring_of_yarotsky (M : ℝ) (k : ℕ) (hM : 0 < M) :
+    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ)
+      (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ),
+      ∀ x : ℝ, |x| ≤ M →
+        |reluMLP W₁ b₁ W₂ b₂ (fun _ => x) 0 - x^2| ≤ 2^(-(2 * k : ℤ)) * M^2 := by
+  -- Use the explicit 2-layer ReLU MLP with 2 · 2^k hidden units.
+  refine ⟨2 * 2 ^ k, yarotskyMLP_W₁ k, yarotskyMLP_b₁ k M,
+          yarotskyMLP_W₂ k M, yarotskyMLP_b₂ k, ?_⟩
+  intro x hxM
+  -- |x|/M ∈ [0, 1] from |x| ≤ M and 0 < M.
+  have hM_ne : M ≠ 0 := ne_of_gt hM
+  have h0 : 0 ≤ |x| / M := div_nonneg (abs_nonneg x) (le_of_lt hM)
+  have h1 : |x| / M ≤ 1 := (div_le_one hM).mpr hxM
+  -- Step 1: replace MLP output by M² · uniformPLApprox k (|x|/M).
+  rw [yarotskyMLP_apply_eq_uniformPLApprox M hM k x]
+  -- Step 2: bridge to M² · yarotskyApprox k (|x|/M) on the unit interval.
+  rw [uniformPLApprox_eq_yarotskyApprox_on_unit_interval k (|x| / M) h0 h1]
+  -- Step 3: yarotskyApprox_error_bound_scaled gives `≤ M² · 4^(-k)`.
+  -- Convert `2^(-2k) · M² = M² · 4^(-k)`.
+  have h_pow_eq : (2 : ℝ) ^ (-(2 * k : ℤ)) = (4 : ℝ) ^ (-(k : ℤ)) := by
+    rw [show (4 : ℝ) = 2 ^ 2 from by norm_num]
+    rw [← zpow_natCast (2 : ℝ) 2, ← zpow_mul]
+    congr 1
+    push_cast
+    ring
+  have h_bound :=
+    Yarotsky.yarotskyApprox_error_bound_scaled M k x hM hxM
+  calc |M ^ 2 * Yarotsky.yarotskyApprox k (|x| / M) - x ^ 2|
+      ≤ M ^ 2 * (4 : ℝ) ^ (-(k : ℤ)) := h_bound
+    _ = 2 ^ (-(2 * k : ℤ)) * M ^ 2 := by rw [h_pow_eq]; ring
 
 /-- **Partial retirement of `relu_squaring_of_yarotsky` — `k = 1` case
     (genuine theorem, Stream C iter 5, session 346).**
@@ -6170,6 +6186,11 @@ assert_no_sorry Yarotsky.yarotskyDeepMLP_eq_yarotskyApprox
 assert_no_sorry relu_add_relu_neg
 assert_no_sorry relu_squaring_of_yarotsky_k1
 assert_no_sorry relu_squaring_of_yarotsky_deep
+-- Session 392 — variable-K affine identity + headline 2-layer retirement
+assert_no_sorry Yarotsky.yarotskyApprox_affine_on_subinterval
+assert_no_sorry uniformPLApprox_eq_yarotskyApprox_on_subinterval
+assert_no_sorry uniformPLApprox_eq_yarotskyApprox_on_unit_interval
+assert_no_sorry relu_squaring_of_yarotsky
 -- Stream C iter 7 (session 347) — Phase D: multiplication via squaring
 assert_no_sorry multiply_via_squaring
 assert_no_sorry abs_add_le_two_mul_M
