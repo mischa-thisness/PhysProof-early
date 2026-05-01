@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-30T21:33:21-06:00 -->
+<!-- Last updated: 2026-05-01T08:24:50-06:00 -->
 
 ## Current Project State
 
@@ -669,10 +669,10 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 7
-- Done: 778 (genuine proofs)
+- Open: 6
+- Done: 780 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 4
+- Ready: 3
 - Blocked: 0
 - Stuck: 3
 
@@ -691,7 +691,7 @@ Build completed successfully.
 - `annihilationComponent_adjoint` — session 237
 
 ### Sessions Completed
-       390 sessions
+       393 sessions
 
 ### Next Priority
 (check latest journal)

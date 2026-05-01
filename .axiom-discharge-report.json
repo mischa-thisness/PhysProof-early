@@ -1,7 +1,7 @@
 {
-  "generated": "2026-05-01T03:33:17.807354+00:00",
-  "total_axioms": 164,
-  "total_findings": 64,
+  "generated": "2026-05-01T14:24:47.385525+00:00",
+  "total_axioms": 165,
+  "total_findings": 65,
   "findings": [
     {
       "theorem": "simply_connected",
@@ -50,6 +50,14 @@
       "axiom": "bisectNth_converges_to_ith_axiom",
       "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:590",
       "proof_preview": "bisectNth_converges_to_ith_axiom H hn i eigenvalues_sorted     hsorted hspec hcount"
+    },
+    {
+      "theorem": "margolus_levitin_action_lower_bound",
+      "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+      "line": 170,
+      "axiom": "margolus_levitin_action_lower_bound_axiom",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1056",
+      "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {
       "theorem": "bdAction_continuum_limit",

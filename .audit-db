@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T19:57:22.485787",
+  "generated": "2026-05-01T08:18:26.943463",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 225,
+    "files_audited": 228,
     "files_with_findings": 8,
-    "files_clean": 217,
+    "files_clean": 220,
     "integrity_avg": 94
   },
   "findings": [
@@ -588,9 +588,27 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+      "id": "margolus_levitin_foundations",
+      "label": "Margolus-Levitin Bound (Structural)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
       "id": "information_thermodynamic_triangle",
       "label": "Information-Thermodynamic Triangle \u2014 Landauer / Szilard / Mandelstam-Tamm",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean",
+      "id": "ultimate_laptop",
+      "label": "Ultimate Laptop \u2014 Lloyd 2000 Computational Capacity Synthesis",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -1666,7 +1684,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-30"
+      "auditDate": "2026-05-01"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1770,7 +1788,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-30"
+      "auditDate": "2026-05-01"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -2304,6 +2322,15 @@
       "file": "PhysProof/Validation/TestablePrediction.lean",
       "id": "testable_prediction",
       "label": "TestablePrediction Typeclass",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "id": "ultimate_laptop_test",
+      "label": "Ultimate Laptop Test \u2014 Moore's Law Trajectory vs Lloyd Ceiling",
       "phase": 10,
       "integrity": 100,
       "findings": 0,

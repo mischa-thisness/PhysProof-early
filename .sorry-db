@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-30T21:33:00.754890",
+  "generated": "2026-05-01T08:24:30.512219",
   "stats": {
-    "total": 7,
-    "total_sorry_tokens": 7,
-    "done": 778,
+    "total": 6,
+    "total_sorry_tokens": 6,
+    "done": 780,
     "vacuous": 1,
-    "ready": 4,
+    "ready": 3,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -53,10 +53,10 @@
         "done_tokens": 62
       },
       "7": {
-        "open": 2,
-        "done": 33,
-        "open_tokens": 2,
-        "done_tokens": 33
+        "open": 1,
+        "done": 34,
+        "open_tokens": 1,
+        "done_tokens": 34
       },
       "8": {
         "open": 0,
@@ -72,9 +72,9 @@
       },
       "10": {
         "open": 3,
-        "done": 12,
+        "done": 13,
         "open_tokens": 3,
-        "done_tokens": 12
+        "done_tokens": 13
       }
     }
   },
@@ -10154,13 +10154,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2729,
+      "line": 4327,
       "name": "theorem relu_squaring_of_yarotsky",
       "kind": "theorem",
       "decl_name": "relu_squaring_of_yarotsky",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -10174,7 +10174,7 @@
         "prediction_equiv"
       ],
       "attempts": 7,
-      "last_attempt": "2026-04-29T20:42:52.359985",
+      "last_attempt": "2026-05-01T08:14:32.606394",
       "last_attempt_notes": "[success] decomposition:variable-K-scaled-pos-neg: Landed uniformPLApprox_scaled_pos_neg + yarotskyTerms + uniformPLApprox_eq_plReluSum (~70 LOC sorry-free). Generalizes s357 sanity bridges to arbitrary K. Tricky: original uniformPLApprox uses do-notation that auto-coerces List \u2115 \u2192 List \u211d via pure \u2191a; resolved by matching this shape in yarotskyTerms def. Step A complete; next is matrix-form encoding (Step B).",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10237,11 +10237,11 @@
           "timestamp": "2026-04-29T20:42:52.359985"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5436,
+      "line": 5664,
       "name": "theorem universal_approximation_certified_unconditional",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified_unconditional",
@@ -10332,7 +10332,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 8 lines. approx_bound is component-wise, abs_le.mp extracts gap_fn \u2265 network - \u03b5 > 2\u03b5 - \u03b5 > 0.",
-      "line": 5648,
+      "line": 5876,
       "missing_typeclasses": [],
       "name": "theorem neural_certified_gap_detection",
       "reference": "",
@@ -10378,7 +10378,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 5 lines. Zero network trivially approximates zero placeholder target function.",
-      "line": 5684,
+      "line": 5912,
       "missing_typeclasses": [],
       "name": "theorem neural_extends_bf_gap_detector",
       "reference": "Hornik, Neural Networks 4 (1991) 251-257",
@@ -10606,6 +10606,43 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+      "line": 170,
+      "name": "theorem margolus_levitin_action_lower_bound",
+      "kind": "theorem",
+      "decl_name": "margolus_levitin_action_lower_bound",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "mathlib_debt"
+      ],
+      "blocks": [
+        "ultimate_laptop"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: margolus_levitin_action_lower_bound_axiom",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -34582,7 +34619,7 @@
           "type": "book"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 2,
       "status": "done",
       "sorry_count": 0
     },
@@ -35091,8 +35128,8 @@
       "contagion": "0",
       "auditDate": "2026-03-24",
       "axiom_count": 1,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
@@ -35425,6 +35462,31 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+      "id": "margolus_levitin_foundations",
+      "label": "Margolus-Levitin Bound (Structural)",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "ultimate_laptop"
+      ],
+      "blockedBy": [
+        "mathlib_debt"
+      ],
+      "desc": "Foundations-level promotion of the Margolus-Levitin 1998 quantum-speed-limit theorem, previously anchored only as a dimensionless saturation coefficient (15708/10000 \u2248 \u03c0/2) in `QuantumSpeedLimitTest.lean`. Defines an abstract `OrthogonalizingEvolution` carrier with mean-energy and orthogonalization-time fields, then discharges the structural inequality `E\u00b7\u03c4 \u2265 \u03c0\u00b7\u210f/2` via the principled `margolus_levitin_action_lower_bound_axiom` declared in `MathLibDebt.lean`. Provides the dimensionless form `(E\u00b7\u03c4)/\u210f \u2265 \u03c0/2` (matching the Validation file's coefficient), a positivity sanity, and a derivation of the Lloyd ops-ceiling `ops/(E\u00b7\u03c4/\u210f) \u2264 2/\u03c0` from the dimensionless ML bound. The axiom names a precise Mathlib gap (Stone's theorem + spectral functional calculus for unbounded self-adjoint Hamiltonians) with a 50-80 line estimated retirement once that infrastructure lands.",
+      "relevance": "Lloyd's 2000 ultimate-laptop synthesis rides on the Margolus-Levitin theorem as one of three premises. The Validation file `QuantumSpeedLimitTest.lean` (s271) anchors the ML *coefficient* (`15708/10000` for the dimensionless `(E\u00b7\u03c4)/\u210f` ratio) but does not state the *inequality* \u2014 that step requires a Hilbert-space-level statement bridging the abstract speed limit to the concrete numeric coefficient. This module is the bridge: it introduces an `OrthogonalizingEvolution` structure abstracting the necessary physical premise (some unitary evolution between orthogonal states) and proves the structural inequality `E\u00b7\u03c4 \u2265 \u03c0\u00b7\u210f/2` by discharging against the named principled axiom in `MathLibDebt.lean`. The dimensionless rearrangement `(E\u00b7\u03c4)/\u210f \u2265 \u03c0/2 \u2248 1.5708` matches the existing Validation coefficient byte-for-byte. Fills the previously-implicit Foundations gap that prevented `UltimateLaptop.lean` from quoting ML at the structural level. Strengthens the `_unconditional` companion convention (s247) by providing a clean axiom-discharge path with an explicit Mathlib referent.",
+      "diffRationale": "One Foundations module importing `Axioms.MathLibDebt` and re-exporting the structural ML inequality + four derived theorems (dimensionless form, positivity, Lloyd-ceiling derivation, action-product positivity). All consume the named axiom; no new axioms introduced beyond the one declared in MathLibDebt.lean. Pairs with the s391 `UltimateLaptop.lean` synthesis module to close the structural-numeric-empirical loop on Lloyd 2000. Domain `information_theory`.",
+      "ref": "Margolus-Levitin Physica D 120 (1998); Lloyd Nature 406 (2000); Reed-Simon VIII.8",
+      "url": "https://arxiv.org/abs/quant-ph/9710043",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
       "id": "information_thermodynamic_triangle",
       "label": "Information-Thermodynamic Triangle \u2014 Landauer / Szilard / Mandelstam-Tamm",
@@ -35442,6 +35504,31 @@
       "diffRationale": "One Lean structure `InformationThermodynamicTriangle` collecting the three side measurements by reference + three accessor lemmas + one numeric parity theorem between Jun 2014 and the Szilard ceiling (normalized to kT ln 2 units) + one structural theorem asserting the three sides carry distinct physical dimensions. All numeric facts close by norm_num after simp unfolding. Zero sorrys, zero new axioms. Imports the three existing validation files. Domain override specifies information_theory.",
       "ref": "Landauer IBM J. Res. Dev. 5 (1961); Szilard Z. Phys. 53 (1929); Mandelstam-Tamm 1945",
       "url": "https://doi.org/10.1147/rd.53.0183",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean",
+      "id": "ultimate_laptop",
+      "label": "Ultimate Laptop \u2014 Lloyd 2000 Computational Capacity Synthesis",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "information_thermodynamic_triangle",
+        "quantum_speed_limit_test",
+        "bekenstein_test"
+      ],
+      "desc": "Promotes Seth Lloyd's 2000 Nature synthesis of MT/ML/Bekenstein into a structural Foundations module. The ultimate laptop \u2014 1 kg of matter in 1 L of volume operating at the physical limits of speed and memory \u2014 performs at most 2mc\u00b2/(\u03c0\u210f) \u2248 5.4258 \u00d7 10\u2075\u2070 logical operations per second on at most ~10\u00b3\u00b9 bits of memory. This file builds an `UltimateLaptop` structure carrying mass, volume, ops/sec ceiling, and bit-capacity ceiling, with rational-literal witnesses for the canonical 1 kg / 1 L instance, and proves the Lloyd ceiling is the product `(2/\u03c0) \u00d7 m c\u00b2 / \u210f`. The black-hole-computer limit (computation at the Schwarzschild radius, fully serial) is included as a complementary witness \u2014 same ops/sec ceiling, fewer bits (~3.83 \u00d7 10\u00b9\u2076), and `t_com / t_flip = ln 2 / \u03c0` (saturating Bekenstein).",
+      "relevance": "Lloyd's 2000 *Nature* paper unified three previously distinct results \u2014 the Mandelstam-Tamm and Margolus-Levitin quantum speed limits and the Bekenstein bound on bits-per-volume \u2014 into a single computational-capacity envelope: \"energy limits speed, entropy limits memory.\" Three of those bounds are already anchored in PhysProof at the Validation level (`QuantumSpeedLimitTest.lean` for the dimensionless coefficients \u03c0/2 and 2/\u03c0; `LandauerTest.lean` for kT ln 2; `BekensteinTest.lean` for the area-entropy law). This module is the Foundations-level structural promotion: the same coefficients reassembled into the ultimate-laptop synthesis, with the canonical 1 kg / 1 L numerical witness and the connection to the existing `canonicalTetrahedron`. It strengthens the AWARENESS A2 ThermodynamicGrounding theorem (s340) by providing the *rate* side of the Landauer \u2264 Bekenstein boundary that A2 currently witnesses on the energy side alone. It strengthens the It-from-Bit anchor by quantifying the universe's bit-flip ceiling \u2014 every bit costs at least \u03c0\u210f/(2E) of action, every cubic-thermal-wavelength stores ~102 bits of canonical-ensemble entropy.",
+      "diffRationale": "One Lean structure `UltimateLaptop` with mass / volume / ops-per-second-ceiling / bit-capacity-ceiling fields (all `\u211a` since rational arithmetic suffices for the ~10\u2075\u2070 rational coefficients used here) + one canonical instance for the 1 kg / 1 L laptop + one black-hole-computer instance + four numeric theorems witnessing the Lloyd ceiling, the bit-capacity bound, the equality of speed ceilings between liter and Schwarzschild instances, and positivity. Then a connection theorem to the existing `canonicalTetrahedron` showing the Lloyd 2/\u03c0 coefficient is one of its sides. Zero sorrys, zero new axioms; all numeric facts close by `norm_num`. Imports `ThermoTriangle` and the QSL validation file. Domain override `information_theory`.",
+      "ref": "Lloyd Nature 406 (2000); Margolus-Levitin Physica D 120 (1998); Mandelstam-Tamm 1945; Bekenstein PRD 7 (1973)",
+      "url": "https://arxiv.org/abs/quant-ph/9908043",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -43996,9 +44083,34 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "id": "ultimate_laptop_test",
+      "label": "Ultimate Laptop Test \u2014 Moore's Law Trajectory vs Lloyd Ceiling",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction",
+        "ultimate_laptop",
+        "quantum_speed_limit_test"
+      ],
+      "desc": "Empirical validation arc for Lloyd's 2000 ultimate-laptop bound. Three Measurement structures encoding the historical Moore's-law trajectory \u2014 a 2003 commodity laptop at ~3 \u00d7 10\u2079 ops/sec, a 2025 Apple M4 Max chip at ~1.5 \u00d7 10\u00b9\u00b3 ops/sec, and the Lloyd 2000 theoretical ceiling at 5.4258 \u00d7 10\u2075\u2070 ops/sec for 1 kg / 1 L \u2014 together with a TestablePrediction instance witnessing that *every* measured device sits below the ceiling, plus a Popper-style falsifier stating that any device measured above 5.5 \u00d7 10\u2075\u2070 ops/sec/kg would falsify the Margolus-Levitin / Lloyd derivation. The 40-orders-of-magnitude gap is Lloyd's headline observation that contemporary computers operate ~10\u2074\u2070 times below the physical ceiling.",
+      "relevance": "Lloyd's 2000 *Nature* paper made the abstract Margolus-Levitin and Bekenstein bounds operationally meaningful by computing the explicit numerical ceiling for a 1 kg laptop: ~10\u2075\u2070 ops/sec on ~10\u00b3\u00b9 bits, with current technology ~40 orders of magnitude below. Until session 391 the project anchored Lloyd's *coefficient* (`2/\u03c0`) in `QuantumSpeedLimitTest.lean` but did not anchor the *trajectory*. This file fills that gap with three measurements spanning 22 years of Moore's-law progression and one reference theoretical ceiling, and proves the structural fact that all three measured values lie below the ceiling \u2014 the empirical content of \"no device has ever approached the Lloyd bound.\" The Popper falsifier states that measuring a device above the ceiling would invalidate the ML / Lloyd derivation, providing an experimentally meaningful refutation channel. Domain `information_theory` extends from 28 to 31 entries (was 28 after the s331 expansion).",
+      "diffRationale": "Three Measurement structures (commodity 2003 laptop, Apple M4 Max 2025, Lloyd theoretical ceiling) + one TestablePrediction instance for the trajectory + one consistency theorem witnessing the trajectory lies entirely below the ceiling + one strict-inequality theorem comparing Apple M4 Max to the Lloyd ceiling + one Popper-style falsifier. All numeric facts close by `norm_num` over rational arithmetic (Lloyd ceiling is `54258 \u00d7 10\u2074\u2076`, Moore-law values are `3 \u00d7 10\u2079` and `15 \u00d7 10\u00b9\u00b2` \u2014 well within rational range). Zero sorrys, zero new axioms. Imports `TestablePrediction`. Domain override: `information_theory`.",
+      "ref": "Lloyd Nature 406 (2000); Moore Electronics 38 (1965); Apple M4 Max benchmarks 2024-2025",
+      "url": "https://arxiv.org/abs/quant-ph/9908043",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     }
   ],
   "meta": {
-    "vacuous_count": 20
+    "vacuous_count": 0
   }
 }

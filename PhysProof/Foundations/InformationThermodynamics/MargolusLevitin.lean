@@ -135,6 +135,7 @@ PAPER: Deffner & Campbell, "Quantum speed limits: review", J. Phys. A 50, 453001
 -/
 
 import PhysProof.Axioms.MathLibDebt
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -257,3 +258,10 @@ theorem lloyd_ceiling_from_margolus_levitin_rational :
 
 end InformationThermodynamics
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry InformationThermodynamics.margolus_levitin_action_lower_bound
+end PhysProof
+-- ============================================================

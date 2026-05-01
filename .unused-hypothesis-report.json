@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-01T03:33:17.134222+00:00",
+  "generated": "2026-05-01T14:24:46.792030+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -180,7 +180,7 @@
     {
       "name": "polyEvalBound_pointwise",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4904,
+      "line": 5132,
       "unused": [
         "hM"
       ],
@@ -198,17 +198,6 @@
       "total_hypotheses": 1,
       "confidence": "high",
       "proof_preview": "by                                            have hTsym : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa   have hTsa : IsSelfAdjoint T := hTsym.isSelfAdjoint   have hTpos "
-    },
-    {
-      "name": "relu_squaring_of_yarotsky",
-      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2729,
-      "unused": [
-        "hM"
-      ],
-      "total_hypotheses": 6,
-      "confidence": "high",
-      "proof_preview": "by   sorry"
     },
     {
       "name": "spectralGenerator_extends",
@@ -383,7 +372,7 @@
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5648,
+      "line": 5876,
       "unused": [
         "hn",
         "h\u03b5"
@@ -673,7 +662,7 @@
     {
       "name": "exists_yarotsky_precision",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4853,
+      "line": 5081,
       "unused": [
         "hC"
       ],
@@ -849,7 +838,7 @@
     {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5368,
+      "line": 5596,
       "unused": [
         "hn"
       ],
@@ -937,7 +926,7 @@
     {
       "name": "relu_multiplication_of_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4718,
+      "line": 4946,
       "unused": [
         "hM"
       ],
@@ -948,7 +937,7 @@
     {
       "name": "relu_pos_neg_offset",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2847,
+      "line": 2912,
       "unused": [
         "hc"
       ],
@@ -959,7 +948,7 @@
     {
       "name": "relu_squaring_of_yarotsky_k1",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4146,
+      "line": 4374,
       "unused": [
         "hM"
       ],
@@ -1091,7 +1080,7 @@
     {
       "name": "uniformPLApprox_eq_active_sum_on_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3247,
+      "line": 3312,
       "unused": [
         "hj"
       ],
@@ -1102,7 +1091,7 @@
     {
       "name": "uniformPLApprox_one_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2503,
+      "line": 2633,
       "unused": [
         "hxM"
       ],
@@ -1113,7 +1102,7 @@
     {
       "name": "uniformPLApprox_two_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2573,
+      "line": 2703,
       "unused": [
         "hxM"
       ],
@@ -1124,7 +1113,7 @@
     {
       "name": "uniformPLApprox_zero_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2454,
+      "line": 2584,
       "unused": [
         "hxM"
       ],
@@ -1146,7 +1135,7 @@
     {
       "name": "yarotskyMLP_apply_eq_finSum",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3943,
+      "line": 4090,
       "unused": [
         "fun"
       ],
@@ -1156,9 +1145,9 @@
     }
   ],
   "stats": {
-    "total_findings": 102,
+    "total_findings": 101,
     "findings_with_3plus": 7,
-    "high_confidence": 21,
+    "high_confidence": 20,
     "low_confidence": 81,
     "high_confidence_3plus": 3
   }

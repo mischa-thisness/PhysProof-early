@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-01T03:33:15.972641+00:00",
+  "generated": "2026-05-01T14:24:45.563796+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -265,7 +265,15 @@
     {
       "name": "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 910,
+      "line": 928,
+      "level": 1,
+      "level_label": "mathlib-debt",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "line": 1056,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -2363,6 +2371,27 @@
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
       "pass": true,
       "axioms_required": []
+    },
+    {
+      "name": "commodity_laptop_2003_ops_per_second",
+      "display_name": "2003 commodity laptop ops/sec (Moore's law anchor low)",
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "apple_m4_max_2025_ops_per_second",
+      "display_name": "Apple M4 Max 2025 effective ops/sec (Moore's law anchor high)",
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lloyd_2000_ultimate_ceiling_ops_per_second",
+      "display_name": "Lloyd 2000 ultimate-laptop theoretical ceiling (1 kg / 1 L)",
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "pass": true,
+      "axioms_required": []
     }
   ],
   "matrix": {
@@ -2516,6 +2545,7 @@
       "z_boson_width"
     ],
     "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure": [],
+    "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [],
     "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom": [],
     "PhysProof.hermitian_eigenvalues\u2080_continuous": [],
     "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [],
@@ -3015,21 +3045,21 @@
     ]
   },
   "stats": {
-    "total_axioms": 120,
-    "total_experiments": 52,
+    "total_axioms": 121,
+    "total_experiments": 55,
     "axioms_with_experiment_coverage": 35,
-    "coverage_pct": 29.2,
-    "axioms_with_any_usage": 61,
-    "reachable_coverage_pct": 50.8,
+    "coverage_pct": 28.9,
+    "axioms_with_any_usage": 62,
+    "reachable_coverage_pct": 51.2,
     "dead_axioms": 59,
-    "reserved_axioms": 26,
+    "reserved_axioms": 27,
     "by_level": {
       "kernel": {
         "count": 0,
         "covered": 0
       },
       "mathlib-debt": {
-        "count": 1,
+        "count": 2,
         "covered": 0
       },
       "physics": {

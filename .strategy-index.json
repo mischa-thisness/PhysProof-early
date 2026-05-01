@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T21:33:01.268093",
+  "generated": "2026-05-01T08:24:31.067505",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14384,6 +14384,119 @@
       "sorry_refs": [
         "l.map f"
       ]
+    },
+    {
+      "description": "Stating the IH as `\u2200 j, j \u2264 2^m \u2192 ...` (not just for fixed j)",
+      "session": 386,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u2200 j, j \u2264 2^m \u2192 ..."
+      ]
+    },
+    {
+      "description": "`interval_cases j` for the K=0 base case neatly enumerates",
+      "session": 386,
+      "heading": "What worked",
+      "sorry_refs": [
+        "interval_cases j"
+      ]
+    },
+    {
+      "description": "The active-set bridge stack (s384) generalized cleanly:",
+      "session": 387,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "The bash trace `bash -x scripts/usage-stats.sh --json` was the",
+      "session": 387,
+      "heading": "What worked",
+      "sorry_refs": [
+        "bash -x scripts/usage-stats.sh --json"
+      ]
+    },
+    {
+      "description": "Manual `pgrep -a -f` then `grep -E \"$pattern\" | head -5` showed",
+      "session": 387,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pgrep -a -f",
+        "grep -E \"$pattern\" | head -5"
+      ]
+    },
+    {
+      "description": "Composing existing lemmas in sequence (`rw` chain through 4",
+      "session": 388,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw"
+      ]
+    },
+    {
+      "description": "The slope-additivity check (`(2j+1)/2^K` increases by `2/2^K`",
+      "session": 388,
+      "heading": "What worked",
+      "sorry_refs": [
+        "(2j+1)/2^K",
+        "2/2^K"
+      ]
+    },
+    {
+      "description": "The half-piece lemmas `tooth_eq_left/right` (s346, already proved)",
+      "session": 389,
+      "heading": "What worked",
+      "sorry_refs": [
+        "tooth_eq_left/right"
+      ]
+    },
+    {
+      "description": "`nlinarith` closed the `(j+1) * 2 \u2264 2 * 2^(K-1) * 1` goal cleanly",
+      "session": 389,
+      "heading": "What worked",
+      "sorry_refs": [
+        "nlinarith",
+        "(j+1) * 2 \u2264 2 * 2^(K-1) * 1"
+      ]
+    },
+    {
+      "description": "Reusing s389's `tooth_on_left/right_dyadic_subinterval` directly",
+      "session": 390,
+      "heading": "What worked",
+      "sorry_refs": [
+        "tooth_on_left/right_dyadic_subinterval"
+      ]
+    },
+    {
+      "description": "The K=0 base for the eventual induction will use the same shape",
+      "session": 390,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "The \"70% already there\" diagnosis prevented redundant work. The",
+      "session": 391,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Three-tier scoping let each commit land cleanly with full build",
+      "session": 391,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Rational-literal arithmetic at all three levels (Lloyd ceiling",
+      "session": 391,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Anchoring the new axiom in `MathLibDebt.lean` with a precise",
+      "session": 391,
+      "heading": "What worked",
+      "sorry_refs": [
+        "MathLibDebt.lean"
+      ]
     }
   ],
   "successful_strategies": [
@@ -16521,23 +16634,28 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_388",
-      "description": "session 388: briefing ingested; specific strategy events to follow as work begins"
+      "context": "session_392",
+      "description": "session 392: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "strategy",
-      "context": "session_389",
-      "description": "session 389: briefing ingested; specific strategy events to follow as work begins"
+      "context": "relu_squaring_of_yarotsky",
+      "description": "session 392 plan: pick up the carry-forward \u2014 variable-K _at_knot K j is the structurally novel piece blocking PL uniqueness + headline retirement. Start by reading NeuralApproximation.lean to understand what landed in s383-s386 (active-set bridge, _at_one, _at_zero) before picking a sub-lemma."
     },
     {
       "type": "strategy",
-      "context": "tooth_on_dyadic_subinterval",
-      "description": "iter 6 plan: stepping stones toward yarotskyApprox linearity. Prove tooth y = 2y when y \u2208 [j/2^K, (j+1)/2^K] AND j+1 \u2264 2^(K-1) (subinterval in left half); symmetric tooth y = 2-2y for right half. Sets up the toothIter induction step."
+      "context": "yarotskyApprox_affine_on_subinterval",
+      "description": "approach: induct on K via yarotskyApprox_succ_recursion + tooth_on_{left,right}_dyadic_subinterval. Case A (j+1 \u2264 2^K): tooth y = 2y, IH at depth K with same j. Case B (j \u2265 2^K): tooth y = 2-2y, IH at depth K with j' = 2^(K+1) - j - 1. Algebra closes via field_simp + ring."
     },
     {
       "type": "strategy",
-      "context": "session_390",
-      "description": "session 390: briefing ingested; specific strategy events to follow as work begins"
+      "context": "uniformPLApprox_eq_yarotskyApprox",
+      "description": "next bridge: subinterval equality. Both functions affine on same lattice [j/2^K, (j+1)/2^K] with identical closed form ((2j+1)/2^K)\u00b7y - j(j+1)/4^K. Direct equality on each subinterval, then union over all j to cover [0,1]."
+    },
+    {
+      "type": "strategy",
+      "context": "session_393",
+      "description": "session 393: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -20545,10 +20663,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2019,
+    "journal_insights": 2034,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 4,
+    "activity_events": 5,
     "effectiveness_scored": 266
   },
   "by_module": {

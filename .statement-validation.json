@@ -1,10 +1,10 @@
 {
-  "generated": "2026-04-30T21:33:20.068776",
+  "generated": "2026-05-01T08:24:49.599241",
   "stats": {
-    "total": 4,
+    "total": 3,
     "likely_bug": 1,
     "suspicious": 0,
-    "valid": 3,
+    "valid": 2,
     "duplicate_sets": 0
   },
   "results": [
@@ -42,16 +42,6 @@
       "verdict": "VALID",
       "findings": [],
       "extracted_signature": "theorem truncation_eigenvalue_upper_bound_unconditional {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] [FiniteDimensional \u2102 H] (T : H \u2192L[\u2102] H) (_hsa : IsSelfAdjoint T) (k : \u2115) (_hk : k < Module.finrank \u2102 H) : -- The k-th smallest eigenvalue of T (whatever sorted indexing one -- chooses) equals the inf over (k+1)-dimensional subspaces V of the -- sup over nonzero x in V of the Rayleigh quotient. Stated as the -- existence of such a sup-inf characterization for the ei",
-      "goal_state": null
-    },
-    {
-      "name": "relu_squaring_of_yarotsky",
-      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2729,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem relu_squaring_of_yarotsky (M : \u211d) (k : \u2115) (hM : 0 < M) : \u2203 (m : \u2115) (W\u2081 : Matrix (Fin m) (Fin 1) \u211d) (b\u2081 : Fin m \u2192 \u211d) (W\u2082 : Matrix (Fin 1) (Fin m) \u211d) (b\u2082 : Fin 1 \u2192 \u211d), \u2200 x : \u211d, |x| \u2264 M \u2192 |reluMLP W\u2081 b\u2081 W\u2082 b\u2082 (fun _ => x) 0 - x^2| \u2264 2^(-(2 * k : \u2124)) * M^2 := by",
       "goal_state": null
     }
   ],
