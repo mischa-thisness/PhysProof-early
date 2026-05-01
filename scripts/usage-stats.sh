@@ -213,8 +213,8 @@ if session_dirs:
     start = os.path.getmtime(session_dirs[-1])
     elapsed_min = int((datetime.datetime.now().timestamp() - start) / 60)
 
-# 5h window-elapsed complement (i.e. % of window NOT YET elapsed). This
-# used to be called \"budget remaining\" but it's a window-elapsed metric,
+# 5h window-elapsed complement (pct of window NOT YET elapsed). This
+# used to be called budget remaining but is a window-elapsed metric,
 # not a capacity cap — when the window resets the allowance refreshes.
 if five_util >= 0:
     window_unelapsed_pct = 100 - five_util
@@ -228,10 +228,10 @@ acct = sys.argv[3] if len(sys.argv) > 3 else ''
 result = {
     'five_hour_pct': round(five_util, 1),
     'seven_day_pct': round(seven_util, 1),
-    # window_unelapsed_pct: % of the 5h window that has NOT yet elapsed.
-    # Counterintuitive: "more elapsed" = closer to refresh = MORE allowance
-    # available shortly. Keeping legacy key 'budget_remaining_pct' so that
-    # existing dashboards/consumers don't break, with the value reframed
+    # window_unelapsed_pct: pct of the 5h window NOT yet elapsed.
+    # Counterintuitive: more elapsed = closer to refresh = MORE allowance
+    # available shortly. Keeping legacy key budget_remaining_pct so
+    # existing dashboards/consumers do not break, with the value reframed
     # by the renamed local variable.
     'budget_remaining_pct': round(window_unelapsed_pct, 1),
     'five_hour_resets': five_reset,

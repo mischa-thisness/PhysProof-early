@@ -126,12 +126,13 @@ print(r.get('daemons', {}).get('$name', {}).get('pid', 0))
     #    processes that mention the daemon name in a string don't match.
     local pattern=""
     case "$name" in
-        sysmetrics) pattern="^python3? [^ ]*emit-sysmetrics\.py" ;;
-        inverter)   pattern="^bash [^ ]*push-inverter\.sh --loop" ;;
+        sysmetrics) pattern="^[0-9]+ python3? [^ ]*emit-sysmetrics\.py" ;;
+        inverter)   pattern="^[0-9]+ bash [^ ]*push-inverter\.sh --loop" ;;
     esac
     if [ -n "$pattern" ]; then
         local orphans
-        # -a prints full command; we filter with grep -E then strip leading PID
+        # pgrep -a outputs "PID command"; anchor pattern with ^[0-9]+ to match.
+        # awk strips leading PID for the kill list.
         orphans=$(pgrep -u "$USER" -a -f "push-inverter\.sh|emit-sysmetrics\.py" 2>/dev/null \
                   | grep -E "$pattern" \
                   | awk '{print $1}' \
