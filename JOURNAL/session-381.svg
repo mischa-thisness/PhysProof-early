@@ -1,0 +1,84 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg381" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0a0e14"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="parab381" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ef476f" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg381)"/>
+
+  <!-- Title -->
+  <text x="20" y="28" font-family="ui-monospace, monospace" font-size="13" fill="#06d6a0" font-weight="bold">session 381 · uniformPLApprox_three_eq + K=3 knot cases</text>
+  <text x="20" y="46" font-family="ui-monospace, monospace" font-size="10" fill="#8b949e">closed-form sequence K=0,1,2,3 · 4 confirming knot instances at K=3 · empirical depth extends</text>
+
+  <!-- Single big plot showing all 4 K-levels of PL approximants overlaid -->
+  <!-- x ∈ [0, 1] → [80, 580]; y ∈ [0, 1] → [240, 80] -->
+
+  <line x1="80" y1="240" x2="580" y2="240" stroke="#30363d" stroke-width="1"/>
+  <line x1="80" y1="240" x2="80" y2="80" stroke="#30363d" stroke-width="1"/>
+  <text x="76" y="258" font-family="ui-monospace, monospace" font-size="9" fill="#888">0</text>
+  <text x="572" y="258" font-family="ui-monospace, monospace" font-size="9" fill="#888">1</text>
+  <text x="62" y="244" font-family="ui-monospace, monospace" font-size="9" fill="#888">0</text>
+  <text x="62" y="84" font-family="ui-monospace, monospace" font-size="9" fill="#888">1</text>
+
+  <!-- Parabola y = x² (smooth) -->
+  <path d="M 80 240 Q 280 240 580 80" fill="none" stroke="url(#parab381)" stroke-width="2.5" opacity="0.85"/>
+
+  <!-- K=1: 2 segments, knots at 0, 1/2, 1 with values 0, 1/4, 1 -->
+  <!-- y(1/2) = 1/4 → 240 - 40 = 200; x(1/2)=80+250=330 -->
+  <polyline points="80,240 330,200 580,80" fill="none" stroke="#444" stroke-width="1" opacity="0.5"/>
+
+  <!-- K=2: 4 segments through (0,0), (1/4, 1/16), (1/2, 1/4), (3/4, 9/16), (1, 1) -->
+  <!-- y(1/4)=1/16→230, y(3/4)=9/16→150 -->
+  <polyline points="80,240 205,230 330,200 455,150 580,80" fill="none" stroke="#666" stroke-width="1.2" opacity="0.6"/>
+
+  <!-- K=3: 8 segments through knots at 0, 1/8, ..., 1 with values 0, 1/64, 1/16, 9/64, 1/4, 25/64, 9/16, 49/64, 1 -->
+  <!-- x positions: 0→80, 1/8→142.5, 2/8→205, 3/8→267.5, 4/8→330, 5/8→392.5, 6/8→455, 7/8→517.5, 1→580 -->
+  <!-- y values (mapped y_view = 240 - 160y):
+    y(1/8) = 1/64  → 240 - 2.5 = 237.5
+    y(2/8) = 4/64  → 240 - 10  = 230
+    y(3/8) = 9/64  → 240 - 22.5 = 217.5
+    y(4/8) = 16/64 → 240 - 40  = 200
+    y(5/8) = 25/64 → 240 - 62.5 = 177.5
+    y(6/8) = 36/64 → 240 - 90  = 150
+    y(7/8) = 49/64 → 240 - 122.5 = 117.5
+  -->
+  <polyline points="80,240 142.5,237.5 205,230 267.5,217.5 330,200 392.5,177.5 455,150 517.5,117.5 580,80"
+            fill="none" stroke="#118ab2" stroke-width="1.6"/>
+
+  <!-- Knot dots at K=3 — mark s381's confirming instances (j=2,3,4,6) -->
+  <circle cx="205" cy="230" r="5" fill="#06d6a0" stroke="#0a0e14" stroke-width="1.5"/>
+  <circle cx="267.5" cy="217.5" r="5" fill="#06d6a0" stroke="#0a0e14" stroke-width="1.5"/>
+  <circle cx="330" cy="200" r="5" fill="#06d6a0" stroke="#0a0e14" stroke-width="1.5"/>
+  <circle cx="455" cy="150" r="5" fill="#06d6a0" stroke="#0a0e14" stroke-width="1.5"/>
+
+  <!-- Other K=3 knots (unmarked dots for context) -->
+  <circle cx="80" cy="240" r="3" fill="#444"/>
+  <circle cx="142.5" cy="237.5" r="3" fill="#444"/>
+  <circle cx="392.5" cy="177.5" r="3" fill="#444"/>
+  <circle cx="517.5" cy="117.5" r="3" fill="#444"/>
+  <circle cx="580" cy="80" r="3" fill="#444"/>
+
+  <!-- Caption inside plot -->
+  <text x="100" y="95" font-family="ui-monospace, monospace" font-size="10" fill="#666" font-style="italic">y = x²  (gold/red)</text>
+  <text x="100" y="108" font-family="ui-monospace, monospace" font-size="9" fill="#444">K=1 (faint) · K=2 (mid) · K=3 (cyan)</text>
+
+  <!-- Right side: closed-form sequence -->
+  <text x="610" y="80" font-family="ui-monospace, monospace" font-size="11" fill="#c9d1d9" font-weight="bold">Closed-form sequence</text>
+
+  <text x="610" y="105" font-family="ui-monospace, monospace" font-size="9" fill="#666">K=0:  uniformPLApprox 0 y = y</text>
+  <text x="610" y="120" font-family="ui-monospace, monospace" font-size="9" fill="#666">K=1:  y/2 + relu(y − 1/2)</text>
+  <text x="610" y="135" font-family="ui-monospace, monospace" font-size="9" fill="#666">K=2:  y/4 + (1/2)·Σⱼ₌₁₋₃ relu(y − j/4)</text>
+  <text x="610" y="150" font-family="ui-monospace, monospace" font-size="10" fill="#06d6a0">K=3:  y/8 + (1/4)·Σⱼ₌₁₋₇ relu(y − j/8)</text>
+
+  <text x="610" y="180" font-family="ui-monospace, monospace" font-size="11" fill="#c9d1d9" font-weight="bold">K=3 confirming instances (s381)</text>
+  <text x="610" y="200" font-family="ui-monospace, monospace" font-size="9" fill="#06d6a0">j=2:  uniformPLApprox 3 (2/8) = (2/8)²</text>
+  <text x="610" y="215" font-family="ui-monospace, monospace" font-size="9" fill="#06d6a0">j=3:  uniformPLApprox 3 (3/8) = (3/8)²</text>
+  <text x="610" y="248" font-family="ui-monospace, monospace" font-size="9" fill="#06d6a0">j=4:  uniformPLApprox 3 (4/8) = (4/8)²</text>
+  <text x="610" y="263" font-family="ui-monospace, monospace" font-size="9" fill="#06d6a0">j=6:  uniformPLApprox 3 (6/8) = (6/8)²</text>
+</svg>
