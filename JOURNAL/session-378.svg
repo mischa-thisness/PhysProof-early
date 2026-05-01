@@ -1,0 +1,77 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg378" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0a0e14"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="parab378" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ef476f" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg378)"/>
+
+  <!-- Title -->
+  <text x="20" y="28" font-family="ui-monospace, monospace" font-size="13" fill="#06d6a0" font-weight="bold">session 378 · interior knots pinned</text>
+  <text x="20" y="46" font-family="ui-monospace, monospace" font-size="10" fill="#8b949e">4 confirming instances · K=1 j=1, K=2 j=1,2,3 · empirical foundation for variable-K _at_knot</text>
+
+  <!-- Single big plot showing parabola y = x² with K=2 PL approximant + all knots -->
+  <!-- x ∈ [0, 1] → [80, 580]; y ∈ [0, 1] → [240, 80] -->
+
+  <!-- Axes -->
+  <line x1="80" y1="240" x2="580" y2="240" stroke="#30363d" stroke-width="1"/>
+  <line x1="80" y1="240" x2="80" y2="80" stroke="#30363d" stroke-width="1"/>
+  <text x="76" y="258" font-family="ui-monospace, monospace" font-size="9" fill="#888">0</text>
+  <text x="180" y="258" font-family="ui-monospace, monospace" font-size="9" fill="#888">1/4</text>
+  <text x="305" y="258" font-family="ui-monospace, monospace" font-size="9" fill="#888">1/2</text>
+  <text x="430" y="258" font-family="ui-monospace, monospace" font-size="9" fill="#888">3/4</text>
+  <text x="572" y="258" font-family="ui-monospace, monospace" font-size="9" fill="#888">1</text>
+  <text x="62" y="244" font-family="ui-monospace, monospace" font-size="9" fill="#888">0</text>
+  <text x="62" y="84" font-family="ui-monospace, monospace" font-size="9" fill="#888">1</text>
+
+  <!-- Parabola y = x² (smooth quadratic via cubic bezier) -->
+  <path d="M 80 240 Q 280 240 580 80" fill="none" stroke="url(#parab378)" stroke-width="2.5" opacity="0.85"/>
+
+  <!-- PL approximant K=2 lines: knots at (0,0), (1/4, 1/16), (1/2, 1/4), (3/4, 9/16), (1, 1) -->
+  <!-- y values mapped to viewport: y=0→240, y=1→80; so y_view = 240 - 160y -->
+  <!-- 1/16 → 240 - 10 = 230; 1/4 → 240 - 40 = 200; 9/16 → 240 - 90 = 150; 1 → 80 -->
+  <!-- x: 1/4→205, 1/2→330, 3/4→455, 1→580 -->
+  <polyline points="80,240 205,230 330,200 455,150 580,80"
+            fill="none" stroke="#118ab2" stroke-width="2"/>
+
+  <!-- Knot dots: 4 endpoints (gold), 4 interior previously unproven (now green for s378) -->
+  <!-- Endpoints proven before this session (s366: x=0, s377: x=1, s374 K=0/1/2 at y=1) -->
+  <circle cx="80" cy="240" r="5" fill="#ffd166" stroke="#0a0e14" stroke-width="1.5"/>
+  <circle cx="580" cy="80" r="5" fill="#ffd166" stroke="#0a0e14" stroke-width="1.5"/>
+
+  <!-- Interior knots PROVED THIS SESSION (s378): K=1 j=1 at x=1/2, K=2 j=1,2,3 at x=1/4,1/2,3/4 -->
+  <circle cx="205" cy="230" r="5" fill="#06d6a0" stroke="#0a0e14" stroke-width="1.5"/>
+  <circle cx="330" cy="200" r="5" fill="#06d6a0" stroke="#0a0e14" stroke-width="1.5"/>
+  <circle cx="455" cy="150" r="5" fill="#06d6a0" stroke="#0a0e14" stroke-width="1.5"/>
+
+  <!-- Annotations on the new knots -->
+  <text x="190" y="222" font-family="ui-monospace, monospace" font-size="9" fill="#06d6a0">1/16</text>
+  <text x="316" y="192" font-family="ui-monospace, monospace" font-size="9" fill="#06d6a0">1/4</text>
+  <text x="441" y="142" font-family="ui-monospace, monospace" font-size="9" fill="#06d6a0">9/16</text>
+
+  <!-- Small caption inside plot -->
+  <text x="100" y="100" font-family="ui-monospace, monospace" font-size="10" fill="#666" font-style="italic">y = x²  ·  K=2 PL approx</text>
+
+  <!-- Right side: list of pinned knots -->
+  <text x="610" y="80" font-family="ui-monospace, monospace" font-size="11" fill="#c9d1d9" font-weight="bold">Pinned knot values</text>
+
+  <text x="610" y="105" font-family="ui-monospace, monospace" font-size="9" fill="#ffd166">endpoints (prior)</text>
+  <text x="620" y="120" font-family="ui-monospace, monospace" font-size="9" fill="#8b949e">K=0,1,2  y=0,1  (s366, s374, s377)</text>
+
+  <text x="610" y="145" font-family="ui-monospace, monospace" font-size="9" fill="#06d6a0">interior (today, s378)</text>
+  <text x="620" y="160" font-family="ui-monospace, monospace" font-size="9" fill="#c9d1d9">uniformPLApprox 1 (1/2) = 1/4</text>
+  <text x="620" y="175" font-family="ui-monospace, monospace" font-size="9" fill="#c9d1d9">uniformPLApprox 2 (1/4) = 1/16</text>
+  <text x="620" y="190" font-family="ui-monospace, monospace" font-size="9" fill="#c9d1d9">uniformPLApprox 2 (1/2) = 1/4</text>
+  <text x="620" y="205" font-family="ui-monospace, monospace" font-size="9" fill="#c9d1d9">uniformPLApprox 2 (3/4) = 9/16</text>
+
+  <text x="610" y="218" font-family="ui-monospace, monospace" font-size="9" fill="#666">→ variable-K _at_knot K j</text>
+
+  <!-- Bottom legend -->
+  <text x="20" y="290" font-family="ui-monospace, monospace" font-size="9" fill="#666" font-style="italic">9 confirming instances · the variable-K identity is now empirically constrained at every small (K, j) tested</text>
+</svg>
