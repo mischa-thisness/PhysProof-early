@@ -2868,6 +2868,55 @@ private lemma aux_sum_one_minus_succ_div (n : ℕ) (D : ℝ) (hD : D ≠ 0) :
     field_simp
     ring
 
+/-- **Generalized auxiliary arithmetic-series identity** (session 380).
+
+    For any `n : ℕ`, real `y`, and nonzero `D : ℝ`,
+
+      `∑ j ∈ Finset.range n, (y - (↑j + 1) / D) = ↑n · y − ↑n · (↑n + 1) / (2D)`.
+
+    Generalizes `aux_sum_one_minus_succ_div` (s377) from the specific
+    `y = 1` to arbitrary `y`. Same induction template + `field_simp; ring`
+    inductive step. Auxiliary for `uniformPLApprox_at_last_inner_knot`
+    and any other knot-value lemma whose y is non-`1`. -/
+private lemma aux_sum_y_minus_succ_div (n : ℕ) (y D : ℝ) (hD : D ≠ 0) :
+    ∑ j ∈ Finset.range n, (y - ((j : ℝ) + 1) / D)
+    = (n : ℝ) * y - (n : ℝ) * ((n : ℝ) + 1) / (2 * D) := by
+  induction n with
+  | zero => simp
+  | succ m ih =>
+    rw [Finset.sum_range_succ, ih]
+    push_cast
+    field_simp
+    ring
+
+/-- **Generalized list-to-Finset bridge for `yarotskyTerms` at variable `y`**
+    (session 380).
+
+    Mirrors `yarotskyTerms_at_one_sum_finset` (s373) with the `y = 1`
+    specialization replaced by an arbitrary `y : ℝ`. The list-sum of
+    `p.1 · (y − p.2)` reshapes to a `Finset.sum` over `range (2^K − 1)`.
+
+    Generalization is structurally trivial: the proof depends only on
+    list-shape manipulations (`List.flatMap_pure_eq_map`, `List.map_map`,
+    `Finset.sum_range_succ`), not on the value `y`. -/
+lemma yarotskyTerms_at_y_sum_finset (K : ℕ) (y : ℝ) :
+    ((yarotskyTerms K).map (fun p : ℝ × ℝ => p.1 * (y - p.2))).sum
+    = ∑ j ∈ Finset.range (2 ^ K - 1),
+        (2 / (2 : ℝ) ^ K) * (y - ((j : ℝ) + 1) / 2 ^ K) := by
+  unfold yarotskyTerms
+  rw [show ((do let a ← List.range (2 ^ K - 1); pure (↑a : ℝ)) : List ℝ)
+          = (List.range (2 ^ K - 1)).flatMap (pure ∘ (Nat.cast : ℕ → ℝ))
+        from rfl]
+  rw [List.flatMap_pure_eq_map, List.map_map, List.map_map]
+  generalize (2 ^ K - 1 : ℕ) = n
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [List.range_succ, List.map_append, List.sum_append, List.map_cons,
+        List.map_nil, List.sum_cons, List.sum_nil, add_zero,
+        Finset.sum_range_succ, ih]
+    simp [Function.comp_apply]
+
 /-- **`uniformPLApprox K 1 = 1`** — the right-knot identity (session 377).
 
     The Yarotsky depth-`K` PL interpolant equals 1 at `y = 1` for every
@@ -2945,6 +2994,57 @@ private lemma aux_sum_one_minus_succ_div (n : ℕ) (D : ℝ) (hD : D ≠ 0) :
     have hinv_nn : (0 : ℝ) ≤ ((2 : ℝ) ^ K)⁻¹ := by positivity
     rw [div_eq_mul_inv, div_eq_mul_inv]
     exact mul_le_mul_of_nonneg_right h1 hinv_nn
+
+/-- **Variable-`K` rightmost-interior knot identity** (session 380).
+
+    `uniformPLApprox K ((2^K - 1)/2^K) = ((2^K - 1)/2^K)²` — the PL
+    interpolant agrees with `y²` at the **rightmost interior knot**
+    `(2^K - 1)/2^K` for every `K ≥ 1`. (For `K = 0`, `2^0 - 1 = 0` so
+    the rightmost interior knot collapses to the leftmost endpoint and
+    the lemma is `_at_zero`-equivalent — we restrict to `K ≥ 1`.)
+
+    **Mechanism.** At `y = (2^K - 1)/2^K`, every threshold
+    `(n+1)/2^K` with `n ∈ range (2^K - 1)` (i.e., `n ≤ 2^K - 2`)
+    satisfies `(n+1)/2^K ≤ (2^K - 1)/2^K`. So `plReluSum_above_thresholds`
+    (s370) applies; then `yarotskyTerms_at_y_sum_finset` (s380) bridges
+    the list-sum to a Finset-sum, `aux_sum_y_minus_succ_div` (s380)
+    evaluates the arithmetic series, and `field_simp + ring` close.
+
+    Companion to `uniformPLApprox_at_first_knot` (s379, j=1) and
+    `uniformPLApprox_at_one` (s377, j=2^K). After s380, the variable-K
+    knot identity is pinned at four j-values: 0, 1, 2^K-1, 2^K. -/
+@[simp] lemma uniformPLApprox_at_last_inner_knot (K : ℕ) (hK : 1 ≤ K) :
+    Yarotsky.uniformPLApprox K (((2 ^ K - 1 : ℕ) : ℝ) / 2 ^ K)
+    = (((2 ^ K - 1 : ℕ) : ℝ) / 2 ^ K) ^ 2 := by
+  rw [uniformPLApprox_eq_plReluSum]
+  rw [Yarotsky.plReluSum_above_thresholds _ _ _ ?h_thresh]
+  · rw [yarotskyTerms_at_y_sum_finset]
+    -- Goal: 1/2^K * y + ∑ j, (2/2^K) * (y - (j+1)/2^K) = y²
+    --       where y = ((2^K - 1 : ℕ) : ℝ) / 2^K
+    have hpow_pos : (0 : ℝ) < (2 : ℝ) ^ K := by positivity
+    have hpow_ne : (2 : ℝ) ^ K ≠ 0 := ne_of_gt hpow_pos
+    have hpow_one_le : (1 : ℕ) ≤ 2 ^ K := Nat.one_le_two_pow
+    have hcast : ((2 ^ K - 1 : ℕ) : ℝ) = (2 : ℝ) ^ K - 1 := by
+      rw [Nat.cast_sub hpow_one_le]; push_cast; ring
+    rw [← Finset.mul_sum]
+    rw [aux_sum_y_minus_succ_div _ _ _ hpow_ne]
+    rw [hcast]
+    field_simp
+    ring
+  case h_thresh =>
+    intro p hp
+    -- Show p.2 ≤ ((2^K - 1)/2^K)
+    unfold yarotskyTerms at hp
+    rcases List.mem_map.mp hp with ⟨(j : ℝ), hj_mem, rfl⟩
+    simp only [List.bind_eq_flatMap, List.mem_flatMap, List.mem_singleton,
+               List.pure_def] at hj_mem
+    rcases hj_mem with ⟨n, hn_in, rfl⟩
+    rw [List.mem_range] at hn_in
+    -- n < 2^K - 1, so n + 1 ≤ 2^K - 1
+    have h_succ_le_nat : (n + 1 : ℕ) ≤ 2 ^ K - 1 := by omega
+    have h_succ_le_r : ((n : ℝ) + 1) ≤ ((2 ^ K - 1 : ℕ) : ℝ) := by exact_mod_cast h_succ_le_nat
+    rw [div_eq_mul_inv, div_eq_mul_inv]
+    exact mul_le_mul_of_nonneg_right h_succ_le_r (by positivity)
 
 /-- **Variable-`K` scaled pos-neg form for `uniformPLApprox`** (session 358).
 
