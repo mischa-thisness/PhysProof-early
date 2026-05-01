@@ -1557,27 +1557,27 @@ function renderInline(s) {
   return out;
 }
 
+function renderLazyJournalContent(el) {
+  if (!el) return;
+  var contentEl = el.querySelector('.journal-content');
+  if (!contentEl || !contentEl.getAttribute('data-lazy')) return;
+  var mdKey = contentEl.getAttribute('data-lazy');
+  var sess = (appData && appData.sessions || []).find(function(s) {
+    return String(s.id || s.session_id || '') === mdKey;
+  });
+  if (!sess) return; // leave data-lazy in place so a later refresh with fresh data can render
+  var mdHtml = '';
+  if (sess.svg) mdHtml += '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + (typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(sess.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" '), {USE_PROFILES: {svg: true, svgFilters: true}, ADD_ATTR: ['style']}) : esc(sess.svg)) + '<a class="teaching-help" href="/teaching" target="_blank" rel="noopener" title="What is this graphic? &#183; Six teaching templates">?</a></div>';
+  mdHtml += sess.markdown ? renderMd(sess.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(sess.summary || 'No content') + '</div>';
+  contentEl.innerHTML = mdHtml;
+  contentEl.removeAttribute('data-lazy');
+}
+
 function toggleJournal(sid) {
   var el = document.getElementById('je-' + sid);
   if (!el) return;
   el.classList.toggle('open');
-  // Lazy render: render markdown on first expand
-  if (el.classList.contains('open')) {
-    var contentEl = el.querySelector('.journal-content');
-    if (contentEl && contentEl.getAttribute('data-lazy')) {
-      var mdKey = contentEl.getAttribute('data-lazy');
-      var sess = (appData && appData.sessions || []).find(function(s) {
-        return String(s.id || s.session_id || '') === mdKey;
-      });
-      if (sess) {
-        var mdHtml = '';
-        if (sess.svg) mdHtml += '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + (typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(sess.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" '), {USE_PROFILES: {svg: true, svgFilters: true}, ADD_ATTR: ['style']}) : esc(sess.svg)) + '<a class="teaching-help" href="/teaching" target="_blank" rel="noopener" title="What is this graphic? · Six teaching templates">?</a></div>';
-        mdHtml += sess.markdown ? renderMd(sess.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(sess.summary || 'No content') + '</div>';
-        contentEl.innerHTML = mdHtml;
-      }
-      contentEl.removeAttribute('data-lazy');
-    }
-  }
+  if (el.classList.contains('open')) renderLazyJournalContent(el);
 }
 
 function showStatTip(which) {
@@ -14286,10 +14286,14 @@ async function fetchData(retries) {
     renderStats();
     renderCurrentView();
     if (isFirstLoad) updateToggleIcon();
-    // Restore open journal entries
+    // Restore open journal entries — and re-trigger lazy markdown render.
+    // Re-rendering resets non-first entries to data-lazy Loading... stubs;
+    // re-applying the open class alone would leave them stuck on Loading.
     Object.keys(openEntries).forEach(function(id) {
       var el = document.getElementById(id);
-      if (el) el.classList.add('open');
+      if (!el) return;
+      el.classList.add('open');
+      renderLazyJournalContent(el);
     });
     // Restore panel scroll positions
     var restoredPanel = document.querySelector('.journal-panel');
