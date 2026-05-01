@@ -1920,6 +1920,24 @@ lemma uniformPLApprox_two_eq (y : ℝ) :
   simp [List.range_succ, List.range_zero, pow_succ, show (2 : ℝ) ^ 2 = 4 from by norm_num]
   ring
 
+/-- Sanity check: `uniformPLApprox 3 y = y/8 + (1/4)·(Σⱼ relu(y - j/8))` for
+    `j ∈ {1, 2, 3, 4, 5, 6, 7}` (session 381). At `k = 3`, `2^k = 8`, mesh
+    size `1/8`, jump amount `2/8 = 1/4`, and `List.range (2^3 − 1) = [0, …, 6]`,
+    giving seven relu terms at thresholds `(j+1)/8` for `j ∈ {0, …, 6}`,
+    each with output weight `1/4`.
+
+    Continues the `_zero/_one/_two` closed-form sequence to enable K=3
+    specific-case knot identities (s378-style confirming instances). -/
+lemma uniformPLApprox_three_eq (y : ℝ) :
+    uniformPLApprox 3 y =
+      y / 8 + (1 / 4) * relu (y - 1 / 8) + (1 / 4) * relu (y - 2 / 8)
+            + (1 / 4) * relu (y - 3 / 8) + (1 / 4) * relu (y - 4 / 8)
+            + (1 / 4) * relu (y - 5 / 8) + (1 / 4) * relu (y - 6 / 8)
+            + (1 / 4) * relu (y - 7 / 8) := by
+  unfold uniformPLApprox plReluSum
+  simp [List.range_succ, List.range_zero, pow_succ, show (2 : ℝ) ^ 3 = 8 from by norm_num]
+  ring
+
 /-- **Variable-`K` knot value at `y = 0`** (session 366).
 
     `uniformPLApprox K 0 = 0` — the PL interpolant agrees with `y²` at the
@@ -2088,6 +2106,36 @@ lemma plReluSum_below_thresholds (slope0 y : ℝ) (terms : List (ℝ × ℝ))
 @[simp] lemma uniformPLApprox_two_at_three_quarters :
     uniformPLApprox 2 (3/4) = (3/4 : ℝ)^2 := by
   rw [uniformPLApprox_two_eq]
+  unfold relu
+  norm_num
+
+/-- **K=3 specific-case knot identities** (session 381).
+
+    Confirming instances at depth K=3 — extends the s378 K=1/K=2
+    confirming-instance pattern. Each closes via the s381 closed form
+    `uniformPLApprox_three_eq` + relu unfold + `norm_num`. Adds 4 more
+    pinned (K, j) instances to the empirical knot-coverage table. -/
+@[simp] lemma uniformPLApprox_three_at_two_eighths :
+    uniformPLApprox 3 (2 / 8) = (2 / 8 : ℝ) ^ 2 := by
+  rw [uniformPLApprox_three_eq]
+  unfold relu
+  norm_num
+
+@[simp] lemma uniformPLApprox_three_at_three_eighths :
+    uniformPLApprox 3 (3 / 8) = (3 / 8 : ℝ) ^ 2 := by
+  rw [uniformPLApprox_three_eq]
+  unfold relu
+  norm_num
+
+@[simp] lemma uniformPLApprox_three_at_four_eighths :
+    uniformPLApprox 3 (4 / 8) = (4 / 8 : ℝ) ^ 2 := by
+  rw [uniformPLApprox_three_eq]
+  unfold relu
+  norm_num
+
+@[simp] lemma uniformPLApprox_three_at_six_eighths :
+    uniformPLApprox 3 (6 / 8) = (6 / 8 : ℝ) ^ 2 := by
+  rw [uniformPLApprox_three_eq]
   unfold relu
   norm_num
 
