@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-30T18:48:18-06:00 -->
+<!-- Last updated: 2026-04-30T18:56:50-06:00 -->
 
 ## Current Project State
 
@@ -691,17 +691,20 @@ Build completed successfully.
 - `annihilationComponent_adjoint` — session 237
 
 ### Sessions Completed
-       381 sessions
+       382 sessions
 
 ### Next Priority
-Continuing the loop, options for iter 6:
+Continuing the loop, options for iter 7:
 
-1. **Variable-K interior `_at_knot K j`** — the structurally novel piece.
-   ~80-150 LOC. Needs an active-set list-to-Finset filter bridge.
-2. **PL interpolant uniqueness** — independent of `_at_knot`. Could
-   pivot to this if the active-set bridge cascades.
-3. **Variable-K error bound** — depends on `_at_knot`.
-4. **Headline composition** — depends on all of the above.
+1. **Use today's lemma to prove `yarotskyTerms_take_eq` or
+   `yarotskyTerms_drop_eq`** — the next piece of the active-set bridge
+   stack. ~15-25 LOC.
 
-The interior `_at_knot K j` is the bottleneck. After 5 iterations of
-boundary infra
+2. **Try interior `uniformPLApprox_at_knot K j` directly** — using
+   today's structural form + plReluSum_split_active. ~80-150 LOC,
+   risky.
+
+3. **Pivot to PL interpolant uniqueness** — independent lemma that
+   doesn't need `_at_knot`. ~40 LOC.
+
+4. **Continue K-axis** to K=4 closed form + cases. ~30 L

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T18:47:58.971581",
+  "generated": "2026-04-30T18:56:30.548896",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14360,6 +14360,30 @@
       "session": 377,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "`do let a \u2190 l; pure (f a)`           [most readable]",
+      "session": 382,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "do let a \u2190 l; pure (f a)"
+      ]
+    },
+    {
+      "description": "`l.flatMap (pure \u2218 f)`                [intermediate]",
+      "session": 382,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "l.flatMap (pure \u2218 f)"
+      ]
+    },
+    {
+      "description": "`l.map f`                              [most algorithmic]",
+      "session": 382,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "l.map f"
+      ]
     }
   ],
   "successful_strategies": [
@@ -16569,6 +16593,16 @@
       "type": "strategy",
       "context": "uniformPLApprox_three_eq",
       "description": "iter 5 / session 381: derive K=3 closed form following K=2's template (uniformPLApprox_two_eq). 7 relus, expected ~15 LOC. Continues the K-coverage extension and enables K=3 specific knot cases as confirming instances."
+    },
+    {
+      "type": "strategy",
+      "context": "session_382",
+      "description": "session 382: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "yarotskyTerms_eq_range_map",
+      "description": "iter 6: prove the clean structural form yarotskyTerms K = (List.range (2^K-1)).map f. Decouples list-shape reasoning from do-block desugaring. Sets up future take/drop lemmas for the active-set bridge toward interior _at_knot K j."
     }
   ],
   "effectiveness": [
@@ -20576,10 +20610,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2016,
+    "journal_insights": 2019,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 15,
+    "activity_events": 17,
     "effectiveness_scored": 266
   },
   "by_module": {
