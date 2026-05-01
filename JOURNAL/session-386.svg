@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#1a2240"/>
+    </linearGradient>
+    <linearGradient id="lhs" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7be0ff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="rhs" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="meet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8c8"/>
+      <stop offset="50%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg3)"/>
+
+  <!-- Title -->
+  <text x="20" y="28" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="#e2e8f0" font-weight="600">
+    session 386 · two definitions, one knot lattice
+  </text>
+  <text x="880" y="28" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#94a3b8">
+    iter 3 · 1 proved · sorry-free
+  </text>
+
+  <!-- LEFT side: uniformPLApprox (plReluSum form) -->
+  <text x="100" y="65" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#7be0ff" font-weight="600">
+    uniformPLApprox K
+  </text>
+  <text x="100" y="80" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#94a3b8">
+    plReluSum form (s384)
+  </text>
+  <rect x="30" y="92" width="140" height="40" fill="url(#lhs)" rx="4"/>
+  <text x="100" y="108" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#0b1020" font-weight="600">
+    slope0 · y
+  </text>
+  <text x="100" y="122" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#0b1020" font-weight="600">
+    + Σ jump · relu(y - t)
+  </text>
+  <text x="100" y="155" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#94a3b8">
+    via active-set bridge
+  </text>
+  <text x="100" y="167" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#94a3b8">
+    + aux_sum_y_minus_succ_div
+  </text>
+
+  <!-- Both sides funnel arrows toward the center -->
+  <path d="M 175 130 Q 240 130 290 175" stroke="#7be0ff" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M 725 130 Q 660 130 610 175" stroke="#22c55e" stroke-width="2" fill="none" opacity="0.7"/>
+
+  <!-- RIGHT side: yarotskyApprox (recursion form) -->
+  <text x="800" y="65" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#22c55e" font-weight="600">
+    yarotskyApprox K
+  </text>
+  <text x="800" y="80" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#94a3b8">
+    recursion form (Yarotsky 2017)
+  </text>
+  <rect x="730" y="92" width="140" height="40" fill="url(#rhs)" rx="4"/>
+  <text x="800" y="108" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#0b1020" font-weight="600">
+    x − Σ_s tooth^s(x)
+  </text>
+  <text x="800" y="122" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#0b1020" font-weight="600">
+    / 4^(s+1)
+  </text>
+  <text x="800" y="155" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#94a3b8">
+    induction on K
+  </text>
+  <text x="800" y="167" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#94a3b8">
+    + tooth_eq_left/right split
+  </text>
+
+  <!-- CENTER: convergence at the knot lattice -->
+  <text x="450" y="190" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#fef3c7" font-weight="700">
+    both = (j/2^K)²    at every dyadic knot
+  </text>
+
+  <!-- Knot lattice (K=3 visualization) — the meeting point -->
+  <line x1="290" y1="220" x2="610" y2="220" stroke="#fbbf24" stroke-width="2"/>
+  <g>
+    <circle cx="290" cy="220" r="9" fill="url(#meet)"/><circle cx="290" cy="220" r="3.5" fill="#fef3c7"/>
+    <circle cx="330" cy="220" r="9" fill="url(#meet)"/><circle cx="330" cy="220" r="3.5" fill="#fef3c7"/>
+    <circle cx="370" cy="220" r="9" fill="url(#meet)"/><circle cx="370" cy="220" r="3.5" fill="#fef3c7"/>
+    <circle cx="410" cy="220" r="9" fill="url(#meet)"/><circle cx="410" cy="220" r="3.5" fill="#fef3c7"/>
+    <circle cx="450" cy="220" r="9" fill="url(#meet)"/><circle cx="450" cy="220" r="3.5" fill="#fef3c7"/>
+    <circle cx="490" cy="220" r="9" fill="url(#meet)"/><circle cx="490" cy="220" r="3.5" fill="#fef3c7"/>
+    <circle cx="530" cy="220" r="9" fill="url(#meet)"/><circle cx="530" cy="220" r="3.5" fill="#fef3c7"/>
+    <circle cx="570" cy="220" r="9" fill="url(#meet)"/><circle cx="570" cy="220" r="3.5" fill="#fef3c7"/>
+    <circle cx="610" cy="220" r="10" fill="url(#meet)"/><circle cx="610" cy="220" r="4" fill="#fef3c7"/>
+  </g>
+  <text x="290" y="245" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">0</text>
+  <text x="450" y="245" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">j/2^K</text>
+  <text x="610" y="245" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">1</text>
+
+  <!-- Bottom captions -->
+  <text x="100" y="262" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#7be0ff" font-weight="600">
+    s385: uniformPLApprox_at_knot · j ∈ {0,…,2^K}
+  </text>
+
+  <text x="800" y="262" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#22c55e" font-weight="600">
+    s386: yarotskyApprox_at_knot · j ∈ {0,…,2^K}
+  </text>
+
+  <text x="450" y="270" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#fef3c7">
+    bridge piece next:  uniformPLApprox K = yarotskyApprox K   on [0,1]
+  </text>
+</svg>
