@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#1a2240"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg5)"/>
+
+  <!-- Title -->
+  <text x="20" y="28" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="#e2e8f0" font-weight="600">
+    session 388 · slope ladder: (2j+1)/2^K per subinterval
+  </text>
+  <text x="880" y="28" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#94a3b8">
+    iter 5 · 1 proved · sorry-free
+  </text>
+
+  <!-- The slope ladder: 8 subintervals at K=3, slopes 1/8, 3/8, 5/8, 7/8, 9/8, 11/8, 13/8, 15/8 -->
+  <!-- Visualize as growing tilts, side by side, each labeled with its slope -->
+
+  <line x1="50" y1="220" x2="850" y2="220" stroke="#475569" stroke-width="1"/>
+
+  <!-- 8 subintervals, each shows its slope tilt and label -->
+  <g font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#cbd5e1">
+    <!-- Subinterval 1: slope 1/8 -->
+    <line x1="60" y1="215" x2="160" y2="200" stroke="#22c55e" stroke-width="3"/>
+    <text x="110" y="240" text-anchor="middle">[0, 1/8]</text>
+    <text x="110" y="255" text-anchor="middle" fill="#22c55e" font-weight="600">slope 1/8</text>
+
+    <!-- Subinterval 2: slope 3/8 -->
+    <line x1="170" y1="215" x2="270" y2="186" stroke="#22c55e" stroke-width="3"/>
+    <text x="220" y="240" text-anchor="middle">[1/8, 2/8]</text>
+    <text x="220" y="255" text-anchor="middle" fill="#7be0ff" font-weight="600">3/8</text>
+
+    <!-- Subinterval 3: slope 5/8 -->
+    <line x1="280" y1="215" x2="380" y2="170" stroke="#7be0ff" stroke-width="3"/>
+    <text x="330" y="240" text-anchor="middle">[2/8, 3/8]</text>
+    <text x="330" y="255" text-anchor="middle" fill="#7be0ff" font-weight="600">5/8</text>
+
+    <!-- Subinterval 4: slope 7/8 -->
+    <line x1="390" y1="215" x2="490" y2="155" stroke="#7be0ff" stroke-width="3"/>
+    <text x="440" y="240" text-anchor="middle">[3/8, 4/8]</text>
+    <text x="440" y="255" text-anchor="middle" fill="#a78bfa" font-weight="600">7/8</text>
+
+    <!-- Subinterval 5: slope 9/8 -->
+    <line x1="500" y1="215" x2="600" y2="138" stroke="#a78bfa" stroke-width="3"/>
+    <text x="550" y="240" text-anchor="middle">[4/8, 5/8]</text>
+    <text x="550" y="255" text-anchor="middle" fill="#a78bfa" font-weight="600">9/8</text>
+
+    <!-- Subinterval 6: slope 11/8 -->
+    <line x1="610" y1="215" x2="710" y2="120" stroke="#a78bfa" stroke-width="3"/>
+    <text x="660" y="240" text-anchor="middle">[5/8, 6/8]</text>
+    <text x="660" y="255" text-anchor="middle" fill="#fbbf24" font-weight="600">11/8</text>
+
+    <!-- Subinterval 7: slope 13/8 -->
+    <line x1="720" y1="215" x2="820" y2="100" stroke="#fbbf24" stroke-width="3"/>
+    <text x="770" y="240" text-anchor="middle">[6/8, 7/8]</text>
+    <text x="770" y="255" text-anchor="middle" fill="#fbbf24" font-weight="600">13/8</text>
+  </g>
+
+  <!-- Slope law -->
+  <text x="450" y="80" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="#fef3c7" font-weight="700">
+    slope on [j/2^K, (j+1)/2^K]  =  (2j + 1) / 2^K
+  </text>
+  <text x="450" y="100" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#94a3b8">
+    each ReLU breakpoint adds 2/2^K to the slope · K=3 shown
+  </text>
+
+  <!-- Bottom captions -->
+  <text x="50" y="278" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#7be0ff">
+    uniformPLApprox K y = ((2j+1)/2^K)·y − j(j+1)/4^K   on each dyadic subinterval
+  </text>
+  <text x="50" y="290" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#64748b">
+    explicit affine form · sanity at left endpoint reduces to (j/2^K)² · matches _at_knot
+  </text>
+</svg>
