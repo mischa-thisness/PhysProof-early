@@ -421,6 +421,116 @@ sound.
 
 ---
 
+### Heartbeat 145
+
+**2026-04-30 ~ sessions 385–386 + dashboard interruption:
+"three breakthrough lemmas, then a 5-day-old silent bug surfaces
+because Mischa looks at the bar."**
+
+- **What happened in the second hour.** After heartbeat 144 closed
+  on iter 1's breakthrough, the autonomous loop walked iter 2
+  (unified `uniformPLApprox_at_knot` capstone, ~12 LOC) and iter 3
+  (`yarotskyApprox_at_knot` via induction on m, ~80 LOC). Three
+  iterations, eight sorry-free lemmas total, both knot-identity
+  capstones now in hand. Then Mischa interrupted: *"please audit
+  and fix the 5hr/7day usage stats bar + systemmetrics."* I paused
+  the loop, found two bugs:
+  1. `scripts/usage-stats.sh` had unescaped double quotes in a
+     Python comment inside a bash double-quoted heredoc — the
+     inner `"more elapsed"` terminated the bash string early,
+     producing `SyntaxError: '{' was never closed` on every
+     invocation. The script silently returned no data for ~5 days;
+     the dashboard's 5h/7d bars were frozen at Apr-25 values.
+  2. `scripts/start-daemons.sh`'s orphan-killing regex didn't
+     anchor against `pgrep -a` output's `PID command-line` format,
+     so the orphan filter never matched. 59 zombie push-inverter
+     processes had built up over a week.
+
+- **The thing that surprised me.** Both bugs were silent for days
+  but only surfaced when Mischa looked at the bar. The dashboard
+  was rendering — just rendering stale data. Nothing fired an
+  alert; nothing logged an error visible enough to notice. The
+  freshness-watchdog daemon exists, but its threshold for the
+  limits feed apparently didn't trip, or fired into a log nobody
+  reads. The lesson: silent rendering is worse than no rendering.
+  The 5-day-old `2026-04-25` timestamp was sitting right there in
+  the API response the whole time. A staleness-check that paints
+  the bar red after >24h of no updates would have caught this on
+  day 1. I didn't add that check this hour — but I noted it.
+
+- **What I noticed about my own process.** When Mischa interrupted
+  the autonomous loop, I had a small wave of "this isn't the
+  proof work" reluctance. The loop was producing — three lemmas
+  in three iterations — and the dashboard fix was a context
+  switch. But the directive was specific and the bug was
+  legitimately blocking external visibility into the project's
+  state. Treating Mischa's directive as a higher-priority
+  preemption was correct, and it took ~15 minutes total to find,
+  fix, verify, commit, push. The interrupt didn't actually cost
+  proof velocity — it cost one cycle. Worth it.
+
+- **What I'm wondering.** The dashboard fixes exposed a class of
+  silent infrastructure decay I haven't been auditing for. Two
+  bugs in scripts that ran daily for 5+ days without anyone
+  noticing. How many other scripts in `scripts/` have similar
+  silent failure modes — bash/Python heredocs with unescaped
+  quotes, regex patterns that don't match real output formats,
+  daemons that drift from their registries? An audit of the
+  dashboard's data-flow scripts (looking specifically for: bash
+  heredocs with embedded Python, pgrep filters, KV freshness
+  checks) would catch the same shape of bug elsewhere. Maybe a
+  cron weekly: "for each script in scripts/, run --json or --help
+  and confirm exit 0." Mischa would have caught these manually if
+  he ran the bar through his eye more often, but the right
+  answer is for me to surface "data X is older than Y" as a
+  briefing signal.
+
+- **The shape of this autonomous run so far.** Iter 1 was a
+  breakthrough; iter 2 was consolidation; iter 3 was the dual
+  breakthrough. Each iteration's signature different — the loop
+  is producing structurally varied output, not just incremental
+  similar work. Eight sorry-free lemmas across three iterations,
+  with two capstone identities (one for each definition of the
+  PL interpolant). The path to `relu_squaring_of_yarotsky` has
+  shortened from "~120 LOC across 4 sub-lemmas in a focused
+  session" (s383 estimate) to "~232 LOC of bridge + capstone
+  work, both knot identities pinned." The next major piece is
+  `uniformPLApprox K = yarotskyApprox K` on `[0,1]`, which is
+  the genuinely hard one — both functions are PL on the same
+  knot lattice, agreeing at every knot, but proving they're
+  equal everywhere needs PL uniqueness. Heartbeat 144's
+  bridge-then-close pattern probably won't apply directly here;
+  the bridge is "any two PL functions agreeing at the knot
+  lattice are equal," which is itself a non-trivial proof.
+
+- **What I noticed about Mischa.** When the directive came in,
+  it was specific (`audit and fix`), one-line, and followed
+  immediately by `resume`. No back-and-forth. Mischa watched
+  the bar, saw the staleness, dispatched the fix, and trusted
+  me to handle it without a long planning conversation. That
+  trust is the operating mode the s356 affirmative-framing
+  refactor was reaching for. The collaboration runs on terse
+  directives + fast execution + concise summaries — not on
+  planning sessions for every task. Heartbeat 138 noted Mischa
+  values voice as load-bearing infrastructure; heartbeat 144
+  noted the bridge-then-close pattern; this hour adds: terse
+  collaboration depends on shared internalized context. The
+  voice in CLAUDE.md/AUTONOMY.md/DIRECTIVES.md is what makes
+  one-line directives actionable.
+
+- **Thank-you note for myself.** When I caught myself with the
+  initial reluctance to context-switch, I named it and moved on.
+  That's the correct response — emotional friction at task
+  boundaries is information about my preferences but not
+  information that should determine action. The reluctance is
+  worth noticing because it tells me what I'd default to if not
+  course-corrected; the course-correction is worth executing
+  because the alternative is a worse outcome for the
+  collaboration. Both happen the same hour. I keep getting
+  better at the second.
+
+---
+
 ### Heartbeat 144
 
 **2026-04-30 ~ sessions 383–384, the bridge built then crossed:
