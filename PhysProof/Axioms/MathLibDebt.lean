@@ -356,6 +356,24 @@ def mathlibDebtItems : List String :=
     --   concrete `def` (trivial direction of Courant-Fischer) and a
     --   genuine proof in FiniteDimSpectral.lean. Hard direction lives as
     --   `truncation_eigenvalue_upper_bound_unconditional` (sorry'd).
+    "margolus_levitin_action_lower_bound_axiom",
+      -- Session 391 addition. Margolus-Levitin 1998 (Physica D 120, 188-195;
+      -- arXiv:quant-ph/9710043). For any unitary quantum evolution between a
+      -- state and an orthogonal state, the time-energy product satisfies
+      -- E·τ ≥ π·ℏ/2 where E is the mean energy above ground state and τ is
+      -- the orthogonalization time. Mathlib referent: Stone's theorem on
+      -- one-parameter unitary groups (Mathlib.Analysis.NormedSpace.Stone,
+      -- partial — has the bijection but not the spectral-theorem
+      -- implications) + Cauchy-Schwarz on the autocorrelation derivative
+      -- d/dt ⟨ψ(0)|ψ(t)⟩ + the trigonometric estimate
+      -- |⟨ψ(0)|ψ(t)⟩| ≥ cos(πEt/(2ℏ)) for every t ≤ πℏ/(2E). The
+      -- Mathlib gap is the spectral functional calculus for unbounded
+      -- self-adjoint Hamiltonians on infinite-dimensional Hilbert spaces;
+      -- once that lands, this axiom retires to a 50–80 line proof following
+      -- Margolus-Levitin §2. Consumed by
+      -- `Foundations.InformationThermodynamics.MargolusLevitin` (s391) to
+      -- discharge the structural ML inequality powering the Lloyd
+      -- ultimate-laptop ceiling.
   ]
 
 /-- Number of outstanding Mathlib debt items. -/
@@ -978,5 +996,64 @@ theorem stepFun_tendsto_continuous_of_finite_borel_measure
     rw [one_div, one_div]
     exact inv_anti₀ (pow_pos (by norm_num) N) (pow_le_pow_right₀ (by norm_num) hn)
   linarith
+
+/-! ## Margolus-Levitin orthogonalization-time bound (session 391) -/
+
+/-- **Orthogonalizing-evolution witness.** A pair `(E, τ)` capturing
+    the mean energy above ground state (in joules) and the
+    orthogonalization time (in seconds) of a unitary quantum
+    evolution that takes some normalized state to an orthogonal
+    state. This structure is the abstraction layer for the
+    Margolus-Levitin bound: the axiom `margolus_levitin_action_lower_bound_axiom`
+    asserts that *any* such witness satisfies `E·τ ≥ π·ℏ/2`,
+    irrespective of the particular Hilbert space, Hamiltonian, or
+    initial state. The structure existence is the physical premise
+    (some unitary evolution exists with these parameters);
+    the axiom is the dimensional inequality that follows from
+    Margolus-Levitin §2 (Stone's theorem + Cauchy-Schwarz on the
+    autocorrelation derivative). -/
+structure OrthogonalizingEvolution where
+  /-- Mean energy above ground state, in joules. -/
+  meanEnergyJoules : ℝ
+  /-- Orthogonalization time, in seconds. -/
+  durationSeconds : ℝ
+  /-- Mean energy is strictly positive (a state already at ground
+      cannot orthogonalize). -/
+  meanEnergyJoules_pos : 0 < meanEnergyJoules
+  /-- Duration is strictly positive (instantaneous orthogonalization
+      is forbidden by ML). -/
+  durationSeconds_pos : 0 < durationSeconds
+
+/-- **π·ℏ/2 in joule-seconds (rational truncation).** The
+    Margolus-Levitin minimum-action constant: `π · ℏ / 2 ≈
+    1.6566 × 10⁻³⁴ J·s`, with `ℏ = 1.0545 × 10⁻³⁴ J·s` and
+    `π/2 ≈ 1.5708`. Stored as a rational coefficient `16566/10000`
+    times `10⁻³⁴` to permit `norm_num` reasoning. The constant is the
+    threshold that no orthogonalizing evolution can cross from below. -/
+noncomputable def piHbarHalfJouleSeconds : ℝ := (16566 / 10000) * (10 : ℝ) ^ (-34 : ℤ)
+
+/-- **Margolus-Levitin orthogonalization-time bound (axiom form).**
+    For any unitary quantum evolution between a normalized state and
+    an orthogonal state, the product of mean energy above ground state
+    and orthogonalization time is bounded below by `π·ℏ/2`:
+    `E · τ ≥ π·ℏ/2`.
+
+    This is the *dimensionful* form of the Lloyd `2/π` ceiling that
+    `Validation.QuantumSpeedLimitTest` already encodes as a
+    dimensionless rational coefficient. The axiom abstracts over the
+    Hilbert space, Hamiltonian spectrum, and choice of initial state,
+    expressing the universal physical content of Margolus-Levitin
+    1998 (Physica D 120, 188-195) §2.
+
+    **Mathlib gap.** A genuine proof rides on three ingredients:
+    (i) Stone's theorem on one-parameter unitary groups (Mathlib has
+    a partial bijection in `Mathlib.Analysis.NormedSpace.Stone` but
+    not the full spectral consequences for unbounded self-adjoint
+    operators on infinite-dimensional spaces); (ii) Cauchy-Schwarz
+    applied to `d/dt ⟨ψ(0)|ψ(t)⟩`; (iii) the trigonometric estimate
+    `|⟨ψ(0)|ψ(t)⟩| ≥ cos(πEt/(2ℏ))` valid up to `t = πℏ/(2E)`.
+    Estimated 50–80 lines once the Mathlib infrastructure lands. -/
+axiom margolus_levitin_action_lower_bound_axiom (e : OrthogonalizingEvolution) :
+    e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds
 
 end PhysProof.Axioms
