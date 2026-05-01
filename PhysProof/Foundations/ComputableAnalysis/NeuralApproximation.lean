@@ -3212,6 +3212,43 @@ lemma yarotskyTerms_at_y_sum_finset (K : ℕ) (y : ℝ) :
   field_simp
   ring
 
+/-- **Variable-`K` interior dyadic knot identity** (session 384).
+
+    `uniformPLApprox K (j/2^K) = (j/2^K)²` for every
+    `j ∈ {0, 1, …, 2^K − 1}`. The Yarotsky depth-`K` PL interpolant
+    agrees with `y²` at every dyadic knot strictly left of `y = 1`.
+
+    Subsumes `uniformPLApprox_at_zero` (s366, j = 0) and
+    `uniformPLApprox_at_first_knot` (s379, j = 1) as instances. For the
+    rightmost knot `j = 2^K`, use `uniformPLApprox_at_one` (s377). The
+    two together cover all dyadic knots `j/2^K` for `j ∈ {0, …, 2^K}`.
+
+    **Mechanism.** Closes the active-set bridge stack landed earlier
+    this session:
+
+    1. `uniformPLApprox_eq_plReluSum`: reshape to `plReluSum` form.
+    2. `plReluSum_split_active` (s369): expose the if-then-else summand.
+    3. `yarotskyTerms_active_sum_split` (s384): the if-then-else
+       collapses to a take-prefix unconditional sum — drop suffix is
+       inactive at `y = j/2^K`.
+    4. `yarotskyTerms_take_at_y_sum_finset` (s384): bridge to
+       `Finset.sum` over `Finset.range (min j (2^K − 1))`. With
+       `hj : j ≤ 2^K − 1`, the `min` collapses to `j` via `min_eq_left`.
+    5. `aux_sum_y_minus_succ_div` (s380): arithmetic-series identity
+       evaluates the inner sum.
+    6. `field_simp` + `ring` close the algebra to `(j/2^K)²`. -/
+theorem uniformPLApprox_at_knot_le_pred (K j : ℕ) (hj : j ≤ 2 ^ K - 1) :
+    Yarotsky.uniformPLApprox K ((j : ℝ) / 2 ^ K) = ((j : ℝ) / 2 ^ K) ^ 2 := by
+  rw [uniformPLApprox_eq_plReluSum, Yarotsky.plReluSum_split_active]
+  rw [yarotskyTerms_active_sum_split, yarotskyTerms_take_at_y_sum_finset]
+  rw [min_eq_left hj]
+  have hpow_pos : (0 : ℝ) < (2 : ℝ) ^ K := by positivity
+  have hpow_ne : (2 : ℝ) ^ K ≠ 0 := ne_of_gt hpow_pos
+  rw [← Finset.mul_sum]
+  rw [aux_sum_y_minus_succ_div _ _ _ hpow_ne]
+  field_simp
+  ring
+
 /-- **Variable-`K` first-knot identity** (session 379).
 
     `uniformPLApprox K (1/2^K) = (1/2^K)²` — the PL interpolant agrees
