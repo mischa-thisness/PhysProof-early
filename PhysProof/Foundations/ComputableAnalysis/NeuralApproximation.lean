@@ -1614,6 +1614,98 @@ lemma yarotskyApprox_at_inv_pow_two (m : ℕ) :
     field_simp
     ring
 
+/-- **Variable-`m` dyadic knot identity for `yarotskyApprox`** (session 386).
+
+    `yarotskyApprox m (j / 2^m) = (j / 2^m)²` for every `j ∈ {0, …, 2^m}`.
+    The recursion-defined `yarotskyApprox` interpolates `y²` exactly at
+    every dyadic knot of depth `m`. Subsumes `yarotskyApprox_at_zero`
+    (j = 0), `yarotskyApprox_at_one` (j = 2^m), and
+    `yarotskyApprox_at_inv_pow_two` (j = 1) as instances; supersedes
+    `yarotskyApprox_at_half` (the j = 2^(m-1) case for `m ≥ 1`).
+
+    **Proof.** Induction on `m`. Base `m = 0`: `j ∈ {0, 1}`, handled
+    by the boundary lemmas. Step `m → m+1`: apply
+    `yarotskyApprox_succ_recursion`, then case-split on `j ≤ 2^m`:
+
+    - **Case A** (`j ≤ 2^m`, so `j/2^(m+1) ≤ 1/2`): `tooth_eq_left`
+      gives `tooth(j/2^(m+1)) = j/2^m`. Apply IH at depth `m` with
+      the same `j`. Algebra collapses `j/2^(m+1) - (j/2^m)/2 +
+      (j/2^m)²/4 = j²/4^(m+1)` via `field_simp` + `ring`.
+    - **Case B** (`j > 2^m`, with `j ≤ 2^(m+1)`, so `j/2^(m+1) > 1/2`):
+      `tooth_eq_right` gives `tooth(j/2^(m+1)) = (2^(m+1) − j)/2^m`.
+      Apply IH at depth `m` with `j' = 2^(m+1) − j ≤ 2^m`. Algebra
+      collapses `j/2^(m+1) − ((2^(m+1)−j)/2^m)/2 + ((2^(m+1)−j)/2^m)²/4
+      = j²/4^(m+1)` via `field_simp` + `ring`.
+
+    Bridge to the `uniformPLApprox = yarotskyApprox` equality on `[0, 1]`:
+    both functions are continuous and now both pin to `y²` at every
+    dyadic knot. The dyadic knots are dense in `[0, 1]`, so the two
+    are equal on `[0, 1]` by extension by continuity. -/
+theorem yarotskyApprox_at_knot :
+    ∀ (m j : ℕ), j ≤ 2 ^ m →
+      yarotskyApprox m ((j : ℝ) / 2 ^ m) = ((j : ℝ) / 2 ^ m) ^ 2 := by
+  intro m
+  induction m with
+  | zero =>
+    intro j hj
+    -- 2^0 = 1, so j ∈ {0, 1}
+    interval_cases j
+    · simp
+    · simp
+  | succ m ih =>
+    intro j hj
+    -- Goal: yarotskyApprox (m+1) (j / 2^(m+1)) = (j / 2^(m+1))^2
+    rw [yarotskyApprox_succ_recursion]
+    have h_pow_pos : (0 : ℝ) < 2 ^ (m + 1) := by positivity
+    have h_pow_K_pos : (0 : ℝ) < (2 : ℝ) ^ m := by positivity
+    have h_pow_ne : (2 : ℝ) ^ m ≠ 0 := ne_of_gt h_pow_K_pos
+    have h_pow_ne' : (2 : ℝ) ^ (m + 1) ≠ 0 := ne_of_gt h_pow_pos
+    by_cases h_le : j ≤ 2 ^ m
+    · -- Case A: j ≤ 2^m, so j / 2^(m+1) ≤ 1/2
+      have hj_real : (j : ℝ) ≤ (2 : ℝ) ^ m := by exact_mod_cast h_le
+      have hx0 : (0 : ℝ) ≤ (j : ℝ) / 2 ^ (m + 1) := by positivity
+      have hx_le : (j : ℝ) / 2 ^ (m + 1) ≤ 1 / 2 := by
+        rw [div_le_div_iff₀ h_pow_pos (by norm_num : (0 : ℝ) < 2)]
+        rw [pow_succ]
+        nlinarith
+      rw [tooth_eq_left hx0 hx_le]
+      -- Tooth simplification: 2 · (j / 2^(m+1)) = j / 2^m
+      have h_tooth_eq : (2 : ℝ) * ((j : ℝ) / 2 ^ (m + 1)) = (j : ℝ) / 2 ^ m := by
+        rw [pow_succ]
+        field_simp
+      rw [h_tooth_eq]
+      rw [ih j h_le]
+      -- Goal: j/2^(m+1) - (j/2^m)/2 + (j/2^m)²/4 = (j/2^(m+1))²
+      field_simp
+      ring
+    · -- Case B: 2^m < j ≤ 2^(m+1), so j / 2^(m+1) > 1/2
+      push_neg at h_le
+      have hj_real_lt : (2 : ℝ) ^ m < (j : ℝ) := by exact_mod_cast h_le
+      have hj_real_le : (j : ℝ) ≤ (2 : ℝ) ^ (m + 1) := by exact_mod_cast hj
+      have hx_ge : (1 : ℝ) / 2 ≤ (j : ℝ) / 2 ^ (m + 1) := by
+        rw [div_le_div_iff₀ (by norm_num : (0 : ℝ) < 2) h_pow_pos]
+        rw [pow_succ]
+        nlinarith
+      have hx_le : (j : ℝ) / 2 ^ (m + 1) ≤ 1 := by
+        rw [div_le_one h_pow_pos]; exact hj_real_le
+      rw [tooth_eq_right hx_ge hx_le]
+      -- Tooth simplification: 2 - 2·(j/2^(m+1)) = (2^(m+1) - j)/2^m
+      have h_cast : ((2 ^ (m + 1) - j : ℕ) : ℝ) = (2 : ℝ) ^ (m + 1) - (j : ℝ) := by
+        rw [Nat.cast_sub hj]; push_cast; rfl
+      have h_tooth_eq : (2 : ℝ) - 2 * ((j : ℝ) / 2 ^ (m + 1))
+          = ((2 ^ (m + 1) - j : ℕ) : ℝ) / 2 ^ m := by
+        rw [h_cast, pow_succ]
+        field_simp
+      rw [h_tooth_eq]
+      -- IH applies at depth m with j' = 2^(m+1) - j ≤ 2^m
+      have hj'_le : (2 ^ (m + 1) - j) ≤ 2 ^ m := by
+        have h2 : 2 ^ (m + 1) = 2 * 2 ^ m := by rw [pow_succ]; ring
+        omega
+      rw [ih (2 ^ (m + 1) - j) hj'_le]
+      rw [h_cast]
+      field_simp
+      ring
+
 /-! ### Scaling: `[0, 1] → [-M, M]` (Stream C iter 4, session 346) -/
 
 /-- The **scaling identity** behind Yarotsky on `[-M, M]`: for `M > 0`,
