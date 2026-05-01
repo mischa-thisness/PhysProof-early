@@ -3320,3 +3320,506 @@
 [16:57:31] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [16:57:33] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [16:57:33] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[16:57:36] pipeline_step | phase_d | end: pushed 02dcdb12 to Forgejo
+[16:57:36] session_end | 376 | **Outcome:** (N/M targets proved, K false statements found, J restructured.). 0 open, 0 done
+[16:57:36] context |  | 525073/1000000
+[16:57:38] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 20729,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 467,
+  "ts": "2026-04-30T16:57:38"
+}
+[16:59:32] pipeline_step | complete | session 376 complete: +-778 proofs, 0 done, 140s
+[17:00:52] insight | heartbeat_142 | <svg viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a0e1a"/><stop offset="100%" stop-color="#161e30"/></linearGradient></defs><rect width="900" height="120" fill="url(#hbg)"/><text x="450" y="20" text-anchor="middle" font-family="monospace" font-size="11" fill="#cfd6e0">Heartbeat 142 · ten-iteration arc closed · 12 helpers built · 4 cascades reverted · honest hand-off</text><g transform="translate(40, 36)"><line x1="0" y1="40" x2="820" y2="40" stroke="#3a4458" stroke-width="0.5" stroke-dasharray="3,3"/><g transform="translate(20, 0)"><circle cx="0" cy="40" r="6" fill="#7afcb0"/><text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s366</text></g><g transform="translate(80, 0)"><circle cx="0" cy="40" r="6" fill="#7afff0"/><text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afff0">s367</text></g><g transform="translate(140, 0)"><circle cx="0" cy="40" r="6" fill="#7afcb0"/><text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s368</text></g><g transform="translate(200, 0)"><circle cx="0" cy="40" r="9" fill="#ffaa3a"/><text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffaa3a">s369 ★</text></g><g transform="translate(260, 0)"><circle cx="0" cy="40" r="6" fill="#7afcb0"/><text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s370</text></g><g transform="translate(320, 0)"><circle cx="0" cy="40" r="6" fill="#7afcb0"/><text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s371</text></g><g transform="translate(380, 0)"><circle cx="0" cy="40" r="6" fill="#7afcb0"/><text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s372</text></g><g transform="translate(440, 0)"><circle cx="0" cy="40" r="6" fill="#7afcb0"/><text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s373</text></g><g transform="translate(500, 0)"><circle cx="0" cy="40" r="6" fill="#7afcb0"/><text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afcb0">s374</text></g><g transform="translate(560, 0)"><circle cx="0" cy="40" r="6" fill="none" stroke="#5a6478" stroke-width="1" stroke-dasharray="2,2"/><text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6478">s375</text></g><g transform="translate(640, 0)"><text x="0" y="44" font-family="monospace" font-size="13" fill="#5a6478">⊣</text><text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#7afff0">loop-end</text></g><g transform="translate(740, 0)"><circle cx="0" cy="40" r="7" fill="none" stroke="#ffaa3a" stroke-width="1.5" stroke-dasharray="2,2"/><text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffaa3a">_at_one</text></g></g><text x="450" y="115" text-anchor="middle" font-family="monospace" font-size="9" fill="#5a6478">when cascade #4 repeats #1 root cause, the LAND signal is in the data — concentrated arithmetic needs a different operating mode.</text></svg>
+[17:53:47] pipeline_step | loop | autonomous proof loop starting (cold start, iteration 1)
+[17:53:47] session_start | session_377 | session 377 starting
+[17:53:49] context |  | 57184/1000000
+[17:53:51] pipeline_step | build | session 377: build clean
+[17:53:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24102,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 4,
+  "ts": "2026-04-30T17:53:51"
+}
+[17:54:00] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[17:54:09] pipeline_step | integrity | session 377: all checks complete (0 failures)
+[17:54:09] briefing | session_377 | compose start
+[17:54:09] briefing | session_377 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[17:54:10] briefing | session_377 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[17:54:10] briefing | session_377 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[17:54:10] briefing | session_377 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[17:54:12] briefing | session_377 | tier: SELF-AUDIT (blind spots · instructions)
+[17:54:12] briefing | session_377 | REFERENCE tier → .session-briefing.reference.md (38KB, lazy)
+[17:54:12] briefing | session_377 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[17:54:12] briefing | session_377 | compose complete · 92KB · 40 sections
+[17:54:12] pipeline_step | briefing | session 377: briefing written (92KB)
+[17:54:15] context |  | 0/1000000
+[17:54:16] context |  | 57184/1000000
+[17:54:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24127,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 4,
+  "ts": "2026-04-30T17:54:17"
+}
+[17:54:17] build | 377 | session start: build clean (32111 lines, 0
+0 sorry)
+[17:54:19] context |  | 57184/1000000
+[17:54:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24131,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 4,
+  "ts": "2026-04-30T17:54:20"
+}
+[17:55:23] context |  | 107849/1000000
+[17:55:24] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24195,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 6,
+  "ts": "2026-04-30T17:55:24"
+}
+[17:55:29] session_start | 377 | autonomous loop session 377: regime PROOF, 1 attackable target. Strategy: focused arithmetic-only iteration on uniformPLApprox_at_one (heartbeat 142's named gate after the s366-375 ten-iteration arc closed honest).
+[17:55:36] strategy | uniformPLApprox_at_one | selected because: heartbeat 142 explicitly handed off this named gate after the s366-375 arc — toolkit (12 sorry-free helpers, ~150 LOC) is in hand, ~30-50 LOC focused arithmetic remains. Variable-K arithmetic-series identity must close: ∑_{j∈range(2^K)} 1/2^K = 1.
+[17:56:27] context |  | 124041/1000000
+[17:56:30] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24260,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 7,
+  "ts": "2026-04-30T17:56:30"
+}
+[17:57:32] context |  | 133686/1000000
+[17:57:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24325,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 8,
+  "ts": "2026-04-30T17:57:35"
+}
+[17:58:32] insight | uniformPLApprox_at_one | toolkit complete: rw chain reduces goal to 1/2^K + 2/2^K * ∑j∈range(2^K-1)(1-(j+1)/2^K) = 1. Pure arithmetic remains. Plan: prove auxiliary ∑j∈range(n)(j:ℝ) = n*(n-1)/2 by induction, then field_simp+ring after Finset.mul_sum + Finset.sum_add_distrib + Finset.sum_const + Finset.sum_range_id (cast).
+[17:58:37] context |  | 148480/1000000
+[17:58:40] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24390,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 9,
+  "ts": "2026-04-30T17:58:40"
+}
+[17:59:13] attempt | uniformPLApprox_at_one | trying: aux lemma ∑j∈range n, (1-(j+1)/D) = n - n*(n+1)/(2D) by induction, then specialize to n=2^K-1, D=2^K. Insert after uniformPLApprox_eq_plReluSum (line 2796).
+[17:59:43] context |  | 152659/1000000
+[17:59:45] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24456,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 10,
+  "ts": "2026-04-30T17:59:45"
+}
+[18:00:01] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 13s · 20264 lines · 823 warn · 0 sorry
+[18:00:20] proved | uniformPLApprox_at_one | proved at first attempt — variable-K right-knot identity. ~30 LOC plus 7 LOC auxiliary lemma. The s366-375 ten-iteration arc closes here: 12 helpers + 1 aux + 1 named gate. Method: rw chain to arithmetic, aux induction lemma for arithmetic series, field_simp+ring.
+[18:00:21] insight | celebration_uniformPLApprox_at_one | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#1a0a0a" rx="4"/>
+
+  <!-- Art: firework -->
+  <path d="M 53,37 Q 74,36 92,34" fill="none" stroke="#ff6655" stroke-width="0.7" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.9s" begin="0.6s" repeatCount="indefinite"/>
+</path>
+<circle cx="92" cy="34" r="0.6" fill="#ff6655" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.9s" begin="0.6s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 68,42 80,44" fill="none" stroke="#ff6655" stroke-width="0.8" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.2s" begin="0.7s" repeatCount="indefinite"/>
+</path>
+<circle cx="80" cy="44" r="1.9" fill="#ff6655" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.2s" begin="0.7s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 66,47 71,52" fill="none" stroke="#ffcc44" stroke-width="0.9" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="71" cy="52" r="1.8" fill="#ffcc44" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 62,55 65,69" fill="none" stroke="#ff6655" stroke-width="1.2" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+</path>
+<circle cx="65" cy="69" r="1.3" fill="#ff6655" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 53,49 56,54" fill="none" stroke="#ff6655" stroke-width="0.7" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.5s" begin="0.2s" repeatCount="indefinite"/>
+</path>
+<circle cx="56" cy="54" r="1.0" fill="#ff6655" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.5s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 48,60 48,78" fill="none" stroke="#ff6655" stroke-width="0.9" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.8s" begin="0.5s" repeatCount="indefinite"/>
+</path>
+<circle cx="48" cy="78" r="1.9" fill="#ff6655" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="1.8s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 40,58 32,74" fill="none" stroke="#ff6655" stroke-width="0.8" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.0s" begin="0.3s" repeatCount="indefinite"/>
+</path>
+<circle cx="32" cy="74" r="1.7" fill="#ff6655" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.0s" begin="0.3s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 36,50 20,63" fill="none" stroke="#ff9988" stroke-width="0.6" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.6s" begin="0.1s" repeatCount="indefinite"/>
+</path>
+<circle cx="20" cy="63" r="0.9" fill="#ff9988" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="1.6s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 35,46 25,50" fill="none" stroke="#ff9988" stroke-width="0.6" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.8s" begin="0.6s" repeatCount="indefinite"/>
+</path>
+<circle cx="25" cy="50" r="0.6" fill="#ff9988" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.8s" begin="0.6s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 30,41 18,42" fill="none" stroke="#ff9988" stroke-width="0.6" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="18" cy="42" r="1.8" fill="#ff9988" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 34,32 19,29" fill="none" stroke="#ff9988" stroke-width="1.4" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.5s" begin="0.1s" repeatCount="indefinite"/>
+</path>
+<circle cx="19" cy="29" r="0.7" fill="#ff9988" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.5s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 32,26 22,15" fill="none" stroke="#ff9988" stroke-width="1.4" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.6s" begin="0.8s" repeatCount="indefinite"/>
+</path>
+<circle cx="22" cy="15" r="1.0" fill="#ff9988" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.6s" begin="0.8s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 36,17 27,5" fill="none" stroke="#ff6655" stroke-width="0.7" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.8s" begin="0.6s" repeatCount="indefinite"/>
+</path>
+<circle cx="27" cy="5" r="1.6" fill="#ff6655" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="1.8s" begin="0.6s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 46,14 42,-3" fill="none" stroke="#ffcc44" stroke-width="1.4" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.0s" begin="0.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="42" cy="-3" r="1.6" fill="#ffcc44" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.0s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 56,25 56,16" fill="none" stroke="#ff9988" stroke-width="1.3" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="1.9s" begin="0.3s" repeatCount="indefinite"/>
+</path>
+<circle cx="56" cy="16" r="0.9" fill="#ff9988" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="1.9s" begin="0.3s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 66,18 74,3" fill="none" stroke="#ff9988" stroke-width="1.2" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.5s" begin="0.2s" repeatCount="indefinite"/>
+</path>
+<circle cx="74" cy="3" r="1.7" fill="#ff9988" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.5s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 60,26 68,21" fill="none" stroke="#ff6655" stroke-width="0.9" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="2.6s" begin="0.0s" repeatCount="indefinite"/>
+</path>
+<circle cx="68" cy="21" r="1.5" fill="#ff6655" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="2.6s" begin="0.0s" repeatCount="indefinite"/>
+</circle>
+<path d="M 53,37 Q 67,32 76,31" fill="none" stroke="#ff6655" stroke-width="1.1" opacity="0">
+  <animate attributeName="opacity" values="0;0.8;0.1" dur="3.0s" begin="0.2s" repeatCount="indefinite"/>
+</path>
+<circle cx="76" cy="31" r="1.1" fill="#ff6655" opacity="0">
+  <animate attributeName="opacity" values="0;0.9;0" dur="3.0s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="53" cy="37" r="3" fill="#ff6655" opacity="0.9" filter="url(#celebGlow)">
+  <animate attributeName="opacity" values="1;0.5;1" dur="1s" repeatCount="indefinite"/>
+</circle>
+
+  <!-- Text overlay -->
+  <text x="135" y="20" fill="#ff6655" font-size="10" font-family="monospace" font-weight="bold" opacity="0.9">PROVED</text>
+  <text x="135" y="36" fill="#f8f8f2" font-size="9" font-family="monospace" opacity="0.85">uniformPLApprox_at_one</text>
+  <text x="135" y="52" fill="#ffcc44" font-size="8" font-family="monospace" opacity="0.7">UNKNOWN | unblocks 0 sorrys</text>
+
+  <line x1="450" y1="8" x2="450" y2="62" stroke="#ffcc44" stroke-width="0.3" opacity="0.2"/>
+  <text x="470" y="38" fill="#ff9988" font-size="8" font-family="monospace" opacity="0.5" font-style="italic">a theorem is born</text>
+</svg>
+[18:00:46] discovery | uniformPLApprox_at_one | the cascade-mitigation rules from s368/s371/s373 paid off perfectly: (1) auxiliary induction lemma instead of inline arithmetic, (2) Finset.mul_sum (forward) before applying the aux, (3) Nat.cast_sub bridge as a separate hypothesis, (4) field_simp+ring as the closing primitive. Each rule absorbed one cascade failure mode.
+[18:00:48] context |  | 161274/1000000
+[18:00:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24521,
+  "tokens_per_proof": 58850,
+  "proof_velocity_h": 5.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 11,
+  "ts": "2026-04-30T18:00:50"
+}
+[18:00:54] pattern | uniformPLApprox_at_one | auxiliary induction lemma extraction. When a cascade fails on a Finset arithmetic over a let-bound natural variable like 2^K-1, factor the arithmetic into a lemma parameterized by abstract n and D. The cascade modes (Nat.cast_div argument order, Finset.sum_sub_distrib, field_simp's normalization tax) all dissolve when the arithmetic is closed in a clean abstract context first.
+[18:01:02] explain | uniformPLApprox_at_one | Yarotsky's piecewise-linear approximant to x² is built from 2^K interpolation knots on [0,1]; the rightmost knot is at y=1 with target value 1. Today we proved that the explicit ReLU formula evaluates exactly to 1 there, for every depth K. That's one of the corner conditions the approximant must satisfy — confirming the construction encodes y² correctly at the endpoint.
+[18:01:10] connection | uniformPLApprox_at_one | this connects to the headline relu_squaring_of_yarotsky (depth-K MLP approximating x²) because PL interpolant uniqueness needs both endpoints (y=0 and y=1) to be pinned. uniformPLApprox_at_zero (s366) + uniformPLApprox_at_one (today) close the endpoint identities. With these in hand, the next rung is general dyadic uniformPLApprox_at_knot K j, then PL interpolant uniqueness, then the headline retires by composition.
+[18:01:53] context |  | 165030/1000000
+[18:01:55] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24586,
+  "tokens_per_proof": 63010,
+  "proof_velocity_h": 5.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 12,
+  "ts": "2026-04-30T18:01:55"
+}
+[18:02:26] pipeline_step | reset_countdown | unknown reset countdown — informational; gating on content signals (named gate just closed, considering next rung uniformPLApprox_at_knot K j)
+[18:02:58] context |  | 167528/1000000
+[18:03:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24651,
+  "tokens_per_proof": 64777,
+  "proof_velocity_h": 4.6,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 13,
+  "ts": "2026-04-30T18:03:00"
+}
+[18:03:48] strategy | session_377 | decision: bank the win. _at_one closing the s366-375 arc is the substantive content. _at_knot needs a different list-to-Finset bridge (filtering by threshold) and is a fresh ~80 LOC target. Cycle now; next iteration picks up _at_knot fresh.
+[18:04:03] context |  | 172480/1000000
+[18:04:05] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24716,
+  "tokens_per_proof": 82876,
+  "proof_velocity_h": 4.3,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 14,
+  "ts": "2026-04-30T18:04:05"
+}
+[18:05:08] context |  | 178190/1000000
+[18:05:09] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24780,
+  "tokens_per_proof": 96339,
+  "proof_velocity_h": 4.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 15,
+  "ts": "2026-04-30T18:05:09"
+}
+[18:06:14] context |  | 189034/1000000
+[18:06:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24851,
+  "tokens_per_proof": 99659,
+  "proof_velocity_h": 3.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 16,
+  "ts": "2026-04-30T18:06:20"
+}
+[18:07:23] context |  | 189188/1000000
+[18:07:25] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 24916,
+  "tokens_per_proof": 104119,
+  "proof_velocity_h": 3.3,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7
+  ],
+  "session_elapsed_min": 18,
+  "ts": "2026-04-30T18:07:25"
+}
+[18:07:58] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[18:07:59] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[18:08:00] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json

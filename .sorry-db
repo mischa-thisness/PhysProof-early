@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T18:01:21.882922",
+  "generated": "2026-04-30T18:07:40.949884",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -3012,7 +3012,8 @@
           "reason": "ARCHITECTURE-BLOCKED: target asks for Nonempty (ClebschGordanEquivariantIso j1 j2) where ClebschGordanEquivariantIso is declared as 'opaque ... : Type' (no body). Cannot inhabit an opaque type without providing its definition or an axiom witness. Honest discharge requires SU(2)-rep infrastructure (Wigner D-matrices, Clebsch-Gordan coefficient construction, Schur orthogonality) currently absent from Mathlib v4.30. Reference: Hall, Lie Groups Thm 4.18; estimated ~500-1000 LOC if implemented in PhysProof. Pivot.",
           "timestamp": "2026-04-29T11:08:14.490153"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -8861,7 +8862,8 @@
           "reason": "STATEMENT FALSE under current hypothesis. Hypothesis \u2203 _f : programs \u2192 S, True is satisfied by any function (no injectivity, no length-preservation). Counterexample: programs={0,1} \u2282 \u2115, length\u22610, \u03b1=Bool, S={[true],[false]}, _f=0\u21a6[true],1\u21a6[false]. Hypothesis holds, conclusion fails (1+1=2 > 1). To close honestly the hypothesis needs to be strengthened: programs \u2243 S with length-preserving equivalence.",
           "timestamp": "2026-04-29T10:34:18.737535"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -10112,7 +10114,8 @@
           "reason": "STATEMENT VACUOUS as written. The conclusion is \u2203 (lam : \u211d), lam = (some specific inf-sup expression). This is trivially provable by \u27e8expression, rfl\u27e9 \u2014 for any expression of type \u211d, there exists a real equal to it. The intended content (per docstring: 'k-th eigenvalue equals inf-sup') is missing \u2014 the statement should bind 'lam' to the k-th eigenvalue spectrum value (e.g., from LinearMap.IsSymmetric.eigenvectorBasis), not be an unconstrained existential. Per CLAUDE.md anti-fraud rule 'NEVER replace sorry with trivial on a vacuous statement', should not close. Statement needs reformulation: replace \u2203 lam, lam = X with a genuine claim like 'the k-th eigenvalue (via eigenvectorBasis sort) equals X'.",
           "timestamp": "2026-04-29T11:07:12.090270"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
@@ -10233,7 +10236,8 @@
           "reason": "Landed uniformPLApprox_scaled_pos_neg + yarotskyTerms + uniformPLApprox_eq_plReluSum (~70 LOC sorry-free). Generalizes s357 sanity bridges to arbitrary K. Tricky: original uniformPLApprox uses do-notation that auto-coerces List \u2115 \u2192 List \u211d via pure \u2191a; resolved by matching this shape in yarotskyTerms def. Step A complete; next is matrix-form encoding (Step B).",
           "timestamp": "2026-04-29T20:42:52.359985"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
@@ -13123,7 +13127,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13159,7 +13164,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13195,7 +13201,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "attempt_history": [
@@ -43990,5 +43997,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

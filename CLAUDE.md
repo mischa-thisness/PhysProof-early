@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-30T16:57:34-06:00 -->
+<!-- Last updated: 2026-04-30T18:08:01-06:00 -->
 
 ## Current Project State
 
@@ -691,7 +691,17 @@ Build completed successfully.
 - `annihilationComponent_adjoint` — session 237
 
 ### Sessions Completed
-       375 sessions
+       377 sessions
 
 ### Next Priority
-(check latest journal)
+1. **`uniformPLApprox_at_knot K j`** — the general dyadic knot identity
+   `uniformPLApprox K (j/2^K) = (j/2^K)²` for `j ∈ {0, …, 2^K}`.
+   Subsumes both `_at_zero` (s366) and `_at_one` (s377). Estimate ~80
+   LOC. Will need a list-sum-to-Finset bridge that filters by threshold
+   (different from the y=1 case where every threshold is active).
+
+2. **PL interpolant uniqueness lemma** — once the knot values
+   are pinned, two PL functions agreeing at the knots must be equal.
+   ~40 LOC.
+
+3. **`unif
