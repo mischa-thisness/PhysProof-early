@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-05-01T03:25:51Z",
+  "generated_at": "2026-05-01T03:33:21Z",
   "sessions_audited": 10,
   "directives_total": 38,
   "counts_by_status": {
@@ -34,7 +34,7 @@
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
       "status": "warn",
-      "evidence": "~1.1 SVG emissions/session (target 3)",
+      "evidence": "~1.0 SVG emissions/session (target 3)",
       "count": 1,
       "rule": "audit_svg_emissions"
     },
@@ -69,8 +69,8 @@
     {
       "directive": "[pre-s310] Auto-deploy on smoke pass: commit + push + `make deploy` to the live dashboard.",
       "status": "warn",
-      "evidence": "3 dashboard commits, 0 deploys detected",
-      "count": 3,
+      "evidence": "4 dashboard commits, 0 deploys detected",
+      "count": 4,
       "rule": "audit_auto_deploy"
     },
     {
