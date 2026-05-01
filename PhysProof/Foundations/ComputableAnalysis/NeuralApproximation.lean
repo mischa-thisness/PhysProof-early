@@ -2832,6 +2832,33 @@ lemma yarotskyTerms_eq_range_map (K : ℕ) :
   rw [List.flatMap_pure_eq_map, List.map_map]
   rfl
 
+/-- **Take of `yarotskyTerms K`** (session 383).
+
+    `(yarotskyTerms K).take j = ((List.range (2^K − 1)).take j).map f`
+    where `f n = (2/2^K, (n+1)/2^K)`.
+
+    Direct corollary of `yarotskyTerms_eq_range_map` (s382) and
+    `List.map_take`. Sets up the active-set bridge for the interior
+    `uniformPLApprox_at_knot K j` lemma — the first `j` entries of
+    yarotskyTerms K are precisely the "active" terms when the input
+    is `j/2^K`. -/
+lemma yarotskyTerms_take_eq (K j : ℕ) :
+    (yarotskyTerms K).take j = ((List.range (2 ^ K - 1)).take j).map
+        (fun n : ℕ => ((2 : ℝ) / 2 ^ K, ((n : ℝ) + 1) / 2 ^ K)) := by
+  rw [yarotskyTerms_eq_range_map, List.map_take]
+
+/-- **Drop of `yarotskyTerms K`** (session 383).
+
+    `(yarotskyTerms K).drop j = ((List.range (2^K − 1)).drop j).map f`
+    where `f n = (2/2^K, (n+1)/2^K)`.
+
+    Companion to `yarotskyTerms_take_eq`. The drop lists the "inactive"
+    terms when the input is `j/2^K` (i.e., terms with threshold > y). -/
+lemma yarotskyTerms_drop_eq (K j : ℕ) :
+    (yarotskyTerms K).drop j = ((List.range (2 ^ K - 1)).drop j).map
+        (fun n : ℕ => ((2 : ℝ) / 2 ^ K, ((n : ℝ) + 1) / 2 ^ K)) := by
+  rw [yarotskyTerms_eq_range_map, List.map_drop]
+
 /-- **Threshold bounds for `yarotskyTerms`** (session 371).
 
     Every threshold `p.2` of every term in `yarotskyTerms K` lies in
