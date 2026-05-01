@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-01T03:17:14.702981+00:00",
+  "generated": "2026-05-01T03:25:47.785743+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -180,7 +180,7 @@
     {
       "name": "polyEvalBound_pointwise",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4785,
+      "line": 4853,
       "unused": [
         "hM"
       ],
@@ -202,7 +202,7 @@
     {
       "name": "relu_squaring_of_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2610,
+      "line": 2678,
       "unused": [
         "hM"
       ],
@@ -383,7 +383,7 @@
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5529,
+      "line": 5597,
       "unused": [
         "hn",
         "h\u03b5"
@@ -673,7 +673,7 @@
     {
       "name": "exists_yarotsky_precision",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4734,
+      "line": 4802,
       "unused": [
         "hC"
       ],
@@ -849,7 +849,7 @@
     {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5249,
+      "line": 5317,
       "unused": [
         "hn"
       ],
@@ -937,7 +937,7 @@
     {
       "name": "relu_multiplication_of_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4599,
+      "line": 4667,
       "unused": [
         "hM"
       ],
@@ -948,7 +948,7 @@
     {
       "name": "relu_pos_neg_offset",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2728,
+      "line": 2796,
       "unused": [
         "hc"
       ],
@@ -959,7 +959,7 @@
     {
       "name": "relu_squaring_of_yarotsky_k1",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4027,
+      "line": 4095,
       "unused": [
         "hM"
       ],
@@ -1078,9 +1078,20 @@
       "proof_preview": "by   unfold tooth   have h1 : relu x = x := relu_eq_of_pos hx0   have h2 : relu (x - 1/2) = 0 := relu_eq_zero_of_neg (by linarith)   have h3 : relu (x - 1) = 0 "
     },
     {
+      "name": "tooth_on_right_dyadic_subinterval",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 1143,
+      "unused": [
+        "hj_hi"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "proof_preview": "by   have h_pow_pos : (0 : \u211d) < 2 ^ K := by positivity   have h_pow_pred_pos : (0 : \u211d) < (2 : \u211d) ^ (K - 1) := by positivity   have h_pow_succ : (2 : \u211d) ^ K = 2 "
+    },
+    {
       "name": "uniformPLApprox_eq_active_sum_on_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3128,
+      "line": 3196,
       "unused": [
         "hj"
       ],
@@ -1091,7 +1102,7 @@
     {
       "name": "uniformPLApprox_one_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2384,
+      "line": 2452,
       "unused": [
         "hxM"
       ],
@@ -1102,7 +1113,7 @@
     {
       "name": "uniformPLApprox_two_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2454,
+      "line": 2522,
       "unused": [
         "hxM"
       ],
@@ -1113,7 +1124,7 @@
     {
       "name": "uniformPLApprox_zero_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2335,
+      "line": 2403,
       "unused": [
         "hxM"
       ],
@@ -1135,7 +1146,7 @@
     {
       "name": "yarotskyMLP_apply_eq_finSum",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3824,
+      "line": 3892,
       "unused": [
         "fun"
       ],
@@ -1145,10 +1156,10 @@
     }
   ],
   "stats": {
-    "total_findings": 101,
+    "total_findings": 102,
     "findings_with_3plus": 7,
     "high_confidence": 21,
-    "low_confidence": 80,
+    "low_confidence": 81,
     "high_confidence_3plus": 3
   }
 }
