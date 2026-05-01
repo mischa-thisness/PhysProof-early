@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Georgia, serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e1a"/>
+      <stop offset="1" stop-color="#152033"/>
+    </linearGradient>
+    <linearGradient id="parabolaGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#5dd5ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#a4f0c8" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="bridgeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#ff6b6b"/>
+    </linearGradient>
+    <radialGradient id="seal" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff5b1"/>
+      <stop offset="0.6" stop-color="#ffb84d"/>
+      <stop offset="1" stop-color="#b85c00"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="450" y="32" text-anchor="middle" font-size="20" fill="#e8f0ff" font-weight="bold">
+    Phase C closes — Yarotsky's parabola in a 2-layer ReLU MLP
+  </text>
+  <text x="450" y="52" text-anchor="middle" font-size="11" fill="#9bb0d0" font-style="italic">
+    session 392 · headline gap of 8 sessions retires by composition
+  </text>
+
+  <!-- Left panel: parabola y = x², dyadic knots, PL approximant overlay -->
+  <g transform="translate(30, 80)">
+    <text x="125" y="-6" text-anchor="middle" font-size="11" fill="#a4f0c8">x² on [0, 1] · K = 3 dyadic knots</text>
+    <!-- Frame -->
+    <rect x="0" y="0" width="250" height="180" fill="none" stroke="#3a4868" stroke-width="1"/>
+    <!-- Parabola fill -->
+    <path d="M 0 180 Q 62.5 175, 125 135 T 250 0 L 250 180 Z" fill="url(#parabolaGrad)"/>
+    <!-- Parabola curve (y = x², scaled to 250×180) -->
+    <path d="M 0 180 Q 62.5 175, 125 135 T 250 0" fill="none" stroke="#5dd5ff" stroke-width="1.5"/>
+    <!-- Dyadic knots: x = j/8 for j=0..8, y = (j/8)² · 180 -->
+    <!-- (0,0), (1/8, 1/64), (2/8, 4/64), (3/8, 9/64), (4/8, 16/64), (5/8, 25/64), (6/8, 36/64), (7/8, 49/64), (8/8, 1) -->
+    <!-- screen y = 180 - val·180, screen x = j·31.25 -->
+    <g stroke="#ffd166" stroke-width="1" fill="#fff5b1">
+      <circle cx="0" cy="180" r="3"/>
+      <circle cx="31.25" cy="177.19" r="3"/>
+      <circle cx="62.5" cy="168.75" r="3"/>
+      <circle cx="93.75" cy="154.69" r="3"/>
+      <circle cx="125" cy="135" r="3"/>
+      <circle cx="156.25" cy="109.69" r="3"/>
+      <circle cx="187.5" cy="78.75" r="3"/>
+      <circle cx="218.75" cy="42.19" r="3"/>
+      <circle cx="250" cy="0" r="3"/>
+    </g>
+    <!-- PL chord overlay: linear interpolation between knots -->
+    <polyline points="0,180 31.25,177.19 62.5,168.75 93.75,154.69 125,135 156.25,109.69 187.5,78.75 218.75,42.19 250,0" fill="none" stroke="#ffd166" stroke-width="1" stroke-dasharray="3 2"/>
+    <!-- Subinterval labels -->
+    <text x="62.5" y="195" text-anchor="middle" font-size="9" fill="#9bb0d0">[j/8, (j+1)/8]</text>
+    <text x="187.5" y="195" text-anchor="middle" font-size="9" fill="#9bb0d0">slope (2j+1)/8</text>
+  </g>
+
+  <!-- Center panel: the bridge equation -->
+  <g transform="translate(310, 90)">
+    <text x="135" y="-12" text-anchor="middle" font-size="11" fill="#ff8da3">the bridge (today)</text>
+    <rect x="0" y="0" width="270" height="160" rx="8" fill="#1a2438" stroke="url(#bridgeGrad)" stroke-width="1.5"/>
+
+    <!-- Equation lines -->
+    <text x="135" y="28" text-anchor="middle" font-size="13" fill="#e8f0ff" font-weight="bold">
+      uniformPLApprox K
+    </text>
+    <text x="135" y="48" text-anchor="middle" font-size="13" fill="#a4f0c8">
+      = yarotskyApprox K
+    </text>
+    <text x="135" y="68" text-anchor="middle" font-size="11" fill="#9bb0d0">
+      on [0, 1], for every K
+    </text>
+
+    <!-- Horizontal divider -->
+    <line x1="20" y1="80" x2="250" y2="80" stroke="#3a4868" stroke-width="0.5"/>
+
+    <text x="135" y="100" text-anchor="middle" font-size="10" fill="#ffd166">
+      both affine on [j/2ᴷ, (j+1)/2ᴷ]
+    </text>
+    <text x="135" y="116" text-anchor="middle" font-size="10" fill="#ffd166" font-style="italic">
+      same closed form:
+    </text>
+    <text x="135" y="134" text-anchor="middle" font-size="11" fill="#fff5b1">
+      ((2j+1)/2ᴷ)·y − j(j+1)/4ᴷ
+    </text>
+    <text x="135" y="152" text-anchor="middle" font-size="9" fill="#9bb0d0">
+      explicit plReluSum  ≡  recursive tooth
+    </text>
+  </g>
+
+  <!-- Right panel: the headline retiring -->
+  <g transform="translate(615, 80)">
+    <text x="125" y="-6" text-anchor="middle" font-size="11" fill="#a4f0c8">2-layer ReLU MLP, k=2</text>
+    <!-- 8 hidden units laid out as a layer -->
+    <rect x="0" y="0" width="250" height="180" rx="8" fill="#0d1424" stroke="#3a4868" stroke-width="1"/>
+
+    <!-- Input -->
+    <circle cx="20" cy="90" r="5" fill="#5dd5ff"/>
+    <text x="20" y="108" text-anchor="middle" font-size="9" fill="#9bb0d0">x</text>
+
+    <!-- 8 hidden units (4 pos · relu(x − jM/4) + 4 neg · relu(−x − jM/4)) -->
+    <g fill="#ffd166" stroke="#b85c00" stroke-width="0.5">
+      <circle cx="125" cy="20" r="6"/>
+      <circle cx="125" cy="42" r="6"/>
+      <circle cx="125" cy="64" r="6"/>
+      <circle cx="125" cy="86" r="6"/>
+      <circle cx="125" cy="108" r="6"/>
+      <circle cx="125" cy="130" r="6"/>
+      <circle cx="125" cy="152" r="6"/>
+      <circle cx="125" cy="174" r="6"/>
+    </g>
+
+    <!-- Edges from input to hidden -->
+    <g stroke="#3a4868" stroke-width="0.5" opacity="0.6">
+      <line x1="25" y1="90" x2="119" y2="20"/>
+      <line x1="25" y1="90" x2="119" y2="42"/>
+      <line x1="25" y1="90" x2="119" y2="64"/>
+      <line x1="25" y1="90" x2="119" y2="86"/>
+      <line x1="25" y1="90" x2="119" y2="108"/>
+      <line x1="25" y1="90" x2="119" y2="130"/>
+      <line x1="25" y1="90" x2="119" y2="152"/>
+      <line x1="25" y1="90" x2="119" y2="174"/>
+    </g>
+
+    <!-- Edges from hidden to output -->
+    <g stroke="#a4f0c8" stroke-width="0.6" opacity="0.7">
+      <line x1="131" y1="20" x2="225" y2="90"/>
+      <line x1="131" y1="42" x2="225" y2="90"/>
+      <line x1="131" y1="64" x2="225" y2="90"/>
+      <line x1="131" y1="86" x2="225" y2="90"/>
+      <line x1="131" y1="108" x2="225" y2="90"/>
+      <line x1="131" y1="130" x2="225" y2="90"/>
+      <line x1="131" y1="152" x2="225" y2="90"/>
+      <line x1="131" y1="174" x2="225" y2="90"/>
+    </g>
+
+    <!-- Output -->
+    <circle cx="230" cy="90" r="6" fill="url(#seal)"/>
+    <text x="230" y="108" text-anchor="middle" font-size="9" fill="#fff5b1">≈ x²</text>
+
+    <!-- Layer labels -->
+    <text x="20" y="170" text-anchor="middle" font-size="8" fill="#5dd5ff">input</text>
+    <text x="125" y="195" text-anchor="middle" font-size="8" fill="#ffd166">2·2ᵏ ReLU units</text>
+  </g>
+
+  <!-- Bottom strip: error bound -->
+  <g transform="translate(0, 270)">
+    <rect x="0" y="0" width="900" height="30" fill="#0a0e1a" opacity="0.7"/>
+    <text x="450" y="20" text-anchor="middle" font-size="13" fill="#fff5b1" font-style="italic">
+      |reluMLP(x) − x²| ≤ 2⁻²ᵏ · M²    on    |x| ≤ M    ·    Yarotsky 2017 Prop 2 ✓ sorry-free
+    </text>
+  </g>
+
+  <!-- Connector lines suggesting flow: parabola → bridge → MLP -->
+  <g stroke="#ff8da3" stroke-width="1" fill="none" opacity="0.6">
+    <path d="M 282 170 C 295 170, 305 130, 310 130" stroke-dasharray="2 2"/>
+    <path d="M 580 130 C 595 130, 605 170, 615 170" stroke-dasharray="2 2"/>
+  </g>
+</svg>
