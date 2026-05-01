@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-30T18:38:51-06:00 -->
+<!-- Last updated: 2026-04-30T18:48:18-06:00 -->
 
 ## Current Project State
 
@@ -691,17 +691,17 @@ Build completed successfully.
 - `annihilationComponent_adjoint` — session 237
 
 ### Sessions Completed
-       380 sessions
+       381 sessions
 
 ### Next Priority
-1. **`uniformPLApprox_at_knot K j` for interior `j ∈ {2, ..., 2^K-2}`.**
-   Needs an active-set list-to-Finset bridge that filters by threshold.
-   This is structurally different from today's y-parameterization —
-   not reducible to `_above_thresholds` or `_below_thresholds`. Estimate
-   ~80-150 LOC. The aux-extraction pattern from s377/s380 should be
-   reused for the active-set arithmetic identity.
+Continuing the loop, options for iter 6:
 
-2. **PL interpolant uniqueness lemma** — once knot identities are
-   complete. ~40 LOC.
+1. **Variable-K interior `_at_knot K j`** — the structurally novel piece.
+   ~80-150 LOC. Needs an active-set list-to-Finset filter bridge.
+2. **PL interpolant uniqueness** — independent of `_at_knot`. Could
+   pivot to this if the active-set bridge cascades.
+3. **Variable-K error bound** — depends on `_at_knot`.
+4. **Headline composition** — depends on all of the above.
 
-3. **V
+The interior `_at_knot K j` is the bottleneck. After 5 iterations of
+boundary infra
