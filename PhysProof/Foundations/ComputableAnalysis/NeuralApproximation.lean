@@ -3374,6 +3374,32 @@ theorem uniformPLApprox_at_knot (K j : ℕ) (hj : j ≤ 2 ^ K) :
     rw [h_at_one]
     norm_num
 
+/-- **Bridge corollary at dyadic knots** (session 386, iter 4).
+
+    `uniformPLApprox K (j/2^K) = yarotskyApprox K (j/2^K)` for every
+    dyadic knot `j ∈ {0, …, 2^K}`. Direct corollary of the two capstone
+    knot identities `uniformPLApprox_at_knot` (s385) and
+    `Yarotsky.yarotskyApprox_at_knot` (s386): both equal `(j/2^K)²`.
+
+    **Partial bridge.** This pins agreement at the `2^K + 1` dyadic
+    knots, but does NOT establish equality on the full interval `[0, 1]`.
+    Equality on `[0, 1]` requires either:
+
+    - PL-interpolant uniqueness (two PL functions with the same knot
+      lattice agreeing at every knot are equal), which needs both
+      functions shown to be linear on each subinterval `[j/2^K, (j+1)/2^K]`.
+    - A succ-recursion identity for `uniformPLApprox` matching
+      `yarotskyApprox_succ_recursion`, then induction on `K`.
+
+    Both routes are substantially harder; this corollary at least
+    surfaces the agreement at the discrete knot lattice for downstream
+    use. -/
+theorem uniformPLApprox_eq_yarotskyApprox_at_knot
+    (K j : ℕ) (hj : j ≤ 2 ^ K) :
+    Yarotsky.uniformPLApprox K ((j : ℝ) / 2 ^ K)
+      = Yarotsky.yarotskyApprox K ((j : ℝ) / 2 ^ K) := by
+  rw [uniformPLApprox_at_knot K j hj, ← Yarotsky.yarotskyApprox_at_knot K j hj]
+
 /-- **Variable-`K` first-knot identity** (session 379).
 
     `uniformPLApprox K (1/2^K) = (1/2^K)²` — the PL interpolant agrees
