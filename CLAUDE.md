@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-30T18:16:22-06:00 -->
+<!-- Last updated: 2026-04-30T18:29:12-06:00 -->
 
 ## Current Project State
 
@@ -691,15 +691,17 @@ Build completed successfully.
 - `annihilationComponent_adjoint` — session 237
 
 ### Sessions Completed
-       378 sessions
+       379 sessions
 
 ### Next Priority
-1. **`uniformPLApprox_at_knot K j`** — the variable-K interior-knot
-   identity. Estimate ~80-150 LOC. The list-to-Finset bridge with
-   filter is the new structural piece. The aux-lemma extraction
-   pattern from s377 is the key lever: factor the active-set
-   arithmetic into an abstract lemma like
-   `aux_active_sum (n j : ℕ) (hj : j ≤ n) (D : ℝ) (hD : D ≠ 0) :
-       ∑ i ∈ Finset.range j, ((j - i - 1 : ℝ)/D) = j*(j-1)/(2*D)`.
+1. **`uniformPLApprox_at_knot K j` for j ∈ {2, ..., 2^K - 1}** — the
+   structurally-novel variable-K interior-knot identity. Needs an
+   active-set list-to-Finset bridge with a filter on threshold ≤ y.
+   Estimate ~80-150 LOC. The aux-lemma extraction pattern from s377
+   should be reused for the active-set arithmetic.
 
-2. **PL interpolant uniqueness** — once knot values are pinned. ~4
+2. **PL interpolant uniqueness lemma** — once knot identities are
+   pinned. ~40 LOC.
+
+3. **Variable-K error bound** — `|uniformPLApprox K y - y²| ≤ 1/4^K`
+   on `[0, 1]`. ~30 L

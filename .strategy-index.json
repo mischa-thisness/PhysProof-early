@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T18:16:03.228439",
+  "generated": "2026-04-30T18:28:51.853702",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16614,6 +16614,16 @@
       "type": "discovery",
       "context": "uniformPLApprox_at_knot",
       "description": "every K=1, K=2 knot value now pinned: 5 endpoints (s374 \u00d73 + s377 + s378's K=1 j=1) + 4 interior (s378 K=2 j=1,2,3 + others). The variable-K _at_knot for j \u2208 [0, 2^K] is the structurally unifying step; today's confirming instances rule out off-by-one errors in that proof."
+    },
+    {
+      "type": "strategy",
+      "context": "session_379",
+      "description": "session 379: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "uniformPLApprox_at_first_knot",
+      "description": "session 379: prove variable-K uniformPLApprox K (1/2^K) = (1/2^K)\u00b2 via plReluSum_below_thresholds. y=1/2^K equals the smallest threshold, so 'y \u2264 all thresholds' holds. Generalizes s378's K=1 j=1 and K=2 j=1 specific cases. ~15-20 LOC. Cleanest route since all thresholds are \u2265 y."
     }
   ],
   "effectiveness": [
@@ -20624,7 +20634,7 @@
     "journal_insights": 2016,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 24,
+    "activity_events": 26,
     "effectiveness_scored": 266
   },
   "by_module": {
