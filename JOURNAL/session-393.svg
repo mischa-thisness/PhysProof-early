@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Georgia, serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1422"/>
+      <stop offset="1" stop-color="#1a2638"/>
+    </linearGradient>
+    <linearGradient id="txtFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9bb0d0"/>
+      <stop offset="1" stop-color="#5dd5ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="450" y="32" text-anchor="middle" font-size="18" fill="#e8f0ff" font-weight="bold">
+    session 393 · housekeeping after the headline
+  </text>
+  <text x="450" y="52" text-anchor="middle" font-size="11" fill="#9bb0d0" font-style="italic">
+    16 numeric drifts absorbed → regime: LAND
+  </text>
+
+  <!-- Two columns: drift list (left) and pillar status (right) -->
+
+  <!-- Left: counts before/after, as a quiet number table -->
+  <g transform="translate(40, 80)">
+    <text x="0" y="0" font-size="11" fill="#a4f0c8" font-weight="bold">numeric drifts cleared</text>
+
+    <g font-size="10" fill="#e8f0ff" font-family="ui-monospace, Consolas, monospace">
+      <text x="0" y="22">genuine proofs</text>
+      <text x="200" y="22" fill="#9bb0d0">693</text>
+      <text x="240" y="22" fill="#5dd5ff">→</text>
+      <text x="260" y="22" fill="#a4f0c8">694</text>
+      <text x="305" y="22" fill="#3a4868">+1</text>
+
+      <text x="0" y="40">headline done</text>
+      <text x="200" y="40" fill="#9bb0d0">779</text>
+      <text x="240" y="40" fill="#5dd5ff">→</text>
+      <text x="260" y="40" fill="#a4f0c8">781</text>
+      <text x="305" y="40" fill="#3a4868">+2</text>
+
+      <text x="0" y="58">L2 mathlib-debt</text>
+      <text x="200" y="58" fill="#9bb0d0">29</text>
+      <text x="240" y="58" fill="#5dd5ff">→</text>
+      <text x="260" y="58" fill="#a4f0c8">30</text>
+      <text x="305" y="58" fill="#3a4868">+1</text>
+
+      <text x="0" y="76">experiments</text>
+      <text x="200" y="76" fill="#9bb0d0">187</text>
+      <text x="240" y="76" fill="#5dd5ff">→</text>
+      <text x="260" y="76" fill="#a4f0c8">190</text>
+      <text x="305" y="76" fill="#3a4868">+3</text>
+
+      <text x="0" y="94">Validation files</text>
+      <text x="200" y="94" fill="#9bb0d0">54</text>
+      <text x="240" y="94" fill="#5dd5ff">→</text>
+      <text x="260" y="94" fill="#a4f0c8">55</text>
+      <text x="305" y="94" fill="#3a4868">+1</text>
+
+      <text x="0" y="112">information_theory</text>
+      <text x="200" y="112" fill="#9bb0d0">28</text>
+      <text x="240" y="112" fill="#5dd5ff">→</text>
+      <text x="260" y="112" fill="#a4f0c8">31</text>
+      <text x="305" y="112" fill="#3a4868">+3</text>
+
+      <text x="0" y="130">open sorrys</text>
+      <text x="200" y="130" fill="#9bb0d0">7</text>
+      <text x="240" y="130" fill="#5dd5ff">→</text>
+      <text x="260" y="130" fill="#a4f0c8">6</text>
+      <text x="305" y="130" fill="#3a4868">−1</text>
+
+      <text x="0" y="148">attackable</text>
+      <text x="200" y="148" fill="#9bb0d0">1</text>
+      <text x="240" y="148" fill="#5dd5ff">→</text>
+      <text x="260" y="148" fill="#a4f0c8">0</text>
+      <text x="305" y="148" fill="#3a4868">−1</text>
+    </g>
+
+    <text x="0" y="180" font-size="10" fill="#9bb0d0" font-style="italic">
+      4 docs touched · 17 lines edited · 0 Lean changes
+    </text>
+  </g>
+
+  <!-- Right: pillar status grid -->
+  <g transform="translate(490, 80)">
+    <text x="0" y="0" font-size="11" fill="#ffd166" font-weight="bold">pillar status</text>
+
+    <g font-size="10">
+      <rect x="0" y="10" width="380" height="22" rx="4" fill="#1a2438" stroke="#3a4868"/>
+      <text x="10" y="25" fill="#e8f0ff">Pillar 1 · Yang-Mills mass gap</text>
+      <text x="320" y="25" fill="#a4f0c8" font-weight="bold">SHAPED</text>
+
+      <rect x="0" y="36" width="380" height="22" rx="4" fill="#1a2438" stroke="#3a4868"/>
+      <text x="10" y="51" fill="#e8f0ff">Pillar 2 · GUP / spectral pipeline</text>
+      <text x="320" y="51" fill="#a4f0c8" font-weight="bold">SHAPED</text>
+
+      <rect x="0" y="62" width="380" height="22" rx="4" fill="#1a2438" stroke="#3a4868"/>
+      <text x="10" y="77" fill="#e8f0ff">Pillar 3 · Bootstrap (UAT/Yarotsky)</text>
+      <text x="320" y="77" fill="#a4f0c8" font-weight="bold">SHAPED</text>
+
+      <rect x="0" y="88" width="380" height="22" rx="4" fill="#1a2438" stroke="#3a4868"/>
+      <text x="10" y="103" fill="#e8f0ff">Pillar 4 · Riemann spectral bridge</text>
+      <text x="320" y="103" fill="#a4f0c8" font-weight="bold">SHAPED</text>
+
+      <rect x="0" y="114" width="380" height="22" rx="4" fill="#1a2438" stroke="#3a4868"/>
+      <text x="10" y="129" fill="#e8f0ff">Pillar 5 · AWARENESS (Phase 10)</text>
+      <text x="320" y="129" fill="#a4f0c8" font-weight="bold">SHAPED</text>
+    </g>
+
+    <text x="0" y="158" font-size="10" fill="#ff8da3" font-style="italic">
+      regime: LAND — no attackable, no housekeeping signal
+    </text>
+    <text x="0" y="174" font-size="10" fill="#9bb0d0">
+      v4.0.0 audit blocks only on Mathlib upstream PRs
+    </text>
+  </g>
+
+  <!-- Bottom strip: closure note -->
+  <g transform="translate(0, 270)">
+    <rect x="0" y="0" width="900" height="30" fill="#0a0e1a" opacity="0.7"/>
+    <text x="450" y="20" text-anchor="middle" font-size="12" fill="#fff5b1" font-style="italic">
+      after the longest arc closed, the briefing is the work · book the win, hand back to Mischa
+    </text>
+  </g>
+</svg>
