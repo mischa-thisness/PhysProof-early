@@ -2859,6 +2859,111 @@ lemma yarotskyTerms_drop_eq (K j : ℕ) :
         (fun n : ℕ => ((2 : ℝ) / 2 ^ K, ((n : ℝ) + 1) / 2 ^ K)) := by
   rw [yarotskyTerms_eq_range_map, List.map_drop]
 
+/-- **Take-prefix threshold bound for `yarotskyTerms`** (session 384).
+
+    Every threshold `p.2` in the first `j` entries of `yarotskyTerms K`
+    satisfies `p.2 ≤ j/2^K` — these are the "active" terms when the
+    input `y` equals the dyadic knot `j/2^K`.
+
+    Proof. By `yarotskyTerms_take_eq`, the take prefix consists of
+    `(2/2^K, (n+1)/2^K)` for `n` in the take prefix of
+    `List.range (2^K - 1)`. Mathlib's `List.mem_take_iff_getElem` gives
+    an index `i < min j (2^K - 1)`, and `List.getElem_range` pins
+    `n = i`, hence `n < j`, hence `n + 1 ≤ j`, hence
+    `(n + 1)/2^K ≤ j/2^K` by `div_le_div_of_nonneg_right`.
+
+    Auxiliary for `yarotskyTerms_active_sum_split` and the variable-`K`
+    interior `uniformPLApprox_at_knot K j` lemma. -/
+lemma yarotskyTerms_take_thresholds_le (K j : ℕ) :
+    ∀ p ∈ (yarotskyTerms K).take j, p.2 ≤ (j : ℝ) / 2 ^ K := by
+  intros p hp
+  rw [yarotskyTerms_take_eq] at hp
+  rcases List.mem_map.mp hp with ⟨n, hn_mem, rfl⟩
+  have hpow : (0 : ℝ) < 2 ^ K := by positivity
+  have hn_lt_j : n < j := by
+    rcases List.mem_take_iff_getElem.mp hn_mem with ⟨i, hi_min, hi_eq⟩
+    rw [List.length_range] at hi_min
+    have hi_lt_j : i < j := lt_of_lt_of_le hi_min (min_le_left _ _)
+    rw [List.getElem_range] at hi_eq
+    omega
+  have hcast : ((n : ℝ) + 1) ≤ (j : ℝ) := by
+    exact_mod_cast (show n + 1 ≤ j from hn_lt_j)
+  exact div_le_div_of_nonneg_right hcast hpow.le
+
+/-- **Drop-suffix threshold bound for `yarotskyTerms`** (session 384).
+
+    Every threshold `p.2` in the suffix `(yarotskyTerms K).drop j` is
+    strictly greater than `j/2^K` — these are the "inactive" terms when
+    the input `y` equals the dyadic knot `j/2^K`. Companion to
+    `yarotskyTerms_take_thresholds_le`.
+
+    Proof. By `yarotskyTerms_drop_eq`, the drop suffix consists of
+    `(2/2^K, (n+1)/2^K)` for `n` in the drop suffix of
+    `List.range (2^K - 1)`. Mathlib's `List.mem_drop_iff_getElem` gives
+    an index `i` with `(List.range (2^K-1))[j + i] = n`, and
+    `List.getElem_range` pins `j + i = n`, hence `n ≥ j`, hence
+    `j < n + 1`, hence `j/2^K < (n + 1)/2^K` by
+    `div_lt_div_of_pos_right`.
+
+    Auxiliary for `yarotskyTerms_active_sum_split`. -/
+lemma yarotskyTerms_drop_thresholds_gt (K j : ℕ) :
+    ∀ p ∈ (yarotskyTerms K).drop j, (j : ℝ) / 2 ^ K < p.2 := by
+  intros p hp
+  rw [yarotskyTerms_drop_eq] at hp
+  rcases List.mem_map.mp hp with ⟨n, hn_mem, rfl⟩
+  have hpow : (0 : ℝ) < 2 ^ K := by positivity
+  have hj_le_n : j ≤ n := by
+    rcases List.mem_drop_iff_getElem.mp hn_mem with ⟨i, hi, hi_eq⟩
+    rw [List.length_range] at hi
+    rw [List.getElem_range] at hi_eq
+    omega
+  have hcast : (j : ℝ) < (n : ℝ) + 1 := by
+    exact_mod_cast (show j < n + 1 from Nat.lt_succ_of_le hj_le_n)
+  exact div_lt_div_of_pos_right hcast hpow
+
+/-- **Active-sum split for `yarotskyTerms` at `y = j/2^K`** (session 384).
+
+    The conditional list-sum
+    `Σ p ∈ yarotskyTerms K, if p.2 ≤ j/2^K then p.1·(j/2^K - p.2) else 0`
+    equals the unconditional sum over the take-prefix
+    `Σ p ∈ (yarotskyTerms K).take j, p.1·(j/2^K - p.2)`. The drop-suffix
+    contributes `0` because every threshold there is `> j/2^K`.
+
+    Bridges `plReluSum_split_active` (s369) — which exposes the active /
+    inactive case split — to the variable-`K` interior knot identity
+    `uniformPLApprox_at_knot K j`. The take/drop sum decomposition follows
+    from `List.take_append_drop`; the take-side `if-then` collapse uses
+    `yarotskyTerms_take_thresholds_le`; the drop-side `if-else` collapse
+    uses `yarotskyTerms_drop_thresholds_gt`. -/
+lemma yarotskyTerms_active_sum_split (K j : ℕ) :
+    ((yarotskyTerms K).map
+      (fun p : ℝ × ℝ =>
+        if p.2 ≤ (j : ℝ) / 2 ^ K then p.1 * ((j : ℝ) / 2 ^ K - p.2) else 0)).sum
+    = (((yarotskyTerms K).take j).map
+        (fun p : ℝ × ℝ => p.1 * ((j : ℝ) / 2 ^ K - p.2))).sum := by
+  conv_lhs => rw [← List.take_append_drop j (yarotskyTerms K)]
+  rw [List.map_append, List.sum_append]
+  have take_eq : (((yarotskyTerms K).take j).map
+        (fun p : ℝ × ℝ =>
+          if p.2 ≤ (j : ℝ) / 2 ^ K then p.1 * ((j : ℝ) / 2 ^ K - p.2) else 0)).sum
+      = (((yarotskyTerms K).take j).map
+          (fun p : ℝ × ℝ => p.1 * ((j : ℝ) / 2 ^ K - p.2))).sum := by
+    apply congrArg List.sum
+    apply List.map_congr_left
+    intros p hp
+    rw [if_pos (yarotskyTerms_take_thresholds_le K j p hp)]
+  have drop_eq : (((yarotskyTerms K).drop j).map
+        (fun p : ℝ × ℝ =>
+          if p.2 ≤ (j : ℝ) / 2 ^ K then p.1 * ((j : ℝ) / 2 ^ K - p.2) else 0)).sum
+      = 0 := by
+    apply List.sum_eq_zero
+    intros x hx
+    rcases List.mem_map.mp hx with ⟨p, hp_mem, rfl⟩
+    have h_gt : (j : ℝ) / 2 ^ K < p.2 :=
+      yarotskyTerms_drop_thresholds_gt K j p hp_mem
+    rw [if_neg (not_le.mpr h_gt)]
+  rw [take_eq, drop_eq, add_zero]
+
 /-- **Threshold bounds for `yarotskyTerms`** (session 371).
 
     Every threshold `p.2` of every term in `yarotskyTerms K` lies in
