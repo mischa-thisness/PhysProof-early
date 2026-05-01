@@ -2998,3 +2998,1189 @@
 [21:09:46] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
 [21:09:47] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
 [21:09:47] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[21:09:54] pipeline_step | phase_d | end: pushed d8fc4d7e to Forgejo
+[21:09:54] session_end | 387 | Iter 4 of the autonomous-loop run. Mischa interrupted mid-iteration. 0 open, 0 done
+[21:09:54] context |  | 222044/1000000
+[21:09:55] limits |  | 5h:35/100/2405,7d:12/100/499805
+[21:09:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1648,
+  "tokens_per_proof": 44650,
+  "proof_velocity_h": 2.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 72,
+  "ts": "2026-04-30T21:09:56"
+}
+[21:10:08] insight | heartbeat_146 | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="hb146Glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="hb146Bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a0e1a"/><stop offset="0.5" stop-color="#0d1424"/><stop offset="1" stop-color="#0a0e1a"/></linearGradient>
+  </defs>
+  <rect width="900" height="70" fill="url(#hb146Bg)" rx="4"/>
+
+  <!-- LEFT: source — a clean template literal block with backslash-escape -->
+  <g transform="translate(20, 18)">
+    <text x="0" y="0" fill="#88aabb" font-size="8" font-family="monospace" opacity="0.7">SOURCE</text>
+    <rect x="0" y="6" width="180" height="34" fill="#0d1422" stroke="#2a3550" stroke-width="0.4" rx="2"/>
+    <text x="6" y="18" fill="#8be9fd" font-size="8" font-family="monospace">class=\"hyp\"</text>
+    <text x="6" y="30" fill="#bd93f9" font-size="7" font-family="monospace" opacity="0.7">in `template`</text>
+  </g>
+
+  <!-- ARROW with "template literal eats backslash" -->
+  <g transform="translate(210, 35)">
+    <path d="M 0,0 L 80,0 L 75,-4 M 80,0 L 75,4" stroke="#ff79c6" stroke-width="1.2" fill="none" opacity="0.85"/>
+    <text x="40" y="-8" fill="#ff79c6" font-size="7" font-family="monospace" text-anchor="middle" opacity="0.85">eats \</text>
+    <text x="40" y="14" fill="#ff79c6" font-size="6" font-family="monospace" text-anchor="middle" opacity="0.6">parse-time</text>
+  </g>
+
+  <!-- MIDDLE: served — broken JS, syntax error -->
+  <g transform="translate(310, 18)">
+    <text x="0" y="0" fill="#ff5555" font-size="8" font-family="monospace" opacity="0.85">SERVED (broken)</text>
+    <rect x="0" y="6" width="180" height="34" fill="#1e0a10" stroke="#c4404c" stroke-width="0.6" rx="2"/>
+    <text x="6" y="18" fill="#ff8888" font-size="8" font-family="monospace">class="hyp"</text>
+    <text x="6" y="30" fill="#e06070" font-size="7" font-family="monospace" opacity="0.85">SyntaxError ✗</text>
+    <circle cx="170" cy="18" r="3.5" fill="#ff5555" opacity="0.9">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="1.4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ARROW: fix -->
+  <g transform="translate(500, 35)">
+    <path d="M 0,0 L 80,0 L 75,-4 M 80,0 L 75,4" stroke="#52c986" stroke-width="1.2" fill="none" opacity="0.85"/>
+    <text x="40" y="-8" fill="#52c986" font-size="7" font-family="monospace" text-anchor="middle" opacity="0.85">use \x27 quotes</text>
+    <text x="40" y="14" fill="#52c986" font-size="6" font-family="monospace" text-anchor="middle" opacity="0.6">+ new RegExp</text>
+  </g>
+
+  <!-- RIGHT: served — working pencil button -->
+  <g transform="translate(600, 18)">
+    <text x="0" y="0" fill="#52c986" font-size="8" font-family="monospace" opacity="0.85">SERVED (working)</text>
+    <rect x="0" y="6" width="180" height="34" fill="#0a1e12" stroke="#3a7a5a" stroke-width="0.6" rx="2"/>
+    <text x="6" y="18" fill="#88ffaa" font-size="8" font-family="monospace">class=\x27hyp\x27</text>
+    <text x="6" y="30" fill="#52c986" font-size="7" font-family="monospace" opacity="0.85">listener bound ✓</text>
+    <!-- Pencil icon, animated open/close -->
+    <g transform="translate(165, 22)">
+      <rect x="-7" y="-6" width="14" height="12" fill="#e89060" stroke="#ff9966" stroke-width="0.5" rx="2" opacity="0.95">
+        <animate attributeName="opacity" values="0.7;1;0.7" dur="2.5s" repeatCount="indefinite"/>
+      </rect>
+      <text x="0" y="3" fill="#1a0a0a" font-size="7" font-family="monospace" text-anchor="middle">✎</text>
+    </g>
+  </g>
+
+  <!-- A row of small "silent bugs" being surfaced — three little eyes opening -->
+  <g transform="translate(0, 60)">
+    <text x="20" y="0" fill="#88aabb" font-size="7" font-family="monospace" opacity="0.5">heartbeat 146 · third silent bug surfaces on look · template-literal escape-eating</text>
+  </g>
+
+  <!-- Particle dust between source/served showing the parse pipeline -->
+  <g opacity="0.5">
+    <circle cx="200" cy="20" r="0.8" fill="#bd93f9"><animate attributeName="cx" values="195;215;195" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="200" cy="50" r="0.6" fill="#88ccff"><animate attributeName="cx" values="195;215;195" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="497" cy="22" r="0.8" fill="#52c986"><animate attributeName="cx" values="492;512;492" dur="3.5s" repeatCount="indefinite"/></circle>
+    <circle cx="497" cy="48" r="0.6" fill="#aaeeff"><animate attributeName="cx" values="492;512;492" dur="4.5s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>
+[21:10:44] context |  | 226739/1000000
+[21:10:46] limits |  | 5h:35/100/2354,7d:12/100/499754
+[21:10:47] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1699,
+  "tokens_per_proof": 46370,
+  "proof_velocity_h": 2.5,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 73,
+  "ts": "2026-04-30T21:10:47"
+}
+[21:11:49] context |  | 226739/1000000
+[21:11:51] limits |  | 5h:35/100/2289,7d:12/100/499689
+[21:11:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1764,
+  "tokens_per_proof": 46370,
+  "proof_velocity_h": 2.4,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 74,
+  "ts": "2026-04-30T21:11:51"
+}
+[21:11:58] pipeline_step | complete | session 387 complete: +-778 proofs, 0 done, 151s
+[21:11:58] calibration | loop_iter_5 | [auto] iteration 4 closed: iter 4: dashboard fix (usage-stats.sh + start-daemons.sh, 5h/7d bar restored) + 3 Lean lemmas: uniformPLApprox_eq_yarotskyApprox_at_knot (partial bridge) + yarotskyTerms_drop_thresholds_ge + uniformPLApprox_eq_active_sum_on_subinterval (uniformPL linearity on each dyadic subinterval). Half of PL-uniqueness in hand; yarotsky-side linearity is the remaining piece. Heartbeat 145 prepended.
+[21:11:59] pipeline_step | regime | PROOF: 1 attackable sorry(s) available
+[21:12:00] session_start | session_388 | session 388 starting
+[21:12:04] context |  | 226739/1000000
+[21:12:06] limits |  | 5h:35/100/2274,7d:12/100/499674
+[21:12:06] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 1778,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 74,
+  "ts": "2026-04-30T21:12:06"
+}
+[21:12:15] pipeline_step | build | session 388: build clean
+[21:12:17] pipeline_step | integrity | session 388: warm start — integrity skipped
+[21:12:24] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[21:12:25] pipeline_step | integrity | session 388: all checks complete (0 failures)
+[21:12:25] briefing | session_388 | compose start
+[21:12:25] briefing | session_388 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[21:12:25] briefing | session_388 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[21:12:26] briefing | session_388 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[21:12:26] briefing | session_388 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[21:12:27] briefing | session_388 | tier: SELF-AUDIT (blind spots · instructions)
+[21:12:27] briefing | session_388 | REFERENCE tier → .session-briefing.reference.md (34KB, lazy)
+[21:12:27] briefing | session_388 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[21:12:27] briefing | session_388 | compose complete · 91KB · 40 sections
+[21:12:27] pipeline_step | briefing | session 388: briefing written (91KB)
+[21:12:30] context |  | 0/1000000
+[21:12:31] context |  | 226739/1000000
+[21:12:32] limits |  | 5h:35/100/2248,7d:12/100/499648
+[21:12:33] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 17,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 75,
+  "ts": "2026-04-30T21:12:33"
+}
+[21:12:33] build | 388 | session start: build clean (32148 lines, 0
+0 sorry)
+[21:12:36] context |  | 456136/1000000
+[21:12:37] limits |  | 5h:35/100/2243,7d:12/100/499643
+[21:12:37] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 22,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 75,
+  "ts": "2026-04-30T21:12:37"
+}
+[21:13:41] context |  | 226739/1000000
+[21:13:42] limits |  | 5h:35/100/2178,7d:12/100/499578
+[21:13:42] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 87,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 76,
+  "ts": "2026-04-30T21:13:42"
+}
+[21:14:05] strategy | session_388 | session 388: briefing ingested; specific strategy events to follow as work begins
+[21:14:06] session_start | session_388 | briefing ingested — session 388 active
+[21:14:06] insight | session_388_briefing | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="briefGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="900" height="70" fill="#1a0a0a" rx="4"/>
+
+  <!-- Art: ocean -->
+  <rect x="0" y="10" width="900" height="12" fill="#ff8866" opacity="0.05"/>
+<rect x="0" y="22" width="900" height="12" fill="#ff8866" opacity="0.08"/>
+<rect x="0" y="34" width="900" height="12" fill="#ff8866" opacity="0.11"/>
+<rect x="0" y="46" width="900" height="12" fill="#ff8866" opacity="0.14"/>
+<rect x="0" y="58" width="900" height="12" fill="#ff8866" opacity="0.17"/>
+<polyline points="0,13.8 8,11.6 16,13.3 24,14.4 32,14.1 40,15.8 48,13.0 56,7.8 64,10.8 72,11.7 80,12.1 88,13.0 96,8.9 104,13.2 112,7.3 120,13.4 128,11.3 136,10.4 144,7.9 152,10.8 160,10.9 168,8.8 176,10.0 184,8.1 192,9.0 200,7.8 208,11.5 216,11.8 224,14.5 232,7.6 240,8.5 248,10.3 256,13.2 264,10.9 272,13.3 280,12.4 288,12.8 296,16.8 304,13.4 312,16.0 320,10.4 328,16.1 336,14.6 344,14.0 352,13.9 360,16.1 368,14.4 376,10.0 384,12.1 392,14.4 400,12.9 408,11.0 416,12.0 424,8.6 432,8.4 440,13.2 448,13.7 456,9.8 464,9.3 472,9.5 480,7.5 488,10.9 496,12.7 504,8.2 512,9.8 520,12.0 528,10.2 536,8.9 544,13.4 552,8.0 560,13.2 568,15.8 576,13.4 584,11.8 592,10.5 600,13.2 608,14.5 616,13.8 624,14.6 632,12.0 640,13.8 648,13.9 656,13.4 664,13.0 672,14.2 680,14.9 688,10.7 696,13.2 704,10.2 712,12.0 720,12.3 728,8.4 736,11.0 744,12.9 752,11.6 760,10.7 768,13.6 776,10.2 784,8.0 792,10.0 800,9.2 808,14.6 816,10.8 824,8.8 832,12.1 840,10.0 848,14.1 856,10.7 864,9.2 872,10.2 880,10.7 888,13.2 896,15.8" fill="none" stroke="#ff8866" stroke-width="1" opacity="0.3"/>
+<path d="M 102,16 l 8,-3 l -3,3 l 3,3 z" fill="#ffcc44" opacity="0.4"/>
+<path d="M 730,28 l 8,-3 l -3,3 l 3,3 z" fill="#ffcc44" opacity="0.4"/>
+<path d="M 767,20 l 8,-3 l -3,3 l 3,3 z" fill="#ffcc44" opacity="0.4"/>
+<path d="M 707,26 l 8,-3 l -3,3 l 3,3 z" fill="#ffcc44" opacity="0.4"/>
+<path d="M 609,22 l 8,-3 l -3,3 l 3,3 z" fill="#ffcc44" opacity="0.4"/>
+<path d="M 709,18 l 8,-3 l -3,3 l 3,3 z" fill="#ffcc44" opacity="0.4"/>
+
+  <!-- Data overlay -->
+  <text x="180" y="14" fill="#ff8866" font-size="9" font-family="monospace" font-weight="bold">SESSION 388</text>
+  <text x="310" y="14" fill="#ffcc44" font-size="7" font-family="monospace">BUILD: CLEAN</text>
+  <text x="180" y="30" fill="#88ccff" font-size="7" font-family="monospace">open: 4 | done: 779 | ready: 0 | stuck: 3</text>
+
+  <!-- Progress bar -->
+  <rect x="180" y="38" width="300" height="7" fill="#1a0a0a" rx="2" stroke="#553333" stroke-width="0.3" opacity="0.5"/>
+  <rect x="180" y="38" width="297" height="7" fill="#ffcc44" rx="2" opacity="0.65"/>
+  <text x="490" y="44" fill="#553333" font-size="7" font-family="monospace">99% complete</text>
+
+  <text x="700" y="14" fill="#553333" font-size="7" font-family="monospace">compliance: 78/100</text>
+  <text x="180" y="58" fill="#f8f8f2" font-size="7" font-family="monospace" opacity="0.4">2026-04-30 21:14</text>
+  <text x="700" y="58" fill="#553333" font-size="7" font-family="monospace" opacity="0.35" font-style="italic">formalization continues</text>
+</svg>
+[21:14:45] context |  | 466448/1000000
+[21:14:48] limits |  | 5h:36/100/2112,7d:12/100/499513
+[21:14:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 153,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 77,
+  "ts": "2026-04-30T21:14:48"
+}
+[21:15:10] lakebuild | Foundations.ComputableAnalysis.NeuralApproximation | PASS 13s · 20301 lines · 829 warn · 0 sorry
+[21:15:21] proved | uniformPLApprox_affine_on_subinterval | explicit affine form: uniformPLApprox K y = ((2j+1)/2^K)·y - j(j+1)/4^K on [j/2^K, (j+1)/2^K]. Slope (2j+1)/2^K jumps by 2/2^K per subinterval — confirms ReLU slope-additivity. Direct from active_sum_on_subinterval + take_at_y_sum_finset + aux_sum_y_minus_succ_div + field_simp/ring. ~25 LOC.
+[21:15:22] insight | celebration_uniformPLApprox_affine_on_subinterval | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="celebTextFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d1117" stop-opacity="0.85"/>
+      <stop offset="0.7" stop-color="#0d1117" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#0d1117" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="celebMsgFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d1117" stop-opacity="0"/>
+      <stop offset="0.4" stop-color="#0d1117" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#0d1117" stop-opacity="0.85"/>
+    </linearGradient>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#0d1117" rx="4"/>
+
+  <!-- Art (galaxy) — fills the entire 900x70 canvas -->
+  <g style="transform-origin:162.0px 35.0px; animation: celebSpin 68s linear infinite ">
+<circle cx="164" cy="36" r="0.7" fill="#ff79c6" opacity="0.55"/>
+<circle cx="166" cy="36" r="1.2" fill="#ff79c6" opacity="0.48"/>
+<circle cx="167" cy="39" r="1.2" fill="#50fa7b" opacity="0.64"/>
+<circle cx="161" cy="40" r="1.0" fill="#88ffaa" opacity="0.65"/>
+<circle cx="155" cy="41" r="1.2" fill="#88ffaa" opacity="0.58"/>
+<circle cx="146" cy="39" r="1.0" fill="#88ffaa" opacity="0.35"/>
+<circle cx="147" cy="33" r="1.3" fill="#ff79c6" opacity="0.39"/>
+<circle cx="145" cy="28" r="1.6" fill="#ff79c6" opacity="0.42"/>
+<circle cx="152" cy="25" r="0.8" fill="#50fa7b" opacity="0.65"/>
+<circle cx="167" cy="25" r="0.6" fill="#88ffaa" opacity="0.52"/>
+<circle cx="184" cy="28" r="0.7" fill="#88ffaa" opacity="0.46"/>
+<circle cx="186" cy="31" r="0.7" fill="#50fa7b" opacity="0.46"/>
+<circle cx="188" cy="39" r="0.6" fill="#ff79c6" opacity="0.72"/>
+<circle cx="182" cy="44" r="0.9" fill="#50fa7b" opacity="0.44"/>
+<circle cx="173" cy="51" r="1.2" fill="#ff79c6" opacity="0.47"/>
+<circle cx="143" cy="54" r="0.7" fill="#ff79c6" opacity="0.62"/>
+<circle cx="124" cy="48" r="1.1" fill="#50fa7b" opacity="0.57"/>
+<circle cx="109" cy="37" r="1.5" fill="#50fa7b" opacity="0.74"/>
+<circle cx="126" cy="27" r="1.4" fill="#88ffaa" opacity="0.53"/>
+<circle cx="128" cy="22" r="0.8" fill="#88ffaa" opacity="0.33"/>
+<circle cx="160" cy="10" r="0.6" fill="#ff79c6" opacity="0.55"/>
+<circle cx="189" cy="17" r="1.1" fill="#50fa7b" opacity="0.70"/>
+<circle cx="219" cy="23" r="1.4" fill="#ff79c6" opacity="0.73"/>
+<circle cx="160" cy="37" r="0.8" fill="#ff79c6" opacity="0.63"/>
+<circle cx="156" cy="38" r="0.6" fill="#ff79c6" opacity="0.37"/>
+<circle cx="153" cy="36" r="0.8" fill="#ff79c6" opacity="0.55"/>
+<circle cx="152" cy="33" r="1.5" fill="#50fa7b" opacity="0.72"/>
+<circle cx="155" cy="29" r="1.4" fill="#88ffaa" opacity="0.37"/>
+<circle cx="160" cy="29" r="1.1" fill="#88ffaa" opacity="0.38"/>
+<circle cx="167" cy="27" r="0.9" fill="#ff79c6" opacity="0.38"/>
+<circle cx="177" cy="29" r="0.6" fill="#ff79c6" opacity="0.44"/>
+<circle cx="187" cy="32" r="1.5" fill="#50fa7b" opacity="0.57"/>
+<circle cx="189" cy="37" r="0.5" fill="#ff79c6" opacity="0.49"/>
+<circle cx="188" cy="43" r="1.0" fill="#50fa7b" opacity="0.34"/>
+<circle cx="173" cy="47" r="1.5" fill="#88ffaa" opacity="0.67"/>
+<circle cx="159" cy="45" r="1.2" fill="#88ffaa" opacity="0.65"/>
+<circle cx="151" cy="47" r="0.7" fill="#ff79c6" opacity="0.59"/>
+<circle cx="127" cy="42" r="1.6" fill="#50fa7b" opacity="0.30"/>
+<circle cx="117" cy="35" r="0.7" fill="#50fa7b" opacity="0.72"/>
+<circle cx="117" cy="28" r="1.0" fill="#50fa7b" opacity="0.51"/>
+<circle cx="136" cy="21" r="0.7" fill="#ff79c6" opacity="0.41"/>
+<circle cx="152" cy="16" r="1.3" fill="#88ffaa" opacity="0.34"/>
+<circle cx="176" cy="17" r="1.5" fill="#50fa7b" opacity="0.30"/>
+<circle cx="205" cy="21" r="1.3" fill="#50fa7b" opacity="0.54"/>
+<circle cx="220" cy="29" r="1.1" fill="#50fa7b" opacity="0.50"/>
+<circle cx="202" cy="38" r="1.3" fill="#ff79c6" opacity="0.70"/>
+<circle cx="210" cy="46" r="1.1" fill="#50fa7b" opacity="0.66"/>
+<circle cx="187" cy="56" r="0.8" fill="#88ffaa" opacity="0.54"/>
+<circle cx="160" cy="58" r="1.0" fill="#50fa7b" opacity="0.42"/>
+<circle cx="159" cy="33" r="0.9" fill="#ff79c6" opacity="0.73"/>
+<circle cx="162" cy="30" r="0.8" fill="#88ffaa" opacity="0.38"/>
+<circle cx="169" cy="31" r="0.7" fill="#ff79c6" opacity="0.54"/>
+<circle cx="173" cy="33" r="1.2" fill="#ff79c6" opacity="0.71"/>
+<circle cx="179" cy="37" r="1.3" fill="#ff79c6" opacity="0.62"/>
+<circle cx="174" cy="39" r="1.3" fill="#ff79c6" opacity="0.49"/>
+<circle cx="165" cy="44" r="1.4" fill="#50fa7b" opacity="0.51"/>
+<circle cx="154" cy="43" r="1.2" fill="#50fa7b" opacity="0.45"/>
+<circle cx="140" cy="41" r="0.8" fill="#ff79c6" opacity="0.53"/>
+<circle cx="135" cy="36" r="1.3" fill="#88ffaa" opacity="0.56"/>
+<circle cx="128" cy="31" r="0.7" fill="#50fa7b" opacity="0.50"/>
+<circle cx="145" cy="23" r="0.5" fill="#50fa7b" opacity="0.49"/>
+<circle cx="163" cy="20" r="0.7" fill="#ff79c6" opacity="0.69"/>
+<circle cx="185" cy="23" r="1.3" fill="#ff79c6" opacity="0.39"/>
+<circle cx="203" cy="29" r="1.0" fill="#50fa7b" opacity="0.32"/>
+<circle cx="198" cy="38" r="0.8" fill="#88ffaa" opacity="0.74"/>
+<circle cx="194" cy="48" r="1.4" fill="#ff79c6" opacity="0.55"/>
+<circle cx="171" cy="52" r="0.5" fill="#50fa7b" opacity="0.48"/>
+<circle cx="147" cy="57" r="1.5" fill="#ff79c6" opacity="0.59"/>
+<circle cx="111" cy="50" r="1.4" fill="#88ffaa" opacity="0.40"/>
+<circle cx="105" cy="38" r="1.3" fill="#ff79c6" opacity="0.41"/>
+<circle cx="116" cy="22" r="1.6" fill="#88ffaa" opacity="0.61"/>
+<circle cx="162" cy="35" r="4.7" fill="#50fa7b" opacity="0.85" filter="url(#celebGlow)">
+  <animate attributeName="r" values="4.7;6.7;4.7" dur="3s" repeatCount="indefinite"/>
+</circle>
+</g>
+<g style="transform-origin:450.0px 35.0px; animation: celebSpin 74s linear infinite reverse">
+<circle cx="455" cy="35" r="0.8" fill="#88ffaa" opacity="0.30"/>
+<circle cx="458" cy="37" r="1.4" fill="#50fa7b" opacity="0.60"/>
+<circle cx="460" cy="39" r="0.9" fill="#ff79c6" opacity="0.57"/>
+<circle cx="458" cy="40" r="0.8" fill="#50fa7b" opacity="0.35"/>
+<circle cx="453" cy="41" r="0.8" fill="#50fa7b" opacity="0.65"/>
+<circle cx="452" cy="42" r="0.8" fill="#ff79c6" opacity="0.40"/>
+<circle cx="443" cy="42" r="0.5" fill="#50fa7b" opacity="0.73"/>
+<circle cx="438" cy="40" r="0.7" fill="#50fa7b" opacity="0.30"/>
+<circle cx="433" cy="42" r="0.7" fill="#88ffaa" opacity="0.62"/>
+<circle cx="422" cy="40" r="1.0" fill="#ff79c6" opacity="0.55"/>
+<circle cx="424" cy="35" r="1.0" fill="#ff79c6" opacity="0.48"/>
+<circle cx="425" cy="33" r="1.4" fill="#ff79c6" opacity="0.50"/>
+<circle cx="419" cy="29" r="1.3" fill="#ff79c6" opacity="0.48"/>
+<circle cx="427" cy="26" r="1.4" fill="#ff79c6" opacity="0.56"/>
+<circle cx="436" cy="24" r="1.1" fill="#88ffaa" opacity="0.32"/>
+<circle cx="443" cy="21" r="0.6" fill="#88ffaa" opacity="0.68"/>
+<circle cx="458" cy="21" r="0.6" fill="#88ffaa" opacity="0.70"/>
+<circle cx="469" cy="20" r="1.1" fill="#ff79c6" opacity="0.38"/>
+<circle cx="485" cy="24" r="1.5" fill="#50fa7b" opacity="0.60"/>
+<circle cx="481" cy="28" r="1.1" fill="#88ffaa" opacity="0.49"/>
+<circle cx="494" cy="32" r="1.3" fill="#88ffaa" opacity="0.68"/>
+<circle cx="510" cy="37" r="1.6" fill="#88ffaa" opacity="0.68"/>
+<circle cx="500" cy="45" r="0.9" fill="#88ffaa" opacity="0.36"/>
+<circle cx="480" cy="48" r="1.6" fill="#88ffaa" opacity="0.55"/>
+<circle cx="474" cy="49" r="1.3" fill="#88ffaa" opacity="0.62"/>
+<circle cx="460" cy="54" r="0.6" fill="#ff79c6" opacity="0.40"/>
+<circle cx="441" cy="55" r="1.2" fill="#ff79c6" opacity="0.70"/>
+<circle cx="421" cy="59" r="1.2" fill="#50fa7b" opacity="0.35"/>
+<circle cx="417" cy="54" r="1.3" fill="#50fa7b" opacity="0.54"/>
+<circle cx="405" cy="46" r="1.6" fill="#ff79c6" opacity="0.59"/>
+<circle cx="377" cy="40" r="1.2" fill="#88ffaa" opacity="0.52"/>
+<circle cx="367" cy="32" r="0.6" fill="#88ffaa" opacity="0.40"/>
+<circle cx="386" cy="25" r="0.5" fill="#ff79c6" opacity="0.47"/>
+<circle cx="387" cy="18" r="1.6" fill="#88ffaa" opacity="0.32"/>
+<circle cx="411" cy="9" r="1.3" fill="#ff79c6" opacity="0.33"/>
+<circle cx="426" cy="7" r="0.5" fill="#50fa7b" opacity="0.71"/>
+<circle cx="473" cy="12" r="1.5" fill="#88ffaa" opacity="0.65"/>
+<circle cx="501" cy="14" r="1.5" fill="#ff79c6" opacity="0.56"/>
+<circle cx="511" cy="19" r="1.3" fill="#50fa7b" opacity="0.50"/>
+<circle cx="552" cy="25" r="0.6" fill="#88ffaa" opacity="0.45"/>
+<circle cx="451" cy="39" r="0.8" fill="#ff79c6" opacity="0.32"/>
+<circle cx="450" cy="40" r="0.9" fill="#50fa7b" opacity="0.42"/>
+<circle cx="444" cy="40" r="0.6" fill="#ff79c6" opacity="0.54"/>
+<circle cx="442" cy="39" r="1.1" fill="#50fa7b" opacity="0.68"/>
+<circle cx="441" cy="39" r="1.0" fill="#50fa7b" opacity="0.55"/>
+<circle cx="438" cy="37" r="1.0" fill="#88ffaa" opacity="0.55"/>
+<circle cx="434" cy="36" r="1.4" fill="#ff79c6" opacity="0.50"/>
+<circle cx="433" cy="35" r="1.1" fill="#50fa7b" opacity="0.47"/>
+<circle cx="435" cy="33" r="1.1" fill="#ff79c6" opacity="0.59"/>
+<circle cx="431" cy="30" r="0.8" fill="#50fa7b" opacity="0.43"/>
+<circle cx="433" cy="30" r="1.6" fill="#50fa7b" opacity="0.31"/>
+<circle cx="436" cy="26" r="1.2" fill="#50fa7b" opacity="0.47"/>
+<circle cx="438" cy="25" r="0.9" fill="#ff79c6" opacity="0.72"/>
+<circle cx="445" cy="26" r="1.3" fill="#50fa7b" opacity="0.33"/>
+<circle cx="452" cy="24" r="0.8" fill="#ff79c6" opacity="0.38"/>
+<circle cx="459" cy="22" r="0.8" fill="#ff79c6" opacity="0.71"/>
+<circle cx="464" cy="24" r="1.2" fill="#88ffaa" opacity="0.67"/>
+<circle cx="473" cy="26" r="1.5" fill="#88ffaa" opacity="0.35"/>
+<circle cx="474" cy="27" r="1.2" fill="#88ffaa" opacity="0.61"/>
+<circle cx="478" cy="29" r="1.0" fill="#88ffaa" opacity="0.64"/>
+<circle cx="492" cy="32" r="0.6" fill="#ff79c6" opacity="0.52"/>
+<circle cx="487" cy="36" r="1.4" fill="#50fa7b" opacity="0.42"/>
+<circle cx="491" cy="38" r="0.6" fill="#88ffaa" opacity="0.58"/>
+<circle cx="480" cy="44" r="1.6" fill="#50fa7b" opacity="0.32"/>
+<circle cx="481" cy="48" r="1.3" fill="#ff79c6" opacity="0.40"/>
+<circle cx="474" cy="50" r="0.9" fill="#88ffaa" opacity="0.61"/>
+<circle cx="470" cy="54" r="0.7" fill="#ff79c6" opacity="0.68"/>
+<circle cx="455" cy="53" r="0.8" fill="#88ffaa" opacity="0.54"/>
+<circle cx="444" cy="55" r="0.8" fill="#ff79c6" opacity="0.63"/>
+<circle cx="430" cy="56" r="1.4" fill="#88ffaa" opacity="0.63"/>
+<circle cx="415" cy="51" r="1.4" fill="#ff79c6" opacity="0.49"/>
+<circle cx="411" cy="48" r="1.1" fill="#50fa7b" opacity="0.62"/>
+<circle cx="408" cy="45" r="1.1" fill="#50fa7b" opacity="0.74"/>
+<circle cx="397" cy="43" r="1.6" fill="#ff79c6" opacity="0.55"/>
+<circle cx="381" cy="37" r="0.8" fill="#50fa7b" opacity="0.73"/>
+<circle cx="383" cy="33" r="0.9" fill="#ff79c6" opacity="0.50"/>
+<circle cx="400" cy="26" r="0.7" fill="#ff79c6" opacity="0.52"/>
+<circle cx="406" cy="23" r="1.2" fill="#ff79c6" opacity="0.56"/>
+<circle cx="398" cy="17" r="0.5" fill="#50fa7b" opacity="0.33"/>
+<circle cx="412" cy="11" r="1.2" fill="#50fa7b" opacity="0.57"/>
+<circle cx="433" cy="12" r="1.0" fill="#50fa7b" opacity="0.41"/>
+<circle cx="449" cy="11" r="1.1" fill="#50fa7b" opacity="0.63"/>
+<circle cx="460" cy="8" r="0.9" fill="#50fa7b" opacity="0.73"/>
+<circle cx="476" cy="6" r="0.7" fill="#ff79c6" opacity="0.52"/>
+<circle cx="493" cy="16" r="1.3" fill="#88ffaa" opacity="0.64"/>
+<circle cx="493" cy="17" r="0.7" fill="#50fa7b" opacity="0.56"/>
+<circle cx="502" cy="21" r="0.5" fill="#50fa7b" opacity="0.57"/>
+<circle cx="532" cy="29" r="1.0" fill="#88ffaa" opacity="0.31"/>
+<circle cx="534" cy="35" r="1.0" fill="#ff79c6" opacity="0.72"/>
+<circle cx="545" cy="43" r="1.0" fill="#88ffaa" opacity="0.61"/>
+<circle cx="525" cy="49" r="0.6" fill="#88ffaa" opacity="0.38"/>
+<circle cx="515" cy="50" r="0.7" fill="#88ffaa" opacity="0.55"/>
+<circle cx="513" cy="63" r="0.9" fill="#88ffaa" opacity="0.66"/>
+<circle cx="493" cy="62" r="1.1" fill="#50fa7b" opacity="0.47"/>
+<circle cx="465" cy="68" r="1.2" fill="#50fa7b" opacity="0.41"/>
+<circle cx="446" cy="36" r="1.0" fill="#ff79c6" opacity="0.60"/>
+<circle cx="443" cy="33" r="1.3" fill="#ff79c6" opacity="0.43"/>
+<circle cx="440" cy="33" r="1.0" fill="#50fa7b" opacity="0.44"/>
+<circle cx="440" cy="31" r="0.7" fill="#50fa7b" opacity="0.38"/>
+<circle cx="443" cy="29" r="0.7" fill="#ff79c6" opacity="0.36"/>
+<circle cx="448" cy="28" r="1.3" fill="#50fa7b" opacity="0.31"/>
+<circle cx="452" cy="29" r="1.4" fill="#ff79c6" opacity="0.43"/>
+<circle cx="457" cy="27" r="1.6" fill="#ff79c6" opacity="0.68"/>
+<circle cx="463" cy="26" r="0.6" fill="#50fa7b" opacity="0.35"/>
+<circle cx="469" cy="30" r="0.9" fill="#ff79c6" opacity="0.73"/>
+<circle cx="474" cy="30" r="0.7" fill="#88ffaa" opacity="0.70"/>
+<circle cx="479" cy="34" r="1.0" fill="#50fa7b" opacity="0.73"/>
+<circle cx="473" cy="37" r="1.5" fill="#ff79c6" opacity="0.71"/>
+<circle cx="476" cy="40" r="1.0" fill="#88ffaa" opacity="0.41"/>
+<circle cx="472" cy="43" r="1.5" fill="#88ffaa" opacity="0.46"/>
+<circle cx="474" cy="46" r="1.6" fill="#88ffaa" opacity="0.66"/>
+<circle cx="459" cy="49" r="1.2" fill="#ff79c6" opacity="0.69"/>
+<circle cx="452" cy="49" r="1.3" fill="#50fa7b" opacity="0.70"/>
+<circle cx="443" cy="51" r="0.8" fill="#88ffaa" opacity="0.36"/>
+<circle cx="432" cy="49" r="0.8" fill="#50fa7b" opacity="0.38"/>
+<circle cx="420" cy="46" r="1.4" fill="#ff79c6" opacity="0.55"/>
+<circle cx="421" cy="45" r="0.8" fill="#88ffaa" opacity="0.36"/>
+<circle cx="403" cy="40" r="0.8" fill="#ff79c6" opacity="0.45"/>
+<circle cx="404" cy="35" r="1.3" fill="#50fa7b" opacity="0.67"/>
+<circle cx="405" cy="29" r="1.2" fill="#50fa7b" opacity="0.67"/>
+<circle cx="414" cy="26" r="1.4" fill="#50fa7b" opacity="0.68"/>
+<circle cx="417" cy="17" r="0.8" fill="#88ffaa" opacity="0.37"/>
+<circle cx="417" cy="15" r="1.2" fill="#ff79c6" opacity="0.47"/>
+<circle cx="436" cy="15" r="0.8" fill="#50fa7b" opacity="0.46"/>
+<circle cx="455" cy="14" r="1.3" fill="#50fa7b" opacity="0.49"/>
+<circle cx="470" cy="9" r="0.6" fill="#88ffaa" opacity="0.41"/>
+<circle cx="484" cy="16" r="0.6" fill="#88ffaa" opacity="0.51"/>
+<circle cx="499" cy="19" r="1.0" fill="#88ffaa" opacity="0.34"/>
+<circle cx="522" cy="23" r="1.0" fill="#88ffaa" opacity="0.45"/>
+<circle cx="531" cy="31" r="1.1" fill="#50fa7b" opacity="0.50"/>
+<circle cx="520" cy="38" r="1.3" fill="#88ffaa" opacity="0.34"/>
+<circle cx="502" cy="47" r="1.1" fill="#50fa7b" opacity="0.64"/>
+<circle cx="518" cy="50" r="1.0" fill="#50fa7b" opacity="0.64"/>
+<circle cx="492" cy="60" r="1.0" fill="#ff79c6" opacity="0.33"/>
+<circle cx="483" cy="59" r="1.5" fill="#50fa7b" opacity="0.37"/>
+<circle cx="456" cy="68" r="1.5" fill="#50fa7b" opacity="0.45"/>
+<circle cx="431" cy="60" r="0.9" fill="#50fa7b" opacity="0.52"/>
+<circle cx="409" cy="65" r="0.7" fill="#50fa7b" opacity="0.46"/>
+<circle cx="394" cy="63" r="1.5" fill="#50fa7b" opacity="0.69"/>
+<circle cx="383" cy="54" r="1.0" fill="#50fa7b" opacity="0.45"/>
+<circle cx="365" cy="45" r="1.5" fill="#ff79c6" opacity="0.57"/>
+<circle cx="449" cy="31" r="0.8" fill="#ff79c6" opacity="0.46"/>
+<circle cx="453" cy="31" r="1.2" fill="#ff79c6" opacity="0.73"/>
+<circle cx="455" cy="30" r="0.7" fill="#50fa7b" opacity="0.34"/>
+<circle cx="456" cy="31" r="0.6" fill="#ff79c6" opacity="0.47"/>
+<circle cx="459" cy="31" r="0.9" fill="#88ffaa" opacity="0.56"/>
+<circle cx="461" cy="32" r="0.5" fill="#88ffaa" opacity="0.53"/>
+<circle cx="462" cy="33" r="0.6" fill="#ff79c6" opacity="0.58"/>
+<circle cx="464" cy="34" r="0.6" fill="#50fa7b" opacity="0.43"/>
+<circle cx="468" cy="36" r="1.6" fill="#ff79c6" opacity="0.52"/>
+<circle cx="469" cy="37" r="1.2" fill="#ff79c6" opacity="0.66"/>
+<circle cx="468" cy="39" r="1.3" fill="#88ffaa" opacity="0.73"/>
+<circle cx="468" cy="42" r="1.0" fill="#ff79c6" opacity="0.36"/>
+<circle cx="465" cy="43" r="1.3" fill="#88ffaa" opacity="0.45"/>
+<circle cx="464" cy="44" r="0.6" fill="#88ffaa" opacity="0.34"/>
+<circle cx="458" cy="46" r="1.4" fill="#50fa7b" opacity="0.38"/>
+<circle cx="451" cy="44" r="0.5" fill="#ff79c6" opacity="0.33"/>
+<circle cx="448" cy="48" r="0.7" fill="#88ffaa" opacity="0.43"/>
+<circle cx="443" cy="48" r="1.1" fill="#50fa7b" opacity="0.63"/>
+<circle cx="438" cy="47" r="1.0" fill="#ff79c6" opacity="0.62"/>
+<circle cx="426" cy="47" r="0.5" fill="#88ffaa" opacity="0.39"/>
+<circle cx="427" cy="42" r="0.6" fill="#ff79c6" opacity="0.38"/>
+<circle cx="416" cy="40" r="1.1" fill="#ff79c6" opacity="0.69"/>
+<circle cx="423" cy="39" r="0.7" fill="#88ffaa" opacity="0.74"/>
+<circle cx="408" cy="37" r="1.1" fill="#ff79c6" opacity="0.52"/>
+<circle cx="413" cy="32" r="0.7" fill="#50fa7b" opacity="0.59"/>
+<circle cx="412" cy="29" r="1.2" fill="#50fa7b" opacity="0.39"/>
+<circle cx="417" cy="26" r="1.6" fill="#88ffaa" opacity="0.58"/>
+<circle cx="415" cy="23" r="0.5" fill="#88ffaa" opacity="0.64"/>
+<circle cx="429" cy="19" r="1.0" fill="#ff79c6" opacity="0.55"/>
+<circle cx="430" cy="17" r="0.7" fill="#50fa7b" opacity="0.58"/>
+<circle cx="441" cy="21" r="1.2" fill="#50fa7b" opacity="0.31"/>
+<circle cx="452" cy="16" r="0.9" fill="#50fa7b" opacity="0.49"/>
+<circle cx="460" cy="20" r="1.1" fill="#50fa7b" opacity="0.41"/>
+<circle cx="471" cy="18" r="0.6" fill="#50fa7b" opacity="0.41"/>
+<circle cx="483" cy="22" r="0.8" fill="#88ffaa" opacity="0.33"/>
+<circle cx="485" cy="21" r="1.2" fill="#50fa7b" opacity="0.62"/>
+<circle cx="493" cy="22" r="1.5" fill="#88ffaa" opacity="0.62"/>
+<circle cx="495" cy="27" r="1.0" fill="#ff79c6" opacity="0.35"/>
+<circle cx="495" cy="32" r="1.4" fill="#88ffaa" opacity="0.43"/>
+<circle cx="512" cy="36" r="1.3" fill="#50fa7b" opacity="0.48"/>
+<circle cx="504" cy="41" r="1.5" fill="#50fa7b" opacity="0.64"/>
+<circle cx="509" cy="47" r="0.6" fill="#50fa7b" opacity="0.65"/>
+<circle cx="511" cy="47" r="0.6" fill="#50fa7b" opacity="0.61"/>
+<circle cx="487" cy="54" r="0.6" fill="#50fa7b" opacity="0.72"/>
+<circle cx="483" cy="56" r="0.7" fill="#ff79c6" opacity="0.31"/>
+<circle cx="474" cy="54" r="0.5" fill="#88ffaa" opacity="0.38"/>
+<circle cx="455" cy="59" r="1.2" fill="#88ffaa" opacity="0.30"/>
+<circle cx="441" cy="65" r="1.5" fill="#88ffaa" opacity="0.31"/>
+<circle cx="431" cy="63" r="1.4" fill="#88ffaa" opacity="0.63"/>
+<circle cx="415" cy="58" r="0.6" fill="#ff79c6" opacity="0.58"/>
+<circle cx="398" cy="58" r="1.2" fill="#88ffaa" opacity="0.62"/>
+<circle cx="400" cy="57" r="1.2" fill="#88ffaa" opacity="0.53"/>
+<circle cx="391" cy="46" r="0.6" fill="#88ffaa" opacity="0.41"/>
+<circle cx="390" cy="42" r="0.8" fill="#ff79c6" opacity="0.41"/>
+<circle cx="392" cy="36" r="1.4" fill="#88ffaa" opacity="0.61"/>
+<circle cx="362" cy="30" r="1.5" fill="#50fa7b" opacity="0.48"/>
+<circle cx="357" cy="25" r="1.6" fill="#50fa7b" opacity="0.65"/>
+<circle cx="374" cy="16" r="1.5" fill="#50fa7b" opacity="0.32"/>
+<circle cx="377" cy="10" r="0.8" fill="#88ffaa" opacity="0.43"/>
+<circle cx="396" cy="9" r="1.0" fill="#88ffaa" opacity="0.51"/>
+<circle cx="413" cy="8" r="1.5" fill="#88ffaa" opacity="0.60"/>
+<circle cx="429" cy="6" r="1.3" fill="#50fa7b" opacity="0.55"/>
+<circle cx="450" cy="35" r="5.0" fill="#50fa7b" opacity="0.85" filter="url(#celebGlow)">
+  <animate attributeName="r" values="5.0;7.0;5.0" dur="3s" repeatCount="indefinite"/>
+</circle>
+</g>
+<g style="transform-origin:738.0px 35.0px; animation: celebSpin 60s linear infinite ">
+<circle cx="744" cy="35" r="0.9" fill="#88ffaa" opacity="0.52"/>
+<circle cx="745" cy="36" r="0.8" fill="#88ffaa" opacity="0.69"/>
+<circle cx="743" cy="38" r="0.7" fill="#50fa7b" opacity="0.49"/>
+<circle cx="743" cy="39" r="1.5" fill="#88ffaa" opacity="0.55"/>
+<circle cx="737" cy="40" r="1.5" fill="#88ffaa" opacity="0.73"/>
+<circle cx="733" cy="41" r="1.3" fill="#50fa7b" opacity="0.60"/>
+<circle cx="727" cy="39" r="0.7" fill="#50fa7b" opacity="0.52"/>
+<circle cx="722" cy="37" r="0.9" fill="#50fa7b" opacity="0.53"/>
+<circle cx="720" cy="33" r="1.0" fill="#ff79c6" opacity="0.55"/>
+<circle cx="720" cy="29" r="1.3" fill="#88ffaa" opacity="0.71"/>
+<circle cx="727" cy="26" r="0.6" fill="#ff79c6" opacity="0.38"/>
+<circle cx="737" cy="25" r="1.5" fill="#ff79c6" opacity="0.37"/>
+<circle cx="746" cy="23" r="1.2" fill="#50fa7b" opacity="0.47"/>
+<circle cx="754" cy="27" r="0.6" fill="#88ffaa" opacity="0.66"/>
+<circle cx="772" cy="31" r="1.3" fill="#ff79c6" opacity="0.45"/>
+<circle cx="778" cy="36" r="1.4" fill="#88ffaa" opacity="0.37"/>
+<circle cx="772" cy="41" r="1.2" fill="#88ffaa" opacity="0.70"/>
+<circle cx="765" cy="47" r="1.3" fill="#ff79c6" opacity="0.49"/>
+<circle cx="750" cy="52" r="0.8" fill="#88ffaa" opacity="0.38"/>
+<circle cx="736" cy="50" r="1.6" fill="#ff79c6" opacity="0.67"/>
+<circle cx="717" cy="50" r="1.4" fill="#88ffaa" opacity="0.56"/>
+<circle cx="709" cy="44" r="1.3" fill="#50fa7b" opacity="0.55"/>
+<circle cx="699" cy="39" r="1.1" fill="#50fa7b" opacity="0.32"/>
+<circle cx="678" cy="29" r="1.4" fill="#ff79c6" opacity="0.32"/>
+<circle cx="697" cy="22" r="1.4" fill="#50fa7b" opacity="0.75"/>
+<circle cx="707" cy="18" r="0.6" fill="#88ffaa" opacity="0.68"/>
+<circle cx="734" cy="13" r="0.8" fill="#ff79c6" opacity="0.57"/>
+<circle cx="757" cy="17" r="0.8" fill="#ff79c6" opacity="0.50"/>
+<circle cx="777" cy="19" r="1.4" fill="#50fa7b" opacity="0.67"/>
+<circle cx="801" cy="25" r="1.2" fill="#88ffaa" opacity="0.56"/>
+<circle cx="734" cy="35" r="0.8" fill="#88ffaa" opacity="0.60"/>
+<circle cx="733" cy="33" r="1.1" fill="#88ffaa" opacity="0.54"/>
+<circle cx="733" cy="31" r="1.0" fill="#50fa7b" opacity="0.39"/>
+<circle cx="738" cy="30" r="1.2" fill="#50fa7b" opacity="0.38"/>
+<circle cx="743" cy="31" r="1.6" fill="#50fa7b" opacity="0.48"/>
+<circle cx="751" cy="30" r="0.8" fill="#50fa7b" opacity="0.52"/>
+<circle cx="754" cy="34" r="1.5" fill="#ff79c6" opacity="0.52"/>
+<circle cx="755" cy="39" r="1.2" fill="#88ffaa" opacity="0.34"/>
+<circle cx="750" cy="43" r="1.4" fill="#50fa7b" opacity="0.54"/>
+<circle cx="743" cy="44" r="1.4" fill="#88ffaa" opacity="0.42"/>
+<circle cx="730" cy="46" r="0.8" fill="#88ffaa" opacity="0.42"/>
+<circle cx="718" cy="44" r="0.9" fill="#50fa7b" opacity="0.60"/>
+<circle cx="700" cy="39" r="1.6" fill="#88ffaa" opacity="0.47"/>
+<circle cx="703" cy="31" r="1.4" fill="#ff79c6" opacity="0.73"/>
+<circle cx="714" cy="24" r="0.6" fill="#50fa7b" opacity="0.66"/>
+<circle cx="730" cy="22" r="1.3" fill="#50fa7b" opacity="0.33"/>
+<circle cx="747" cy="21" r="1.2" fill="#ff79c6" opacity="0.60"/>
+<circle cx="772" cy="21" r="1.5" fill="#50fa7b" opacity="0.38"/>
+<circle cx="792" cy="28" r="0.8" fill="#88ffaa" opacity="0.32"/>
+<circle cx="778" cy="38" r="1.4" fill="#50fa7b" opacity="0.38"/>
+<circle cx="770" cy="47" r="1.4" fill="#88ffaa" opacity="0.53"/>
+<circle cx="762" cy="50" r="0.7" fill="#ff79c6" opacity="0.58"/>
+<circle cx="735" cy="56" r="1.4" fill="#ff79c6" opacity="0.32"/>
+<circle cx="706" cy="54" r="0.5" fill="#88ffaa" opacity="0.40"/>
+<circle cx="678" cy="48" r="0.7" fill="#50fa7b" opacity="0.33"/>
+<circle cx="738" cy="35" r="4.9" fill="#50fa7b" opacity="0.85" filter="url(#celebGlow)">
+  <animate attributeName="r" values="4.9;6.9;4.9" dur="3s" repeatCount="indefinite"/>
+</circle>
+</g>
+<circle cx="337" cy="49" r="0.9" fill="#88ffaa" opacity="0.26">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.1s" begin="1.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="48" cy="25" r="1.1" fill="#88ffaa" opacity="0.29">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.2s" begin="2.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="354" cy="67" r="0.8" fill="#88ffaa" opacity="0.25">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.8s" begin="1.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="52" cy="19" r="0.8" fill="#88ffaa" opacity="0.51">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="159" cy="32" r="0.6" fill="#88ffaa" opacity="0.34">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.2s" begin="2.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="99" cy="5" r="0.3" fill="#88ffaa" opacity="0.39">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.0s" begin="1.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="559" cy="53" r="0.8" fill="#88ffaa" opacity="0.22">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.7s" begin="0.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="511" cy="57" r="1.1" fill="#88ffaa" opacity="0.28">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.2s" begin="2.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="54" cy="31" r="0.7" fill="#88ffaa" opacity="0.38">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.4s" begin="1.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="195" cy="45" r="1.0" fill="#88ffaa" opacity="0.50">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.7s" begin="0.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="206" cy="15" r="1.1" fill="#88ffaa" opacity="0.20">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.8s" begin="3.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="304" cy="16" r="1.1" fill="#88ffaa" opacity="0.22">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.2s" begin="1.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="105" cy="34" r="0.6" fill="#88ffaa" opacity="0.32">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.6s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="706" cy="39" r="0.7" fill="#88ffaa" opacity="0.40">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.0s" begin="3.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="597" cy="14" r="0.4" fill="#88ffaa" opacity="0.24">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.0s" begin="2.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="777" cy="38" r="0.9" fill="#88ffaa" opacity="0.43">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.9s" begin="1.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="815" cy="5" r="1.0" fill="#88ffaa" opacity="0.21">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.8s" begin="2.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="533" cy="31" r="0.7" fill="#88ffaa" opacity="0.48">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.8s" begin="2.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="554" cy="11" r="0.8" fill="#88ffaa" opacity="0.35">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.5s" begin="0.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="732" cy="17" r="0.5" fill="#88ffaa" opacity="0.50">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.0s" begin="1.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="633" cy="56" r="0.8" fill="#88ffaa" opacity="0.51">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.7s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="634" cy="26" r="0.4" fill="#88ffaa" opacity="0.36">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.9s" begin="2.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="348" cy="10" r="0.7" fill="#88ffaa" opacity="0.32">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.1s" begin="1.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="74" cy="20" r="1.0" fill="#88ffaa" opacity="0.34">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.0s" begin="0.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="87" cy="32" r="0.7" fill="#88ffaa" opacity="0.42">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.8s" begin="1.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="884" cy="38" r="0.6" fill="#88ffaa" opacity="0.23">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.1s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="17" cy="15" r="0.4" fill="#88ffaa" opacity="0.31">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.0s" begin="2.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="574" cy="60" r="1.1" fill="#88ffaa" opacity="0.31">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.2s" begin="1.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="240" cy="29" r="0.4" fill="#88ffaa" opacity="0.21">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.0s" begin="1.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="53" cy="18" r="0.4" fill="#88ffaa" opacity="0.49">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.4s" begin="0.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="894" cy="24" r="0.9" fill="#88ffaa" opacity="0.24">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.5s" begin="2.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="401" cy="27" r="0.4" fill="#88ffaa" opacity="0.45">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.1s" begin="1.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="23" cy="34" r="0.3" fill="#88ffaa" opacity="0.38">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.2s" begin="0.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="358" cy="44" r="0.9" fill="#88ffaa" opacity="0.49">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.1s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="235" cy="36" r="0.7" fill="#88ffaa" opacity="0.28">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.8s" begin="2.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="393" cy="59" r="1.0" fill="#88ffaa" opacity="0.35">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.2s" begin="1.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="348" cy="58" r="0.6" fill="#88ffaa" opacity="0.46">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.8s" begin="1.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="187" cy="18" r="0.8" fill="#88ffaa" opacity="0.28">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.8s" begin="0.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="26" cy="37" r="0.5" fill="#88ffaa" opacity="0.40">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.3s" begin="2.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="719" cy="10" r="0.9" fill="#88ffaa" opacity="0.53">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.1s" begin="1.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="865" cy="11" r="1.1" fill="#88ffaa" opacity="0.38">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.0s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="211" cy="20" r="1.0" fill="#88ffaa" opacity="0.52">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.8s" begin="1.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="324" cy="48" r="0.3" fill="#88ffaa" opacity="0.29">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.1s" begin="0.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="340" cy="44" r="1.0" fill="#88ffaa" opacity="0.48">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.2s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="344" cy="48" r="0.5" fill="#88ffaa" opacity="0.42">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.6s" begin="1.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="164" cy="52" r="0.9" fill="#88ffaa" opacity="0.23">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.3s" begin="0.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="379" cy="25" r="0.4" fill="#88ffaa" opacity="0.54">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.5s" begin="2.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="399" cy="23" r="0.5" fill="#88ffaa" opacity="0.51">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.2s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="44" cy="38" r="0.6" fill="#88ffaa" opacity="0.42">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.2s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="716" cy="57" r="0.6" fill="#88ffaa" opacity="0.22">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.9s" begin="1.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="185" cy="47" r="0.4" fill="#88ffaa" opacity="0.28">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.1s" begin="2.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="75" cy="40" r="0.4" fill="#88ffaa" opacity="0.31">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.9s" begin="1.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="254" cy="12" r="0.7" fill="#88ffaa" opacity="0.45">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.2s" begin="0.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="140" cy="10" r="1.1" fill="#88ffaa" opacity="0.32">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.3s" begin="1.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="748" cy="28" r="0.7" fill="#88ffaa" opacity="0.24">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="5.0s" begin="1.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="424" cy="37" r="1.1" fill="#88ffaa" opacity="0.21">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.1s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="260" cy="52" r="0.7" fill="#88ffaa" opacity="0.47">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.5s" begin="1.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="446" cy="52" r="0.8" fill="#88ffaa" opacity="0.49">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.9s" begin="2.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="273" cy="62" r="0.4" fill="#88ffaa" opacity="0.34">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.0s" begin="1.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="540" cy="59" r="0.8" fill="#88ffaa" opacity="0.46">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.4s" begin="2.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="367" cy="54" r="0.5" fill="#88ffaa" opacity="0.49">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.5s" begin="0.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="606" cy="24" r="0.5" fill="#88ffaa" opacity="0.33">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.2s" begin="1.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="605" cy="51" r="0.4" fill="#88ffaa" opacity="0.51">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.7s" begin="1.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="387" cy="21" r="1.2" fill="#88ffaa" opacity="0.49">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.2s" begin="1.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="601" cy="48" r="1.2" fill="#88ffaa" opacity="0.27">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.9s" begin="2.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="241" cy="31" r="0.6" fill="#88ffaa" opacity="0.42">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.8s" begin="0.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="343" cy="40" r="1.2" fill="#88ffaa" opacity="0.42">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.5s" begin="1.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="508" cy="48" r="0.6" fill="#88ffaa" opacity="0.26">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.7s" begin="1.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="829" cy="51" r="1.1" fill="#88ffaa" opacity="0.44">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.9s" begin="0.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="49" cy="63" r="0.8" fill="#88ffaa" opacity="0.27">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.4s" begin="1.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="400" cy="32" r="0.6" fill="#88ffaa" opacity="0.21">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.9s" begin="2.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="872" cy="36" r="0.5" fill="#88ffaa" opacity="0.30">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.3s" begin="1.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="653" cy="28" r="1.0" fill="#88ffaa" opacity="0.54">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.4s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="733" cy="41" r="1.0" fill="#88ffaa" opacity="0.36">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.7s" begin="2.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="439" cy="38" r="0.7" fill="#88ffaa" opacity="0.26">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.5s" begin="0.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="188" cy="7" r="0.4" fill="#88ffaa" opacity="0.22">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.6s" begin="1.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="522" cy="62" r="0.6" fill="#88ffaa" opacity="0.54">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="5.0s" begin="2.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="738" cy="14" r="0.8" fill="#88ffaa" opacity="0.53">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.4s" begin="0.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="47" cy="55" r="0.9" fill="#88ffaa" opacity="0.37">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.3s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="553" cy="51" r="0.4" fill="#88ffaa" opacity="0.51">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.4s" begin="1.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="569" cy="35" r="1.1" fill="#88ffaa" opacity="0.37">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.2s" begin="1.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="635" cy="47" r="0.6" fill="#88ffaa" opacity="0.35">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.5s" begin="2.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="468" cy="8" r="0.8" fill="#88ffaa" opacity="0.39">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.9s" begin="0.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="360" cy="62" r="0.3" fill="#88ffaa" opacity="0.52">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.7s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="25" cy="61" r="0.9" fill="#88ffaa" opacity="0.47">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.4s" begin="1.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="586" cy="45" r="0.8" fill="#88ffaa" opacity="0.49">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.0s" begin="1.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="786" cy="48" r="1.2" fill="#88ffaa" opacity="0.28">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="5.0s" begin="1.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="64" cy="40" r="0.5" fill="#88ffaa" opacity="0.38">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.0s" begin="2.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="473" cy="29" r="0.6" fill="#88ffaa" opacity="0.21">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.4s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="370" cy="29" r="1.0" fill="#88ffaa" opacity="0.41">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.2s" begin="0.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="440" cy="22" r="0.7" fill="#88ffaa" opacity="0.31">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.5s" begin="1.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="370" cy="28" r="0.9" fill="#88ffaa" opacity="0.37">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.1s" begin="2.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="698" cy="5" r="0.9" fill="#88ffaa" opacity="0.46">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.5s" begin="1.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="601" cy="57" r="0.8" fill="#88ffaa" opacity="0.26">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.7s" begin="2.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="839" cy="12" r="0.7" fill="#88ffaa" opacity="0.23">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.6s" begin="1.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="74" cy="5" r="0.3" fill="#88ffaa" opacity="0.37">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.1s" begin="2.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="882" cy="16" r="0.6" fill="#88ffaa" opacity="0.23">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.8s" begin="1.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="321" cy="23" r="0.8" fill="#88ffaa" opacity="0.42">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.1s" begin="2.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="84" cy="45" r="0.9" fill="#88ffaa" opacity="0.52">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.6s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="332" cy="28" r="0.6" fill="#88ffaa" opacity="0.52">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.9s" begin="1.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="83" cy="9" r="0.4" fill="#88ffaa" opacity="0.39">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.3s" begin="1.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="311" cy="53" r="0.7" fill="#88ffaa" opacity="0.25">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.0s" begin="0.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="247" cy="21" r="0.5" fill="#88ffaa" opacity="0.43">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.9s" begin="2.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="893" cy="25" r="0.9" fill="#88ffaa" opacity="0.46">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.5s" begin="0.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="50" cy="37" r="0.7" fill="#88ffaa" opacity="0.47">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.4s" begin="1.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="611" cy="10" r="0.3" fill="#88ffaa" opacity="0.23">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.7s" begin="1.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="740" cy="42" r="0.6" fill="#88ffaa" opacity="0.35">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.7s" begin="2.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="152" cy="50" r="0.9" fill="#88ffaa" opacity="0.32">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.4s" begin="1.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="828" cy="18" r="0.6" fill="#88ffaa" opacity="0.54">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.7s" begin="1.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="343" cy="16" r="0.7" fill="#88ffaa" opacity="0.37">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.6s" begin="2.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="271" cy="10" r="1.2" fill="#88ffaa" opacity="0.24">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.3s" begin="0.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="136" cy="57" r="0.4" fill="#88ffaa" opacity="0.46">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.4s" begin="2.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="706" cy="19" r="0.4" fill="#88ffaa" opacity="0.22">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.2s" begin="0.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="506" cy="7" r="0.9" fill="#88ffaa" opacity="0.21">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.7s" begin="0.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="861" cy="26" r="1.0" fill="#88ffaa" opacity="0.22">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.8s" begin="0.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="201" cy="4" r="0.7" fill="#88ffaa" opacity="0.39">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.8s" begin="2.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="169" cy="36" r="0.9" fill="#88ffaa" opacity="0.44">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.0s" begin="0.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="699" cy="17" r="0.5" fill="#88ffaa" opacity="0.32">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.6s" begin="2.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="372" cy="24" r="1.0" fill="#88ffaa" opacity="0.28">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.1s" begin="2.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="341" cy="53" r="0.5" fill="#88ffaa" opacity="0.21">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.0s" begin="1.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="608" cy="48" r="0.8" fill="#88ffaa" opacity="0.27">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.1s" begin="2.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="821" cy="39" r="0.5" fill="#88ffaa" opacity="0.49">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.5s" begin="1.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="869" cy="53" r="0.9" fill="#88ffaa" opacity="0.37">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.0s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="409" cy="31" r="0.4" fill="#88ffaa" opacity="0.24">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.4s" begin="2.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="682" cy="18" r="0.8" fill="#88ffaa" opacity="0.45">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.8s" begin="2.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="416" cy="30" r="1.0" fill="#88ffaa" opacity="0.21">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.8s" begin="0.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="820" cy="42" r="1.2" fill="#88ffaa" opacity="0.47">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.8s" begin="2.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="461" cy="13" r="0.6" fill="#88ffaa" opacity="0.51">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.3s" begin="1.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="530" cy="58" r="0.4" fill="#88ffaa" opacity="0.39">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.3s" begin="3.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="234" cy="19" r="0.5" fill="#88ffaa" opacity="0.33">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.6s" begin="1.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="753" cy="33" r="0.7" fill="#88ffaa" opacity="0.21">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.3s" begin="2.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="389" cy="11" r="0.5" fill="#88ffaa" opacity="0.35">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.7s" begin="2.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="584" cy="51" r="1.1" fill="#88ffaa" opacity="0.25">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.6s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="327" cy="26" r="0.4" fill="#88ffaa" opacity="0.48">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.2s" begin="0.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="529" cy="33" r="0.8" fill="#88ffaa" opacity="0.53">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.3s" begin="0.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="46" cy="47" r="0.8" fill="#88ffaa" opacity="0.25">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.3s" begin="0.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="386" cy="48" r="1.1" fill="#88ffaa" opacity="0.23">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.8s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="399" cy="14" r="0.7" fill="#88ffaa" opacity="0.33">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.0s" begin="1.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="874" cy="46" r="0.3" fill="#88ffaa" opacity="0.40">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.9s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="450" cy="28" r="0.6" fill="#88ffaa" opacity="0.24">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.7s" begin="2.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="430" cy="64" r="1.1" fill="#88ffaa" opacity="0.53">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.5s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="805" cy="30" r="1.0" fill="#88ffaa" opacity="0.50">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.7s" begin="2.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="178" cy="50" r="0.7" fill="#88ffaa" opacity="0.33">
+  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.9s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+
+  <!-- Text overlay: subtle gradient backdrops keep labels legible without blocking the art -->
+  <rect x="0" y="0" width="320" height="70" fill="url(#celebTextFade)"/>
+  <text x="12" y="16" fill="#50fa7b" font-size="11" font-family="monospace" font-weight="bold" letter-spacing="1.5" opacity="0.95">PROVED</text>
+  <text x="12" y="34" fill="#f8f8f2" font-size="10" font-family="monospace" opacity="0.92">uniformPLApprox_affine_on_subinterval</text>
+  <text x="12" y="52" fill="#ff79c6" font-size="8" font-family="monospace" opacity="0.78">UNKNOWN · unblocks 0 sorrys</text>
+
+  <rect x="620" y="0" width="280" height="70" fill="url(#celebMsgFade)"/>
+  <text x="888" y="40" fill="#88ffaa" font-size="10" font-family="monospace" opacity="0.7" font-style="italic" text-anchor="end">the type checker smiles</text>
+</svg>
+[21:15:51] context |  | 471718/1000000
+[21:15:52] limits |  | 5h:36/100/2047,7d:12/100/499448
+[21:15:53] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 217,
+  "tokens_per_proof": 139553,
+  "proof_velocity_h": 0.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 78,
+  "ts": "2026-04-30T21:15:53"
+}
+[21:16:55] context |  | 235194/1000000
+[21:16:57] limits |  | 5h:37/100/1983,7d:12/100/499383
+[21:16:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 7,
+  "sorrys_done": 778,
+  "build_status": "clean",
+  "build_age_s": 282,
+  "tokens_per_proof": 143992,
+  "proof_velocity_h": 0.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    7,
+    7,
+    7,
+    7,
+    7
+  ],
+  "session_elapsed_min": 79,
+  "ts": "2026-04-30T21:16:57"
+}
+[21:17:16] pipeline_step | honesty | counts: 693g / 20s / 65a / 1v (+0 silent-axd, 3 stuck)
+[21:17:17] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-778), 0 ready
+[21:17:17] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json

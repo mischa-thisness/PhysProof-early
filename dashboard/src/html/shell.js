@@ -5132,14 +5132,6 @@ function renderGraphView() {
   var html = '<div class="main-3col">'
     + '<div class="graph-wrap">'
     + '<div id="graph-controls" class="graph-controls"></div>'
-    + '<div id="graph-search-wrap" style="padding:4px 8px 0 8px;display:flex;align-items:center;gap:6px">'
-    + '  <input id="graph-search" type="search" placeholder="Search nodes — name, file, cluster…" '
-    +     'oninput="onGraphSearchInput(this.value)" '
-    +     'aria-label="Filter graph nodes by search" '
-    +     'style="flex:1;font-family:inherit;font-size:11px;padding:3px 8px;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);line-height:1.4;min-width:0"/>'
-    + '  <span id="graph-search-count" style="font-size:10px;color:var(--text3);white-space:nowrap"></span>'
-    + '  <button onclick="clearGraphSearch()" title="Clear search" style="font-family:inherit;font-size:10px;padding:3px 8px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer">clear</button>'
-    + '</div>'
     + '<div id="graph-svg"></div>'
     + '<div id="legend"></div>'
     + '</div>'
@@ -9498,6 +9490,13 @@ function renderGraphControls() {
   });
   pwSelect += '</select>';
   html += pwSelect;
+  // Search input — sits next to the Story dropdown so it shares the controls row
+  html += '<input id="graph-search" type="search" placeholder="Search nodes — name, file, cluster…" '
+    + 'oninput="onGraphSearchInput(this.value)" '
+    + 'aria-label="Filter graph nodes by search" '
+    + 'style="flex:1;min-width:140px;font-family:inherit;font-size:11px;padding:3px 8px;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);line-height:1.4"/>';
+  html += '<span id="graph-search-count" style="font-size:10px;color:var(--text3);white-space:nowrap"></span>';
+  html += '<button onclick="clearGraphSearch()" title="Clear search" style="font-family:inherit;font-size:10px;padding:3px 8px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer">clear</button>';
   html += '</div>'; // close single row
   el.innerHTML = html;
   setupLensMouseTracking();

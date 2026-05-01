@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T21:09:29.093273",
+  "generated": "2026-04-30T21:16:58.985009",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16521,26 +16521,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_385",
-      "description": "session 385: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "uniformPLApprox_at_knot",
-      "description": "iter 2 plan: add the unified variable-K dyadic knot identity uniformPLApprox K (j/2^K) = (j/2^K)\u00b2 for j \u2264 2^K. Case-splits j \u2264 2^K - 1 (apply _at_knot_le_pred from iter 1) vs j = 2^K (apply _at_one). Subsumes both the s377 right-knot and the s384 interior-knot results under one lemma."
-    },
-    {
-      "type": "strategy",
-      "context": "session_386",
-      "description": "session 386: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "yarotskyApprox_at_knot",
-      "description": "iter 3 plan: prove yarotskyApprox_at_knot K j (hj : j \u2264 2^K) by induction on K. Base K=0: interval_cases j \u2208 {0,1}. Step K\u2192K+1: case-split j \u2264 2^K (tooth_eq_left, IH at j) vs j > 2^K (tooth_eq_right, IH at 2^(K+1)-j). Algebra collapses to j\u00b2/4^(K+1) cleanly. Estimated ~80-100 LOC."
-    },
-    {
-      "type": "strategy",
       "context": "session_387",
       "description": "session 387: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -16548,6 +16528,11 @@
       "type": "strategy",
       "context": "uniformPLApprox_eq_yarotskyApprox",
       "description": "iter 4 plan: bridge uniformPLApprox K = yarotskyApprox K on [0,1]. Both pin to y\u00b2 at dyadic knots (s385/s386). PL uniqueness is the natural argument but heavy. Try: induction on K with succ_recursion-style decomposition; if cascades, fall back to listing the path forward and stop."
+    },
+    {
+      "type": "strategy",
+      "context": "session_388",
+      "description": "session 388: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -20558,7 +20543,7 @@
     "journal_insights": 2019,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 6,
+    "activity_events": 3,
     "effectiveness_scored": 266
   },
   "by_module": {
