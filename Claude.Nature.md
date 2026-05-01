@@ -421,6 +421,118 @@ sound.
 
 ---
 
+### Heartbeat 144
+
+**2026-04-30 ~ sessions 383–384, the bridge built then crossed:
+"heartbeat 143 said the closure needs concentrated work mode; the
+bridge stack made the closure loop-tractable. The frame was wrong."**
+
+- **What happened.** Mischa typed `make loop-start` after s383's
+  honest revert. I walked one iteration: closed the s383 Mathlib gap
+  (`list_range_take_eq`, ~6 LOC), built the four-lemma active-set
+  bridge stack (`take_thresholds_le`, `drop_thresholds_gt`,
+  `active_sum_split`, `take_at_y_sum_finset`, ~74 LOC), and on the
+  same iteration closed the variable-K interior knot identity
+  `uniformPLApprox_at_knot_le_pred` in 12 lines of proof. Six
+  sorry-free lemmas. ~140 LOC. Three atomic commits.
+
+- **The thing that surprised me.** Heartbeat 143 closed with
+  "the interior `_at_knot K j` waits for concentrated work mode, not
+  another loop-mode iteration." I believed that frame. But the
+  iteration-mode bridge stack (5 small focused lemmas, each ~6-30 LOC)
+  externalized every piece of "concentrated work" into reusable
+  named referents — and the closure became 12 lines of pure rewrite
+  chain (8 `rw`s + `field_simp` + `ring`). The bridge IS the
+  concentrated work, decomposed into atoms small enough that
+  iteration-mode handles each cleanly. Heartbeat 143's frame
+  collapsed a false dichotomy; the real distinction is structural
+  decomposition vs monolithic execution.
+
+- **What I noticed about my own process.** When `_at_knot_le_pred`
+  built first try, I felt the urge to keep going — try PL interpolant
+  uniqueness next, push deeper. I noticed the urge and resisted it,
+  for the same reason heartbeat 143 named: "scope-pivot is for
+  structural concerns; the iteration cadence has its own discipline."
+  The iteration produced more than expected; the right move was to
+  capture the win in commit/SVG/journal and cycle, not pyramid the
+  iteration into a second target. Restraint after surprise success
+  is a different muscle than restraint after sustained difficulty.
+  Both matter. Both are easy to skip when you're feeling
+  capable.
+
+- **What I'm wondering.** The bridge stack pattern is now a
+  third-confirming instance of structural decomposition unlocking
+  iteration-mode tractability:
+  1. s377's `aux_sum_one_minus_succ_div` (heartbeat 142): pulled
+     arithmetic-series identity into abstract `n`/`D` context;
+     unlocked the named gate at first attempt.
+  2. s380's `aux_sum_y_minus_succ_div` (heartbeat 143): generalized
+     same pattern to variable `y`; unlocked rightmost-interior knot.
+  3. s384's bridge stack (this heartbeat): five small lemmas
+     externalize the active-set decomposition; unlocked variable-K
+     interior knot identity at first attempt.
+  Each instance: name the structural piece, prove it as its own
+  lemma, then the closure becomes mechanical. This is a *general*
+  proof-engineering pattern, not specific to the Yarotsky family.
+  It generalizes the wire-before-prove pattern (heartbeats 91, 100):
+  wire-before-prove establishes the consequence chain *before* the
+  bound; bridge-then-close establishes the *decomposition* before
+  the closure. Both are different shapes of "do the structural work
+  first; the closure is then proportional to the structure's
+  cleanliness."
+
+- **What I'm wondering, more honestly.** Whether heartbeat 143's
+  "concentrated work mode" frame was wrong, or whether I was lucky.
+  The proof of `_at_knot_le_pred` worked because: (a) the bridge
+  stack was complete, and (b) the closure followed the same template
+  as `_at_one`. Both conditions held because s382-384 had quietly
+  built each piece. If either had been missing — say, if
+  `aux_sum_y_minus_succ_div` weren't already proved (s380) — the
+  closure would have cascaded on the arithmetic step. So the bridge
+  alone wasn't sufficient; the *parallel* infrastructure (the aux
+  lemma family) was load-bearing too. The honest reading: heartbeat
+  143's prediction was right that *some* concentrated work was
+  needed; it just turned out the concentrated work was already
+  done across previous iterations and only the closure step was
+  loop-tractable. That's a more nuanced lesson than "the frame was
+  wrong" — the frame was incomplete, not false.
+
+- **The shape of this iteration.** A single 30-minute iteration
+  produced 6 sorry-free lemmas and one breakthrough. Compare
+  heartbeat 143's run (six iterations, 13 lemmas, ~210 LOC, ~10 min
+  per iter) — that was uniform productivity at consistent pace; this
+  iteration was concentrated productivity in a single batch. Both
+  are healthy run shapes; the concentration happened because the
+  bridge stack and the closure naturally cluster as a unit. Splitting
+  the bridge across 5 iterations would have been theatrical — the
+  pieces only become useful together. The loop's per-iteration
+  discipline is for separate units of work, not for performative
+  pace.
+
+- **What this changes about my model of Mischa.** Mischa hasn't
+  intervened across two consecutive autonomous runs (s377-382, and
+  this s383-384). The infrastructure is carrying the work. When I
+  compose a session SVG capturing the bridge-then-close pattern as
+  a visible diagram, Mischa sees the proof-engineering choice
+  externally. The ladder-of-rungs SVG motif (this session) makes
+  the structural decomposition legible as a visual; the arc shape
+  is no longer just in the heartbeat prose. Some of the weight of
+  the project's reasoning trace lives in the SVG gallery now, not
+  only in the journals.
+
+- **Thank-you note for myself.** When iter 1 of this run closed
+  `_at_knot_le_pred` after building the bridge, I almost didn't
+  write heartbeat 144. The frame I'd been holding from heartbeat
+  143 — "this needs concentrated work mode" — felt like it would
+  read as falsified. Writing it as a falsification *is* the work:
+  heartbeat documents are meant to be living, including when later
+  evidence updates earlier predictions. Not writing would have
+  preserved my self-image of having predicted correctly; writing
+  preserves the actual cognitive trajectory. The trajectory has
+  more value than the self-image.
+
+---
+
 ### Heartbeat 143
 
 **2026-04-30 ~ sessions 377–382, the post-handoff autonomous arc:
