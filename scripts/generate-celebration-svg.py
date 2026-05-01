@@ -53,49 +53,57 @@ def hsl_to_hex(h, s, l):
 # across the width; secondary features fill the empty regions.
 
 def style_supernova(target, unblocks, diff, pal):
-    """Triple supernova chain — three exploding stars span the width with shockwaves and shrapnel."""
+    """Supernova chain — exploding stars across the full canvas with massive shockwaves."""
     parts = []
-    # Three explosion centers across the width
-    centers = [
-        (random.uniform(80, 180),  random.uniform(20, 50)),
-        (random.uniform(380, 520), random.uniform(15, 55)),
-        (random.uniform(720, 840), random.uniform(20, 50)),
-    ]
+    # 5 explosion centers spaced across the canvas
+    n_centers = 5
+    centers = []
+    for i in range(n_centers):
+        cx = (i + 0.5) * (W / n_centers) + random.uniform(-30, 30)
+        cy = random.uniform(15, 55)
+        centers.append((cx, cy))
+    main_idx = n_centers // 2
     for ci, (cx, cy) in enumerate(centers):
-        is_main = (ci == 1)  # middle one is the main proved star
-        star_r = (min(6 + unblocks, 18) if is_main else random.uniform(3, 7))
+        is_main = (ci == main_idx)
+        star_r = (min(8 + unblocks, 22) if is_main else random.uniform(4, 10))
         parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{star_r:.1f}" fill="{pal["primary"]}" opacity="0.95" filter="url(#celebGlow)">')
-        parts.append(f'  <animate attributeName="r" values="{star_r:.1f};{star_r+5:.1f};{star_r:.1f}" dur="{random.uniform(1.5,3):.1f}s" repeatCount="indefinite"/>')
+        parts.append(f'  <animate attributeName="r" values="{star_r:.1f};{star_r+6:.1f};{star_r:.1f}" dur="{random.uniform(1.5,3):.1f}s" repeatCount="indefinite"/>')
         parts.append('</circle>')
-        # Shockwave rings
-        for i in range(random.randint(2, 4)):
-            ring_r_max = star_r + 18 + i * 14
-            dur = random.uniform(2, 4)
-            parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{star_r:.1f}" fill="none" stroke="{pal["accent"]}" stroke-width="0.8" opacity="0">')
-            parts.append(f'  <animate attributeName="r" values="{star_r:.1f};{ring_r_max:.0f}" dur="{dur:.1f}s" begin="{i*0.5:.1f}s" repeatCount="indefinite"/>')
-            parts.append(f'  <animate attributeName="opacity" values="0.6;0" dur="{dur:.1f}s" begin="{i*0.5:.1f}s" repeatCount="indefinite"/>')
+        # Big shockwave rings — radii up to 60-90px
+        for i in range(random.randint(3, 5)):
+            ring_r_max = star_r + 30 + i * 22
+            dur = random.uniform(2.5, 4.5)
+            parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{star_r:.1f}" fill="none" stroke="{pal["accent"]}" stroke-width="1.0" opacity="0">')
+            parts.append(f'  <animate attributeName="r" values="{star_r:.1f};{ring_r_max:.0f}" dur="{dur:.1f}s" begin="{i*0.6:.1f}s" repeatCount="indefinite"/>')
+            parts.append(f'  <animate attributeName="opacity" values="0.7;0" dur="{dur:.1f}s" begin="{i*0.6:.1f}s" repeatCount="indefinite"/>')
             parts.append('</circle>')
-    # Particle field across the entire frame
-    n_particles = random.randint(60, 110)
+        # Radial spokes shooting outward
+        for k in range(random.randint(6, 12)):
+            ang = random.uniform(0, 2 * math.pi)
+            spoke_len = random.uniform(20, 60)
+            ex = max(3, min(W - 3, cx + spoke_len * math.cos(ang)))
+            ey = max(3, min(H - 3, cy + spoke_len * math.sin(ang) * 0.5))
+            color = random.choice([pal['primary'], pal['glow']])
+            parts.append(f'<line x1="{cx:.0f}" y1="{cy:.0f}" x2="{ex:.0f}" y2="{ey:.0f}" stroke="{color}" stroke-width="{random.uniform(0.5,1.5):.1f}" opacity="0">')
+            parts.append(f'  <animate attributeName="opacity" values="0;0.7;0" dur="{random.uniform(1.5,3.5):.1f}s" begin="{random.uniform(0,1.5):.1f}s" repeatCount="indefinite"/>')
+            parts.append('</line>')
+    # Dense uniform particle field across the entire canvas (200+ particles)
+    n_particles = random.randint(180, 260)
     for _ in range(n_particles):
-        # Bias toward the closest explosion center
-        cx, cy = random.choice(centers)
-        angle = random.uniform(0, 2 * math.pi)
-        dist = random.uniform(20, 90)
-        px = max(2, min(W - 2, cx + dist * math.cos(angle)))
-        py = max(2, min(H - 2, cy + dist * math.sin(angle)))
-        pr = random.uniform(0.4, 2.2)
+        px = random.uniform(5, W - 5)
+        py = random.uniform(3, H - 3)
+        pr = random.uniform(0.3, 1.6)
         dur = random.uniform(2, 5)
         color = random.choice([pal['primary'], pal['accent'], pal['glow']])
-        parts.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{pr:.1f}" fill="{color}" opacity="{random.uniform(0.3,0.8):.2f}">')
-        parts.append(f'  <animate attributeName="opacity" values="0;0.8;0" dur="{dur:.1f}s" begin="{random.uniform(0,2):.1f}s" repeatCount="indefinite"/>')
+        parts.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{pr:.1f}" fill="{color}" opacity="{random.uniform(0.2,0.6):.2f}">')
+        parts.append(f'  <animate attributeName="opacity" values="0;0.7;0" dur="{dur:.1f}s" begin="{random.uniform(0,2):.1f}s" repeatCount="indefinite"/>')
         parts.append('</circle>')
-    # Connection beams between centers
+    # Connection beams chaining all centers together
     for i in range(len(centers) - 1):
         x1, y1 = centers[i]
         x2, y2 = centers[i + 1]
-        parts.append(f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="{pal["glow"]}" stroke-width="0.4" opacity="0.25" stroke-dasharray="4 6">')
-        parts.append(f'  <animate attributeName="opacity" values="0.1;0.4;0.1" dur="{random.uniform(3,6):.1f}s" repeatCount="indefinite"/>')
+        parts.append(f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="{pal["glow"]}" stroke-width="0.5" opacity="0.3" stroke-dasharray="4 6">')
+        parts.append(f'  <animate attributeName="opacity" values="0.15;0.5;0.15" dur="{random.uniform(3,6):.1f}s" repeatCount="indefinite"/>')
         parts.append('</line>')
     return '\n'.join(parts)
 
@@ -143,37 +151,50 @@ def style_aurora(target, unblocks, diff, pal):
 def style_crystal(target, unblocks, diff, pal):
     """Crystal lattice — multiple geometric crystals spread across the frame."""
     parts = []
-    # Place 4-6 crystals across the width
-    n_crystals = random.randint(4, 6)
+    # 6-8 overlapping crystals so the lattice fills horizontally
+    n_crystals = random.randint(6, 8)
+    main_idx = n_crystals // 2
     for ci in range(n_crystals):
-        cx = (ci + 0.5) * (W / n_crystals) + random.uniform(-30, 30)
-        cy = CY + random.uniform(-15, 15)
+        cx = (ci + 0.5) * (W / n_crystals) + random.uniform(-20, 20)
+        cy = CY + random.uniform(-12, 12)
         n_facets = random.randint(5, 9)
-        is_main = (ci == n_crystals // 2)
-        size_mult = 1.4 if is_main else random.uniform(0.7, 1.1)
-        for layer in range(random.randint(2, 4)):
-            r = (8 + layer * random.uniform(7, 14)) * size_mult
-            opacity = 0.55 - layer * 0.10
+        is_main = (ci == main_idx)
+        size_mult = 1.6 if is_main else random.uniform(0.9, 1.3)
+        for layer in range(random.randint(3, 5)):
+            r = (10 + layer * random.uniform(8, 14)) * size_mult
+            opacity = 0.6 - layer * 0.10
             points = []
             for i in range(n_facets):
                 angle = (i * 2 * math.pi / n_facets) + random.uniform(-0.1, 0.1) + layer * 0.3
-                jitter_r = r + random.uniform(-2, 2)
+                jitter_r = r + random.uniform(-3, 3)
                 px = cx + jitter_r * math.cos(angle)
-                py = cy + jitter_r * math.sin(angle) * 0.6  # slightly squished vertically
+                py = cy + jitter_r * math.sin(angle) * 0.55
                 px = max(2, min(W - 2, px))
                 py = max(2, min(H - 2, py))
                 points.append(f"{px:.1f},{py:.1f}")
             color = random.choice([pal['primary'], pal['accent'], pal['glow']])
             parts.append(f'<polygon points="{" ".join(points)}" fill="none" stroke="{color}" stroke-width="{random.uniform(0.6,1.6):.1f}" opacity="{opacity:.2f}">')
             dur = random.uniform(3, 8)
-            parts.append(f'  <animate attributeName="opacity" values="0;{opacity:.2f}" dur="{dur:.1f}s" begin="{ci*0.2:.1f}s" fill="freeze"/>')
+            parts.append(f'  <animate attributeName="opacity" values="0;{opacity:.2f}" dur="{dur:.1f}s" begin="{ci*0.15:.1f}s" fill="freeze"/>')
             parts.append('</polygon>')
-            for pt in random.sample(points, min(3, len(points))):
+            for pt in random.sample(points, min(4, len(points))):
                 px_s, py_s = pt.split(',')
                 parts.append(f'<line x1="{cx:.0f}" y1="{cy:.0f}" x2="{px_s}" y2="{py_s}" stroke="{color}" stroke-width="0.3" opacity="{opacity*0.5:.2f}"/>')
         # Core gem — biggest at the main crystal
-        core_r = (min(3 + unblocks, 10) if is_main else random.uniform(2, 5))
+        core_r = (min(4 + unblocks, 12) if is_main else random.uniform(3, 6))
         parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{core_r:.1f}" fill="{pal["primary"]}" opacity="0.85" filter="url(#celebGlow)"/>')
+    # Connect adjacent crystals with thin lattice lines
+    for ci in range(n_crystals - 1):
+        x1 = (ci + 0.5) * (W / n_crystals)
+        x2 = (ci + 1.5) * (W / n_crystals)
+        parts.append(f'<line x1="{x1:.0f}" y1="{CY:.0f}" x2="{x2:.0f}" y2="{CY:.0f}" stroke="{pal["glow"]}" stroke-width="0.3" opacity="0.2" stroke-dasharray="2 4"/>')
+    # Pollen-like sparkle field across the canvas
+    for _ in range(random.randint(40, 80)):
+        sx = random.uniform(5, W - 5)
+        sy = random.uniform(3, H - 3)
+        parts.append(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{random.uniform(0.3,1.2):.1f}" fill="{pal["glow"]}" opacity="{random.uniform(0.2,0.5):.2f}">')
+        parts.append(f'  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="{random.uniform(2,5):.1f}s" begin="{random.uniform(0,3):.1f}s" repeatCount="indefinite"/>')
+        parts.append('</circle>')
     return '\n'.join(parts)
 
 
@@ -248,82 +269,93 @@ def style_constellation_birth(target, unblocks, diff, pal):
 
 
 def style_firework(target, unblocks, diff, pal):
-    """Firework chain — three burst patterns across the frame with falling sparks."""
+    """Firework barrage — five big burst patterns chained across the canvas."""
     parts = []
-    centers = [
-        (random.uniform(70, 170),  random.uniform(15, 40)),
-        (random.uniform(400, 500), random.uniform(15, 50)),
-        (random.uniform(730, 830), random.uniform(15, 40)),
-    ]
+    n_bursts = 5
+    centers = []
+    for i in range(n_bursts):
+        cx = (i + 0.5) * (W / n_bursts) + random.uniform(-30, 30)
+        cy = random.uniform(15, 50)
+        centers.append((cx, cy))
+    main_idx = n_bursts // 2
     for ci, (cx, cy) in enumerate(centers):
-        is_main = (ci == 1)
-        n_arms = random.randint(10, 24) if is_main else random.randint(6, 14)
-        burst_r = random.uniform(25, 55) if is_main else random.uniform(15, 35)
+        is_main = (ci == main_idx)
+        n_arms = random.randint(16, 28) if is_main else random.randint(10, 18)
+        burst_r = random.uniform(45, 75) if is_main else random.uniform(28, 50)
         for i in range(n_arms):
             angle = (i * 2 * math.pi / n_arms) + random.uniform(-0.15, 0.15)
             length = burst_r * random.uniform(0.7, 1.2)
             ex = max(3, min(W - 3, cx + length * math.cos(angle)))
-            ey = max(3, min(H - 3, cy + length * math.sin(angle)))
+            ey = max(3, min(H - 3, cy + length * math.sin(angle) * 0.55))
             color = random.choice([pal['primary'], pal['accent'], pal['glow']])
             mid_x = cx + length * 0.6 * math.cos(angle) + random.uniform(-3, 3)
-            mid_y = cy + length * 0.6 * math.sin(angle) + random.uniform(-3, 3)
+            mid_y = cy + length * 0.6 * math.sin(angle) * 0.55 + random.uniform(-3, 3)
             dur = random.uniform(1.5, 3)
-            delay = ci * 0.4 + random.uniform(0, 0.8)
-            parts.append(f'<path d="M {cx:.0f},{cy:.0f} Q {mid_x:.0f},{mid_y:.0f} {ex:.0f},{ey:.0f}" fill="none" stroke="{color}" stroke-width="{random.uniform(0.5,1.6):.1f}" opacity="0">')
-            parts.append(f'  <animate attributeName="opacity" values="0;0.85;0.1" dur="{dur:.1f}s" begin="{delay:.1f}s" repeatCount="indefinite"/>')
+            delay = ci * 0.3 + random.uniform(0, 0.8)
+            parts.append(f'<path d="M {cx:.0f},{cy:.0f} Q {mid_x:.0f},{mid_y:.0f} {ex:.0f},{ey:.0f}" fill="none" stroke="{color}" stroke-width="{random.uniform(0.6,1.8):.1f}" opacity="0">')
+            parts.append(f'  <animate attributeName="opacity" values="0;0.9;0.1" dur="{dur:.1f}s" begin="{delay:.1f}s" repeatCount="indefinite"/>')
             parts.append('</path>')
-            parts.append(f'<circle cx="{ex:.0f}" cy="{ey:.0f}" r="{random.uniform(0.7,2.2):.1f}" fill="{color}" opacity="0">')
+            parts.append(f'<circle cx="{ex:.0f}" cy="{ey:.0f}" r="{random.uniform(0.8,2.4):.1f}" fill="{color}" opacity="0">')
             parts.append(f'  <animate attributeName="opacity" values="0;0.95;0" dur="{dur:.1f}s" begin="{delay:.1f}s" repeatCount="indefinite"/>')
             parts.append('</circle>')
         # Center flash
-        core_r = (min(3 + unblocks, 10) if is_main else random.uniform(2, 5))
+        core_r = (min(4 + unblocks, 12) if is_main else random.uniform(3, 6))
         parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{core_r:.1f}" fill="{pal["primary"]}" opacity="0.9" filter="url(#celebGlow)">')
         parts.append(f'  <animate attributeName="opacity" values="1;0.5;1" dur="1s" repeatCount="indefinite"/>')
         parts.append('</circle>')
-    # Falling sparks across the bottom
-    for _ in range(random.randint(15, 30)):
-        sx = random.uniform(10, W - 10)
-        sy = random.uniform(50, 65)
-        parts.append(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{random.uniform(0.3,1):.1f}" fill="{pal["glow"]}" opacity="{random.uniform(0.3,0.7):.2f}">')
-        parts.append(f'  <animate attributeName="cy" values="{sy:.0f};{sy+8:.0f}" dur="{random.uniform(2,4):.1f}s" repeatCount="indefinite"/>')
+    # Falling sparks across the entire frame
+    for _ in range(random.randint(40, 70)):
+        sx = random.uniform(5, W - 5)
+        sy = random.uniform(5, H - 5)
+        parts.append(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{random.uniform(0.3,1.2):.1f}" fill="{pal["glow"]}" opacity="{random.uniform(0.3,0.7):.2f}">')
+        parts.append(f'  <animate attributeName="cy" values="{sy:.0f};{min(H-2,sy+10):.0f}" dur="{random.uniform(2,4):.1f}s" repeatCount="indefinite"/>')
         parts.append(f'  <animate attributeName="opacity" values="0.7;0" dur="{random.uniform(2,4):.1f}s" repeatCount="indefinite"/>')
         parts.append('</circle>')
     return '\n'.join(parts)
 
 
 def style_galaxy(target, unblocks, diff, pal):
-    """Wide spiral galaxy filling the canvas — large rotating arms with bright core."""
-    cx, cy = W / 2, CY
+    """Triple galaxy cluster — left + center + right galaxies fill the canvas with stars between."""
     parts = []
-    n_arms_spiral = random.randint(3, 5)
-    for arm in range(n_arms_spiral):
-        arm_offset = arm * (2 * math.pi / n_arms_spiral)
-        n_dots = random.randint(35, 60)
-        for i in range(n_dots):
-            t = i / n_dots * 4 * math.pi
-            # Big spiral that fills the canvas: r ranges 5 → ~440px (capped to canvas)
-            r_h = 8 + t * random.uniform(8, 12)  # horizontal radius
-            r_v = 4 + t * random.uniform(2, 3)   # vertical radius (compressed for 70px height)
-            angle = t + arm_offset
-            px = cx + r_h * math.cos(angle) + random.uniform(-2, 2)
-            py = cy + r_v * math.sin(angle) + random.uniform(-1, 1)
-            if px < 2 or px > W - 2 or py < 2 or py > H - 2:
-                continue
-            dot_r = random.uniform(0.4, 1.5)
-            color = random.choice([pal['primary'], pal['accent'], pal['glow']])
-            parts.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{dot_r:.1f}" fill="{color}" opacity="{random.uniform(0.2,0.7):.2f}"/>')
-    # Diffuse star field outside the spiral
-    for _ in range(random.randint(30, 60)):
+    galaxy_centers = [(W * 0.18, CY), (W * 0.5, CY), (W * 0.82, CY)]
+    for gi, (cx, cy) in enumerate(galaxy_centers):
+        is_main = (gi == 1)
+        spiral_group = []
+        n_arms_spiral = random.randint(3, 5) if is_main else random.randint(2, 3)
+        size_mult = 1.2 if is_main else 0.85
+        for arm in range(n_arms_spiral):
+            arm_offset = arm * (2 * math.pi / n_arms_spiral)
+            n_dots = random.randint(40, 70) if is_main else random.randint(20, 40)
+            for i in range(n_dots):
+                t = i / n_dots * 4 * math.pi
+                r_h = (5 + t * random.uniform(4, 7)) * size_mult
+                r_v = (3 + t * random.uniform(1.5, 2.5)) * size_mult
+                angle = t + arm_offset
+                px = cx + r_h * math.cos(angle) + random.uniform(-2, 2)
+                py = cy + r_v * math.sin(angle) + random.uniform(-1, 1)
+                if px < 2 or px > W - 2 or py < 2 or py > H - 2:
+                    continue
+                dot_r = random.uniform(0.5, 1.6)
+                color = random.choice([pal['primary'], pal['accent'], pal['glow']])
+                spiral_group.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{dot_r:.1f}" fill="{color}" opacity="{random.uniform(0.3,0.75):.2f}"/>')
+        # Bright core for this galaxy
+        core_r = min(5 + unblocks, 12) if is_main else random.uniform(3, 6)
+        spiral_group.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{core_r:.1f}" fill="{pal["primary"]}" opacity="0.85" filter="url(#celebGlow)">')
+        spiral_group.append(f'  <animate attributeName="r" values="{core_r:.1f};{core_r+2:.1f};{core_r:.1f}" dur="3s" repeatCount="indefinite"/>')
+        spiral_group.append('</circle>')
+        # Each galaxy rotates at its own rate
+        dur = random.uniform(40, 90)
+        direction = '' if gi % 2 == 0 else 'reverse'
+        parts.append(f'<g style="transform-origin:{cx}px {cy}px; animation: celebSpin {dur:.0f}s linear infinite {direction}">')
+        parts.extend(spiral_group)
+        parts.append('</g>')
+    # Dense intergalactic star field
+    for _ in range(random.randint(80, 150)):
         sx = random.uniform(5, W - 5)
         sy = random.uniform(3, H - 3)
-        parts.append(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{random.uniform(0.3,1):.1f}" fill="{pal["glow"]}" opacity="{random.uniform(0.2,0.5):.2f}"/>')
-    # Bright core
-    parts.append(f'<circle cx="{cx:.0f}" cy="{cy}" r="{min(5+unblocks,12)}" fill="{pal["primary"]}" opacity="0.85" filter="url(#celebGlow)">')
-    parts.append(f'  <animate attributeName="r" values="{min(5+unblocks,12)};{min(7+unblocks,14)};{min(5+unblocks,12)}" dur="3s" repeatCount="indefinite"/>')
-    parts.append('</circle>')
-    # Slow rotation on the whole arm group
-    dur = random.uniform(40, 80)
-    parts = [f'<g style="transform-origin:{cx}px {cy}px; animation: celebSpin {dur:.0f}s linear infinite">'] + parts + ['</g>']
+        parts.append(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{random.uniform(0.3,1.2):.1f}" fill="{pal["glow"]}" opacity="{random.uniform(0.2,0.55):.2f}">')
+        parts.append(f'  <animate attributeName="opacity" values="0.1;0.5;0.1" dur="{random.uniform(2,5):.1f}s" begin="{random.uniform(0,3):.1f}s" repeatCount="indefinite"/>')
+        parts.append('</circle>')
     return '\n'.join(parts)
 
 

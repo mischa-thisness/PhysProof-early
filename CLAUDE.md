@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-30T20:19:37-06:00 -->
+<!-- Last updated: 2026-04-30T20:29:20-06:00 -->
 
 ## Current Project State
 
@@ -691,19 +691,17 @@ Build completed successfully.
 - `annihilationComponent_adjoint` — session 237
 
 ### Sessions Completed
-       384 sessions
+       385 sessions
 
 ### Next Priority
-For the next iteration:
+The next major bridge piece is `yarotskyApprox_at_knot K j (hj : j ≤ 2^K)`
+— the variable-K dyadic-knot agreement for the **recursion-defined**
+`yarotskyApprox` (currently only proved for j=0, j=1, j=2^(m-1), and
+j=1/m via specialized lemmas).
 
-1. **PL interpolant uniqueness lemma** — once the knot values are
-   pinned (now done!), two PL functions agreeing at the knots must
-   be equal. ~40 LOC. Heartbeat 143 named this; with `_at_knot K j`
-   in hand, it becomes the next bottleneck on the path to
-   `relu_squaring_of_yarotsky`.
+The proof structure is induction on K with case-split on `j ≤ 2^K`
+vs `j > 2^K`:
 
-2. **`uniformPLApprox K = yarotskyApprox K` on `[0, 1]`** — composition
-   of `_at_knot K j` (knot-value agreement) + interpolant uniqueness
-   + continuity of both sides.
-
-3. **`relu
+- Base K=0: j ∈ {0, 1}, handled by existing `_at_zero`/`_at_one`
+- Step K → K+1: use `yarotskyApprox_succ_recursion`:
+  `yarotskyApprox (K+1) x = x - tooth(x)/2 + yarotskyAp

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T20:19:17.999147",
+  "generated": "2026-04-30T20:29:00.838364",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16521,66 +16521,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_372",
-      "description": "session 372: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_374",
-      "description": "session 374: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_375",
-      "description": "session 375: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "uniformPLApprox_at_one",
-      "description": "selected because: heartbeat 142 explicitly handed off this named gate after the s366-375 arc \u2014 toolkit (12 sorry-free helpers, ~150 LOC) is in hand, ~30-50 LOC focused arithmetic remains. Variable-K arithmetic-series identity must close: \u2211_{j\u2208range(2^K)} 1/2^K = 1."
-    },
-    {
-      "type": "discovery",
-      "context": "uniformPLApprox_at_one",
-      "description": "the cascade-mitigation rules from s368/s371/s373 paid off perfectly: (1) auxiliary induction lemma instead of inline arithmetic, (2) Finset.mul_sum (forward) before applying the aux, (3) Nat.cast_sub bridge as a separate hypothesis, (4) field_simp+ring as the closing primitive. Each rule absorbed on"
-    },
-    {
-      "type": "pattern",
-      "context": "uniformPLApprox_at_one",
-      "description": "auxiliary induction lemma extraction. When a cascade fails on a Finset arithmetic over a let-bound natural variable like 2^K-1, factor the arithmetic into a lemma parameterized by abstract n and D. The cascade modes (Nat.cast_div argument order, Finset.sum_sub_distrib, field_simp's normalization tax"
-    },
-    {
-      "type": "strategy",
-      "context": "session_377",
-      "description": "decision: bank the win. _at_one closing the s366-375 arc is the substantive content. _at_knot needs a different list-to-Finset bridge (filtering by threshold) and is a fresh ~80 LOC target. Cycle now; next iteration picks up _at_knot fresh."
-    },
-    {
-      "type": "strategy",
-      "context": "session_378",
-      "description": "session 378: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "uniformPLApprox_at_knot",
-      "description": "iter 12 / session 378: continuing the Path A arc. After s377 closed _at_one, the next rung is the general dyadic knot identity uniformPLApprox K (j/2^K) = (j/2^K)\u00b2 for j \u2208 [0, 2^K]. Plan: extend the _at_one strategy with a list-to-Finset bridge that filters by threshold; the active set is i < j; reu"
-    },
-    {
-      "type": "discovery",
-      "context": "uniformPLApprox_at_knot",
-      "description": "every K=1, K=2 knot value now pinned: 5 endpoints (s374 \u00d73 + s377 + s378's K=1 j=1) + 4 interior (s378 K=2 j=1,2,3 + others). The variable-K _at_knot for j \u2208 [0, 2^K] is the structurally unifying step; today's confirming instances rule out off-by-one errors in that proof."
-    },
-    {
-      "type": "strategy",
-      "context": "session_379",
-      "description": "session 379: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "uniformPLApprox_at_first_knot",
-      "description": "session 379: prove variable-K uniformPLApprox K (1/2^K) = (1/2^K)\u00b2 via plReluSum_below_thresholds. y=1/2^K equals the smallest threshold, so 'y \u2264 all thresholds' holds. Generalizes s378's K=1 j=1 and K=2 j=1 specific cases. ~15-20 LOC. Cleanest route since all thresholds are \u2265 y."
-    },
-    {
-      "type": "strategy",
       "context": "session_380",
       "description": "session 380: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -16623,6 +16563,16 @@
       "type": "strategy",
       "context": "yarotskyTerms_take_thresholds_le",
       "description": "session 384 plan: build the active-set bridge stack \u2014 _take_thresholds_le \u2192 _drop_thresholds_gt \u2192 _active_sum_split, the three helpers s383 named as carry-forward. The variable-K interior _at_knot K j is the goal; today's work is its three structural prerequisites."
+    },
+    {
+      "type": "strategy",
+      "context": "session_385",
+      "description": "session 385: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "uniformPLApprox_at_knot",
+      "description": "iter 2 plan: add the unified variable-K dyadic knot identity uniformPLApprox K (j/2^K) = (j/2^K)\u00b2 for j \u2264 2^K. Case-splits j \u2264 2^K - 1 (apply _at_knot_le_pred from iter 1) vs j = 2^K (apply _at_one). Subsumes both the s377 right-knot and the s384 interior-knot results under one lemma."
     }
   ],
   "effectiveness": [
@@ -20633,7 +20583,7 @@
     "journal_insights": 2019,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 21,
+    "activity_events": 11,
     "effectiveness_scored": 266
   },
   "by_module": {
