@@ -1103,6 +1103,74 @@ lemma tooth_eq_right {x : ℝ} (hx0 : 1/2 ≤ x) (hx1 : x ≤ 1) :
   have h3 : relu (x - 1) = 0 := relu_eq_zero_of_neg (by linarith)
   rw [h1, h2, h3]; ring
 
+/-- **`tooth y = 2y` on left-half dyadic subintervals** (session 389).
+
+    For `K ≥ 1` and `j + 1 ≤ 2^(K-1)`, the dyadic subinterval
+    `[j/2^K, (j+1)/2^K]` lies entirely in `[0, 1/2]`, where
+    `tooth y = 2y` (the left-half formula). Stepping stone toward
+    `yarotskyApprox K` linearity on each dyadic subinterval. -/
+lemma tooth_on_left_dyadic_subinterval (K j : ℕ) (hK : 1 ≤ K)
+    (hj : j + 1 ≤ 2 ^ (K - 1))
+    (y : ℝ) (h_left : (j : ℝ) / 2 ^ K ≤ y)
+    (h_right : y ≤ ((j : ℝ) + 1) / 2 ^ K) :
+    tooth y = 2 * y := by
+  have h_pow_pos : (0 : ℝ) < 2 ^ K := by positivity
+  have h_pow_pred_pos : (0 : ℝ) < (2 : ℝ) ^ (K - 1) := by positivity
+  -- Show 0 ≤ y from h_left + j/2^K ≥ 0
+  have hy0 : (0 : ℝ) ≤ y := by
+    have : (0 : ℝ) ≤ (j : ℝ) / 2 ^ K := by positivity
+    linarith
+  -- Show y ≤ 1/2 from h_right + (j+1)/2^K ≤ 1/2
+  have h_pow_succ : (2 : ℝ) ^ K = 2 * 2 ^ (K - 1) := by
+    conv_lhs => rw [show K = (K - 1) + 1 from (Nat.sub_add_cancel hK).symm]
+    rw [pow_succ]; ring
+  have hy_le_half : y ≤ 1 / 2 := by
+    have h_step : ((j : ℝ) + 1) / 2 ^ K ≤ 1 / 2 := by
+      rw [div_le_div_iff₀ h_pow_pos (by norm_num : (0 : ℝ) < 2)]
+      rw [h_pow_succ]
+      have hj_real : ((j : ℕ) + 1 : ℝ) ≤ (2 : ℝ) ^ (K - 1) := by
+        exact_mod_cast hj
+      nlinarith
+    linarith
+  exact tooth_eq_left hy0 hy_le_half
+
+/-- **`tooth y = 2 − 2y` on right-half dyadic subintervals** (session 389).
+
+    For `K ≥ 1` and `2^(K-1) ≤ j` (with `j ≤ 2^K - 1`), the
+    dyadic subinterval `[j/2^K, (j+1)/2^K]` lies entirely in
+    `[1/2, 1]`, where `tooth y = 2 − 2y` (the right-half formula).
+    Companion to `tooth_on_left_dyadic_subinterval`. -/
+lemma tooth_on_right_dyadic_subinterval (K j : ℕ) (hK : 1 ≤ K)
+    (hj_lo : 2 ^ (K - 1) ≤ j) (hj_hi : j ≤ 2 ^ K - 1)
+    (y : ℝ) (h_left : (j : ℝ) / 2 ^ K ≤ y)
+    (h_right : y ≤ ((j : ℝ) + 1) / 2 ^ K) :
+    tooth y = 2 - 2 * y := by
+  have h_pow_pos : (0 : ℝ) < 2 ^ K := by positivity
+  have h_pow_pred_pos : (0 : ℝ) < (2 : ℝ) ^ (K - 1) := by positivity
+  have h_pow_succ : (2 : ℝ) ^ K = 2 * 2 ^ (K - 1) := by
+    conv_lhs => rw [show K = (K - 1) + 1 from (Nat.sub_add_cancel hK).symm]
+    rw [pow_succ]; ring
+  -- Show 1/2 ≤ y from h_left + j/2^K ≥ 1/2
+  have hy_ge_half : 1 / 2 ≤ y := by
+    have h_step : (1 : ℝ) / 2 ≤ (j : ℝ) / 2 ^ K := by
+      rw [div_le_div_iff₀ (by norm_num : (0 : ℝ) < 2) h_pow_pos]
+      rw [h_pow_succ]
+      have hj_real : (2 : ℝ) ^ (K - 1) ≤ (j : ℝ) := by
+        exact_mod_cast hj_lo
+      nlinarith
+    linarith
+  -- Show y ≤ 1 from h_right + (j+1)/2^K ≤ 1
+  have hy_le_one : y ≤ 1 := by
+    have h_step : ((j : ℝ) + 1) / 2 ^ K ≤ 1 := by
+      rw [div_le_one h_pow_pos]
+      have h_pow_pos_nat : 1 ≤ 2 ^ K := Nat.one_le_two_pow
+      have hj_real : ((j : ℕ) + 1 : ℝ) ≤ (2 : ℝ) ^ K := by
+        have : j + 1 ≤ 2 ^ K := by omega
+        exact_mod_cast this
+      exact hj_real
+    linarith
+  exact tooth_eq_right hy_ge_half hy_le_one
+
 /-- `tooth(0) = 0`. -/
 lemma tooth_zero : tooth 0 = 0 := by
   rw [tooth_eq_left (le_refl 0) (by norm_num)]; ring
