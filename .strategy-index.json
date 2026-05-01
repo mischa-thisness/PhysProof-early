@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T18:28:51.853702",
+  "generated": "2026-04-30T18:38:30.834996",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16624,6 +16624,16 @@
       "type": "strategy",
       "context": "uniformPLApprox_at_first_knot",
       "description": "session 379: prove variable-K uniformPLApprox K (1/2^K) = (1/2^K)\u00b2 via plReluSum_below_thresholds. y=1/2^K equals the smallest threshold, so 'y \u2264 all thresholds' holds. Generalizes s378's K=1 j=1 and K=2 j=1 specific cases. ~15-20 LOC. Cleanest route since all thresholds are \u2265 y."
+    },
+    {
+      "type": "strategy",
+      "context": "session_380",
+      "description": "session 380: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "uniformPLApprox_at_last_inner_knot",
+      "description": "session 380: generalize aux_sum_one_minus_succ_div from y=1 to variable y, generalize yarotskyTerms_at_one_sum_finset bridge to variable y, use both to prove _at_last_inner_knot K for variable K \u2265 1. Pattern: same proof skeleton as _at_one with y substituted."
     }
   ],
   "effectiveness": [
@@ -20634,7 +20644,7 @@
     "journal_insights": 2016,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 26,
+    "activity_events": 28,
     "effectiveness_scored": 266
   },
   "by_module": {
