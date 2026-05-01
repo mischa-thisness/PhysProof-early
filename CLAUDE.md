@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-30T19:04:30-06:00 -->
+<!-- Last updated: 2026-04-30T20:19:37-06:00 -->
 
 ## Current Project State
 
@@ -691,20 +691,19 @@ Build completed successfully.
 - `annihilationComponent_adjoint` — session 237
 
 ### Sessions Completed
-       383 sessions
+       384 sessions
 
 ### Next Priority
-For a future focused session:
+For the next iteration:
 
-1. **`yarotskyTerms_take_thresholds_le`** — search Mathlib for the
-   right `List.range`-`take` lemma (or prove the auxiliary inline).
-   ~20 LOC.
+1. **PL interpolant uniqueness lemma** — once the knot values are
+   pinned (now done!), two PL functions agreeing at the knots must
+   be equal. ~40 LOC. Heartbeat 143 named this; with `_at_knot K j`
+   in hand, it becomes the next bottleneck on the path to
+   `relu_squaring_of_yarotsky`.
 
-2. **`yarotskyTerms_drop_thresholds_gt`** — companion: every
-   threshold in the drop suffix is > `j/2^K`. ~20 LOC.
+2. **`uniformPLApprox K = yarotskyApprox K` on `[0, 1]`** — composition
+   of `_at_knot K j` (knot-value agreement) + interpolant uniqueness
+   + continuity of both sides.
 
-3. **`yarotskyTerms_active_sum_split`** — the conditional list-sum
-   bridges to take.sum + 0 (drop has no active terms). ~30 LOC.
-
-4. **Variable-K interior `_at_knot K j`** — applies the
-   active_sum_sp
+3. **`relu

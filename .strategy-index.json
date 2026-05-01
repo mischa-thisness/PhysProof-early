@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-30T19:04:10.573283",
+  "generated": "2026-04-30T20:19:17.999147",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16613,6 +16613,16 @@
       "type": "strategy",
       "context": "yarotskyTerms_active_sum_split",
       "description": "iter 7 continuation: with take_eq and drop_eq in hand, prove the conditional list-sum splits cleanly into take-active + drop-inactive. The drop-inactive part vanishes (every threshold > y). The take-active part has unconditional form. ~50 LOC."
+    },
+    {
+      "type": "strategy",
+      "context": "session_384",
+      "description": "session 384: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "yarotskyTerms_take_thresholds_le",
+      "description": "session 384 plan: build the active-set bridge stack \u2014 _take_thresholds_le \u2192 _drop_thresholds_gt \u2192 _active_sum_split, the three helpers s383 named as carry-forward. The variable-K interior _at_knot K j is the goal; today's work is its three structural prerequisites."
     }
   ],
   "effectiveness": [
@@ -20623,7 +20633,7 @@
     "journal_insights": 2019,
     "successful_attempts": 289,
     "failed_attempts": 15,
-    "activity_events": 19,
+    "activity_events": 21,
     "effectiveness_scored": 266
   },
   "by_module": {
