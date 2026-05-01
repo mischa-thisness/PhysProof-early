@@ -2909,6 +2909,43 @@ private lemma aux_sum_one_minus_succ_div (n : ℕ) (D : ℝ) (hD : D ≠ 0) :
   field_simp
   ring
 
+/-- **Variable-`K` first-knot identity** (session 379).
+
+    `uniformPLApprox K (1/2^K) = (1/2^K)²` — the PL interpolant agrees
+    with `y²` at the **leftmost interior knot** `1/2^K` for every K.
+    Subsumes `uniformPLApprox_one_at_half` (s378, K=1) and
+    `uniformPLApprox_two_at_quarter` (s378, K=2) as instances.
+
+    **Mechanism.** At `y = 1/2^K`, every threshold `(n+1)/2^K` in
+    `yarotskyTerms K` satisfies `1/2^K ≤ (n+1)/2^K` (with equality
+    at `n = 0`, strict inequality for `n ≥ 1`). So
+    `plReluSum_below_thresholds` (s368) applies: every relu fires zero,
+    and the sum collapses to `slope0 · y = (1/2^K) · (1/2^K) = 1/4^K
+    = (1/2^K)²`.
+
+    This is the variable-`K` companion to `uniformPLApprox_at_zero`
+    (s366) and `uniformPLApprox_at_one` (s377). Together they pin
+    three j-values across the dyadic-knot lattice: j=0, j=1, j=2^K. -/
+@[simp] lemma uniformPLApprox_at_first_knot (K : ℕ) :
+    Yarotsky.uniformPLApprox K (1 / 2^K) = (1 / 2^K)^2 := by
+  rw [uniformPLApprox_eq_plReluSum]
+  rw [Yarotsky.plReluSum_below_thresholds _ _ _ (fun p hp => ?h)]
+  · ring
+  case h =>
+    -- Show 1/2^K ≤ p.2 for every p ∈ yarotskyTerms K.
+    -- p.2 = (n+1)/2^K with n ≥ 0, so 1/2^K ≤ (n+1)/2^K iff 1 ≤ n+1.
+    unfold yarotskyTerms at hp
+    rcases List.mem_map.mp hp with ⟨(j : ℝ), hj_mem, rfl⟩
+    simp only [List.bind_eq_flatMap, List.mem_flatMap, List.mem_singleton,
+               List.pure_def] at hj_mem
+    rcases hj_mem with ⟨n, _, rfl⟩
+    have hpow : (0 : ℝ) < (2 : ℝ) ^ K := by positivity
+    have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+    have h1 : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith
+    have hinv_nn : (0 : ℝ) ≤ ((2 : ℝ) ^ K)⁻¹ := by positivity
+    rw [div_eq_mul_inv, div_eq_mul_inv]
+    exact mul_le_mul_of_nonneg_right h1 hinv_nn
+
 /-- **Variable-`K` scaled pos-neg form for `uniformPLApprox`** (session 358).
 
     Generalizes the `K = 1` / `K = 2` sanity bridges
