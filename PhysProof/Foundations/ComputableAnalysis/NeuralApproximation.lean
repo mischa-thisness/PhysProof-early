@@ -1825,6 +1825,136 @@ lemma yarotskyApprox_one_on_right_dyadic_subinterval (K j : ℕ) (hK : 1 ≤ K)
   norm_num
   ring
 
+/-- **Variable-`K` affine identity for `yarotskyApprox` on every dyadic
+    subinterval** (session 392).
+
+    The Yarotsky depth-`K` recursive PL approximant `yarotskyApprox K`
+    is affine on each subinterval `[j/2^K, (j+1)/2^K]` with the same
+    slope-intercept formula as the explicit `plReluSum`-based
+    `uniformPLApprox K` (cf. `uniformPLApprox_affine_on_subinterval`):
+
+      `yarotskyApprox K y = ((2j+1)/2^K) · y − j(j+1)/4^K`
+
+    for `j ∈ {0, …, 2^K − 1}` and `y ∈ [j/2^K, (j+1)/2^K]`.
+
+    **Mechanism.** Induction on `K` via `yarotskyApprox_succ_recursion`:
+
+    - Base `K = 0`: only subinterval is `[0, 1]` with `j = 0`. Closed
+      form is `y`, matching `(1) · y − 0`. Direct via `yarotskyApprox_zero`.
+    - Step: given the `K`-level affine identity (IH), use
+      `yarotskyApprox_succ_recursion` plus dyadic case analysis:
+      * **Case A** (`j + 1 ≤ 2^K`, subinterval ⊂ `[0, 1/2]`):
+        `tooth_on_left_dyadic_subinterval` gives `tooth y = 2y`.
+        Apply IH at depth `K` with the same `j` (since
+        `2y ∈ [j/2^K, (j+1)/2^K]`). Algebra collapses via `field_simp + ring`.
+      * **Case B** (`j ≥ 2^K`, subinterval ⊂ `[1/2, 1]`):
+        `tooth_on_right_dyadic_subinterval` gives `tooth y = 2 - 2y`.
+        Apply IH at depth `K` with the **reflected index**
+        `j' = 2^(K+1) − j − 1` (since
+        `2 - 2y ∈ [j'/2^K, (j'+1)/2^K]`). Algebra collapses via
+        `field_simp + ring`.
+
+    Subsumes `yarotskyApprox_one_on_left_dyadic_subinterval` and
+    `yarotskyApprox_one_on_right_dyadic_subinterval` (s390 K=1
+    confirming instances) as instances at depth 1.
+
+    **Foundation for the upcoming `uniformPLApprox K = yarotskyApprox K`
+    equality on `[0, 1]`**: pairs with `uniformPLApprox_affine_on_subinterval`
+    (line 3508) — both functions are affine on the same subinterval lattice
+    with the same closed form, hence equal pointwise. -/
+lemma yarotskyApprox_affine_on_subinterval :
+    ∀ (K : ℕ) (j : ℕ), j ≤ 2 ^ K - 1 → ∀ (y : ℝ),
+      (j : ℝ) / 2 ^ K ≤ y →
+      y ≤ ((j : ℝ) + 1) / 2 ^ K →
+      yarotskyApprox K y
+      = ((2 * (j : ℝ) + 1) / 2 ^ K) * y - (j : ℝ) * ((j : ℝ) + 1) / 4 ^ K := by
+  intro K
+  induction K with
+  | zero =>
+    intro j hj y h_left h_right
+    -- 2^0 = 1, so j ≤ 0, hence j = 0. Subinterval is [0, 1].
+    have hj0 : j = 0 := by omega
+    subst hj0
+    rw [yarotskyApprox_zero]
+    push_cast
+    ring
+  | succ K ih =>
+    intro j hj y h_left h_right
+    rw [yarotskyApprox_succ_recursion]
+    have h_pow_K_pos : (0 : ℝ) < 2 ^ K := by positivity
+    have h_pow_K1_pos : (0 : ℝ) < (2 : ℝ) ^ (K + 1) := by positivity
+    have h_pow_K_ne : (2 : ℝ) ^ K ≠ 0 := ne_of_gt h_pow_K_pos
+    have h_pow_K1_ne : (2 : ℝ) ^ (K + 1) ≠ 0 := ne_of_gt h_pow_K1_pos
+    have h_4K_pos : (0 : ℝ) < (4 : ℝ) ^ K := by positivity
+    have h_4K_ne : (4 : ℝ) ^ K ≠ 0 := ne_of_gt h_4K_pos
+    have h_pow2_succ : (2 : ℝ) ^ (K + 1) = 2 * 2 ^ K := by rw [pow_succ]; ring
+    have h_pow4_succ : (4 : ℝ) ^ (K + 1) = 4 * 4 ^ K := by rw [pow_succ]; ring
+    have hj_K1 : j ≤ 2 ^ (K + 1) - 1 := hj
+    by_cases h_left_half : j + 1 ≤ 2 ^ K
+    · -- Case A: subinterval ⊂ [0, 1/2]. tooth y = 2y.
+      have h_tooth : tooth y = 2 * y :=
+        tooth_on_left_dyadic_subinterval (K + 1) j (by omega) h_left_half
+          y h_left h_right
+      rw [h_tooth]
+      -- Apply IH at depth K with same j.
+      -- Verify 2y ∈ [j/2^K, (j+1)/2^K].
+      have h_2y_left : (j : ℝ) / 2 ^ K ≤ 2 * y := by
+        have h_eq : (j : ℝ) / 2 ^ K = 2 * ((j : ℝ) / 2 ^ (K + 1)) := by
+          rw [h_pow2_succ]; field_simp
+        rw [h_eq]; linarith
+      have h_2y_right : 2 * y ≤ ((j : ℝ) + 1) / 2 ^ K := by
+        have h_eq : ((j : ℝ) + 1) / 2 ^ K = 2 * (((j : ℝ) + 1) / 2 ^ (K + 1)) := by
+          rw [h_pow2_succ]; field_simp
+        rw [h_eq]; linarith
+      have hj_K : j ≤ 2 ^ K - 1 := by omega
+      rw [ih j hj_K (2 * y) h_2y_left h_2y_right]
+      rw [h_pow2_succ, h_pow4_succ]
+      field_simp
+      ring
+    · -- Case B: subinterval ⊂ [1/2, 1]. tooth y = 2 - 2y.
+      push_neg at h_left_half
+      have h_j_lo : 2 ^ K ≤ j := by omega
+      have h_tooth : tooth y = 2 - 2 * y :=
+        tooth_on_right_dyadic_subinterval (K + 1) j (by omega) h_j_lo hj_K1
+          y h_left h_right
+      rw [h_tooth]
+      -- Reflected index j' = 2^(K+1) - j - 1.
+      have h_pow_K1_eq_nat : 2 ^ (K + 1) = 2 * 2 ^ K := by rw [pow_succ]; ring
+      have h_pow_K1_one : 1 ≤ 2 ^ (K + 1) := Nat.one_le_two_pow
+      let j' : ℕ := 2 ^ (K + 1) - j - 1
+      have hj'_le : j' ≤ 2 ^ K - 1 := by
+        show 2 ^ (K + 1) - j - 1 ≤ 2 ^ K - 1
+        omega
+      have h_cast_j' : ((j' : ℕ) : ℝ) = (2 : ℝ) ^ (K + 1) - (j : ℝ) - 1 := by
+        show ((2 ^ (K + 1) - j - 1 : ℕ) : ℝ) = (2 : ℝ) ^ (K + 1) - (j : ℝ) - 1
+        have h_le : j + 1 ≤ 2 ^ (K + 1) := by omega
+        have h_eq : 2 ^ (K + 1) - j - 1 = 2 ^ (K + 1) - (j + 1) := by omega
+        rw [h_eq, Nat.cast_sub h_le]
+        push_cast
+        ring
+      -- Flat-form bounds (multiplied by 2^K) for nlinarith.
+      have h_2y_le_flat : 2 * y * 2 ^ K ≤ (j : ℝ) + 1 := by
+        have h := (le_div_iff₀ h_pow_K1_pos).mp h_right
+        nlinarith [h, h_pow_K_pos, h_pow2_succ]
+      have h_2y_ge_flat : (j : ℝ) ≤ 2 * y * 2 ^ K := by
+        have h := (div_le_iff₀ h_pow_K1_pos).mp h_left
+        nlinarith [h, h_pow_K_pos, h_pow2_succ]
+      have h_2_2y_left : ((j' : ℕ) : ℝ) / 2 ^ K ≤ 2 - 2 * y := by
+        rw [h_cast_j']
+        rw [div_le_iff₀ h_pow_K_pos]
+        nlinarith [h_2y_le_flat, h_pow_K_pos, h_pow2_succ]
+      have h_2_2y_right : 2 - 2 * y ≤ (((j' : ℕ) : ℝ) + 1) / 2 ^ K := by
+        rw [h_cast_j']
+        rw [le_div_iff₀ h_pow_K_pos]
+        nlinarith [h_2y_ge_flat, h_pow_K_pos, h_pow2_succ]
+      rw [ih j' hj'_le (2 - 2 * y) h_2_2y_left h_2_2y_right]
+      rw [h_cast_j']
+      have h_4K_eq : (4 : ℝ) ^ K = (2 : ℝ) ^ K * (2 : ℝ) ^ K := by
+        rw [show (4 : ℝ) = 2 * 2 from by norm_num, mul_pow]
+      rw [h_pow2_succ, h_pow4_succ, h_4K_eq]
+      field_simp
+      ring
+
 /-! ### Scaling: `[0, 1] → [-M, M]` (Stream C iter 4, session 346) -/
 
 /-- The **scaling identity** behind Yarotsky on `[-M, M]`: for `M > 0`,
