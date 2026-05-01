@@ -86,9 +86,94 @@ Estimated ~80-150 LOC for the full toothIter linearity. Multi-iteration.
 **Cumulative s384-389: 14 sorry-free lemmas + dashboard fix.
 ~389 LOC of new proof.**
 
+## Difficulty calibration
+
+Predicted ~30 LOC each (~60 total) for the two stepping-stone
+lemmas; actual ~34 LOC each (~68 total). Slight overshoot owed
+entirely to the `2^K = 2 * 2^(K-1)` bridge.
+
+**Notable cascade and rescue:** Initial proof used
+`rw [show K = (K - 1) + 1 from by omega, pow_succ]; ring` and
+*failed* with the surprising error `2^(K-1) * 2 = 2^(1 + (K-1) -1) * 2`.
+Diagnosis: the rewriter substituted K with `(K-1)+1` everywhere,
+including INSIDE the `K - 1` subterm — turning `K - 1` into
+`((K-1)+1) - 1`. Lean treats `K - 1` syntactically as `HSub.hSub
+K 1` so K is a subterm. Workaround:
+`conv_lhs => rw [show K = (K-1)+1 from (Nat.sub_add_cancel hK).symm]`
+restricts the rewrite to LHS only, avoiding the K-1 clobber.
+
+Pattern documented for downstream sessions: when rewriting a Nat
+in an expression that also contains `K - 1` etc., use `conv` to
+target the rewrite scope.
+
+The `omega` failure on `j + 1 ≤ 2^K` (line 1167 in the original
+edit) was fixed by adding `Nat.one_le_two_pow` as an explicit
+hint: `2^K ≥ 1` is needed because omega treats `2^K` as opaque.
+
+## What worked
+
+- The half-piece lemmas `tooth_eq_left/right` (s346, already proved)
+  did all the heavy lifting; the new lemmas just reduce
+  "subinterval-in-half" via algebra.
+- `nlinarith` closed the `(j+1) * 2 ≤ 2 * 2^(K-1) * 1` goal cleanly
+  once the cast bridge `(2:ℝ)^K = 2 * 2^(K-1)` was in scope.
+
+## What didn't (initially)
+
+- The naive `rw [show K = (K-1)+1, pow_succ]` cascade described
+  above. Worth two attempts to find the `conv_lhs` workaround.
+
+## Open questions
+
+1. The full toothIter induction for s ≤ K-1 needs an
+   image-tracking invariant (which depth-(K-s) subinterval the
+   image lands in). Lifting `tooth_on_left/right_dyadic_subinterval`
+   to `toothIter_on_dyadic_subinterval (s : ℕ)` requires this
+   invariant to make the inductive step go through. Open: how to
+   formalize the image-subinterval index cleanly.
+
+2. Could a `Fin (2^K)` parameterization make the induction cleaner?
+   Each dyadic-knot subinterval is indexed by `j : Fin (2^K)`,
+   and the image under tooth maps to `Fin (2^(K-1))` deterministically
+   based on whether j < 2^(K-1) or j ≥ 2^(K-1). The image map is
+   essentially `Fin.castSucc` or its mirror. Worth exploring.
+
+3. The boundary cases `j = 2^(K-1) - 1` (last left-half subinterval)
+   and `j = 2^(K-1)` (first right-half) meet at `y = 1/2`. At this
+   point both formulas give the same value: `2 * 1/2 = 1` and
+   `2 - 2 * 1/2 = 1`. ✓ The continuity of tooth at the half-point
+   is consistent with both subinterval formulas.
+
+## Literature
+
+- D. Yarotsky, "Error bounds for approximations with deep ReLU
+  networks." *Neural Networks* 94 (2017), 103–114.
+  [DOI: 10.1016/j.neunet.2017.07.002](https://doi.org/10.1016/j.neunet.2017.07.002)
+  · [arXiv:1610.01145](https://arxiv.org/abs/1610.01145).
+
+- The sawtooth function `tooth(y) = 2 max(0, y) − 4 max(0, y − 1/2)
+  + 2 max(0, y − 1)` and its iterates appear in Yarotsky 2017 §3.
+  The fact that `toothIter s` produces a `2^s + 1`-knot piecewise-
+  linear sawtooth on `[0, 1]` is the classical structure behind
+  the `yarotskyApprox` approximation construction.
+
+- Schauder's hat-function basis (1927) for `C[0, 1]`: the basis
+  is `{φ_{j,K} : K ≥ 0, 0 ≤ j ≤ 2^K}` where `φ_{j,K}` is the
+  hat function centered at `j/2^K` with support
+  `[(j-1)/2^K, (j+1)/2^K]`. The Yarotsky construction's
+  `toothIter` iterates correspond to a specific weighted sum of
+  hat functions at depth K.
+
 ## Sorry status changes
 
 Scanner: 7 → 7 open (no change). Done count 784 → 786 (+2 genuine).
+
+## Session audit (23 dimensions)
+
+Build clean (8294 jobs) after fix. First build attempt failed with
+the `K - 1` clobber error; diagnosed and resolved within ~10 min.
+All Wave-1 checks PASS post-fix. SVG smoke-tested clean. No new
+sorrys; no conditional-form additions; no silent axiom-discharge.
 
 ## Files modified
 

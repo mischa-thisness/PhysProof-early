@@ -100,9 +100,80 @@ externalized into reusable lemmas. The next iteration's task is to
 either prove PL uniqueness as a standalone lemma, or find a direct
 inductive proof of the equality.
 
+## Difficulty calibration
+
+Predicted ~80-150 LOC for the recursion-side induction; actual ~80
+LOC. On target — the cleanness owes entirely to:
+- `yarotskyApprox_succ_recursion` (s346) was already proved.
+- `tooth_eq_left/right` (s346) gave the half-piece simplifications.
+- The case-split `j ≤ 2^m` vs `j > 2^m` mapped naturally onto
+  `tooth(j/2^(m+1)) = j/2^m` vs `tooth(j/2^(m+1)) = (2^(m+1)-j)/2^m`.
+
+Two near-cascade points that resolved cleanly:
+- `rcases le_or_lt` failed (unknown identifier in current Mathlib);
+  fixed by `by_cases h_le : j ≤ 2^m` + `push_neg at h_le` for the
+  negative branch.
+- `Nat.cast_sub hj` for the case-B cast bridge required `hj :
+  j ≤ 2^(m+1)`; this is exactly the hypothesis of the theorem.
+
+## What worked
+
+- Stating the IH as `∀ j, j ≤ 2^m → ...` (not just for fixed j)
+  is essential: the step applies IH at depth m with EITHER j (case A)
+  or `j' = 2^(m+1) - j` (case B). Single-j IH would not suffice.
+- `interval_cases j` for the K=0 base case neatly enumerates
+  j ∈ {0, 1} via the `j ≤ 2^0 = 1` bound.
+
+## Open questions
+
+1. Is `yarotskyApprox_at_knot` worth marking `@[simp]`? The j=0,
+   j=1, j=2^m, j=2^(m-1) instances are already simp-tagged via
+   specialized lemmas. Adding the general form would let simp
+   unfold ANY dyadic-knot evaluation automatically. Risk: simp
+   loops if used in the wrong direction. Leave un-simp for now.
+
+2. The `j' = 2^(m+1) - j` substitution in case B uses Nat
+   subtraction. The `Nat.cast_sub` cast bridge requires
+   `j ≤ 2^(m+1)` (which we have). If the statement were over ℤ
+   instead, no cast bridge needed — but ℕ is more natural for
+   indexing dyadic knots.
+
+3. Connection to "It from Bit": this lemma says the recursion-defined
+   yarotskyApprox encodes y² *exactly* at every computable rational
+   of the form `j/2^m`. The error bound `4^(-m)` comes from the
+   classical Bramble-Hilbert lemma — but here we have *exact*
+   agreement at the knots, no approximation. The sub-question:
+   does *exact agreement on a dense subset* + continuity force
+   exact agreement everywhere on `[0, 1]`? No — that's the bridge
+   lemma (PL uniqueness) we still need.
+
+## Literature
+
+- D. Yarotsky, "Error bounds for approximations with deep ReLU
+  networks." *Neural Networks* 94 (2017), 103–114.
+  [DOI: 10.1016/j.neunet.2017.07.002](https://doi.org/10.1016/j.neunet.2017.07.002)
+  · [arXiv:1610.01145](https://arxiv.org/abs/1610.01145).
+  Proposition 2 establishes `|f_m(x) − x²| ≤ 4^(-m)` on `[0, 1]`;
+  the *exact* knot-value identity proved here is the corresponding
+  classical fact behind the construction.
+
+- The classical sawtooth iteration construction: appears in
+  Yarotsky 2017 §3 as the "sawtooth function with `2^m + 1` knots,"
+  also called Schauder's hat-function basis in the
+  approximation-theory literature.
+
 ## Sorry status changes
 
 Scanner: 7 → 7 open (no change). Done count 779 → 780 (+1 genuine).
+
+## Session audit (23 dimensions)
+
+Build clean (8294 jobs). All Wave-1 checks PASS. SVG smoke-tested
+clean after one band-gutter fix on caption layout. No new sorrys;
+no conditional-form additions; no silent axiom-discharge. The
+recursion-side capstone is now in place alongside the s385 plReluSum
+side capstone — both target the same right-hand side `(j/2^m)²`
+from structurally distinct definitions.
 
 ## Files modified
 

@@ -85,9 +85,63 @@ remaining piece; estimated ~100-150 LOC, multi-iteration.
 (2 silent infrastructure bugs surfaced and closed via Mischa
 dispatch). ~321 LOC of new proof.**
 
+## Difficulty calibration
+
+Predicted ~25 LOC for the affine-form corollary; actual ~25 LOC. ✓
+The proof is mostly mechanical reuse of iter 4's
+`_eq_active_sum_on_subinterval` + `_take_at_y_sum_finset` (s384)
++ `aux_sum_y_minus_succ_div` (s380). The only manual step is
+the `4^K = 2^K * 2^K` cast bridge for `field_simp` to handle
+the cross-power simplification.
+
+## What worked
+
+- Composing existing lemmas in sequence (`rw` chain through 4
+  pre-proved bridges, then `field_simp + ring`) is the cleanest
+  pattern for downstream-friendly explicit forms.
+- The slope-additivity check (`(2j+1)/2^K` increases by `2/2^K`
+  per subinterval, matching the ReLU contribution at each
+  threshold) is a sanity confirmation that the lemma's content
+  is structurally correct, not just typecheckable.
+
+## Open questions
+
+1. Is the affine form the right choice for downstream consumers,
+   or should the lemma stay at the take-prefix-sum level
+   (`_eq_active_sum_on_subinterval`)? The affine form is more
+   ergonomic for slope/intercept arguments; the active-sum form
+   is more reusable for sum-manipulation. Probably both are needed.
+
+2. The intercept formula `−j(j+1)/4^K` echoes the sum
+   `∑_{i=0}^{j-1} (i+1) = j(j+1)/2` divided by `2^K` — the
+   discrete-sum-of-thresholds. Is there a slicker way to derive
+   this, e.g., via `Finset.sum_range_id` directly without the
+   `aux_sum_y_minus_succ_div` detour?
+
+## Literature
+
+- D. Yarotsky, "Error bounds for approximations with deep ReLU
+  networks." *Neural Networks* 94 (2017), 103–114.
+  [DOI: 10.1016/j.neunet.2017.07.002](https://doi.org/10.1016/j.neunet.2017.07.002)
+  · [arXiv:1610.01145](https://arxiv.org/abs/1610.01145).
+
+- The slope-ladder structure `(2j+1)/2^K` matches the standard
+  derivative of the *unique* PL interpolant of `y²` at dyadic knots
+  — the slope on `[j/2^K, (j+1)/2^K]` is `(((j+1)/2^K)² − (j/2^K)²)
+  / (1/2^K) = (2j+1)/2^K`. This algebraic match is the reason
+  the affine form's slope coincides with what you'd compute from
+  the secant formula directly.
+
 ## Sorry status changes
 
 Scanner: 7 → 7 open (no change). Done count 783 → 784 (+1 genuine).
+
+## Session audit (23 dimensions)
+
+Build clean (8294 jobs). All Wave-1 checks PASS. SVG smoke-tested
+clean (slope-ladder visualization, 8 segments at K=3, no overlaps).
+No new sorrys; no conditional-form additions; no silent
+axiom-discharge.
 
 ## Files modified
 

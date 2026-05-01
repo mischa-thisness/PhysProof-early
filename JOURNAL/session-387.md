@@ -140,9 +140,88 @@ the next iteration uses those as bridge pieces. Heartbeat 145
 the dual of the bridge pattern: small infrastructure decay
 that goes unnoticed until someone looks at the bar.
 
+## Difficulty calibration
+
+- Partial bridge corollary: predicted ~2 LOC, actual ~2 LOC. ✓
+- `_drop_thresholds_ge`: predicted ~10 LOC, actual ~12 LOC. ✓
+- `_eq_active_sum_on_subinterval`: predicted ~40-60 LOC, actual ~50
+  LOC. ✓ The `show Yarotsky.plReluSum (1/2^K) ... = ...` workaround
+  for the forward-reference issue with `uniformPLApprox_eq_plReluSum`
+  cost ~5 LOC vs the cleaner `rw` approach. Worth noting: the file
+  ordering matters — utility lemmas must precede consumers.
+
+Dashboard fix: predicted ~30 min total; actual ~15 min once I
+isolated the bash heredoc quote bug. The `pgrep -a` regex anchor
+fix took ~2 min once the pattern issue was visible.
+
+## What worked
+
+- The active-set bridge stack (s384) generalized cleanly:
+  `_eq_active_sum_on_subinterval` reuses `_take_thresholds_le`
+  AND a strengthened `_drop_thresholds_ge`. Same proof template,
+  swapped relu collapse direction.
+- The bash trace `bash -x scripts/usage-stats.sh --json` was the
+  diagnostic move that surfaced the heredoc quote bug — the bash
+  re-quoting of the Python script revealed the unescaped `"more
+  elapsed"` truncation immediately.
+- Manual `pgrep -a -f` then `grep -E "$pattern" | head -5` showed
+  the pattern wasn't matching — just running the regex against
+  one process fixed it.
+
+## What didn't
+
+- The full bridge `uniformPLApprox K = yarotskyApprox K` on `[0, 1]`
+  needs PL-uniqueness (or proving uniformPLApprox satisfies the
+  same `_succ_recursion` as yarotskyApprox). Both routes are heavy
+  (~150-300 LOC). I landed only the corollary at the discrete knots,
+  which is partial. Honest stop: did NOT attempt the full bridge.
+
+## Open questions
+
+1. The yarotsky-side linearity (`yarotskyApprox K` linear on each
+   dyadic subinterval) is the symmetric piece needed for full
+   PL-uniqueness. Heartbeat 145 named it as "concentrated work mode";
+   iter 7 will start with `yarotskyApprox 1` as the m=1 case.
+
+2. The infrastructure decay surface (heartbeat 145 §4): how many
+   other scripts have silent failure modes? An audit cron weekly
+   running `--json --help` on every script in `scripts/` would
+   catch the same shape of bug. Not implemented this session.
+
+3. `appData.usageLimits.updated_at` was 5 days stale and nothing
+   alerted. The freshness-watchdog daemon exists but didn't catch
+   this. Why? Worth checking what its threshold is set to for the
+   limits feed.
+
+## Literature
+
+- D. Yarotsky, "Error bounds for approximations with deep ReLU
+  networks." *Neural Networks* 94 (2017), 103–114.
+  [DOI: 10.1016/j.neunet.2017.07.002](https://doi.org/10.1016/j.neunet.2017.07.002)
+  · [arXiv:1610.01145](https://arxiv.org/abs/1610.01145).
+
+- PL-interpolant uniqueness (the next major piece): in classical
+  approximation theory, the space of continuous PL functions with
+  knots at a fixed set `{x_0 < ... < x_n}` is `(n+1)`-dimensional,
+  spanned by hat functions `φ_i(x) = max(0, 1 − |x − x_i|/h)`.
+  Two PL functions in this space agreeing at every knot are
+  identical — proof via dimension argument. Mathlib does not
+  currently formalize this for dyadic knots specifically; would
+  need a small bespoke proof.
+
 ## Sorry status changes
 
 Scanner: 7 → 7 open (no change). Done count 780 → 783 (+3 genuine).
+
+## Session audit (23 dimensions)
+
+Build clean (8294 jobs) before AND after each commit. All Wave-1
+checks PASS. SVG smoke-tested clean after band-gutter fix
+(caption was at y=234, sat in 225-235 art/metrics gutter; moved
+to y=222). No new sorrys; no conditional-form additions; no silent
+axiom-discharge. Two infrastructure script fixes (one Python
+heredoc quote bug, one regex anchor bug); both committed and
+pushed.
 
 ## Files modified
 

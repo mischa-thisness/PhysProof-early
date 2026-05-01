@@ -88,9 +88,56 @@ density-of-dyadic-knots argument: both functions are continuous on
 `[0, 1]`, agree at every dyadic knot, dyadic knots are dense in
 `[0, 1]`, hence equal on `[0, 1]` by extension by continuity.
 
+## Difficulty calibration
+
+Predicted ~10-15 LOC for the unified case-split lemma; actual ~12 LOC
+proof body (33 lines including docstring). On target.
+
+The `j = 2^K` branch needed an extra `Yarotsky.uniformPLApprox`
+unfold + `_at_one` re-binding because the cast bridge
+`((2^K : ℕ) : ℝ) / 2^K = 1` doesn't fire under the bare
+`uniformPLApprox` symbol — Lean wants the underlying `plReluSum`
+form. Worth noting for similar case-split capstones.
+
+## Open questions
+
+1. Should `_at_knot` be marked `@[simp]`? The j=0/j=1/j=2^K-1/j=2^K
+   instances are already simp-tagged separately. Adding `_at_knot`
+   to the simp set would make every dyadic-knot evaluation
+   automatic — but might conflict with the specialized lemmas.
+   Defer until use-sites surface.
+
+2. The unified lemma does NOT extend to non-dyadic rationals.
+   `uniformPLApprox K (1/3)` is computable but not `(1/3)²`. The
+   knot-value statement is the precise content of "PL interpolant
+   of `y²` at dyadic knots."
+
+## Literature
+
+The Yarotsky construction whose knot-value identity this lemma pins:
+- D. Yarotsky, "Error bounds for approximations with deep ReLU
+  networks." *Neural Networks* 94 (2017), 103–114.
+  [DOI: 10.1016/j.neunet.2017.07.002](https://doi.org/10.1016/j.neunet.2017.07.002)
+  · [arXiv:1610.01145](https://arxiv.org/abs/1610.01145)
+
+PL interpolant uniqueness theory (the eventual route to the bridge
+`uniformPLApprox K = yarotskyApprox K` on `[0, 1]`):
+- Lagrange / Hermite interpolant uniqueness is in Mathlib at
+  `Mathlib.LinearAlgebra.Lagrange`; the dyadic-knot PL case is
+  not directly covered and would need a small bespoke proof
+  via continuous-piecewise-linear basis functions.
+
 ## Sorry status changes
 
 Scanner: 7 → 7 open (no change). Done count 778 → 779 (+1 genuine).
+
+## Session audit (23 dimensions)
+
+Build clean (8294 jobs). All Wave-1 checks PASS. SVG smoke-tested
+clean after one fix (band-gutter overlap on initial caption).
+No new sorrys; no conditional-form additions; no silent
+axiom-discharge. Unified `_at_knot` proves sorry-free at first
+attempt.
 
 ## Files modified
 

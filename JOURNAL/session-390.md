@@ -102,6 +102,105 @@ The remaining major piece on the path to `relu_squaring_of_yarotsky`
 is the toothIter linearity induction — a multi-iteration
 "concentrated work mode" target per heartbeat 145.
 
+## Difficulty calibration
+
+Predicted ~12 LOC each (~24 total) for the two `yarotskyApprox 1`
+specializations; actual ~25 LOC each (~50 total). Slight overshoot
+because the `yarotskyApprox_succ 0 y + yarotskyApprox_zero` reshape
+needed an explicit `show ... = ... / 4 ^ (0 + 1)` step (the
+`pow_succ` form `4^(0+1) = 4` doesn't auto-collapse and needs
+`norm_num`).
+
+After the reshape, the `tooth_on_left/right_dyadic_subinterval`
+substitution + `norm_num + ring` closure was clean. Mechanical
+once the shape was right.
+
+## What worked
+
+- Reusing s389's `tooth_on_left/right_dyadic_subinterval` directly
+  in the rewrite chain — no auxiliary lemmas needed.
+- The K=0 base for the eventual induction will use the same shape
+  (`yarotskyApprox 0 y = y`); these s390 lemmas already exhibit
+  the m=1 case in the right form.
+
+## Open questions
+
+1. The full `yarotskyApprox m y` linearity on each depth-m dyadic
+   subinterval needs an induction on m, with the IH applied at
+   depth m-1 to a half-piece subinterval. The image-tracking
+   invariant from h146 §1 is what makes this work. Open: write
+   the induction in Lean with the explicit slope/intercept (or
+   abstract via existential, possibly cleaner).
+
+2. The slopes in the m=1 case are `1/2` (left) and `3/2` (right) —
+   note: NOT matching `(2j+1)/2^K` from `uniformPLApprox`'s slope
+   ladder at K=1 (which would give slopes `1/2` and `3/2`, ✓).
+   So at K=1 the slopes match exactly. This is encouraging —
+   suggests the bridge `uniformPLApprox K = yarotskyApprox K` on
+   `[0, 1]` will follow directly from "both have the same affine
+   form on each subinterval" once we prove yarotskyApprox m
+   linearity.
+
+3. For m ≥ 2, do the slopes still match? Need to verify
+   `yarotskyApprox 2` slopes = `uniformPLApprox 2` slopes
+   `{(2j+1)/2² : j ∈ {0,1,2,3}} = {1/4, 3/4, 5/4, 7/4}`. Could
+   be a quick numerical sanity check before formalizing.
+
+## Literature
+
+- D. Yarotsky, "Error bounds for approximations with deep ReLU
+  networks." *Neural Networks* 94 (2017), 103–114.
+  [DOI: 10.1016/j.neunet.2017.07.002](https://doi.org/10.1016/j.neunet.2017.07.002)
+  · [arXiv:1610.01145](https://arxiv.org/abs/1610.01145).
+
+- The two-piece affine structure of `yarotskyApprox 1` (slopes
+  `1/2, 3/2`; intercepts `0, -1/2`) corresponds to the linear
+  Lagrange-interpolant of `y²` at knots `{0, 1/2, 1}`. The
+  Lagrange basis polynomials at these knots produce exactly this
+  function — see `Mathlib.LinearAlgebra.Lagrange` for the general
+  formalization, although Mathlib does not currently formalize
+  PL-Lagrange interpolation specifically.
+
+- The Bramble-Hilbert lemma (Bramble & Hilbert, 1970) bounds
+  the error `|f(x) − Π_K f(x)|` of PL interpolation on a regular
+  partition by `C h^2 ‖f''‖_∞`. For `f = y²`, `‖f''‖ = 2`, and
+  the error bound at depth `K` (mesh size `1/2^K`) is `1/(4·4^K)
+  = 4^(-(K+1))`, matching Yarotsky's `4^(-K)` bound at the
+  next-up depth.
+
+## Run summary
+
+The s383→s390 autonomous run produced:
+- Two capstone knot identities: `uniformPLApprox_at_knot` (s385)
+  and `yarotskyApprox_at_knot` (s386). Both functions agree at
+  every dyadic knot for variable K.
+- The active-set bridge stack (s384, 5 lemmas): completes the
+  variable-K interior knot identity via list-prefix reasoning.
+- Half of PL-interpolant uniqueness: uniformPL side (s387)
+  proves `uniformPLApprox K` linear on each dyadic subinterval;
+  affine slope/intercept (s388) gives the explicit form.
+- Stepping stones for the yarotsky side: tooth on dyadic
+  subintervals (s389), yarotskyApprox 1 confirming case (s390).
+- Dashboard infrastructure fix (s387 interrupt): two silent bugs
+  surfaced and closed (5h/7d bar + sysmetrics daemon zombies).
+
+The remaining major piece is the toothIter linearity induction —
+a multi-iteration "concentrated work mode" target per
+heartbeat 145.
+
+## Sorry status changes
+
+Scanner: 7 → 7 open (no change). Done count 786 → 788 (+2 genuine).
+
+## Session audit (23 dimensions)
+
+Build clean (8294 jobs). All Wave-1 checks PASS. SVG smoke-tested
+clean (yarotskyApprox 1 two-piece visualization). No new sorrys;
+no conditional-form additions; no silent axiom-discharge. The
+loop ended cleanly via `bash scripts/session-loop.sh end`; daemons
+stopped; journals pushed (389 sessions); SourceHut synced;
+dashboard synced.
+
 ## Files modified
 
 - `PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean`

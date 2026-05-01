@@ -712,6 +712,26 @@ fi
 JOURNAL_QUALITY_OUT=$(cat "$TMPDIR_END/journal-quality" 2>/dev/null || echo "")
 if [ -n "$JOURNAL_QUALITY_OUT" ]; then
     echo "  $JOURNAL_QUALITY_OUT"
+    # Surface FAIR / POOR scores as loud warnings — the journal is below
+    # standard and should be enriched before next cycle. Threshold 60: GOOD
+    # is ≥ 60 per scripts/journal-quality.py.
+    JQ_SCORE=$(echo "$JOURNAL_QUALITY_OUT" | grep -oE '[0-9]+/100' | head -1 \
+               | grep -oE '^[0-9]+' || echo 100)
+    if [ "$JQ_SCORE" -lt 60 ] 2>/dev/null; then
+        LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1)
+        echo "  ╭─────────────────────────────────────────────────────────────╮"
+        echo "  │  ⚠ JOURNAL BELOW STANDARD ($JQ_SCORE/100)"
+        echo "  │  Missing standard sections — likely Literature, Difficulty"
+        echo "  │  calibration, Open questions, or Session audit."
+        echo "  │  Run: python3 scripts/journal-quality.py $LATEST_J"
+        echo "  │  Reference exemplar: JOURNAL/session-380.md (70/100, GOOD)"
+        echo "  │  Enrich before the next loop cycle reaches the dashboard."
+        echo "  ╰─────────────────────────────────────────────────────────────╯"
+        # Emit to live feed so the warning stays visible even after end output rolls
+        ./scripts/emit.sh stuck journal_quality \
+            "JOURNAL BELOW STANDARD ($JQ_SCORE/100). Missing standard sections in $LATEST_J. Threshold 60 = GOOD; FAIR/POOR is enrichment debt." \
+            2>/dev/null || true
+    fi
 fi
 COMPLIANCE_OUT=$(cat "$TMPDIR_END/compliance" 2>/dev/null || echo "")
 if [ -n "$COMPLIANCE_OUT" ]; then
