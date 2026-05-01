@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#1a2240"/>
+    </linearGradient>
+    <linearGradient id="seg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7be0ff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="knotR" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8c8"/>
+      <stop offset="50%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg4)"/>
+
+  <!-- Title -->
+  <text x="20" y="28" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="#e2e8f0" font-weight="600">
+    session 387 · uniformPL is linear on each dyadic subinterval
+  </text>
+  <text x="880" y="28" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#94a3b8">
+    iter 4 · 3 proved · sorry-free
+  </text>
+
+  <!-- Visualization: piecewise-linear function on [0,1] with K=3 knots, each segment colored as one affine piece -->
+  <!-- coordinate system: x from 50 to 750 (width 700), y from 230 to 70 (height 160). knots at j/8 for j=0..8 -->
+  <line x1="50" y1="230" x2="750" y2="230" stroke="#475569" stroke-width="1"/>
+  <line x1="50" y1="230" x2="50" y2="70" stroke="#475569" stroke-width="1"/>
+
+  <!-- 8 colored segments to make linearity visible — y² values: 0, 1/64, 4/64, 9/64, 16/64, 25/64, 36/64, 49/64, 64/64 -->
+  <!-- Map y² to pixel y: y_px = 230 - 160 * (y²) -->
+  <!-- Knots: x_px = 50 + 700 * (j/8); y_px = 230 - 160 * (j/8)² -->
+  <line x1="50" y1="230" x2="137.5" y2="227.5" stroke="#22c55e" stroke-width="3"/>
+  <line x1="137.5" y1="227.5" x2="225" y2="220" stroke="#7be0ff" stroke-width="3"/>
+  <line x1="225" y1="220" x2="312.5" y2="207.5" stroke="#a78bfa" stroke-width="3"/>
+  <line x1="312.5" y1="207.5" x2="400" y2="190" stroke="#fbbf24" stroke-width="3"/>
+  <line x1="400" y1="190" x2="487.5" y2="167.5" stroke="#22c55e" stroke-width="3"/>
+  <line x1="487.5" y1="167.5" x2="575" y2="140" stroke="#7be0ff" stroke-width="3"/>
+  <line x1="575" y1="140" x2="662.5" y2="107.5" stroke="#a78bfa" stroke-width="3"/>
+  <line x1="662.5" y1="107.5" x2="750" y2="70" stroke="#fbbf24" stroke-width="3"/>
+
+  <!-- Smooth y² overlay (light, dashed) -->
+  <path d="M 50 230 Q 137.5 227.5 225 219 Q 312.5 204 400 188 Q 487.5 165 575 137 Q 662.5 105 750 70"
+        stroke="#94a3b8" stroke-width="1" fill="none" stroke-dasharray="2 3" opacity="0.5"/>
+
+  <!-- Knots glowing -->
+  <g>
+    <circle cx="50" cy="230" r="6" fill="url(#knotR)"/><circle cx="50" cy="230" r="2.5" fill="#fef3c7"/>
+    <circle cx="137.5" cy="227.5" r="6" fill="url(#knotR)"/><circle cx="137.5" cy="227.5" r="2.5" fill="#fef3c7"/>
+    <circle cx="225" cy="220" r="6" fill="url(#knotR)"/><circle cx="225" cy="220" r="2.5" fill="#fef3c7"/>
+    <circle cx="312.5" cy="207.5" r="6" fill="url(#knotR)"/><circle cx="312.5" cy="207.5" r="2.5" fill="#fef3c7"/>
+    <circle cx="400" cy="190" r="6" fill="url(#knotR)"/><circle cx="400" cy="190" r="2.5" fill="#fef3c7"/>
+    <circle cx="487.5" cy="167.5" r="6" fill="url(#knotR)"/><circle cx="487.5" cy="167.5" r="2.5" fill="#fef3c7"/>
+    <circle cx="575" cy="140" r="6" fill="url(#knotR)"/><circle cx="575" cy="140" r="2.5" fill="#fef3c7"/>
+    <circle cx="662.5" cy="107.5" r="6" fill="url(#knotR)"/><circle cx="662.5" cy="107.5" r="2.5" fill="#fef3c7"/>
+    <circle cx="750" cy="70" r="7" fill="url(#knotR)"/><circle cx="750" cy="70" r="3" fill="#fef3c7"/>
+  </g>
+
+  <!-- Subinterval labels: highlight one segment with affine formula -->
+  <rect x="312.5" y="200" width="87.5" height="16" fill="#fbbf24" opacity="0.18" rx="2"/>
+  <text x="356" y="263" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#fbbf24">
+    [3/8, 4/8]
+  </text>
+  <text x="356" y="245" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#fbbf24">
+    affine here
+  </text>
+
+  <!-- Axis labels -->
+  <text x="50" y="248" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">0</text>
+  <text x="750" y="248" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">1</text>
+  <text x="44" y="74" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">1</text>
+  <text x="44" y="222" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">0</text>
+
+  <!-- Right panel: the lemma -->
+  <text x="780" y="80" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#7be0ff" font-weight="600">
+    on [j/2^K, (j+1)/2^K]:
+  </text>
+  <text x="780" y="100" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#cbd5e1">
+    uniformPLApprox K y =
+  </text>
+  <text x="780" y="115" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#cbd5e1">
+    (1/2^K)·y +
+  </text>
+  <text x="780" y="130" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#cbd5e1">
+    Σ_{p∈take j}
+  </text>
+  <text x="780" y="145" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#cbd5e1">
+    p.1·(y − p.2)
+  </text>
+  <text x="780" y="170" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#fbbf24" font-weight="600">
+    affine in y
+  </text>
+
+  <!-- Bottom captions -->
+  <text x="50" y="278" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#22c55e">
+    + uniformPLApprox_eq_yarotskyApprox_at_knot · partial bridge at the 9 knots
+  </text>
+  <text x="50" y="290" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#64748b">
+    + drop_thresholds_ge (≥ (j+1)/2^K, tight at the boundary)  ·  next: yarotsky-side linearity
+  </text>
+</svg>
