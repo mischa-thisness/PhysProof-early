@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-01T02:39:52.763589+00:00",
+  "generated": "2026-05-01T03:09:44.715096+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -180,7 +180,7 @@
     {
       "name": "polyEvalBound_pointwise",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4614,
+      "line": 4742,
       "unused": [
         "hM"
       ],
@@ -383,7 +383,7 @@
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5358,
+      "line": 5486,
       "unused": [
         "hn",
         "h\u03b5"
@@ -673,7 +673,7 @@
     {
       "name": "exists_yarotsky_precision",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4563,
+      "line": 4691,
       "unused": [
         "hC"
       ],
@@ -849,7 +849,7 @@
     {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5078,
+      "line": 5206,
       "unused": [
         "hn"
       ],
@@ -937,7 +937,7 @@
     {
       "name": "relu_multiplication_of_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4428,
+      "line": 4556,
       "unused": [
         "hM"
       ],
@@ -959,7 +959,7 @@
     {
       "name": "relu_squaring_of_yarotsky_k1",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3856,
+      "line": 3984,
       "unused": [
         "hM"
       ],
@@ -1078,6 +1078,17 @@
       "proof_preview": "by   unfold tooth   have h1 : relu x = x := relu_eq_of_pos hx0   have h2 : relu (x - 1/2) = 0 := relu_eq_zero_of_neg (by linarith)   have h3 : relu (x - 1) = 0 "
     },
     {
+      "name": "uniformPLApprox_eq_active_sum_on_subinterval",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 3128,
+      "unused": [
+        "hj"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "proof_preview": "by      show Yarotsky.plReluSum (1 / (2 : \u211d) ^ K) (yarotskyTerms K) y       = (1 / (2 : \u211d) ^ K) * y +         (((yarotskyTerms K).take j).map           (fun p :"
+    },
+    {
       "name": "uniformPLApprox_one_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 2384,
@@ -1124,7 +1135,7 @@
     {
       "name": "yarotskyMLP_apply_eq_finSum",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3653,
+      "line": 3781,
       "unused": [
         "fun"
       ],
@@ -1134,10 +1145,10 @@
     }
   ],
   "stats": {
-    "total_findings": 100,
+    "total_findings": 101,
     "findings_with_3plus": 7,
     "high_confidence": 21,
-    "low_confidence": 79,
+    "low_confidence": 80,
     "high_confidence_3plus": 3
   }
 }

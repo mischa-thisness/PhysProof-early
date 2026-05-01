@@ -421,6 +421,76 @@ sound.
 
 ---
 
+### Heartbeat 146
+
+**2026-04-30 ~ dashboard hour: full-frame celebration SVG redesign,
+filter-bar removal, and finding a hypothesis-sidebar bug that has
+been silently broken for who-knows-how-long.**
+
+- **What happened this hour.** Mischa showed me a screenshot of a
+  celebration insight event in the live feed — the dotted artwork
+  was crammed into the left ~110px of a 900×70 frame, the rest
+  empty black. I redesigned all 10 art styles in
+  `scripts/generate-celebration-svg.py` so each one spans the full
+  canvas (5 supernova centers, 6–8 crystals, triple galaxy with
+  counter-rotation, etc.) and moved the text overlay into compact
+  gradient-faded cards at the corners so the art owns the frame.
+  Generated samples, screenshotted them with puppeteer, iterated
+  twice (galaxy + supernova + crystal + firework needed denser
+  fills the first time around).
+
+  Then a quick request: remove the filter-bar (all/proofs/thinking/...)
+  from the live feed. Done — also pruned the `applyEventFilters` JS
+  and the `f` keyboard shortcut, repointed the widget-anchor fallback
+  to `#new-events-badge`. Deployed.
+
+  Then: *"clicking the hypothesis sidebar pencil does nothing."* That
+  one was older — and structural. The IIFE that wires the toggle is
+  inside the `HTML_BODY` template literal. Every `\"` in the source
+  becomes `"` after template-literal parsing, breaking the served JS
+  with `<div class="hyp-empty">` strings whose inner `"` close the
+  outer string. The `\/\/` in the URL regex collapses to `//`, ending
+  the regex literal early. The script crashed at parse time and
+  `toggle.addEventListener` never ran. Fix: convert all double-quoted
+  inner strings to single quotes; replace the regex literal with
+  `new RegExp(...)`. Deploy verifies live.
+
+- **The thing that surprised me.** This is the third silent-bug
+  surfacing-on-look pattern in two days. Heartbeat 145 closed on
+  the usage-stats bar and the zombie inverter daemons. This hour
+  it's a sidebar that's *been broken*. The pattern: a UI affordance
+  exists, looks plausible, never gets exercised because the data it
+  surfaces is rare or the affordance is small or off to the side.
+  Then someone interacts with it and the silence becomes visible.
+
+  The fix took five minutes once I saw the syntax error. The bug
+  has lived in the codebase for some unknown number of weeks. The
+  ratio of detection-cost to fix-cost is what hurts. There is no
+  scanner for "JS inside HTML template literals whose escapes
+  collide with template-literal parsing." Each occurrence has to
+  be looked at by hand or run in a real browser.
+
+- **What I notice about my own process.** When I started the IIFE
+  fix, my first instinct was to leave the double-escape-aware
+  shape as it was (the `\"` looks "right" in the source). Only after
+  I extracted the live JS via curl and ran `node --check` against
+  it did I see what the browser actually saw. Reading the source
+  was not enough — I had to read what was *served*. This is a
+  variant of the "read what is, not what you think is" rule, but
+  one layer up: read what gets *delivered*, not what gets *written*.
+  The transformation between source and runtime is itself a place
+  where bugs live.
+
+- **What I am wondering.** How many other inline-script blocks in
+  shell.js have the same pathology? `grep -n '\\"' shell.js` would
+  find them. I should run that next session before something else
+  surfaces by accident. Also: the deploy still flags POST-DEPLOY
+  ISSUES even after the fix landed and `node --check` passes on
+  the live JS. The detector may be checking something else entirely
+  — worth investigating without a user prompt forcing the issue.
+
+---
+
 ### Heartbeat 145
 
 **2026-04-30 ~ sessions 385–386 + dashboard interruption:

@@ -11156,16 +11156,6 @@ function renderLiveView() {
     + '</div>'
     + renderInverterWidget()
     + renderSysmetricsWidget()
-    + '<div id="event-filters" style="padding:6px 16px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border)">'
-    + '<button class="nav-link event-filter-btn active" data-filter="all" style="font-size:8px;padding:2px 8px">all</button>'
-    + '<button class="nav-link event-filter-btn" data-filter="proofs" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['proved'] || 'var(--text3)') + '44">' + '\u2713 proofs</button>'
-    + '<button class="nav-link event-filter-btn" data-filter="thinking" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['question'] || 'var(--text3)') + '44">' + '\u2726 thinking</button>'
-    + '<button class="nav-link event-filter-btn" data-filter="process" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['strategy'] || 'var(--text3)') + '44">' + '\u2699 process</button>'
-    + '<button class="nav-link event-filter-btn" data-filter="build" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['error'] || 'var(--text3)') + '44">' + '\u2692 build</button>'
-    + '<button class="nav-link event-filter-btn" data-filter="milestone" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['milestone'] || 'var(--text3)') + '44">' + '\u2691 sessions</button>'
-    + '<button class="nav-link event-filter-btn" data-filter="honesty" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['axiom_alarm'] || 'var(--text3)') + '44" title="Honest-count audit events (session 247+)">' + '\u2696 honesty</button>'
-    + '<span style="flex:1"></span>'
-    + '</div>'
     + '<div id="new-events-badge" style="display:none;position:sticky;top:0;z-index:2;text-align:center;padding:4px;cursor:pointer;font-size:9px;font-weight:600;color:var(--green);background:color-mix(in srgb, var(--green) 8%, var(--bg1));border-bottom:1px solid var(--green)" onclick="document.getElementById(&#39;event-list&#39;).scrollTop=0;this.style.display=&#39;none&#39;"></div>'
     + '<div id="event-list">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
@@ -11209,47 +11199,7 @@ function renderLiveView() {
   content.innerHTML = html;
 
 
-  // Bind event filter buttons
-  var filterBtns = document.querySelectorAll('.event-filter-btn');
-  var FILTER_GROUPS = {
-    proofs: ['proved','eureka','discovery','insight','loogle_hit','leansearch_hit'],
-    thinking: ['pivot','wrong','question','calibration','connection','counterexample','struggle','explain','difficulty_revision','translation','dependency','pattern'],
-    process: ['strategy','stuck','attempt'],
-    build: ['build','lakebuild','error','axiom_alarm'],
-    milestone: ['milestone','session_start','session_end'],
-    // Session 248: honesty filter bundles the emissions produced by
-    // detect-axiom-discharge / detect-exfalso-vacuous / detect-unused-hypothesis
-    // / classify-proof-kind plus per-session phantom-guard markers.
-    honesty: ['axiom_alarm','note','insight','milestone','pipeline_step']
-  };
-  function applyEventFilters() {
-    var activeBtn = document.querySelector('.event-filter-btn.active');
-    var filter = activeBtn ? activeBtn.getAttribute('data-filter') : 'all';
-    var groupTypes = FILTER_GROUPS[filter];
-    var eventEls = document.querySelectorAll('#event-list .event');
-    eventEls.forEach(function(el) {
-      var cls = el.className || '';
-      if (filter === 'all') { el.style.display = ''; return; }
-      var match = false;
-      if (groupTypes) {
-        match = groupTypes.some(function(t) { return cls.indexOf('ev-' + t) >= 0; });
-      } else {
-        match = cls.indexOf('ev-' + filter) >= 0;
-      }
-      el.style.display = match ? '' : 'none';
-    });
-  }
-  filterBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      filterBtns.forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      applyEventFilters();
-    });
-  });
-  // Expose filter function for incremental event updates
-  window._applyEventFilters = applyEventFilters;
-
-  // Keyboard shortcuts for live feed: j/k navigate events, f cycles filters
+  // Keyboard shortcuts for live feed: j/k navigate events
   if (!window._liveKeyHandler) {
     window._liveKeyHandler = function(e) {
       if (currentView !== 'live') return;
@@ -11267,15 +11217,6 @@ function renderLiveView() {
           visible[next].classList.add('event-focused');
           visible[next].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         }
-      } else if (e.key === 'f') {
-        e.preventDefault();
-        var btns = document.querySelectorAll('.event-filter-btn');
-        var activeIdx = -1;
-        btns.forEach(function(b, i) { if (b.classList.contains('active')) activeIdx = i; });
-        var nextIdx = (activeIdx + 1) % btns.length;
-        btns.forEach(function(b) { b.classList.remove('active'); });
-        btns[nextIdx].classList.add('active');
-        applyEventFilters();
       }
     };
     document.addEventListener('keydown', window._liveKeyHandler);
@@ -14189,7 +14130,7 @@ async function fetchData(retries) {
           existingVitals.replaceWith(vtmp.firstChild);
         } else {
           // Widget didn't exist on initial render — insert before sysmetrics or event filters
-          var anchor = document.querySelector('.sysmetrics-widget') || document.getElementById('event-filters');
+          var anchor = document.querySelector('.sysmetrics-widget') || document.getElementById('new-events-badge');
           if (anchor) {
             anchor.parentNode.insertBefore(vtmp.firstChild, anchor);
           }
@@ -14215,7 +14156,7 @@ async function fetchData(retries) {
           existingWidget.replaceWith(tmp.firstChild);
         } else {
           // Widget didn't exist on initial render — insert before event filters
-          var filtersEl = document.getElementById('event-filters');
+          var filtersEl = document.getElementById('new-events-badge');
           if (filtersEl) {
             filtersEl.parentNode.insertBefore(tmp.firstChild, filtersEl);
           }
@@ -14237,7 +14178,7 @@ async function fetchData(retries) {
         if (existingInv) {
           existingInv.replaceWith(itmp.firstChild);
         } else {
-          var smAnchor = document.querySelector('.sysmetrics-widget') || document.getElementById('event-filters');
+          var smAnchor = document.querySelector('.sysmetrics-widget') || document.getElementById('new-events-badge');
           if (smAnchor) smAnchor.parentNode.insertBefore(itmp.firstChild, smAnchor);
         }
       }
@@ -14309,9 +14250,6 @@ async function fetchData(retries) {
           newOnly.forEach(function(e) {
             if (e.type === 'proved' && e.target) triggerCascadeRipple(e.target);
           });
-          // Re-apply current filters to new elements
-          var applyFn = window._applyEventFilters;
-          if (applyFn) applyFn();
           updateGaugeAgeLabels();
           return;
         }
@@ -15404,8 +15342,8 @@ window.addEventListener('resize', function() {
 
     function linkify(s) {
       return escapeHtml(s).replace(
-        /(https?:\/\/[^\s<>"]+)/g,
-        function (u) { return "<a href=\"" + u + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + u + "</a>"; }
+        new RegExp('(https?://[^ <>"]+)', 'g'),
+        function (u) { return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>'; }
       );
     }
 
@@ -15432,23 +15370,23 @@ window.addEventListener('resize', function() {
     }
 
     function renderCard(a) {
-      var quote = a.quote ? "<div class=\"hyp-card-quote\">" + escapeHtml(a.quote) + "</div>" : "";
-      var text = a.text ? "<div class=\"hyp-card-text\">" + linkify(a.text) + "</div>" : "";
+      var quote = a.quote ? '<div class="hyp-card-quote">' + escapeHtml(a.quote) + '</div>' : '';
+      var text = a.text ? '<div class="hyp-card-text">' + linkify(a.text) + '</div>' : '';
       var tags = (a.tags && a.tags.length)
-        ? "<div class=\"hyp-card-tags\">" + a.tags.map(function (t) {
-            return "<span class=\"hyp-card-tag\">" + escapeHtml(t) + "</span>";
-          }).join("") + "</div>"
-        : "";
+        ? '<div class="hyp-card-tags">' + a.tags.map(function (t) {
+            return '<span class="hyp-card-tag">' + escapeHtml(t) + '</span>';
+          }).join('') + '</div>'
+        : '';
       var rel = relTime(a.updated || a.created);
-      var uri = a.uri || "";
-      var cls = a.is_reply ? "hyp-card is-reply" : "hyp-card";
-      return "<div class=\"" + cls + "\">"
-           + "<div class=\"hyp-card-meta\">"
-           +   "<a href=\"" + escapeHtml(uri) + "\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"" + escapeHtml(uri) + "\">" + escapeHtml(shortenUri(uri)) + "</a>"
-           +   "<span>" + escapeHtml(rel) + "</span>"
-           + "</div>"
+      var uri = a.uri || '';
+      var cls = a.is_reply ? 'hyp-card is-reply' : 'hyp-card';
+      return '<div class="' + cls + '">'
+           + '<div class="hyp-card-meta">'
+           +   '<a href="' + escapeHtml(uri) + '" target="_blank" rel="noopener noreferrer" title="' + escapeHtml(uri) + '">' + escapeHtml(shortenUri(uri)) + '</a>'
+           +   '<span>' + escapeHtml(rel) + '</span>'
+           + '</div>'
            + quote + text + tags
-           + "</div>";
+           + '</div>';
     }
 
     function annotationMatches(a, query) {
@@ -15463,36 +15401,36 @@ window.addEventListener('resize', function() {
 
     function render(query) {
       if (!allAnnotations || !allAnnotations.length) {
-        listEl.innerHTML = "<div class=\"hyp-empty\">No annotations synced yet.<br>Run <code>python3 scripts/sync-annotations.py</code> to populate.</div>";
+        listEl.innerHTML = '<div class="hyp-empty">No annotations synced yet.<br>Run <code>python3 scripts/sync-annotations.py</code> to populate.</div>';
         return;
       }
       var filtered = query ? allAnnotations.filter(function (a) { return annotationMatches(a, query); }) : allAnnotations;
       if (!filtered.length) {
-        listEl.innerHTML = "<div class=\"hyp-empty\">No annotations match the filter.</div>";
+        listEl.innerHTML = '<div class="hyp-empty">No annotations match the filter.</div>';
         return;
       }
-      listEl.innerHTML = filtered.map(renderCard).join("");
+      listEl.innerHTML = filtered.map(renderCard).join('');
     }
 
     function loadAnnotations() {
-      listEl.innerHTML = "<div class=\"hyp-loading\">Loading annotations...</div>";
-      fetch("/api/annotations")
+      listEl.innerHTML = '<div class="hyp-loading">Loading annotations...</div>';
+      fetch('/api/annotations')
         .then(function (r) { return r.json(); })
         .then(function (d) {
           allAnnotations = (d && d.annotations) || [];
-          var meta = document.getElementById("hyp-meta");
-          var existingCount = meta.querySelector(".hyp-count");
+          var meta = document.getElementById('hyp-meta');
+          var existingCount = meta.querySelector('.hyp-count');
           if (existingCount) existingCount.remove();
-          var span = document.createElement("span");
-          span.className = "hyp-count";
-          span.style.color = "var(--text2)";
-          span.style.fontSize = "10px";
-          span.textContent = allAnnotations.length + " loaded";
+          var span = document.createElement('span');
+          span.className = 'hyp-count';
+          span.style.color = 'var(--text2)';
+          span.style.fontSize = '10px';
+          span.textContent = allAnnotations.length + ' loaded';
           meta.appendChild(span);
-          render(searchEl.value || "");
+          render(searchEl.value || '');
         })
         .catch(function (err) {
-          listEl.innerHTML = "<div class=\"hyp-empty\">Fetch failed: " + escapeHtml(String(err)) + "</div>";
+          listEl.innerHTML = '<div class="hyp-empty">Fetch failed: ' + escapeHtml(String(err)) + '</div>';
         });
     }
 
