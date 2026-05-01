@@ -1,0 +1,37 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg383" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0a0e14"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg383)"/>
+
+  <!-- Title -->
+  <text x="20" y="28" font-family="ui-monospace, monospace" font-size="13" fill="#06d6a0" font-weight="bold">session 383 · take/drop on yarotskyTerms</text>
+  <text x="20" y="46" font-family="ui-monospace, monospace" font-size="10" fill="#8b949e">active-set bridge ingredients · seam encounter on take_thresholds_le · honest revert</text>
+
+  <!-- Visual: two lemmas as parallel structural facts -->
+
+  <text x="40" y="90" font-family="ui-monospace, monospace" font-size="11" fill="#c9d1d9" font-weight="bold">today's clean wins (s383):</text>
+
+  <rect x="40" y="100" width="380" height="60" fill="none" stroke="#06d6a0" stroke-width="1" rx="4"/>
+  <text x="55" y="120" font-family="ui-monospace, monospace" font-size="10" fill="#06d6a0" font-weight="bold">yarotskyTerms_take_eq K j</text>
+  <text x="55" y="138" font-family="ui-monospace, monospace" font-size="9" fill="#c9d1d9">  (yT K).take j = ((range _).take j).map f</text>
+  <text x="55" y="153" font-family="ui-monospace, monospace" font-size="8" fill="#666">  via List.map_take · ~3 LOC</text>
+
+  <rect x="440" y="100" width="380" height="60" fill="none" stroke="#06d6a0" stroke-width="1" rx="4"/>
+  <text x="455" y="120" font-family="ui-monospace, monospace" font-size="10" fill="#06d6a0" font-weight="bold">yarotskyTerms_drop_eq K j</text>
+  <text x="455" y="138" font-family="ui-monospace, monospace" font-size="9" fill="#c9d1d9">  (yT K).drop j = ((range _).drop j).map f</text>
+  <text x="455" y="153" font-family="ui-monospace, monospace" font-size="8" fill="#666">  via List.map_drop · ~3 LOC</text>
+
+  <!-- Honest revert -->
+  <text x="40" y="195" font-family="ui-monospace, monospace" font-size="11" fill="#8b949e" font-weight="bold">honest revert:</text>
+
+  <rect x="40" y="205" width="780" height="40" fill="none" stroke="#666" stroke-width="1" stroke-dasharray="4,3" rx="4"/>
+  <text x="55" y="223" font-family="ui-monospace, monospace" font-size="9" fill="#888">  yarotskyTerms_take_thresholds_le — attempted, hit (List.range m).take j = List.range (min j m) gap</text>
+  <text x="55" y="237" font-family="ui-monospace, monospace" font-size="9" fill="#666">  reverted (sorry violation). Heartbeat 143's seam: interior _at_knot K j needs concentrated work mode.</text>
+
+  <text x="40" y="278" font-family="ui-monospace, monospace" font-size="9" fill="#666" font-style="italic">iter 7 · cumulative s377-383: 15 sorry-free lemmas, ~225 LOC, 7 iters · seam reached</text>
+</svg>
