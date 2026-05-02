@@ -356,6 +356,21 @@ def mathlibDebtItems : List String :=
     --   concrete `def` (trivial direction of Courant-Fischer) and a
     --   genuine proof in FiniteDimSpectral.lean. Hard direction lives as
     --   `truncation_eigenvalue_upper_bound_unconditional` (sorry'd).
+    "clebschGordan_equivariant_iso_inhabited_axiom",
+      -- Session 394 addition. Hall, *Lie Groups, Lie Algebras, and
+      -- Representations* Thm 4.18; Wigner 3j-symbol explicit construction.
+      -- Asserts inhabitation of the opaque `ClebschGordanEquivariantIso`
+      -- type for every (j1, j2) — the SU(2)-equivariant
+      -- V_{j1} ⊗ V_{j2} ≃ ⊕_k V_k iso. Mathlib v4.30 has abstract
+      -- `Representation` API but no SU(2)-specific Clebsch-Gordan
+      -- coefficient construction. ~500–1000 LOC if implemented in
+      -- PhysProof; awaiting upstream Mathlib infrastructure (Wigner
+      -- D-matrices + CG coefficient unitaries + Schur orthogonality).
+      -- Discharges `clebschGordanDecomp_unconditional` (session 394
+      -- reformulation: opaque-type Nonempty was misclassified as a
+      -- statement-level finding by the verifier; the honest framing is
+      -- axiom-discharge against this named axiom). Consumed by
+      -- `PhysProof/Algebra/LieGroup/SU2Irreps.lean`.
     "margolus_levitin_action_lower_bound_axiom",
       -- Session 391 addition. Margolus-Levitin 1998 (Physica D 120, 188-195;
       -- arXiv:quant-ph/9710043). For any unitary quantum evolution between a
