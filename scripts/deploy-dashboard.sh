@@ -327,18 +327,24 @@ PROD_TITLE=$(echo "$PROD_HTML" | grep -o '<title>[^<]*</title>' || echo "no titl
 PROD_OK=true
 
 # Layer 1: HTML structure (non-blocking — edge propagation can cause transient misses)
+# Session 394 fix (heartbeat 146): Layer 1 warnings are informational only;
+# they do not propagate to PROD_OK so Layers 2 and 3 remain the authoritative
+# gates for POST-DEPLOY ISSUES. Pre-394 every transient edge-propagation miss
+# in Layer 1 flipped PROD_OK to false and triggered POST-DEPLOY ISSUES even
+# when Layers 2 and 3 (the substantive checks) passed cleanly.
+LAYER1_OK=true
 if [ "$PROD_LEN" -lt 1000 ]; then
     echo "  \u26A0 WARN: Production response is small ($PROD_LEN bytes) — edge may still be propagating"
-    PROD_OK=false
+    LAYER1_OK=false
 fi
 for marker in "app-shell" "id=\"header\"" "id=\"content\""; do
     if ! echo "$PROD_HTML" | grep -q "$marker"; then
         echo "  \u26A0 WARN: Production missing '$marker' — edge may still be propagating"
-        PROD_OK=false
+        LAYER1_OK=false
     fi
 done
 
-if [ "$PROD_OK" = true ]; then
+if [ "$LAYER1_OK" = true ]; then
     echo "  \u2705 Layer 1 (HTML structure): $PROD_LEN bytes, $PROD_TITLE"
 else
     echo "  \u26A0 Layer 1 warnings — likely edge propagation delay (retry: curl -sf https://${DOMAIN}/)"
