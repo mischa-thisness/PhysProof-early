@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Georgia, serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1626"/>
+      <stop offset="1" stop-color="#172238"/>
+    </linearGradient>
+    <linearGradient id="oldNew" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9bb0d0"/>
+      <stop offset="1" stop-color="#a4f0c8"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" font-size="17" fill="#e8f0ff" font-weight="bold">
+    session 395 · the narrative catches up
+  </text>
+  <text x="450" y="50" text-anchor="middle" font-size="11" fill="#9bb0d0" font-style="italic">
+    8 numeric drifts absorbed · doc-freshness watchdog satisfied · regime → LAND
+  </text>
+
+  <!-- Number ledger: counts shifted by s394 -->
+  <g transform="translate(80, 75)" font-family="ui-monospace, Consolas, monospace">
+    <text x="0" y="0" font-size="11" fill="#a4f0c8" font-weight="bold">numbers shifted by s394</text>
+
+    <g font-size="11" fill="#e8f0ff">
+      <text x="0"   y="20" font-size="10" fill="#9bb0d0">metric</text>
+      <text x="220" y="20" font-size="10" fill="#9bb0d0">before</text>
+      <text x="320" y="20" font-size="10" fill="#9bb0d0">after</text>
+      <text x="430" y="20" font-size="10" fill="#9bb0d0">delta</text>
+      <text x="500" y="20" font-size="10" fill="#9bb0d0">cause</text>
+
+      <line x1="0" y1="26" x2="740" y2="26" stroke="#3a4868"/>
+
+      <text x="0"   y="44">open sorrys</text>
+      <text x="220" y="44" fill="#ff8da3">6</text>
+      <text x="270" y="44" fill="#5dd5ff">→</text>
+      <text x="320" y="44" fill="#a4f0c8">4</text>
+      <text x="430" y="44" fill="#3a4868" font-size="10">−2</text>
+      <text x="500" y="44" font-size="9" fill="#9bb0d0" font-style="italic">Kraft + ClebschGordan</text>
+
+      <text x="0"   y="62">genuine proofs</text>
+      <text x="220" y="62" fill="#ff8da3">694</text>
+      <text x="270" y="62" fill="#5dd5ff">→</text>
+      <text x="320" y="62" fill="#a4f0c8">695</text>
+      <text x="430" y="62" fill="#3a4868" font-size="10">+1</text>
+      <text x="500" y="62" font-size="9" fill="#9bb0d0" font-style="italic">Kraft (sorry-free proof)</text>
+
+      <text x="0"   y="80">axiom-discharged</text>
+      <text x="220" y="80" fill="#ff8da3">66</text>
+      <text x="270" y="80" fill="#5dd5ff">→</text>
+      <text x="320" y="80" fill="#a4f0c8">67</text>
+      <text x="430" y="80" fill="#3a4868" font-size="10">+1</text>
+      <text x="500" y="80" font-size="9" fill="#9bb0d0" font-style="italic">ClebschGordan via named axiom</text>
+
+      <text x="0"   y="98">headline done</text>
+      <text x="220" y="98" fill="#ff8da3">781</text>
+      <text x="270" y="98" fill="#5dd5ff">→</text>
+      <text x="320" y="98" fill="#a4f0c8">783</text>
+      <text x="430" y="98" fill="#3a4868" font-size="10">+2</text>
+      <text x="500" y="98" font-size="9" fill="#9bb0d0" font-style="italic">sum of above</text>
+
+      <text x="0"   y="116">axioms total</text>
+      <text x="220" y="116" fill="#ff8da3">120</text>
+      <text x="270" y="116" fill="#5dd5ff">→</text>
+      <text x="320" y="116" fill="#a4f0c8">121</text>
+      <text x="430" y="116" fill="#3a4868" font-size="10">+1</text>
+      <text x="500" y="116" font-size="9" fill="#9bb0d0" font-style="italic">CG_iso_inhabited (mathlibDebt)</text>
+
+      <text x="0"   y="134">active pillar</text>
+      <text x="220" y="134" fill="#ff8da3">yang-mills</text>
+      <text x="290" y="134" fill="#5dd5ff">→</text>
+      <text x="310" y="134" fill="#ffd166">riemann</text>
+      <text x="500" y="134" font-size="9" fill="#9bb0d0" font-style="italic">all 5 pillars SHAPED</text>
+    </g>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(0, 250)">
+    <rect x="0" y="0" width="900" height="50" fill="#0a0e1a" opacity="0.75"/>
+    <text x="450" y="22" text-anchor="middle" font-size="11" fill="#fff5b1" font-style="italic">
+      regime: HOUSEKEEPING → LAND · doc-freshness watchdog: 8 drifts → 0 · 1 commit · loop honest-stops
+    </text>
+    <text x="450" y="40" text-anchor="middle" font-size="9" fill="#9bb0d0">
+      narrative caught up · the math has been clear since s394 · the docs match
+    </text>
+  </g>
+</svg>
