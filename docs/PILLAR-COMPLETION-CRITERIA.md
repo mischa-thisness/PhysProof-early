@@ -61,7 +61,7 @@ are status=done.
 
 ### Pillar 1 — Yang-Mills Mass Gap (the long pole)
 
-**Status**: 9 unconditional companion theorems status=done; FockSpace migration closed s328–329; Fermion ladder Rungs 1–2 done s331; 5 axioms retired across s328–333.
+**Status (session 394)**: SHAPED. 9 unconditional companion theorems status=done; FockSpace migration closed s328–329; Fermion ladder Rungs 1–2 done s331; 5 axioms retired across s328–333; Phase C closed s392 (`relu_squaring_of_yarotsky` retired). Active-pillar rotated to `riemann` for the next focus. `release-audit.py --pillar yang-mills` reports 0 blockers.
 
 **Scope paths**:
 - `PhysProof/Physics/QFT/`
@@ -110,7 +110,7 @@ are status=done.
 
 ### Pillar 4 — Riemann Hypothesis (largest unstarted; Mathlib-gated)
 
-**Status**: zero formalized RH stack. PNT shipped (dual formalizations). `berryKeatingConjecture_unconditional` is the single existing positioning sorry.
+**Status (session 394)**: SHAPED at the audit boundary (named-blocked structure). PNT shipped (dual formalizations). `berryKeatingConjecture_unconditional` is the single existing positioning sorry. Active-pillar rotated to `riemann` session 394 — Track A (Mathlib upstream campaign) IS the work the v4.0.0 release-audit upstream-campaign exit criterion names (≥3 PRs filed). Currently at 0 PRs filed.
 
 **Scope paths**:
 - `PhysProof/Targets/RiemannHypothesis.lean`
