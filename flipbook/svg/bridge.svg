@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1980 1100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bridge: top-down Yang-Mills and bottom-up Brainfuck converge at a luminous diamond labeled Information.">
+  <defs>
+    <linearGradient id="br-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#0a0d17"/>
+      <stop offset="50%" stop-color="#0e1224"/>
+      <stop offset="100%" stop-color="#1a1825"/>
+    </linearGradient>
+    <linearGradient id="br-river-top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"  stop-color="#f6c177" stop-opacity="0.05"/>
+      <stop offset="60%" stop-color="#f6c177" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#f6c177" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="br-river-bot" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%"  stop-color="#7fd7c4" stop-opacity="0.05"/>
+      <stop offset="60%" stop-color="#7fd7c4" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#7fd7c4" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="br-keystone" cx="50%" cy="50%" r="60%">
+      <stop offset="0%"  stop-color="#f3e9c8" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#c4a7e7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#c4a7e7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="br-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <style>
+      .ser  { font-family: 'Crimson Pro','EB Garamond',Georgia,serif; }
+      .mono { font-family: 'Iosevka','JetBrains Mono',monospace; }
+      .title { font-size: 64px; font-weight: 600; fill: #f3e9c8; letter-spacing: -0.02em; }
+      .caps  { font-size: 12px; letter-spacing: 0.32em; fill: #6e6a86; text-transform: uppercase; font-family: 'Iosevka',monospace; }
+      .stone-g{ fill: #1a1825; stroke: #f6c177; stroke-width: 0.8; }
+      .stone-t{ fill: #1a1825; stroke: #7fd7c4; stroke-width: 0.8; }
+      .stone-l{ font-size: 14px; fill: #f3e9c8; font-family: 'Iosevka',monospace; letter-spacing: 0.04em; }
+      .stone-s{ font-size: 11px; fill: #8d8aa6; font-family: 'Iosevka',monospace; letter-spacing: 0.06em; }
+      .stone-g-fill{ fill: #f6c177; }
+      .stone-t-fill{ fill: #7fd7c4; }
+      .keystone-l { font-family: 'Crimson Pro',serif; font-size: 22px; fill: #f3e9c8; letter-spacing: 0.04em; font-weight: 600; }
+      .keystone-s { font-family: 'Iosevka',monospace; font-size: 12px; fill: #c4a7e7; letter-spacing: 0.06em; }
+      @keyframes flow1 { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @keyframes flow2 { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
+      .flow1 { animation: flow1 4.6s ease-in-out infinite; }
+      .flow2 { animation: flow2 5.4s ease-in-out infinite -1.2s; }
+      @keyframes diamond { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+      .diamond { transform-origin: 990px 550px; animation: diamond 4.2s ease-in-out infinite; }
+    </style>
+
+    <symbol id="stone-rect" overflow="visible">
+      <rect x="-90" y="-46" width="180" height="92" rx="3"/>
+    </symbol>
+  </defs>
+
+  <rect width="1980" height="1100" fill="url(#br-bg)"/>
+
+  <!-- Title -->
+  <text class="ser title" x="990" y="120" text-anchor="middle">The Bridge</text>
+  <text class="caps" x="990" y="150" text-anchor="middle">V · top-down meets bottom-up</text>
+
+  <!-- ============================================================ -->
+  <!-- TOP-DOWN STREAM (Yang-Mills → INFO)                         -->
+  <!-- ============================================================ -->
+  <text class="caps" x="80" y="220" fill="#f6c177" letter-spacing="0.36em">A · TOP-DOWN  ↓</text>
+  <text class="mono" x="80" y="240" font-size="11" fill="#6e6a86">"start with the conjecture, find the missing scaffolding"</text>
+
+  <!-- River line -->
+  <line x1="40" y1="320" x2="950" y2="540" class="flow1" stroke="url(#br-river-top)" stroke-width="2"/>
+
+  <!-- Top-down stones -->
+  <g transform="translate(130,320)">
+    <use href="#stone-rect" class="stone-g"/>
+    <text class="stone-l" x="0" y="-12" text-anchor="middle">Yang-Mills</text>
+    <text class="stone-s stone-g-fill" x="0" y="6" text-anchor="middle">∃ Δ &gt; 0 . hasMassGap Δ</text>
+    <text class="stone-s" x="0" y="22" text-anchor="middle">— Clay 2000 —</text>
+    <text class="ser" x="0" y="-66" text-anchor="middle" font-size="14" fill="#f6c177" letter-spacing="0.18em">i</text>
+  </g>
+
+  <g transform="translate(430,358)">
+    <use href="#stone-rect" class="stone-g"/>
+    <text class="stone-l" x="0" y="-12" text-anchor="middle">Wightman axioms</text>
+    <text class="stone-s stone-g-fill" x="0" y="6" text-anchor="middle">tempered ops, Poincaré inv.</text>
+    <text class="stone-s" x="0" y="22" text-anchor="middle">— first in any prover —</text>
+    <text class="ser" x="0" y="-66" text-anchor="middle" font-size="14" fill="#f6c177" letter-spacing="0.18em">ii</text>
+  </g>
+
+  <g transform="translate(730,400)">
+    <use href="#stone-rect" class="stone-g"/>
+    <text class="stone-l" x="0" y="-12" text-anchor="middle">PVM / spectral</text>
+    <text class="stone-s stone-g-fill" x="0" y="6" text-anchor="middle">∫ E . dE(λ) — Stone, Hille-Yosida</text>
+    <text class="stone-s" x="0" y="22" text-anchor="middle">— PhysProof / Analysis —</text>
+    <text class="ser" x="0" y="-66" text-anchor="middle" font-size="14" fill="#f6c177" letter-spacing="0.18em">iii</text>
+  </g>
+
+  <!-- Arrow into keystone (top-down) -->
+  <path d="M 850,470 L 935,520" stroke="#f6c177" stroke-width="2" fill="none" marker-end="url(#tri-g)"/>
+  <defs>
+    <marker id="tri-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f6c177"/>
+    </marker>
+    <marker id="tri-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7fd7c4"/>
+    </marker>
+  </defs>
+
+  <!-- ============================================================ -->
+  <!-- BOTTOM-UP STREAM (Brainfuck → INFO)                          -->
+  <!-- ============================================================ -->
+  <text class="caps" x="1900" y="816" text-anchor="end" fill="#7fd7c4" letter-spacing="0.36em">↑  C · BOTTOM-UP</text>
+  <text class="mono" x="1900" y="836" text-anchor="end" font-size="11" fill="#6e6a86">"start with what halts, find the physics it implies"</text>
+
+  <!-- River line (mirror) -->
+  <line x1="1940" y1="780" x2="1030" y2="560" class="flow2" stroke="url(#br-river-bot)" stroke-width="2"/>
+
+  <!-- Bottom-up stones -->
+  <g transform="translate(1750,780)">
+    <use href="#stone-rect" class="stone-t"/>
+    <text class="stone-l" x="0" y="-12" text-anchor="middle">Brainfuck VM</text>
+    <text class="stone-s stone-t-fill" x="0" y="6" text-anchor="middle">8 ops · Turing-complete</text>
+    <text class="stone-s" x="0" y="22" text-anchor="middle">— Müller 1993 —</text>
+    <text class="ser" x="0" y="-66" text-anchor="middle" font-size="14" fill="#7fd7c4" letter-spacing="0.18em">vi</text>
+  </g>
+
+  <g transform="translate(1450,742)">
+    <use href="#stone-rect" class="stone-t"/>
+    <text class="stone-l" x="0" y="-12" text-anchor="middle">BF gap detector</text>
+    <text class="stone-s stone-t-fill" x="0" y="6" text-anchor="middle">95 BF instructions</text>
+    <text class="stone-s" x="0" y="22" text-anchor="middle">— ItFromBit / GapCorrect —</text>
+    <text class="ser" x="0" y="-66" text-anchor="middle" font-size="14" fill="#7fd7c4" letter-spacing="0.18em">v</text>
+  </g>
+
+  <g transform="translate(1150,700)">
+    <use href="#stone-rect" class="stone-t"/>
+    <text class="stone-l" x="0" y="-12" text-anchor="middle">Equivalence</text>
+    <text class="stone-s stone-t-fill" x="0" y="6" text-anchor="middle">spec gap ⟺ BF [1]</text>
+    <text class="stone-s" x="0" y="22" text-anchor="middle">— 0 sorry —</text>
+    <text class="ser" x="0" y="-66" text-anchor="middle" font-size="14" fill="#7fd7c4" letter-spacing="0.18em">iv</text>
+  </g>
+
+  <!-- Arrow into keystone (bottom-up) -->
+  <path d="M 1130,630 L 1045,580" stroke="#7fd7c4" stroke-width="2" fill="none" marker-end="url(#tri-t)"/>
+
+  <!-- ============================================================ -->
+  <!-- THE KEYSTONE                                                 -->
+  <!-- ============================================================ -->
+  <g class="diamond" transform="translate(990,550)">
+    <ellipse cx="0" cy="0" rx="240" ry="180" fill="url(#br-keystone)" filter="url(#br-glow)"/>
+    <!-- Diamond shape -->
+    <polygon points="0,-110 130,0 0,110 -130,0" fill="#0a0d17" stroke="#f3e9c8" stroke-width="1.5"/>
+    <polygon points="0,-110 130,0 0,110 -130,0" fill="none" stroke="#f6c177" stroke-width="0.6" opacity="0.6"/>
+    <polygon points="0,-78 92,0 0,78 -92,0" fill="none" stroke="#c4a7e7" stroke-width="0.5" opacity="0.5"/>
+    <text class="keystone-l" x="0" y="-10" text-anchor="middle">INFORMATION</text>
+    <text class="keystone-l" x="0" y="14" text-anchor="middle" font-size="16" fill="#c4a7e7">THEORY</text>
+    <text class="keystone-s" x="0" y="46" text-anchor="middle">spec(H) ↔ ⟦bf⟧</text>
+    <text class="keystone-s" x="0" y="62" text-anchor="middle" fill="#7fd7c4">— the keystone —</text>
+  </g>
+  <text class="ser" x="990" y="780" text-anchor="middle" font-size="14" fill="#8d8aa6" font-style="italic">where two directions meet — and the cliffs hold</text>
+
+  <!-- ============================================================ -->
+  <!-- THE CHASM (the cracks: where the bridge is incomplete)       -->
+  <!-- ============================================================ -->
+  <g transform="translate(60,970)">
+    <rect width="1860" height="80" fill="#1a1825" stroke="#eb6f92" stroke-width="0.7" rx="4" opacity="0.92"/>
+    <text class="caps" x="20" y="22" fill="#eb6f92">cracks in the cliffs · open sorrys after the bridge held</text>
+    <text class="mono" x="20" y="46" font-size="13" fill="#d4c8a0">FockSpace.BosonNParticleSpace.instCompleteSpace · blocked by Mathlib HilbertSymmetricPower</text>
+    <text class="mono" x="20" y="64" font-size="11" fill="#8d8aa6">FockSpace.FermionNParticleSpace.instCompleteSpace · same blocker · 2 open sorrys, 765 proved</text>
+  </g>
+</svg>

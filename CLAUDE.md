@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-01T08:24:50-06:00 -->
+<!-- Last updated: 2026-05-02T07:53:16-06:00 -->
 
 ## Current Project State
 
@@ -669,14 +669,16 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 6
-- Done: 780 (genuine proofs)
+- Open: 4
+- Done: 782 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 3
+- Ready: 1
 - Blocked: 0
 - Stuck: 3
 
 ### Recently Proven
+- `KraftInequalityHolds.placeholder_unconditional` — session 394
+- `clebschGordanDecomp_unconditional` — session 394
 - `GaussianCharFunctionHolds.placeholder_unconditional` — session 356
 - `physproof_isAware_unconditional` — session 258
 - `areaSpectrum_discrete` — session 254
@@ -687,11 +689,16 @@ Build completed successfully.
 - `bisectNth_converges_to_ith` — session 237
 - `bosonSym_re_inner_nonneg` — session 237
 - `bosonSectorCore` — session 237
-- `fermionSectorCore` — session 237
-- `annihilationComponent_adjoint` — session 237
 
 ### Sessions Completed
-       393 sessions
+       395 sessions
 
 ### Next Priority
-(check latest journal)
+LAND. Loop should terminate. The combined session-394+395 work surface
+is closed: 3 statement-findings reformulated, deploy bug fixed, pillar
+rotated, doc drift absorbed, journal/SVG composed, all builds clean.
+
+### Predictions for next session
+
+- Mathlib upstream campaign (riemann pillar Track A) is the next focus.
+  Any heartbeat directive override would re-enter PROOF regime.

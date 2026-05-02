@@ -1,12 +1,11 @@
 {
-  "generated": "2026-05-01T14:24:48.011256+00:00",
+  "generated": "2026-05-02T13:53:14.844715+00:00",
   "stats": {
     "companions_total": 36,
     "by_classification": {
-      "kind-divergent": 1,
-      "smuggle-only": 6,
-      "axiom-shim": 11,
-      "type-equivalent": 2,
+      "axiom-shim": 12,
+      "smuggle-only": 5,
+      "type-equivalent": 3,
       "specification": 11,
       "no-conditional": 5
     },
@@ -60,10 +59,10 @@
       "conditional": {
         "name": "KraftInequalityHolds.placeholder",
         "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-        "line": 249,
+        "line": 274,
         "kind": "?",
         "hypotheses": [
-          "h_uniquely_decodable",
+          "h_codeword_bridge",
           "length",
           "programs"
         ],
@@ -72,26 +71,26 @@
       "unconditional": {
         "name": "KraftInequalityHolds.placeholder_unconditional",
         "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-        "line": 223,
-        "status": "open",
+        "line": 229,
+        "status": "done",
         "tags": [],
         "hypotheses": [
+          "h_codeword_bridge",
           "length",
           "programs"
         ],
         "conclusion_preview": "KraftInequalityHolds programs length"
       },
       "depth_gap": {
-        "smuggled_hypotheses": [
-          "h_uniquely_decodable"
-        ],
+        "smuggled_hypotheses": [],
         "shared_hypotheses": [
+          "h_codeword_bridge",
           "length",
           "programs"
         ],
         "witness_axioms": [],
         "is_specified_conditional": false,
-        "classification": "smuggle-only"
+        "classification": "type-equivalent"
       },
       "discovery_source": "sorry-db-suffix"
     },
@@ -323,8 +322,8 @@
       "unconditional": {
         "name": "clebschGordanDecomp_unconditional",
         "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-        "line": 322,
-        "status": "open",
+        "line": 353,
+        "status": "done",
         "tags": [],
         "hypotheses": [
           "j1",
@@ -338,9 +337,11 @@
           "j1",
           "j2"
         ],
-        "witness_axioms": [],
+        "witness_axioms": [
+          "clebschGordan_equivariant_iso_inhabited_axiom"
+        ],
         "is_specified_conditional": false,
-        "classification": "kind-divergent"
+        "classification": "axiom-shim"
       },
       "discovery_source": "sorry-db-suffix"
     },
@@ -1326,16 +1327,21 @@
       "unconditional": {
         "name": "truncation_eigenvalue_upper_bound_unconditional",
         "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-        "line": 823,
+        "line": 828,
         "status": "open",
         "tags": [],
         "hypotheses": [
           "T",
+          "V",
+          "`T",
+          "cast",
           "k",
-          "lam",
-          "x"
+          "since",
+          "to",
+          "\u2102",
+          "\u2a05"
         ],
-        "conclusion_preview": "{ x : V.val // (x : H) \u2260 0 },\n          T.rayleighQuotient (x : H)"
+        "conclusion_preview": "the inf over (k+1)-dim subspaces V of the sup over\n    -- nonzero x in V of the Rayleigh quotient *is* an eigenvalue of "
       },
       "depth_gap": {
         "smuggled_hypotheses": [

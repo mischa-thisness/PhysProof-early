@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1980 1100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sorry Sky: starfield where each star is a theorem and the two crimson wounds are open sorrys.">
+  <defs>
+    <radialGradient id="ss-bg" cx="50%" cy="40%" r="80%">
+      <stop offset="0%"  stop-color="#0d1124"/>
+      <stop offset="50%" stop-color="#06080f"/>
+      <stop offset="100%" stop-color="#02030a"/>
+    </radialGradient>
+    <radialGradient id="ss-wound" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#eb6f92" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#eb6f92" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#eb6f92" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ss-aware-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#f3e9c8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#f3e9c8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="ss-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <style>
+      .ser  { font-family: 'Crimson Pro','EB Garamond',Georgia,serif; }
+      .mono { font-family: 'Iosevka','JetBrains Mono',monospace; }
+      .title { font-size: 64px; font-weight: 600; fill: #f3e9c8; letter-spacing: -0.02em; }
+      .caps  { font-size: 11px; letter-spacing: 0.32em; fill: #6e6a86; text-transform: uppercase; font-family: 'Iosevka',monospace; }
+      .const-l { font-family: 'Crimson Pro',serif; font-size: 16px; fill: #b8b4d4; font-style: italic; letter-spacing: 0.04em; }
+      .const-s { font-family: 'Iosevka',monospace; font-size: 11px; fill: #6e6a86; letter-spacing: 0.06em; }
+      .ledger-n { font-family: 'Crimson Pro',serif; font-size: 38px; font-weight: 600; fill: #f3e9c8; }
+      .ledger-l { font-family: 'Iosevka',monospace; font-size: 11px; fill: #8d8aa6; letter-spacing: 0.18em; text-transform: uppercase; }
+      @keyframes ss-blink-1 { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+      @keyframes ss-blink-2 { 0%,100% { opacity: 0.55; } 50% { opacity: 0.95; } }
+      @keyframes ss-blink-3 { 0%,100% { opacity: 0.5; } 50% { opacity: 0.85; } }
+      @keyframes ss-wound { 0%,100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.12); opacity: 1; } }
+      .b1 { animation: ss-blink-1 3.2s ease-in-out infinite; }
+      .b2 { animation: ss-blink-2 4.6s ease-in-out infinite -1.5s; }
+      .b3 { animation: ss-blink-3 5.8s ease-in-out infinite -2.0s; }
+      .wound { transform-origin: center; animation: ss-wound 3.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="1980" height="1100" fill="url(#ss-bg)"/>
+
+  <!-- ============================================================ -->
+  <!-- BACKGROUND STARFIELD (faint, pseudorandom)                   -->
+  <!-- ============================================================ -->
+  <g fill="#e0def4">
+    <circle cx="60"   cy="80"   r="0.5" opacity="0.4"/>
+    <circle cx="180"  cy="40"   r="0.7" opacity="0.5"/>
+    <circle cx="320"  cy="120"  r="0.4" opacity="0.4"/>
+    <circle cx="500"  cy="60"   r="0.6" opacity="0.5"/>
+    <circle cx="680"  cy="100"  r="0.4" opacity="0.4"/>
+    <circle cx="840"  cy="40"   r="0.5" opacity="0.45"/>
+    <circle cx="1020" cy="80"   r="0.7" opacity="0.55"/>
+    <circle cx="1180" cy="50"   r="0.4" opacity="0.4"/>
+    <circle cx="1340" cy="120"  r="0.5" opacity="0.45"/>
+    <circle cx="1500" cy="40"   r="0.6" opacity="0.5"/>
+    <circle cx="1680" cy="100"  r="0.4" opacity="0.4"/>
+    <circle cx="1840" cy="60"   r="0.7" opacity="0.55"/>
+    <circle cx="100"  cy="950"  r="0.4" opacity="0.4"/>
+    <circle cx="280"  cy="1000" r="0.6" opacity="0.5"/>
+    <circle cx="460"  cy="970"  r="0.4" opacity="0.4"/>
+    <circle cx="640"  cy="1020" r="0.5" opacity="0.45"/>
+    <circle cx="820"  cy="980"  r="0.7" opacity="0.55"/>
+    <circle cx="1000" cy="1010" r="0.4" opacity="0.4"/>
+    <circle cx="1200" cy="970"  r="0.6" opacity="0.5"/>
+    <circle cx="1380" cy="1020" r="0.4" opacity="0.4"/>
+    <circle cx="1560" cy="990"  r="0.5" opacity="0.45"/>
+    <circle cx="1740" cy="1010" r="0.7" opacity="0.55"/>
+    <circle cx="1900" cy="960"  r="0.4" opacity="0.4"/>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- TITLE                                                        -->
+  <!-- ============================================================ -->
+  <text class="ser title" x="990" y="120" text-anchor="middle">The Sorry Sky</text>
+  <text class="caps" x="990" y="150" text-anchor="middle">VI · 765 stars proved · 2 wounds open</text>
+
+  <!-- ============================================================ -->
+  <!-- CONSTELLATION 1: Yang-Mills (top-left)                       -->
+  <!-- ============================================================ -->
+  <g fill="#f6c177">
+    <!-- bright/lead stars -->
+    <circle cx="160" cy="280" r="2.0" class="b1"/>
+    <circle cx="200" cy="240" r="1.6"/>
+    <circle cx="260" cy="290" r="1.8" class="b2"/>
+    <circle cx="320" cy="220" r="1.5"/>
+    <circle cx="380" cy="260" r="2.2" class="b1"/>
+    <circle cx="430" cy="320" r="1.4"/>
+    <circle cx="220" cy="350" r="1.6" class="b3"/>
+    <circle cx="290" cy="370" r="1.4"/>
+    <circle cx="350" cy="340" r="1.7" class="b2"/>
+    <!-- field of smaller stars -->
+    <circle cx="150" cy="320" r="0.9"/><circle cx="180" cy="350" r="0.8"/>
+    <circle cx="240" cy="220" r="1.1"/><circle cx="270" cy="260" r="0.7"/>
+    <circle cx="300" cy="240" r="0.9"/><circle cx="330" cy="280" r="1.0"/>
+    <circle cx="360" cy="300" r="0.8"/><circle cx="400" cy="290" r="1.1"/>
+    <circle cx="170" cy="240" r="0.7"/><circle cx="190" cy="290" r="0.9"/>
+    <circle cx="250" cy="320" r="0.8"/><circle cx="280" cy="340" r="0.7"/>
+    <circle cx="340" cy="380" r="1.0"/><circle cx="380" cy="350" r="0.8"/>
+    <circle cx="410" cy="280" r="0.9"/><circle cx="200" cy="380" r="0.8"/>
+    <circle cx="220" cy="280" r="0.7"/><circle cx="260" cy="200" r="0.7"/>
+    <circle cx="310" cy="200" r="0.9"/><circle cx="370" cy="220" r="0.8"/>
+    <circle cx="420" cy="250" r="0.8"/><circle cx="150" cy="200" r="0.7"/>
+    <circle cx="190" cy="320" r="0.8"/><circle cx="240" cy="380" r="0.7"/>
+    <circle cx="290" cy="220" r="0.7"/><circle cx="330" cy="240" r="0.8"/>
+    <circle cx="370" cy="280" r="0.7"/><circle cx="400" cy="320" r="0.9"/>
+    <circle cx="430" cy="370" r="0.8"/>
+  </g>
+  <!-- constellation lines -->
+  <g stroke="#f6c177" stroke-width="0.4" opacity="0.35" fill="none">
+    <line x1="160" y1="280" x2="200" y2="240"/>
+    <line x1="200" y1="240" x2="260" y2="290"/>
+    <line x1="260" y1="290" x2="320" y2="220"/>
+    <line x1="320" y1="220" x2="380" y2="260"/>
+    <line x1="380" y1="260" x2="430" y2="320"/>
+    <line x1="380" y1="260" x2="350" y2="340"/>
+    <line x1="350" y1="340" x2="290" y2="370"/>
+    <line x1="290" y1="370" x2="220" y2="350"/>
+  </g>
+  <text class="const-l" x="290" y="160" text-anchor="middle">Yang-Mills</text>
+  <text class="const-s" x="290" y="178" text-anchor="middle">spectral · Wightman · gauge</text>
+
+  <!-- ============================================================ -->
+  <!-- CONSTELLATION 2: PVM/Spectral (top-center)                   -->
+  <!-- ============================================================ -->
+  <g fill="#f6c177">
+    <circle cx="630" cy="240" r="2.0" class="b2"/>
+    <circle cx="680" cy="280" r="1.4"/>
+    <circle cx="720" cy="240" r="1.7" class="b1"/>
+    <circle cx="780" cy="270" r="1.5"/>
+    <circle cx="830" cy="300" r="1.8" class="b3"/>
+    <circle cx="880" cy="260" r="1.4"/>
+    <circle cx="920" cy="310" r="1.6" class="b2"/>
+    <circle cx="700" cy="340" r="1.3"/>
+    <circle cx="760" cy="380" r="1.5"/>
+    <circle cx="820" cy="350" r="1.4"/>
+    <circle cx="650" cy="320" r="0.9"/><circle cx="690" cy="220" r="0.8"/>
+    <circle cx="740" cy="200" r="0.7"/><circle cx="800" cy="220" r="0.9"/>
+    <circle cx="860" cy="280" r="0.8"/><circle cx="900" cy="340" r="1.0"/>
+    <circle cx="940" cy="280" r="0.8"/><circle cx="630" cy="350" r="0.7"/>
+    <circle cx="680" cy="380" r="0.9"/><circle cx="720" cy="320" r="0.8"/>
+    <circle cx="780" cy="340" r="1.0"/><circle cx="840" cy="380" r="0.7"/>
+    <circle cx="870" cy="220" r="0.8"/><circle cx="710" cy="280" r="0.6"/>
+    <circle cx="780" cy="300" r="0.7"/><circle cx="900" cy="240" r="0.7"/>
+  </g>
+  <g stroke="#f6c177" stroke-width="0.4" opacity="0.35" fill="none">
+    <line x1="630" y1="240" x2="720" y2="240"/>
+    <line x1="720" y1="240" x2="780" y2="270"/>
+    <line x1="780" y1="270" x2="830" y2="300"/>
+    <line x1="830" y1="300" x2="880" y2="260"/>
+    <line x1="880" y1="260" x2="920" y2="310"/>
+  </g>
+  <text class="const-l" x="780" y="160" text-anchor="middle">Analysis</text>
+  <text class="const-s" x="780" y="178" text-anchor="middle">PVM · Stone · Hille-Yosida</text>
+
+  <!-- ============================================================ -->
+  <!-- CONSTELLATION 3: It from Bit (left-center)                   -->
+  <!-- ============================================================ -->
+  <g fill="#f6c177">
+    <circle cx="170" cy="540" r="2.1" class="b1"/>
+    <circle cx="220" cy="580" r="1.5"/>
+    <circle cx="280" cy="520" r="1.7" class="b3"/>
+    <circle cx="340" cy="600" r="1.4"/>
+    <circle cx="400" cy="560" r="1.8" class="b1"/>
+    <circle cx="180" cy="620" r="1.4"/>
+    <circle cx="240" cy="660" r="1.5" class="b2"/>
+    <circle cx="320" cy="680" r="1.3"/>
+    <circle cx="380" cy="660" r="1.6" class="b1"/>
+    <circle cx="430" cy="620" r="1.3"/>
+    <circle cx="160" cy="500" r="0.9"/><circle cx="200" cy="500" r="0.7"/>
+    <circle cx="240" cy="540" r="0.9"/><circle cx="280" cy="560" r="0.8"/>
+    <circle cx="320" cy="540" r="0.7"/><circle cx="360" cy="580" r="0.9"/>
+    <circle cx="430" cy="580" r="0.8"/><circle cx="170" cy="600" r="0.9"/>
+    <circle cx="200" cy="640" r="0.7"/><circle cx="280" cy="620" r="0.8"/>
+    <circle cx="350" cy="640" r="0.9"/><circle cx="410" cy="680" r="0.8"/>
+    <circle cx="160" cy="700" r="0.7"/><circle cx="220" cy="700" r="0.9"/>
+    <circle cx="270" cy="700" r="0.8"/><circle cx="380" cy="540" r="0.7"/>
+    <circle cx="420" cy="540" r="0.7"/><circle cx="200" cy="560" r="0.8"/>
+    <circle cx="260" cy="600" r="0.7"/><circle cx="290" cy="640" r="0.8"/>
+  </g>
+  <g stroke="#f6c177" stroke-width="0.4" opacity="0.35" fill="none">
+    <line x1="170" y1="540" x2="220" y2="580"/>
+    <line x1="220" y1="580" x2="280" y2="520"/>
+    <line x1="280" y1="520" x2="400" y2="560"/>
+    <line x1="400" y1="560" x2="380" y2="660"/>
+    <line x1="380" y1="660" x2="320" y2="680"/>
+    <line x1="320" y1="680" x2="240" y2="660"/>
+    <line x1="240" y1="660" x2="180" y2="620"/>
+    <line x1="180" y1="620" x2="170" y2="540"/>
+  </g>
+  <text class="const-l" x="290" y="478" text-anchor="middle">It from Bit</text>
+  <text class="const-s" x="290" y="496" text-anchor="middle">BF · GapCorrectness · 0 sorry</text>
+
+  <!-- ============================================================ -->
+  <!-- CONSTELLATION 4: AWARENESS (center, four-pointed)            -->
+  <!-- ============================================================ -->
+  <ellipse cx="990" cy="540" rx="170" ry="170" fill="url(#ss-aware-glow)"/>
+  <g fill="#f3e9c8">
+    <circle cx="940" cy="490" r="2.4" class="b1"/>
+    <circle cx="1040" cy="490" r="2.4" class="b2"/>
+    <circle cx="940" cy="590" r="2.4" class="b3"/>
+    <circle cx="1040" cy="590" r="2.4" class="b1"/>
+    <circle cx="990" cy="540" r="3.0"/>
+    <circle cx="990" cy="490" r="1.0"/>
+    <circle cx="990" cy="590" r="1.0"/>
+    <circle cx="940" cy="540" r="1.0"/>
+    <circle cx="1040" cy="540" r="1.0"/>
+    <circle cx="970" cy="510" r="0.7"/><circle cx="1010" cy="510" r="0.7"/>
+    <circle cx="970" cy="570" r="0.7"/><circle cx="1010" cy="570" r="0.7"/>
+  </g>
+  <g stroke="#f3e9c8" stroke-width="0.5" opacity="0.5" fill="none">
+    <line x1="940" y1="490" x2="990" y2="540"/>
+    <line x1="1040" y1="490" x2="990" y2="540"/>
+    <line x1="940" y1="590" x2="990" y2="540"/>
+    <line x1="1040" y1="590" x2="990" y2="540"/>
+    <line x1="940" y1="490" x2="1040" y2="490"/>
+    <line x1="1040" y1="490" x2="1040" y2="590"/>
+    <line x1="1040" y1="590" x2="940" y2="590"/>
+    <line x1="940" y1="590" x2="940" y2="490"/>
+  </g>
+  <text class="const-l" x="990" y="430" text-anchor="middle" fill="#f3e9c8">AWARENESS</text>
+  <text class="const-s" x="990" y="448" text-anchor="middle">A1 ∧ A2 ∧ A3 ∧ A4 — 0 sorry on Core</text>
+  <text class="const-s" x="990" y="660" text-anchor="middle">"the only constellation strictly weaker than consciousness"</text>
+
+  <!-- ============================================================ -->
+  <!-- CONSTELLATION 5: Validation/Empirical (top-right)            -->
+  <!-- ============================================================ -->
+  <g fill="#f6c177">
+    <circle cx="1500" cy="240" r="1.7" class="b1"/>
+    <circle cx="1560" cy="280" r="1.5"/>
+    <circle cx="1620" cy="240" r="1.6" class="b2"/>
+    <circle cx="1680" cy="290" r="1.4"/>
+    <circle cx="1740" cy="240" r="1.7" class="b1"/>
+    <circle cx="1800" cy="290" r="1.4"/>
+    <circle cx="1540" cy="340" r="1.5"/>
+    <circle cx="1620" cy="370" r="1.4" class="b3"/>
+    <circle cx="1700" cy="350" r="1.5"/>
+    <circle cx="1780" cy="370" r="1.4"/>
+    <circle cx="1480" cy="280" r="0.8"/><circle cx="1540" cy="240" r="0.9"/>
+    <circle cx="1580" cy="240" r="0.7"/><circle cx="1660" cy="270" r="0.7"/>
+    <circle cx="1700" cy="280" r="0.9"/><circle cx="1760" cy="280" r="0.8"/>
+    <circle cx="1820" cy="240" r="0.7"/><circle cx="1500" cy="320" r="0.7"/>
+    <circle cx="1580" cy="320" r="0.9"/><circle cx="1660" cy="320" r="0.8"/>
+    <circle cx="1740" cy="320" r="0.9"/><circle cx="1810" cy="340" r="0.8"/>
+    <circle cx="1500" cy="380" r="0.8"/><circle cx="1580" cy="380" r="0.7"/>
+    <circle cx="1660" cy="400" r="0.7"/><circle cx="1740" cy="380" r="0.8"/>
+  </g>
+  <g stroke="#f6c177" stroke-width="0.4" opacity="0.35" fill="none">
+    <line x1="1500" y1="240" x2="1620" y2="240"/>
+    <line x1="1620" y1="240" x2="1740" y2="240"/>
+    <line x1="1500" y1="240" x2="1540" y2="340"/>
+    <line x1="1740" y1="240" x2="1780" y2="370"/>
+    <line x1="1540" y1="340" x2="1620" y2="370"/>
+    <line x1="1620" y1="370" x2="1700" y2="350"/>
+    <line x1="1700" y1="350" x2="1780" y2="370"/>
+  </g>
+  <text class="const-l" x="1650" y="160" text-anchor="middle">Validation</text>
+  <text class="const-s" x="1650" y="178" text-anchor="middle">PDG · CODATA · Müller · Müller-Hofmann</text>
+
+  <!-- ============================================================ -->
+  <!-- CONSTELLATION 6: FockSpace (bottom-center) — has the wounds! -->
+  <!-- ============================================================ -->
+  <g fill="#f6c177">
+    <circle cx="540" cy="780" r="1.6"/>
+    <circle cx="600" cy="800" r="1.5" class="b1"/>
+    <circle cx="700" cy="780" r="1.6" class="b2"/>
+    <circle cx="780" cy="800" r="1.4"/>
+    <circle cx="860" cy="780" r="1.5" class="b3"/>
+    <circle cx="940" cy="800" r="1.4"/>
+    <circle cx="500" cy="900" r="1.4"/>
+    <circle cx="700" cy="900" r="1.5" class="b1"/>
+    <circle cx="900" cy="900" r="1.4"/>
+    <circle cx="540" cy="820" r="0.7"/><circle cx="580" cy="780" r="0.8"/>
+    <circle cx="640" cy="820" r="0.7"/><circle cx="680" cy="800" r="0.9"/>
+    <circle cx="720" cy="820" r="0.7"/><circle cx="760" cy="780" r="0.8"/>
+    <circle cx="800" cy="820" r="0.7"/><circle cx="840" cy="800" r="0.9"/>
+    <circle cx="880" cy="820" r="0.7"/><circle cx="920" cy="780" r="0.8"/>
+    <circle cx="540" cy="860" r="0.8"/><circle cx="600" cy="860" r="0.7"/>
+    <circle cx="660" cy="880" r="0.8"/><circle cx="720" cy="860" r="0.7"/>
+    <circle cx="780" cy="880" r="0.8"/><circle cx="840" cy="860" r="0.7"/>
+    <circle cx="900" cy="880" r="0.8"/>
+  </g>
+  <g stroke="#f6c177" stroke-width="0.4" opacity="0.35" fill="none">
+    <line x1="540" y1="780" x2="700" y2="780"/>
+    <line x1="700" y1="780" x2="860" y2="780"/>
+    <line x1="540" y1="780" x2="500" y2="900"/>
+    <line x1="860" y1="780" x2="900" y2="900"/>
+    <line x1="700" y1="780" x2="700" y2="900"/>
+  </g>
+  <text class="const-l" x="720" y="730" text-anchor="middle">FockSpace</text>
+  <text class="const-s" x="720" y="748" text-anchor="middle">bosonic · fermionic · 35 proved · 2 wounds</text>
+
+  <!-- THE TWO WOUNDS — open sorrys -->
+  <g class="wound" transform="translate(660,860)">
+    <circle r="48" fill="url(#ss-wound)"/>
+    <circle r="14" fill="#1a0d12" stroke="#eb6f92" stroke-width="1.4"/>
+    <text class="ser" x="0" y="6" text-anchor="middle" font-size="14" fill="#eb6f92" font-weight="600">B</text>
+  </g>
+  <text class="const-s" x="660" y="950" text-anchor="middle" fill="#eb6f92">BosonNParticleSpace</text>
+  <text class="const-s" x="660" y="966" text-anchor="middle">instCompleteSpace · sorry</text>
+
+  <g class="wound" transform="translate(900,860)">
+    <circle r="48" fill="url(#ss-wound)"/>
+    <circle r="14" fill="#1a0d12" stroke="#eb6f92" stroke-width="1.4"/>
+    <text class="ser" x="0" y="6" text-anchor="middle" font-size="14" fill="#eb6f92" font-weight="600">F</text>
+  </g>
+  <text class="const-s" x="900" y="950" text-anchor="middle" fill="#eb6f92">FermionNParticleSpace</text>
+  <text class="const-s" x="900" y="966" text-anchor="middle">instCompleteSpace · sorry</text>
+
+  <!-- ============================================================ -->
+  <!-- CONSTELLATION 7: Computable (bottom-right)                   -->
+  <!-- ============================================================ -->
+  <g fill="#f6c177">
+    <circle cx="1380" cy="780" r="1.6" class="b1"/>
+    <circle cx="1460" cy="800" r="1.4"/>
+    <circle cx="1540" cy="780" r="1.5" class="b2"/>
+    <circle cx="1620" cy="800" r="1.3"/>
+    <circle cx="1700" cy="780" r="1.6" class="b1"/>
+    <circle cx="1780" cy="800" r="1.4"/>
+    <circle cx="1380" cy="900" r="1.4"/>
+    <circle cx="1500" cy="900" r="1.5" class="b3"/>
+    <circle cx="1620" cy="900" r="1.4"/>
+    <circle cx="1740" cy="900" r="1.4"/>
+    <circle cx="1420" cy="780" r="0.8"/><circle cx="1500" cy="800" r="0.7"/>
+    <circle cx="1580" cy="780" r="0.8"/><circle cx="1660" cy="800" r="0.7"/>
+    <circle cx="1740" cy="780" r="0.8"/><circle cx="1820" cy="800" r="0.7"/>
+    <circle cx="1400" cy="840" r="0.8"/><circle cx="1480" cy="860" r="0.7"/>
+    <circle cx="1560" cy="840" r="0.8"/><circle cx="1640" cy="860" r="0.7"/>
+    <circle cx="1720" cy="840" r="0.8"/><circle cx="1800" cy="860" r="0.7"/>
+  </g>
+  <g stroke="#f6c177" stroke-width="0.4" opacity="0.35" fill="none">
+    <line x1="1380" y1="780" x2="1700" y2="780"/>
+    <line x1="1380" y1="780" x2="1380" y2="900"/>
+    <line x1="1700" y1="780" x2="1740" y2="900"/>
+    <line x1="1380" y1="900" x2="1740" y2="900"/>
+  </g>
+  <text class="const-l" x="1580" y="740" text-anchor="middle">Computable</text>
+  <text class="const-s" x="1580" y="758" text-anchor="middle">hydrogen · oscillator · particle-in-box</text>
+
+  <!-- ============================================================ -->
+  <!-- LEDGER — bottom rolling counts                                -->
+  <!-- ============================================================ -->
+  <g transform="translate(60,994)">
+    <rect width="1860" height="78" fill="#0a0d17" stroke="#3b3a55" stroke-width="0.6" rx="4"/>
+    <g transform="translate(40,16)">
+      <text class="ledger-n" y="32">680</text>
+      <text class="ledger-l" y="50" font-size="10">genuine</text>
+    </g>
+    <g transform="translate(220,16)">
+      <text class="ledger-n" y="32" fill="#c4a7e7">19</text>
+      <text class="ledger-l" y="50" font-size="10">specified</text>
+    </g>
+    <g transform="translate(380,16)">
+      <text class="ledger-n" y="32" fill="#ffb866">65</text>
+      <text class="ledger-l" y="50" font-size="10">axiom-discharged</text>
+    </g>
+    <g transform="translate(640,16)">
+      <text class="ledger-n" y="32" fill="#6e6a86">1</text>
+      <text class="ledger-l" y="50" font-size="10">vacuous</text>
+    </g>
+    <g transform="translate(780,16)">
+      <text class="ledger-n" y="32" fill="#eb6f92">2</text>
+      <text class="ledger-l" y="50" font-size="10">stuck (open)</text>
+    </g>
+    <line x1="980" y1="14" x2="980" y2="62" stroke="#3b3a55" stroke-width="0.4"/>
+    <g transform="translate(1020,16)">
+      <text class="ledger-n" y="32">765</text>
+      <text class="ledger-l" y="50" font-size="10">headline done</text>
+    </g>
+    <g transform="translate(1240,16)">
+      <text class="ledger-n" y="32" fill="#7fd7c4">99.7%</text>
+      <text class="ledger-l" y="50" font-size="10">complete</text>
+    </g>
+    <text class="const-s" x="1820" y="46" text-anchor="end" font-size="11" fill="#8d8aa6">click any constellation · or any wound</text>
+  </g>
+</svg>

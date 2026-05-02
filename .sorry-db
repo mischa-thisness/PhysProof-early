@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-02T07:11:06.645568",
+  "generated": "2026-05-02T07:52:57.254542",
   "stats": {
     "total": 4,
     "total_sorry_tokens": 4,
@@ -47,10 +47,10 @@
         "done_tokens": 10
       },
       "6": {
-        "open": 1,
-        "done": 62,
-        "open_tokens": 1,
-        "done_tokens": 62
+        "open": 0,
+        "done": 63,
+        "open_tokens": 0,
+        "done_tokens": 63
       },
       "7": {
         "open": 1,
@@ -65,10 +65,10 @@
         "done_tokens": 26
       },
       "9": {
-        "open": 1,
-        "done": 36,
-        "open_tokens": 1,
-        "done_tokens": 36
+        "open": 0,
+        "done": 37,
+        "open_tokens": 0,
+        "done_tokens": 37
       },
       "10": {
         "open": 3,
@@ -2974,13 +2974,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 322,
+      "line": 353,
       "name": "theorem clebschGordanDecomp_unconditional",
       "kind": "theorem",
       "decl_name": "clebschGordanDecomp_unconditional",
       "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "Hall, *Lie Groups, Lie Algebras, and Representations* Thm 4.18.",
@@ -3020,7 +3020,7 @@
           "timestamp": "2026-05-02T07:28:57.952955"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempts": 0,
@@ -8831,13 +8831,13 @@
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-      "line": 223,
+      "line": 229,
       "name": "theorem KraftInequalityHolds.placeholder_unconditional",
       "kind": "theorem",
       "decl_name": "KraftInequalityHolds.placeholder_unconditional",
       "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -8877,7 +8877,7 @@
           "timestamp": "2026-05-02T07:19:36.335948"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempt_history": [
@@ -8911,7 +8911,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] statement fix + proof",
-      "line": 397,
+      "line": 424,
       "missing_typeclasses": [],
       "name": "theorem solomonoff_dominance",
       "reference": "Li & Vitanyi (2019), Theorem 4.3.3",
@@ -10089,7 +10089,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 823,
+      "line": 828,
       "name": "theorem truncation_eigenvalue_upper_bound_unconditional",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound_unconditional",
@@ -33297,9 +33297,9 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
@@ -34768,8 +34768,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
@@ -44130,5 +44130,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

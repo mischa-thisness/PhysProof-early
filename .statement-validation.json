@@ -1,47 +1,21 @@
 {
-  "generated": "2026-05-01T08:24:49.599241",
+  "generated": "2026-05-02T07:53:16.385100",
   "stats": {
-    "total": 3,
-    "likely_bug": 1,
+    "total": 1,
+    "likely_bug": 0,
     "suspicious": 0,
-    "valid": 2,
+    "valid": 1,
     "duplicate_sets": 0
   },
   "results": [
     {
-      "name": "clebschGordanDecomp_unconditional",
-      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 322,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem clebschGordanDecomp_unconditional (j1 j2 : SpinLabel) : Nonempty (ClebschGordanEquivariantIso j1 j2) := by",
-      "goal_state": null
-    },
-    {
-      "name": "KraftInequalityHolds.placeholder_unconditional",
-      "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-      "line": 223,
-      "status": "open",
-      "verdict": "LIKELY_BUG",
-      "findings": [
-        {
-          "check": "true_conclusion",
-          "verdict": "LIKELY_BUG",
-          "reason": "Existential with True body \u2014 witness is trivial"
-        }
-      ],
-      "extracted_signature": "theorem KraftInequalityHolds.placeholder_unconditional (programs : Set \u2115) (length : \u2115 \u2192 \u2115) (_h_uniquely_decodable : \u2203 (\u03b1 : Type) (_ : Fintype \u03b1) (_ : Nonempty \u03b1) (S : Finset (List \u03b1)), InformationTheory.UniquelyDecodable (S : Set (List \u03b1)) \u2227 Fintype.card \u03b1 = 2 \u2227 -- The bridge: programs and length are realized by S's codewords. -- Stated existentially because the realization map is part of -- the open Mathlib gap. \u2203 _f : programs \u2192 S, True) : KraftInequalityHolds programs length := by",
-      "goal_state": null
-    },
-    {
       "name": "truncation_eigenvalue_upper_bound_unconditional",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 823,
+      "line": 828,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
-      "extracted_signature": "theorem truncation_eigenvalue_upper_bound_unconditional {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] [FiniteDimensional \u2102 H] (T : H \u2192L[\u2102] H) (_hsa : IsSelfAdjoint T) (k : \u2115) (_hk : k < Module.finrank \u2102 H) : -- The k-th smallest eigenvalue of T (whatever sorted indexing one -- chooses) equals the inf over (k+1)-dimensional subspaces V of the -- sup over nonzero x in V of the Rayleigh quotient. Stated as the -- existence of such a sup-inf characterization for the ei",
+      "extracted_signature": "theorem truncation_eigenvalue_upper_bound_unconditional {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] [FiniteDimensional \u2102 H] (T : H \u2192L[\u2102] H) (_hsa : IsSelfAdjoint T) (k : \u2115) (_hk : k < Module.finrank \u2102 H) : -- Courant-Fischer: the inf over (k+1)-dim subspaces V of the sup over -- nonzero x in V of the Rayleigh quotient *is* an eigenvalue of T -- (cast to \u2102 since `T : H \u2192\u2097[\u2102] H` carries \u2102-valued eigenvalues). Module.End.HasEigenvalue (T : H \u2192\u2097[\u2102] H) (((\u2a05 V : { V : ",
       "goal_state": null
     }
   ],

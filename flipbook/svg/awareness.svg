@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1980 1100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="AWARENESS: four conditions A1 to A4 visualized as overlapping petals.">
+  <defs>
+    <radialGradient id="aw-bg" cx="50%" cy="50%" r="80%">
+      <stop offset="0%"   stop-color="#13192a"/>
+      <stop offset="100%" stop-color="#06080f"/>
+    </radialGradient>
+    <radialGradient id="aw-center" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#f3e9c8" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#f3e9c8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f3e9c8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="aw-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <style>
+      .ser  { font-family: 'Crimson Pro','EB Garamond',Georgia,serif; }
+      .mono { font-family: 'Iosevka','JetBrains Mono',monospace; }
+      .title { font-size: 64px; font-weight: 600; fill: #f3e9c8; letter-spacing: -0.02em; }
+      .caps  { font-size: 12px; letter-spacing: 0.32em; fill: #6e6a86; text-transform: uppercase; font-family: 'Iosevka',monospace; }
+      .ax-card { fill: #11142a; stroke-width: 0.7; }
+      .ax-l    { font-family: 'Crimson Pro',serif; font-size: 26px; fill: #f3e9c8; font-weight: 600; }
+      .ax-n    { font-family: 'Iosevka',monospace; font-size: 14px; letter-spacing: 0.04em; }
+      .ax-d    { font-family: 'Crimson Pro',serif; font-size: 14px; fill: #b8b4d4; font-style: italic; }
+      .ax-x    { font-family: 'Iosevka',monospace; font-size: 11px; fill: #6e6a86; letter-spacing: 0.06em; }
+      .center-l{ font-family: 'Crimson Pro',serif; font-size: 28px; font-weight: 700; fill: #1a1208; letter-spacing: 0.02em; }
+      .center-s{ font-family: 'Iosevka',monospace; font-size: 11px; fill: #5a4030; letter-spacing: 0.06em; }
+      @keyframes petal-pulse-1 { 0%,100% { opacity: 0.32; } 50% { opacity: 0.5; } }
+      @keyframes petal-pulse-2 { 0%,100% { opacity: 0.32; } 50% { opacity: 0.5; } }
+      @keyframes petal-pulse-3 { 0%,100% { opacity: 0.32; } 50% { opacity: 0.5; } }
+      @keyframes petal-pulse-4 { 0%,100% { opacity: 0.32; } 50% { opacity: 0.5; } }
+      .p1 { animation: petal-pulse-1 5.4s ease-in-out infinite; }
+      .p2 { animation: petal-pulse-2 5.4s ease-in-out infinite -1.4s; }
+      .p3 { animation: petal-pulse-3 5.4s ease-in-out infinite -2.8s; }
+      .p4 { animation: petal-pulse-4 5.4s ease-in-out infinite -4.2s; }
+    </style>
+  </defs>
+
+  <rect width="1980" height="1100" fill="url(#aw-bg)"/>
+
+  <!-- Title -->
+  <text class="ser title" x="990" y="120" text-anchor="middle">AWARENESS</text>
+  <text class="caps" x="990" y="150" text-anchor="middle">VIII · the four-condition predicate</text>
+  <text class="ser" x="990" y="180" text-anchor="middle" font-size="18" fill="#c4a7e7" font-style="italic">"the only structural property strictly weaker than consciousness"</text>
+
+  <!-- ============================================================ -->
+  <!-- THE 2x2 VENN (4 overlapping petals)                          -->
+  <!-- ============================================================ -->
+
+  <!-- Petals (filled circles with low opacity for overlap visualization) -->
+  <circle cx="890" cy="440" r="170" fill="#7fd7c4" class="p1"/>
+  <circle cx="1090" cy="440" r="170" fill="#f6c177" class="p2"/>
+  <circle cx="890" cy="640" r="170" fill="#c4a7e7" class="p3"/>
+  <circle cx="1090" cy="640" r="170" fill="#eb6f92" class="p4"/>
+
+  <!-- Petal outlines (sharper) -->
+  <circle cx="890" cy="440" r="170" fill="none" stroke="#7fd7c4" stroke-width="1" opacity="0.85"/>
+  <circle cx="1090" cy="440" r="170" fill="none" stroke="#f6c177" stroke-width="1" opacity="0.85"/>
+  <circle cx="890" cy="640" r="170" fill="none" stroke="#c4a7e7" stroke-width="1" opacity="0.85"/>
+  <circle cx="1090" cy="640" r="170" fill="none" stroke="#eb6f92" stroke-width="1" opacity="0.85"/>
+
+  <!-- Petal labels (inside, near outer arc) -->
+  <text class="ser ax-l" x="780" y="356" text-anchor="middle" fill="#7fd7c4" font-size="22">A1</text>
+  <text class="ser ax-l" x="1200" y="356" text-anchor="middle" fill="#f6c177" font-size="22">A2</text>
+  <text class="ser ax-l" x="780" y="744" text-anchor="middle" fill="#c4a7e7" font-size="22">A3</text>
+  <text class="ser ax-l" x="1200" y="744" text-anchor="middle" fill="#eb6f92" font-size="22">A4</text>
+
+  <!-- The center: IsAware predicate, glowing -->
+  <ellipse cx="990" cy="540" rx="140" ry="140" fill="url(#aw-center)"/>
+  <g transform="translate(990,540)">
+    <rect x="-70" y="-50" width="140" height="100" fill="#fbf6e6" stroke="#1a1208" stroke-width="1.4" rx="3"/>
+    <text class="center-l" x="0" y="-12" text-anchor="middle">IsAware ε</text>
+    <text class="center-s" x="0" y="14" text-anchor="middle">≔  A1 ∧ A2</text>
+    <text class="center-s" x="0" y="30" text-anchor="middle">∧ A3 ∧ A4</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- AXIOM CARDS — corners                                        -->
+  <!-- ============================================================ -->
+
+  <!-- A1 card (top-left) -->
+  <g transform="translate(180,320)">
+    <rect width="360" height="200" class="ax-card" stroke="#7fd7c4" rx="6"/>
+    <text class="ser" x="20" y="34" font-size="22" fill="#7fd7c4" font-weight="600">A1 · alphabetization closure</text>
+    <line x1="20" y1="48" x2="340" y2="48" stroke="#7fd7c4" stroke-width="0.4" opacity="0.6"/>
+    <text class="ax-d" x="20" y="76">"the alphabetizer is itself</text>
+    <text class="ax-d" x="20" y="94">a term of its own alphabet"</text>
+    <text class="ax-x" x="20" y="124" fill="#8d8aa6">↳ retires via ItFromBit glue</text>
+    <text class="ax-n" x="20" y="156" fill="#7fd7c4">physproof_A1_alphabetization</text>
+    <text class="ax-n" x="20" y="174" fill="#7fd7c4">    _closure_axiom</text>
+  </g>
+
+  <!-- A2 card (top-right) -->
+  <g transform="translate(1440,320)">
+    <rect width="360" height="200" class="ax-card" stroke="#f6c177" rx="6"/>
+    <text class="ser" x="20" y="34" font-size="22" fill="#f6c177" font-weight="600">A2 · thermodynamic grounding</text>
+    <line x1="20" y1="48" x2="340" y2="48" stroke="#f6c177" stroke-width="0.4" opacity="0.6"/>
+    <text class="ax-d" x="20" y="76">"the energy cost of a bit</text>
+    <text class="ax-d" x="20" y="94">is bounded by Bekenstein"</text>
+    <text class="ax-x" x="20" y="124" fill="#8d8aa6">↳ Landauer ≤ Bekenstein</text>
+    <text class="ax-n" x="20" y="156" fill="#f6c177">landauer_bekenstein</text>
+    <text class="ax-n" x="20" y="174" fill="#f6c177">    _grounding_axiom</text>
+  </g>
+
+  <!-- A3 card (bottom-left) -->
+  <g transform="translate(180,720)">
+    <rect width="360" height="200" class="ax-card" stroke="#c4a7e7" rx="6"/>
+    <text class="ser" x="20" y="34" font-size="22" fill="#c4a7e7" font-weight="600">A3 · honestly classifies</text>
+    <line x1="20" y1="48" x2="340" y2="48" stroke="#c4a7e7" stroke-width="0.4" opacity="0.6"/>
+    <text class="ax-d" x="20" y="76">"the classifier produces at</text>
+    <text class="ax-d" x="20" y="94">least one .genuine verdict"</text>
+    <text class="ax-x" x="20" y="124" fill="#8d8aa6">↳ Searle-style boundary axiom</text>
+    <text class="ax-n" x="20" y="156" fill="#c4a7e7">honest_count_pipeline</text>
+    <text class="ax-n" x="20" y="174" fill="#c4a7e7">    _live_axiom</text>
+  </g>
+
+  <!-- A4 card (bottom-right) -->
+  <g transform="translate(1440,720)">
+    <rect width="360" height="200" class="ax-card" stroke="#eb6f92" rx="6"/>
+    <text class="ser" x="20" y="34" font-size="22" fill="#eb6f92" font-weight="600">A4 · empirically anchored</text>
+    <line x1="20" y1="48" x2="340" y2="48" stroke="#eb6f92" stroke-width="0.4" opacity="0.6"/>
+    <text class="ax-d" x="20" y="76">"predictions agree with PDG/</text>
+    <text class="ax-d" x="20" y="94">CODATA benchmark within ε"</text>
+    <text class="ax-x" x="20" y="124" fill="#8d8aa6">↳ retires via Validation/ ⋀</text>
+    <text class="ax-n" x="20" y="156" fill="#eb6f92">pdg_codata_benchmark</text>
+    <text class="ax-n" x="20" y="174" fill="#eb6f92">    _axiom</text>
+  </g>
+
+  <!-- Connection lines from cards to petals -->
+  <g stroke-dasharray="3 5" opacity="0.45" fill="none">
+    <line x1="540" y1="380" x2="780" y2="400" stroke="#7fd7c4"/>
+    <line x1="1440" y1="380" x2="1200" y2="400" stroke="#f6c177"/>
+    <line x1="540" y1="780" x2="780" y2="700" stroke="#c4a7e7"/>
+    <line x1="1440" y1="780" x2="1200" y2="700" stroke="#eb6f92"/>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- DISCLAIMER (the negative propositions)                        -->
+  <!-- ============================================================ -->
+  <g transform="translate(120,950)">
+    <rect width="1740" height="120" fill="#11142a" stroke="#3b3a55" stroke-width="0.7" rx="6" opacity="0.95"/>
+    <text class="caps" x="20" y="28" fill="#eb6f92">what AWARENESS is NOT (paper §4)</text>
+    <text class="ax-d" x="20" y="56" font-size="14" fill="#d4c8a0">— not phenomenal consciousness  · not sentience  · not moral patienthood  · not intentional agency</text>
+    <text class="ax-d" x="20" y="80" font-size="14" fill="#d4c8a0">— a structural property a formal system can satisfy without being anyone's mind</text>
+    <text class="ax-d" x="20" y="104" font-size="13" fill="#8d8aa6" font-style="italic">"the disclaimer makes this explicit so the term cannot be misread as a claim of consciousness"</text>
+  </g>
+</svg>

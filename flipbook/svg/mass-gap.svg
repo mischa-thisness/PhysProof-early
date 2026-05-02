@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1980 1100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The Mass Gap: spectrum visualization with the gold gap band and the Yang-Mills theorem statement.">
+  <defs>
+    <linearGradient id="mg-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#0a0d17"/>
+      <stop offset="100%" stop-color="#11142a"/>
+    </linearGradient>
+    <linearGradient id="mg-gap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#f6c177" stop-opacity="0.08"/>
+      <stop offset="50%" stop-color="#f6c177" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#f6c177" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="mg-cont" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"  stop-color="#7fd7c4" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#7fd7c4" stop-opacity="0.0"/>
+    </linearGradient>
+    <radialGradient id="mg-eig" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#7fd7c4" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#7fd7c4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mg-vac" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#c4a7e7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#c4a7e7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="mg-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+    <style>
+      .ser  { font-family: 'Crimson Pro','EB Garamond',Georgia,serif; }
+      .mono { font-family: 'Iosevka','JetBrains Mono',monospace; }
+      .title { font-size: 64px; font-weight: 600; fill: #f3e9c8; letter-spacing: -0.02em; }
+      .caps  { font-size: 12px; letter-spacing: 0.32em; fill: #6e6a86; text-transform: uppercase; font-family: 'Iosevka',monospace; }
+      .label { font-size: 14px; fill: #e0def4; font-family: 'Iosevka',monospace; letter-spacing: 0.04em; }
+      .label-s { font-size: 11px; fill: #8d8aa6; font-family: 'Iosevka',monospace; letter-spacing: 0.06em; }
+      .label-g { fill: #f6c177; }
+      .label-t { fill: #7fd7c4; }
+      .label-r { fill: #eb6f92; }
+      .axis { stroke: #6e6a86; stroke-width: 1; }
+      .tick { stroke: #6e6a86; stroke-width: 0.7; }
+      .Hsymb { font-family: 'Crimson Pro',serif; font-size: 64px; fill: #f3e9c8; font-style: italic; }
+      .formula { font-family: 'Crimson Pro',serif; font-size: 18px; fill: #d4c8a0; font-style: italic; }
+      .lean-k { fill: #c4a7e7; }
+      .lean-i { fill: #f6c177; }
+      .lean-c { fill: #6e6a86; }
+      .lean-t { fill: #e0def4; }
+      .lean-s { fill: #eb6f92; font-weight: 700; }
+      @keyframes eig-pulse { 0%,100% { opacity: 0.7; } 50% { opacity: 1; } }
+      .eig { animation: eig-pulse 2.4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="1980" height="1100" fill="url(#mg-bg)"/>
+
+  <!-- Title -->
+  <text class="ser title" x="120" y="130">The Mass Gap</text>
+  <text class="caps" x="120" y="160">IV · the spectrum &amp; the silence below it</text>
+
+  <!-- Clay Prize banner top-right -->
+  <g transform="translate(1480,82)">
+    <rect width="440" height="160" fill="#1a1208" stroke="#f6c177" stroke-width="0.8" rx="6" opacity="0.95"/>
+    <text class="ser" x="220" y="38" text-anchor="middle" font-size="22" fill="#f6c177" font-weight="600" letter-spacing="0.02em">CLAY MILLENNIUM PRIZE</text>
+    <line x1="60" y1="56" x2="380" y2="56" stroke="#f6c177" stroke-width="0.4" opacity="0.5"/>
+    <text class="ser" x="220" y="98" text-anchor="middle" font-size="48" fill="#f3e9c8" font-weight="600">$1,000,000</text>
+    <text class="mono" x="220" y="124" text-anchor="middle" font-size="12" fill="#8d8aa6">Yang-Mills existence and mass gap</text>
+    <text class="mono" x="220" y="142" text-anchor="middle" font-size="11" fill="#6e6a86">posted 24 May 2000 · still open</text>
+  </g>
+
+  <!-- The Hamiltonian formula on top of the spectrum -->
+  <text class="ser" x="120" y="306" font-size="22" fill="#c4a7e7" font-style="italic">spec(H)</text>
+  <text class="ser" x="120" y="332" font-size="14" fill="#8d8aa6" font-style="italic">the spectrum of the Yang-Mills Hamiltonian</text>
+
+  <!-- ============================================================ -->
+  <!-- THE SPECTRUM (the visual heart)                              -->
+  <!-- ============================================================ -->
+  <!-- spectrum band y: 400 - 600, x: 120 - 1860 -->
+
+  <!-- Vacuum region (x: 120-400) -->
+  <g>
+    <rect x="120" y="400" width="280" height="200" fill="url(#mg-vac)" opacity="0.4"/>
+    <text class="caps" x="260" y="380" text-anchor="middle" fill="#c4a7e7">A · vacuum</text>
+    <text class="label-s" x="260" y="618">no states</text>
+    <text class="label-s" x="260" y="634">|0⟩ alone</text>
+  </g>
+
+  <!-- Gap region (x: 400-720) - THE GOLD BAND -->
+  <g>
+    <rect x="400" y="400" width="320" height="200" fill="url(#mg-gap)"/>
+    <line x1="400" y1="400" x2="400" y2="600" stroke="#f6c177" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="720" y1="400" x2="720" y2="600" stroke="#f6c177" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text class="caps" x="560" y="380" text-anchor="middle" fill="#f6c177">B · the gap</text>
+    <text class="ser" x="560" y="510" text-anchor="middle" font-size="46" fill="#f6c177" font-style="italic" font-weight="600">Δ &gt; 0</text>
+    <text class="label-s label-g" x="560" y="618">empty</text>
+    <text class="label-s" x="560" y="634">no eigenvalues here</text>
+    <text class="label-s" x="560" y="650">conjectured forever</text>
+  </g>
+
+  <!-- Discrete eigenvalues (x: 720-1070) -->
+  <g class="eig">
+    <circle cx="720"  cy="500" r="14" fill="url(#mg-eig)"/>
+    <circle cx="720"  cy="500" r="6"  fill="#7fd7c4"/>
+    <circle cx="800"  cy="500" r="11" fill="url(#mg-eig)"/>
+    <circle cx="800"  cy="500" r="5"  fill="#7fd7c4"/>
+    <circle cx="870"  cy="500" r="9"  fill="url(#mg-eig)"/>
+    <circle cx="870"  cy="500" r="4"  fill="#7fd7c4"/>
+    <circle cx="930"  cy="500" r="8"  fill="url(#mg-eig)"/>
+    <circle cx="930"  cy="500" r="3.5" fill="#7fd7c4"/>
+    <circle cx="985"  cy="500" r="7"  fill="url(#mg-eig)"/>
+    <circle cx="985"  cy="500" r="3"  fill="#7fd7c4"/>
+    <circle cx="1035" cy="500" r="6"  fill="url(#mg-eig)"/>
+    <circle cx="1035" cy="500" r="2.5" fill="#7fd7c4"/>
+  </g>
+  <text class="caps" x="900" y="380" text-anchor="middle" fill="#7fd7c4">C · discrete</text>
+  <text class="label-s label-t" x="900" y="618" text-anchor="middle">single-particle eigenstates</text>
+  <text class="label-s" x="900" y="634" text-anchor="middle">m₀, m₁, m₂, …</text>
+
+  <!-- Continuous spectrum (x: 1070-1860) -->
+  <g>
+    <rect x="1070" y="490" width="790" height="20" fill="url(#mg-cont)"/>
+    <rect x="1070" y="496" width="790" height="8"  fill="#7fd7c4" opacity="0.5"/>
+  </g>
+  <text class="caps" x="1465" y="380" text-anchor="middle" fill="#7fd7c4">D · continuous</text>
+  <text class="label-s label-t" x="1465" y="618" text-anchor="middle">multi-particle continuum (above 2m₀)</text>
+  <text class="label-s" x="1465" y="634" text-anchor="middle">[2m₀ , ∞)</text>
+
+  <!-- Energy axis -->
+  <line x1="120" y1="700" x2="1860" y2="700" class="axis"/>
+  <polygon points="1860,700 1846,694 1846,706" fill="#6e6a86"/>
+  <line x1="400"  y1="700" x2="400"  y2="708" class="tick"/>
+  <line x1="720"  y1="700" x2="720"  y2="708" class="tick"/>
+  <line x1="800"  y1="700" x2="800"  y2="708" class="tick"/>
+  <line x1="1070" y1="700" x2="1070" y2="708" class="tick"/>
+  <text class="label-s" x="400"  y="724" text-anchor="middle">0</text>
+  <text class="label-s label-g" x="720"  y="724" text-anchor="middle">Δ</text>
+  <text class="label-s label-t" x="800"  y="724" text-anchor="middle">m₀</text>
+  <text class="label-s label-t" x="1070" y="724" text-anchor="middle">2m₀</text>
+  <text class="label-s" x="1850" y="724" text-anchor="end">E (energy)</text>
+
+  <!-- Bracket marking the gap -->
+  <path d="M 400,756 L 400,748 L 720,748 L 720,756" fill="none" stroke="#f6c177" stroke-width="1"/>
+  <text class="ser" x="560" y="780" text-anchor="middle" font-size="16" fill="#f6c177" font-style="italic">the gap</text>
+
+  <!-- ============================================================ -->
+  <!-- LEFT PANEL: physical interpretation                          -->
+  <!-- ============================================================ -->
+  <g transform="translate(120,820)">
+    <rect width="900" height="200" fill="#11142a" stroke="#3b3a55" stroke-width="0.6" rx="6" opacity="0.95"/>
+    <text class="caps" x="20" y="28" fill="#c4a7e7">why the gap matters</text>
+    <text class="ser" x="20" y="62" font-size="17" fill="#d4c8a0" font-style="italic">99% of visible matter's mass is binding energy.</text>
+    <text class="ser" x="20" y="88" font-size="14" fill="#b8b4d4">— quarks confined inside protons (gap → confinement)</text>
+    <text class="ser" x="20" y="110" font-size="14" fill="#b8b4d4">— protons bound into nuclei (gap → finite range)</text>
+    <text class="ser" x="20" y="132" font-size="14" fill="#b8b4d4">— nuclei bound into atoms</text>
+    <text class="ser" x="20" y="154" font-size="14" fill="#b8b4d4">— atoms bound into us</text>
+    <line x1="20" y1="170" x2="500" y2="170" stroke="#3b3a55" stroke-width="0.5"/>
+    <text class="ser" x="20" y="188" font-size="13" fill="#8d8aa6" font-style="italic">No gap: no periodic table, no chemistry, no observers, no Wheeler U.</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- RIGHT PANEL: the Lean theorem statement                      -->
+  <!-- ============================================================ -->
+  <g transform="translate(1040,820)" class="mono">
+    <rect width="820" height="240" fill="#0a0d17" stroke="#3b3a55" stroke-width="0.6" rx="6" opacity="0.98"/>
+    <rect x="0" y="0" width="820" height="22" fill="#11142a"/>
+    <circle cx="14" cy="11" r="4" fill="#eb6f92"/>
+    <circle cx="28" cy="11" r="4" fill="#ffb866"/>
+    <circle cx="42" cy="11" r="4" fill="#7fd7c4"/>
+    <text class="caps" x="64" y="15" fill="#6e6a86" font-size="10">PhysProof / Targets / YangMillsMassGap.lean</text>
+
+    <text x="20" y="50" font-size="13" class="lean-c">/-- Yang-Mills existence and mass gap (Clay Millennium Problem). -/</text>
+    <text x="20" y="76" font-size="14"><tspan class="lean-k">theorem</tspan> <tspan class="lean-i">yang_mills_existence_and_mass_gap</tspan></text>
+    <text x="20" y="98" font-size="13" class="lean-t">    (G : <tspan class="lean-i">Type*</tspan>) [<tspan class="lean-i">TopologicalSpace</tspan> G] [<tspan class="lean-i">Group</tspan> G]</text>
+    <text x="20" y="118" font-size="13" class="lean-t">    [<tspan class="lean-i">CompactSimpleLieGroup</tspan> G] :</text>
+    <text x="20" y="142" font-size="13" class="lean-t">    ∃ (H_space : <tspan class="lean-i">Type</tspan>) (qft : <tspan class="lean-i">WightmanTheory</tspan> ...),</text>
+    <text x="20" y="162" font-size="13" class="lean-t">      qft.<tspan class="lean-i">isNontrivial</tspan> ∧</text>
+    <text x="20" y="182" font-size="13" class="lean-t">      (∃ Δ : <tspan class="lean-i">ℝ</tspan>, <tspan class="lean-g">0 &lt; Δ</tspan> ∧ qft.<tspan class="lean-i">hasMassGap</tspan> Δ) ∧</text>
+    <text x="20" y="202" font-size="13" class="lean-t">      qft.<tspan class="lean-i">hasClassicalLimit</tspan> ... :=</text>
+    <text x="20" y="222" font-size="14"><tspan class="lean-s">  sorry</tspan> <tspan class="lean-c">-- Millennium Prize Problem</tspan></text>
+  </g>
+
+  <!-- Bottom -->
+  <text class="mono" x="120" y="1054" font-size="11" fill="#6e6a86">PhysProof · Foundations / Wightman / *.lean — 0 sorry on axioms · 1 honest sorry on the keystone</text>
+</svg>

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-01T14:24:45.563796+00:00",
+  "generated": "2026-05-02T13:53:12.385564+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -174,6 +174,17 @@
       "experiments_depending": []
     },
     {
+      "name": "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 333,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "holometer_null_result",
+        "planck_length_codata"
+      ]
+    },
+    {
       "name": "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
       "line": 237,
@@ -265,7 +276,7 @@
     {
       "name": "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 928,
+      "line": 943,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -273,7 +284,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1056,
+      "line": 1071,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -1541,6 +1552,7 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
         "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.borchers_wightman_hk_gap_transfer",
         "PhysProof.borchers_wightman_hk_net",
@@ -1571,6 +1583,7 @@
         "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
         "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.borchers_wightman_hk_gap_transfer",
         "PhysProof.borchers_wightman_hk_net",
@@ -2483,6 +2496,10 @@
     "PhysProof.instGroupE\u2088": [],
     "PhysProof.instT2SpaceE\u2088": [],
     "PhysProof.instCompactSimpleLieGroupE\u2088": [],
+    "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom": [
+      "holometer_null_result",
+      "planck_length_codata"
+    ],
     "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom": [
       "electron_mass",
       "holometer_null_result",
@@ -3045,12 +3062,12 @@
     ]
   },
   "stats": {
-    "total_axioms": 121,
+    "total_axioms": 122,
     "total_experiments": 55,
-    "axioms_with_experiment_coverage": 35,
-    "coverage_pct": 28.9,
-    "axioms_with_any_usage": 62,
-    "reachable_coverage_pct": 51.2,
+    "axioms_with_experiment_coverage": 36,
+    "coverage_pct": 29.5,
+    "axioms_with_any_usage": 63,
+    "reachable_coverage_pct": 51.6,
     "dead_axioms": 59,
     "reserved_axioms": 27,
     "by_level": {
@@ -3063,8 +3080,8 @@
         "covered": 0
       },
       "physics": {
-        "count": 118,
-        "covered": 35
+        "count": 119,
+        "covered": 36
       },
       "placeholder": {
         "count": 1,

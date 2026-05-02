@@ -1,18 +1,18 @@
 {
-  "generated": "2026-05-01T08:24:31.118053",
-  "total_triaged": 6,
+  "generated": "2026-05-02T07:52:57.858810",
+  "total_triaged": 4,
   "verdicts": {
     "SUSPICIOUS": 1,
-    "UNKNOWN": 5
+    "UNKNOWN": 3
   },
   "results": [
     {
       "name": "truncation_eigenvalue_upper_bound_unconditional",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 823,
+      "line": 828,
       "status": "open",
       "difficulty": "hard",
-      "attempts": 1,
+      "attempts": 2,
       "verdict": "SUSPICIOUS",
       "findings": [
         {
@@ -25,30 +25,6 @@
         "has self-adjoint condition",
         "has completeness condition"
       ],
-      "blocks_count": 1
-    },
-    {
-      "name": "clebschGordanDecomp_unconditional",
-      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 322,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
-      "name": "KraftInequalityHolds.placeholder_unconditional",
-      "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-      "line": 223,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
       "blocks_count": 1
     },
     {

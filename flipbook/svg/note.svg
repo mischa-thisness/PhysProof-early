@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1980 1100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Note: the user's NOTE quote in calligraphic display, framed by ornament.">
+  <defs>
+    <linearGradient id="nt-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#f8eed4"/>
+      <stop offset="50%"  stop-color="#f1e4b8"/>
+      <stop offset="100%" stop-color="#e6d2a0"/>
+    </linearGradient>
+    <radialGradient id="nt-vignette" cx="50%" cy="50%" r="80%">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#3a2810" stop-opacity="0.22"/>
+    </radialGradient>
+    <pattern id="nt-fibers" width="80" height="80" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="11" x2="80" y2="14" stroke="#8a7045" stroke-width="0.18" opacity="0.18"/>
+      <line x1="0" y1="33" x2="80" y2="29" stroke="#8a7045" stroke-width="0.16" opacity="0.14"/>
+      <line x1="0" y1="58" x2="80" y2="62" stroke="#8a7045" stroke-width="0.18" opacity="0.16"/>
+    </pattern>
+    <style>
+      .ser  { font-family: 'Crimson Pro','EB Garamond',Georgia,serif; }
+      .mono { font-family: 'Iosevka','JetBrains Mono',monospace; }
+      .pageno { font-family: 'Crimson Pro',serif; font-size: 26px; fill: #6a5530; font-style: italic; letter-spacing: 0.06em; }
+      .quote { font-family: 'Crimson Pro','EB Garamond',Georgia,serif; font-size: 30px; fill: #1a1208; font-style: italic; }
+      .quote-em { font-style: normal; font-weight: 600; fill: #8a3a1a; }
+      .quote-em2 { font-style: normal; font-weight: 600; fill: #5a4030; }
+      .ornament { stroke: #8a7045; stroke-width: 0.7; fill: none; opacity: 0.65; }
+      .small { font-family: 'Crimson Pro',serif; font-size: 14px; fill: #5a4030; font-style: italic; }
+      .nav { font-family: 'Crimson Pro',serif; font-size: 16px; fill: #2a1f10; font-style: italic; font-weight: 600; }
+      .nav-pill { fill: #fbf6e6; stroke: #8a7045; stroke-width: 0.7; }
+      .nav-arrow { font-family: 'Iosevka',monospace; font-size: 18px; fill: #8a3a1a; }
+      .colophon-l { font-family: 'Crimson Pro',serif; font-size: 12px; fill: #6a5530; letter-spacing: 0.18em; text-transform: uppercase; }
+      .ornamental { fill: #8a3a1a; opacity: 0.85; }
+    </style>
+  </defs>
+
+  <rect width="1980" height="1100" fill="url(#nt-bg)"/>
+  <rect width="1980" height="1100" fill="url(#nt-fibers)"/>
+  <rect width="1980" height="1100" fill="url(#nt-vignette)"/>
+
+  <!-- Triple engraved frame -->
+  <rect x="50" y="50" width="1880" height="1000" fill="none" stroke="#8a7045" stroke-width="1.4" opacity="0.7"/>
+  <rect x="68" y="68" width="1844" height="964" fill="none" stroke="#8a7045" stroke-width="0.6" opacity="0.5"/>
+  <rect x="86" y="86" width="1808" height="928" fill="none" stroke="#8a7045" stroke-width="0.3" opacity="0.4"/>
+
+  <!-- Corner ornaments — illuminated curls -->
+  <g class="ornament">
+    <!-- Top-left -->
+    <path d="M 110,140 Q 110,110 140,110 L 200,110"/>
+    <path d="M 110,140 Q 90,140 90,160 L 90,210"/>
+    <circle cx="110" cy="140" r="4" fill="#8a3a1a" opacity="0.85"/>
+    <!-- Top-right -->
+    <path d="M 1870,140 Q 1870,110 1840,110 L 1780,110"/>
+    <path d="M 1870,140 Q 1890,140 1890,160 L 1890,210"/>
+    <circle cx="1870" cy="140" r="4" fill="#8a3a1a" opacity="0.85"/>
+    <!-- Bottom-left -->
+    <path d="M 110,960 Q 110,990 140,990 L 200,990"/>
+    <path d="M 110,960 Q 90,960 90,940 L 90,890"/>
+    <circle cx="110" cy="960" r="4" fill="#8a3a1a" opacity="0.85"/>
+    <!-- Bottom-right -->
+    <path d="M 1870,960 Q 1870,990 1840,990 L 1780,990"/>
+    <path d="M 1870,960 Q 1890,960 1890,940 L 1890,890"/>
+    <circle cx="1870" cy="960" r="4" fill="#8a3a1a" opacity="0.85"/>
+  </g>
+
+  <!-- Folio number -->
+  <text class="pageno" x="990" y="138" text-anchor="middle">— xii —</text>
+
+  <!-- Top ornamental rule -->
+  <g transform="translate(990,180)">
+    <line x1="-280" y1="0" x2="-30" y2="0" stroke="#8a7045" stroke-width="0.5" opacity="0.7"/>
+    <line x1="30"   y1="0" x2="280" y2="0" stroke="#8a7045" stroke-width="0.5" opacity="0.7"/>
+    <text class="ornamental" x="0" y="6" text-anchor="middle" font-family="serif" font-size="16">❦</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- THE QUOTE                                                    -->
+  <!-- ============================================================ -->
+
+  <!-- Section heading -->
+  <text class="ser" x="990" y="252" text-anchor="middle" font-size="38" fill="#3a2810" font-weight="600">Possible Meanings of the Metaphor</text>
+  <text class="small" x="990" y="282" text-anchor="middle" font-size="16">— a NOTE on the spirit of this list —</text>
+
+  <!-- Drop cap N -->
+  <text class="ser" x="280" y="386" font-size="100" fill="#8a3a1a" font-weight="600" font-style="italic">N</text>
+
+  <!-- Body of the quote — VERBATIM from the user's prompt -->
+  <text class="quote" x="370" y="372" font-size="24">OTE: Such metaphors tend to be at once <tspan class="quote-em">useful</tspan> and <tspan class="quote-em">misleading</tspan>. They</text>
+  <text class="quote" x="180" y="404" font-size="24">are understood only intuitively, vaguely, partially, ambiguously, and abstractly</text>
+  <text class="quote" x="180" y="436" font-size="24">by their authors and users. They are apt to be <tspan class="quote-em2">polysemous</tspan>—possessed</text>
+  <text class="quote" x="180" y="468" font-size="24">of multiple and complex meanings, both relevant and irrelevant. Moreover,</text>
+  <text class="quote" x="180" y="500" font-size="24">in the present instance the utilitarian and natural meaning of the very</text>
+  <text class="quote" x="180" y="532" font-size="24">words <tspan class="quote-em2">universe</tspan> and <tspan class="quote-em2">computer</tspan> is unknown to an indefinite degree!</text>
+  <text class="quote" x="180" y="572" font-size="24">Physicists who are trying to conceive a new cosmology based in part on</text>
+  <text class="quote" x="180" y="604" font-size="24">the metaphor of the universe as a computer may find the following list</text>
+  <text class="quote" x="180" y="636" font-size="24">clarifying, heuristic, provocative, useful for self-criticism or discussion,</text>
+  <text class="quote" x="180" y="668" font-size="24">&amp;c. It is a partial list that needs to be <em>extended</em>, <em>systematized</em>, <em>edited</em>,</text>
+  <text class="quote" x="180" y="700" font-size="24"><em>explained</em>, and <em>illuminated</em> by examples and corollaries.</text>
+
+  <!-- Attribution -->
+  <line x1="180" y1="740" x2="540" y2="740" stroke="#8a7045" stroke-width="0.5" opacity="0.6"/>
+  <text class="small" x="180" y="762" font-size="14">— from the prompt that asked for this flipbook</text>
+
+  <!-- Bottom rule + dedication -->
+  <g transform="translate(990,830)">
+    <line x1="-280" y1="0" x2="-30" y2="0" stroke="#8a7045" stroke-width="0.5" opacity="0.7"/>
+    <line x1="30"   y1="0" x2="280" y2="0" stroke="#8a7045" stroke-width="0.5" opacity="0.7"/>
+    <text class="ornamental" x="0" y="6" text-anchor="middle" font-family="serif" font-size="16">✻</text>
+  </g>
+
+  <text class="small" x="990" y="868" text-anchor="middle" font-size="15">the reader is invited to add a thirteenth meaning</text>
+
+  <!-- ============================================================ -->
+  <!-- BOTTOM NAVIGATION PILLS                                      -->
+  <!-- ============================================================ -->
+
+  <g transform="translate(120,950)">
+    <rect width="300" height="80" class="nav-pill" rx="8"/>
+    <text class="colophon-l" x="20" y="22" font-size="9" fill="#6a5530">return to</text>
+    <text class="nav" x="20" y="48">the metaphor</text>
+    <text class="small" x="20" y="68" font-size="11">where the quote first sat</text>
+    <text class="nav-arrow" x="280" y="50" text-anchor="end">←</text>
+  </g>
+
+  <g transform="translate(840,950)">
+    <rect width="300" height="80" class="nav-pill" rx="8" stroke="#8a3a1a" stroke-width="1.4"/>
+    <text class="colophon-l" x="20" y="22" font-size="9" fill="#8a3a1a">return to</text>
+    <text class="nav" x="20" y="48" fill="#8a3a1a">the codex</text>
+    <text class="small" x="20" y="68" font-size="11">the wheel of eleven moons</text>
+    <text class="nav-arrow" x="280" y="50" text-anchor="end" fill="#8a3a1a">⌂</text>
+  </g>
+
+  <g transform="translate(1560,950)">
+    <rect width="300" height="80" class="nav-pill" rx="8"/>
+    <text class="colophon-l" x="20" y="22" font-size="9" fill="#6a5530">visit</text>
+    <text class="nav" x="20" y="48">what it formalizes</text>
+    <text class="small" x="20" y="68" font-size="11">the AWARENESS predicate</text>
+    <text class="nav-arrow" x="280" y="50" text-anchor="end">→</text>
+  </g>
+
+  <!-- Final colophon line -->
+  <text class="small" x="990" y="1024" text-anchor="middle" font-size="12">— FINIS — and yet the bridge groans, the proof breathes, the sky is mostly bright —</text>
+</svg>

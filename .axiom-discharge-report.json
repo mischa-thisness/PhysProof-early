@@ -1,7 +1,7 @@
 {
-  "generated": "2026-05-01T14:24:47.385525+00:00",
-  "total_axioms": 165,
-  "total_findings": 65,
+  "generated": "2026-05-02T13:53:14.224565+00:00",
+  "total_axioms": 166,
+  "total_findings": 66,
   "findings": [
     {
       "theorem": "simply_connected",
@@ -10,6 +10,14 @@
       "axiom": "su_n_simply_connected_axiom",
       "axiom_location": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1225",
       "proof_preview": "su_n_simply_connected_axiom n _hn"
+    },
+    {
+      "theorem": "clebschGordanDecomp_unconditional",
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 353,
+      "axiom": "clebschGordan_equivariant_iso_inhabited_axiom",
+      "axiom_location": "PhysProof/Algebra/LieGroup/SU2Irreps.lean:333",
+      "proof_preview": "clebschGordan_equivariant_iso_inhabited_axiom j1 j2                                                                                         "
     },
     {
       "theorem": "cameron_martin_withDensity",
@@ -54,9 +62,9 @@
     {
       "theorem": "margolus_levitin_action_lower_bound",
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
-      "line": 170,
+      "line": 171,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1056",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1071",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-01T14:24:37Z",
+  "generated_at": "2026-05-02T13:53:04Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,7 +8,7 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 6,
+    "total_open": 4,
     "total_attackable": 0,
     "total_fatigued_blocker": 0,
     "total_permanent": 3,
@@ -114,66 +114,16 @@
       "unmet": []
     },
     {
-      "name": "theorem KraftInequalityHolds.placeholder_unconditional",
-      "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-      "line": 223,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "statement_finding",
-      "verdict": "N/A",
-      "raw_verdict": "RED",
-      "attempts": 1,
-      "distinct_families": 1,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 1,
-      "postmortem_written": false,
-      "ladder_max_step": 6,
-      "family_counts": {
-        "verification": 1
-      },
-      "sessions_touched": [
-        347
-      ],
-      "unmet": []
-    },
-    {
-      "name": "theorem clebschGordanDecomp_unconditional",
-      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 322,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "statement_finding",
-      "verdict": "N/A",
-      "raw_verdict": "RED",
-      "attempts": 1,
-      "distinct_families": 1,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 6,
-      "family_counts": {
-        "verification": 1
-      },
-      "sessions_touched": [
-        347
-      ],
-      "unmet": []
-    },
-    {
       "name": "theorem truncation_eigenvalue_upper_bound_unconditional",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 823,
+      "line": 828,
       "status": "open",
       "difficulty": "hard",
       "tags": [],
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "RED",
-      "attempts": 1,
+      "attempts": 2,
       "distinct_families": 1,
       "probes": 0,
       "mathlib_searches": 0,
@@ -181,10 +131,11 @@
       "postmortem_written": false,
       "ladder_max_step": 6,
       "family_counts": {
-        "verification": 1
+        "verification": 2
       },
       "sessions_touched": [
-        347
+        347,
+        394
       ],
       "unmet": []
     }
