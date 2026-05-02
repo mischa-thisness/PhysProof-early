@@ -807,12 +807,17 @@ theorem truncation_eigenvalue_upper_bound
 /-- **UNCONDITIONAL Courant-Fischer min-max — OPEN.**
 
     The full min-max characterization: for a self-adjoint operator `T` on
-    a finite-dim or compact-resolvent Hilbert space `H`, the `k`-th
-    eigenvalue (in some sorted order) equals the inf-sup of the Rayleigh
-    quotient over all `k`-dimensional subspaces. The
-    `truncation_eigenvalue_upper_bound` above proves only the easy "≤"
-    direction (restriction monotonicity); the hard "≥" direction
-    constructs the witnessing subspace and matches it to the eigenvalue.
+    a finite-dim Hilbert space `H`, the `k+1`-dim Courant-Fischer
+    inf-sup of the Rayleigh quotient *is itself an eigenvalue* of `T`
+    — the hard direction generalizing Mathlib's smallest/largest cases.
+
+    **Session 394 reformulation.** The pre-394 conclusion `∃ (lam : ℝ),
+    lam = X` for a fixed expression `X` was VACUOUS — provable by
+    `⟨X, rfl⟩` without using any hypothesis about `T`. The honest form
+    asserts that the inf-sup IS an eigenvalue of `T`, mirroring
+    Mathlib's `LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional`
+    for the smallest case (which is `k = 0`). The conclusion no longer
+    factors through a trivial existential.
 
     Reference: Reed & Simon Vol IV, Thm XIII.1; Bhatia *Matrix Analysis*
     Thm III.1.2. Mathlib v4.30.0-rc1 has the smallest-eigenvalue case
@@ -825,22 +830,23 @@ theorem truncation_eigenvalue_upper_bound_unconditional
     [FiniteDimensional ℂ H]
     (T : H →L[ℂ] H) (_hsa : IsSelfAdjoint T)
     (k : ℕ) (_hk : k < Module.finrank ℂ H) :
-    -- The k-th smallest eigenvalue of T (whatever sorted indexing one
-    -- chooses) equals the inf over (k+1)-dimensional subspaces V of the
-    -- sup over nonzero x in V of the Rayleigh quotient. Stated as the
-    -- existence of such a sup-inf characterization for the eigenvalue.
-    ∃ (lam : ℝ), lam =
-      ⨅ V : { V : Submodule ℂ H // Module.finrank ℂ V = k + 1 },
-        ⨆ x : { x : V.val // (x : H) ≠ 0 },
-          T.rayleighQuotient (x : H) := by
+    -- Courant-Fischer: the inf over (k+1)-dim subspaces V of the sup over
+    -- nonzero x in V of the Rayleigh quotient *is* an eigenvalue of T
+    -- (cast to ℂ since `T : H →ₗ[ℂ] H` carries ℂ-valued eigenvalues).
+    Module.End.HasEigenvalue (T : H →ₗ[ℂ] H)
+      (((⨅ V : { V : Submodule ℂ H // Module.finrank ℂ V = k + 1 },
+          ⨆ x : { x : V.val // (x : H) ≠ 0 },
+            T.rayleighQuotient (x : H)) : ℝ) : ℂ) := by
   sorry
-  -- NOTE: honest companion added session 344 (Stream E).
-  -- Targets the hard direction of Courant-Fischer min-max for general k.
-  -- Mathlib referent: needs a "k-th-eigenvalue = inf-sup" statement
-  -- mirroring `LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional`
-  -- but for intermediate k. Approach: induction on k via
+  -- NOTE: honest companion. Pre-394 statement was ∃ lam : ℝ, lam = X
+  -- (VACUOUS — provable by ⟨X, rfl⟩ without using any hypothesis about T).
+  -- Session 394 reformulated to mirror Mathlib's
+  -- `LinearMap.IsSymmetric.hasEigenvalue_iSup_of_finiteDimensional`:
+  -- the inf-sup IS an eigenvalue. Targets the hard direction of
+  -- Courant-Fischer min-max for general k. Approach: induction on k via
   -- `LinearMap.IsSymmetric.eigenvectorBasis` and orthogonal-complement
-  -- restriction. Estimated ~200 LOC.
+  -- restriction; Mathlib gap is the intermediate-k inf-sup-as-eigenvalue
+  -- statement (smallest/largest cases already in Mathlib). ~200 LOC.
 
 /-! ### Type checks -/
 
