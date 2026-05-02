@@ -156,14 +156,14 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Lean source files | 228 |
 | Lines of Lean | 150747 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
-| Open sorrys | 6 (precisely typed) |
-| Headline done | 781 = 694 genuine + 20 specified + 66 axiom-discharged + 1 vacuous |
-| Axioms | 120 across ≈55 files; ~33% with experimental coverage; trust-weighted avg 1.89 (target ≤ 2.20) |
+| Open sorrys | 4 (precisely typed) |
+| Headline done | 783 = 695 genuine + 20 specified + 67 axiom-discharged + 1 vacuous |
+| Axioms | 121 across ≈55 files; ~33% with experimental coverage; trust-weighted avg 1.89 (target ≤ 2.20) |
 | Experiments | 190 across 55 Validation/ files (7 domains — the "PDG for proof assistants") |
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 222 (across 11 phases, 0–10) |
 | Heartbeats (Claude.Nature.md) | 146 |
-| Development sessions | 393 |
+| Development sessions | 394 |
 | Integrity checks | 22 dimensions (automated) |
 | Build status | Clean (`lake build` passes, 8532 jobs) |
 | Lean / Mathlib | 4.30.0-rc1 |
@@ -374,7 +374,7 @@ PhysProof/
 
 ## Selected proven results
 
-As of session 392: 781 headline theorems done (694 genuine + 20 specified + 66 axiom-discharged + 1 vacuous) against 0 attackable open sorrys (3 statement-level findings from session 347 remain — they need *reformulation*, not proof effort), 3 stuck (all paper-§8 permanent admissions). Session 392 retired the headline `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP form, Yarotsky 2017 Proposition 2) — the longest single-target arc in the project (s346 → s392, 8 sessions, 11 proof iterations) closes by composition: today's `yarotskyApprox_affine_on_subinterval` + `uniformPLApprox_eq_yarotskyApprox_on_unit_interval` together pin the bridge `uniformPLApprox K = yarotskyApprox K` on `[0, 1]`, and the headline retires by composition with `yarotskyMLP_apply_eq_uniformPLApprox` (s358) and `yarotskyApprox_error_bound_scaled` (s346). 190 experiments across 55 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments (information_theory expanded session 331 to 28 entries; cosmology_gravity expanded session 348 via `ClassicalAndPTATest` to 23; UltimateLaptopTest s391 added 3 more to information_theory bringing it to 31). Highlights:
+As of session 394: 783 headline theorems done (695 genuine + 20 specified + 67 axiom-discharged + 1 vacuous) against 0 attackable open sorrys (1 statement-level finding remains — `truncation_eigenvalue_upper_bound_unconditional` reformulated session 394 to honest `HasEigenvalue` claim against the open Mathlib intermediate-k Courant-Fischer gap), 3 stuck (all paper-§8 permanent admissions). Session 394 reformulated all three statement-level findings flagged by session 347's verifier: `KraftInequalityHolds.placeholder_unconditional` was hypothesis-FALSE (the bridge `∃ _f : programs → S, True` is satisfied by any function) — strengthened to length-preserving bijection `∃ f : programs ≃ S, ∀ p, (f p).val.length = length p.val` and the proof closes via `tsum_fintype` + `Equiv.sum_comp` + `Finset.sum_attach` + `kraft_mcmillan_inequality` (no sorry). `clebschGordanDecomp_unconditional` was Nonempty-of-an-opaque-type — axiom-discharged against new named `clebschGordan_equivariant_iso_inhabited_axiom` in `mathlibDebtItems` (retirement plan: SU(2) representation infrastructure ~500-1000 LOC, Hall *Lie Groups* Thm 4.18). Session 392 retired the headline `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP form, Yarotsky 2017 Proposition 2) — the longest single-target arc in the project (s346 → s392, 8 sessions, 11 proof iterations) closes by composition: today's `yarotskyApprox_affine_on_subinterval` + `uniformPLApprox_eq_yarotskyApprox_on_unit_interval` together pin the bridge `uniformPLApprox K = yarotskyApprox K` on `[0, 1]`, and the headline retires by composition with `yarotskyMLP_apply_eq_uniformPLApprox` (s358) and `yarotskyApprox_error_bound_scaled` (s346). 190 experiments across 55 validation files ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments (information_theory expanded session 331 to 28 entries; cosmology_gravity expanded session 348 via `ClassicalAndPTATest` to 23; UltimateLaptopTest s391 added 3 more to information_theory bringing it to 31). Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 
@@ -495,7 +495,7 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 
 ## Feasibility
 
-Counts as of session 392 (2026-05-01): 787 declarations · 781 honest headline done (694 genuine + 20 specified + 66 axiom-discharged + 1 vacuous) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 0 attackable open (3 statement-level findings remain — they need *reformulation*, not proof) · 120 axioms (avg trust level 1.89, exceeding the 2.20 target) · 190 experiments across 55 `Validation/` files in 7 domains. **All five pillars + L5 audit SHAPED**; v4.0.0 release-audit BLOCKED only on the Mathlib upstream criterion (0 of 3+ PRs filed). Session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
+Counts as of session 394 (2026-05-02): 787 declarations · 783 honest headline done (695 genuine + 20 specified + 67 axiom-discharged + 1 vacuous) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 0 attackable open · 1 statement-level finding (truncation_eigenvalue_upper_bound_unconditional reformulated s394 to honest HasEigenvalue claim, blocked on intermediate-k Courant-Fischer Mathlib gap) · 121 axioms (avg trust level 1.89, exceeding the 2.20 target) · 190 experiments across 55 `Validation/` files in 7 domains. **All five pillars + L5 audit SHAPED**; v4.0.0 release-audit BLOCKED only on the Mathlib upstream criterion (0 of 3+ PRs filed). Session 394 reformulated three session-347 statement-level findings: Kraft inequality (FALSE hypothesis → length-preserving bijection, proof closes), truncation eigenvalue (VACUOUS conclusion → HasEigenvalue claim, honest sorry on Mathlib gap), and Clebsch-Gordan iso (Nonempty-of-opaque-type → axiom-discharge against new named mathlibDebtItems entry). Session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
 
 | Tier | Target | Status |
 |------|--------|--------|
