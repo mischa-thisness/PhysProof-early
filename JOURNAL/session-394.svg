@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Georgia, serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10172a"/>
+      <stop offset="1" stop-color="#1c2740"/>
+    </linearGradient>
+    <linearGradient id="redToGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff8da3"/>
+      <stop offset="1" stop-color="#a4f0c8"/>
+    </linearGradient>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5dd5ff"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#bgGrad)"/>
+
+  <!-- Title strip -->
+  <text x="450" y="28" text-anchor="middle" font-size="17" fill="#e8f0ff" font-weight="bold">
+    session 394 · the statement is the proof's foundation
+  </text>
+  <text x="450" y="48" text-anchor="middle" font-size="11" fill="#9bb0d0" font-style="italic">
+    three statement-level findings reformulated · each in a different honest shape
+  </text>
+
+  <!-- Three reformulation panels, side-by-side -->
+  <g transform="translate(20, 70)" font-family="ui-monospace, Consolas, monospace">
+
+    <!-- Panel 1: Kraft inequality — FALSE hypothesis → length-preserving bijection (proof closes) -->
+    <g>
+      <rect x="0" y="0" width="280" height="170" rx="6" fill="#1a2438" stroke="#3a4868"/>
+      <text x="140" y="18" text-anchor="middle" font-size="11" fill="#a4f0c8" font-weight="bold">Kraft inequality · FALSE → PROVED</text>
+
+      <text x="14" y="38" font-size="9" fill="#ff8da3">before</text>
+      <text x="14" y="54" font-size="9" fill="#e8f0ff">∃ _f : programs → S,</text>
+      <text x="14" y="67" font-size="9" fill="#e8f0ff">     True</text>
+      <text x="14" y="82" font-size="8" fill="#9bb0d0" font-style="italic">any function satisfies — vacuous</text>
+
+      <line x1="14" y1="94" x2="266" y2="94" stroke="#3a4868" stroke-dasharray="2,3"/>
+
+      <text x="14" y="110" font-size="9" fill="#a4f0c8">after</text>
+      <text x="14" y="126" font-size="9" fill="#e8f0ff">∃ f : programs ≃ S,</text>
+      <text x="14" y="139" font-size="9" fill="#e8f0ff">  ∀ p, (f p).val.length</text>
+      <text x="14" y="152" font-size="9" fill="#e8f0ff">      = length p.val</text>
+
+      <text x="180" y="139" font-size="8" fill="#5dd5ff" font-style="italic">no sorry</text>
+      <text x="180" y="152" font-size="8" fill="#5dd5ff" font-style="italic">~30 LOC</text>
+    </g>
+
+    <!-- Panel 2: truncation eigenvalue — VACUOUS ∃ → HasEigenvalue (honest sorry) -->
+    <g transform="translate(295, 0)">
+      <rect x="0" y="0" width="280" height="170" rx="6" fill="#1a2438" stroke="#3a4868"/>
+      <text x="140" y="18" text-anchor="middle" font-size="11" fill="#ffd166" font-weight="bold">truncation · VACUOUS → HONEST</text>
+
+      <text x="14" y="42" font-size="9" fill="#ff8da3">before</text>
+      <text x="14" y="58" font-size="9" fill="#e8f0ff">∃ (lam : ℝ),</text>
+      <text x="14" y="71" font-size="9" fill="#e8f0ff">  lam = (inf-sup expr)</text>
+      <text x="14" y="86" font-size="8" fill="#9bb0d0" font-style="italic">⟨X, rfl⟩ closes — vacuous</text>
+
+      <line x1="14" y1="98" x2="266" y2="98" stroke="#3a4868" stroke-dasharray="2,3"/>
+
+      <text x="14" y="114" font-size="9" fill="#a4f0c8">after</text>
+      <text x="14" y="130" font-size="9" fill="#e8f0ff">HasEigenvalue T</text>
+      <text x="14" y="143" font-size="9" fill="#e8f0ff">  ((inf-sup expr) : ℂ)</text>
+
+      <text x="14" y="166" font-size="8" fill="#5dd5ff" font-style="italic">sorry remains, but honest</text>
+    </g>
+
+    <!-- Panel 3: ClebschGordan — opaque-type Nonempty → named axiom-discharge -->
+    <g transform="translate(580, 0)">
+      <rect x="0" y="0" width="280" height="170" rx="6" fill="#1a2438" stroke="#3a4868"/>
+      <text x="140" y="18" text-anchor="middle" font-size="11" fill="#5dd5ff" font-weight="bold">CG iso · OPAQUE → NAMED AXIOM</text>
+
+      <text x="14" y="42" font-size="9" fill="#ff8da3">before</text>
+      <text x="14" y="58" font-size="9" fill="#e8f0ff">opaque CGEquivIso : Type</text>
+      <text x="14" y="71" font-size="9" fill="#e8f0ff">∴ Nonempty (CGEquivIso _) := sorry</text>
+      <text x="14" y="86" font-size="8" fill="#9bb0d0" font-style="italic">opaque ⇒ no Lean inhabitation path</text>
+
+      <line x1="14" y1="98" x2="266" y2="98" stroke="#3a4868" stroke-dasharray="2,3"/>
+
+      <text x="14" y="114" font-size="9" fill="#a4f0c8">after</text>
+      <text x="14" y="130" font-size="9" fill="#e8f0ff">axiom CG_iso_inhabited :</text>
+      <text x="14" y="143" font-size="9" fill="#e8f0ff">  Nonempty (CGEquivIso _)</text>
+
+      <text x="14" y="166" font-size="8" fill="#5dd5ff" font-style="italic">tracked in mathlibDebtItems</text>
+    </g>
+  </g>
+
+  <!-- Bottom strip: secondary outcomes -->
+  <g transform="translate(0, 250)">
+    <rect x="0" y="0" width="900" height="50" fill="#0a0e1a" opacity="0.75"/>
+
+    <!-- Three small annotations -->
+    <text x="20" y="20" font-size="10" fill="#9bb0d0">deploy fix:</text>
+    <text x="100" y="20" font-size="10" fill="#e8f0ff">POST-DEPLOY ISSUES</text>
+    <text x="220" y="20" font-size="10" fill="#5dd5ff">↦</text>
+    <text x="240" y="20" font-size="10" fill="#a4f0c8">Layer 1 informational only</text>
+
+    <text x="450" y="20" font-size="10" fill="#9bb0d0">pillar rotation:</text>
+    <text x="540" y="20" font-size="10" fill="#e8f0ff">yang-mills</text>
+    <text x="610" y="20" font-size="10" fill="#5dd5ff">↦</text>
+    <text x="630" y="20" font-size="10" fill="#ffd166">riemann</text>
+    <text x="685" y="20" font-size="9" fill="#9bb0d0" font-style="italic">(all 5 SHAPED)</text>
+
+    <text x="20" y="40" font-size="10" fill="#9bb0d0">proposals queue:</text>
+    <text x="115" y="40" font-size="10" fill="#e8f0ff">10 → 6</text>
+    <text x="170" y="40" font-size="9" fill="#9bb0d0" font-style="italic">(4 stale drift snapshots withdrawn)</text>
+
+    <text x="450" y="40" font-size="10" fill="#9bb0d0">honesty bookkeeping:</text>
+    <text x="570" y="40" font-size="10" fill="#e8f0ff">open 6 → 4</text>
+    <text x="650" y="40" font-size="9" fill="#9bb0d0" font-style="italic">· axioms +1 named, in mathlibDebtItems</text>
+  </g>
+</svg>
