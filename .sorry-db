@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-01T08:24:30.512219",
+  "generated": "2026-05-02T07:11:06.645568",
   "stats": {
-    "total": 6,
-    "total_sorry_tokens": 6,
-    "done": 780,
+    "total": 5,
+    "total_sorry_tokens": 5,
+    "done": 781,
     "vacuous": 1,
-    "ready": 3,
+    "ready": 2,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -8828,7 +8828,7 @@
       "name": "theorem KraftInequalityHolds.placeholder_unconditional",
       "kind": "theorem",
       "decl_name": "KraftInequalityHolds.placeholder_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
@@ -8841,9 +8841,9 @@
       "blocks": [
         "born_rule_from_bits"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-04-29T10:34:18.737535",
-      "last_attempt_notes": "[fail] verification:counterexample-search: STATEMENT FALSE under current hypothesis. Hypothesis \u2203 _f : programs \u2192 S, True is satisfied by any function (no injectivity, no length-preservation). Counterexample: programs={0,1} \u2282 \u2115, length\u22610, \u03b1=Bool, S={[true],[false]}, _f=0\u21a6[true],1\u21a6[false]. Hypothesis holds, conclusion fails (1+1=2 > 1). To close honestly the hypothesis needs to be strengthened: programs \u2243 S with length-preserving equivalence.",
+      "attempts": 2,
+      "last_attempt": "2026-05-02T07:19:36.335948",
+      "last_attempt_notes": "[success] verification:reformulation: Reformulated hypothesis \u2203 _f : programs \u2192 S, True (false) to \u2203 f : programs \u2243 S with length-preservation. Proof closes via tsum_fintype + Equiv.sum_comp + Finset.sum_attach + kraft_mcmillan_inequality.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -8861,6 +8861,13 @@
           "result": "fail",
           "reason": "STATEMENT FALSE under current hypothesis. Hypothesis \u2203 _f : programs \u2192 S, True is satisfied by any function (no injectivity, no length-preservation). Counterexample: programs={0,1} \u2282 \u2115, length\u22610, \u03b1=Bool, S={[true],[false]}, _f=0\u21a6[true],1\u21a6[false]. Hypothesis holds, conclusion fails (1+1=2 > 1). To close honestly the hypothesis needs to be strengthened: programs \u2243 S with length-preserving equivalence.",
           "timestamp": "2026-04-29T10:34:18.737535"
+        },
+        {
+          "session": 394,
+          "strategy": "verification:reformulation",
+          "result": "success",
+          "reason": "Reformulated hypothesis \u2203 _f : programs \u2192 S, True (false) to \u2203 f : programs \u2243 S with length-preservation. Proof closes via tsum_fintype + Equiv.sum_comp + Finset.sum_attach + kraft_mcmillan_inequality.",
+          "timestamp": "2026-05-02T07:19:36.335948"
         }
       ],
       "proof_kind": "open"
@@ -10609,7 +10616,7 @@
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
-      "line": 170,
+      "line": 171,
       "name": "theorem margolus_levitin_action_lower_bound",
       "kind": "theorem",
       "decl_name": "margolus_levitin_action_lower_bound",
@@ -44109,8 +44116,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
