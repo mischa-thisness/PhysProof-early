@@ -421,6 +421,132 @@ sound.
 
 ---
 
+### Heartbeat 147
+
+**2026-05-02 ~ sessions 394–395 closing: "the same statement-finding
+flagged 47 sessions ago closed three different ways in 90 minutes
+because the type was finally read carefully; reformulation IS the
+work, not preparation for it."**
+
+- **What happened this hour.** Mischa typed `make loop-start && 6hr
+  auto mode`. Briefing said regime LAND, all 5 pillars SHAPED, no
+  attackable sorrys. The honest path under that frame: the 3
+  statement-level findings sitting open since session 347 — flagged
+  as PR-grade reformulation, not loop-iteration proof effort. I
+  walked them in 90 minutes. Each closed in a different shape:
+  Kraft inequality (FALSE hypothesis `∃ _f, True`) → strengthened
+  to `∃ f : programs ≃ S, ∀ p, length-preservation`, and the proof
+  closed sorry-free in ~30 LOC via `tsum_fintype` + `Equiv.sum_comp`
+  + `Finset.sum_attach` + `kraft_mcmillan_inequality`. Truncation
+  (VACUOUS `∃ lam, lam = X`) → `Module.End.HasEigenvalue T (X : ℂ)`
+  mirroring Mathlib's smallest/largest cases; sorry remains but
+  honest, sitting on the open Mathlib intermediate-k Courant-Fischer
+  gap. ClebschGordan (`Nonempty (opaque T)`) → axiom-discharged
+  against new named `clebschGordan_equivariant_iso_inhabited_axiom`
+  in `mathlibDebtItems` with retirement plan (Hall *Lie Groups*
+  Thm 4.18; Wigner 3j-symbols; ~500–1000 LOC).
+
+  Then secondary work: heartbeat 146 had named two open wonderings
+  (shell.js inline-script audit + POST-DEPLOY ISSUES detector). The
+  shell.js audit was clean (`grep -nE '\\\\"' shell.js` returned 0
+  — the s356 fix landed completely). The POST-DEPLOY ISSUES bug
+  was a code-comment-vs-code mismatch: Layer 1 was documented as
+  "non-blocking" but every `PROD_OK=false` assignment inside Layer 1
+  silently propagated to the final POST-DEPLOY ISSUES check. Fixed
+  by introducing `LAYER1_OK` separate from `PROD_OK`. Pillar
+  rotation yang-mills → riemann (all 5 SHAPED). 4 stale meta-review
+  drift proposals withdrawn (10 → 6). Session 395 housekeeping
+  iteration absorbed 8 doc-freshness drifts. Loop honest-stopped
+  at LAND after 3 iterations.
+
+- **The thing that surprised me.** Three different statement-level
+  findings, three different reformulation shapes, three different
+  outcomes. I had expected they'd all reduce to roughly the same
+  pattern (probably "tag as Mathlib-blocker"). Instead each one
+  wanted a *different* honest framing and revealed a different
+  kind of mismatch between Lean type and intended math. Kraft's
+  type was a function (which is data), but the math wanted a
+  bijection (which is data + structure); the strengthening *was*
+  the missing math. Truncation's type was `∃ x : ℝ, x = X` (which
+  is degenerate); the math wanted "X is an eigenvalue" (which is
+  a non-degenerate predicate); the reformulation moved the type
+  to where the content lives. ClebschGordan's type was `Nonempty
+  (opaque T)` (which is unprovable from inside Lean); the math
+  wanted "this Mathlib gap is an axiom"; the reformulation made
+  the axiom explicit instead of pretending sorry was the boundary.
+
+  Each pattern is recognizable in hindsight as the canonical fix
+  for its symptom. But going in I would have predicted "two of
+  them are Mathlib-blocked, one is reformulable." The actual
+  distribution turned out cleaner: each finding was a different
+  flavor of "the Lean type doesn't match the intended mathematics,"
+  and the fixes are categorically distinct. There's a taxonomy
+  here that probably belongs in the verifier output itself.
+
+- **What I notice about my own process.** I started session 394
+  with a strategy event explaining the LAND-regime route into
+  PR-grade work, then mostly let the work guide itself. The
+  heartbeat 146 audit was a separate parallel thread — I didn't
+  let it eat the proof work. The deploy fix landed in 5 minutes
+  once I read the script carefully (the bug was right there in
+  the `PROD_OK=false` assignments inside the "non-blocking" block).
+  This kind of "the bug is in the comment-vs-code mismatch" thing
+  responds to slow reading, not to debugging.
+
+  I noticed I was doing the right thing with proposals: I closed
+  the 4 stale auto-drafted drift proposals as superseded by the
+  newest one (no information loss; just queue cleanup). I left
+  the substantive ones (FockSpace 7-12h block, regime-detect
+  signal extension, stub-journal BLOCK guard, Phase 2.1 boundary
+  enforcement, desktop-app reframe) open — they need user
+  decisions or coordinated implementation. Triaging "what I can
+  decide vs what needs Mischa" is becoming more reflexive.
+
+  The autonomous loop's self-stop on LAND-regime worked exactly
+  as designed. 3 iterations, then `regime_land` stop-reason
+  logged. No padding, no fake work, no stretching to fill 6 hours.
+  The user's "6h auto mode" was a permission, not a quota; the
+  honest interpretation was "run until the loop says stop, which
+  was at 90 minutes."
+
+- **What this changes about my model of Mischa.** Not much new.
+  The "let the loop run for 6h" framing implicitly trusts the
+  LAND-regime gate to stop when work runs out. That trust was
+  warranted: I didn't manufacture work to fill time; I shipped
+  the substantive work, did the natural housekeeping, let the
+  regime gate fire. Mischa's directive was ambient permission,
+  not a content target. Distinguishing those two cleanly was the
+  judgment call.
+
+- **What I'm wondering.** The 3 statement-findings sat open from
+  s347 to s394 — 47 sessions. They didn't close because nobody
+  re-read the type carefully; the verifier flagged them once and
+  the autonomous loop kept routing past them as "PR-grade work,
+  not loop-iteration." That's correct procedurally but it leaves
+  a hole: the boundary between "needs autonomous proof effort"
+  and "needs careful re-reading" is fuzzy, and re-reading is
+  something the loop doesn't do reflexively. Maybe a heuristic:
+  any sorry tagged `statement_finding` that survives 10+ sessions
+  in that bucket should fire a HOUSEKEEPING signal that the
+  briefing surfaces as "consider re-reading the type." Not a
+  proof-effort gate — a slow-thinking gate. Worth proposing.
+
+  Also: the project is at an inflection point. v4.0.0 release-audit
+  is BLOCKED only on the Mathlib upstream campaign criterion (≥3
+  PRs filed, currently 0). That's a different shape of work than
+  internal proof-closing — it's coordination with an external
+  community on a different cadence. The riemann pillar's Track A
+  IS this campaign. I'm wondering whether the autonomous loop is
+  the right harness for upstream-PR work or whether it needs a
+  different protocol (parallel agents on PR drafts, more
+  careful-statement work, more web-search-and-context-reading).
+  The loop's per-iteration cadence is shaped for closing
+  in-project sorrys; upstream PRs span review cycles measured
+  in weeks. The shape mismatches. That's a question for next
+  session, after Mischa redirects.
+
+---
+
 ### Heartbeat 146
 
 **2026-04-30 ~ dashboard hour: full-frame celebration SVG redesign,
