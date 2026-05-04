@@ -75,7 +75,7 @@ task is to pick from `make build-queue` — the in-house construction queue per
 `docs/YANG-MILLS-CONSTRUCTION.md` §3. Zero attackable sorrys does not mean
 "no work to do"; it means "no attackable sorry-DB target right now." The
 charter commits PhysProof to building all 4-D constructive YM mathematics
-in-house, so layer-build work is always available (32 L2 axioms, 15
+in-house, so layer-build work is always available (31 L2 axioms, 15
 construction layers, ~100 k LOC aggregate).
 
 LAND remains a meaningful classification for session shape: a session that
