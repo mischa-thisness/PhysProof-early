@@ -3208,6 +3208,7 @@ var VIEW_TITLES = {
   falsifiers: 'PhysProof \\u2014 How Would PhysProof Be Wrong?',
   lessons: 'PhysProof \\u2014 Lessons Learned',
   'honest-history': 'PhysProof \\u2014 Honest-Count Trajectory',
+  'axiom-sim': 'PhysProof \\u2014 Axiom-Discharge Simulator',
 };
 var VIEW_IDS = {
   '/': 'graph',
@@ -3217,6 +3218,7 @@ var VIEW_IDS = {
   '/falsifiers': 'falsifiers',
   '/lessons': 'lessons',
   '/honest-history': 'honest-history',
+  '/axiom-simulator': 'axiom-sim',
 };
 
 // =====================================================// Graph data — layout, fallbacks & node builder
@@ -12080,6 +12082,116 @@ function renderHonestHistoryView() {
   _surfaceShell('Honest-Count Trajectory', 'Watching the honest count evolve over ' + (maxS - minS + 1) + ' sessions. Are we proving more <em>genuinely</em>, or just shuffling buckets?', chart + bucketHtml);
 }
 
+// ---- F7: Axiom-discharge simulator ---------------------------------------
+function renderAxiomSimulatorView() {
+  var ax = (typeof intelData !== 'undefined' && intelData && (intelData.axiom_stratification || intelData.axioms)) || null;
+  if (!ax) {
+    if (typeof loadIntelData === 'function') loadIntelData().then(function() { renderAxiomSimulatorView(); });
+    _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-loading"><div class="state-headline">Loading axiom stratification\\u2026</div></div>');
+    return;
+  }
+  var axioms = ax.axioms || ax.entries || (Array.isArray(ax) ? ax : []);
+  if (!axioms.length && ax.by_level) {
+    Object.keys(ax.by_level).forEach(function(lvl) {
+      (ax.by_level[lvl] || []).forEach(function(a) { axioms.push(Object.assign({ level: lvl }, a)); });
+    });
+  }
+  if (!axioms.length) {
+    _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-empty"><div class="state-headline">No axiom data loaded</div><div>Run <code>make axiom-stratification</code> then push.</div></div>');
+    return;
+  }
+  var selected = window._axSimSel || axioms[0].name || axioms[0].axiom || '';
+  function findAxiom(name) {
+    return axioms.find(function(a) { return (a.name || a.axiom) === name; }) || null;
+  }
+  var sel = findAxiom(selected) || axioms[0];
+  var deps = (sel && (sel.dependents || sel.unblocks || sel.affects)) || [];
+  var depCount = Array.isArray(deps) ? deps.length : 0;
+  var levelLabel = ['kernel','mathlib-debt','physics-standard','physics-extended','placeholder'];
+  function lvlColor(l) {
+    var n = parseInt(l, 10);
+    if (n <= 1) return 'var(--green)';
+    if (n === 2) return 'var(--cyan)';
+    if (n === 3) return 'var(--blue)';
+    if (n === 4) return 'var(--amber)';
+    return 'var(--red)';
+  }
+  var listHtml = axioms.slice(0, 200).map(function(a) {
+    var n = a.name || a.axiom || '';
+    var l = a.level != null ? a.level : (a.trust_level != null ? a.trust_level : 4);
+    var d = (a.dependents || a.unblocks || a.affects || []).length || 0;
+    var active = n === (sel && (sel.name || sel.axiom));
+    return '<button class="ax-row' + (active ? ' active' : '') + '" data-name="' + esc(n) + '" type="button" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:7px 10px;background:' + (active ? 'var(--bg2)' : 'transparent') + ';border:0;border-bottom:1px solid var(--border);color:var(--text);font-family:JetBrainsMono,monospace;font-size:11px;cursor:pointer;border-left:2px solid ' + (active ? 'var(--amber)' : 'transparent') + '">'
+      + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">' + esc(n) + '</span>'
+      + '<span style="display:flex;gap:8px;align-items:center;flex-shrink:0">'
+      + '<span style="font-size:9px;color:' + lvlColor(l) + ';border:1px solid ' + lvlColor(l) + ';padding:0 5px;border-radius:9px">L' + esc(String(l)) + '</span>'
+      + (d ? '<span style="font-size:9px;color:var(--blue)">' + d + ' dep</span>' : '')
+      + '</span>'
+      + '</button>';
+  }).join('');
+  var detail = '<div style="background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:14px 16px">'
+    + '<div style="font-family:JetBrainsMono,monospace;font-size:13px;color:var(--text-bright);margin-bottom:6px;word-break:break-all">' + esc(sel.name || sel.axiom || '') + '</div>'
+    + '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px">'
+    + '<span style="font-size:10px;color:var(--text3)">Trust level <strong style="color:' + lvlColor(sel.level || sel.trust_level) + '">L' + esc(String(sel.level != null ? sel.level : (sel.trust_level != null ? sel.trust_level : '?'))) + '</strong> (' + esc(levelLabel[parseInt(sel.level || sel.trust_level, 10)] || 'unknown') + ')</span>'
+    + '<span style="font-size:10px;color:var(--text3)">Dependents <strong style="color:var(--blue)">' + depCount + '</strong></span>'
+    + '</div>'
+    + (sel.retirement_plan ? '<div style="background:var(--bg2);border-left:2px solid var(--green);padding:8px 12px;margin:8px 0;font-size:11px;color:var(--text2);border-radius:0 4px 4px 0"><strong style="color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">retirement plan</strong>' + esc(sel.retirement_plan) + '</div>' : '')
+    + (sel.justification ? '<div style="font-size:11px;color:var(--text2);margin:8px 0;line-height:1.5"><strong style="color:var(--text-bright);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">justification</strong>' + esc(sel.justification) + '</div>' : '')
+    + '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">'
+    + '<div style="font-size:11px;color:var(--text);font-weight:600;margin-bottom:8px">If discharged today, this would unblock:</div>'
+    + (depCount ? '<ul style="margin:0;padding-left:20px;font-family:JetBrainsMono,monospace;font-size:11px;color:var(--green)">' + (Array.isArray(deps) ? deps : []).slice(0, 12).map(function(d) { return '<li style="margin-bottom:2px">' + esc(typeof d === 'string' ? d : (d.name || d.id || '')) + '</li>'; }).join('') + '</ul>' : '<div style="font-size:11px;color:var(--text3);font-style:italic">No tracked dependents \\u2014 axiom is leaf-level (or graph not yet populated).</div>')
+    + (depCount > 12 ? '<div style="font-size:10px;color:var(--text3);margin-top:6px">\\u2026 and ' + (depCount - 12) + ' more</div>' : '')
+    + '</div>'
+    + '</div>';
+  var html = '<div style="display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start">'
+    + '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;max-height:70vh;overflow-y:auto">'
+    + '<div style="padding:10px 12px;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px;border-bottom:1px solid var(--border);background:var(--bg1)">' + axioms.length + ' axioms</div>'
+    + listHtml
+    + '</div>'
+    + '<div>' + detail + '</div>'
+    + '</div>';
+  _surfaceShell('Axiom-Discharge Simulator', 'Pick any open axiom to see what discharging it would unlock. Each axiom is an honest admission paired with a retirement plan; this view turns the dependency graph into a strategic-triage tool.', html);
+  document.querySelectorAll('.ax-row').forEach(function(r) {
+    r.addEventListener('click', function() {
+      window._axSimSel = r.getAttribute('data-name');
+      renderAxiomSimulatorView();
+    });
+  });
+}
+
+// ---- F11: Claude's mood corner widget ------------------------------------
+// Small floating chip (graph view only, dismissible) reading regime + last
+// session vibe. The project tracks affect explicitly; surfacing a tiny
+// emotional reading turns that data into texture.
+var MOOD_DISMISS_KEY = 'physproof.mood.dismissed.session';
+function renderClaudeMood() {
+  if (currentView !== 'graph') return;
+  var existing = document.getElementById('claude-mood-chip');
+  var sessions = (appData && appData.sessions) || [];
+  var latest = sessions[sessions.length - 1] || {};
+  var sid = latest.session_id || latest.id || '?';
+  try {
+    if (localStorage.getItem(MOOD_DISMISS_KEY) === String(sid)) {
+      if (existing) existing.remove();
+      return;
+    }
+  } catch (_) {}
+  var regime = (appData && appData.sessionVitals && appData.sessionVitals.regime) || 'PROOF';
+  var faces = {
+    PROOF: { emoji: '\\u270d\\ufe0f', mood: 'focused', tip: 'Working a sorry — attackable pool non-empty.', color: 'var(--green)' },
+    HOUSEKEEPING: { emoji: '\\ud83e\\uddf9', mood: 'tidying', tip: 'Tooling/audit work; landing soon.', color: 'var(--cyan)' },
+    LAND: { emoji: '\\ud83d\\udecc', mood: 'resting', tip: 'No attackable sorrys; honest landing.', color: 'var(--purple)' }
+  };
+  var f = faces[regime] || faces.PROOF;
+  var html = '<div id="claude-mood-chip" role="status" style="position:fixed;top:8px;right:14px;z-index:80;background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + f.color + ';border-radius:14px;padding:4px 10px 4px 8px;font-size:10px;color:var(--text2);box-shadow:0 1px 3px rgba(0,0,0,0.15);display:flex;align-items:center;gap:6px;font-family:inherit" title="' + esc(f.tip) + '">'
+    + '<span style="font-size:13px">' + f.emoji + '</span>'
+    + '<span>regime: <strong style="color:' + f.color + '">' + esc(regime) + '</strong> \\u00b7 ' + esc(f.mood) + '</span>'
+    + '<button aria-label="Dismiss mood" onclick="(function(){try{localStorage.setItem(\\u0027' + MOOD_DISMISS_KEY + '\\u0027,\\u0027' + esc(String(sid)) + '\\u0027);}catch(_){}var e=document.getElementById(\\u0027claude-mood-chip\\u0027);if(e)e.remove();})();" style="background:none;border:0;color:var(--text3);cursor:pointer;font-size:11px;padding:0 0 0 4px;line-height:1">\\u00d7</button>'
+    + '</div>';
+  if (existing) existing.outerHTML = html;
+  else document.body.insertAdjacentHTML('beforeend', html);
+}
+
 // ---- F3: Living Lighthouse rotating hero (graph view top) ----------------
 var _lighthouseIdx = 0;
 function renderLighthouse() {
@@ -12206,7 +12318,13 @@ function navigateTo(viewId) {
   }
   currentView = viewId;
   syncAPP();
-  var pathMap = { graph: '/', live: '/live' };
+  var pathMap = {
+    graph: '/', live: '/live',
+    sorrys: '/sorrys', paradigm: '/paradigm', learn: '/learn',
+    'awareness-live': '/awareness/live', falsifiers: '/falsifiers',
+    lessons: '/lessons', 'honest-history': '/honest-history',
+    'axiom-sim': '/axiom-simulator'
+  };
   history.pushState({ view: viewId }, '', pathMap[viewId]);
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
   resetPollInterval();
@@ -14969,6 +15087,7 @@ function renderCurrentView() {
   if (currentView === 'graph') {
     renderGraphView();
     if (typeof renderLighthouse === 'function') renderLighthouse();
+    if (typeof renderClaudeMood === 'function') renderClaudeMood();
   } else if (currentView === 'live') {
     renderLiveView();
   } else if (currentView === 'sorrys') {
@@ -14981,6 +15100,8 @@ function renderCurrentView() {
     renderLessonsView();
   } else if (currentView === 'honest-history') {
     renderHonestHistoryView();
+  } else if (currentView === 'axiom-sim') {
+    renderAxiomSimulatorView();
   }
 }
 

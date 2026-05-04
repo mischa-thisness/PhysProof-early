@@ -257,11 +257,56 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
         });
       }
 
+      // /text — plain-text accessible mode (low bandwidth, screen-reader friendly,
+      // RSS-like consumption). Renders current stats + recent events as text.
+      if (path === "/text" || path === "/text.txt") {
+        var lines = [];
+        try {
+          var st = await env.PHYSPROOF.get("current-state", "json");
+          var pk = await env.PHYSPROOF.get("intel-proof-kind", "json");
+          var stats = st && st.sorry_db && st.sorry_db.stats || {};
+          var ev = await env.PHYSPROOF.get("events", "json") || [];
+          var recent = ev.slice(-25).reverse();
+          lines.push("PhysProof — plain text view");
+          lines.push("=".repeat(50));
+          lines.push("");
+          lines.push("Headline:    " + (stats.done || 0) + " proved · " + (stats.total || 0) + " open");
+          if (pk && pk.counts) {
+            lines.push("Genuine:     " + (pk.counts.genuine || 0));
+            lines.push("Conditional: " + (pk.counts.specified || 0));
+            lines.push("Axiom-disch: " + (pk.counts.axiom_discharged || 0));
+            lines.push("Vacuous:     " + (pk.counts.vacuous || 0));
+            lines.push("Stuck:       " + (pk.counts.stuck || 0));
+          }
+          lines.push("");
+          lines.push("Recent activity (last 25):");
+          lines.push("-".repeat(50));
+          recent.forEach(function(e) {
+            var t = e.timestamp || e.received_at || "";
+            var msg = (e.message || "").replace(/\s+/g, ' ').slice(0, 120);
+            lines.push("[" + t.slice(0, 19) + "] " + (e.type || "?").padEnd(12) + " " + (e.target || "").slice(0, 40).padEnd(42) + " " + msg);
+          });
+          lines.push("");
+          lines.push("Routes: / /live /sorrys /paradigm /learn /awareness /awareness/live /falsifiers /lessons /honest-history /axiom-simulator /glossary");
+          lines.push("RSS:    /feed.xml");
+          lines.push("HTML:   /");
+        } catch (e) {
+          lines.push("Error rendering plain text: " + e.message);
+        }
+        return new Response(lines.join("\n"), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "public, max-age=15"
+          })
+        });
+      }
+
       // SPA — serve for all dashboard routes (client-side router reads location.pathname)
       const SPA_ROUTES = new Set([
         "/", "/index.html", "/live",
         "/sorrys", "/paradigm", "/learn",
-        "/awareness/live", "/falsifiers", "/lessons", "/honest-history"
+        "/awareness/live", "/falsifiers", "/lessons", "/honest-history",
+        "/axiom-simulator"
       ]);
       if (SPA_ROUTES.has(path)) {
         var ogDesc = 'Formalizing Yang-Mills from first principles in Lean4.';
