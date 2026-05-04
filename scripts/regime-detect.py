@@ -355,11 +355,12 @@ def format_capsule(data: dict) -> str:
         )
     else:  # LAND
         lines.append(
-            "**Action.** Landing this session is honest, not under-scoping. The "
-            "autonomous loop should terminate rather than cycle another iteration: "
-            "there is no attackable proof work and no detected housekeeping signal. "
-            "Escalate to user context (heartbeat directive, user-provided plan) or "
-            "end the session. Consult `docs/LAND-CRITERIA.md` for the full rule."
+            "**Action.** Per s397 charter, LAND is informational. The autonomous "
+            "loop continues; the iteration's task is to pick from `make build-queue` "
+            "(charter §3 priority order — 31 L2 axioms, 15 construction layers). "
+            "Real loop-stop signals are content-agnostic (rate-limit hit, fail-closed "
+            "regime_error, SVG smoke gate failure) or user-driven (`make loop-end`). "
+            "Consult `docs/YANG-MILLS-CONSTRUCTION.md` and `docs/LAND-CRITERIA.md`."
         )
     return "\n".join(lines)
 
@@ -369,8 +370,9 @@ def main() -> int:
     ap.add_argument("--json", action="store_true",
                     help="Emit JSON to stdout instead of markdown capsule")
     ap.add_argument("--loop-gate", action="store_true",
-                    help="Exit 0 if loop should continue (PROOF / HOUSEKEEPING), "
-                         "1 if it should stop (LAND)")
+                    help="Exit 0 in all classified regimes (PROOF / HOUSEKEEPING / "
+                         "LAND); 1 only on regime_error (fail-closed). Per s397 "
+                         "charter, LAND no longer halts the loop.")
     ap.add_argument("--write-json", metavar="PATH", default=None,
                     help="Write JSON payload to PATH (e.g. .regime.json)")
     ap.add_argument("--capsule", action="store_true",
@@ -386,7 +388,11 @@ def main() -> int:
             print(f"_(write-json failed: {exc})_", file=sys.stderr)
 
     if args.loop_gate:
-        return 0 if data["regime"] in ("PROOF", "HOUSEKEEPING") else 1
+        # s397 charter: LAND no longer halts the loop. All three classified
+        # regimes return 0; only regime_error (caught upstream as "regime not
+        # in the known set") returns 1. The known regimes are PROOF /
+        # HOUSEKEEPING / LAND, all of which return 0 here.
+        return 0 if data["regime"] in ("PROOF", "HOUSEKEEPING", "LAND") else 1
 
     if args.json:
         print(json.dumps(data, indent=2))
