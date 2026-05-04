@@ -348,17 +348,18 @@ def mathlibDebtItems : List String :=
       -- Mathlib referent: Mathlib.RepresentationTheory.Basic has the
       -- abstract structure; smoothness of standard Lie group reps
       -- awaits dedicated Mathlib infrastructure.
-    "pathVelocity_coords_property",
-      -- Tangent-space velocity coordinates of a path in a fiber bundle
-      -- (s346 iter 18 addition). Mathlib referent:
-      -- Mathlib.Geometry.Manifold.MFDeriv + Mathlib.Geometry.Manifold.Tangent;
-      -- the architectural prerequisite is `SmoothManifoldWithCorners`
-      -- structure on the bundle total space. Reference:
-      -- Kobayashi & Nomizu Vol I, Ch. I (tangent vectors of curves).
-      -- This was previously hard-coded L5 by the stratification rule
-      -- `'pathVelocity' in name` (axiom-stratification.py:316); promoted
-      -- to L2 in s348 iter 3 because the Mathlib referent is named
-      -- and concrete (just architectural-upgrade-blocked, not vacuous).
+    -- pathVelocity_coords_property retired session 398:
+    --   the s346 iter-18 axiom statement was just `PathVelocityCoordsProperty P`
+    --   (an existential of a coords assignment that vanishes on constant paths).
+    --   The file's own zero_witness theorem (Connection.lean:743-748) already
+    --   exhibits a closed-form witness `⟨fun _ _ _ => 0, fun _ _ => rfl⟩`. The
+    --   axiom was preserved under an MFDeriv-architectural framing but the
+    --   *existential itself* is provable today without any Mathlib infrastructure.
+    --   Discharge inlines the trivial witness; downstream callers via
+    --   `.choose`/`.choose_spec` are unchanged because Classical.choose extracts
+    --   *some* witness either way. The architectural plan to eventually replace
+    --   `pathVelocity_coords` itself with `mfderivWithin` remains valid as a
+    --   def-replacement, separate from this axiom retirement.
     -- GaussianCharFunctionHolds.placeholder retired session 346 iter 18:
     --   fifth instance of the opaque-as-Prop antipattern (after Truncation
     --   iter 5, Kraft iter 16, ClebschGordan iter 17). Concrete `def`

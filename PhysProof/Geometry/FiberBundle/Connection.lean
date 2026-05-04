@@ -600,41 +600,35 @@ def PathVelocityCoordsProperty (P : Type*) [TopologicalSpace P] : Prop :=
     ∀ (p : P) (t : Set.Icc (0 : ℝ) 1),
       V (fun _ => p) t = fun _ => 0
 
-/-- **Iter-18 Mathlib-debt axiom (session 346, restated form):** the
-    placeholder framework admits a path-velocity-coordinates assignment.
+/-- **Iter-18 retirement (session 398): theorem, no longer an axiom.**
 
-    **Statement.** `PathVelocityCoordsProperty P` for any topological
-    space `P`.
+    The placeholder framework admits a path-velocity-coordinates
+    assignment. Trivially: the zero assignment vanishes on constant
+    paths, satisfying `PathVelocityCoordsProperty P` directly.
 
-    **Why an axiom.** Without `SmoothManifoldWithCorners I P` and
-    `MFDeriv` on `P`, we cannot compute derivatives of paths in `P`.
-    The existential is therefore admitted, with the witness function
-    extracted via `Classical.choose` to define the value-level
-    `pathVelocity_coords`.
+    **Retired by inline witness.** The original axiom (session 346 iter-18)
+    was preserved with the docstring noting that "the trivial assignment
+    `V := fun _ _ _ => 0` is a valid witness." Session 398 read that
+    note and discharged: `⟨fun _ _ _ => 0, fun _ _ => rfl⟩` directly
+    inhabits `PathVelocityCoordsProperty P`. The existential is provable
+    today; no Mathlib infrastructure is required to prove it.
 
-    **Witness exists.** The trivial assignment `V := fun _ _ _ => 0`
-    is a valid witness (vanishes everywhere, including constant paths).
-    The axiom is therefore *not* false (e.g. unlike a "consistent
-    universal velocity field" claim); it is *under-determined* in the
-    placeholder framework, which is the architectural shape of every
-    pre-smooth-manifold velocity statement in this file.
-
-    **Architectural retirement path.** Same as
-    `horizontalLift_ode_existence` (session 252 effort-protocol
-    analysis): re-type `TangentData P` as `TangentSpace I p` for a
-    smooth atlas `I` on `P`, replace the velocity coordinates with
-    `mfderivWithin I (modelWithCornersSelf ℝ ℝ) σ t`. This axiom then
-    discharges from Mathlib infrastructure.
-
-    **Mathlib referent.** `Mathlib.Geometry.Manifold.MFDeriv`
-    (manifold derivative) + `Mathlib.Geometry.Manifold.Tangent`. The
-    architectural prerequisite (`SmoothManifoldWithCorners` structure
-    on `P`) is the actual Mathlib-debt blocker.
+    **What this does and does not change.** The architectural plan to
+    eventually replace `pathVelocity_coords` itself with
+    `mfderivWithin I (modelWithCornersSelf ℝ ℝ) σ t` (under
+    `SmoothManifoldWithCorners I P`) remains valid — but that is a
+    *replacement of the def*, not a discharge of an axiom. The
+    `Classical.choose`-extracted witness via this theorem may be the
+    zero assignment or any other valid witness; downstream code uses
+    only the constant-path-vanishing property which holds for either.
+    The Yang-Mills charter §4 honesty rule (no axiom whose statement
+    is provable) is satisfied by this retirement.
 
     **References.** Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors
     of curves). -/
-axiom pathVelocity_coords_property
-    (P : Type*) [TopologicalSpace P] : PathVelocityCoordsProperty P
+theorem pathVelocity_coords_property
+    (P : Type*) [TopologicalSpace P] : PathVelocityCoordsProperty P :=
+  ⟨fun _ _ _ => 0, fun _ _ => rfl⟩
 
 /-! ### Path β — sub-statements provable from any
 `PathVelocityCoordsProperty` witness
