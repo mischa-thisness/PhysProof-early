@@ -19,7 +19,7 @@ export const THEME_CSS = `
   /* Text hierarchy */
   --text: light-dark(#495057, #ccc);
   --text2: light-dark(#6c757d, #888);
-  --text3: light-dark(#868e96, #666);
+  --text3: light-dark(#868e96, #888);
   --text4: light-dark(#6c757d, #999);
   --heading-color: light-dark(#111111, #eee);
   --text-bright: light-dark(#212529, #ddd);
@@ -31,8 +31,8 @@ export const THEME_CSS = `
   --green: light-dark(#177a5b, #1D9E75);
   --amber: light-dark(#9a6213, #BA7517);
   --red: light-dark(#c43c3b, #E24B4A);
-  --blue: light-dark(#a28de8, #a28de8);
-  --purple: light-dark(#a28de8, #a28de8);
+  --blue: light-dark(#3b5fcc, #a28de8);
+  --purple: light-dark(#6b3fcc, #a28de8);
   --coral: light-dark(#b94c28, #D85A30);
   --pink: light-dark(#802d48, #993556);
   --gray: light-dark(#4e4d4a, #5F5E5A);
@@ -122,7 +122,7 @@ export const THEME_CSS = `
   /* Event type accent colors (unique per-event-type, not reused elsewhere) */
   --ev-pivot: light-dark(#c05510, #E86710);
   --ev-discovery: light-dark(#0879be, #0EA5E9);
-  --ev-translation: light-dark(#a28de8, #a28de8);
+  --ev-translation: light-dark(#6b3fcc, #a28de8);
   --ev-counterexample: light-dark(#b52020, #DC2626);
   --ev-dependency: light-dark(#64748b, #94A3B8);
   --ev-dependency-bg: light-dark(#506275, #64748B);
@@ -132,23 +132,23 @@ export const THEME_CSS = `
 
   /* Detail link badge colors */
   --badge-paper-bg: light-dark(#d6e4f1, #1a2a3a);
-  --badge-paper-text: light-dark(#a28de8, #a28de8);
+  --badge-paper-text: light-dark(#3b5fcc, #a28de8);
   --badge-wiki-bg: light-dark(#d6efd6, #1a2a1a);
   --badge-wiki-text: light-dark(#3a8a3a, #6bbd6b);
   --badge-mathlib-bg: light-dark(#ead6f0, #2a1a2a);
-  --badge-mathlib-text: light-dark(#a28de8, #a28de8);
+  --badge-mathlib-text: light-dark(#6b3fcc, #a28de8);
   --badge-lean-bg: light-dark(#f0ead6, #2a2a1a);
   --badge-lean-text: light-dark(#9a8832, #dbbb5b);
   --badge-textbook-bg: light-dark(#ead6f0, #2a1a2a);
-  --badge-textbook-text: light-dark(#a28de8, #a28de8);
+  --badge-textbook-text: light-dark(#6b3fcc, #a28de8);
   --badge-experiment-bg: light-dark(#d6efd6, #1a2a1a);
   --badge-experiment-text: light-dark(#3a8a3a, #6bbd6b);
   --badge-open-bg: light-dark(#f0ead6, #2a2a1a);
   --badge-open-text: light-dark(#9a8832, #dbbb5b);
 
   /* Misc accent colors */
-  --ant-cargo: light-dark(#a28de8, #a28de8);
-  --sysmetrics-module-text: light-dark(#a08be4, #a08be4);
+  --ant-cargo: light-dark(#6b3fcc, #a28de8);
+  --sysmetrics-module-text: light-dark(#5d49a8, #a08be4);
   --code-block-bg: light-dark(#f1f3f5, #0a0a0a);
 
   /* Graph animation colors */

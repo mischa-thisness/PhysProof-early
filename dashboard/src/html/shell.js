@@ -47,7 +47,7 @@ const HTML_BODY = `
 <!-- App shell: viewport-locked layout -->
 <div id="app-shell">
   <header id="header" role="banner"></header>
-  <main id="content" role="main"></main>
+  <main id="content" role="main" tabindex="-1"></main>
   <footer id="footer" role="contentinfo"></footer>
 </div>
 
@@ -636,6 +636,22 @@ function closeModal(modalId) {
   modal.style.display = 'none';
   releaseFocusTrap(modal);
 }
+
+// Document-level Escape safety-net: if any modal-overlay is visible and the
+// per-modal trap didn't fire (e.g. focus has drifted to the page body), the
+// topmost open modal still closes on Esc.
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Escape') return;
+  var open = document.querySelectorAll('.modal-overlay');
+  for (var i = open.length - 1; i >= 0; i--) {
+    var m = open[i];
+    if (m && m.style && m.style.display && m.style.display !== 'none') {
+      e.preventDefault();
+      closeModal(m.id);
+      return;
+    }
+  }
+});
 
 // Shared scaffold for viewport-filling metric-report modals.
 // spec = { accentColor, header:{title,valueHtml,subtitle,updatedLabel},
@@ -3818,6 +3834,10 @@ function renderHeader() {
   var navLinks = [
     { href: '/', label: 'Graph', id: 'graph', tip: 'Dependency graph of all proof targets' },
     { href: '/live', label: 'Live', id: 'live', tip: 'Real-time session activity feed' },
+    { href: '/sorrys', label: 'Sorrys', id: 'sorrys', tip: 'Wall of open proof obligations' },
+    { href: '/paradigm', label: 'Paradigm', id: 'paradigm', tip: 'Trust pyramid, validation, empirical coverage' },
+    { href: '/learn', label: 'Learn', id: 'learn', tip: 'Diagrams and educational content' },
+    { href: '/awareness', label: 'Awareness', id: 'awareness', tip: 'The Participatory Proof — paper + live A1–A4' },
   ];
   var syncHtml = '';
   var isRecent = false;
@@ -3871,6 +3891,7 @@ function renderHeader() {
   var iconLive = '<svg ' + svgAttrs + '><polyline points="1,10 4,10 6,4 8,16 10,7 12,13 14,10 16,10 19,10"/></svg>';
   var iconJournals = '<svg ' + svgAttrs + '><path d="M2 3.5h5c1.1 0 2.1.5 3 1.3.9-.8 1.9-1.3 3-1.3h5v12h-5c-1.1 0-2.1.5-3 1.3-.9-.8-1.9-1.3-3-1.3H2z"/><line x1="10" y1="4.8" x2="10" y2="16.8"/></svg>';
   var iconSearch = '<svg ' + svgAttrs + '><circle cx="8.5" cy="8.5" r="5.5"/><line x1="13" y1="13" x2="18" y2="18"/></svg>';
+  var iconMore = '<svg ' + svgAttrs + '><circle cx="4" cy="10" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="16" cy="10" r="1.4"/></svg>';
 
   tabBar.innerHTML = '<a href="/" class="bottom-tab-item' + (currentView === 'graph' ? ' active' : '') + '" data-nav="graph">'
     + '<span class="bottom-tab-icon">' + iconGraph + '</span><span>Graph</span></a>'
@@ -3880,6 +3901,8 @@ function renderHeader() {
     + '<span class="bottom-tab-icon">' + iconJournals + '</span><span>Journals</span></a>'
     + '<button class="bottom-tab-item" id="tab-search-toggle" aria-label="Search">'
     + '<span class="bottom-tab-icon">' + iconSearch + '</span><span>Search</span></button>'
+    + '<button class="bottom-tab-item" id="tab-more-toggle" aria-label="More navigation" aria-expanded="false">'
+    + '<span class="bottom-tab-icon">' + iconMore + '</span><span>More</span></button>'
     + '<button class="bottom-tab-item" id="tab-theme-toggle" aria-label="Toggle color theme">'
     + '<span class="bottom-tab-icon" id="tab-theme-icon"></span><span>Theme</span></button>';
 
@@ -3899,6 +3922,50 @@ function renderHeader() {
       // Update tab icon
       var newTheme = document.documentElement.getAttribute('data-theme') || 'light';
       if (tabThemeIcon) tabThemeIcon.innerHTML = newTheme === 'dark' ? iconSun : iconMoon;
+    });
+  }
+
+  // Wire tab bar More button — popover menu for routes that don't fit
+  // the 5-icon mobile nav (Paradigm, Sorrys, Learn, Awareness, In-Verse, Glossary).
+  var tabMoreBtn = document.getElementById('tab-more-toggle');
+  if (tabMoreBtn) {
+    tabMoreBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var existing = document.getElementById('tab-more-menu');
+      if (existing) { existing.remove(); tabMoreBtn.setAttribute('aria-expanded', 'false'); return; }
+      var menu = document.createElement('div');
+      menu.id = 'tab-more-menu';
+      menu.setAttribute('role', 'menu');
+      menu.style.cssText = 'position:fixed;bottom:calc(56px + env(safe-area-inset-bottom));right:8px;z-index:101;background:var(--bg1);border:1px solid var(--border);border-radius:8px;box-shadow:var(--modal-shadow);padding:6px 0;min-width:180px';
+      var items = [
+        { href: '/sorrys', label: 'Wall of Sorrys' },
+        { href: '/paradigm', label: 'Paradigm' },
+        { href: '/learn', label: 'Learn' },
+        { href: '/awareness', label: 'Awareness paper' },
+        { href: '/awareness/live', label: 'AWARENESS live (A1–A4)' },
+        { href: '/falsifiers', label: 'How would PhysProof be wrong?' },
+        { href: '/in-verse', label: 'In-Verse Elephant' },
+        { href: '/lessons', label: 'Lessons learned' },
+        { href: '/glossary', label: 'Glossary' },
+        { href: '/feed.xml', label: 'RSS feed' }
+      ];
+      menu.innerHTML = items.map(function(it) {
+        return '<a href="' + it.href + '" role="menuitem" style="display:block;padding:10px 14px;color:var(--text);text-decoration:none;font-size:13px;border-bottom:1px solid var(--border)" onmouseover="this.style.background=\'var(--bg2)\'" onmouseout="this.style.background=\'\'">' + it.label + '</a>';
+      }).join('');
+      document.body.appendChild(menu);
+      tabMoreBtn.setAttribute('aria-expanded', 'true');
+      function dismiss(ev) {
+        if (ev && (ev.target === tabMoreBtn || tabMoreBtn.contains(ev.target))) return;
+        menu.remove();
+        tabMoreBtn.setAttribute('aria-expanded', 'false');
+        document.removeEventListener('click', dismiss);
+        document.removeEventListener('keydown', escDismiss);
+      }
+      function escDismiss(ev) { if (ev.key === 'Escape') dismiss(); }
+      setTimeout(function() {
+        document.addEventListener('click', dismiss);
+        document.addEventListener('keydown', escDismiss);
+      }, 0);
     });
   }
 
@@ -3949,6 +4016,77 @@ function renderHeader() {
   initStickbug();
   initLinkDelegation();
   initMobileMenu();
+  initWelcomeCard();
+}
+
+// =====================================================// Welcome card — first-visit orientation (cookie-gated)
+// Surfaces value prop + 4 quick paths so a cold visitor isn't left staring
+// at a 150-node graph with no context. Dismiss persists in localStorage.
+
+var WELCOME_DISMISS_KEY = 'physproof.welcome.dismissed.v1';
+function initWelcomeCard() {
+  // Show only on graph view (cold-load landing) and only if user hasn't dismissed
+  if (currentView !== 'graph') return;
+  try {
+    if (localStorage.getItem(WELCOME_DISMISS_KEY)) return;
+  } catch (_) { /* localStorage unavailable — show anyway */ }
+  if (document.getElementById('welcome-card')) return;
+  var card = document.createElement('div');
+  card.id = 'welcome-card';
+  card.className = 'welcome-card';
+  card.setAttribute('role', 'dialog');
+  card.setAttribute('aria-label', 'Welcome to PhysProof');
+  card.innerHTML =
+    '<button class="welcome-card-dismiss" aria-label="Dismiss welcome card" title="Dismiss">&times;</button>'
+    + '<div class="welcome-card-headline">Welcome to PhysProof</div>'
+    + '<div class="welcome-card-prose">A Lean4 formalization of three problems: the <strong>Yang-Mills mass gap</strong> (Clay $1M), Wheeler\'s <strong>"It from Bit"</strong>, and the <strong>AWARENESS</strong> structural predicate. Every proof typechecks; the honest-count framework distinguishes genuine work from the rest.</div>'
+    + '<div class="welcome-card-actions">'
+    + '<a class="welcome-card-action" href="/sorrys">See open sorrys</a>'
+    + '<a class="welcome-card-action" href="/live">Watch live</a>'
+    + '<a class="welcome-card-action" href="/awareness">Awareness paper</a>'
+    + '<button class="welcome-card-action" type="button" id="welcome-cmdk">⌘K command palette</button>'
+    + '</div>'
+    + '<div style="font-size:10px;color:var(--text3)">Press <kbd style="border:1px solid var(--border2);border-radius:3px;padding:0 3px">/</kbd> any time to search.</div>';
+  document.body.appendChild(card);
+  card.querySelector('.welcome-card-dismiss').addEventListener('click', function() {
+    try { localStorage.setItem(WELCOME_DISMISS_KEY, '1'); } catch (_) {}
+    card.remove();
+  });
+  var cmdk = document.getElementById('welcome-cmdk');
+  if (cmdk) cmdk.addEventListener('click', function() {
+    try { localStorage.setItem(WELCOME_DISMISS_KEY, '1'); } catch (_) {}
+    card.remove();
+    if (typeof openCommandPalette === 'function') openCommandPalette();
+  });
+}
+
+// =====================================================// Data staleness indicator
+// If the most recent sync/activity is older than 5 min, show a small pill in
+// the header so viewers can tell the data may be behind.
+function updateStalenessPill() {
+  if (!appData) return;
+  var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
+  var activityTime = appData.lastActivity;
+  var latest = activityTime || syncTime;
+  if (!latest) return;
+  var ageMin = (Date.now() - new Date(latest).getTime()) / 60000;
+  var existing = document.getElementById('staleness-pill');
+  if (ageMin >= 5) {
+    if (!existing) {
+      var pill = document.createElement('span');
+      pill.id = 'staleness-pill';
+      pill.className = 'staleness-pill';
+      pill.title = 'Data is ' + Math.round(ageMin) + ' min old';
+      pill.innerHTML = '⚠ data ' + Math.round(ageMin) + ' min old';
+      var header = document.getElementById('header');
+      if (header) header.appendChild(pill);
+    } else {
+      existing.title = 'Data is ' + Math.round(ageMin) + ' min old';
+      existing.innerHTML = '⚠ data ' + Math.round(ageMin) + ' min old';
+    }
+  } else if (existing) {
+    existing.remove();
+  }
 }
 
 // =====================================================// Global event delegation for paper, lean, and nav links
@@ -4113,7 +4251,8 @@ function renderHeaderHtml(navHtml) {
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);return false" title="First 100 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);return false" title="First 200 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);return false" title="First 300 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Curious\u2011300\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);return false" title="First 400 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Deep\u2011400\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);return false" title="First 500 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Honest\u2011500\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);return false" title="First 600 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Patient\u2011600\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadLucid700();openModal(&apos;lucid700-modal&apos;,this);return false" title="First 700 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Lucid\u2011700\u2011Done</a></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <span class="itfrombit-trigger" id="itfrombit-trigger" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span><span style="color:var(--text-muted);margin:0 8px">|</span><a href="/awareness" target="_blank" rel="noopener" title="The Participatory Proof — a formal scaffolding for digital machine awareness (paper, April 2026)" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">The Participatory Proof</a><span style="color:var(--text-muted);margin:0 8px">|</span><a href="/in-verse" target="_blank" rel="noopener" title="The In-Verse Elephant, Compiled — local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal (paper, April 2026)" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">The In-Verse Elephant</a></div>'
-    + '<div id="stats-inline"></div>'
+    + '<div id="honest-banner" role="region" aria-label="Honest-count breakdown"></div>'
+    + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>'
     + '</div>'
     + '</div>'
     + '<div class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">'
@@ -4489,8 +4628,53 @@ function initVideoPopups() {
   }
 }
 
+// Persistent slim banner above the stats bar surfacing the honest-count breakdown
+// at all times (vs hidden behind the proof-kind modal click). Session 247
+// honesty framework — make the difference between the headline number and the
+// genuine count visible in every view.
+function renderHonestBanner() {
+  var el = document.getElementById('honest-banner');
+  if (!el) return;
+  var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) ? intelData.proof_kind : null;
+  if (!pk) {
+    // Trigger lazy-fetch and re-render once available
+    if (typeof loadIntelData === 'function') {
+      loadIntelData().then(function(data) {
+        if (data && data.proof_kind) renderHonestBanner();
+      });
+    }
+    el.innerHTML = '';
+    return;
+  }
+  var headline = pk.headline_done != null ? pk.headline_done : pk.total_done;
+  var counts = pk.counts || {};
+  var genuine = counts.genuine != null ? counts.genuine : (pk.genuine || 0);
+  var specified = counts.specified != null ? counts.specified : (pk.specified || 0);
+  var axiomDischarged = counts.axiom_discharged != null ? counts.axiom_discharged : (pk.axiom_discharged || 0);
+  var vacuous = counts.vacuous != null ? counts.vacuous : (pk.vacuous || 0);
+  var stuck = counts.stuck != null ? counts.stuck : (pk.stuck || 0);
+  if (headline == null) headline = genuine + specified + axiomDischarged + vacuous;
+  function pill(label, value, color, hint) {
+    return '<span title="' + esc(hint || '') + '" style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--text2)"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:' + color + '"></span><strong style="color:' + color + ';font-weight:600">' + value + '</strong> ' + esc(label) + '</span>';
+  }
+  var pills = [
+    pill('headline', headline, 'var(--text)', 'Total declarations the kernel calls done'),
+    pill('genuine', genuine, 'var(--green)', 'Proofs that do real mathematical work'),
+    pill('conditional', specified, 'var(--cyan)', 'Conditional-form: hypotheses include the conclusion'),
+    pill('axiom-discharged', axiomDischarged, 'var(--purple)', 'Body is some_axiom args'),
+    pill('vacuous', vacuous, 'var(--red)', 'Exfalso-on-false or True-conclusion'),
+    pill('stuck', stuck, 'var(--amber)', 'Open sorrys blocked on external work')
+  ];
+  el.innerHTML = '<div class="honest-banner-row" role="button" tabindex="0" onclick="showStatTip(\'proof-kind\')" onkeydown="if(event.key===&apos;Enter&apos;||event.key===&apos; &apos;){event.preventDefault();showStatTip(\'proof-kind\')}" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:4px 0 6px;font-size:10px;color:var(--text3);cursor:pointer;border-bottom:1px dashed var(--border);margin-bottom:4px" aria-label="Honest-count breakdown — click for detail" title="The honest-count framework distinguishes genuine proofs from conditional-form, axiom-discharged, and vacuous declarations. Click for full explanation.">'
+    + '<span style="text-transform:uppercase;letter-spacing:0.6px;color:var(--text2);font-weight:600">Honest count</span>'
+    + pills.join('')
+    + '<span style="color:var(--blue);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;margin-left:auto">why this matters →</span>'
+    + '</div>';
+}
+
 function renderStats() {
   if (!appData) return;
+  renderHonestBanner();
   var state = appData.state;
   var db = (state && state.sorry_db) || { stats: {}, sorrys: [] };
   var st = db.stats || {};
@@ -8647,6 +8831,193 @@ function performSearch(query) {
       panel.innerHTML = '<div class="detail-empty">Search failed: ' + esc(err.message || 'unknown') + '</div>';
     });
 }
+
+// =====================================================// Cmd-K Command Palette
+// Broad-search overlay across nodes, routes, open sorrys, and glossary terms.
+// Triggered by Cmd-K / Ctrl-K (or by the "/" key when focus is on the body).
+
+var _cmdkOpen = false;
+
+function openCommandPalette() {
+  if (_cmdkOpen) return;
+  _cmdkOpen = true;
+  var overlay = document.createElement('div');
+  overlay.id = 'cmdk-overlay';
+  overlay.className = 'modal-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Command palette');
+  overlay.style.cssText = 'display:flex;align-items:flex-start;justify-content:center;padding-top:16vh;background:var(--overlay-bg);z-index:9999';
+  overlay.innerHTML =
+    '<div role="combobox" aria-haspopup="listbox" aria-expanded="true" style="background:var(--bg1);border:1px solid var(--border2);border-radius:10px;box-shadow:var(--modal-shadow);width:min(640px,92vw);max-height:70vh;display:flex;flex-direction:column;overflow:hidden">'
+    + '<input id="cmdk-input" type="search" autocomplete="off" placeholder="Jump to anything — node, sorry, route, glossary term…" aria-label="Command palette search" style="border:0;outline:0;padding:14px 18px;font-size:15px;background:transparent;color:var(--text);border-bottom:1px solid var(--border)">'
+    + '<div id="cmdk-results" role="listbox" aria-label="Search results" style="overflow:auto;max-height:60vh"></div>'
+    + '<div style="padding:8px 14px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);display:flex;gap:14px;flex-wrap:wrap"><span><kbd style="border:1px solid var(--border2);border-radius:3px;padding:1px 4px">↑↓</kbd> navigate</span><span><kbd style="border:1px solid var(--border2);border-radius:3px;padding:1px 4px">↵</kbd> open</span><span><kbd style="border:1px solid var(--border2);border-radius:3px;padding:1px 4px">Esc</kbd> close</span></div>'
+    + '</div>';
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', function(e) {
+    if (e.target === overlay) closeCommandPalette();
+  });
+  var input = document.getElementById('cmdk-input');
+  var results = document.getElementById('cmdk-results');
+  if (input) {
+    input.focus();
+    var debounceT = null;
+    input.addEventListener('input', function() {
+      clearTimeout(debounceT);
+      debounceT = setTimeout(function() { renderCommandPaletteResults(input.value || ''); }, 80);
+    });
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeCommandPalette(); return; }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        var items = results.querySelectorAll('[role="option"]');
+        if (!items.length) return;
+        var cur = -1;
+        for (var i = 0; i < items.length; i++) if (items[i].getAttribute('aria-selected') === 'true') cur = i;
+        var next = e.key === 'ArrowDown' ? Math.min(items.length - 1, cur + 1) : Math.max(0, cur - 1);
+        if (cur >= 0) items[cur].setAttribute('aria-selected', 'false');
+        items[next].setAttribute('aria-selected', 'true');
+        items[next].scrollIntoView({ block: 'nearest' });
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        var sel = results.querySelector('[role="option"][aria-selected="true"]') || results.querySelector('[role="option"]');
+        if (sel) sel.click();
+      }
+    });
+  }
+  renderCommandPaletteResults('');
+}
+
+function closeCommandPalette() {
+  _cmdkOpen = false;
+  var o = document.getElementById('cmdk-overlay');
+  if (o) o.remove();
+}
+
+function renderCommandPaletteResults(query) {
+  var results = document.getElementById('cmdk-results');
+  if (!results) return;
+  var q = (query || '').trim().toLowerCase();
+  var ROUTES = [
+    { kind: 'route', label: 'Graph', sub: 'Dependency graph of all proof targets', href: '/' },
+    { kind: 'route', label: 'Live', sub: 'Real-time session activity feed', href: '/live' },
+    { kind: 'route', label: 'Wall of Sorrys', sub: 'Browse all open proof obligations', href: '/sorrys' },
+    { kind: 'route', label: 'Paradigm', sub: 'Trust pyramid, validation, empirical coverage', href: '/paradigm' },
+    { kind: 'route', label: 'Learn', sub: 'Diagrams and educational content', href: '/learn' },
+    { kind: 'route', label: 'Awareness paper', sub: 'The Participatory Proof (April 2026)', href: '/awareness' },
+    { kind: 'route', label: 'AWARENESS live (A1–A4)', sub: 'Live evaluation of the four conditions', href: '/awareness/live' },
+    { kind: 'route', label: 'How would PhysProof be wrong?', sub: 'Falsifiability page', href: '/falsifiers' },
+    { kind: 'route', label: 'In-Verse Elephant', sub: 'Reply to the Reverse Elephant plenary', href: '/in-verse' },
+    { kind: 'route', label: 'Lessons learned', sub: 'Hard-won truths from 396+ sessions', href: '/lessons' },
+    { kind: 'route', label: 'Glossary', sub: 'Terminology reference', href: '/glossary' },
+    { kind: 'route', label: 'RSS feed', sub: 'Subscribe to live events', href: '/feed.xml' }
+  ];
+  var items = ROUTES.slice();
+  // Add nodes
+  if (typeof NODES !== 'undefined' && NODES && NODES.length) {
+    for (var ni = 0; ni < NODES.length; ni++) {
+      var n = NODES[ni];
+      items.push({ kind: 'node', label: n.label || n.id, sub: (n.file || '') + (n.phase != null ? ' · phase ' + n.phase : ''), nodeId: n.id });
+    }
+  }
+  // Add open sorrys (top 200 to keep palette responsive)
+  var sb = appData && appData.state && appData.state.sorry_db;
+  if (sb && sb.sorrys) {
+    var openSs = sb.sorrys.filter(function(s) { return s.status === 'open' || s.status === 'stuck'; }).slice(0, 200);
+    for (var si = 0; si < openSs.length; si++) {
+      var s = openSs[si];
+      items.push({ kind: 'sorry', label: s.name || s.id, sub: 'sorry · ' + (s.file || '') + (s.difficulty ? ' · ' + s.difficulty : ''), sorryName: s.name || s.id });
+    }
+  }
+  function score(item) {
+    var hay = (item.label + ' ' + (item.sub || '')).toLowerCase();
+    if (!q) return item.kind === 'route' ? 100 : 50;
+    if (item.label.toLowerCase() === q) return 1000;
+    if (item.label.toLowerCase().indexOf(q) === 0) return 800;
+    if (hay.indexOf(q) >= 0) return 500;
+    return -1;
+  }
+  var ranked = items.map(function(it) { return { it: it, s: score(it) }; }).filter(function(x) { return x.s >= 0; });
+  ranked.sort(function(a, b) { return b.s - a.s; });
+  ranked = ranked.slice(0, 60);
+  if (!ranked.length) {
+    results.innerHTML = '<div class="state-empty" style="padding:28px 18px;text-align:center;color:var(--text3);font-size:13px">No matches for "' + esc(query) + '"</div>';
+    return;
+  }
+  var KIND_BADGE = {
+    route: '<span style="background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:9px;padding:1px 5px;border-radius:3px;text-transform:uppercase;letter-spacing:0.5px">Route</span>',
+    node: '<span style="background:var(--bg2);border:1px solid var(--border);color:var(--blue);font-size:9px;padding:1px 5px;border-radius:3px;text-transform:uppercase;letter-spacing:0.5px">Node</span>',
+    sorry: '<span style="background:var(--bg2);border:1px solid var(--border);color:var(--amber);font-size:9px;padding:1px 5px;border-radius:3px;text-transform:uppercase;letter-spacing:0.5px">Sorry</span>'
+  };
+  var html = '';
+  for (var ri = 0; ri < ranked.length; ri++) {
+    var it = ranked[ri].it;
+    var sel = ri === 0 ? 'true' : 'false';
+    var dataAttr = '';
+    if (it.kind === 'route') dataAttr = 'data-href="' + esc(it.href) + '"';
+    else if (it.kind === 'node') dataAttr = 'data-node="' + esc(it.nodeId) + '"';
+    else if (it.kind === 'sorry') dataAttr = 'data-sorry="' + esc(it.sorryName) + '"';
+    html += '<div role="option" aria-selected="' + sel + '" ' + dataAttr
+      + ' style="padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)"'
+      + ' onmouseover="var s=document.querySelector(\'#cmdk-results [aria-selected=true]\');if(s)s.setAttribute(\'aria-selected\',\'false\');this.setAttribute(\'aria-selected\',\'true\')">'
+      + KIND_BADGE[it.kind]
+      + '<div style="flex:1;min-width:0">'
+      + '<div style="font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(it.label) + '</div>'
+      + (it.sub ? '<div style="font-size:11px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(it.sub) + '</div>' : '')
+      + '</div>'
+      + '</div>';
+  }
+  results.innerHTML = html;
+  // Selected-item visual state
+  var styleEl = document.getElementById('cmdk-style');
+  if (!styleEl) {
+    styleEl = document.createElement('style');
+    styleEl.id = 'cmdk-style';
+    styleEl.textContent = '#cmdk-results [role="option"][aria-selected="true"]{background:var(--bg2);border-left:2px solid var(--amber)}';
+    document.head.appendChild(styleEl);
+  }
+  results.querySelectorAll('[role="option"]').forEach(function(el) {
+    el.addEventListener('click', function() {
+      var href = el.getAttribute('data-href');
+      var nodeId = el.getAttribute('data-node');
+      var sorryName = el.getAttribute('data-sorry');
+      closeCommandPalette();
+      if (href) { window.location.href = href; return; }
+      if (nodeId && typeof NODE_MAP !== 'undefined' && NODE_MAP[nodeId]) {
+        selectedNode = NODE_MAP[nodeId];
+        if (typeof syncAPP === 'function') syncAPP();
+        if (typeof updateSelection === 'function') updateSelection();
+        if (typeof renderDetail === 'function') renderDetail();
+        if (window.innerWidth < 1024 && typeof renderDetailInDrawer === 'function') {
+          renderDetailInDrawer(); openDrawer();
+        }
+        return;
+      }
+      if (sorryName) {
+        // Resolve to file then open
+        var f = (typeof resolveTargetFile === 'function') ? resolveTargetFile(sorryName) : null;
+        if (f && typeof openLeanFile === 'function') openLeanFile(f);
+      }
+    });
+  });
+}
+
+// Global keybinding: Cmd-K / Ctrl-K opens the palette anywhere
+document.addEventListener('keydown', function(e) {
+  // Don't intercept inside text inputs unless it's our own
+  var inField = e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+  if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+    e.preventDefault();
+    if (_cmdkOpen) closeCommandPalette(); else openCommandPalette();
+    return;
+  }
+  if (e.key === '/' && !inField && !_cmdkOpen) {
+    e.preventDefault();
+    openCommandPalette();
+  }
+});
 
 function bindSearchBar() {
   var btn = document.getElementById('searchBtn');
@@ -14348,7 +14719,13 @@ async function fetchData(retries) {
     }
     console.error('fetchData error:', err);
     document.getElementById('content').innerHTML =
-      '<div class="error">Failed to load: ' + esc(err.message) + '<br><pre style="text-align:left;font-size:10px;margin-top:8px;color:var(--text2)">' + esc(err.stack || '') + '</pre></div>';
+      '<div class="state-error" style="margin:24px auto;max-width:560px">'
+      + '<div class="state-icon">⚠</div>'
+      + '<div class="state-headline">Failed to load dashboard data</div>'
+      + '<div>' + esc(err.message || '') + '</div>'
+      + '<div class="state-action"><button onclick="location.reload()">Retry</button></div>'
+      + '<details style="margin-top:8px;font-size:10px;color:var(--text3)"><summary style="cursor:pointer">Technical details</summary><pre style="text-align:left;font-size:10px;margin-top:4px;color:var(--text2);white-space:pre-wrap">' + esc(err.stack || '') + '</pre></details>'
+      + '</div>';
   }
 }
 
@@ -15100,7 +15477,11 @@ var _footerTimer = setInterval(function() {
 }, 2000);
 
 // Auto-update relative timestamps every 30s (keeps "2 min ago" fresh)
-setInterval(updateRelativeTimes, 30000);
+// Also refresh the staleness pill — surfaces "data N min old" when sync stalls.
+setInterval(function() {
+  updateRelativeTimes();
+  if (typeof updateStalenessPill === 'function') updateStalenessPill();
+}, 30000);
 
 // Periodic refresh — 5s on live view for real-time feel, 30s elsewhere
 var _pollTimer = setInterval(fetchData, currentView === 'live' ? 5000 : 30000);
