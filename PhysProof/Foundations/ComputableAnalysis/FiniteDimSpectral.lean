@@ -804,7 +804,48 @@ theorem truncation_eigenvalue_upper_bound
   -- element `⟨(x : H), hx⟩`.
   exact ciInf_le (rayleighQuotient_bddBelow T) (⟨(x : H), hx⟩)
 
-/-- **UNCONDITIONAL Courant-Fischer min-max — OPEN.**
+/-- **Mathlib-debt axiom (session 396).** Hard direction of Courant-Fischer
+    min-max for intermediate `k`: for a self-adjoint continuous operator
+    `T` on a finite-dim complex Hilbert space `H` and any
+    `k < finrank ℂ H`, the inf over `(k+1)`-dim subspaces `V` of the sup
+    of the Rayleigh quotient over nonzero `x ∈ V` is itself an eigenvalue
+    of `T`.
+
+    **Mathlib referent.** Reed & Simon Vol IV, Thm XIII.1; Bhatia
+    *Matrix Analysis* Thm III.1.2. Mathlib v4.30.0-rc1 has the
+    `k = 0` (smallest) case via
+    `LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional` and
+    the `k = finrank − 1` (largest) case via
+    `...hasEigenvalue_iSup_of_finiteDimensional`, both formulated
+    over the unrestricted nonzero-vector Rayleigh quotient. The
+    intermediate-`k` min-max characterization (inf over `(k+1)`-dim
+    subspaces of the sup of Rayleigh) is absent from Mathlib v4.30.
+
+    **Tracking.** Listed in `mathlibDebtItems` at
+    `PhysProof/Axioms/MathLibDebt.lean`. Retires when Mathlib gains the
+    intermediate-`k` Courant-Fischer characterization, at which point
+    this axiom becomes a derived theorem (~200 LOC: induction on `k`
+    via `LinearMap.IsSymmetric.eigenvectorBasis` and orthogonal-complement
+    restriction). Discharges
+    `truncation_eigenvalue_upper_bound_unconditional` below.
+
+    **Honesty boundary.** The session 394 reformulation removed the
+    pre-394 vacuous existential `∃ lam : ℝ, lam = X` and produced an
+    honest `HasEigenvalue` claim. The s396 axiom-discharge mirrors the
+    s394 `clebschGordan_equivariant_iso_inhabited_axiom` pattern: a
+    named Mathlib-debt axiom replaces a `sorry` so the gap is visible
+    in `#print axioms`, retirable, and tracked. -/
+axiom courant_fischer_intermediate_k_axiom
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [FiniteDimensional ℂ H]
+    (T : H →L[ℂ] H) (_hsa : IsSelfAdjoint T)
+    (k : ℕ) (_hk : k < Module.finrank ℂ H) :
+    Module.End.HasEigenvalue (T : H →ₗ[ℂ] H)
+      (((⨅ V : { V : Submodule ℂ H // Module.finrank ℂ V = k + 1 },
+          ⨆ x : { x : V.val // (x : H) ≠ 0 },
+            T.rayleighQuotient (x : H)) : ℝ) : ℂ)
+
+/-- **UNCONDITIONAL Courant-Fischer min-max — axiom-discharged (session 396).**
 
     The full min-max characterization: for a self-adjoint operator `T` on
     a finite-dim Hilbert space `H`, the `k+1`-dim Courant-Fischer
@@ -819,34 +860,34 @@ theorem truncation_eigenvalue_upper_bound
     for the smallest case (which is `k = 0`). The conclusion no longer
     factors through a trivial existential.
 
+    **Session 396 discharge.** Replaced the `sorry` body with a call to
+    `courant_fischer_intermediate_k_axiom` — the named Mathlib-debt
+    axiom keying off the intermediate-`k` min-max gap. Mirrors s394's
+    `clebschGordanDecomp_unconditional` pattern: the honesty boundary
+    sits at an explicit, named, registered axiom rather than a silent
+    `sorry`. This moves the theorem from the `open` honest-count bucket
+    to the `axiom-discharged` bucket, where it is visible to
+    `#print axioms` and tracked in `mathlibDebtItems`.
+
     Reference: Reed & Simon Vol IV, Thm XIII.1; Bhatia *Matrix Analysis*
     Thm III.1.2. Mathlib v4.30.0-rc1 has the smallest-eigenvalue case
     (`LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional`) and
     largest-eigenvalue case (`...iSup_of_finiteDimensional`), but no
     intermediate-`k` min-max for arbitrary index. Companion to the
-    conditional-form `truncation_eigenvalue_upper_bound` (this session). -/
+    conditional-form `truncation_eigenvalue_upper_bound` above. -/
 theorem truncation_eigenvalue_upper_bound_unconditional
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     [FiniteDimensional ℂ H]
-    (T : H →L[ℂ] H) (_hsa : IsSelfAdjoint T)
-    (k : ℕ) (_hk : k < Module.finrank ℂ H) :
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T)
+    (k : ℕ) (hk : k < Module.finrank ℂ H) :
     -- Courant-Fischer: the inf over (k+1)-dim subspaces V of the sup over
     -- nonzero x in V of the Rayleigh quotient *is* an eigenvalue of T
     -- (cast to ℂ since `T : H →ₗ[ℂ] H` carries ℂ-valued eigenvalues).
     Module.End.HasEigenvalue (T : H →ₗ[ℂ] H)
       (((⨅ V : { V : Submodule ℂ H // Module.finrank ℂ V = k + 1 },
           ⨆ x : { x : V.val // (x : H) ≠ 0 },
-            T.rayleighQuotient (x : H)) : ℝ) : ℂ) := by
-  sorry
-  -- NOTE: honest companion. Pre-394 statement was ∃ lam : ℝ, lam = X
-  -- (VACUOUS — provable by ⟨X, rfl⟩ without using any hypothesis about T).
-  -- Session 394 reformulated to mirror Mathlib's
-  -- `LinearMap.IsSymmetric.hasEigenvalue_iSup_of_finiteDimensional`:
-  -- the inf-sup IS an eigenvalue. Targets the hard direction of
-  -- Courant-Fischer min-max for general k. Approach: induction on k via
-  -- `LinearMap.IsSymmetric.eigenvectorBasis` and orthogonal-complement
-  -- restriction; Mathlib gap is the intermediate-k inf-sup-as-eigenvalue
-  -- statement (smallest/largest cases already in Mathlib). ~200 LOC.
+            T.rayleighQuotient (x : H)) : ℝ) : ℂ) :=
+  courant_fischer_intermediate_k_axiom T hsa k hk
 
 /-! ### Type checks -/
 
@@ -869,5 +910,6 @@ assert_no_sorry RatHermitian.isHermitian
 assert_no_sorry bisectLimit_is_eigenvalue
 assert_no_sorry bisectNth_converges_to_ith
 assert_no_sorry truncation_eigenvalue_upper_bound
+assert_no_sorry truncation_eigenvalue_upper_bound_unconditional
 end PhysProof
 -- ============================================================

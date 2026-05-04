@@ -389,6 +389,26 @@ def mathlibDebtItems : List String :=
       -- `Foundations.InformationThermodynamics.MargolusLevitin` (s391) to
       -- discharge the structural ML inequality powering the Lloyd
       -- ultimate-laptop ceiling.
+    "courant_fischer_intermediate_k_axiom",
+      -- Session 396 addition. Hard direction of Courant-Fischer min-max
+      -- for intermediate k: for a self-adjoint continuous operator T on a
+      -- finite-dim complex Hilbert space H and any k < finrank ℂ H, the
+      -- inf over (k+1)-dim subspaces V of the sup of the Rayleigh quotient
+      -- over nonzero x ∈ V is itself an eigenvalue of T. Mathlib v4.30
+      -- has the k=0 (smallest, via `hasEigenvalue_iInf_of_finiteDimensional`)
+      -- and k=finrank-1 (largest, via `hasEigenvalue_iSup_of_finiteDimensional`)
+      -- cases, both formulated over the unrestricted nonzero-vector
+      -- Rayleigh quotient. The intermediate-k subspace-restricted min-max
+      -- characterization is absent. Reference: Reed & Simon Vol IV
+      -- Thm XIII.1; Bhatia *Matrix Analysis* Thm III.1.2. Retires to a
+      -- ~200 LOC proof (induction on k via `eigenvectorBasis` and
+      -- orthogonal-complement restriction) once Mathlib gains the
+      -- intermediate-k inf-sup-as-eigenvalue infrastructure. Discharges
+      -- `truncation_eigenvalue_upper_bound_unconditional` (session 394
+      -- reformulation closure: pre-394 vacuous existential reformulated
+      -- to honest HasEigenvalue claim; s396 axiom-discharge mirrors
+      -- s394's clebschGordanDecomp pattern). Consumed by
+      -- `PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean`.
   ]
 
 /-- Number of outstanding Mathlib debt items. -/
