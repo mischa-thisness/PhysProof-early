@@ -1,5 +1,23 @@
 # LAND Criteria — When Landing Early Is Honest
 
+> **SESSION 397 CHARTER BANNER.** This document's original framing — "LAND is
+> the sole programmatic loop-stop signal" — is **superseded** for the
+> autonomous loop. Per the Yang-Mills construction charter
+> (`docs/YANG-MILLS-CONSTRUCTION.md`), PhysProof commits to building all 4-D
+> constructive YM mathematics in-house, and the charter's 32-axiom L2 build
+> queue + 15 construction layers are always non-empty. Therefore the
+> autonomous loop **always runs until the 5h token budget is genuinely
+> exhausted** (rate-limit hit, handled by retry/pivot), `regime_error`
+> (fail-closed: regime-detect.py produces no JSON), the SVG smoke gate
+> fails, or the user runs `make loop-end`.
+>
+> LAND is now an **informational** classification. When it fires, the loop
+> continues — the iteration's task is to pick the next item from
+> `make build-queue` (charter §3 priority order) rather than halt. The rest
+> of this document describes the LAND classification's content semantics
+> (still valuable for understanding session shape and the size-floor rule),
+> but no longer drives the loop's stop decision.
+
 Written session 308 after session 307 closed with a commit message naming the
 missing rule: *"arc under-scoped at 6% budget; loop mode no longer fits the
 remaining work; Size-floor rule missing from LAND criteria."* The "6 % budget"
@@ -7,7 +25,7 @@ phrasing is incidental — the under-scoping was a *content* problem (no
 attackable work, no housekeeping signal), not a capacity problem. The 5h
 rate-limit window's "remaining minutes" stays informational; the LAND
 verdict is content-based.
-(Reframed session 320.)
+(Reframed session 320, charter-banner session 397.)
 
 This document codifies the rule that was implicit in the arc but absent from
 the tooling.
@@ -44,18 +62,38 @@ PROOF mode: a few commits, not dozens. Land at the natural seam when the
 signal is exhausted — stop at the seam. One honest housekeeping commit is not
 under-scoping, it's landing.
 
-### LAND
+### LAND  *(s397: informational; loop continues on charter work)*
 
 Zero attackable sorrys AND no detected housekeeping signal AND either:
 
 - every remaining open sorry is `permanent-by-design` or `fatigued_blocker`, OR
 - three consecutive autonomous-loop iterations have closed with zero commits
-  (the loop is padding).
+  (the loop is padding the classic target pool).
 
-**What to do.** Terminate the session. Landing at any point in the 5h reset
-cycle is honest here — the ready-proof pool is exhausted, there is no
-detected non-proof signal, and the loop has nothing to bite into. Escalate
-to user context (heartbeat directive, explicit plan) or end cleanly.
+**What to do (s397 charter policy).** The loop **continues**. The iteration's
+task is to pick from `make build-queue` — the in-house construction queue per
+`docs/YANG-MILLS-CONSTRUCTION.md` §3. Zero attackable sorrys does not mean
+"no work to do"; it means "no attackable sorry-DB target right now." The
+charter commits PhysProof to building all 4-D constructive YM mathematics
+in-house, so layer-build work is always available (32 L2 axioms, 15
+construction layers, ~100 k LOC aggregate).
+
+LAND remains a meaningful classification for session shape: a session that
+spent its iteration on charter Layer 1 should journal that as charter work,
+not as classic proof work. The size-floor rule (below) still applies — but
+"LAND-with-charter-build commits" is a substantive iteration, not padding.
+
+The autonomous loop only halts on:
+
+1. **rate-limit hit (429/529)** — the calling agent retries / pivots / waits
+   for window reset.
+2. **`regime_error`** — `regime-detect.py` produced no JSON. Fail-closed.
+3. **SVG smoke gate failure** — latest session SVG has unresolved overlap
+   or sub-floor fonts.
+4. **explicit `make loop-end`** — user-driven teardown.
+
+The 5h reset countdown remains informational telemetry; window time never
+gates the loop.
 
 ## Size-floor rule
 
@@ -76,13 +114,16 @@ either padding (wrong) or a real problem (blocked / build-broken).
 
 ## Policy implications
 
-- **The autonomous loop lands honestly.** `session-loop.sh` calls
-  `check_regime` on every resume. Regime=LAND is the **sole** programmatic
-  loop-stop signal (alongside hard errors), with stop-reason `regime_land`
-  recorded in `.session-loop-stops.log`. The 5h reset countdown is reported
-  as informational telemetry; it stays out of the loop-stop decision.
+- **The autonomous loop runs until tokens exhaust.** `session-loop.sh` calls
+  `check_regime` on every resume; under the s397 charter, LAND is logged as
+  `regime_land_informational` in `.session-loop-stops.log` but does **not**
+  halt the loop. The loop continues until rate-limit hit (429/529), SVG
+  smoke gate failure, `regime_error` (fail-closed), or explicit
+  `make loop-end`. The 5h reset countdown is reported as informational
+  telemetry; window time never enters the loop-stop decision.
   (Reframed session 320 — the previous `budget_pct >= 85%` stop gate was
-  removed.)
+  removed. Charter-banner session 397 — LAND demoted from halt to
+  informational; charter build queue is always available.)
 - **Permanent admissions stay outside the target pool.** `effort-check.py`
   and `strategy-card.py` route them to a dedicated section, kept clear of
   `RED / KEEP TRYING` framing. Attempting one would falsify the policy frame

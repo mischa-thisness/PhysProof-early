@@ -38,6 +38,21 @@ Last updated: 2026-05-03 (session 397 — Yang-Mills in-house construction commi
   Replace with "scheduled in Layer N at file X.lean, ~Y LOC, current
   priority Z."
 
+- [2026-05-03 s397] **Autonomous loop runs until tokens exhaust.** The
+  loop runs until rate-limit hit (429/529, retry/pivot/wait for window
+  reset), `regime_error` (fail-closed), the SVG smoke gate fails, or
+  the user runs `make loop-end`. **Regime=LAND is informational** — when
+  no attackable sorrys / no housekeeping signals remain, the iteration
+  redirects to charter build-queue work (`make build-queue`, see
+  `docs/YANG-MILLS-CONSTRUCTION.md` §3). Supersedes the prior "loop
+  stops on regime=LAND or hard error" rule. **Why:** the s397 charter
+  commits the project to a ~100 k LOC in-house construction programme;
+  layer-build work is always available, so "no attackable sorry" is
+  never a true LAND signal. **How to apply:** when regime=LAND fires,
+  pick the highest-priority charter target via `make build-queue --priority`
+  and start the iteration. Real stops are content-agnostic (rate-limit,
+  fail-closed) or user-driven (`make loop-end`).
+
 ### Voice and framing (new session 356)
 
 - [2026-04-29 s356] **Use affirmative framing in every directive.** State what to do, name the value behind it. Reserve "NEVER / DO NOT / AVOID" for genuinely inverted cases (immutability, preservation). Goal: orient the work toward best results, not toward avoidance. Companion: AUTONOMY.md v1.2 invariants reframed as "commitments Claude upholds."
@@ -62,7 +77,7 @@ Last updated: 2026-05-03 (session 397 — Yang-Mills in-house construction commi
 - [pre-s310] Write real journal content BEFORE `session-loop resume` or `make end` — stubs get published.
 - [pre-s310] Auto-generated journals are STUBS — always enrich before cycling.
 - [pre-s310] `make end` ignores untracked files — always `git add` new files first.
-- [pre-s310] Run the autonomous loop until ≥85% budget used or regime=LAND, whichever comes first. Stop on content signals, not time-based cutoffs.
+- [pre-s310, superseded by s397] Run the autonomous loop until ≥85% budget used or regime=LAND, whichever comes first. Stop on content signals, not time-based cutoffs. **(SUPERSEDED 2026-05-03 s397: loop now runs until token budget genuinely exhausts via rate-limit; regime=LAND is informational and redirects to charter build queue. See "Autonomous loop runs until tokens exhaust" entry above.)**
 
 ### Journal and doc quality
 

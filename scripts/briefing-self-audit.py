@@ -215,8 +215,10 @@ def main() -> int:
         concerns.append(
             "- **REGIME NOT DETECTED:** `.regime.json` missing but `.sorry-db` is "
             "present — `scripts/regime-detect.py` likely failed during compose. The "
-            "autonomous loop's LAND gate relies on this file; investigate before "
-            "the next `resume`."
+            "autonomous loop's regime check (now informational under the s397 "
+            "charter — loop continues on LAND via charter build queue) still uses "
+            "this file; missing `.regime.json` triggers a regime_error fail-closed "
+            "stop. Investigate before the next `resume`."
         )
 
     # Scanner availability check (presence of expected output keys in priority-ranking)

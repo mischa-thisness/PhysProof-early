@@ -410,8 +410,20 @@ def check_loop_health(sessions: int) -> Dict[str, Any]:
         except OSError:
             pass
 
-    healthy_stops = stops_by_kind.get("budget_pct", 0) + stops_by_kind.get("regime_land", 0) + stops_by_kind.get("no-op", 0)
-    other_stops = sum(v for k, v in stops_by_kind.items() if k not in {"budget_pct", "regime_land", "no-op"})
+    # s397 charter policy: legitimate stops are rate-limit (budget_pct),
+    # informational LAND (loop continues; not a real stop), and pre-s397
+    # legacy LAND (kept for backward compatibility). regime_land_informational
+    # entries log the LAND verdict but do not halt the loop.
+    healthy_stops = (
+        stops_by_kind.get("budget_pct", 0)
+        + stops_by_kind.get("regime_land", 0)
+        + stops_by_kind.get("regime_land_informational", 0)
+        + stops_by_kind.get("no-op", 0)
+    )
+    other_stops = sum(
+        v for k, v in stops_by_kind.items()
+        if k not in {"budget_pct", "regime_land", "regime_land_informational", "no-op"}
+    )
 
     if phantom > 0:
         status = "warn"

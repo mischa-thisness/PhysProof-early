@@ -191,14 +191,21 @@ def audit_loop_stops(sessions: int, act_lines: List[str], journals: List[Path], 
         text = STOP_LOG.read_text(encoding="utf-8", errors="replace")
     except Exception:
         return "unaudited", "stop log unreadable", 0
-    # Count stop reasons by type in the log
+    # Count stop reasons by type in the log.
+    # s397 charter: legitimate stops are budget_pct (rate-limit hit),
+    # regime_land_informational (logged but doesn't halt the loop),
+    # and user `make loop-end`. regime_land (legacy halt) is also
+    # accepted for backward compatibility with pre-s397 logs.
     early_stops = 0
     late_stops = 0
     for ln in text.splitlines():
         if "stop_reason=budget_pct" in ln:
             late_stops += 1
+        elif "stop_reason=regime_land_informational" in ln:
+            # s397: informational LAND, loop continues — not a stop
+            continue
         elif "stop_reason=regime_land" in ln:
-            # LAND is acceptable per session 308 protocol
+            # Pre-s397 legacy stop reason; charter no longer halts on LAND
             late_stops += 1
         elif "stop_reason=no-op" in ln:
             # no-op is informational
@@ -206,7 +213,7 @@ def audit_loop_stops(sessions: int, act_lines: List[str], journals: List[Path], 
         elif "stop_reason=" in ln:
             early_stops += 1
     if early_stops == 0:
-        return "pass", f"{late_stops} legitimate stops (budget or LAND)", late_stops
+        return "pass", f"{late_stops} legitimate stops (rate-limit / pre-s397 LAND)", late_stops
     return "warn", f"{early_stops} early stops + {late_stops} legitimate", early_stops
 
 

@@ -1,9 +1,17 @@
 #!/bin/bash
 # session-loop.sh — Autonomous session loop orchestrator
 #
-# Chains start→(yield for proof work)→end→start→... until the active arc
-# closes (regime=LAND), the attackable pool is exhausted, a hard error
-# occurs, or the user explicitly stops.
+# Chains start→(yield for proof work)→end→start→... until the 5-hour
+# token budget is genuinely exhausted (rate-limit hit or user-driven
+# `make loop-end`), a hard error occurs, or the SVG smoke gate fails.
+#
+# CHARTER POLICY (s397, docs/YANG-MILLS-CONSTRUCTION.md): the loop
+# always runs until tokens exhaust. PhysProof commits to building all
+# Yang-Mills mathematics in-house; the charter's 15-layer / ~100k-LOC
+# construction queue is always non-empty. "No attackable sorry"
+# (regime=LAND) is therefore informational — the loop continues on
+# charter build-queue work rather than halting. The only programmatic
+# stops are: regime_error (fail-closed), SVG smoke gate, or user end.
 #
 # NOTE: The 5-hour rate-limit window's "remaining minutes" is a *reset
 # countdown*, NOT a measure of remaining work capacity. When the window
@@ -41,9 +49,11 @@ MSG="${2:-"loop session"}"
 # refresh, not a measure of work capacity. Shorter remaining = closer
 # to a full reset = MORE tokens available shortly, not fewer.
 #
-# Loop stop signals are content-based (regime=LAND, no attackable work)
-# or hard errors. Rate-limit hits (429/529) are handled separately by
-# the calling agent (retry/wait or pivot activity).
+# Loop stop signals are: regime_error (fail-closed), SVG smoke gate,
+# user `make loop-end`. Rate-limit hits (429/529) are handled by the
+# calling agent (retry/wait or pivot activity). Per the s397 charter,
+# regime=LAND is informational only — charter build-queue work is
+# always available, so "no attackable sorry" does not halt the loop.
 #
 # Returns: always 0 (telemetry only — never a stop trigger).
 # Prints: reset-countdown status line.
@@ -101,14 +111,18 @@ log_stop_reason() {
 
 # ── Regime check ─────────────────────────────────────────────────────
 # Session 308: ask scripts/regime-detect.py whether the session is in
-# PROOF / HOUSEKEEPING / LAND. Returns 0 if the loop should continue,
-# 1 if it should stop. Emits the regime to the dashboard regardless.
+# PROOF / HOUSEKEEPING / LAND. Emits the regime to the dashboard.
 #
-# Since session 320 this is the *only* programmatic loop-stop signal
-# (alongside hard errors). The previous `budget_pct >= 85%` gate was
-# removed: the 5h window time is a reset countdown, not a capacity cap.
-# If the ready-proof pool is exhausted and no housekeeping signal
-# remains, the loop terminates with regime=LAND.
+# CHARTER POLICY (s397): regime=LAND is informational only — it does
+# not halt the loop. PhysProof commits to building all Yang-Mills
+# mathematics in-house (docs/YANG-MILLS-CONSTRUCTION.md); the charter's
+# 32-axiom L2 build queue + 15 construction layers are always non-empty,
+# so "no attackable sorry" simply redirects the iteration toward
+# charter-build-queue work. The only return-non-zero path here is
+# regime_error (fail-closed): regime-detect.py producing no output
+# indicates a real tooling failure and is the safe stop.
+#
+# Run `make build-queue` mid-iteration to see the charter priority order.
 check_regime() {
     # regime-detect.py uses regime-coded exit codes (0=PROOF, 1=HOUSEKEEPING,
     # 2=LAND) when run without --loop-gate. In --json mode the JSON payload
@@ -136,9 +150,15 @@ check_regime() {
     bash scripts/emit.sh pipeline_step "regime" "${regime}: ${reason}" 2>/dev/null || true
 
     if [ "$regime" = "LAND" ]; then
-        echo "  !! Regime=LAND — loop should stop (arc closed, no tractable work)"
-        log_stop_reason "regime_land" "reason: ${reason}"
-        return 1
+        # Charter policy (s397): LAND is informational — charter
+        # build-queue work is always available. Continue the loop;
+        # the iteration's task is to pick from `make build-queue`.
+        echo "  ⓘ  Regime=LAND — no attackable sorrys / no housekeeping signals, but"
+        echo "      the s397 charter keeps the loop running on in-house construction"
+        echo "      work. See docs/YANG-MILLS-CONSTRUCTION.md §3 (build-queue priority)"
+        echo "      or run \`make build-queue\` for the current target list."
+        log_stop_reason "regime_land_informational" "loop continues on charter build queue (s397 policy)"
+        return 0
     fi
     return 0
 }
@@ -278,9 +298,14 @@ Run: `bash scripts/session-loop.sh resume "N proved, M attempted: [names]"`
 - **Step 5.5 must be done first — resume does NOT auto-generate SVGs.**
 - This auto-generates your journal, warm-ends, reports the reset countdown
   (informational), warm-starts.
-- The loop stops on content signals — regime=LAND, exhausted attackable
-  pool, or hard error. The 5h-window time-remaining is a reset countdown
-  (informational telemetry), not a capacity cap.
+- **Charter policy (s397):** the loop runs until the 5h token budget
+  genuinely exhausts (rate-limit hit, handled by retry/pivot), the SVG
+  smoke gate fails, regime-detect.py fails (fail-closed), or the user
+  runs `make loop-end`. Regime=LAND is informational — when no
+  attackable sorrys / no housekeeping signals remain, the iteration
+  picks from `make build-queue` (in-house construction queue per
+  docs/YANG-MILLS-CONSTRUCTION.md). The 5h window-remaining is a
+  reset countdown (informational telemetry), never a capacity cap.
 - New briefing is ready after warm-start. Go back to step 1.
 
 ## KEY RULES
@@ -364,17 +389,19 @@ PROTOCOL
         # a capacity cap. (Reframed 2026-04-24, session 320.)
         check_budget
 
-        # Session 308: regime gate — the *only* programmatic stop signal.
-        # If the regime is LAND, padding another iteration is under-scoping
-        # by construction. Stop gracefully.
+        # Charter policy (s397): regime check no longer halts on LAND.
+        # The loop runs until the 5h token budget is genuinely exhausted
+        # (rate-limit hit), the SVG smoke gate fails, regime-detect.py
+        # itself fails (fail-closed), or the user runs `make loop-end`.
+        # check_regime now only returns non-zero on regime_error.
         if ! check_regime; then
-            emit_pipeline "loop" "loop stopping: regime=LAND after $ITER iterations"
+            emit_pipeline "loop" "loop stopping: regime_error (regime-detect.py failed) after $ITER iterations"
             rm -f .session-loop-state.json .session-loop-yield .session-start-sorry-db
             echo ""
-            echo "  Loop stopped after $ITER iterations (regime=LAND)."
-            echo "  See docs/LAND-CRITERIA.md — landing on content (no attackable proof"
-            echo "  work, no housekeeping signal) is the honest stop. Reset countdown does"
-            echo "  not factor in: when the 5h window elapses, the allowance refreshes."
+            echo "  Loop stopped after $ITER iterations (regime_error — fail-closed)."
+            echo "  regime-detect.py failed to produce a verdict. Investigate before"
+            echo "  resuming. See docs/LAND-CRITERIA.md (s397 charter section) for the"
+            echo "  current loop-stop policy."
             exit 0
         fi
 
@@ -434,7 +461,7 @@ PROTOCOL
         echo "Usage: session-loop.sh [start|resume|end|budget] [message]"
         echo ""
         echo "  start          Cold start first session, yield for proof work"
-        echo "  resume MSG     Warm end→start, yield (auto-stops only on regime=LAND or hard error)"
+        echo "  resume MSG     Warm end→start, yield (auto-stops only on regime_error, SVG-gate, or rate-limit)"
         echo "  end MSG        Final end, teardown loop state"
         echo "  budget         Report the 5h reset countdown (informational; never gates work)"
         exit 1

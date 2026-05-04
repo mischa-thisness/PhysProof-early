@@ -31,9 +31,19 @@ session-loop, and dashboard can consume:
                  either (a) every remaining sorry is permanent-by-design
                  or fatigued-Mathlib-blocker, or (b) three consecutive
                  iterations of the current loop have closed with
-                 0 commits. LAND is the explicit "landing is honest"
-                 regime; session-loop.sh terminates rather than cycle
-                 another iteration. Window time never figures in this verdict.
+                 0 commits.
+
+                 SESSION-397 CHARTER POLICY: LAND is now informational.
+                 The autonomous loop continues regardless — PhysProof
+                 commits to building all Yang-Mills mathematics in-house
+                 (docs/YANG-MILLS-CONSTRUCTION.md), and the charter's
+                 32-axiom L2 build queue + 15 construction layers are
+                 always non-empty. When LAND fires, the iteration's
+                 task is to pick from `make build-queue` rather than
+                 halt. The only programmatic loop-stops are now:
+                 regime_error (fail-closed), SVG smoke gate, rate-limit
+                 retry exhaustion, and explicit `make loop-end`.
+                 Window time never figures in this verdict.
 
 Outputs (stdout, when run without flags):
   A single-line summary suitable for the briefing's BRIEF tier.
@@ -43,8 +53,11 @@ With --json:
     0 = PROOF, 1 = HOUSEKEEPING, 2 = LAND
 
 With --loop-gate:
-  Exits 0 if the autonomous loop should continue (PROOF or HOUSEKEEPING),
-  exits 1 if it should stop (LAND).
+  Exits 0 in all classified regimes (PROOF, HOUSEKEEPING, LAND).
+  Exits 1 only on regime_error (fail-closed). The s397 charter policy
+  removed the LAND-halts-loop semantics; LAND now redirects the
+  iteration to charter build-queue work rather than halting. The flag
+  is preserved for tooling continuity.
 """
 from __future__ import annotations
 
@@ -251,12 +264,16 @@ def detect() -> dict:
         confidence = "high"
         if zero_commit_streak >= 3:
             reason = (f"{zero_commit_streak} consecutive zero-commit iterations — "
-                      "loop is padding, land rather than continue")
+                      "loop is padding on classic targets; per s397 charter, "
+                      "iteration redirects to charter build queue (`make build-queue`)")
         elif fatigued + permanent > 0 and attackable == 0:
             reason = (f"no attackable sorrys; {permanent} permanent, {fatigued} fatigued; "
-                      "no housekeeping signals detected")
+                      "no housekeeping signals — per s397 charter, iteration redirects "
+                      "to charter build queue (`make build-queue`)")
         else:
-            reason = "no attackable sorrys, no housekeeping signals, no new proof pool"
+            reason = ("no attackable sorrys, no housekeeping signals, no new proof pool — "
+                      "per s397 charter, iteration redirects to charter build queue "
+                      "(`make build-queue`)")
 
     statement_finding = len(buckets.get("statement_finding", []))
     return {

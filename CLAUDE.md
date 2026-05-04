@@ -379,8 +379,8 @@ consume the same signal.
 | Regime | Trigger | Action |
 |--------|---------|--------|
 | **PROOF** | ≥ 1 attackable sorry | Normal autonomous-loop behaviour. Apply Effort Protocol. Landing before exhausting the attackable pool is under-scoping. |
-| **HOUSEKEEPING** | 0 attackable sorrys AND ≥ 1 non-proof signal (benchmark domain gap, doc-freshness drift, SVG validator warnings) | Spend budget on the detected signal. Smaller arc shape (a few commits, not dozens). Land at the natural seam — keep the arc tight. |
-| **LAND** | 0 attackable sorrys AND no housekeeping signal AND (all remaining sorrys permanent-or-fatigued OR 3 consecutive zero-commit iterations) | Terminate. Landing at any budget level is honest. The autonomous loop's `check_regime` gate stops the loop with stop-reason `regime_land`. |
+| **HOUSEKEEPING** | 0 attackable sorrys AND ≥ 1 non-proof signal (benchmark domain gap, doc-freshness drift, SVG validator warnings) | Spend budget on the detected signal. Smaller arc shape (a few commits, not dozens). The autonomous loop continues into the next iteration — landing happens via rate-limit / `make loop-end`, not by regime alone. |
+| **LAND** *(s397: informational)* | 0 attackable sorrys AND no housekeeping signal AND (all remaining sorrys permanent-or-fatigued OR 3 consecutive zero-commit iterations) | The iteration's task is to pick from `make build-queue` — the in-house construction queue per `docs/YANG-MILLS-CONSTRUCTION.md` §3. The autonomous loop **continues**; LAND no longer halts. The charter commits PhysProof to building all 4-D YM mathematics in-house, so layer-build work is always available (32 L2 axioms, 15 layers, ~100 k LOC aggregate). Stop-reason logged as `regime_land_informational`. |
 
 See `docs/LAND-CRITERIA.md` for the full rule, the size-floor criterion, and
 the policy implications (permanent admissions stay out of the target pool,
@@ -396,9 +396,22 @@ criteria."* — regime-detect is the missing rule.
 For unattended proving sessions:
 
 - `make loop-start` — cold start + writes autonomous protocol to `.session-loop-protocol.md`
-- `bash scripts/session-loop.sh resume "summary"` — warm end→start cycle. Stops on **regime = LAND** (session 308) or hard error. The 5h rate-limit window's "remaining minutes" is a *reset countdown*, not a capacity cap — when the window elapses, the token allowance refreshes to 100 %. Window state stays informational; the loop gates only on regime=LAND or hard error. (Reframed session 320.)
+- `bash scripts/session-loop.sh resume "summary"` — warm end→start cycle.
+  **Charter policy (s397):** the loop runs **until the 5h token budget is
+  genuinely exhausted** (rate-limit hit 429/529, handled by retry/pivot/wait
+  for window reset), `regime_error` (fail-closed: regime-detect.py produces
+  no JSON), the SVG smoke gate fails, or the user runs `make loop-end`.
+  Regime=LAND is **informational** — when no attackable sorrys / no
+  housekeeping signals remain, the iteration redirects to charter
+  build-queue work (`make build-queue`, see
+  `docs/YANG-MILLS-CONSTRUCTION.md` §3) rather than halting. The 5h
+  window's "remaining minutes" is a reset countdown, not a capacity cap.
+  (Reframed session 320; LAND demoted to informational session 397.)
 - `make loop-end MSG="final"` — clean teardown
 - `bash scripts/session-loop.sh budget` — report the 5h reset countdown (informational telemetry)
+- `make build-queue` — current charter §3 priority order; what to work on
+  during a LAND iteration (`ARGS=--priority` for compact list, `--layer N`
+  for one-layer detail).
 
 The loop auto-generates journals (`generate-auto-journal.py`), uses warm-start to skip redundant integrity checks (~10s vs ~90s), and emits 40-50 dashboard events per iteration. See `.session-loop-protocol.md` for the full autonomous protocol.
 
