@@ -11926,7 +11926,12 @@ function renderAwarenessLiveView() {
       + '</div>';
   } else {
     a3Body = '<div class="state-loading"><div class="state-headline">Loading proof-kind data\\u2026</div></div>';
-    if (typeof loadIntelData === 'function') loadIntelData().then(function() { renderAwarenessLiveView(); });
+    // Guard: only re-render once the proof_kind payload actually arrives. Without
+    // the data check, a /api/intelligence response missing proof_kind would
+    // microtask-loop the renderer (mirrors the renderHonestBanner gate).
+    if (typeof loadIntelData === 'function') loadIntelData().then(function(data) {
+      if (data && data.proof_kind) renderAwarenessLiveView();
+    });
   }
   var a4Body = '<p>Predictions are <em>falsifiable</em> against measurements with explicit DOI/citation handles. Currently bundled: <strong>' + benchSummary.total + '</strong> experiments across <strong>' + benchSummary.domains + '</strong> domains. Each <code>TestablePrediction</code> in <code>Validation/</code> carries a Popper falsifier.</p>'
     + '<p style="margin-top:6px"><a href="/falsifiers" style="color:var(--blue)">\\u2192 See falsifiability surface</a></p>';
@@ -11950,7 +11955,7 @@ function renderFalsifiersView() {
   var SEED = [
     { pillar: 'yang-mills', claim: 'A mass gap exists for SU(N) Yang-Mills on R^4', falsifier: 'A lattice simulation extrapolating to a -> 0 with beta-functions matching standard QCD shows the spectral gap -> 0', status: 'untested', anchors: ['Validation/QCDLatticeTest.lean','docs/YANG-MILLS-CONSTRUCTION.md'] },
     { pillar: 'yang-mills', claim: 'Glueball spectrum: lightest state >= 1 GeV', falsifier: 'Direct lattice glueball measurement below 1 GeV at physical lattice spacing', status: 'unfalsified', anchors: ['Validation/GlueballSpectrumTest.lean'] },
-    { pillar: 'bootstrap', claim: 'Born rule: P = |amplitude|^2 is the unique consistent assignment', falsifier: 'Experimentally verified probability assignment that violates Gleason\\u0027s theorem in dim >= 3', status: 'unfalsified', anchors: ['Validation/BellTest.lean','Validation/CHSHLoopholeFreeTest.lean'] },
+    { pillar: 'bootstrap', claim: 'Born rule: P = |amplitude|^2 is the unique consistent assignment', falsifier: "Experimentally verified probability assignment that violates Gleason's theorem in dim >= 3", status: 'unfalsified', anchors: ['Validation/BellTest.lean','Validation/CHSHLoopholeFreeTest.lean'] },
     { pillar: 'bootstrap', claim: 'Bekenstein bound: information <= A k ln2 / (4 hbar G)', falsifier: 'Black-hole entropy measured below the area-law constant in any astrophysical observation', status: 'unfalsified', anchors: ['Holography/BekensteinBousso.lean','Holography/AreaTheorem.lean'] },
     { pillar: 'bootstrap', claim: 'Hawking area theorem: black hole horizon area never decreases (classical)', falsifier: 'A merger event with final-horizon area smaller than initial Sigma areas', status: 'unfalsified', anchors: ['Holography/AreaTheorem.lean'] },
     { pillar: 'awareness', claim: 'A4 (empirical coupling): predictions agree with PDG/CODATA within epsilon', falsifier: 'Any single Validation experiment falling outside its declared epsilon on a verified-precision measurement', status: 'unfalsified', anchors: ['Validation/FundamentalConstantsTest.lean','Validation/ParticleZooTest.lean'] },
@@ -12023,7 +12028,7 @@ function renderLessonsView() {
     + (filtered.length ? filtered.slice(0, 200).map(row).join('') : '<div class="state-empty">No matches.</div>')
     + '</div>'
     + '<div style="font-size:10px;color:var(--text3);margin-top:14px">Showing ' + Math.min(filtered.length, 200) + ' of ' + dedup.length + ' (deduplicated). Source: live event stream filtered to cognitive types.</div>';
-  _surfaceShell('Lessons Learned', 'Insights extracted from <code>discovery</code> / <code>pivot</code> / <code>calibration</code> / <code>counterexample</code> / <code>pattern</code> / <code>insight</code> events. The project\\u0027s cognitive trace, reorganized.', html);
+  _surfaceShell('Lessons Learned', "Insights extracted from <code>discovery</code> / <code>pivot</code> / <code>calibration</code> / <code>counterexample</code> / <code>pattern</code> / <code>insight</code> events. The project's cognitive trace, reorganized.", html);
   var qInput = document.getElementById('lessons-q');
   if (qInput) {
     qInput.addEventListener('input', function() {
@@ -12074,7 +12079,7 @@ function renderHonestHistoryView() {
       ['stuck', c.stuck || pk.stuck || 0, 'var(--amber)']
     ];
     var totalB = buckets.reduce(function(a, b) { return a + b[1]; }, 0) || 1;
-    bucketHtml = '<div style="margin-top:24px"><h2 style="font-size:14px;color:var(--text-bright);margin:0 0 10px">Today\\u0027s bucket composition</h2>'
+    bucketHtml = '<div style="margin-top:24px"><h2 style="font-size:14px;color:var(--text-bright);margin:0 0 10px">Today&#39;s bucket composition</h2>'
       + '<div style="display:flex;height:32px;border-radius:4px;overflow:hidden;border:1px solid var(--border)">'
       + buckets.map(function(b) {
         var pct = (b[1] / totalB) * 100;
@@ -12102,7 +12107,11 @@ function renderHonestHistoryView() {
 function renderAxiomSimulatorView() {
   var ax = (typeof intelData !== 'undefined' && intelData && (intelData.axiom_stratification || intelData.axioms)) || null;
   if (!ax) {
-    if (typeof loadIntelData === 'function') loadIntelData().then(function() { renderAxiomSimulatorView(); });
+    // Guard: only re-render once the axiom payload arrives. Without the data check,
+    // a /api/intelligence response missing axiom_stratification would microtask-loop.
+    if (typeof loadIntelData === 'function') loadIntelData().then(function(data) {
+      if (data && (data.axiom_stratification || data.axioms)) renderAxiomSimulatorView();
+    });
     _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-loading"><div class="state-headline">Loading axiom stratification\\u2026</div></div>');
     return;
   }
@@ -12234,7 +12243,7 @@ function renderLighthouse() {
   }
   if (lastProved) {
     vignettes.push({
-      tag: 'today\\u0027s proof',
+      tag: "today's proof",
       headline: esc(lastProved.target),
       body: esc((lastProved.message || '').slice(0, 200)) || 'A new theorem joined the genuine bucket.',
       color: 'var(--green)'
@@ -12259,7 +12268,7 @@ function renderLighthouse() {
     vignettes.push({
       tag: 'honest count today',
       headline: g + ' genuine \\u00b7 ' + sp + ' conditional \\u00b7 ' + ad + ' axiom-discharged',
-      body: 'The headline number doesn\\u0027t tell you which proofs do real mathematical work. The honest-count framework does.',
+      body: "The headline number doesn't tell you which proofs do real mathematical work. The honest-count framework does.",
       color: 'var(--blue)'
     });
   }
@@ -15107,6 +15116,15 @@ function renderCurrentView() {
   if (content) {
     content.style.overflow = SCROLLABLE[currentView] ? 'auto' : 'hidden';
     content.style.padding = (currentView === 'learn' || currentView === 'paradigm') ? '0' : '0 20px';
+  }
+  // Body-attached, fixed-positioned graph-only widgets must be torn down on
+  // navigation — their render paths early-return on non-graph views, so they
+  // would otherwise persist as floating UI on /sorrys, /lessons, etc.
+  if (currentView !== 'graph') {
+    var stale = document.getElementById('welcome-card');
+    if (stale) stale.remove();
+    var moodStale = document.getElementById('claude-mood-chip');
+    if (moodStale) moodStale.remove();
   }
   if (currentView === 'graph') {
     renderGraphView();
