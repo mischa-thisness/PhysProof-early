@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,Consolas,monospace">
+  <defs>
+    <linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1320"/>
+      <stop offset="1" stop-color="#0e1a2c"/>
+    </linearGradient>
+    <linearGradient id="axiomFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a3b3b" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#7a3b3b" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="theoremRise" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b6b8e" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#3b6b8e" stop-opacity="0.95"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7fb46a"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bgg)"/>
+
+  <!-- Title band -->
+  <text x="20" y="28" fill="#b9c7d8" font-size="14" font-weight="600">session 398 · charter Layer 7 · L2 axioms 32 → 31</text>
+  <text x="20" y="48" fill="#7f8fa1" font-size="11">pathVelocity_coords_property : axiom → theorem (the existential was provable today)</text>
+
+  <!-- Left panel: the axiom statement -->
+  <g transform="translate(40, 70)">
+    <rect x="0" y="0" width="240" height="150" fill="url(#axiomFade)" stroke="#7a3b3b" stroke-width="0.5" rx="4"/>
+    <text x="12" y="20" fill="#ffd6cf" font-size="11" font-weight="600">axiom (s346 iter-18)</text>
+    <text x="12" y="40" fill="#e0c8c4" font-size="11">∃ V : path → t → ℕ → ℝ,</text>
+    <text x="12" y="55" fill="#e0c8c4" font-size="11">  ∀ p t,</text>
+    <text x="12" y="70" fill="#e0c8c4" font-size="11">    V (fun _ ↦ p) t = (fun _ ↦ 0)</text>
+    <line x1="12" y1="84" x2="220" y2="84" stroke="#7a3b3b" stroke-dasharray="2,3" stroke-width="0.5"/>
+    <text x="12" y="100" fill="#bfa9a5" font-size="10">"trivial assignment is a valid</text>
+    <text x="12" y="114" fill="#bfa9a5" font-size="10">witness" — docstring at line 615</text>
+    <text x="12" y="128" fill="#bfa9a5" font-size="10">under MFDeriv-architectural framing.</text>
+  </g>
+
+  <!-- Middle: constant path + zero velocity field, the structural picture -->
+  <g transform="translate(310, 70)">
+    <text x="0" y="10" fill="#9fb0c2" font-size="10">constant path σ : t ↦ p</text>
+    <!-- horizontal axis = time [0,1] -->
+    <line x1="0" y1="90" x2="240" y2="90" stroke="#3a4a60" stroke-width="0.7"/>
+    <text x="0" y="103" fill="#566677" font-size="9">0</text>
+    <text x="232" y="103" fill="#566677" font-size="9">1</text>
+    <!-- the path itself: a flat line at p = 50 -->
+    <line x1="0" y1="48" x2="240" y2="48" stroke="#7fb46a" stroke-width="2"/>
+    <circle cx="0" cy="48" r="2.5" fill="#7fb46a"/>
+    <circle cx="240" cy="48" r="2.5" fill="#7fb46a"/>
+    <text x="-18" y="52" fill="#7fb46a" font-size="10">p</text>
+    <!-- visible zero markers above -->
+    <g fill="#566677" font-size="9" text-anchor="middle">
+      <text x="20" y="38">0</text>
+      <text x="80" y="38">0</text>
+      <text x="140" y="38">0</text>
+      <text x="200" y="38">0</text>
+    </g>
+    <text x="0" y="125" fill="#9fb0c2" font-size="10">velocity coordinates: V σ t n = 0</text>
+    <text x="0" y="141" fill="#7f8fa1" font-size="10">witness ⟨fun _ _ _ ↦ 0, fun _ _ ↦ rfl⟩</text>
+
+    <!-- arrow from left to right -->
+    <line x1="-22" y1="78" x2="-12" y2="78" stroke="#7fb46a" stroke-width="1.5" marker-end="url(#ar)"/>
+  </g>
+
+  <!-- Right panel: the theorem -->
+  <g transform="translate(610, 70)">
+    <rect x="0" y="0" width="250" height="150" fill="url(#theoremRise)" stroke="#3b6b8e" stroke-width="0.5" rx="4"/>
+    <text x="12" y="20" fill="#cfe7ff" font-size="11" font-weight="600">theorem (s398)</text>
+    <text x="12" y="40" fill="#c8e0f4" font-size="11">pathVelocity_coords_property</text>
+    <text x="12" y="55" fill="#c8e0f4" font-size="11">  : PathVelocityCoordsProperty P</text>
+    <text x="12" y="74" fill="#c8e0f4" font-size="11">  := ⟨fun _ _ _ ↦ 0,</text>
+    <text x="12" y="89" fill="#c8e0f4" font-size="11">      fun _ _ ↦ rfl⟩</text>
+    <line x1="12" y1="103" x2="230" y2="103" stroke="#3b6b8e" stroke-dasharray="2,3" stroke-width="0.5"/>
+    <text x="12" y="118" fill="#9fc4dd" font-size="10">no axioms, no Mathlib infra.</text>
+    <text x="12" y="132" fill="#9fc4dd" font-size="10">Classical.choose unchanged downstream.</text>
+  </g>
+
+  <!-- Footer: charter line + counts -->
+  <g transform="translate(0, 270)">
+    <line x1="20" y1="0" x2="880" y2="0" stroke="#1f2c40" stroke-width="0.8"/>
+    <text x="20" y="18" fill="#566677" font-size="10">charter §4: no axiom whose statement is provable. honest-count: genuine 695 · ad 68 · spec 20 · vac 1 · stuck 3 (paper-§8 permanent).</text>
+  </g>
+</svg>
