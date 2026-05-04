@@ -665,7 +665,7 @@ Append to the current session journal:
 
 ### 2. Propose target re-assignment
 Look at the skip-reason clusters. For each cluster:
-- "Mathlib gap" reasons → remove from the dispatch pool until Mathlib upgrade; file a blocker-report entry in `.mathlib-gaps.json`
+- "Mathlib gap" reasons → route to the in-house build queue per `docs/YANG-MILLS-CONSTRUCTION.md` §3. Name the charter layer (1-15) and the in-house target file. File the entry in `.mathlib-gaps.json` for tooling continuity, but the retirement plan is *our* construction, not a Mathlib wait list.
 - "Statement validation" reasons → route to `python3 scripts/validate-statements.py` follow-up; may need statement rewrite
 - "Contagion / blocked_by" reasons → prove the upstream sorry FIRST; re-dispatch downstream next session
 - "Time exhausted" reasons → keep on deck; split into smaller sub-goals before next dispatch

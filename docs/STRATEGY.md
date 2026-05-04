@@ -5,6 +5,14 @@ proof velocity across Yang-Mills, Grand Unified Proof, Digital Physics
 Bootstrap, and the Riemann Hypothesis. Research conducted April 2026
 via parallel deep-dive agents across full codebase + internet.
 
+> **Session 397 charter banner.** PhysProof now commits to building **all**
+> mathematics required for the 4-D constructive Yang-Mills mass gap
+> in-house — see `docs/YANG-MILLS-CONSTRUCTION.md` for the 15-layer
+> construction stack and the build-queue priority order. The "Five Biggest
+> Blockers (Field-Wide)" table in §II is reframed as the in-house build
+> queue: every blocker named there is something WE will construct in
+> PhysProof, not something we wait on. Mathlib is a peer; not an upstream.
+
 ## The Core Realization
 
 PhysProof already IS the demonstration of "It from Bit." The project's
@@ -263,13 +271,36 @@ PhysProof is the ONLY project with:
 5. **Eriksson benchmarks** reimplemented as compile-time Lean checks (sessions 135-138)
 6. **Causal sets + holographic + pregeometry** foundations
 
-### The Five Biggest Blockers (Field-Wide)
+### The Five Biggest Field-Wide Mathematical Gaps — Now PhysProof's In-House Build Queue
 
-1. **No residue theorem in Mathlib** -- blocks deeper analytic number theory
-2. **No Lorentzian geometry** anywhere -- blocks GR, quantum gravity, AdS/CFT
-3. **No principal bundles in Mathlib** -- blocks proper gauge theory
-4. **Unbounded spectral theory not in Mathlib** -- PhysProof is the only builder
-5. **Interacting 4D QFT is unsolved mathematics** -- no proof assistant can formalize it
+Rather than treat these as Mathlib-side blockers, PhysProof commits to
+constructing each one in-house under the Yang-Mills charter
+(`docs/YANG-MILLS-CONSTRUCTION.md`). The "field-wide" framing remains
+honest — these are open across every formalization project — but our
+posture is constructive, not anticipatory. If Mathlib lands the result
+first, we cooperate; if not, we build.
+
+1. **Residue theorem / contour integration** — required for analytic
+   number theory and the Riemann pillar. Build target:
+   `Analysis/ComplexAnalysis/Residue.lean` (new). Charter Layer 2
+   adjacency.
+2. **Lorentzian geometry** — required for Wightman covariance and
+   eventually GR / quantum gravity. Build target:
+   `Geometry/Lorentzian/` (new directory). Charter Layer 7 adjacency.
+3. **Principal bundles + gauge theory geometry** — required for the
+   intrinsic statement of Yang-Mills. Build target:
+   `Geometry/FiberBundle/PrincipalBundle.lean` (extend existing
+   directory). Charter Layer 7.
+4. **Unbounded operator spectral theory** — already substantially
+   ours; close the spectral theorem and named PVM convergence
+   lemmas. Build target: `Analysis/UnboundedOperator/SpectralTheorem.lean`
+   (extend). Charter Layer 1.
+5. **Interacting 4-D QFT (Yang-Mills)** — the headline build. The
+   path is the full Layer 1-15 stack of the charter: distributions,
+   Gaussian measures, OS axioms + reconstruction, lattice gauge theory,
+   cluster expansion, block-spin / Balaban UV stability, continuum
+   limit, mass gap. ~100 k LOC aggregate. Multi-year programme; the
+   charter is the contract.
 
 ---
 

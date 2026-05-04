@@ -1,13 +1,25 @@
 # Axiom Discharge Session Protocol
 
-**Mission:** Maximally discharge axioms this session. 123 axioms exist; not
-all are tractable. Measure progress as (axioms eliminated + axioms with named
-Mathlib-PR roadmap), rather than "all axioms closed."
+> **Session 397 charter banner.** This protocol is read against the
+> Yang-Mills construction charter (`docs/YANG-MILLS-CONSTRUCTION.md`). The
+> retirement plan for any axiom names an **in-house** target file and a
+> rough LOC, not a Mathlib PR queue. "Retires when Mathlib gains X" is no
+> longer an acceptable retirement plan; it must read "retires via in-house
+> proof in `<file>`, ~Y LOC, charter Layer N." Mathlib-PR side effects
+> remain valuable but are not preconditions.
 
-**Out of scope this session:** `constructive_yang_mills_existence_axiom`
-(Clay Millennium), `berry_keating_operator_existence_axiom` (Riemann),
-`compact_simple_classification` (Killing-Cartan, ~200pg), `os_reconstruction_*`
-(Glimm-Jaffe). These are Tier 5 and require multi-year formalization projects.
+**Mission:** Maximally discharge axioms this session, by **building the
+in-house mathematics** that retires them. Measure progress as (axioms
+eliminated + axioms with concrete in-house build target named), rather
+than "all axioms closed."
+
+**Out of scope for any single session** (these are charter-Layer 11-15
+multi-session builds, not "wait for upstream" deferrals):
+`constructive_yang_mills_existence_axiom` (charter Layer 15),
+`berry_keating_operator_existence_axiom` (Riemann), `compact_simple_classification`
+(charter Layer 6, Killing-Cartan ~200pg), `os_reconstruction_*` (charter
+Layer 11, Glimm-Jaffe). These are multi-session in-house builds, with
+the construction stack itself the discharge plan.
 
 ## Step 0 — Session bootstrap
 
@@ -26,18 +38,35 @@ before dispatching anything.
 
 ## Step 2 — Tiering (attack order — do NOT reorder)
 
-### Tier 0 — Mathlib debt (9 axioms, highest priority)
+### Tier 0 — In-house build queue (Layer-1 / Layer-2 / Layer-6 charter axioms, highest priority)
 
-Level 2 in stratification. PROVABLE theorems whose proof is not yet in Mathlib.
+Level 2 in stratification. PROVABLE theorems whose proof we will write
+ourselves in-house. Mathlib lookup remains step 1 of the attempt ladder
+— if a result already exists upstream, use it; if not, build it.
 
-- `IsDefEq.*` (5 axioms, `Foundations/Metatheory/Soundness.lean`) — check
-  Lean4Lean repo via `mcp__claude_ai_Context7__query-docs` for current import path
-- `weighted_stepFun_L2_convergence` (`PVMIntegration.lean:1927`) — Lebesgue DCT;
-  grep Mathlib for `MeasureTheory.tendsto_integral_of_dominated_convergence`
+- `IsDefEq.*` (5 axioms, `Foundations/Metatheory/Soundness.lean`) —
+  in-house target: port from Lean4Lean repo (Carneiro arXiv:2403.14064)
+  into PhysProof's `Foundations/Metatheory/`. Charter-adjacent (not
+  YM-specific but blocks the soundness story). ~2 k LOC.
+- `weighted_stepFun_L2_convergence` (`PVMIntegration.lean:1927`) —
+  Lebesgue DCT applied to spectral approximation. In-house target:
+  short proof in the same file once the dominating function is named.
+  Mathlib's `MeasureTheory.tendsto_integral_of_dominated_convergence`
+  is reused; the missing piece is the application, which we write.
+  Charter Layer 1. ~50 LOC.
 - `symMap_descent_injective`, `exterior_gramDet_quadForm_definite`
-  (`Axioms/MathLibDebt.lean`) — symmetric/exterior power algebra; grep Mathlib
-  for `SymmetricPower`, `exteriorPower.ιMulti`
-- `typeCheck_sound` — likely discharges from `IsDefEq.*` after those land
+  (`Axioms/MathLibDebt.lean`) — symmetric / exterior power algebra.
+  Note: `symMap_descent_injective` and `antiExtLift_injective` were
+  retired session 333 to theorems via `SymMapDescent.lean`. The
+  remaining sibling is the in-house build target. Charter Layer 8.
+  ~200-500 LOC each.
+- `typeCheck_sound` — discharges from `IsDefEq.*` after those land.
+  Composition lemma; ~50 LOC.
+- `courant_fischer_intermediate_k_axiom` (s396) — intermediate-`k`
+  Courant-Fischer min-max. In-house target:
+  `Analysis/SpectralTheory/CourantFischer.lean` (new file). Charter
+  Layer 1. ~200 LOC induction on `k` via `eigenvectorBasis` +
+  orthogonal-complement restriction.
 
 Dispatch protocol: ONE agent per axiom with `isolation: "worktree"` and
 `subagent_type: general-purpose`. Per-agent effort minimum (from
@@ -103,16 +132,28 @@ Pregeometry/LQG/CDT/spinfoam research-frontier conjectures. For EACH:
 4. Consolidation: if `AreaSpectrumDiscreteHolds` implies
    `VolumeZeroLowValenceHolds`, make the latter a theorem consuming the former
 
-### Tier 5 — Clay-class axioms (out of scope for this session)
+### Tier 5 — Multi-session charter-layer axioms (out of scope for any single session)
 
-- `constructive_yang_mills_existence_axiom` — Clay Millennium Prize
-- `berry_keating_operator_existence_axiom` — Riemann Hypothesis
-- `cubitt_perez_wolf_encoding*` — spectral gap undecidability (~200pg)
-- `os_reconstruction_with_mass_gap_and_nontriviality_axiom` — Glimm-Jaffe
+These axioms retire when their charter-layer build lands. Each is a
+multi-session in-house construction, not a "wait for Mathlib" deferral.
 
-For EACH: verify docstring says "NOT a proof" and names missing infrastructure
-(Balaban UV stability, cluster expansion, Schwinger-Dyson…). Verify the
-`_unconditional` companion exists.
+- `constructive_yang_mills_existence_axiom` — Clay Millennium Prize.
+  Retires when **all** of charter Layers 1-15 close. The aggregate
+  in-house build is ~100 k LOC.
+- `berry_keating_operator_existence_axiom` — Riemann Hypothesis.
+  Retires via the spectral bridge in
+  `Targets/RiemannHypothesis.lean` once the unbounded-operator
+  spectral story (charter Layer 1) closes.
+- `cubitt_perez_wolf_encoding*` — spectral gap undecidability (~200 pg
+  CPW 2015). In-house build: ~30 k LOC of automaton + tile-system
+  encoding, lives in a new `Foundations/Computability/CPW/` subtree.
+- `os_reconstruction_with_mass_gap_and_nontriviality_axiom` —
+  Glimm-Jaffe OS reconstruction. Retires via charter Layer 11
+  (`Physics/QFT/OSReconstruction/Theorem.lean`, ~8 k LOC).
+
+For EACH: verify docstring names the in-house build target (the
+file, the LOC estimate, the charter layer) — not "missing Mathlib
+infrastructure." Verify the `_unconditional` companion exists.
 
 ## Step 3 — Parallel dispatch
 

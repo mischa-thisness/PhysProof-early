@@ -297,8 +297,9 @@ def format_target(sorry: dict) -> str:
         out.append("  class stays clear of the RED / KEEP TRYING ladder.")
         out.append("")
     elif target_class == "fatigued_blocker":
-        out.append("ℹ FATIGUED MATHLIB BLOCKER — retry is unlikely to move the needle")
-        out.append("  without upstream Mathlib infrastructure. See docs/FOCKSPACE-BLUEPRINT.md.")
+        out.append("ℹ FATIGUED BLOCKER (in-house build queue) — retry per-target is unlikely")
+        out.append("  to move the needle. Retirement runs through a multi-session in-house")
+        out.append("  charter-layer build (docs/YANG-MILLS-CONSTRUCTION.md §1).")
         out.append("")
     out.append(f"Target: {sorry['name']}")
     out.append(f"File:   {sorry.get('file','?')}:{sorry.get('line','?')}")
@@ -678,11 +679,14 @@ def cmd_briefing(args: argparse.Namespace, db: dict) -> int:
         print()
 
     if fatigued:
-        print("### Fatigued Mathlib blockers (informational, not under-invested)")
+        print("### Fatigued blockers — in-house build queue (informational, not under-invested)")
         print()
-        print("These are tagged `mathlib-blocker` and status=stuck. Retry is unlikely "
-              "to move the needle without upstream Mathlib infrastructure. Treat them as "
-              "named-referent blockers, not as effort-audit failures.")
+        print("These are tagged `mathlib-blocker` and status=stuck. The tag is preserved "
+              "for tooling continuity but the resolution path is **in-house** per the "
+              "Yang-Mills construction charter (`docs/YANG-MILLS-CONSTRUCTION.md` §1). "
+              "Per-target retry is unlikely to move the needle; the charter-layer build "
+              "that retires the named referent is what moves them. Treat as named-referent "
+              "blockers awaiting a multi-session in-house build, not as effort-audit failures.")
         print()
         print("| Target | Attempts | Sessions touched | Named blocker |")
         print("|--------|---------:|:----------------:|---------------|")

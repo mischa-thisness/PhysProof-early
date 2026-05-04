@@ -26,11 +26,16 @@ This protocol applies only to sorrys classified as **`attackable`** by
   the policy frame — the sorry IS the content of the admission.
 - **`fatigued_blocker` class** (tags include `mathlib-blocker` AND status
   is `stuck`). The named referent is stable across sessions; the
-  resolution path runs through upstream Mathlib infrastructure rather
-  than further retry. Surfaced tersely in the briefing's effort section
-  ("informational, well-invested"), kept off the RED ladder. When Mathlib
-  ships the missing lemma, the tag is removed and the target re-enters
-  the `attackable` class.
+  resolution path runs through a **multi-session in-house build**
+  (charter Layer 13-14 typically — cluster expansion, block-spin RG, or
+  similarly large layers in `docs/YANG-MILLS-CONSTRUCTION.md`) rather
+  than further per-target retry. Surfaced tersely in the briefing's
+  effort section ("informational, well-invested"), kept off the RED
+  ladder. The class name preserves the "mathlib-blocker" tag for tooling
+  continuity, but the **resolution semantics are in-house**: when the
+  charter layer that retires the named referent lands, the tag is
+  removed and the target re-enters the `attackable` class. Mathlib
+  shipping the result first is a happy accident, not the plan.
 
 If a target you're considering is in either class, the Effort Protocol does
 not apply — consult the session's regime (`scripts/regime-detect.py`) for
@@ -100,14 +105,21 @@ The following phrases require the specified proof before use in journals, commit
 
 | Banned phrase | Required proof before use |
 |---------------|---------------------------|
-| "Mathlib-blocked" | Specific missing lemma named, with signature sketch and `grep` output showing absence |
-| "Needs infrastructure" | Name the infrastructure — the specific definition, instance, or tactic that's missing |
+| "Mathlib-blocked" | **Two things, both named.** (1) The specific missing Mathlib lemma with signature sketch and `grep` output showing absence; AND (2) the in-house build target — file path inside PhysProof and rough LOC where we will construct it ourselves per `docs/YANG-MILLS-CONSTRUCTION.md`. "Wait for upstream" alone is no longer a sufficient bailout. |
+| "Waiting for Mathlib" | Banned outside historical context. Replace with "scheduled in charter Layer N at file `X.lean`, ~Y LOC, current build-queue priority Z." |
+| "Needs infrastructure" | Name the infrastructure — the specific definition, instance, or tactic that's missing — AND the PhysProof file we will build it in. |
 | "Circular" | Show the circle: *"This proof step needs X; X currently unfolds to Y; Y depends on our target."* |
 | "False statement" | Provide a counterexample (concrete instance making hypotheses true and conclusion false) |
 | "Too hard" | Log ≥ 5 attempts first; reclassify as "blocked-by-X" with named blocker |
 | "Stuck" | Cite the specific error message + line number that you cannot advance past |
 
 These aren't rhetorical rules. They're operational: bail-reasons without named referents are indistinguishable from "I got bored." The bans force the diagnosis to be concrete and checkable.
+
+**Session 397 charter extension.** The Yang-Mills construction charter
+(`docs/YANG-MILLS-CONSTRUCTION.md` §6) extends the ban: "Mathlib-blocked"
+without a named in-house build target is treated as resignation theater.
+Every bailout now points at *our* construction queue, not someone
+else's PR queue.
 
 ## Bail post-mortem format
 

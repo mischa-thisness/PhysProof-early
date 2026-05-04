@@ -90,7 +90,7 @@ Before marking any task complete, show validation output (`lake build` for Lean,
 
 1. **Everything must typecheck.** `lake build <Target>` for fast iteration, full `lake build` when done. If you can't make it typecheck, leave a `sorry` with a `-- TODO:` comment.
 
-2. **Mathlib-first.** Search Mathlib before defining anything. Use `exact?`, `apply?`, search `.lake/packages/mathlib/`. Reuse what Mathlib already provides.
+2. **Mathlib-eager, in-house-committed.** Search Mathlib first — use `exact?`, `apply?`, search `.lake/packages/mathlib/`, reuse everything that fits. When Mathlib lacks what the proof needs, **build the mathematics ourselves in-house** rather than parking the proof on a Mathlib PR queue. The Yang-Mills construction charter (`docs/YANG-MILLS-CONSTRUCTION.md`, session 397) commits the project to building every layer of constructive 4-D QFT mathematics in this repository. Mathlib is a peer; not an upstream we wait on.
 
 3. **Two directions drive architecture.** Top-down from Yang-Mills, bottom-up from computation. Information theory is the bridge. Consult `docs/ARCHITECTURE.md` before adding cross-module imports.
 
@@ -167,7 +167,10 @@ axiom-discharged" theorems — detected by the scanner but not tracked in
 flagged in 247 were converted into tracked sorrys or honest theorems across
 sessions 248–265. Keep this at 0: any new axiom-discharge must either live
 in `.sorry-db` or in `PhysProof/Axioms/MathLibDebt.lean` with a retirement
-plan.
+plan that names the **in-house** file the discharge will live in (per the
+Yang-Mills construction charter, `docs/YANG-MILLS-CONSTRUCTION.md` §1).
+"Retires when Mathlib gains X" is no longer an acceptable retirement
+plan; the plan must name a PhysProof file and rough LOC.
 
 ## Blocker Classification
 
@@ -180,7 +183,7 @@ When stuck on a sorry, classify it:
 | **Conditional-form** | Theorem takes conclusion as hypothesis (detected by `make conditional-form`) | Keep as reduction lemma; add `*_unconditional` honest companion with `sorry` |
 | **Axiom-discharged** | Body is `some_axiom args` where axiom IS the conclusion (detected by `make axiom-discharge`) | Keep the axiom for now; prefer shrinking to Mathlib-debt or eliminating entirely |
 | **False** | Provably impossible or malformed | Tag with `@audit false-statement`, document, move on |
-| **Mathlib-blocked** | Missing upstream Mathlib infrastructure | Tag as `mathlib-blocker` in `.sorry-db`, return when upstream lands |
+| **Build-queue** | Result needs mathematics not yet in PhysProof or Mathlib | Add to the in-house build queue (`docs/YANG-MILLS-CONSTRUCTION.md` §3) with a named target file and rough LOC. The legacy `mathlib-blocker` tag is preserved for `#print axioms` continuity but routes through the build queue, not a Mathlib wait list. |
 
 Classification is a verdict, not a shortcut. See **Effort Protocol** below — a sorry may only be labeled with one of these categories *after* the per-target effort minimum is met. Early classification is the #1 premature-abandonment failure mode.
 
@@ -552,6 +555,7 @@ proof targets, and Plausible plays.
 
 - **[AUTONOMY.md](AUTONOMY.md)** — Collaboration contract (session 310). Five-level initiative taxonomy (auto-execute / auto-emit / auto-propose / propose-wait / user-only) + ten hard invariants. Governs what Claude may do without asking. Consult before any level-2 or level-3 action.
 - **[DIRECTIVES.md](DIRECTIVES.md)** — Mischa's standing operational directives. Read at every session start; takes precedence over CLAUDE.md defaults when there is conflict. Distinct from `memory/` (Claude's private notes) and CLAUDE.md (architectural).
+- **[docs/YANG-MILLS-CONSTRUCTION.md](docs/YANG-MILLS-CONSTRUCTION.md)** — *Yang-Mills Construction Charter* (session 397). The commitment: PhysProof builds every layer of constructive 4-D QFT mathematics in-house, regardless of Mathlib status. 15-layer construction stack, ~100 k LOC aggregate, build-queue priority order. Replaces the prior "Mathlib upstream campaign" framing. Read this before classifying any sorry as "Mathlib-blocked" — there are no Mathlib blockers on the YM road, only build-queue items.
 - **[docs/AUTONOMOUS-GOVERNANCE.md](docs/AUTONOMOUS-GOVERNANCE.md)** — Architecture of the governance layer: proposal queue, temporal awareness, governance-state aggregator, meta-review loop, drift detection. Consumed by `scripts/proposal-queue.py`, `scripts/governance-state.py`, `scripts/temporal-check.sh`.
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — Directory tree, conceptual architecture (3 layers + bootstrap), build order (8 parallel tracks), phase descriptions (0-9)
 - **[docs/SESSION-PROTOCOL.md](docs/SESSION-PROTOCOL.md)** — Session lifecycle (`make session`/`end`/`superend`/`loop-start`/`loop-end`), close-out protocol, journal requirements (3 acts + reference), workflow commands, hooks, autonomous loop protocol
@@ -571,7 +575,7 @@ proof targets, and Plausible plays.
 **Reference-only (load when topical):**
 
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
-- **[docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md)** — Per-sorry Mathlib blocker snapshot (consult on stuck sorrys; 624-line reference dump)
+- **[docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md)** — Historical snapshot (session 234, banner-updated 273, charter-banner-updated 397) of what *was* called the Mathlib-blocker set. Now read as the in-house build queue: each entry's "upstream gap" is what we will construct in PhysProof per the Yang-Mills charter.
 - **[docs/archive/FOCKSPACE-BLUEPRINT.md](docs/archive/FOCKSPACE-BLUEPRINT.md)** — *(ARCHIVED session 329)* Pre-plan for the ~500-line `BosonNParticleSpace` / `FermionNParticleSpace` completion refactor (session 291). The 3-commit plan landed in sessions 328-329; the 2 fatigued mathlib-blocker sorrys are now closed (orphans deleted in Commit 3). Preserved as historical reference for the s325-cascade-permeability insight (heartbeat 107) and the smallest-blueprint-piece scoping pattern (heartbeat 106).
 - **[Papers/awareness/](Papers/awareness/)** — *The Participatory Proof* (April 2026): formal scaffolding for digital machine awareness. Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Introduces four-condition AWARENESS predicate (strictly weaker than phenomenal consciousness) and shows PhysProof satisfies it. Lean anchors in [PhysProof/Foundations/Awareness/](PhysProof/Foundations/Awareness/). Paired with blueprint, 7 hand-authored SVG figures, and an honest `_unconditional` sorry companion per the session-247 convention.
 - **[Papers/in-verse-elephant/](Papers/in-verse-elephant/)** — *The In-Verse Elephant, Compiled* (April 2026, session 306): a reply to Curt Jaimungal's *Reverse Elephant* plenary. Five-to-four correspondence between the paper's five phenomena (Anamorphosis/Blocked/Cornucopia/Diagonalisation/Phantom) and the honest-count buckets; §4 partial non-decorative closures for Formula→Is, Syntax→Semantics, P→Q, State→Measurement via A1–A4; §5-§6 sheaf-theoretic reading as research direction; §8 three admitted open gaps (Is→Ought, Williamson's Predicate→Extension, Whitehead's vagueness-ontological). Lean anchors in [PhysProof/Foundations/Metatheory/](PhysProof/Foundations/Metatheory/) — four new modules (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps). The §8 admissions are permanent sorrys by design.
@@ -694,11 +698,50 @@ Build completed successfully.
        396 sessions
 
 ### Next Priority
-1. **Mathlib upstream campaign** (riemann pillar Track A, per heartbeat
-   147 carry-forward): draft a `signed Riesz-Markov-Kakutani` PR.
-   Highest-leverage Mathlib gap by axiom-stratification.json L2 inventory.
-2. **Pillar rotation**: all 5 pillars are SHAPED. With the last
-   attackable closed, edit `.active-pillar` to the next focus —
-   probably Riemann pillar's spectral bridge.
-3. **Long-tail axiom retirements**: 32 L2 mathlib-debt axioms remain.
-   `courant_fischer_intermediate_k_axiom` j
+
+**Posture change (session 397, 2026-05-03):** the project commits to
+building **all** mathematics required for the 4-D constructive Yang-Mills
+mass gap **in-house**, regardless of Mathlib status. See
+**[docs/YANG-MILLS-CONSTRUCTION.md](docs/YANG-MILLS-CONSTRUCTION.md)** —
+the 15-layer construction stack is now the canonical roadmap. Mathlib
+is a peer repository we cooperate with, not an upstream we wait on.
+
+The build-queue priority order replaces the previous "Mathlib upstream
+campaign" framing:
+
+1. **Layer 1 closure** — finish the unbounded-operator spectral theorem
+   and the named PVM convergence lemmas (`weighted_stepFun_L2_convergence`
+   and siblings). Highest leverage; underpins every later layer. Charter
+   §3 priority 1.
+2. **Layer 6 extensions** — Killing-Cartan factor + faithful
+   representation theorem; discharges several Tier-3 principled axioms.
+   Charter §3 priority 2.
+3. **Layer 2 (Tempered distributions, Bargmann-Hall-Wightman analyticity)** —
+   the entrance to Wightman ↔ OS analytic continuation. Charter §3
+   priority 3.
+4. **Layer 8 fermionic boundedness axioms** — close
+   `fermionicCreationComponent_bounded_axiom` and
+   `fermionicAnnihilationComponent_bounded_axiom` in-house, paralleling
+   the existing CCR pattern. Charter §3 priority 4.
+5. **Layer 7 ODE axioms** — Picard-Lindelöf retirements
+   (`horizontalLift_ode_existence`, `horizontalLift_ode_uniqueness`,
+   `pathVelocity_const_coords`) via Mathlib's existing ODE
+   infrastructure. Charter §3 priority 5.
+6. **Layer 12 transfer-matrix sorrys** — `transferMatrix_eigenvalue_*`,
+   `operatorLogTransferMatrix`. Concrete short-horizon work. Charter §3
+   priority 6.
+
+**32 Mathlib-debt axioms** remain at L2; they are now treated as the
+in-house build queue, not as a wait list. The first concrete short-arc
+target is `courant_fischer_intermediate_k_axiom` (added s396): ~200 LOC
+induction on `k` via `eigenvectorBasis` + orthogonal-complement
+restriction; lands in `Analysis/SpectralTheory/CourantFischer.lean` (new
+file in Layer 1).
+
+For the long horizon: the headline target is
+`yang_mills_existence_and_mass_gap_unconditional` closing as a genuine
+theorem, with `constructive_yang_mills_existence_axiom` retired against
+the full Layer 1-15 stack. Aggregate sizing: ~100 k LOC of new in-house
+Lean over a multi-year programme. The charter's Honesty rules during
+construction (§4) apply to every new file; `assert_no_sorry` guards
+required on every headline theorem.

@@ -1,5 +1,16 @@
-# Mathlib Blockers — Comprehensive Audit Report
+# Mathlib Blockers — Historical Reference / Now the In-House Build Queue
 
+> **Session 397 charter banner (2026-05-03).** This document is now read
+> as the **historical snapshot of what later became the PhysProof in-house
+> build queue.** Per the Yang-Mills construction charter
+> (`docs/YANG-MILLS-CONSTRUCTION.md`), every "upstream gap" classified
+> below is something PhysProof commits to constructing in-house. The
+> "blocker" framing — "we wait until Mathlib lands X" — is superseded.
+> Read each gap as an entry on the charter's 15-layer build queue, with
+> a named in-house target file (charter §1) and rough LOC. Mathlib
+> shipping the result first remains a happy accident; our plan is to
+> build it ourselves.
+>
 > **Session 273 update banner (2026-04-23).** The "26 open sorrys" figure
 > below was a session-234 snapshot. As of session 273 the `.sorry-db`
 > status is **0 open, 2 stuck, 0 ready, 0 blocked** (both stuck are in
@@ -11,10 +22,11 @@
 > scaffolding, or consolidated into `PhysProof/Axioms/MathLibDebt.lean`
 > with retirement paths documented per `docs/AXIOM-DISCHARGE-PROTOCOL.md`.
 >
-> The 10-upstream-gaps classification in §3 is still directionally correct
-> (SymmetricPower IPS, spectral theory gaps, Gaussian measures, no
-> Lorentzian geometry, no principal bundles, no residue theorem) — these
-> are Mathlib-scale problems that don't move on our timescale.
+> The 10-upstream-gaps classification in §3 is still directionally
+> correct (SymmetricPower IPS, spectral theory gaps, Gaussian measures,
+> Lorentzian geometry, principal bundles, residue theorem) — and now
+> each one is a charter-tagged in-house build target rather than a
+> Mathlib wait list.
 
 **Generated:** 2026-04-19 (session 234 end-state) — kept for historical
 reference with session-273 banner above.

@@ -1,45 +1,71 @@
 /- @dashboard
 id: mathlib_debt
-label: Mathlib Debt Tracker
+label: In-House Build Queue (a.k.a. Mathlib-Debt Registry)
 phase: 0
 difficulty: easy
 blocks: fock
 blockedBy:
-desc: Principled axiom declarations tracking Mathlib gaps (SymmetricPower, ExteriorPower IPS) blocking FockSpace infrastructure
-relevance: Documents 2 outstanding Mathlib gaps. When Mathlib fills these, multiple FockSpace sorrys become immediately provable.
+desc: Registry of in-house build-queue axioms (Yang-Mills charter). Name preserved for #print axioms continuity.
+relevance: In-house build queue. Each entry names a PhysProof file + LOC (charter §1).
 diffRationale: Pure tracking. No proofs needed. 0 sorrys.
-ref: Reed & Simon Vol. II, Ch. X.7
+ref: Reed & Simon Vol. II, Ch. X.7; docs/YANG-MILLS-CONSTRUCTION.md (charter, session 397)
 url: https://en.wikipedia.org/wiki/Inner_product_space
 links:
+  - Yang-Mills Construction Charter | docs/YANG-MILLS-CONSTRUCTION.md | doc
   - Inner product space (Wikipedia) | https://en.wikipedia.org/wiki/Inner_product_space | wiki
   - Symmetric power (Wikipedia) | https://en.wikipedia.org/wiki/Symmetric_power | wiki
   - Exterior algebra (Wikipedia) | https://en.wikipedia.org/wiki/Exterior_algebra | wiki
   - Reed & Simon Vol. II | https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness | book
 ---
-# Mathlib Debt Tracker
+# In-House Build Queue (Registry)
 
-Documents outstanding Mathlib infrastructure gaps blocking PhysProof.
+> **Session 397 charter banner.** The historical name of this file is
+> "Mathlib Debt Tracker." That framing is superseded by the Yang-Mills
+> construction charter (`docs/YANG-MILLS-CONSTRUCTION.md`): every axiom
+> here is something **PhysProof will build in-house**, not something we
+> wait on Mathlib for. The `mathlib-debt` axiom prefix and `mathlibDebtItems`
+> registry name are preserved for `#print axioms` and tooling continuity,
+> but the semantics are "next on our queue."
 
-## Current Gaps (v4.30.0-rc1)
+Each entry below has a retirement plan that names: the PhysProof file
+where the discharge will live, an approximate LOC, and the charter
+layer (1-15) it belongs to. Mathlib upstreaming remains a possible side
+effect, never a precondition.
 
-1. **SymmetricPower InnerProductSpace** -- blocks boson Fock sectors
-2. **ExteriorPower InnerProductSpace** -- blocks fermion Fock sectors
+## Current build-queue items (charter-tagged)
+
+1. **SymmetricPower InnerProductSpace** -- blocks boson Fock sectors.
+   Charter Layer 8. In-house target: `PhysProof/Mathlib/HilbertTensorProduct.lean`
+   (already provides the Hilbert-completion-based path used in s328-329).
+2. **ExteriorPower InnerProductSpace** -- blocks fermion Fock sectors.
+   Charter Layer 8. Same in-house target as above.
 
 ## Connection to Yang-Mills
 
-The FockSpace module needs InnerProductSpace instances on symmetric and exterior
-powers of a Hilbert space. These are standard mathematical facts that Mathlib
-has not yet formalized. When they arrive, multiple FockSpace sorrys become
-immediately provable.
+These items are charter Layer 8 (Fock space and second quantization).
+The free Yang-Mills theory's state space is built on top of Layer 8;
+every interacting-theory result on top of that depends ultimately on
+charter Layers 1, 4, 10, 11. We construct each in turn — see the
+charter §3 priority order.
 -/
 
 /-
-  # PhysProof: Mathlib Debt Tracker
+  # PhysProof: In-House Build Queue (a.k.a. Mathlib-Debt Registry)
 
-  Documents Mathlib gaps that block PhysProof infrastructure.
-  The FockSpace module uses sorry'd instances for these gaps directly.
-  When Mathlib adds the missing infrastructure, replace those sorrys
-  with real instances. Run `make axiom-debt` to check status.
+  **Session 397 charter banner.** This file's role is to register axioms
+  whose retirement plan is an in-house construction in PhysProof per the
+  Yang-Mills charter (`docs/YANG-MILLS-CONSTRUCTION.md`). The historical
+  name "Mathlib-Debt Tracker" is preserved for tooling continuity (axiom
+  prefix, `mathlibDebtItems` registry, `#print axioms` reports), but the
+  intent has flipped: each entry is something **we will build in-house**,
+  not something we wait on Mathlib for.
+
+  Each axiom carries a retirement plan that names: the PhysProof file
+  where the discharge will live, an approximate LOC, and the charter
+  layer (1-15) it belongs to. Mathlib upstreaming remains a happy side
+  effect; it is never a precondition.
+
+  Run `make axiom-debt` to check status.
 
   ## Current Mathlib Gaps (as of v4.30.0-rc1, April 2026)
 

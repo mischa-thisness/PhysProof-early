@@ -16,9 +16,27 @@
 > across `memory/feedback_*.md` files; this is the consolidated,
 > user-facing view. The memory files remain as Claude's private rationale.
 
-Last updated: 2026-04-29 (session 356 — affirmative-framing audit)
+Last updated: 2026-05-03 (session 397 — Yang-Mills in-house construction commitment)
 
 ## Active
+
+### Yang-Mills construction commitment (new session 397)
+
+- [2026-05-03 s397] **Build all mathematics for Yang-Mills in-house.** PhysProof
+  commits to constructing every layer of constructive 4-D QFT mathematics
+  the mass-gap proof requires inside this repository, regardless of Mathlib
+  status. The 15-layer construction stack is in
+  `docs/YANG-MILLS-CONSTRUCTION.md`. Mathlib is a peer repository we
+  cooperate with — not an upstream we wait on. **Why:** the Clay Millennium
+  Prize has no Mathlib clause; the unconditional companion
+  `yang_mills_existence_and_mass_gap_unconditional` closes only when we
+  discharge `constructive_yang_mills_existence_axiom` against in-house
+  mathematics, no smuggling. **How to apply:** every axiom-retirement plan,
+  every strategy card, every "blocked by Mathlib" instinct routes through
+  the build queue (charter §3) with a named target file and rough LOC.
+  The phrase "waiting for Mathlib" is banned outside historical context.
+  Replace with "scheduled in Layer N at file X.lean, ~Y LOC, current
+  priority Z."
 
 ### Voice and framing (new session 356)
 
