@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,Consolas,monospace">
+  <defs>
+    <linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1320"/>
+      <stop offset="1" stop-color="#0e1a2c"/>
+    </linearGradient>
+    <linearGradient id="docOk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7fb46a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7fb46a" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="codeBad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cc6a4a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#cc6a4a" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="codeFixed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b8e6b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3b8e6b" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bgg)"/>
+
+  <text x="20" y="28" fill="#b9c7d8" font-size="14" font-weight="600">session 400 · scripts/regime-detect.py · three layers, one truth</text>
+  <text x="20" y="48" fill="#7f8fa1" font-size="11">a single-file inconsistency: docstring up-to-date, help text + action paragraph + exit logic stale.</text>
+
+  <!-- Three-layer schematic stacked -->
+  <g transform="translate(40, 70)">
+    <!-- Layer 1: docstring (already charter-aligned) -->
+    <rect x="0" y="0" width="540" height="48" fill="url(#docOk)" stroke="#7fb46a" stroke-width="0.6" rx="3"/>
+    <text x="10" y="16" fill="#cfe7ff" font-size="10" font-weight="600">docstring (lines 55-60)</text>
+    <text x="10" y="32" fill="#bfe0bf" font-size="10">"Exits 0 in all classified regimes ... s397 charter removed LAND-halts."</text>
+    <text x="495" y="32" fill="#7fb46a" font-size="11" text-anchor="end">✓ aligned</text>
+
+    <!-- Layer 2 BEFORE: help text (stale) -->
+    <rect x="0" y="58" width="540" height="48" fill="url(#codeBad)" stroke="#cc6a4a" stroke-width="0.6" rx="3"/>
+    <text x="10" y="74" fill="#ffd6cf" font-size="10" font-weight="600">argparse help (lines 372-373) — BEFORE  ✗ stale</text>
+    <text x="10" y="90" fill="#e0c8c4" font-size="10">"Exit 0 if loop should continue (PROOF / HOUSEKEEPING), 1 if it should stop (LAND)"</text>
+
+    <!-- Layer 3 BEFORE: action text (stale) -->
+    <rect x="0" y="116" width="540" height="48" fill="url(#codeBad)" stroke="#cc6a4a" stroke-width="0.6" rx="3"/>
+    <text x="10" y="132" fill="#ffd6cf" font-size="10" font-weight="600">LAND action text (lines 358-362) — BEFORE  ✗ stale</text>
+    <text x="10" y="148" fill="#e0c8c4" font-size="10">"the autonomous loop should terminate rather than cycle another iteration"</text>
+
+    <!-- AFTER: unified -->
+    <rect x="0" y="174" width="540" height="48" fill="url(#codeFixed)" stroke="#3b8e6b" stroke-width="0.6" rx="3"/>
+    <text x="10" y="190" fill="#cfe7ff" font-size="10" font-weight="600">AFTER (s400) — all three layers aligned  ✓</text>
+    <text x="10" y="206" fill="#bfe0bf" font-size="10">"loop continues; pick from `make build-queue` (charter §3)"</text>
+  </g>
+
+  <!-- Right side: meta-lesson -->
+  <g transform="translate(610, 75)">
+    <rect x="0" y="0" width="250" height="155" fill="#0c1a26" stroke="#1f3a55" stroke-width="0.7" rx="4"/>
+    <text x="10" y="20" fill="#cfe7ff" font-size="11" font-weight="600">the bug was emitted to me</text>
+    <line x1="10" y1="28" x2="240" y2="28" stroke="#1f3a55"/>
+    <text x="10" y="46" fill="#a7c4dd" font-size="10">the s400 briefing's</text>
+    <text x="10" y="60" fill="#a7c4dd" font-size="10">"Action" paragraph said</text>
+    <text x="10" y="74" fill="#a7c4dd" font-size="10">"terminate rather than cycle"</text>
+    <text x="10" y="88" fill="#a7c4dd" font-size="10">while the SAME section's</text>
+    <text x="10" y="102" fill="#a7c4dd" font-size="10">banner cited the s397 charter</text>
+    <text x="10" y="116" fill="#a7c4dd" font-size="10">that supersedes that policy.</text>
+    <text x="10" y="138" fill="#7fb46a" font-size="10">→ briefings can self-contradict.</text>
+  </g>
+
+  <line x1="20" y1="278" x2="880" y2="278" stroke="#1f2c40" stroke-width="0.8"/>
+  <text x="20" y="293" fill="#566677" font-size="10">iter-3 of the loop: 1 commit (regime-detect.py), 3 sites unified, briefing now charter-aligned.</text>
+</svg>
