@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,Consolas,monospace">
+  <defs>
+    <linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1320"/>
+      <stop offset="1" stop-color="#0e1a2c"/>
+    </linearGradient>
+    <linearGradient id="leanFile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b6b8e" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#3b6b8e" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="docFile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a6b3b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7a6b3b" stop-opacity="0.15"/>
+    </linearGradient>
+    <marker id="rip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc9a3a"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bgg)"/>
+
+  <text x="20" y="28" fill="#b9c7d8" font-size="14" font-weight="600">session 399 · HOUSEKEEPING · the ripple of one retired axiom</text>
+  <text x="20" y="48" fill="#7f8fa1" font-size="11">freshness check: doc-numeric drift detected. signal exhausted in 2 commits.</text>
+
+  <!-- Top row: three file boxes connected -->
+  <g transform="translate(40, 80)">
+    <!-- The proof act (left): Connection.lean -->
+    <rect x="0" y="0" width="200" height="100" fill="url(#leanFile)" stroke="#3b6b8e" stroke-width="0.6" rx="4"/>
+    <text x="10" y="18" fill="#cfe7ff" font-size="11" font-weight="600">Connection.lean</text>
+    <text x="10" y="35" fill="#a7c4dd" font-size="10">axiom → theorem</text>
+    <text x="10" y="50" fill="#a7c4dd" font-size="10">(s398, iter 1)</text>
+    <text x="10" y="74" fill="#7fb46a" font-size="10">L2 axioms: 32 → 31</text>
+    <text x="10" y="90" fill="#566677" font-size="9">⟨fun _ _ _ ↦ 0, fun _ _ ↦ rfl⟩</text>
+    <!-- ripple arrows out -->
+    <line x1="200" y1="35" x2="290" y2="20" stroke="#cc9a3a" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#rip)"/>
+    <line x1="200" y1="65" x2="290" y2="80" stroke="#cc9a3a" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#rip)"/>
+  </g>
+
+  <!-- Two doc files showing stale claims being repaired -->
+  <g transform="translate(345, 75)">
+    <rect x="0" y="0" width="220" height="44" fill="url(#docFile)" stroke="#7a6b3b" stroke-width="0.5" rx="3"/>
+    <text x="10" y="16" fill="#e7d6a3" font-size="10" font-weight="600">CLAUDE.md (line 475)</text>
+    <text x="10" y="34" fill="#bdaa7c" font-size="9">"32 at mathlib-debt (L2)" → "31"</text>
+  </g>
+  <g transform="translate(345, 130)">
+    <rect x="0" y="0" width="220" height="44" fill="url(#docFile)" stroke="#7a6b3b" stroke-width="0.5" rx="3"/>
+    <text x="10" y="16" fill="#e7d6a3" font-size="10" font-weight="600">LAND-CRITERIA.md (line 78)</text>
+    <text x="10" y="34" fill="#bdaa7c" font-size="9">"32 L2 axioms" → "31"</text>
+  </g>
+
+  <!-- check-doc-freshness.py — the verifier -->
+  <g transform="translate(620, 95)">
+    <rect x="0" y="0" width="240" height="120" fill="#0c1a26" stroke="#1f3a55" stroke-width="0.7" rx="4"/>
+    <text x="10" y="20" fill="#cfe7ff" font-size="11" font-weight="600">check-doc-freshness.py</text>
+    <line x1="10" y1="28" x2="230" y2="28" stroke="#1f3a55"/>
+    <text x="10" y="46" fill="#bfa9a5" font-size="9">claimed 32, live 31 (-1)</text>
+    <text x="10" y="60" fill="#bfa9a5" font-size="9">  literal: '32'</text>
+    <text x="10" y="80" fill="#7fb46a" font-size="10">→ 1 numeric-drift finding</text>
+    <text x="10" y="100" fill="#7fb46a" font-size="10">→ all doc files pass ✓</text>
+  </g>
+
+  <!-- Bottom band: the structural lesson -->
+  <g transform="translate(40, 220)">
+    <text x="0" y="0" fill="#9fb0c2" font-size="11" font-weight="600">the lesson</text>
+    <text x="0" y="20" fill="#7f8fa1" font-size="10">a single proof act (axiom→theorem) can have a wider truth-blast than the proof itself: the docs that</text>
+    <text x="0" y="36" fill="#7f8fa1" font-size="10">advertise the project's state must catch up. HOUSEKEEPING regime exists for this seam.</text>
+  </g>
+
+  <line x1="20" y1="278" x2="880" y2="278" stroke="#1f2c40" stroke-width="0.8"/>
+  <text x="20" y="293" fill="#566677" font-size="10">honest-count: 695 genuine · 68 ad · 20 spec · 1 vac · 3 paper-§8 stuck · 121 axioms total · 31 at L2.</text>
+</svg>
