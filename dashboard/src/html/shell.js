@@ -3952,6 +3952,13 @@ function renderHeader() {
       menu.id = 'tab-more-menu';
       menu.setAttribute('role', 'menu');
       menu.style.cssText = 'position:fixed;bottom:calc(56px + env(safe-area-inset-bottom));right:8px;z-index:101;background:var(--bg1);border:1px solid var(--border);border-radius:8px;box-shadow:var(--modal-shadow);padding:6px 0;min-width:180px';
+      // Inject CSS for menu items once (avoids the inline onmouseover apostrophe trap)
+      if (!document.getElementById('more-menu-style')) {
+        var ms = document.createElement('style');
+        ms.id = 'more-menu-style';
+        ms.textContent = '.more-menu-item{display:block;padding:10px 14px;color:var(--text);text-decoration:none;font-size:13px;border-bottom:1px solid var(--border);font-family:inherit}.more-menu-item:last-child{border-bottom:0}.more-menu-item:hover,.more-menu-item:focus{background:var(--bg2);outline:none}';
+        document.head.appendChild(ms);
+      }
       var items = [
         { href: '/sorrys', label: 'Wall of Sorrys' },
         { href: '/paradigm', label: 'Paradigm' },
@@ -3965,7 +3972,11 @@ function renderHeader() {
         { href: '/feed.xml', label: 'RSS feed' }
       ];
       menu.innerHTML = items.map(function(it) {
-        return '<a href="' + it.href + '" role="menuitem" style="display:block;padding:10px 14px;color:var(--text);text-decoration:none;font-size:13px;border-bottom:1px solid var(--border)" onmouseover="this.style.background=\'var(--bg2)\'" onmouseout="this.style.background=\'\'">' + it.label + '</a>';
+        // Note: avoid inline onmouseover with var(--bg2) literal — esbuild
+        // strips the apostrophe escapes and the outer single-quoted string
+        // breaks (the documented shell.js apostrophe trap). Use a class instead
+        // and let CSS handle hover.
+        return '<a href="' + it.href + '" role="menuitem" class="more-menu-item">' + it.label + '</a>';
       }).join('');
       document.body.appendChild(menu);
       tabMoreBtn.setAttribute('aria-expanded', 'true');
@@ -4054,7 +4065,7 @@ function initWelcomeCard() {
   card.innerHTML =
     '<button class="welcome-card-dismiss" aria-label="Dismiss welcome card" title="Dismiss">&times;</button>'
     + '<div class="welcome-card-headline">Welcome to PhysProof</div>'
-    + '<div class="welcome-card-prose">A Lean4 formalization of three problems: the <strong>Yang-Mills mass gap</strong> (Clay $1M), Wheeler\'s <strong>"It from Bit"</strong>, and the <strong>AWARENESS</strong> structural predicate. Every proof typechecks; the honest-count framework distinguishes genuine work from the rest.</div>'
+    + '<div class="welcome-card-prose">A Lean4 formalization of three problems: the <strong>Yang-Mills mass gap</strong> (Clay $1M), Wheeler&#39;s <strong>&quot;It from Bit&quot;</strong>, and the <strong>AWARENESS</strong> structural predicate. Every proof typechecks; the honest-count framework distinguishes genuine work from the rest.</div>'
     + '<div class="welcome-card-actions">'
     + '<a class="welcome-card-action" href="/sorrys">See open sorrys</a>'
     + '<a class="welcome-card-action" href="/live">Watch live</a>'
@@ -4680,7 +4691,7 @@ function renderHonestBanner() {
     pill('vacuous', vacuous, 'var(--red)', 'Exfalso-on-false or True-conclusion'),
     pill('stuck', stuck, 'var(--amber)', 'Open sorrys blocked on external work')
   ];
-  el.innerHTML = '<div class="honest-banner-row" role="button" tabindex="0" onclick="showStatTip(\'proof-kind\')" onkeydown="if(event.key===&apos;Enter&apos;||event.key===&apos; &apos;){event.preventDefault();showStatTip(\'proof-kind\')}" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:4px 0 6px;font-size:10px;color:var(--text3);cursor:pointer;border-bottom:1px dashed var(--border);margin-bottom:4px" aria-label="Honest-count breakdown — click for detail" title="The honest-count framework distinguishes genuine proofs from conditional-form, axiom-discharged, and vacuous declarations. Click for full explanation.">'
+  el.innerHTML = '<div class="honest-banner-row" role="button" tabindex="0" onclick="showStatTip(&quot;proof-kind&quot;)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();showStatTip(&quot;proof-kind&quot;)}" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:4px 0 6px;font-size:10px;color:var(--text3);cursor:pointer;border-bottom:1px dashed var(--border);margin-bottom:4px" aria-label="Honest-count breakdown — click for detail" title="The honest-count framework distinguishes genuine proofs from conditional-form, axiom-discharged, and vacuous declarations. Click for full explanation.">'
     + '<span style="text-transform:uppercase;letter-spacing:0.6px;color:var(--text2);font-weight:600">Honest count</span>'
     + pills.join('')
     + '<span style="color:var(--blue);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;margin-left:auto">why this matters →</span>'
@@ -8976,7 +8987,7 @@ function renderCommandPaletteResults(query) {
     else if (it.kind === 'sorry') dataAttr = 'data-sorry="' + esc(it.sorryName) + '"';
     html += '<div role="option" aria-selected="' + sel + '" ' + dataAttr
       + ' style="padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)"'
-      + ' onmouseover="var s=document.querySelector(\'#cmdk-results [aria-selected=true]\');if(s)s.setAttribute(\'aria-selected\',\'false\');this.setAttribute(\'aria-selected\',\'true\')">'
+      + ' data-cmdk-row="1">'
       + KIND_BADGE[it.kind]
       + '<div style="flex:1;min-width:0">'
       + '<div style="font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(it.label) + '</div>'
@@ -8994,6 +9005,11 @@ function renderCommandPaletteResults(query) {
     document.head.appendChild(styleEl);
   }
   results.querySelectorAll('[role="option"]').forEach(function(el) {
+    el.addEventListener('mouseover', function() {
+      var sel = results.querySelector('[role="option"][aria-selected="true"]');
+      if (sel) sel.setAttribute('aria-selected', 'false');
+      el.setAttribute('aria-selected', 'true');
+    });
     el.addEventListener('click', function() {
       var href = el.getAttribute('data-href');
       var nodeId = el.getAttribute('data-node');
@@ -12186,10 +12202,18 @@ function renderClaudeMood() {
   var html = '<div id="claude-mood-chip" role="status" style="position:fixed;top:8px;right:14px;z-index:80;background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + f.color + ';border-radius:14px;padding:4px 10px 4px 8px;font-size:10px;color:var(--text2);box-shadow:0 1px 3px rgba(0,0,0,0.15);display:flex;align-items:center;gap:6px;font-family:inherit" title="' + esc(f.tip) + '">'
     + '<span style="font-size:13px">' + f.emoji + '</span>'
     + '<span>regime: <strong style="color:' + f.color + '">' + esc(regime) + '</strong> \\u00b7 ' + esc(f.mood) + '</span>'
-    + '<button aria-label="Dismiss mood" onclick="(function(){try{localStorage.setItem(\\u0027' + MOOD_DISMISS_KEY + '\\u0027,\\u0027' + esc(String(sid)) + '\\u0027);}catch(_){}var e=document.getElementById(\\u0027claude-mood-chip\\u0027);if(e)e.remove();})();" style="background:none;border:0;color:var(--text3);cursor:pointer;font-size:11px;padding:0 0 0 4px;line-height:1">\\u00d7</button>'
+    + '<button id="claude-mood-dismiss" aria-label="Dismiss mood" style="background:none;border:0;color:var(--text3);cursor:pointer;font-size:11px;padding:0 0 0 4px;line-height:1">\\u00d7</button>'
     + '</div>';
   if (existing) existing.outerHTML = html;
   else document.body.insertAdjacentHTML('beforeend', html);
+  var dismissBtn = document.getElementById('claude-mood-dismiss');
+  if (dismissBtn) {
+    dismissBtn.addEventListener('click', function() {
+      try { localStorage.setItem(MOOD_DISMISS_KEY, String(sid)); } catch (_) {}
+      var chip = document.getElementById('claude-mood-chip');
+      if (chip) chip.remove();
+    });
+  }
 }
 
 // ---- F3: Living Lighthouse rotating hero (graph view top) ----------------
