@@ -11,12 +11,49 @@ Live at **https://physproof.thisness.us/**
 
 | Route | Nav button | Description |
 |-------|-----------|-------------|
-| `/` | **Graph** | Interactive dependency graph of ~150 nodes across 11 phases. Click to inspect. |
+| `/` | **Graph** | Interactive dependency graph of ~150 nodes across 11 phases. Click to inspect. Top of view carries the **Living Lighthouse** rotating hero card (today's proof / open question / honest count today / session trajectory; auto-rotates 30 s). |
 | `/live` | **Live** | Real-time session activity feed with event filtering. |
-| `/paradigm` | (URL only) | Trust pyramid, validation results, empirical coverage, axiom health. |
-| `/learn` | (URL only) | Diagrams and educational content about the project. |
+| `/sorrys` | **Sorrys** (header + bottom-tab More) | **Wall of Open Sorrys** (audit follow-up F2). Masonry card grid of every open/stuck sorry with priority/cascade/triage badges. Filter by pillar, difficulty, status. Includes a **Good-First-Sorrys lane** (filter chip): trivial/easy + sketch ≥ 30% + not poisoned + not vacuous. Click navigates to graph and opens the detail panel. |
+| `/paradigm` | **Paradigm** (header + More) | Trust pyramid, validation results, empirical coverage, axiom health. |
+| `/learn` | **Learn** (header + More) | Diagrams and educational content about the project. |
+| `/awareness` | **Awareness** (header + More) | The Participatory Proof paper (April 2026). |
+| `/awareness/live` | (More menu) | **AWARENESS Live (F4).** Four panels with live evaluation of A1 (Alphabetization Closure), A2 (Thermodynamic Grounding — currently CONDITIONAL), A3 (Honest Self-Accounting — bucket counts from `.proof-kind-summary.json`), A4 (Empirical Coupling). Carries the paper §4 negative-claim disclaimer. |
+| `/falsifiers` | (More menu) | **How would PhysProof be wrong? (F5).** Curated falsifiers across pillars with status pills (UNFALSIFIED · UNTESTED · WOULD FALSIFY · TESTED PASSED). Each entry carries the falsifier description, anchor files, and pillar tag. |
+| `/lessons` | (More menu) | **Lessons Learned (F10).** Insights extracted from the cognitive event stream — `discovery` / `pivot` / `calibration` / `counterexample` / `pattern` / `insight` events. Filterable, deduplicated. |
+| `/honest-history` | (More menu) | **Honest-Count Trajectory (F6).** SVG line chart of cumulative proved over sessions, annotated at known framework inflection points (s247 / s273 / s308 / s392), plus today's bucket composition as a stacked bar. |
+| `/axiom-simulator` | (More menu) | **Axiom-Discharge Simulator (F7).** Pick any axiom from a sortable list; right pane shows trust level (L0–L5), retirement plan, justification, and projected unlocks. Strategic-triage tool. |
+| `/text` (or `/text.txt`) | — | **Plain-text mode (F15).** Stats + last 25 events as accessible plain text. Low-bandwidth + screen-reader friendly. `Cache-Control: public, max-age=15`. |
+| `/feed.xml` | (More menu) | RSS feed of recent events. |
 
 Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
+
+### Persistent honest-count banner (audit follow-up F1)
+
+A slim band sits above the main stats bar in the header on every view:
+
+`Honest count · headline N · genuine N · conditional N · axiom-discharged N · vacuous N · stuck N · why this matters →`
+
+Source: `intelData.proof_kind` (loaded lazily). Click anywhere on the banner to open the existing proof-kind modal (the same modal that opens when the proved-stat pill is clicked). Implemented in `renderHonestBanner()` in `shell.js`.
+
+### Cmd-K command palette (audit follow-up #26)
+
+Press `Cmd-K` (or `Ctrl-K` on Linux/Windows, or `/` anywhere outside a text input) to open a command palette. Searches: routes (Graph / Live / Sorrys / Paradigm / Learn / Awareness / etc.), all graph nodes, all open/stuck sorrys, the glossary, and the RSS feed. Arrow keys navigate, Enter selects, Esc closes. Implemented in `openCommandPalette()` / `renderCommandPaletteResults()` in `shell.js`.
+
+### Welcome card (audit follow-up #27)
+
+First-visit-to-graph orientation card (cookie-gated). Three lines of value prop + four buttons (See Open Sorrys · Watch Live · Awareness paper · Cmd-K palette). Dismiss persists in `localStorage` under `physproof.welcome.dismissed.v1`. Implemented in `initWelcomeCard()`.
+
+### Claude's mood widget (audit follow-up F11)
+
+Tiny floating chip in the top-right corner of the graph view reading the current regime (PROOF / HOUSEKEEPING / LAND) into one of three faces. Per-session dismissible (localStorage keyed on session id). Implemented in `renderClaudeMood()`.
+
+### Stale-data pill
+
+If the most recent sync is ≥ 5 min old, a `⚠ data N min old` pill appears in the header. Updated every 30 s alongside relative timestamps. Implemented in `updateStalenessPill()`.
+
+### Header IA & navigation
+
+`renderHeader()` exposes Graph / Live / Sorrys / Paradigm / Learn / Awareness in `navLinks`. The bottom-tab bar (phone-only) has Graph / Live / Journals / Search / **More** / Theme — the **More** popover lists every other route plus the RSS feed and the AWARENESS-Live + falsifiers + lessons-learned subpages. URL-only routes are no longer hidden.
 
 ### Status Bar
 
