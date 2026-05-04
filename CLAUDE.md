@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-03T19:54:52-06:00 -->
+<!-- Last updated: 2026-05-03T20:01:13-06:00 -->
 
 ## Current Project State
 
@@ -677,6 +677,7 @@ Build completed successfully.
 - Stuck: 3
 
 ### Recently Proven
+- `truncation_eigenvalue_upper_bound_unconditional` — session 396
 - `KraftInequalityHolds.placeholder_unconditional` — session 394
 - `clebschGordanDecomp_unconditional` — session 394
 - `GaussianCharFunctionHolds.placeholder_unconditional` — session 356
@@ -688,17 +689,16 @@ Build completed successfully.
 - `bisectLimit_is_eigenvalue` — session 237
 - `bisectNth_converges_to_ith` — session 237
 - `bosonSym_re_inner_nonneg` — session 237
-- `bosonSectorCore` — session 237
 
 ### Sessions Completed
-       395 sessions
+       396 sessions
 
 ### Next Priority
-LAND. Loop should terminate. The combined session-394+395 work surface
-is closed: 3 statement-findings reformulated, deploy bug fixed, pillar
-rotated, doc drift absorbed, journal/SVG composed, all builds clean.
-
-### Predictions for next session
-
-- Mathlib upstream campaign (riemann pillar Track A) is the next focus.
-  Any heartbeat directive override would re-enter PROOF regime.
+1. **Mathlib upstream campaign** (riemann pillar Track A, per heartbeat
+   147 carry-forward): draft a `signed Riesz-Markov-Kakutani` PR.
+   Highest-leverage Mathlib gap by axiom-stratification.json L2 inventory.
+2. **Pillar rotation**: all 5 pillars are SHAPED. With the last
+   attackable closed, edit `.active-pillar` to the next focus —
+   probably Riemann pillar's spectral bridge.
+3. **Long-tail axiom retirements**: 32 L2 mathlib-debt axioms remain.
+   `courant_fischer_intermediate_k_axiom` j
