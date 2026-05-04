@@ -574,7 +574,7 @@ output exactly this JSON block:
       "ladder_steps_logged": 3}},
     {{"name": "target_name",
       "status": "skipped",
-      "reason": "missing: InnerProductSpace on exteriorPower (Mathlib gap)",
+      "reason": "missing: InnerProductSpace on exteriorPower; in-house target: Mathlib/HilbertTensorProduct.lean (charter Layer 8)",
       "approaches_tried": ["mathlib-lookup", "direct", "decomposition", "alternative"],
       "ladder_steps_logged": 5}}
   ]

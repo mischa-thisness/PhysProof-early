@@ -460,7 +460,7 @@ VS_LIKELY_BUG=${VS_LIKELY_BUG:-0}
 GS_FAIL=$(grep -cE 'FAIL|drift' /tmp/glossary-semantic-end.log 2>/dev/null || true); GS_FAIL=${GS_FAIL:-0}
 DF_STALE=$(grep -cE 'stale|drift' /tmp/doc-freshness-end.log 2>/dev/null || true); DF_STALE=${DF_STALE:-0}
 echo "    Statement validation: $VS_SUSPICIOUS suspicious, $VS_LIKELY_BUG likely-bug"
-echo "    Mathlib gaps: $(tail -1 /tmp/mathlib-gaps-end.log 2>/dev/null | head -c 80)"
+echo "    Build queue: $(tail -1 /tmp/mathlib-gaps-end.log 2>/dev/null | head -c 80)"
 echo "    Glossary semantic: $([ "$GS_FAIL" -eq 0 ] && echo 'clean' || echo "$GS_FAIL drift finding(s)")"
 echo "    Doc freshness: $([ "$DF_STALE" -eq 0 ] && echo 'clean' || echo "$DF_STALE stale doc(s)")"
 if [ "${VS_LIKELY_BUG:-0}" -gt 0 ] 2>/dev/null; then
