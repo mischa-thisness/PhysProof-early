@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-02T13:53:12.385564+00:00",
+  "generated": "2026-05-04T01:54:48.275836+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -276,7 +276,7 @@
     {
       "name": "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 943,
+      "line": 963,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -284,9 +284,17 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1071,
+      "line": 1091,
       "level": 1,
       "level_label": "mathlib-debt",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.courant_fischer_intermediate_k_axiom",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 838,
+      "level": 2,
+      "level_label": "physics",
       "experiments_depending": []
     },
     {
@@ -2563,6 +2571,7 @@
     ],
     "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure": [],
     "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [],
+    "PhysProof.courant_fischer_intermediate_k_axiom": [],
     "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom": [],
     "PhysProof.hermitian_eigenvalues\u2080_continuous": [],
     "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [],
@@ -3062,14 +3071,14 @@
     ]
   },
   "stats": {
-    "total_axioms": 122,
+    "total_axioms": 123,
     "total_experiments": 55,
     "axioms_with_experiment_coverage": 36,
-    "coverage_pct": 29.5,
-    "axioms_with_any_usage": 63,
-    "reachable_coverage_pct": 51.6,
+    "coverage_pct": 29.3,
+    "axioms_with_any_usage": 64,
+    "reachable_coverage_pct": 52.0,
     "dead_axioms": 59,
-    "reserved_axioms": 27,
+    "reserved_axioms": 28,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -3080,7 +3089,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 119,
+        "count": 120,
         "covered": 36
       },
       "placeholder": {

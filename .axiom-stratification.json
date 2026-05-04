@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-02T13:53:04.486743+00:00",
+  "generated": "2026-05-04T01:54:39.944633+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -106,6 +106,14 @@
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
     },
     {
+      "name": "courant_fischer_intermediate_k_axiom",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 838,
+      "level": 2,
+      "level_name": "Mathlib Debt",
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+    },
+    {
       "name": "cubitt_perez_wolf_encoding",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
       "line": 709,
@@ -156,7 +164,7 @@
     {
       "name": "margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1071,
+      "line": 1091,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -196,7 +204,7 @@
     {
       "name": "stepFun_tendsto_ae_of_finite_borel_measure",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 943,
+      "line": 963,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -980,48 +988,11 @@
   ],
   "trust_scores": [
     {
-      "node_id": "finite_dim_spectral",
-      "trust_level": 6,
-      "trust_name": "Open Sorry",
-      "axioms_in_closure": [
-        "[open sorry in finite_dim_spectral]",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
       "node_id": "honest_gaps",
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
         "[open sorry in honest_gaps]"
-      ]
-    },
-    {
-      "node_id": "prediction_equiv",
-      "trust_level": 6,
-      "trust_name": "Open Sorry",
-      "axioms_in_closure": [
-        "[open sorry in finite_dim_spectral]",
-        "multivariate_continuous_to_shallow_relu_uat_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "compact_simple_classification",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "cubitt_perez_wolf_encoding",
-        "cubitt_perez_wolf_encoding_computable",
-        "cubitt_perez_wolf_encoding_halting",
-        "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
-        "OSHamiltonian_axiom",
-        "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "transferMatrix_spectral_square_root_exists",
-        "constructive_yang_mills_existence_axiom"
       ]
     },
     {
@@ -1613,6 +1584,15 @@
       ]
     },
     {
+      "node_id": "finite_dim_spectral",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "courant_fischer_intermediate_k_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
       "node_id": "free_field",
       "trust_level": 3,
       "trust_name": "Physics Standard",
@@ -1839,6 +1819,34 @@
       "axioms_in_closure": [
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom"
+      ]
+    },
+    {
+      "node_id": "prediction_equiv",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "courant_fischer_intermediate_k_axiom",
+        "multivariate_continuous_to_shallow_relu_uat_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
+        "compact_simple_classification",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "pathVelocity_coords_property",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "borchers_wightman_hk_net",
+        "borchers_wightman_hk_gap_transfer",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom",
+        "LieGroupRepIsSmooth.placeholder",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "transferMatrix_spectral_square_root_exists",
+        "constructive_yang_mills_existence_axiom"
       ]
     },
     {
@@ -3021,13 +3029,13 @@
     }
   ],
   "stats": {
-    "total_axioms": 122,
+    "total_axioms": 123,
     "by_level": {
-      "2": 31,
+      "2": 32,
       "3": 24,
       "4": 67
     },
-    "avg_trust_level": 1.89,
+    "avg_trust_level": 1.87,
     "nodes_total": 238,
     "nodes_at_level_0_1": 146,
     "nodes_at_level_3_plus": 80

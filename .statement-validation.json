@@ -1,23 +1,12 @@
 {
-  "generated": "2026-05-02T07:53:16.385100",
+  "generated": "2026-05-03T19:54:52.447930",
   "stats": {
-    "total": 1,
+    "total": 0,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 1,
+    "valid": 0,
     "duplicate_sets": 0
   },
-  "results": [
-    {
-      "name": "truncation_eigenvalue_upper_bound_unconditional",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 828,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem truncation_eigenvalue_upper_bound_unconditional {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] [FiniteDimensional \u2102 H] (T : H \u2192L[\u2102] H) (_hsa : IsSelfAdjoint T) (k : \u2115) (_hk : k < Module.finrank \u2102 H) : -- Courant-Fischer: the inf over (k+1)-dim subspaces V of the sup over -- nonzero x in V of the Rayleigh quotient *is* an eigenvalue of T -- (cast to \u2102 since `T : H \u2192\u2097[\u2102] H` carries \u2102-valued eigenvalues). Module.End.HasEigenvalue (T : H \u2192\u2097[\u2102] H) (((\u2a05 V : { V : ",
-      "goal_state": null
-    }
-  ],
+  "results": [],
   "duplicates": {}
 }

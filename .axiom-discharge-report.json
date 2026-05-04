@@ -1,7 +1,7 @@
 {
-  "generated": "2026-05-02T13:53:14.224565+00:00",
-  "total_axioms": 166,
-  "total_findings": 66,
+  "generated": "2026-05-04T01:54:50.202384+00:00",
+  "total_axioms": 167,
+  "total_findings": 67,
   "findings": [
     {
       "theorem": "simply_connected",
@@ -60,11 +60,19 @@
       "proof_preview": "bisectNth_converges_to_ith_axiom H hn i eigenvalues_sorted     hsorted hspec hcount"
     },
     {
+      "theorem": "truncation_eigenvalue_upper_bound_unconditional",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 878,
+      "axiom": "courant_fischer_intermediate_k_axiom",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:838",
+      "proof_preview": "courant_fischer_intermediate_k_axiom T hsa k hk"
+    },
+    {
       "theorem": "margolus_levitin_action_lower_bound",
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 171,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1071",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1091",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {

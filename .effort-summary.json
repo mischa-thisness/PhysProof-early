@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-02T13:53:04Z",
+  "generated_at": "2026-05-04T01:54:39Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,7 +8,7 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 4,
+    "total_open": 3,
     "total_attackable": 0,
     "total_fatigued_blocker": 0,
     "total_permanent": 3,
@@ -111,32 +111,6 @@
       "ladder_max_step": 0,
       "family_counts": {},
       "sessions_touched": [],
-      "unmet": []
-    },
-    {
-      "name": "theorem truncation_eigenvalue_upper_bound_unconditional",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 828,
-      "status": "open",
-      "difficulty": "hard",
-      "tags": [],
-      "class": "statement_finding",
-      "verdict": "N/A",
-      "raw_verdict": "RED",
-      "attempts": 2,
-      "distinct_families": 1,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 6,
-      "family_counts": {
-        "verification": 2
-      },
-      "sessions_touched": [
-        347,
-        394
-      ],
       "unmet": []
     }
   ]

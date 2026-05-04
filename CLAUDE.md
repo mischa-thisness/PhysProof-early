@@ -661,7 +661,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-02T12:01:02-06:00 -->
+<!-- Last updated: 2026-05-03T19:54:52-06:00 -->
 
 ## Current Project State
 
@@ -669,10 +669,10 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 4
-- Done: 782 (genuine proofs)
+- Open: 3
+- Done: 783 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 1
+- Ready: 0
 - Blocked: 0
 - Stuck: 3
 

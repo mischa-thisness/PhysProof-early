@@ -1,10 +1,10 @@
 {
-  "generated": "2026-05-02T13:53:14.844715+00:00",
+  "generated": "2026-05-04T01:54:50.853691+00:00",
   "stats": {
     "companions_total": 36,
     "by_classification": {
-      "axiom-shim": 12,
-      "smuggle-only": 5,
+      "axiom-shim": 13,
+      "smuggle-only": 4,
       "type-equivalent": 3,
       "specification": 11,
       "no-conditional": 5
@@ -1327,14 +1327,16 @@
       "unconditional": {
         "name": "truncation_eigenvalue_upper_bound_unconditional",
         "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-        "line": 828,
-        "status": "open",
+        "line": 878,
+        "status": "done",
         "tags": [],
         "hypotheses": [
           "T",
           "V",
           "`T",
           "cast",
+          "hk",
+          "hsa",
           "k",
           "since",
           "to",
@@ -1350,9 +1352,11 @@
         "shared_hypotheses": [
           "T"
         ],
-        "witness_axioms": [],
+        "witness_axioms": [
+          "clebschGordan_equivariant_iso_inhabited_axiom"
+        ],
         "is_specified_conditional": false,
-        "classification": "smuggle-only"
+        "classification": "axiom-shim"
       },
       "discovery_source": "sorry-db-suffix"
     },
