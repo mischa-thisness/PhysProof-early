@@ -11352,6 +11352,22 @@ function scrollToJournal(sid) {
   entry.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// Cap concurrent cascade animations so a flurry of proved events can't
+// stampede the renderer. After MAX_CASCADES are running, additional triggers
+// are coalesced into a queued mini-flash on the target only.
+var MAX_CASCADES = 3;
+var _activeCascades = 0;
+var _cascadeQueue = [];
+function _cascadeRunner() {
+  if (_activeCascades >= MAX_CASCADES || _cascadeQueue.length === 0) return;
+  var fn = _cascadeQueue.shift();
+  _activeCascades++;
+  fn(function done() {
+    _activeCascades = Math.max(0, _activeCascades - 1);
+    _cascadeRunner();
+  });
+}
+
 function triggerCascadeRipple(targetName) {
   if (currentView !== 'graph') return;
   var node = null;
@@ -11362,10 +11378,26 @@ function triggerCascadeRipple(targetName) {
     if (nClean.indexOf(clean) >= 0 || clean.indexOf(nClean) >= 0) node = n;
   });
   if (!node) return;
+  if (_activeCascades >= MAX_CASCADES) {
+    // Defer; the runner picks it up when slots free
+    _cascadeQueue.push(function(done) { _doCascadeRipple(node, done); });
+    _cascadeRunner();
+    return;
+  }
+  _activeCascades++;
+  _doCascadeRipple(node, function() {
+    _activeCascades = Math.max(0, _activeCascades - 1);
+    _cascadeRunner();
+  });
+}
+
+function _doCascadeRipple(node, done) {
+  var finished = false;
+  function finish() { if (!finished) { finished = true; if (typeof done === 'function') done(); } }
   var el = document.querySelector('g[data-id="' + node.id + '"]');
-  if (!el) return;
+  if (!el) { finish(); return; }
   var rect = el.querySelector('rect');
-  if (!rect) return;
+  if (!rect) { finish(); return; }
   var glow = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
   glow.setAttribute('x', parseFloat(rect.getAttribute('x')) - 4);
   glow.setAttribute('y', parseFloat(rect.getAttribute('y')) - 4);
@@ -11377,10 +11409,12 @@ function triggerCascadeRipple(targetName) {
   glow.setAttribute('stroke-width', '3');
   glow.style.animation = 'cascadeRipple 2s ease-out forwards';
   el.appendChild(glow);
-  setTimeout(function() { if (glow.parentNode) glow.remove(); }, 2500);
+  setTimeout(function() { if (glow.parentNode) glow.remove(); finish(); }, 2500);
   var downstream = [];
   EDGES.forEach(function(e) { if (e.from === node.id) downstream.push(e.to); });
-  downstream.forEach(function(bid, idx) {
+  // Cap downstream echoes — a hub node can have 30+ dependents and animating
+  // every one is jank. Take the first 8 and stagger.
+  downstream.slice(0, 8).forEach(function(bid, idx) {
     setTimeout(function() {
       var bel = document.querySelector('g[data-id="' + bid + '"]');
       if (!bel) return;

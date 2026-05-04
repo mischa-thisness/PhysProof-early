@@ -166,6 +166,40 @@ export const THEME_CSS = `
   /* Non-color theme-dependent values */
   --modal-shadow: 0 8px 32px rgba(0,0,0,0.6);
   --overlay-bg: rgba(0,0,0,0.6);
+
+  /* === Design tokens (session-of-audit) ===
+     Reference these in all NEW code. Existing magic-number paddings/sizes
+     are tracked but not mass-rewritten — too risky on a ~16K LOC template. */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --bp-phone: 599px;     /* below: phone layout */
+  --bp-tablet: 1023px;   /* below: tablet layout (no SVG graph yet) */
+
+  --fs-xs: 10px;
+  --fs-sm: 11px;
+  --fs-md: 12px;
+  --fs-lg: 14px;
+  --fs-xl: 16px;
+  --fs-h2: 20px;
+  --fs-h1: 28px;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Semantic role aliases — prefer these over the raw hue names */
+  --accent: var(--amber);
+  --success: var(--green);
+  --warning: var(--amber);
+  --danger: var(--red);
+  --info: var(--blue);
 }
 
 /* Manual override selectors */

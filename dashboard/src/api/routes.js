@@ -3,7 +3,29 @@ import { corsHeaders, checkAuth } from './cors.js';
 import { defaultState } from '../lib/constants.js';
 import { handleDataRequest } from './data.js';
 
+// Tiny non-cryptographic string hash for ETag derivation (FNV-1a 32-bit).
+// We want stability and speed, not collision resistance — same input always
+// yields the same number across Worker invocations.
+function hashString(s) {
+  var h = 2166136261;
+  for (var i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = (h * 16777619) >>> 0;
+  }
+  return h | 0;
+}
+
 var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store" };
+
+// Read-only data endpoints can be cached briefly. The dashboard polls every 5-30 s
+// and data only changes when push-dashboard.sh writes to KV; a 10 s public cache
+// with stale-while-revalidate keeps repeat fetches cheap without staleness ever
+// exceeding the polling cadence. ETag-based 304 saves the body when unchanged.
+var cachedHeaders = {
+  ...corsHeaders,
+  "Cache-Control": "public, max-age=10, stale-while-revalidate=60",
+  "Vary": "Accept-Encoding"
+};
 
 // Simple in-memory rate limiter: 120 requests per minute per endpoint.
 // Raised from 30 to handle parallel sessions (6 agents * sysmetrics + manual emits).
@@ -49,6 +71,16 @@ export async function handleApiRequest(request, env, path, url) {
         const safeSessions = sessions || [];
         const safeHistory = history || [];
         const safeEvents = events || [];
+        // ETag derived from the latest of lastSync and lastActivity — both
+        // change at most once per session/event, so the hash is stable across
+        // polls. include= params are folded in so different selections don't
+        // collide on cache.
+        const etagBase = String(lastSync || '') + '|' + String(lastActivity || '') + '|' + include;
+        const etag = '"s' + (etagBase.length) + '-' + Math.abs(hashString(etagBase)).toString(16) + '"';
+        const ifNoneMatch = request.headers.get('If-None-Match');
+        if (ifNoneMatch && ifNoneMatch === etag) {
+          return new Response(null, { status: 304, headers: { ...cachedHeaders, "ETag": etag } });
+        }
         return Response.json({
           state: state || defaultState(),
           sessions: safeSessions.slice(-30),
@@ -66,7 +98,7 @@ export async function handleApiRequest(request, env, path, url) {
           mathlibImports: mathlibImports || null,
           inverter: inverterState || null,
           leanFileIndex: leanFileIndex || null,
-        }, { headers: apiHeaders });
+        }, { headers: { ...cachedHeaders, "ETag": etag } });
       }
 
       if (path === "/api/sysmetrics") {
