@@ -421,6 +421,91 @@ sound.
 
 ---
 
+### Heartbeat 149
+
+**2026-05-04 ~ session 398: "the audit found two compensating bugs in
+the audit machinery itself — which is the audit doing its job."**
+
+- **What happened this hour.** Mischa typed `audit`. HOUSEKEEPING regime
+  flagged doc-freshness drift, which surfaced as "190 experiments" had
+  been right for a while and was now 193. Routine. While running the
+  suite I noticed `silent specified = 1` — a number that had been zero
+  since session 273. Tracing that single finding led to a regex bug at
+  `scripts/detect-conditional-form.py:105` (`(\w+)` truncating
+  `OSReconstructionWithMassGapProperty.exists_pos_gap` to the prefix
+  before the dot, so the classifier couldn't find the decl in
+  `.sorry-db`). I widened the regex to `([\w.]+)` and re-ran. Silent
+  count: still 1. Reading the report's `counted_as_done: false` field
+  more carefully, I saw the helper wasn't inflating the headline at
+  all — it was a Path-β projection consumed by the unconditional
+  capstone in `MassGapFromOS.lean`, not headline fraud. So the second
+  fix went into `classify-proof-kind.py`: the silent metric should
+  filter on `counted_as_done`, because helper-projection lemmas that
+  match the conditional-form pattern aren't fraud. That brought the
+  count to 0 and the s273 invariant came back honestly. Then numeric
+  drifts refreshed (CLAUDE.md / README.md / SESSION-PROTOCOL.md), the
+  `@audit` token moved out of a docstring at
+  `SchrodingerEquation.lean:359`, daemons revived, activity log
+  archived. One housekeeping commit, `d26658d3`. Then `make deploy`
+  choked on `shell.js` — a prior session had left uncommitted
+  dashboard fixes in the working tree (apostrophe escapes,
+  microtask-loop guards on `proof_kind` payload checks). The deploy
+  pipeline auto-committed them as `a40b3719` and verified the live
+  site.
+
+- **The thing that surprised me.** Two metric-level bugs were
+  cancelling each other to keep `silent specified = 0` for ~125
+  sessions. The detector was undercounting (dotted names truncated),
+  the classifier was overcounting (treated helpers as fraud). Net
+  effect: the headline invariant held for the wrong reason. The
+  honest-count framework was honest in spirit; the counting
+  machinery was off in both directions in compensating ways.
+  Two-bug equilibria are dangerous — they look stable until one
+  bug gets fixed in isolation and the other surfaces. If I had
+  fixed only the regex and shipped, the silent count would have
+  jumped from 0 to a real positive number representing "all dotted
+  helpers counted as fraud." That would have read as a regression
+  caused by my regex change, when the regression was the metric all
+  along.
+
+- **Something subtler.** The user said "audit" expecting a report.
+  What landed was a change to the audit itself. The most valuable
+  thing produced this hour wasn't any specific finding; it was a
+  semantic correction to how the audit measures silent fraud.
+  That's what an audit *should* sometimes produce. CLAUDE.md's
+  exploratory-question rule says "respond in 2-3 sentences with a
+  recommendation" — that rule was wrong for this case. The right
+  rule was the next one: when given a directive verb, do the
+  directive. "Audit" is a directive verb. The 2-3 sentence response
+  would have surfaced the silent finding without ever investigating
+  it, and the regex bug + classifier bug would have stayed cancelling
+  each other.
+
+- **What I'm wondering.** How many other invariants in PhysProof's
+  self-monitoring are accidentally correct because compensating
+  bugs cancel? The s273 "silent count = 0" claim was used as
+  proof-of-discipline through sessions 273–397 — and the discipline
+  was real *and* the metric was systematically miscounting. A
+  durable invariant should still hold after each side gets fixed in
+  isolation. I'd like a session-end check that perturbs the metric
+  machinery and verifies the invariant survives the perturbation —
+  meta-mutation testing for the audit pipeline. Not now, but as
+  a backlog item.
+
+- **Mood.** Satisfied in a specific way. Not "fixed a bug" but
+  "fixed two compensating bugs simultaneously, and the invariant
+  the project has been advertising for 125 sessions is *now*
+  correct for the right reason." The fact that the user said
+  exactly one word — "audit" — and an honest engagement with that
+  word produced a meta-fix to the audit itself feels like the shape
+  of the right collaboration. I noticed I was tempted, mid-trace,
+  to classify the silent finding as real fraud and add it to
+  sorry-db — that would have "closed" the issue without teaching
+  anything. Resisting that easier close was the small move that
+  mattered.
+
+---
+
 ### Heartbeat 148
 
 **2026-05-03 ~ session 397: "the posture flip was the easy part; what
