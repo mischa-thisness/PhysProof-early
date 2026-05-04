@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-04T03:15:08.217428+00:00",
+  "generated": "2026-05-04T23:39:24.725833+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -148,7 +148,7 @@
     {
       "name": "horizontalLift_ode_existence",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1085,
+      "line": 1079,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -156,7 +156,7 @@
     {
       "name": "horizontalLift_ode_uniqueness",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1309,
+      "line": 1303,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -164,7 +164,7 @@
     {
       "name": "margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1117,
+      "line": 1118,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -194,17 +194,9 @@
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
     },
     {
-      "name": "pathVelocity_coords_property",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 636,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
       "name": "stepFun_tendsto_ae_of_finite_borel_measure",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 989,
+      "line": 990,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -1115,7 +1107,6 @@
         "LieAlgValued2FormIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "OSHamiltonian_axiom"
@@ -1298,7 +1289,6 @@
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "LieAlgValued2FormIsSmooth.placeholder",
@@ -1495,7 +1485,6 @@
       "trust_name": "Physics Standard",
       "axioms_in_closure": [
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "compact_simple_classification"
@@ -1542,7 +1531,6 @@
       "axioms_in_closure": [
         "LieAlgValued2FormIsSmooth.placeholder",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "compact_simple_classification"
@@ -1556,7 +1544,6 @@
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "LieAlgValued2FormIsSmooth.placeholder",
@@ -1607,7 +1594,6 @@
       "trust_name": "Physics Standard",
       "axioms_in_closure": [
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "compact_simple_classification"
@@ -1619,7 +1605,6 @@
       "trust_name": "Physics Standard",
       "axioms_in_closure": [
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "compact_simple_classification"
@@ -1698,7 +1683,6 @@
       "axioms_in_closure": [
         "LieAlgValued2FormIsSmooth.placeholder",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "compact_simple_classification"
@@ -1713,7 +1697,6 @@
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "LieAlgValued2FormIsSmooth.placeholder",
@@ -1741,7 +1724,6 @@
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "LieAlgValued2FormIsSmooth.placeholder",
@@ -1767,7 +1749,6 @@
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "LieAlgValued2FormIsSmooth.placeholder",
@@ -1831,7 +1812,6 @@
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "LieAlgValued2FormIsSmooth.placeholder",
@@ -1972,7 +1952,6 @@
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "LieAlgValued2FormIsSmooth.placeholder",
@@ -2006,7 +1985,6 @@
       "axioms_in_closure": [
         "LieAlgValued2FormIsSmooth.placeholder",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "compact_simple_classification"
@@ -2019,7 +1997,6 @@
       "axioms_in_closure": [
         "LieAlgValued2FormIsSmooth.placeholder",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "compact_simple_classification"
@@ -2039,7 +2016,6 @@
         "LieAlgValued2FormIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
         "LieAlgValued1FormIsSmooth.placeholder",
-        "pathVelocity_coords_property",
         "horizontalLift_ode_existence",
         "horizontalLift_ode_uniqueness",
         "OSHamiltonian_axiom"
@@ -3035,9 +3011,9 @@
     }
   ],
   "stats": {
-    "total_axioms": 123,
+    "total_axioms": 122,
     "by_level": {
-      "2": 32,
+      "2": 31,
       "3": 24,
       "4": 67
     },

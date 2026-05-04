@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-03T21:12:14.251276",
+  "generated": "2026-05-04T17:39:17.522677",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14734,6 +14734,32 @@
       "session": 397,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** Stage 0 statement verification caught the discrepancy.",
+      "session": 398,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work, and that's fine:** No other axiom in the L2 list had",
+      "session": 398,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** the freshness-checker caught CLAUDE.md's stale claim",
+      "session": 399,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't:** the `check-doc-freshness.py` script only flagged",
+      "session": 399,
+      "heading": "What worked",
+      "sorry_refs": [
+        "check-doc-freshness.py"
+      ]
     }
   ],
   "successful_strategies": [
@@ -16892,33 +16918,28 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_396",
-      "description": "autonomous loop start: 8hr auto override of LAND default. Briefing says 0 attackable, 1 statement_finding, all 5 pillars SHAPED. Investigating: which statement_finding remains, and whether to rotate active pillar or work Track A Mathlib campaign."
+      "context": "session_398",
+      "description": "session 398: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "strategy",
-      "context": "truncation_eigenvalue_upper_bound_unconditional",
-      "description": "selected because: only attackable sorry. RED verdict, 2 prior attempts (1 verification, 1 reformulation). Hard direction of Courant-Fischer for intermediate k. Mathlib has smallest+largest cases. Approach: explore eigenvectorBasis + orthogonal-complement induction."
-    },
-    {
-      "type": "discovery",
-      "context": "courant_fischer_intermediate_k_axiom",
-      "description": "axiom-discharge pattern (s394 clebsch \u2192 s396 courant) is now general: when a reformulated statement-finding closes to a Mathlib gap, name the axiom, register in mathlibDebtItems with retirement plan + LOC estimate. Honest count tracks it as axiom-discharged, not vacuous. Boundary explicit, not silen"
+      "context": "charter",
+      "description": "regime=LAND informational per s397 charter; loop redirects to build-queue. Inspecting Layer 1 (unbounded spectral theorem closure + PVM convergence lemmas \u2014 highest unblock leverage)."
     },
     {
       "type": "strategy",
-      "context": "session_397",
-      "description": "session 397: briefing ingested; specific strategy events to follow as work begins"
+      "context": "weighted_stepFun_L2_convergence",
+      "description": "selected target: Layer 1 PVMIntegration axiom. Charter \u00a71 Layer 1 says proof is short once dominating function is named (Reed-Simon Vol I). Investigating site at PVMIntegration.lean:1927."
     },
     {
       "type": "discovery",
-      "context": "research_artefact_landed",
-      "description": "Session 397 research survey: 10 candidate Validation/ files identified across 3 anchors + holographic shape. Highest-priority: GW250114 area-law test (SNR 80, 67% area increase). Doc: docs/RESEARCH-EXPERIMENTAL-BENCHMARKS.md"
+      "context": "pathVelocity_coords_property",
+      "description": "axiom states \u2203V, V(constant)=0; the file ALREADY proves zero_witness with closed-form \u27e8fun _ _ _ => 0, fun _ _ => rfl\u27e9 \u2014 discharges trivially. Why preserved as axiom? Architectural-retirement-path framing focused on MFDeriv replacement, missed the existential is provable today."
     },
     {
-      "type": "discovery",
-      "context": "gw250114_area_theorem_witness",
-      "description": "Iter 2 landed: GW250114 Hawking area-theorem witness (Foundations/Holography/AreaTheoremGW250114.lean). 2 measurements + 9 theorems, zero sorrys/axioms. A_initial=240k km^2, A_final=400k km^2, ratio 5/3 \u2248 1.67. Companion to s276-278 GW150914 witness. Source: arXiv:2509.08054, SNR ~80."
+      "type": "strategy",
+      "context": "session_399",
+      "description": "session 399: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -20971,10 +20992,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2070,
+    "journal_insights": 2074,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 6,
+    "activity_events": 5,
     "effectiveness_scored": 269
   },
   "by_module": {

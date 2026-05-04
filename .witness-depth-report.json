@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-04T03:12:32.369248+00:00",
+  "generated": "2026-05-04T23:39:36.083436+00:00",
   "stats": {
     "companions_total": 36,
     "by_classification": {
@@ -529,7 +529,7 @@
       "conditional": {
         "name": "hydrogen_hamiltonian_selfadjoint",
         "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-        "line": 383,
+        "line": 386,
         "kind": "specified",
         "hypotheses": [
           "H_hilb",
@@ -542,7 +542,7 @@
       "unconditional": {
         "name": "hydrogen_hamiltonian_selfadjoint_unconditional",
         "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-        "line": 429,
+        "line": 432,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1663,11 +1663,11 @@
       "expected_companion": "state_to_measurement_closure_via_A2_A3_unconditional"
     },
     {
-      "conditional_name": "OSReconstructionWithMassGapProperty",
+      "conditional_name": "OSReconstructionWithMassGapProperty.exists_pos_gap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "line": 1817,
       "classification": "CONDITIONAL-FORM",
-      "expected_companion": "OSReconstructionWithMassGapProperty_unconditional"
+      "expected_companion": "OSReconstructionWithMassGapProperty.exists_pos_gap_unconditional"
     }
   ],
   "methodology": "For each `_unconditional` companion (tagged honest-unconditional or named with the suffix), compute the conditional partner and extract the depth gap: smuggled hypotheses, witness axioms, and proof-kind delta. Orphan-specified are conditional-form capstones with no `_unconditional` companion; the session-247 convention requires every conditional-form capstone to have one."

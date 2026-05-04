@@ -1,6 +1,6 @@
 {
-  "generated": "2026-05-04T21:53:10.777110+00:00",
-  "total_axioms": 167,
+  "generated": "2026-05-04T23:39:35.463227+00:00",
+  "total_axioms": 166,
   "total_findings": 67,
   "findings": [
     {
@@ -72,7 +72,7 @@
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 171,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1117",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1118",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {
@@ -302,9 +302,9 @@
     {
       "theorem": "horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1460,
+      "line": 1454,
       "axiom": "horizontalLift_ode_uniqueness",
-      "axiom_location": "PhysProof/Geometry/FiberBundle/Connection.lean:1309",
+      "axiom_location": "PhysProof/Geometry/FiberBundle/Connection.lean:1303",
       "proof_preview": "by         exact horizontalLift_ode_uniqueness \u03c9 \u03b3 hp\u2081.lift hp\u2082.lift     h_start hp\u2081.covers hp\u2082.covers hp\u2081.is_horizontal hp\u2082.is_horizontal"
     },
     {
