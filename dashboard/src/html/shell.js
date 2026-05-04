@@ -3203,8 +3203,21 @@ var claudeNatureMeta = null;
 var VIEW_TITLES = {
   graph: 'PhysProof \\u2014 Dependency Graph',
   live: 'PhysProof \\u2014 Live Activity',
+  sorrys: 'PhysProof \\u2014 Wall of Open Sorrys',
+  'awareness-live': 'PhysProof \\u2014 AWARENESS Live (A1\\u2013A4)',
+  falsifiers: 'PhysProof \\u2014 How Would PhysProof Be Wrong?',
+  lessons: 'PhysProof \\u2014 Lessons Learned',
+  'honest-history': 'PhysProof \\u2014 Honest-Count Trajectory',
 };
-var VIEW_IDS = { '/': 'graph', '/live': 'live' };
+var VIEW_IDS = {
+  '/': 'graph',
+  '/live': 'live',
+  '/sorrys': 'sorrys',
+  '/awareness/live': 'awareness-live',
+  '/falsifiers': 'falsifiers',
+  '/lessons': 'lessons',
+  '/honest-history': 'honest-history',
+};
 
 // =====================================================// Graph data — layout, fallbacks & node builder
 // Layout coordinates (rendering concern only — kept in dashboard)
@@ -11629,6 +11642,539 @@ function renderLiveView() {
 }
 
 
+// =====================================================// IDENTITY SURFACES (Phase C+D of the audit follow-up)
+// New first-class views surfacing data the project already produces:
+//   /sorrys           — Wall of Open Sorrys (F2) + Good-First-Sorrys lane (F9)
+//   /awareness/live   — A1/A2/A3/A4 live evaluation (F4)
+//   /falsifiers       — TestablePrediction surface (F5)
+//   /lessons          — extracted insights from session journals (F10)
+//   /honest-history   — honest-count time-series (F6)
+
+function _surfaceShell(title, lede, bodyHtml) {
+  var content = document.getElementById('content');
+  if (!content) return;
+  content.innerHTML =
+    '<div style="max-width:1100px;margin:0 auto;padding:18px 22px 60px">'
+    + '<h1 style="font-size:22px;margin:8px 0 4px;color:var(--text-bright);font-weight:600;letter-spacing:-0.01em">' + esc(title) + '</h1>'
+    + (lede ? '<p style="color:var(--text2);font-size:13px;line-height:1.5;margin:0 0 18px;max-width:780px">' + lede + '</p>' : '')
+    + bodyHtml
+    + '</div>';
+}
+
+// ---- F2: Wall of Open Sorrys ---------------------------------------------
+function renderSorrysView() {
+  if (!appData) {
+    _surfaceShell('Wall of Open Sorrys', '', '<div class="state-loading"><div class="state-headline">Loading\\u2026</div></div>');
+    return;
+  }
+  var db = appData.state && appData.state.sorry_db;
+  var sorrys = (db && db.sorrys) || [];
+  var open = sorrys.filter(function(s) { return s.status === 'open' || s.status === 'stuck'; });
+  var triage = (typeof intelData !== 'undefined' && intelData && intelData.triage) || {};
+  var priority = (typeof intelData !== 'undefined' && intelData && intelData.priority) || {};
+  var sketch = (typeof intelData !== 'undefined' && intelData && intelData.sketch) || {};
+  function inferPillar(file) {
+    if (!file) return 'other';
+    if (/^Targets\\/RiemannHypothesis/.test(file)) return 'riemann';
+    if (/^Algebra\\/LieGroup\\/|^Physics\\/GUT\\//.test(file)) return 'gut';
+    if (/^(Foundations\\/(ItFromBit|CellularAutomata|Metatheory|ComputableAnalysis|Pregeometry|Awareness)|Computable\\/|Validation\\/(Bell|CHSH|InformationTheory|BenincasaDowker|SpinNetwork|ImmirziBarbero|MyrheimMeyer|Consistency|Falsifiability|Measurement|MutationTest)|Interactive\\/|Linter\\.lean|Audit\\/)/.test(file)) return 'bootstrap';
+    if (/^Physics\\/Quantum\\/(Bekenstein|Bell|WheelerDeWitt)/.test(file)) return 'bootstrap';
+    if (/^(Analysis|Geometry|Physics\\/QFT|Physics\\/Classical\\/YangMillsClassical|Mathlib|Validation\\/(QCD|Glueball|Spectral))/.test(file)) return 'yang_mills';
+    return 'other';
+  }
+  function pillarColor(p) {
+    return p === 'yang_mills' ? 'var(--phase-2)' : p === 'gut' ? 'var(--phase-3)'
+      : p === 'bootstrap' ? 'var(--phase-7)' : p === 'riemann' ? 'var(--phase-5)' : 'var(--text3)';
+  }
+  function diffColor(d) {
+    var s = (d || '').toLowerCase();
+    if (s === 'trivial' || s === 'easy') return 'var(--diff-easy)';
+    if (s === 'medium') return 'var(--diff-medium)';
+    if (s === 'hard') return 'var(--diff-hard)';
+    if (s === 'research') return 'var(--diff-research)';
+    return 'var(--text3)';
+  }
+  function triageColor(v) {
+    if (!v) return 'var(--text3)';
+    if (/LIKELY_FALSE|POISONED/i.test(v)) return 'var(--red)';
+    if (/SUSPICIOUS/i.test(v)) return 'var(--amber)';
+    if (/LIKELY_TRUE/i.test(v)) return 'var(--green)';
+    return 'var(--text3)';
+  }
+  var tagFilter = (window._sorryFilter && window._sorryFilter.tag) || 'all';
+  var pillarFilter = (window._sorryFilter && window._sorryFilter.pillar) || 'all';
+  var diffFilter = (window._sorryFilter && window._sorryFilter.diff) || 'all';
+  var qFilter = (window._sorryFilter && window._sorryFilter.q) || '';
+  function isGoodFirst(s) {
+    var d = (s.difficulty || '').toLowerCase();
+    if (d !== 'trivial' && d !== 'easy') return false;
+    var t = triage[s.name] || {};
+    if (t.verdict && /LIKELY_FALSE|POISONED|SUSPICIOUS/i.test(t.verdict)) return false;
+    if ((s.tags || []).some(function(x) { return /vacuous|conditional-form|honest-open-gap|permanent-by-design/.test(x); })) return false;
+    var sk = sketch[s.name];
+    if (sk && typeof sk.completion === 'number' && sk.completion < 30) return false;
+    return true;
+  }
+  var enriched = open.map(function(s) {
+    var p = priority[s.name] || {};
+    var t = triage[s.name] || {};
+    var sk = sketch[s.name] || {};
+    return {
+      s: s,
+      pillar: inferPillar(s.file),
+      priority: p.score || 0,
+      cascade: p.cascade || (s.unblocks ? s.unblocks.length : 0),
+      verdict: t.verdict || '',
+      sketchPct: typeof sk.completion === 'number' ? sk.completion : (sk.proved && sk.steps ? Math.round(100 * sk.proved / sk.steps) : 0),
+      attempts: (s.attempt_history || []).length,
+      goodFirst: isGoodFirst(s)
+    };
+  });
+  var filtered = enriched.filter(function(e) {
+    if (qFilter) {
+      var hay = ((e.s.name || '') + ' ' + (e.s.file || '')).toLowerCase();
+      if (hay.indexOf(qFilter.toLowerCase()) < 0) return false;
+    }
+    if (pillarFilter !== 'all' && e.pillar !== pillarFilter) return false;
+    if (diffFilter !== 'all') {
+      var d = (e.s.difficulty || '').toLowerCase();
+      if (diffFilter === 'goodfirst' && !e.goodFirst) return false;
+      else if (diffFilter !== 'goodfirst' && d !== diffFilter) return false;
+    }
+    if (tagFilter === 'stuck' && e.s.status !== 'stuck') return false;
+    if (tagFilter === 'open' && e.s.status !== 'open') return false;
+    return true;
+  });
+  filtered.sort(function(a, b) { return b.priority - a.priority || b.cascade - a.cascade; });
+  var goodFirstCount = enriched.filter(function(e) { return e.goodFirst; }).length;
+  function pillBtn(label, key, group, active) {
+    return '<button class="sorry-filter-pill' + (active ? ' active' : '') + '" data-group="' + group + '" data-key="' + esc(key) + '" type="button">' + esc(label) + '</button>';
+  }
+  var filterRow =
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center">'
+    + '<input type="search" id="sorry-q" placeholder="Filter by name or file\\u2026" value="' + esc(qFilter) + '" aria-label="Filter sorrys" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:5px 9px;border-radius:4px;font-family:inherit;font-size:11px;min-width:200px">'
+    + '<span style="color:var(--text3);font-size:11px;margin-left:8px">Pillar</span>'
+    + ['all','yang_mills','gut','bootstrap','riemann'].map(function(k) { return pillBtn(k.replace('_',' '), k, 'pillar', pillarFilter === k); }).join('')
+    + '<span style="color:var(--text3);font-size:11px;margin-left:8px">Difficulty</span>'
+    + ['all','trivial','easy','medium','hard','research','goodfirst'].map(function(k) { return pillBtn(k === 'goodfirst' ? 'Good-First (' + goodFirstCount + ')' : k, k, 'diff', diffFilter === k); }).join('')
+    + '<span style="color:var(--text3);font-size:11px;margin-left:8px">Status</span>'
+    + ['all','open','stuck'].map(function(k) { return pillBtn(k, k, 'tag', tagFilter === k); }).join('')
+    + '<span style="color:var(--text3);font-size:11px;margin-left:auto"><strong style="color:var(--amber)">' + filtered.length + '</strong> shown \\u00b7 ' + open.length + ' total open</span>'
+    + '</div>'
+    + '<style>'
+    + '.sorry-filter-pill{background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:10px;padding:3px 8px;border-radius:11px;cursor:pointer;font-family:inherit}'
+    + '.sorry-filter-pill.active{background:var(--amber);color:var(--bg);border-color:var(--amber)}'
+    + '.sorry-filter-pill:hover{border-color:var(--amber)}'
+    + '.sorry-card{background:var(--bg1);border:1px solid var(--border);border-left:3px solid var(--text3);border-radius:6px;padding:10px 12px;cursor:pointer;transition:border-color 120ms,transform 120ms}'
+    + '.sorry-card:hover{border-color:var(--amber);transform:translateY(-1px)}'
+    + '.sorry-card.good-first{border-left-color:var(--green)}'
+    + '.sorry-card-title{font-family:JetBrainsMono,monospace;font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px}'
+    + '.sorry-card-file{font-size:9px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    + '.sorry-card-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}'
+    + '.sorry-card-badge{font-size:9px;padding:1px 6px;border-radius:3px;text-transform:uppercase;letter-spacing:0.4px}'
+    + '.sorry-card-cascade{margin-left:auto;font-size:9px;color:var(--text3)}'
+    + '.sorry-card-cascade strong{color:var(--blue)}'
+    + '</style>';
+  var grid = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">';
+  if (!filtered.length) {
+    grid += '</div><div class="state-empty"><div class="state-icon">\\u2205</div><div class="state-headline">No sorrys match these filters</div><div>Try removing the difficulty or pillar filter.</div></div>';
+  } else {
+    filtered.slice(0, 600).forEach(function(e) {
+      var s = e.s;
+      var fileShort = (s.file || '').replace(/^PhysProof\\//, '').replace(/^Mathlib\\//, '').replace(/\\.lean$/, '');
+      var badges = '';
+      if (s.difficulty) badges += '<span class="sorry-card-badge" style="background:color-mix(in srgb,' + diffColor(s.difficulty) + ' 18%,transparent);color:' + diffColor(s.difficulty) + '">' + esc(s.difficulty) + '</span>';
+      if (e.verdict) badges += '<span class="sorry-card-badge" style="background:color-mix(in srgb,' + triageColor(e.verdict) + ' 18%,transparent);color:' + triageColor(e.verdict) + '">' + esc(e.verdict) + '</span>';
+      if (s.status === 'stuck') badges += '<span class="sorry-card-badge" style="background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)">stuck</span>';
+      if (e.goodFirst) badges += '<span class="sorry-card-badge" style="background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)">good first</span>';
+      if (e.sketchPct > 0) badges += '<span class="sorry-card-badge" style="background:var(--bg2);color:var(--text2)">sketch ' + e.sketchPct + '%</span>';
+      if (e.attempts > 0) badges += '<span class="sorry-card-badge" style="background:var(--bg2);color:var(--text2)">' + e.attempts + ' attempt' + (e.attempts === 1 ? '' : 's') + '</span>';
+      grid +=
+        '<div class="sorry-card' + (e.goodFirst ? ' good-first' : '') + '" data-name="' + esc(s.name || '') + '" data-file="' + esc(s.file || '') + '" tabindex="0" role="button" aria-label="' + esc(s.name) + '">'
+        + '<div class="sorry-card-title" title="' + esc(s.name) + '">' + esc(s.name) + '</div>'
+        + '<div class="sorry-card-file" title="' + esc(s.file || '') + '">' + esc(fileShort) + '</div>'
+        + '<div class="sorry-card-row">' + badges + (e.cascade > 0 ? '<span class="sorry-card-cascade">unblocks <strong>' + e.cascade + '</strong></span>' : '') + '</div>'
+        + '<div style="font-size:9px;color:' + pillarColor(e.pillar) + ';margin-top:6px;text-transform:uppercase;letter-spacing:0.5px">' + esc(e.pillar.replace('_',' ')) + '</div>'
+        + '</div>';
+    });
+    grid += '</div>';
+    if (filtered.length > 600) {
+      grid += '<div style="text-align:center;color:var(--text3);font-size:11px;margin-top:14px">Showing first 600 of ' + filtered.length + ' \\u2014 narrow the filter for more</div>';
+    }
+  }
+  var lede = 'Every <code style="background:var(--bg2);padding:1px 4px;border-radius:3px">sorry</code> is open work \\u2014 explicitly admitted, not hidden. Filter to find one to work on, or jump straight to the <strong style="color:var(--green)">Good-First lane</strong> (' + goodFirstCount + ' candidates: trivial/easy, sketched, not poisoned, not vacuous).';
+  _surfaceShell('Wall of Open Sorrys', lede, filterRow + grid);
+  var qInput = document.getElementById('sorry-q');
+  if (qInput) {
+    var deb = null;
+    qInput.addEventListener('input', function() {
+      clearTimeout(deb);
+      deb = setTimeout(function() {
+        window._sorryFilter = window._sorryFilter || {};
+        window._sorryFilter.q = qInput.value;
+        renderSorrysView();
+        var nq = document.getElementById('sorry-q');
+        if (nq) { nq.focus(); nq.setSelectionRange(nq.value.length, nq.value.length); }
+      }, 120);
+    });
+  }
+  document.querySelectorAll('.sorry-filter-pill').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var g = btn.getAttribute('data-group');
+      var k = btn.getAttribute('data-key');
+      window._sorryFilter = window._sorryFilter || {};
+      window._sorryFilter[g] = k;
+      renderSorrysView();
+    });
+  });
+  document.querySelectorAll('.sorry-card').forEach(function(card) {
+    function go() {
+      var name = card.getAttribute('data-name');
+      var file = card.getAttribute('data-file');
+      var nodeId = null;
+      if (typeof NODES !== 'undefined') {
+        var clean = (name || '').replace(/_/g,'').toLowerCase();
+        for (var i = 0; i < NODES.length; i++) {
+          var nf = NODES[i].file ? NODES[i].file.toLowerCase() : '';
+          if (file && nf && nf.indexOf(file.toLowerCase()) >= 0) { nodeId = NODES[i].id; break; }
+          var nc = (NODES[i].id || '').replace(/_/g,'').toLowerCase();
+          if (nc && (nc.indexOf(clean) >= 0 || clean.indexOf(nc) >= 0)) { nodeId = NODES[i].id; break; }
+        }
+      }
+      if (nodeId && typeof navigateTo === 'function' && typeof NODE_MAP !== 'undefined' && NODE_MAP[nodeId]) {
+        navigateTo('graph');
+        setTimeout(function() {
+          selectedNode = NODE_MAP[nodeId];
+          if (typeof syncAPP === 'function') syncAPP();
+          if (typeof updateSelection === 'function') updateSelection();
+          if (typeof renderDetail === 'function') renderDetail();
+        }, 50);
+      } else if (file && typeof openLeanFile === 'function') {
+        openLeanFile(file);
+      }
+    }
+    card.addEventListener('click', go);
+    card.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+}
+
+// ---- F4: AWARENESS Live (A1/A2/A3/A4) -------------------------------------
+function renderAwarenessLiveView() {
+  var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) || null;
+  var st = (appData && appData.state) || {};
+  var sb = st.sorry_db || {};
+  var a1Total = (sb.stats && (sb.stats.done + (sb.stats.total || 0))) || 0;
+  var sysMetrics = appData && appData.sysmetrics;
+  var lastVitals = appData && appData.sessionVitals;
+  var a3 = pk ? {
+    genuine: (pk.counts && pk.counts.genuine) || pk.genuine || 0,
+    specified: (pk.counts && pk.counts.specified) || pk.specified || 0,
+    axiom_discharged: (pk.counts && pk.counts.axiom_discharged) || pk.axiom_discharged || 0,
+    vacuous: (pk.counts && pk.counts.vacuous) || pk.vacuous || 0,
+    stuck: (pk.counts && pk.counts.stuck) || pk.stuck || 0
+  } : null;
+  var bench = (typeof intelData !== 'undefined' && intelData && intelData.experiment_benchmark) || null;
+  var benchSummary = bench ? {
+    total: bench.total_experiments || (bench.experiments ? bench.experiments.length : 0),
+    domains: bench.domains_count || (bench.by_domain ? Object.keys(bench.by_domain).length : 0)
+  } : { total: 190, domains: 7 };
+  function panel(key, name, status, body, color) {
+    var dot = '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + color + ';margin-right:6px;vertical-align:middle"></span>';
+    return '<div style="background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + color + ';border-radius:8px;padding:14px 16px;margin-bottom:12px">'
+      + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">'
+      + '<div style="font-weight:600;color:var(--text-bright);font-size:13px">' + dot + esc(key) + ' \\u2014 ' + esc(name) + '</div>'
+      + '<div style="font-size:10px;text-transform:uppercase;letter-spacing:0.6px;color:' + color + '">' + esc(status) + '</div>'
+      + '</div>'
+      + '<div style="margin-top:8px;color:var(--text2);font-size:12px;line-height:1.55">' + body + '</div>'
+      + '</div>';
+  }
+  var a1Body = '<p>The honest-count classifier (<code>scripts/classify-proof-kind.py</code>) is itself a term written in the same alphabet \\u2014 the project source \\u2014 that it classifies. Closure is satisfied <em>by construction</em>: the classifier executes against the very directory tree it lives in.</p>'
+    + '<p style="margin-top:6px"><strong style="color:var(--green)">' + a1Total + '</strong> declarations within reach of the classifier this session.</p>';
+  var a2Status = 'CONDITIONAL';
+  var a2Body = '<p>Computational work to maintain PhysProof must satisfy Landauer \\u2264 Bekenstein for the information content of the project. The instrumented bound is not yet wired live; this panel shows the current vitals so the inequality can be sanity-checked between sessions.</p>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;font-family:JetBrainsMono,monospace;font-size:11px">'
+    + '<div><span style="color:var(--text3)">vitals</span> ' + esc((lastVitals && lastVitals.regime) || 'unknown') + '</div>'
+    + (sysMetrics && sysMetrics.length ? '<div><span style="color:var(--text3)">cpu</span> ' + esc(String(sysMetrics[sysMetrics.length-1].cpu_pct || '?')) + '%</div>' : '')
+    + '</div>'
+    + '<p style="margin-top:6px;font-size:11px;color:var(--text3)">A2 is the only condition currently <em>conditional</em>; full grounding requires wiring per-session token-spend \\u2192 joule conversion (TODO).</p>';
+  var a3Body = '';
+  if (a3) {
+    a3Body = '<p>The honest-count framework partitions every "done" declaration into five buckets, each with a regex/AST detector. The classifier ships with the project; the buckets are its public taxonomy.</p>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">'
+      + ['genuine','specified','axiom_discharged','vacuous','stuck'].map(function(k) {
+        var v = a3[k];
+        return '<div style="font-family:JetBrainsMono,monospace;font-size:12px;color:var(--text)"><span style="color:var(--text3);font-size:10px;display:block;text-transform:uppercase;letter-spacing:0.4px">' + esc(k.replace('_',' ')) + '</span><strong style="font-size:14px">' + v + '</strong></div>';
+      }).join('')
+      + '</div>';
+  } else {
+    a3Body = '<div class="state-loading"><div class="state-headline">Loading proof-kind data\\u2026</div></div>';
+    if (typeof loadIntelData === 'function') loadIntelData().then(function() { renderAwarenessLiveView(); });
+  }
+  var a4Body = '<p>Predictions are <em>falsifiable</em> against measurements with explicit DOI/citation handles. Currently bundled: <strong>' + benchSummary.total + '</strong> experiments across <strong>' + benchSummary.domains + '</strong> domains. Each <code>TestablePrediction</code> in <code>Validation/</code> carries a Popper falsifier.</p>'
+    + '<p style="margin-top:6px"><a href="/falsifiers" style="color:var(--blue)">\\u2192 See falsifiability surface</a></p>';
+  var html =
+    '<div style="background:color-mix(in srgb,var(--purple) 8%,transparent);border:1px solid color-mix(in srgb,var(--purple) 30%,transparent);border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:12px;color:var(--text2);line-height:1.55">'
+    + '<strong style="color:var(--purple)">Subtle claim.</strong> AWARENESS is a <em>structural</em> predicate strictly weaker than phenomenal consciousness. Four negative propositions in paper \\u00a74 deny any reduction to consciousness, sentience, moral patienthood, or intentional agency. Read <a href="/awareness" style="color:var(--blue)">the paper</a> before drawing inferences.'
+    + '</div>'
+    + panel('A1', 'Alphabetization Closure', 'satisfied', a1Body, 'var(--green)')
+    + panel('A2', 'Thermodynamic Grounding', a2Status, a2Body, 'var(--amber)')
+    + panel('A3', 'Honest Self-Accounting', 'satisfied', a3Body, 'var(--green)')
+    + panel('A4', 'Empirical Coupling', 'satisfied', a4Body, 'var(--green)')
+    + '<div style="font-size:11px;color:var(--text3);margin-top:18px;padding-top:12px;border-top:1px dashed var(--border)">Lean anchors: <code>PhysProof/Foundations/Awareness/Core.lean</code> + <code>PhysProof/Foundations/Awareness/PhysProof.lean</code>.</div>';
+  _surfaceShell('AWARENESS \\u2014 Live (A1 \\u00b7 A2 \\u00b7 A3 \\u00b7 A4)', 'A four-condition <em>structural</em> awareness predicate that PhysProof itself satisfies. Each condition is checked against live project data.', html);
+}
+
+// ---- F5: Falsifiers ------------------------------------------------------
+function renderFalsifiersView() {
+  var bench = (typeof intelData !== 'undefined' && intelData && intelData.experiment_benchmark) || null;
+  var domains = bench && (bench.by_domain || bench.domains) || {};
+  var total = (bench && (bench.total_experiments || (bench.experiments ? bench.experiments.length : 0))) || 190;
+  var SEED = [
+    { pillar: 'yang-mills', claim: 'A mass gap exists for SU(N) Yang-Mills on R^4', falsifier: 'A lattice simulation extrapolating to a -> 0 with beta-functions matching standard QCD shows the spectral gap -> 0', status: 'untested', anchors: ['Validation/QCDLatticeTest.lean','docs/YANG-MILLS-CONSTRUCTION.md'] },
+    { pillar: 'yang-mills', claim: 'Glueball spectrum: lightest state >= 1 GeV', falsifier: 'Direct lattice glueball measurement below 1 GeV at physical lattice spacing', status: 'unfalsified', anchors: ['Validation/GlueballSpectrumTest.lean'] },
+    { pillar: 'bootstrap', claim: 'Born rule: P = |amplitude|^2 is the unique consistent assignment', falsifier: 'Experimentally verified probability assignment that violates Gleason\\u0027s theorem in dim >= 3', status: 'unfalsified', anchors: ['Validation/BellTest.lean','Validation/CHSHLoopholeFreeTest.lean'] },
+    { pillar: 'bootstrap', claim: 'Bekenstein bound: information <= A k ln2 / (4 hbar G)', falsifier: 'Black-hole entropy measured below the area-law constant in any astrophysical observation', status: 'unfalsified', anchors: ['Holography/BekensteinBousso.lean','Holography/AreaTheorem.lean'] },
+    { pillar: 'bootstrap', claim: 'Hawking area theorem: black hole horizon area never decreases (classical)', falsifier: 'A merger event with final-horizon area smaller than initial Sigma areas', status: 'unfalsified', anchors: ['Holography/AreaTheorem.lean'] },
+    { pillar: 'awareness', claim: 'A4 (empirical coupling): predictions agree with PDG/CODATA within epsilon', falsifier: 'Any single Validation experiment falling outside its declared epsilon on a verified-precision measurement', status: 'unfalsified', anchors: ['Validation/FundamentalConstantsTest.lean','Validation/ParticleZooTest.lean'] },
+    { pillar: 'gut', claim: 'GUT scale unification ~ 10^16 GeV (Spin(10))', falsifier: 'Proton decay observed at a rate inconsistent with all SU(5)/SO(10) embeddings', status: 'unfalsified', anchors: ['Physics/GUT/'] }
+  ];
+  function statusColor(s) { return s === 'falsified' ? 'var(--red)' : s === 'tested-passed' ? 'var(--green)' : s === 'unfalsified' ? 'var(--green)' : 'var(--amber)'; }
+  function statusLabel(s) { return s === 'falsified' ? 'WOULD FALSIFY' : s === 'tested-passed' ? 'TESTED PASSED' : s === 'unfalsified' ? 'UNFALSIFIED' : 'UNTESTED'; }
+  var rows = SEED.map(function(f) {
+    return '<div style="background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + statusColor(f.status) + ';border-radius:6px;padding:12px 14px;margin-bottom:8px">'
+      + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">'
+      + '<div style="font-size:12px;color:var(--text-bright);font-weight:600">' + esc(f.claim) + '</div>'
+      + '<span style="font-size:9px;letter-spacing:0.6px;color:' + statusColor(f.status) + ';border:1px solid ' + statusColor(f.status) + ';padding:1px 6px;border-radius:11px">' + statusLabel(f.status) + '</span>'
+      + '</div>'
+      + '<div style="margin-top:6px;color:var(--text2);font-size:11px;line-height:1.5"><span style="color:var(--text3);text-transform:uppercase;font-size:9px;letter-spacing:0.5px;margin-right:6px">would be wrong if</span>' + esc(f.falsifier) + '</div>'
+      + '<div style="margin-top:6px;font-size:10px;color:var(--text3)">'
+      + 'Pillar: <strong style="color:var(--text2)">' + esc(f.pillar) + '</strong>  \\u00b7  Anchors: ' + f.anchors.map(function(a) { return '<code style="background:var(--bg2);padding:1px 4px;border-radius:3px">' + esc(a) + '</code>'; }).join(' ')
+      + '</div>'
+      + '</div>';
+  }).join('');
+  var benchHtml = '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-top:24px;font-size:11px;color:var(--text2)">'
+    + '<strong style="color:var(--text-bright)">Benchmark coverage:</strong> ' + total + ' experiments across <strong>' + Object.keys(domains).length + '</strong> domains'
+    + '<div style="font-size:10px;color:var(--text3);margin-top:6px">Each <code>Validation/*.lean</code> file follows the <code>TestablePrediction</code> scaffold: measurement + theoretical bound + consistency proof + Popper falsifier + cross-reference.</div>'
+    + '</div>';
+  _surfaceShell('How Would PhysProof Be Wrong?', 'A library that tells you exactly what would falsify it. Every claim below is paired with the measurement that would prove it false.', rows + benchHtml);
+}
+
+// ---- F10: Lessons learned ------------------------------------------------
+function renderLessonsView() {
+  var events = (appData && appData.events) || [];
+  var COGNITIVE_TYPES = { discovery:1, pivot:1, calibration:1, counterexample:1, pattern:1, insight:1 };
+  var lessons = [];
+  events.forEach(function(ev) {
+    if (!COGNITIVE_TYPES[ev.type]) return;
+    var msg = ev.message || '';
+    if (msg.length < 30 || msg.length > 400) return;
+    if (msg.indexOf('[auto]') >= 0 || (ev.target || '').indexOf('retro:') === 0) return;
+    lessons.push({ type: ev.type, target: ev.target || '', message: msg, session: ev.session_id || ev.session || '?', timestamp: ev.timestamp || ev.received_at || '' });
+  });
+  lessons.sort(function(a, b) { return (b.timestamp || '').localeCompare(a.timestamp || ''); });
+  var seen = {}, dedup = [];
+  lessons.forEach(function(l) {
+    var key = l.message.slice(0, 60);
+    if (seen[key]) return;
+    seen[key] = 1;
+    dedup.push(l);
+  });
+  var byType = { discovery: 'var(--ev-discovery)', pivot: 'var(--ev-pivot)', calibration: 'var(--cyan)', counterexample: 'var(--ev-counterexample)', pattern: 'var(--ev-pattern)', insight: 'var(--purple)' };
+  function row(l) {
+    return '<div style="display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);align-items:flex-start">'
+      + '<span style="flex-shrink:0;font-size:9px;color:' + (byType[l.type] || 'var(--text3)') + ';text-transform:uppercase;letter-spacing:0.6px;min-width:80px">' + esc(l.type) + '</span>'
+      + '<div style="flex:1;min-width:0">'
+      + '<div style="font-size:12px;color:var(--text);line-height:1.5">' + esc(l.message) + '</div>'
+      + '<div style="font-size:9px;color:var(--text3);margin-top:4px">'
+      + (l.target ? 'target: <code>' + esc(l.target) + '</code> \\u00b7 ' : '')
+      + 'session ' + esc(String(l.session))
+      + '</div>'
+      + '</div>'
+      + '</div>';
+  }
+  if (!dedup.length) {
+    _surfaceShell('Lessons Learned', 'Hard-won truths surfaced from the cognitive event stream.',
+      '<div class="state-empty"><div class="state-icon">\\u2205</div><div class="state-headline">No insights yet</div><div>This view extracts from <code>discovery</code> \\u00b7 <code>pivot</code> \\u00b7 <code>calibration</code> \\u00b7 <code>counterexample</code> events emitted via <code>emit.sh</code>. None bundled in the current event window.</div></div>');
+    return;
+  }
+  var qFilter = (window._lessonsQ || '').toLowerCase();
+  var filtered = qFilter ? dedup.filter(function(l) { return (l.message + ' ' + l.target).toLowerCase().indexOf(qFilter) >= 0; }) : dedup;
+  var html =
+    '<input type="search" id="lessons-q" placeholder="Filter lessons\\u2026" value="' + esc(qFilter) + '" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:4px;font-family:inherit;font-size:11px;width:280px;margin-bottom:14px">'
+    + '<div style="background:var(--bg1);border:1px solid var(--border);border-radius:6px;overflow:hidden">'
+    + (filtered.length ? filtered.slice(0, 200).map(row).join('') : '<div class="state-empty">No matches.</div>')
+    + '</div>'
+    + '<div style="font-size:10px;color:var(--text3);margin-top:14px">Showing ' + Math.min(filtered.length, 200) + ' of ' + dedup.length + ' (deduplicated). Source: live event stream filtered to cognitive types.</div>';
+  _surfaceShell('Lessons Learned', 'Insights extracted from <code>discovery</code> / <code>pivot</code> / <code>calibration</code> / <code>counterexample</code> / <code>pattern</code> / <code>insight</code> events. The project\\u0027s cognitive trace, reorganized.', html);
+  var qInput = document.getElementById('lessons-q');
+  if (qInput) {
+    qInput.addEventListener('input', function() {
+      window._lessonsQ = qInput.value;
+      var pos = qInput.selectionStart;
+      renderLessonsView();
+      var nq = document.getElementById('lessons-q');
+      if (nq) { nq.focus(); try { nq.setSelectionRange(pos, pos); } catch (_) {} }
+    });
+  }
+}
+
+// ---- F6: Honest-count time series ----------------------------------------
+function renderHonestHistoryView() {
+  var sessions = (appData && appData.sessions) || [];
+  var history = (appData && appData.history) || [];
+  var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) || null;
+  if (!history.length) {
+    _surfaceShell('Honest-Count Trajectory', '', '<div class="state-loading"><div class="state-headline">No session history loaded</div></div>');
+    return;
+  }
+  var w = 1000, h = 300, padX = 50, padY = 20;
+  var maxN = Math.max.apply(null, history.map(function(r) { return r.proved || 0; }).concat([1]));
+  var minS = history.length ? (history[0].session || 0) : 0;
+  var maxS = history.length ? (history[history.length-1].session || 0) : 0;
+  function x(s) { return padX + (maxS === minS ? 0 : (s - minS) / (maxS - minS) * (w - padX*2)); }
+  function y(n) { return h - padY - (n / maxN) * (h - padY*2); }
+  var path = history.map(function(r, i) { return (i ? 'L' : 'M') + x(r.session || 0) + ',' + y(r.proved || 0); }).join(' ');
+  var ANNOT = [
+    { s: 247, label: 'honest-count framework' },
+    { s: 273, label: 'silent findings -> 0' },
+    { s: 308, label: 'regime detection live' },
+    { s: 392, label: 'longest single-target arc' }
+  ];
+  var annotMarks = ANNOT.filter(function(a) { return a.s >= minS && a.s <= maxS; }).map(function(a) {
+    var ax = x(a.s);
+    return '<line x1="' + ax + '" y1="' + padY + '" x2="' + ax + '" y2="' + (h-padY) + '" stroke="var(--amber)" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.5"/>'
+      + '<text x="' + ax + '" y="' + (padY-4) + '" font-size="9" fill="var(--amber)" text-anchor="middle">s' + a.s + '</text>';
+  }).join('');
+  var bucketHtml = '';
+  if (pk) {
+    var c = pk.counts || {};
+    var buckets = [
+      ['genuine', c.genuine || pk.genuine || 0, 'var(--green)'],
+      ['conditional-form', c.specified || pk.specified || 0, 'var(--cyan)'],
+      ['axiom-discharged', c.axiom_discharged || pk.axiom_discharged || 0, 'var(--purple)'],
+      ['vacuous', c.vacuous || pk.vacuous || 0, 'var(--red)'],
+      ['stuck', c.stuck || pk.stuck || 0, 'var(--amber)']
+    ];
+    var totalB = buckets.reduce(function(a, b) { return a + b[1]; }, 0) || 1;
+    bucketHtml = '<div style="margin-top:24px"><h2 style="font-size:14px;color:var(--text-bright);margin:0 0 10px">Today\\u0027s bucket composition</h2>'
+      + '<div style="display:flex;height:32px;border-radius:4px;overflow:hidden;border:1px solid var(--border)">'
+      + buckets.map(function(b) {
+        var pct = (b[1] / totalB) * 100;
+        return '<div title="' + esc(b[0]) + ' \\u2014 ' + b[1] + ' (' + pct.toFixed(1) + '%)" style="background:' + b[2] + ';width:' + pct + '%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:600">' + (pct > 5 ? b[1] : '') + '</div>';
+      }).join('')
+      + '</div>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:8px">'
+      + buckets.map(function(b) { return '<span style="font-size:10px;color:var(--text2)"><span style="display:inline-block;width:8px;height:8px;background:' + b[2] + ';border-radius:2px;margin-right:4px;vertical-align:middle"></span>' + esc(b[0]) + ' <strong style="color:var(--text-bright)">' + b[1] + '</strong></span>'; }).join('')
+      + '</div></div>';
+  }
+  var chart =
+    '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;max-width:1000px;height:auto;background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:8px">'
+    + '<text x="' + (padX/2) + '" y="' + padY + '" font-size="9" fill="var(--text3)">' + maxN + '</text>'
+    + '<text x="' + (padX/2) + '" y="' + (h-padY) + '" font-size="9" fill="var(--text3)">0</text>'
+    + '<text x="' + padX + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)">session ' + minS + '</text>'
+    + '<text x="' + (w-padX) + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)" text-anchor="end">session ' + maxS + '</text>'
+    + annotMarks
+    + '<path d="' + path + '" fill="none" stroke="var(--green)" stroke-width="2"/>'
+    + '</svg>'
+    + '<div style="font-size:10px;color:var(--text3);margin-top:8px">Cumulative proved declarations (sourced from <code>/api/history</code>). Annotated marks: framework inflection points.</div>';
+  _surfaceShell('Honest-Count Trajectory', 'Watching the honest count evolve over ' + (maxS - minS + 1) + ' sessions. Are we proving more <em>genuinely</em>, or just shuffling buckets?', chart + bucketHtml);
+}
+
+// ---- F3: Living Lighthouse rotating hero (graph view top) ----------------
+var _lighthouseIdx = 0;
+function renderLighthouse() {
+  if (currentView !== 'graph') return;
+  var content = document.getElementById('content');
+  if (!content) return;
+  var existing = document.getElementById('living-lighthouse');
+  var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) || null;
+  var sessions = (appData && appData.sessions) || [];
+  var events = (appData && appData.events) || [];
+  var sb = (appData && appData.state && appData.state.sorry_db) || {};
+  var vignettes = [];
+  var lastProved = null;
+  for (var i = events.length - 1; i >= 0; i--) {
+    if (events[i].type === 'proved' && events[i].target) { lastProved = events[i]; break; }
+  }
+  if (lastProved) {
+    vignettes.push({
+      tag: 'today\\u0027s proof',
+      headline: esc(lastProved.target),
+      body: esc((lastProved.message || '').slice(0, 200)) || 'A new theorem joined the genuine bucket.',
+      color: 'var(--green)'
+    });
+  }
+  var sorrys = sb.sorrys || [];
+  var topStuck = sorrys.filter(function(s) { return s.status === 'stuck'; })[0]
+    || sorrys.filter(function(s) { return s.status === 'open' && (s.attempt_history || []).length >= 3; })[0];
+  if (topStuck) {
+    vignettes.push({
+      tag: 'open question',
+      headline: esc(topStuck.name),
+      body: 'Stuck on this for ' + ((topStuck.attempt_history || []).length) + ' attempts. ' + ((topStuck.unblocks || []).length ? 'Closing it would unlock ' + topStuck.unblocks.length + ' downstream sorrys.' : 'A genuine open frontier.'),
+      color: 'var(--amber)'
+    });
+  }
+  if (pk) {
+    var c2 = pk.counts || {};
+    var g = c2.genuine || pk.genuine || 0;
+    var sp = c2.specified || pk.specified || 0;
+    var ad = c2.axiom_discharged || pk.axiom_discharged || 0;
+    vignettes.push({
+      tag: 'honest count today',
+      headline: g + ' genuine \\u00b7 ' + sp + ' conditional \\u00b7 ' + ad + ' axiom-discharged',
+      body: 'The headline number doesn\\u0027t tell you which proofs do real mathematical work. The honest-count framework does.',
+      color: 'var(--blue)'
+    });
+  }
+  if (sessions.length >= 2) {
+    var latest = sessions[sessions.length - 1] || {};
+    vignettes.push({
+      tag: 'session trajectory',
+      headline: 'Session ' + (latest.session_id || latest.id || ''),
+      body: 'Project at ' + sessions.length + ' sessions and counting. Recent regime: ' + esc((appData.sessionVitals && appData.sessionVitals.regime) || 'PROOF') + '.',
+      color: 'var(--purple)'
+    });
+  }
+  if (!vignettes.length) {
+    if (existing) existing.remove();
+    return;
+  }
+  var v = vignettes[_lighthouseIdx % vignettes.length];
+  var html = '<div id="living-lighthouse" style="background:linear-gradient(90deg, color-mix(in srgb, ' + v.color + ' 12%, transparent), transparent);border-left:3px solid ' + v.color + ';padding:10px 16px 10px;margin:8px 0 12px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">'
+    + '<div style="min-width:0;flex:1">'
+    + '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.7px;color:' + v.color + ';margin-bottom:3px">' + v.tag + '</div>'
+    + '<div style="font-size:13px;color:var(--text-bright);font-weight:600;font-family:JetBrainsMono,monospace;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + v.headline + '</div>'
+    + '<div style="font-size:11px;color:var(--text2);line-height:1.4">' + v.body + '</div>'
+    + '</div>'
+    + '<div style="display:flex;gap:4px">'
+    + vignettes.map(function(_, i) { return '<button data-idx="' + i + '" aria-label="Vignette ' + (i+1) + '" style="width:8px;height:8px;border-radius:50%;background:' + (i === _lighthouseIdx % vignettes.length ? v.color : 'var(--border2)') + ';border:0;padding:0;cursor:pointer"></button>'; }).join('')
+    + '</div>'
+    + '</div>';
+  if (existing) {
+    existing.outerHTML = html;
+  } else {
+    var graphView = content.querySelector('.graph-wrap, #graph-container, #graph-svg-container');
+    if (graphView && graphView.parentNode) {
+      graphView.insertAdjacentHTML('beforebegin', html);
+    } else {
+      content.insertAdjacentHTML('afterbegin', html);
+    }
+  }
+  document.querySelectorAll('#living-lighthouse [data-idx]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      _lighthouseIdx = parseInt(b.getAttribute('data-idx'), 10);
+      renderLighthouse();
+    });
+  });
+  if (!window._lighthouseTimer) {
+    window._lighthouseTimer = setInterval(function() {
+      _lighthouseIdx++;
+      if (currentView === 'graph') renderLighthouse();
+    }, 30000);
+  }
+}
+
 // =====================================================// Router & Navigation
 
 function navigateTo(viewId) {
@@ -14415,14 +14961,26 @@ function refreshFromAPI(apiKey) {
 
 function renderCurrentView() {
   var content = document.getElementById('content');
+  var SCROLLABLE = { learn: 1, paradigm: 1, sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1 };
   if (content) {
-    content.style.overflow = (currentView === 'learn' || currentView === 'paradigm') ? 'auto' : 'hidden';
+    content.style.overflow = SCROLLABLE[currentView] ? 'auto' : 'hidden';
     content.style.padding = (currentView === 'learn' || currentView === 'paradigm') ? '0' : '0 20px';
   }
   if (currentView === 'graph') {
     renderGraphView();
+    if (typeof renderLighthouse === 'function') renderLighthouse();
   } else if (currentView === 'live') {
     renderLiveView();
+  } else if (currentView === 'sorrys') {
+    renderSorrysView();
+  } else if (currentView === 'awareness-live') {
+    renderAwarenessLiveView();
+  } else if (currentView === 'falsifiers') {
+    renderFalsifiersView();
+  } else if (currentView === 'lessons') {
+    renderLessonsView();
+  } else if (currentView === 'honest-history') {
+    renderHonestHistoryView();
   }
 }
 

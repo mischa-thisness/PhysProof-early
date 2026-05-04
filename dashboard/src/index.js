@@ -257,8 +257,13 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
         });
       }
 
-      // SPA — serve for all dashboard routes
-      if (path === "/" || path === "/index.html" || path === "/live") {
+      // SPA — serve for all dashboard routes (client-side router reads location.pathname)
+      const SPA_ROUTES = new Set([
+        "/", "/index.html", "/live",
+        "/sorrys", "/paradigm", "/learn",
+        "/awareness/live", "/falsifiers", "/lessons", "/honest-history"
+      ]);
+      if (SPA_ROUTES.has(path)) {
         var ogDesc = 'Formalizing Yang-Mills from first principles in Lean4.';
         try {
           var state = await env.PHYSPROOF.get("current-state", "json");
