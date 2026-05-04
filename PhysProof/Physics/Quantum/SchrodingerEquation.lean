@@ -356,7 +356,10 @@ noncomputable def coulombPotential (e_sq : ℝ) (x : EuclideanSpace ℝ (Fin 3))
 
 /-- The hydrogen Hamiltonian H = −Δ + V_Coulomb is essentially self-adjoint.
 
-    **⚠ STATEMENT BUG (session 197 audit) — @audit severity:high type:weak-signature.**
+    **⚠ STATEMENT BUG (session 197 audit) — severity:high type:weak-signature.**
+    (See the `-- @audit` line comment immediately above the theorem for the
+    scanner-readable tag; the `@audit` token is kept out of this docstring so
+    audit-scan flags only the line comment.)
     The current type signature `∃ H_hilb T, T.IsSelfAdjoint` is *vacuously
     satisfiable*: any self-adjoint unbounded operator on any Hilbert space
     satisfies it (e.g., the zero operator on ℂ). Nothing in the signature

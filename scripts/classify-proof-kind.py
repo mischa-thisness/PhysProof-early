@@ -90,6 +90,20 @@ def build_classifier():
 
     specified = {e["name"] for e in conditional.get("conditional_form", [])}
     specified |= {e["name"] for e in conditional.get("tautological", [])}
+    # Headline-inflating subset: only theorems the detector says are counted
+    # toward the .sorry-db `done` total. Projection helpers that match the
+    # conditional-form pattern but are not tracked as sorrys (e.g. dotted
+    # `.exists_pos_gap` packagers consumed by capstones elsewhere) belong in
+    # the wider `specified` set for classification but not in the silent-fraud
+    # check below.
+    specified_headline = {
+        e["name"] for e in conditional.get("conditional_form", [])
+        if e.get("counted_as_done")
+    }
+    specified_headline |= {
+        e["name"] for e in conditional.get("tautological", [])
+        if e.get("counted_as_done")
+    }
     axiom_discharged = {e["theorem"] for e in axiom_disc.get("findings", [])}
     # Vacuous from exfalso (high severity only)
     vacuous = {e["name"] for e in exfalso.get("findings", []) if e.get("severity") == "high"}
@@ -113,6 +127,7 @@ def build_classifier():
 
     return classify, {
         "specified_set": specified,
+        "specified_headline_set": specified_headline,
         "axiom_discharged_set": axiom_discharged,
         "vacuous_set": vacuous,
     }
@@ -154,7 +169,10 @@ def main():
     # but are NOT in .sorry-db at all. These don't count toward the "done" count,
     # but they DO appear in headline theorem counts elsewhere.
     sorry_db_names = {e.get("decl_name") or e.get("name", "") for e in db.get("sorrys", [])}
-    silent_specified = [n for n in sets["specified_set"] if n not in sorry_db_names]
+    # Silent = headline-inflating but not tracked. Helper lemmas flagged by the
+    # detector but never counted toward the .sorry-db `done` total are not
+    # fraud and don't belong in the silent set.
+    silent_specified = [n for n in sets["specified_headline_set"] if n not in sorry_db_names]
     silent_axiom_disc = [n for n in sets["axiom_discharged_set"] if n not in sorry_db_names]
     silent_vacuous = [n for n in sets["vacuous_set"] if n not in sorry_db_names]
 

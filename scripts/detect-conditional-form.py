@@ -101,8 +101,11 @@ def extract_theorems(filepath):
             i += 1
             continue
 
-        # Match theorem declaration start
-        m = re.match(r'^\s*(theorem|protected\s+theorem)\s+(\w+)', line)
+        # Match theorem declaration start. Allow dots in the name so that
+        # namespaced/dotted decls (e.g. `MyClass.exists_pos_gap`) are reported
+        # under their full identifier; otherwise the truncated prefix fails to
+        # match `decl_name` in `.sorry-db` and inflates the silent count.
+        m = re.match(r'^\s*(theorem|protected\s+theorem)\s+([\w.]+)', line)
         if not m:
             i += 1
             continue

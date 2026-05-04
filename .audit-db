@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-03T20:52:18.011234",
+  "generated": "2026-05-04T15:53:12.556291",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 228,
+    "files_audited": 229,
     "files_with_findings": 8,
-    "files_clean": 220,
+    "files_clean": 221,
     "integrity_avg": 94
   },
   "findings": [
@@ -59,7 +59,7 @@
     {
       "session": "197",
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 382,
+      "line": 385,
       "declaration": "coulombPotential"
     },
     {
@@ -573,6 +573,15 @@
       "file": "PhysProof/Foundations/Holography/AreaTheorem.lean",
       "id": "hawking_area_theorem",
       "label": "Hawking Area Theorem \u2014 GW150914 witness",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Holography/AreaTheoremGW250114.lean",
+      "id": "hawking_area_theorem_gw250114",
+      "label": "Hawking Area Theorem \u2014 GW250114 witness (LIGO 2025)",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -1684,7 +1693,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-05-03"
+      "auditDate": "2026-05-04"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1788,7 +1797,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-05-03"
+      "auditDate": "2026-05-04"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
