@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,Consolas,monospace">
+  <defs>
+    <linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1320"/>
+      <stop offset="1" stop-color="#0e1a2c"/>
+    </linearGradient>
+    <radialGradient id="found" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7fb46a" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#7fb46a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="empty" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#3a4a60" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3a4a60" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bgg)"/>
+
+  <text x="20" y="28" fill="#b9c7d8" font-size="14" font-weight="600">session 401 · iter-4 · the negative result</text>
+  <text x="20" y="48" fill="#7f8fa1" font-size="11">133 non-mathlib-debt axioms surveyed for the iter-1 "consolidation-bystander" pattern. one match.</text>
+
+  <!-- Constellation: each dot is one axiom -->
+  <g transform="translate(40, 80)">
+    <text x="0" y="0" fill="#9fb0c2" font-size="10" font-weight="600">PhysProof axiom landscape</text>
+    <!-- the empty grid: 133 dots -->
+    <g fill="#3a4a60">
+      <!-- 11 cols x 13 rows = 143 (we'll show 133, leave a few blank) -->
+      <!-- row 1 -->
+      <circle cx="0" cy="20" r="3"/><circle cx="22" cy="20" r="3"/><circle cx="44" cy="20" r="3"/>
+      <circle cx="66" cy="20" r="3"/><circle cx="88" cy="20" r="3"/><circle cx="110" cy="20" r="3"/>
+      <circle cx="132" cy="20" r="3"/><circle cx="154" cy="20" r="3"/><circle cx="176" cy="20" r="3"/>
+      <circle cx="198" cy="20" r="3"/><circle cx="220" cy="20" r="3"/>
+      <!-- row 2 -->
+      <circle cx="0" cy="40" r="3"/><circle cx="22" cy="40" r="3"/><circle cx="44" cy="40" r="3"/>
+      <circle cx="66" cy="40" r="3"/><circle cx="88" cy="40" r="3"/><circle cx="110" cy="40" r="3"/>
+      <circle cx="132" cy="40" r="3"/><circle cx="154" cy="40" r="3"/><circle cx="176" cy="40" r="3"/>
+      <circle cx="198" cy="40" r="3"/><circle cx="220" cy="40" r="3"/>
+      <!-- row 3 (one is highlighted as the iter-1 hit) -->
+      <circle cx="0" cy="60" r="3"/><circle cx="22" cy="60" r="3"/><circle cx="44" cy="60" r="3"/>
+      <circle cx="66" cy="60" r="3"/>
+      <circle cx="88" cy="60" r="3"/>
+      <circle cx="110" cy="60" r="3"/>
+      <circle cx="132" cy="60" r="3"/><circle cx="154" cy="60" r="3"/><circle cx="176" cy="60" r="3"/>
+      <circle cx="198" cy="60" r="3"/><circle cx="220" cy="60" r="3"/>
+      <!-- row 4 -->
+      <circle cx="0" cy="80" r="3"/><circle cx="22" cy="80" r="3"/><circle cx="44" cy="80" r="3"/>
+      <circle cx="66" cy="80" r="3"/><circle cx="88" cy="80" r="3"/><circle cx="110" cy="80" r="3"/>
+      <circle cx="132" cy="80" r="3"/><circle cx="154" cy="80" r="3"/><circle cx="176" cy="80" r="3"/>
+      <circle cx="198" cy="80" r="3"/><circle cx="220" cy="80" r="3"/>
+      <!-- row 5 -->
+      <circle cx="0" cy="100" r="3"/><circle cx="22" cy="100" r="3"/><circle cx="44" cy="100" r="3"/>
+      <circle cx="66" cy="100" r="3"/><circle cx="88" cy="100" r="3"/><circle cx="110" cy="100" r="3"/>
+      <circle cx="132" cy="100" r="3"/><circle cx="154" cy="100" r="3"/><circle cx="176" cy="100" r="3"/>
+      <circle cx="198" cy="100" r="3"/><circle cx="220" cy="100" r="3"/>
+      <!-- row 6 -->
+      <circle cx="0" cy="120" r="3"/><circle cx="22" cy="120" r="3"/><circle cx="44" cy="120" r="3"/>
+      <circle cx="66" cy="120" r="3"/><circle cx="88" cy="120" r="3"/><circle cx="110" cy="120" r="3"/>
+      <circle cx="132" cy="120" r="3"/><circle cx="154" cy="120" r="3"/><circle cx="176" cy="120" r="3"/>
+      <circle cx="198" cy="120" r="3"/><circle cx="220" cy="120" r="3"/>
+      <!-- partial row 7 -->
+      <circle cx="0" cy="140" r="3"/><circle cx="22" cy="140" r="3"/><circle cx="44" cy="140" r="3"/>
+      <circle cx="66" cy="140" r="3"/><circle cx="88" cy="140" r="3"/><circle cx="110" cy="140" r="3"/>
+    </g>
+    <!-- The one hit (iter-1) glowing -->
+    <circle cx="88" cy="60" r="14" fill="url(#found)"/>
+    <circle cx="88" cy="60" r="4" fill="#7fb46a"/>
+    <line x1="100" y1="60" x2="180" y2="60" stroke="#7fb46a" stroke-width="0.6" stroke-dasharray="3,2"/>
+    <text x="186" y="58" fill="#7fb46a" font-size="9">pathVelocity_coords_property</text>
+    <text x="186" y="70" fill="#7fb46a" font-size="9">(iter-1, s398, charter Layer 7)</text>
+  </g>
+
+  <!-- Bucket breakdown -->
+  <g transform="translate(420, 80)">
+    <text x="0" y="0" fill="#9fb0c2" font-size="10" font-weight="600">why the rest aren't Stage-0 candidates</text>
+
+    <text x="0" y="22" fill="#a7c4dd" font-size="10">opaque-Prop placeholders</text>
+    <text x="240" y="22" fill="#7f8fa1" font-size="10" text-anchor="end">~12 axioms</text>
+    <line x1="0" y1="28" x2="240" y2="28" stroke="#1f2c40"/>
+    <text x="0" y="44" fill="#bfa9a5" font-size="9">no body; needs smooth-manifold infrastructure</text>
+
+    <text x="0" y="68" fill="#a7c4dd" font-size="10">OS / Wightman / lattice physics</text>
+    <text x="240" y="68" fill="#7f8fa1" font-size="10" text-anchor="end">~20 axioms</text>
+    <line x1="0" y1="74" x2="240" y2="74" stroke="#1f2c40"/>
+    <text x="0" y="90" fill="#bfa9a5" font-size="9">real existential content (Riesz, Schwinger, etc.)</text>
+
+    <text x="0" y="114" fill="#a7c4dd" font-size="10">paper-§6 falsifier axioms</text>
+    <text x="240" y="114" fill="#7f8fa1" font-size="10" text-anchor="end">~5 axioms</text>
+    <line x1="0" y1="120" x2="240" y2="120" stroke="#1f2c40"/>
+    <text x="0" y="136" fill="#bfa9a5" font-size="9">deliberately unproved (research direction)</text>
+
+    <text x="0" y="160" fill="#a7c4dd" font-size="10">Lean4Lean kernel metatheory</text>
+    <text x="240" y="160" fill="#7f8fa1" font-size="10" text-anchor="end">~7 axioms</text>
+    <line x1="0" y1="166" x2="240" y2="166" stroke="#1f2c40"/>
+    <text x="0" y="182" fill="#bfa9a5" font-size="9">discharged upstream in Lean4Lean</text>
+  </g>
+
+  <!-- Right: the lesson -->
+  <g transform="translate(700, 80)">
+    <rect x="0" y="0" width="160" height="160" fill="#0c1a26" stroke="#1f3a55" stroke-width="0.7" rx="4"/>
+    <text x="10" y="20" fill="#cfe7ff" font-size="11" font-weight="600">the negative result</text>
+    <line x1="10" y1="28" x2="150" y2="28" stroke="#1f3a55"/>
+    <text x="10" y="46" fill="#a7c4dd" font-size="9">iter-1's discharge pattern</text>
+    <text x="10" y="60" fill="#a7c4dd" font-size="9">(consolidation-bystander)</text>
+    <text x="10" y="74" fill="#a7c4dd" font-size="9">was a genuine one-off,</text>
+    <text x="10" y="88" fill="#a7c4dd" font-size="9">not a recurring class.</text>
+    <text x="10" y="110" fill="#7fb46a" font-size="9">Future axiom retirements</text>
+    <text x="10" y="124" fill="#7fb46a" font-size="9">live on the charter §3</text>
+    <text x="10" y="138" fill="#7fb46a" font-size="9">build queue: real work.</text>
+  </g>
+
+  <line x1="20" y1="278" x2="880" y2="278" stroke="#1f2c40" stroke-width="0.8"/>
+  <text x="20" y="293" fill="#566677" font-size="10">iter-4: a confirmed negative result is a substantive iteration. ~30k tokens of survey, 1 finding (the absence of more findings).</text>
+</svg>
