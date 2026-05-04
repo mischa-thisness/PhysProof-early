@@ -4,7 +4,7 @@
 
 .PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality retro knowledge-query auto-calibrate axiom-matrix conditional-form
 # Aliases (backward compat)
-.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md
+.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md build-queue
 # Session 247 honest-count tooling
 .PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso
 # Session 248 effort protocol
@@ -98,6 +98,8 @@ help:
 	@echo "  make priority          Contagion-aware priority ranking"
 	@echo "  make obligations       Proof obligations (TARGET=name for single)"
 	@echo "  make axiom-debt        Track Mathlib axiom debt"
+	@echo "  make build-queue       Show Yang-Mills construction charter (in-house build queue)"
+	@echo "                            ARGS=--priority --layer N --axioms --json"
 	@echo "  make prove             Parallel prove (TARGET=name or auto)"
 	@echo "  make watch F=...       File watcher + incremental build"
 	@echo ""
@@ -551,6 +553,9 @@ axiom-debt:
 
 stratification:
 	@python3 scripts/axiom-stratification.py
+
+build-queue:
+	@python3 scripts/build-queue.py $(ARGS)
 
 prove:
 ifndef TARGET

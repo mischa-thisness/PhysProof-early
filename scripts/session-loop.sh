@@ -233,7 +233,7 @@ Priority order:
   - **RED verdict = KEEP TRYING**, regardless of how blocked it feels. Climb the next ladder step.
   - YELLOW = most thresholds met, pivot is acceptable
   - GREEN = all thresholds met + post-mortem written, pivot is authorized
-- Classify only after ladder-exhausted (architectural/circular/false/mathlib-blocked). Classification requires a **named** referent, not a vague "needs infrastructure" — see docs/EFFORT-PROTOCOL.md vocabulary ban.
+- Classify only after ladder-exhausted (architectural/circular/false/build-queue). Classification requires a **named** referent — for build-queue items, name the in-house file we will build it in (charter §1) plus the missing lemma. "Needs infrastructure" alone is banned — see docs/EFFORT-PROTOCOL.md vocabulary ban.
 - **No silent sorry fallback.** Before any `sorry`, log POSTMORTEM: `attempt-log.py <name> --strategy POSTMORTEM --result fail --reason '<4-part: tried / errored / would-unblock / next-session>'`
 - **Time is not the bail trigger.** Tokens-as-quota: per-target floors TRIVIAL 10–30k, EASY 50–100k, MEDIUM 100–300k, HARD 300k–1M. If under the floor and thinking of bailing, keep going.
 
@@ -288,7 +288,7 @@ Run: `bash scripts/session-loop.sh resume "N proved, M attempted: [names]"`
 - **Speak as you work.** If you're thinking, emit what you're thinking; the live feed is the externally-visible reasoning trace.
 - **Tokens are abundant.** The 5h window's "remaining minutes" is a reset countdown — when it elapses, the allowance refreshes. Per-target effort minimums are governed by `docs/EFFORT-PROTOCOL.md`; window time stays informational. Before any `sorry` fallback: run `make effort TARGET=<name>`. RED verdict means KEEP TRYING.
 - **Log every attempt** with `scripts/attempt-log.py` using the strategy-prefix convention (mathlib-lookup / direct / decomposition / alt / parallel / verification / probe / POSTMORTEM). Logged attempts are earned attempts.
-- **Vocabulary ban.** "Mathlib-blocked" / "needs infrastructure" / "circular" / "false" / "too hard" / "stuck" each require a concrete named referent (specific missing lemma, exact Lean error, concrete counterexample). The named referent is the warrant.
+- **Vocabulary ban.** "Mathlib-blocked" / "needs infrastructure" / "circular" / "false" / "too hard" / "stuck" each require a concrete named referent (specific missing lemma, exact Lean error, concrete counterexample). For "Mathlib-blocked" specifically: also name the in-house build target file + LOC per docs/YANG-MILLS-CONSTRUCTION.md §3 — Mathlib upstream is not the retirement plan. The named referent is the warrant.
 - **Pivot fast between strategies, persist long on the target.** Same strategy failing twice → escalate to the next ladder step rather than tactic-tuning. 3 strategies exhausted → `make prove TARGET=<name>` for 3 parallel agents.
 - Trust the target ranking — it accounts for impact, difficulty, dependencies.
 - When you learn something reusable, emit it as `pattern` or `discovery`.

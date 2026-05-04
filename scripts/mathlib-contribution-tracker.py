@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """
-mathlib-contribution-tracker.py — Ledger for PhysProof's Mathlib upstream PRs.
+mathlib-contribution-tracker.py — Ledger for PhysProof's Mathlib upstream PRs (side-effect track).
 
-PhysProof's all-pillars-shaped campaign (session 340+) treats Mathlib
-contributions as a parallel track. Several PhysProof axioms (e.g.,
-weighted_stepFun_L2_convergence, residue-theorem fragments) have proofs
-that could land upstream and accelerate axiom retirement.
+The Yang-Mills construction charter (docs/YANG-MILLS-CONSTRUCTION.md, s397)
+makes in-house construction the primary path; Mathlib upstreaming is a
+**possible side effect** when a result PhysProof builds turns out to be
+clearly more general than YM needs and clearly fits Mathlib's namespace
+conventions. This ledger tracks those side-effect PRs without ever blocking
+in-house work on their merge.
+
+Several PhysProof axioms (e.g., weighted_stepFun_L2_convergence,
+residue-theorem fragments) have in-house proofs (or planned in-house proofs)
+that could land upstream as PRs. Upstreaming is welcomed; it is never the
+retirement plan.
 
 This script is the persistent ledger. Storage: `.mathlib-contributions.json`.
 

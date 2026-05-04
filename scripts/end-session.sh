@@ -420,7 +420,8 @@ echo "  References: $REF_STATS"
 
 # ── Truth audit (truth-critical checks not reached by the hand-picked subset) ──
 # CLAUDE.md: sessions 148-153 found a 12% false-statement rate. These four
-# detectors catch vacuous/circular statements, upstream Mathlib blockers,
+# detectors catch vacuous/circular statements, in-house build-queue items
+# (formerly "Mathlib blockers"; charter §3 of docs/YANG-MILLS-CONSTRUCTION.md),
 # cross-surface glossary drift, and doc numeric staleness — all already in
 # the make-integrity set but previously not invoked from end-session.sh.
 # Run in parallel; capture counts for regression alerting.

@@ -76,9 +76,12 @@ def load_frontier_research_items():
     `PhysProof/Axioms/MathLibDebt.lean`'s `frontierResearchItems` list.
 
     These axioms encode deliberately deferred research-frontier physics
-    statements — claims that are not blocked on a Mathlib upstream lemma
-    but on the underlying physics not yet having a unique formal-mathematical
-    encoding. They are classified at Level 4 (Physics Extended).
+    statements — claims whose retirement plan is not "wait for Mathlib"
+    but rather "the underlying physics does not yet have a unique
+    formal-mathematical encoding." They are classified at Level 4
+    (Physics Extended). Distinct from charter-build-queue items
+    (Level 2), whose retirement plan is named in-house mathematics per
+    docs/YANG-MILLS-CONSTRUCTION.md.
 
     Session 341: introduced to distinguish frontier-research placeholders
     from removable L5 placeholders during the all-pillars-shaped campaign's
@@ -292,7 +295,7 @@ def classify_axiom(ax):
 
     # weighted_stepFun_L2_convergence -- Lebesgue DCT application
     if 'weighted_stepFun' in name or 'stepFun' in name:
-        return 2, "Lebesgue DCT application (Reed-Simon Vol I, Mathlib gap)"
+        return 2, "Lebesgue DCT application (Reed-Simon Vol I); in-house build target: PVMIntegration.lean (charter Layer 1)"
 
     # IsDefEq and related metatheory (catch any missed by file check)
     if 'IsDefEq' in name or 'typeCheck' in name:

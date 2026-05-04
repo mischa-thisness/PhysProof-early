@@ -173,7 +173,7 @@ YOUR TARGETS:
 4. CLASSIFY BLOCKERS. If stuck, classify why:
    - Circular: strategy assumes conclusion -> restructure or skip
    - False: provably impossible -> tag and skip, report to orchestrator
-   - Mathlib-blocked: missing upstream lemma -> skip, note which lemma is needed
+   - Build-queue (formerly "Mathlib-blocked"): missing lemma not yet in PhysProof or Mathlib -> note (a) the missing lemma + signature AND (b) the in-house target file we will build it in (charter §3, docs/YANG-MILLS-CONSTRUCTION.md). The retirement plan is in-house construction; Mathlib upstream is a side effect.
    - Hard: genuinely difficult -> try 2-3 strategies, then move on
 
 == PROOF WORKFLOW (per target) ==

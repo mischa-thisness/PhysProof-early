@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """
-mathlib-blocker-inventory.py — Dedupe named Mathlib blockers across open sorrys.
+mathlib-blocker-inventory.py — Dedupe named in-house build-queue items across open sorrys.
 
-Reads .sorry-db, finds open sorrys with Mathlib-blocker tags or named-referent reasons,
-and groups them by shared blocker so Claude can see "blocker X affects N sorrys" at a glance.
+The script name and the `mathlib-blocker` tag string are preserved for tooling continuity
+(other consumers grep for them), but the **semantics** are charter-aligned: each entry is
+something PhysProof commits to building in-house per the Yang-Mills construction charter
+(`docs/YANG-MILLS-CONSTRUCTION.md`). Mathlib upstreaming is a happy side effect; not a
+precondition.
 
-Output: one block per shared blocker, with affected sorrys, last-checked date, upstream-PR
-status if recorded.
+Reads .sorry-db, finds open sorrys with `mathlib-blocker`-class tags or named-referent
+reasons, and groups them by shared referent so Claude can see "build-queue item X
+affects N sorrys" at a glance.
+
+Output: one block per shared referent, with affected sorrys, last-checked date, in-house
+target file if recorded.
 """
 from __future__ import annotations
 
@@ -97,10 +104,10 @@ def main() -> int:
 
     groups = group(db.get("sorrys", []))
     if not groups:
-        print("_(no open sorrys currently tagged with a named Mathlib blocker)_")
+        print("_(no open sorrys currently tagged with a named build-queue referent)_")
         return 0
 
-    print(f"*Shared Mathlib blockers across open sorrys ({len(groups)} distinct referent(s)):*")
+    print(f"*Shared in-house build-queue referents across open sorrys ({len(groups)} distinct):*")
     print()
     # Sort by: most-affected first, then alphabetical
     for key, sorrys in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):

@@ -55,10 +55,11 @@ HEARTBEAT_SIGNALS = ROOT / ".heartbeat-signals.json"
 DUE_SESSIONS = 20
 DUE_DAYS = 30
 
-# CLAUDE.md vocabulary-ban (Effort Protocol § Vocabulary ban)
+# CLAUDE.md vocabulary-ban (Effort Protocol § Vocabulary ban, s397 charter-extended)
 BANNED_PHRASES = [
-    ("Mathlib-blocked", "needs named missing lemma + signature"),
-    ("needs infrastructure", "needs named def/instance/tactic"),
+    ("Mathlib-blocked", "needs both (1) named missing lemma + signature AND (2) in-house build target file + LOC per docs/YANG-MILLS-CONSTRUCTION.md"),
+    ("waiting for Mathlib", "banned outside historical context — replace with charter-layer scheduling"),
+    ("needs infrastructure", "needs named def/instance/tactic + in-house file we will build it in"),
     ("too hard", "needs ≥ 5 attempts logged"),
     ("stuck", "needs cited error message + line number"),
 ]

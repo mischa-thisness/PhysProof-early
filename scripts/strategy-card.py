@@ -124,8 +124,9 @@ def render_card(s: dict, db: dict, strategy_index: dict) -> str:
         out.append("- **Verdict:** preserve as written (intentional open gap)")
         return "\n".join(out)
     if target_class == "fatigued_blocker":
-        out.append("- ℹ **Class:** FATIGUED MATHLIB BLOCKER — retry without upstream "
-                   "Mathlib infrastructure is unlikely to move the needle.")
+        out.append("- ℹ **Class:** FATIGUED BLOCKER (in-house build queue) — retry per-target "
+                   "is unlikely to move the needle. Retirement runs through a multi-session "
+                   "in-house charter-layer build (see docs/YANG-MILLS-CONSTRUCTION.md §1).")
     out.append(f"- **Difficulty:** {difficulty} · **Attempts logged:** {attempts} · **Strategy families:** {families}")
     if status_tags:
         out.append(f"- **Tags:** {', '.join(str(t) for t in status_tags)}")
@@ -235,7 +236,7 @@ def main() -> int:
             print()
 
     if fatigued:
-        print(f"*Fatigued Mathlib blockers ({len(fatigued)}) — context only, not for the attempt ladder:*\n")
+        print(f"*Fatigued blockers — in-house build queue ({len(fatigued)}) — context only, retire via charter-layer build:*\n")
         for s in fatigued:
             print(render_card(s, db, sidx))
             print()

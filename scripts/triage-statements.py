@@ -99,7 +99,7 @@ def check_vacuity(sorry_entry, context):
 
     # Hypothesis requires instance that doesn't exist
     if re.search(r'\[InnerProductSpace.*SymmetricPower\]', context):
-        return ("POISONED", "Requires InnerProductSpace for SymmetricPower (Mathlib gap)")
+        return ("POISONED", "Requires InnerProductSpace for SymmetricPower (charter Layer 8 build target: Mathlib/HilbertTensorProduct.lean)")
 
     return None
 

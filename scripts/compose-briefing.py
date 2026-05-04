@@ -17,7 +17,7 @@ Outputs:
 Ordering:
   [BRIEF] Header → meta → diff-since-last → reset-countdown capsule → heartbeat digest →
           strategic carry-forward → today's plays → top-target strategy card
-  [AWARENESS] Build → sorry/honest-kind stats → integrity → Mathlib blocker inventory
+  [AWARENESS] Build → sorry/honest-kind stats → integrity → in-house build-queue inventory
   [INVESTIGATIVE] Priority → triage → sketches → axiom-per-target → empirical alignment
                   → cross-session digest → cheat detectors
   [REFERENCE] Open questions → docs excerpts → intelligence → emission health
@@ -1443,7 +1443,7 @@ def compose() -> str:
     awareness_blocks.append(("Sorry progress", s_sorry_table()))
     awareness_blocks.append(("Honest proof-kind breakdown", s_honest_breakdown()))
     awareness_blocks.append(("Integrity check (23 dimensions)", s_integrity()))
-    awareness_blocks.append(("Mathlib blocker inventory (shared across open sorrys)", s_mathlib_blockers()))
+    awareness_blocks.append(("In-house build-queue inventory (shared across open sorrys)", s_mathlib_blockers()))
     awareness_blocks.append(("Permanent admissions (preserve as written)", s_permanent_admissions()))
     # Statement-level findings (s348 iter 6): sorrys whose latest failed
     # attempt's reason indicates the theorem STATEMENT is malformed, not

@@ -455,7 +455,7 @@ def cmd_report(args: argparse.Namespace, db: dict) -> int:
 
     if fatigued:
         print()
-        print("  Fatigued Mathlib blockers (do NOT classify as RED):")
+        print("  Fatigued blockers — in-house build queue (do NOT classify as RED):")
         for s in fatigued:
             stats = extract_stats(s)
             tags = ",".join(s.get("tags") or []) or "-"
@@ -511,7 +511,7 @@ def cmd_summary(args: argparse.Namespace, db: dict) -> int:
     if statement_findings:
         msg += f" · {len(statement_findings)} statement-level findings (need reformulation, not proof effort)"
     if fatigued:
-        msg += f" · {len(fatigued)} fatigued Mathlib blockers (informational)"
+        msg += f" · {len(fatigued)} fatigued in-house build-queue items (informational)"
     if permanent:
         msg += f" · {len(permanent)} permanent admissions (do not discharge)"
     print(msg)
@@ -612,8 +612,9 @@ def cmd_briefing(args: argparse.Namespace, db: dict) -> int:
     """Briefing-hook output: markdown table of under-invested *auditable* targets.
 
     Filters out permanent-by-design admissions (paper-§8 open gaps) entirely:
-    those sorrys MUST NOT be attempted. Fatigued Mathlib blockers are rendered
-    in a separate terse block rather than alongside attackable targets.
+    those sorrys MUST NOT be attempted. Fatigued in-house build-queue items
+    are rendered in a separate terse block rather than alongside attackable
+    targets.
     """
     all_non_done = [s for s in db.get("sorrys", []) if s.get("status") != "done"]
     permanent = [s for s in all_non_done if is_permanent(s)]
@@ -652,7 +653,7 @@ def cmd_briefing(args: argparse.Namespace, db: dict) -> int:
               f"({by_v.get('RED', 0)} RED, {by_v.get('YELLOW', 0)} YELLOW). "
               f"Run `make effort TARGET=<name>` for the full per-target verdict + next actions.")
     else:
-        print("*No attackable open sorrys — the ones below are fatigued Mathlib blockers.*")
+        print("*No attackable open sorrys — the ones below are fatigued in-house build-queue items.*")
     print()
 
     if entries:

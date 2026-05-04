@@ -2,9 +2,15 @@
 """
 mathlib-gaps.py — Identify and track Mathlib features missing from PhysProof.
 
+The script name is preserved for tooling continuity; the SEMANTICS are
+charter-aligned (s397). Each "Mathlib gap" identified by this script is an
+**in-house build target** per docs/YANG-MILLS-CONSTRUCTION.md — something
+PhysProof commits to constructing in this repository. Mathlib upstreaming is
+a possible side effect, never the retirement plan.
+
 Scans Lean source files and .sorry-db for references to missing Mathlib
-functionality, categorizes gaps, and cross-references which PhysProof
-sorrys are blocked by each gap.
+functionality, categorizes gaps (i.e. in-house build-queue items), and
+cross-references which PhysProof sorrys depend on each.
 
 Usage:
   python3 scripts/mathlib-gaps.py               # full report
@@ -395,7 +401,7 @@ def print_summary(gaps):
     """Print one-line summary."""
     total_mentions = sum(len(g['file_mentions']) for g in gaps.values())
     total_blocked = sum(len(g['blocked_sorrys']) for g in gaps.values())
-    print(f"Mathlib gaps: {len(gaps)} categories, {total_mentions} file mentions, {total_blocked} blocked sorrys")
+    print(f"In-house build queue (a.k.a. Mathlib-gap categories): {len(gaps)} items, {total_mentions} file mentions, {total_blocked} dependent sorrys")
 
 
 def save_json(gaps):

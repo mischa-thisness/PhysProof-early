@@ -521,8 +521,9 @@ Report status=`counterexample` in your JSON. This is a **proof of progress**, no
 ### Stage 6 — Classify and retire  (ladder step 6)
 If genuinely stuck after Stages 1–5:
 1. **Named blocker.** Vocabulary ban enforced: no "Mathlib-blocked", "Too hard",
-   "Circular" without a *named* missing lemma or concrete referent. Example:
-   `parallel:classify:missing_InnerProductSpace_on_tensor_product`
+   "Circular" without a *named* missing lemma + an *in-house build target file*
+   per docs/YANG-MILLS-CONSTRUCTION.md §3. Example:
+   `parallel:classify:missing_InnerProductSpace_on_tensor_product__inhouse_target=Mathlib/HilbertTensorProduct.lean`
 2. **Creative SVG (C3).** Emit a 900×70 SVG to the live feed sketching the
    proof tree you explored. `bash scripts/emit.sh svg stuck_tree_<NAME> "<svg xml>"`.
    Shows structural thinking the bullet list can't.
