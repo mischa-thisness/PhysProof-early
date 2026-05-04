@@ -3849,10 +3849,6 @@ function renderHeader() {
   var navLinks = [
     { href: '/', label: 'Graph', id: 'graph', tip: 'Dependency graph of all proof targets' },
     { href: '/live', label: 'Live', id: 'live', tip: 'Real-time session activity feed' },
-    { href: '/sorrys', label: 'Sorrys', id: 'sorrys', tip: 'Wall of open proof obligations' },
-    { href: '/paradigm', label: 'Paradigm', id: 'paradigm', tip: 'Trust pyramid, validation, empirical coverage' },
-    { href: '/learn', label: 'Learn', id: 'learn', tip: 'Diagrams and educational content' },
-    { href: '/awareness', label: 'Awareness', id: 'awareness', tip: 'The Participatory Proof — paper + live A1–A4' },
   ];
   var syncHtml = '';
   var isRecent = false;
@@ -3941,7 +3937,7 @@ function renderHeader() {
   }
 
   // Wire tab bar More button — popover menu for routes that don't fit
-  // the 5-icon mobile nav (Paradigm, Sorrys, Learn, Awareness, In-Verse, Glossary).
+  // the 5-icon mobile nav (Falsifiers, In-Verse, Lessons, Glossary, RSS).
   var tabMoreBtn = document.getElementById('tab-more-toggle');
   if (tabMoreBtn) {
     tabMoreBtn.addEventListener('click', function(e) {
@@ -3960,11 +3956,6 @@ function renderHeader() {
         document.head.appendChild(ms);
       }
       var items = [
-        { href: '/sorrys', label: 'Wall of Sorrys' },
-        { href: '/paradigm', label: 'Paradigm' },
-        { href: '/learn', label: 'Learn' },
-        { href: '/awareness', label: 'Awareness paper' },
-        { href: '/awareness/live', label: 'AWARENESS live (A1–A4)' },
         { href: '/falsifiers', label: 'How would PhysProof be wrong?' },
         { href: '/in-verse', label: 'In-Verse Elephant' },
         { href: '/lessons', label: 'Lessons learned' },
@@ -4067,9 +4058,7 @@ function initWelcomeCard() {
     + '<div class="welcome-card-headline">Welcome to PhysProof</div>'
     + '<div class="welcome-card-prose">A Lean4 formalization of three problems: the <strong>Yang-Mills mass gap</strong> (Clay $1M), Wheeler&#39;s <strong>&quot;It from Bit&quot;</strong>, and the <strong>AWARENESS</strong> structural predicate. Every proof typechecks; the honest-count framework distinguishes genuine work from the rest.</div>'
     + '<div class="welcome-card-actions">'
-    + '<a class="welcome-card-action" href="/sorrys">See open sorrys</a>'
     + '<a class="welcome-card-action" href="/live">Watch live</a>'
-    + '<a class="welcome-card-action" href="/awareness">Awareness paper</a>'
     + '<button class="welcome-card-action" type="button" id="welcome-cmdk">⌘K command palette</button>'
     + '</div>'
     + '<div style="font-size:10px;color:var(--text3)">Press <kbd style="border:1px solid var(--border2);border-radius:3px;padding:0 3px">/</kbd> any time to search.</div>';
