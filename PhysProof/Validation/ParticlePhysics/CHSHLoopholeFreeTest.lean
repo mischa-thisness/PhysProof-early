@@ -55,6 +55,19 @@ contagion: 0
   doi: "10.1103/PhysRevLett.115.250401"
   year: 2015
   lab: "Vienna"
+- name: storz_lhv_violation
+  display_name: "Storz 2023 CHSH S > 2 (superconducting circuits, ETH Zurich)"
+  lean_def: storz_chsh
+  value: 2.0747
+  uncertainty: 0.0033
+  unit: "dimensionless"
+  theory_bound: "(2, inf)"
+  theory_bound_name: "LHV falsification: S > 2"
+  pass: true
+  reference: "Storz et al., Nature 617, 265 (2023)"
+  doi: "10.1038/s41586-023-05885-0"
+  year: 2023
+  lab: "ETH Zurich"
 -/
 # Loophole-Free CHSH Benchmarks
 
@@ -99,6 +112,12 @@ PAPER: Clauser, Horne, Shimony, Holt, "Proposed Experiment to Test Local Hidden-
   doi: 10.1103/PhysRevLett.23.880
   cited_by: 8700
   "Original CHSH inequality: |S| <= 2 under local realism."
+
+PAPER: Storz et al., "Loophole-free Bell inequality violation with superconducting circuits", Nature 617, 265-270 (2023)
+  url: https://doi.org/10.1038/s41586-023-05885-0
+  doi: 10.1038/s41586-023-05885-0
+  cited_by: 200
+  "First loophole-free Bell test on superconducting circuits: S = 2.0747 +- 0.0033 over ~1.07 million experimental trials, p-value < 10^-108. Closes detection, locality, and freedom-of-choice loopholes simultaneously on a third physical platform (after NV centers and photons)."
 -/
 
 import PhysProof.Validation.TestablePrediction
@@ -150,6 +169,21 @@ def giustina_chsh : Measurement where
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
+/-- Storz et al. (Nature 617, 265, 2023) — ETH Zurich superconducting-circuit
+    loophole-free Bell test: S = 2.0747 ± 0.0033 over ~1.07 million experimental
+    trials, p-value < 10⁻¹⁰⁸. Tightest CHSH measurement to date by orders of
+    magnitude (p-value 10⁹⁹× tighter than the 2015 photon experiments), and the
+    first on a superconducting-circuit platform. -/
+def storz_chsh : Measurement where
+  experimentName := "Storz 2023 CHSH (loophole-free, superconducting circuits, ETH Zurich)"
+  source := "Storz et al., Nature 617, 265-270 (2023)"
+  doi := "10.1038/s41586-023-05885-0"
+  year := 2023
+  value := 20747 / 10000     -- S = 2.0747
+  uncertainty := 33 / 10000  -- ± 0.0033
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
 /-! ## TestablePrediction instances: S > 2 (LHV falsification side) -/
 
 /-- Phantom type for Hensen's loophole-free Bell test. -/
@@ -158,6 +192,8 @@ inductive HensenCHSHTest : Type
 inductive ShalmCHSHTest : Type
 /-- Phantom type for Giustina's loophole-free Bell test. -/
 inductive GiustinaCHSHTest : Type
+/-- Phantom type for Storz's loophole-free Bell test. -/
+inductive StorzCHSHTest : Type
 
 /-- Hensen 2015: S belongs to (2, ∞), violating the CHSH LHV bound. -/
 noncomputable instance : TestablePrediction HensenCHSHTest where
@@ -173,6 +209,11 @@ noncomputable instance : TestablePrediction ShalmCHSHTest where
 noncomputable instance : TestablePrediction GiustinaCHSHTest where
   theoreticalBound := Set.Ioi 2
   measurement := giustina_chsh
+
+/-- Storz 2023: S belongs to (2, ∞), violating the CHSH LHV bound. -/
+noncomputable instance : TestablePrediction StorzCHSHTest where
+  theoreticalBound := Set.Ioi 2
+  measurement := storz_chsh
 
 /-! ## Consistency proofs: each measurement interval lies entirely in (2, ∞) -/
 
@@ -198,6 +239,18 @@ theorem giustinaCHSHTest_consistent :
   change giustina_chsh.consistentWith (Set.Ioi 2)
   intro x hx
   simp [Measurement.interval, giustina_chsh, Set.mem_Icc] at hx
+  exact Set.mem_Ioi.mpr (by linarith [hx.1])
+
+/-- Storz's measurement interval [2.0714, 2.0780] lies entirely in (2, ∞).
+    Lower bound 2.0747 - 0.0033 = 2.0714 > 2 — closer to the LHV ceiling
+    than the 2015 photon experiments by an order of magnitude in S, but
+    confirmed by ~1.07 million trials so the p-value < 10⁻¹⁰⁸ rules
+    out instrument-noise / fluctuation explanations. -/
+theorem storzCHSHTest_consistent :
+    TestablePrediction.isConsistent (alpha := StorzCHSHTest) := by
+  change storz_chsh.consistentWith (Set.Ioi 2)
+  intro x hx
+  simp [Measurement.interval, storz_chsh, Set.mem_Icc] at hx
   exact Set.mem_Ioi.mpr (by linarith [hx.1])
 
 /-! ## Falsifier theorems: LHV bound [0, 2] is incompatible with each experiment -/
@@ -229,6 +282,17 @@ theorem giustina_falsifies_lhv :
   simp [giustina_chsh] at this
   linarith [this.2]
 
+/-- Any theory predicting Storz's S lies in the LHV bound [0, 2] is falsified
+    by the published data (value - uncertainty = 2.0747 - 0.0033 = 2.0714 > 2).
+    The margin is small (~0.07) but the p-value < 10⁻¹⁰⁸ over 1.07 million
+    trials makes this the highest-confidence Bell violation ever recorded. -/
+theorem storz_falsifies_lhv :
+    ¬ (storz_chsh.consistentWith (Set.Icc 0 2)) := by
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [storz_chsh] at this
+  linarith [this.2]
+
 /-! ## Central-value sanity theorems -/
 
 theorem hensen_chsh_value : (hensen_chsh.value : ℝ) = 242 / 100 := by
@@ -240,17 +304,45 @@ theorem shalm_chsh_value : (shalm_chsh.value : ℝ) = 237 / 100 := by
 theorem giustina_chsh_value : (giustina_chsh.value : ℝ) = 236 / 100 := by
   simp [giustina_chsh]
 
+theorem storz_chsh_value : (storz_chsh.value : ℝ) = 20747 / 10000 := by
+  simp [storz_chsh]
+
+/-- **Three-platform Bell-violation ledger.** Four loophole-free experiments
+    on three independent physical platforms — electron spins (NV centers),
+    photons, and superconducting circuits — each violate the CHSH LHV
+    bound `S ≤ 2`. The Storz superconducting result (2023) tightened the
+    p-value from ~10⁻⁹ (2015 best) to <10⁻¹⁰⁸, an improvement of ~99 orders
+    of magnitude. Cross-platform agreement is the empirical foundation of
+    the It-from-Bit chain: nature is genuinely non-local in the way QM
+    predicts, ruling out local hidden-variable interpretations. -/
+theorem all_four_lhv_violations :
+    (2 : ℝ) < (hensen_chsh.value : ℝ) - hensen_chsh.uncertainty ∧
+    (2 : ℝ) < (shalm_chsh.value : ℝ) - shalm_chsh.uncertainty ∧
+    (2 : ℝ) < (giustina_chsh.value : ℝ) - giustina_chsh.uncertainty ∧
+    (2 : ℝ) < (storz_chsh.value : ℝ) - storz_chsh.uncertainty := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp [hensen_chsh]; norm_num
+  · simp [shalm_chsh]; norm_num
+  · simp [giustina_chsh]; norm_num
+  · simp [storz_chsh]; norm_num
+
 #check hensen_chsh
 #check shalm_chsh
 #check giustina_chsh
+#check storz_chsh
 #check HensenCHSHTest
 #check ShalmCHSHTest
 #check GiustinaCHSHTest
+#check StorzCHSHTest
 #check hensenCHSHTest_consistent
 #check shalmCHSHTest_consistent
 #check giustinaCHSHTest_consistent
+#check storzCHSHTest_consistent
 #check hensen_falsifies_lhv
 #check shalm_falsifies_lhv
 #check giustina_falsifies_lhv
+#check storz_falsifies_lhv
+#check storz_chsh_value
+#check all_four_lhv_violations
 
 end PhysProof
