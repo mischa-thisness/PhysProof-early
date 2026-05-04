@@ -678,7 +678,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-03T20:01:13-06:00 -->
+<!-- Last updated: 2026-05-03T21:12:34-06:00 -->
 
 ## Current Project State
 
@@ -708,53 +708,7 @@ Build completed successfully.
 - `bosonSym_re_inner_nonneg` — session 237
 
 ### Sessions Completed
-       396 sessions
+       397 sessions
 
 ### Next Priority
-
-**Posture change (session 397, 2026-05-03):** the project commits to
-building **all** mathematics required for the 4-D constructive Yang-Mills
-mass gap **in-house**, regardless of Mathlib status. See
-**[docs/YANG-MILLS-CONSTRUCTION.md](docs/YANG-MILLS-CONSTRUCTION.md)** —
-the 15-layer construction stack is now the canonical roadmap. Mathlib
-is a peer repository we cooperate with, not an upstream we wait on.
-
-The build-queue priority order replaces the previous "Mathlib upstream
-campaign" framing:
-
-1. **Layer 1 closure** — finish the unbounded-operator spectral theorem
-   and the named PVM convergence lemmas (`weighted_stepFun_L2_convergence`
-   and siblings). Highest leverage; underpins every later layer. Charter
-   §3 priority 1.
-2. **Layer 6 extensions** — Killing-Cartan factor + faithful
-   representation theorem; discharges several Tier-3 principled axioms.
-   Charter §3 priority 2.
-3. **Layer 2 (Tempered distributions, Bargmann-Hall-Wightman analyticity)** —
-   the entrance to Wightman ↔ OS analytic continuation. Charter §3
-   priority 3.
-4. **Layer 8 fermionic boundedness axioms** — close
-   `fermionicCreationComponent_bounded_axiom` and
-   `fermionicAnnihilationComponent_bounded_axiom` in-house, paralleling
-   the existing CCR pattern. Charter §3 priority 4.
-5. **Layer 7 ODE axioms** — Picard-Lindelöf retirements
-   (`horizontalLift_ode_existence`, `horizontalLift_ode_uniqueness`,
-   `pathVelocity_const_coords`) via Mathlib's existing ODE
-   infrastructure. Charter §3 priority 5.
-6. **Layer 12 transfer-matrix sorrys** — `transferMatrix_eigenvalue_*`,
-   `operatorLogTransferMatrix`. Concrete short-horizon work. Charter §3
-   priority 6.
-
-**32 Mathlib-debt axioms** remain at L2; they are now treated as the
-in-house build queue, not as a wait list. The first concrete short-arc
-target is `courant_fischer_intermediate_k_axiom` (added s396): ~200 LOC
-induction on `k` via `eigenvectorBasis` + orthogonal-complement
-restriction; lands in `Analysis/SpectralTheory/CourantFischer.lean` (new
-file in Layer 1).
-
-For the long horizon: the headline target is
-`yang_mills_existence_and_mass_gap_unconditional` closing as a genuine
-theorem, with `constructive_yang_mills_existence_axiom` retired against
-the full Layer 1-15 stack. Aggregate sizing: ~100 k LOC of new in-house
-Lean over a multi-year programme. The charter's Honesty rules during
-construction (§4) apply to every new file; `assert_no_sorry` guards
-required on every headline theorem.
+(check latest journal)

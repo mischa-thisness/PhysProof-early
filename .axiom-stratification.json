@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-04T02:00:59.847169+00:00",
+  "generated": "2026-05-04T03:12:21.105839+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -164,7 +164,7 @@
     {
       "name": "margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1091,
+      "line": 1117,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -204,7 +204,7 @@
     {
       "name": "stepFun_tendsto_ae_of_finite_borel_measure",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 963,
+      "line": 989,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -239,7 +239,7 @@
       "line": 1846,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Lebesgue DCT application (Reed-Simon Vol I, Mathlib gap)"
+      "reason": "Lebesgue DCT application (Reed-Simon Vol I); in-house build target: PVMIntegration.lean (charter Layer 1)"
     },
     {
       "name": "wightman_forward_tube_analyticity_axiom",
@@ -2530,6 +2530,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "hawking_area_theorem_gw250114",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "hbt_coherence_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3035,9 +3041,9 @@
       "3": 24,
       "4": 67
     },
-    "avg_trust_level": 1.87,
-    "nodes_total": 238,
-    "nodes_at_level_0_1": 146,
+    "avg_trust_level": 1.86,
+    "nodes_total": 239,
+    "nodes_at_level_0_1": 147,
     "nodes_at_level_3_plus": 80
   }
 }

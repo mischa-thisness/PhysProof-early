@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Session 397 — Yang-Mills construction charter authored, GW250114 area-theorem witness landed, autonomous loop policy charter-aligned to run until tokens exhaust">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e1a"/>
+      <stop offset="1" stop-color="#070a14"/>
+    </linearGradient>
+    <linearGradient id="inhouse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1c2c4d"/>
+      <stop offset="1" stop-color="#274572"/>
+    </linearGradient>
+    <linearGradient id="layerg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d8acc" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#3a5a92" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <!-- top band — title + meta -->
+  <g font-family="ui-monospace, SF Mono, Menlo, monospace">
+    <text x="20" y="26" font-size="14" fill="#cfe0ff" font-weight="bold">PhysProof · Session 397 · 2026-05-03</text>
+    <text x="20" y="42" font-size="10" fill="#7e8fab">Yang-Mills construction charter (s397) · build-queue priority · loop runs until tokens exhaust</text>
+    <text x="850" y="26" font-size="11" fill="#86d28b" text-anchor="end" font-weight="bold">6 commits</text>
+    <text x="850" y="40" font-size="9" fill="#7e8fab" text-anchor="end">+9 theorems · 0 sorrys · 0 axioms</text>
+  </g>
+  <line x1="20" y1="52" x2="880" y2="52" stroke="#1f2a3d" stroke-width="1"/>
+
+  <!-- middle band — charter 15-layer stack as horizontal bricks -->
+  <g transform="translate(20,68)">
+    <text x="0" y="0" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#94a4c0" font-weight="bold">YM CONSTRUCTION CHARTER · 15 LAYERS · ~100 k LOC IN-HOUSE</text>
+    <g transform="translate(0,12)">
+      <!-- 15 layer bricks, each 56 wide, 22 tall, 1 gap -->
+      <g font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#cfe0ff" text-anchor="middle">
+        <g transform="translate(0,0)"><rect width="56" height="22" rx="2" fill="url(#layerg)" stroke="#5d8acc" stroke-width="0.8"/><text x="28" y="15">L1 ana</text></g>
+        <g transform="translate(57,0)"><rect width="56" height="22" rx="2" fill="url(#layerg)" stroke="#5d8acc" stroke-width="0.8"/><text x="28" y="15">L2 dist</text></g>
+        <g transform="translate(114,0)"><rect width="56" height="22" rx="2" fill="#1c2c4d" stroke="#3a5a92" stroke-width="0.8"/><text x="28" y="15" fill="#88a4d4">L3 meas</text></g>
+        <g transform="translate(171,0)"><rect width="56" height="22" rx="2" fill="#1c2c4d" stroke="#3a5a92" stroke-width="0.8"/><text x="28" y="15" fill="#88a4d4">L4 gauss</text></g>
+        <g transform="translate(228,0)"><rect width="56" height="22" rx="2" fill="#1c2c4d" stroke="#3a5a92" stroke-width="0.8"/><text x="28" y="15" fill="#88a4d4">L5 sob</text></g>
+        <g transform="translate(285,0)"><rect width="56" height="22" rx="2" fill="url(#layerg)" stroke="#5d8acc" stroke-width="0.8"/><text x="28" y="15">L6 lie</text></g>
+        <g transform="translate(342,0)"><rect width="56" height="22" rx="2" fill="url(#layerg)" stroke="#5d8acc" stroke-width="0.8"/><text x="28" y="15">L7 bun</text></g>
+        <g transform="translate(399,0)"><rect width="56" height="22" rx="2" fill="#0e7e3e" stroke="#86d28b" stroke-width="1"/><text x="28" y="15" fill="#cfe0ff">L8 fock</text></g>
+        <g transform="translate(456,0)"><rect width="56" height="22" rx="2" fill="url(#layerg)" stroke="#5d8acc" stroke-width="0.8"/><text x="28" y="15">L9 wight</text></g>
+        <g transform="translate(513,0)"><rect width="56" height="22" rx="2" fill="url(#layerg)" stroke="#5d8acc" stroke-width="0.8"/><text x="28" y="15">L10 OS</text></g>
+        <g transform="translate(570,0)"><rect width="56" height="22" rx="2" fill="url(#layerg)" stroke="#5d8acc" stroke-width="0.8"/><text x="28" y="15">L11 OS-r</text></g>
+        <g transform="translate(627,0)"><rect width="56" height="22" rx="2" fill="url(#layerg)" stroke="#5d8acc" stroke-width="0.8"/><text x="28" y="15">L12 latt</text></g>
+        <g transform="translate(684,0)"><rect width="56" height="22" rx="2" fill="#1c2c4d" stroke="#3a5a92" stroke-width="0.8"/><text x="28" y="15" fill="#88a4d4">L13 clust</text></g>
+        <g transform="translate(741,0)"><rect width="56" height="22" rx="2" fill="#1c2c4d" stroke="#3a5a92" stroke-width="0.8"/><text x="28" y="15" fill="#88a4d4">L14 RG</text></g>
+        <g transform="translate(798,0)"><rect width="56" height="22" rx="2" fill="#3a2147" stroke="#a06ec5" stroke-width="0.9"/><text x="28" y="15" fill="#e8d6f5">L15 gap</text></g>
+      </g>
+    </g>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="8" fill="#7e8fab">
+      <text x="0" y="50">extend (existing)</text>
+      <rect x="100" y="42" width="10" height="9" fill="url(#layerg)" stroke="#5d8acc" stroke-width="0.6"/>
+      <text x="120" y="50">new build</text>
+      <rect x="180" y="42" width="10" height="9" fill="#1c2c4d" stroke="#3a5a92" stroke-width="0.6"/>
+      <text x="200" y="50">done s328-329</text>
+      <rect x="280" y="42" width="10" height="9" fill="#0e7e3e" stroke="#86d28b" stroke-width="0.8"/>
+      <text x="300" y="50">headline goal</text>
+      <rect x="380" y="42" width="10" height="9" fill="#3a2147" stroke="#a06ec5" stroke-width="0.7"/>
+    </g>
+  </g>
+
+  <!-- bottom-left band — commit timeline -->
+  <g transform="translate(20,160)" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#7e8fab">
+    <text x="0" y="0" fill="#94a4c0" font-weight="bold" font-size="10">SESSION ARC · 6 commits</text>
+    <line x1="0" y1="14" x2="500" y2="14" stroke="#1f2a3d" stroke-width="1"/>
+    <g transform="translate(0,16)">
+      <circle cx="6" cy="6" r="4" fill="#5d8acc"/>
+      <text x="18" y="10" fill="#cfe0ff">f3d42f01 · charter v1.0</text>
+      <text x="18" y="22">→ docs/YANG-MILLS-CONSTRUCTION.md</text>
+    </g>
+    <g transform="translate(0,40)">
+      <circle cx="6" cy="6" r="4" fill="#5d8acc"/>
+      <text x="18" y="10" fill="#cfe0ff">55f6b279 · scripts charter-align + build-queue.py</text>
+      <text x="18" y="22">→ 13 scripts reframed; new make build-queue surface</text>
+    </g>
+    <g transform="translate(0,72)">
+      <circle cx="6" cy="6" r="4" fill="#5d8acc"/>
+      <text x="18" y="10" fill="#cfe0ff">9e2e74a7 · residual sweep</text>
+      <text x="18" y="22">→ meta-orchestrator skip-reason · end-session label</text>
+    </g>
+  </g>
+
+  <g transform="translate(460,160)" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#7e8fab">
+    <line x1="0" y1="14" x2="420" y2="14" stroke="#1f2a3d" stroke-width="1"/>
+    <text x="0" y="0" fill="#94a4c0" font-weight="bold" font-size="10">ITER 2 · empirical extension</text>
+    <g transform="translate(0,16)">
+      <circle cx="6" cy="6" r="4" fill="#cfb061"/>
+      <text x="18" y="10" fill="#cfe0ff">44c5298d · loop runs until tokens exhaust</text>
+      <text x="18" y="22">→ check_regime: LAND informational, never halts</text>
+    </g>
+    <g transform="translate(0,40)">
+      <circle cx="6" cy="6" r="4" fill="#cfb061"/>
+      <text x="18" y="10" fill="#cfe0ff">e60ed1a6 · research survey</text>
+      <text x="18" y="22">→ ~10 candidate Validation/ files identified</text>
+    </g>
+    <g transform="translate(0,72)">
+      <circle cx="6" cy="6" r="4" fill="#86d28b"/>
+      <text x="18" y="10" fill="#cfe0ff">161af973 · GW250114 area-theorem witness</text>
+      <text x="18" y="22">→ A_initial 240k → A_final 400k km² · ratio 5/3 · SNR 80</text>
+    </g>
+  </g>
+
+  <!-- footer -->
+  <line x1="20" y1="276" x2="880" y2="276" stroke="#1f2a3d" stroke-width="1"/>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#5a6b87">
+    <text x="20" y="291">honest count · 695 genuine + 20 specified + 68 axiom-discharged + 1 vacuous · 3 stuck (paper-§8 permanent)</text>
+    <text x="880" y="291" text-anchor="end" fill="#7e8fab">heartbeat 148 · regime informational</text>
+  </g>
+</svg>

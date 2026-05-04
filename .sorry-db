@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-03T20:00:52.537635",
+  "generated": "2026-05-03T21:12:13.726229",
   "stats": {
     "total": 3,
     "total_sorry_tokens": 3,
@@ -34611,21 +34611,26 @@
     },
     {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "body": "# Mathlib Debt Tracker\n\nDocuments outstanding Mathlib infrastructure gaps blocking PhysProof.\n\n## Current Gaps (v4.30.0-rc1)\n\n1. **SymmetricPower InnerProductSpace** -- blocks boson Fock sectors\n2. **ExteriorPower InnerProductSpace** -- blocks fermion Fock sectors\n\n## Connection to Yang-Mills\n\nThe FockSpace module needs InnerProductSpace instances on symmetric and exterior\npowers of a Hilbert space. These are standard mathematical facts that Mathlib\nhas not yet formalized. When they arrive, multiple FockSpace sorrys become\nimmediately provable.",
+      "body": "# In-House Build Queue (Registry)\n\n> **Session 397 charter banner.** The historical name of this file is\n> \"Mathlib Debt Tracker.\" That framing is superseded by the Yang-Mills\n> construction charter (`docs/YANG-MILLS-CONSTRUCTION.md`): every axiom\n> here is something **PhysProof will build in-house**, not something we\n> wait on Mathlib for. The `mathlib-debt` axiom prefix and `mathlibDebtItems`\n> registry name are preserved for `#print axioms` and tooling continuity,\n> but the semantics are \"next on our queue.\"\n\nEach entry below has a retirement plan that names: the PhysProof file\nwhere the discharge will live, an approximate LOC, and the charter\nlayer (1-15) it belongs to. Mathlib upstreaming remains a possible side\neffect, never a precondition.\n\n## Current build-queue items (charter-tagged)\n\n1. **SymmetricPower InnerProductSpace** -- blocks boson Fock sectors.\n   Charter Layer 8. In-house target: `PhysProof/Mathlib/HilbertTensorProduct.lean`\n   (already provides the Hilbert-completion-based path used in s328-329).\n2. **ExteriorPower InnerProductSpace** -- blocks fermion Fock sectors.\n   Charter Layer 8. Same in-house target as above.\n\n## Connection to Yang-Mills\n\nThese items are charter Layer 8 (Fock space and second quantization).\nThe free Yang-Mills theory's state space is built on top of Layer 8;\nevery interacting-theory result on top of that depends ultimately on\ncharter Layers 1, 4, 10, 11. We construct each in turn \u2014 see the\ncharter \u00a73 priority order.",
       "id": "mathlib_debt",
-      "label": "Mathlib Debt Tracker",
+      "label": "In-House Build Queue (a.k.a. Mathlib-Debt Registry)",
       "phase": 0,
       "difficulty": "easy",
       "blocks": [
         "fock"
       ],
       "blockedBy": [],
-      "desc": "Principled axiom declarations tracking Mathlib gaps (SymmetricPower, ExteriorPower IPS) blocking FockSpace infrastructure",
-      "relevance": "Documents 2 outstanding Mathlib gaps. When Mathlib fills these, multiple FockSpace sorrys become immediately provable.",
+      "desc": "Registry of in-house build-queue axioms (Yang-Mills charter). Name preserved for #print axioms continuity.",
+      "relevance": "In-house build queue. Each entry names a PhysProof file + LOC (charter \u00a71).",
       "diffRationale": "Pure tracking. No proofs needed. 0 sorrys.",
-      "ref": "Reed & Simon Vol. II, Ch. X.7",
+      "ref": "Reed & Simon Vol. II, Ch. X.7; docs/YANG-MILLS-CONSTRUCTION.md (charter, session 397)",
       "url": "https://en.wikipedia.org/wiki/Inner_product_space",
       "links": [
+        {
+          "title": "Yang-Mills Construction Charter",
+          "url": "docs/YANG-MILLS-CONSTRUCTION.md",
+          "type": "doc"
+        },
         {
           "title": "Inner product space (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Inner_product_space",
@@ -35458,6 +35463,31 @@
       "diffRationale": "Two new Measurement defs (initial primary + initial secondary, both LIGO-Virgo 2016) + three existing-Measurement accessors + one mass-squared area-theorem inequality (62.2\u00b2 > 36\u00b2 + 29\u00b2 closes by norm_num on rational literals) + one structural witness theorem tying final mass + initial sum + energy radiated into a single consistency statement (via norm_num). All proofs close by push_cast + norm_num. Zero sorrys, zero axioms. Imports GravitationalWaveTest (for gw150914_final_mass, gw150914_energy_radiated). Uses Dimension.mass_ consistently.",
       "ref": "Hawking Phys Rev Lett 26 (1971); LIGO-Virgo PRL 116 (2016); Isi-Farr-Giesler-Chatziioannou PRL 124 (2020)",
       "url": "https://doi.org/10.1103/PhysRevLett.26.1344",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Holography/AreaTheoremGW250114.lean",
+      "id": "hawking_area_theorem_gw250114",
+      "label": "Hawking Area Theorem \u2014 GW250114 witness (LIGO 2025)",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "gravitational_wave_test",
+        "measurement",
+        "hawking_area_theorem"
+      ],
+      "desc": "Second observational witness of Hawking's 1971 area theorem, via the GW250114 binary-black-hole merger (LIGO 2025; arXiv:2509.08054). Where Foundations/Holography/AreaTheorem.lean (s276-278) used GW150914's mass-squared form (62.2\u00b2 > 36\u00b2 + 29\u00b2), this module uses GW250114's *direct* horizon-area measurements: A_initial \u2248 240,000 km\u00b2, A_final \u2248 400,000 km\u00b2. The area-theorem inequality A_final \u2265 A_initial closes by norm_num on the rational literals. SNR ~80 \u2014 clearest gravitational-wave signal ever recorded. First confident black-hole spectroscopy (two QNM modes), Kerr-uniqueness consistent.",
+      "relevance": "GW250114 (LIGO Hanford + Livingston, 14 January 2025) was detected with a network matched-filter SNR of 80, the highest of any compact-binary signal to date. The improved instrumental sensitivity over the past decade allowed the LIGO-Virgo-KAGRA collaboration to extract horizon areas before and after the merger directly: pre-merger total \u2248 240,000 km\u00b2 (roughly the area of Oregon), post-merger \u2248 400,000 km\u00b2 (roughly the area of California) \u2014 a 67 % increase, statistically significant at high credibility. This is the most direct empirical confirmation of Hawking's 1971 area theorem to date, and complementary to the GW150914 mass-squared witness from sessions 276-278. The Bekenstein-Hawking entropy S_BH = A/(4 \u2113_P\u00b2) inherits the area-monotonicity, so this is also a direct empirical floor for the holographic entropy bound. The module pairs with the GW150914 file (different epoch, different signal-to-noise, different reduction technique) to give two independent classical-spacetime witnesses for the area theorem.",
+      "diffRationale": "Two new Measurements (gw250114_initial_total_area and gw250114_final_area, both in `Validation/CosmologyGravity/GravitationalWaveTest.lean`) accessed via short value/positivity theorems plus the area-law inequality (400000 > 240000 closes by norm_num) plus a ratio theorem (A_final / A_initial > 1) plus a Popper falsifier. All proofs close by norm_num / push_cast / linarith. Zero sorrys, zero new axioms. Imports the existing GravitationalWaveTest module.",
+      "ref": "Hawking PRL 26 (1971); LIGO-Virgo-KAGRA Phys. Rev. Lett. (2025), arXiv:2509.08054",
+      "url": "https://arxiv.org/abs/2509.08054",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -42867,7 +42897,7 @@
     },
     {
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "body": "/- @experiment\n- name: gw150914_final_mass\n  display_name: \"GW150914 final BH mass (LIGO 2016)\"\n  lean_def: gw150914_final_mass\n  value: 62.2\n  uncertainty: 3.7\n  unit: \"M_sun\"\n  theory_bound: \"[50, 80]\"\n  theory_bound_name: \"GR BBH merger prediction\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_primary_initial_mass\n  display_name: \"GW150914 primary BH initial mass (LIGO 2016)\"\n  lean_def: gw150914_primary_initial_mass\n  value: 36\n  uncertainty: 5\n  unit: \"M_sun\"\n  theory_bound: \"[20, 80]\"\n  theory_bound_name: \"Stellar-mass BH range for LIGO detection band\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_secondary_initial_mass\n  display_name: \"GW150914 secondary BH initial mass (LIGO 2016)\"\n  lean_def: gw150914_secondary_initial_mass\n  value: 29\n  uncertainty: 4\n  unit: \"M_sun\"\n  theory_bound: \"[20, 80]\"\n  theory_bound_name: \"Stellar-mass BH range for LIGO detection band\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_energy_radiated\n  display_name: \"GW150914 energy radiated (LIGO 2016)\"\n  lean_def: gw150914_energy_radiated\n  value: 3.0\n  uncertainty: 0.5\n  unit: \"M_sun c^2\"\n  theory_bound: \"(0, 10)\"\n  theory_bound_name: \"GR energy emission\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: speed_of_gravity\n  display_name: \"Speed of gravity c_g/c (GW170817)\"\n  lean_def: speed_of_gravity\n  value: 1.00\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR prediction c_g = c\"\n  pass: true\n  reference: \"Abbott et al., ApJL 848, L13 (2017)\"\n  doi: \"10.3847/2041-8213/aa920c\"\n  year: 2017\n  lab: \"LIGO/Virgo\"\n- name: ligo_bbh_count\n  display_name: \"LIGO/Virgo BBH merger count (O1-O3)\"\n  lean_def: ligo_bbh_count\n  value: 90\n  uncertainty: 5\n  unit: \"events\"\n  theory_bound: \"[10, 500]\"\n  theory_bound_name: \"GR merger rate prediction\"\n  pass: true\n  reference: \"GWTC-3, Abbott et al. (2023)\"\n  doi: \"10.1103/PhysRevX.13.041039\"\n  year: 2023\n  lab: \"LIGO/Virgo\"",
+      "body": "/- @experiment\n- name: gw150914_final_mass\n  display_name: \"GW150914 final BH mass (LIGO 2016)\"\n  lean_def: gw150914_final_mass\n  value: 62.2\n  uncertainty: 3.7\n  unit: \"M_sun\"\n  theory_bound: \"[50, 80]\"\n  theory_bound_name: \"GR BBH merger prediction\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_primary_initial_mass\n  display_name: \"GW150914 primary BH initial mass (LIGO 2016)\"\n  lean_def: gw150914_primary_initial_mass\n  value: 36\n  uncertainty: 5\n  unit: \"M_sun\"\n  theory_bound: \"[20, 80]\"\n  theory_bound_name: \"Stellar-mass BH range for LIGO detection band\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_secondary_initial_mass\n  display_name: \"GW150914 secondary BH initial mass (LIGO 2016)\"\n  lean_def: gw150914_secondary_initial_mass\n  value: 29\n  uncertainty: 4\n  unit: \"M_sun\"\n  theory_bound: \"[20, 80]\"\n  theory_bound_name: \"Stellar-mass BH range for LIGO detection band\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_energy_radiated\n  display_name: \"GW150914 energy radiated (LIGO 2016)\"\n  lean_def: gw150914_energy_radiated\n  value: 3.0\n  uncertainty: 0.5\n  unit: \"M_sun c^2\"\n  theory_bound: \"(0, 10)\"\n  theory_bound_name: \"GR energy emission\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: speed_of_gravity\n  display_name: \"Speed of gravity c_g/c (GW170817)\"\n  lean_def: speed_of_gravity\n  value: 1.00\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR prediction c_g = c\"\n  pass: true\n  reference: \"Abbott et al., ApJL 848, L13 (2017)\"\n  doi: \"10.3847/2041-8213/aa920c\"\n  year: 2017\n  lab: \"LIGO/Virgo\"\n- name: ligo_bbh_count\n  display_name: \"LIGO/Virgo BBH merger count (O1-O3)\"\n  lean_def: ligo_bbh_count\n  value: 90\n  uncertainty: 5\n  unit: \"events\"\n  theory_bound: \"[10, 500]\"\n  theory_bound_name: \"GR merger rate prediction\"\n  pass: true\n  reference: \"GWTC-3, Abbott et al. (2023)\"\n  doi: \"10.1103/PhysRevX.13.041039\"\n  year: 2023\n  lab: \"LIGO/Virgo\"\n- name: gw250114_initial_total_area\n  display_name: \"GW250114 pre-merger total horizon area (LIGO 2025)\"\n  lean_def: gw250114_initial_total_area\n  value: 240000\n  uncertainty: 12000\n  unit: \"km^2\"\n  theory_bound: \"[100000, 500000]\"\n  theory_bound_name: \"Stellar-mass BBH inspiral horizon-area range\"\n  pass: true\n  reference: \"LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054\"\n  doi: \"10.1103/PhysRevLett.kw5g-d732\"\n  year: 2025\n  lab: \"LIGO\"\n- name: gw250114_final_area\n  display_name: \"GW250114 remnant horizon area (LIGO 2025)\"\n  lean_def: gw250114_final_area\n  value: 400000\n  uncertainty: 20000\n  unit: \"km^2\"\n  theory_bound: \"[200000, 800000]\"\n  theory_bound_name: \"Hawking 1971 area-theorem floor: A_final >= A_initial\"\n  pass: true\n  reference: \"LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054\"\n  doi: \"10.1103/PhysRevLett.kw5g-d732\"\n  year: 2025\n  lab: \"LIGO\"",
       "id": "gravitational_wave_test",
       "label": "Gravitational Wave Validation",
       "domain": "cosmology_gravity",

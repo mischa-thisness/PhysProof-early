@@ -2,27 +2,27 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-05-04T02:01:08.294032+00:00",
+  "generated": "2026-05-04T03:12:29.779796+00:00",
   "stats": {
-    "total_experiments": 190,
+    "total_experiments": 192,
     "total_files": 55,
     "domains": {
       "condensed_matter": 22,
-      "cosmology_gravity": 23,
+      "cosmology_gravity": 25,
       "information_theory": 31,
       "other": 2,
       "particle_physics": 66,
       "quantum_gravity": 24,
       "quantum_info": 22
     },
-    "pass_count": 188,
+    "pass_count": 190,
     "fail_count": 2,
-    "pass_rate": 0.9895,
+    "pass_rate": 0.9896,
     "sorry_free_files": 55,
-    "sorry_free_experiments": 190,
+    "sorry_free_experiments": 192,
     "sorry_free_rate": 1.0,
-    "with_doi": 183,
-    "doi_rate": 0.9632,
+    "with_doi": 185,
+    "doi_rate": 0.9635,
     "unique_labs": 109,
     "top_labs": [
       {
@@ -38,12 +38,12 @@
         "count": 9
       },
       {
-        "lab": "EHT",
-        "count": 5
+        "lab": "LIGO",
+        "count": 6
       },
       {
-        "lab": "LIGO",
-        "count": 4
+        "lab": "EHT",
+        "count": 5
       }
     ],
     "top_files": [
@@ -57,7 +57,7 @@
       },
       {
         "file": "GravitationalWaveTest.lean",
-        "count": 6
+        "count": 8
       },
       {
         "file": "AsymptoticFreedomTest.lean",
@@ -68,7 +68,7 @@
         "count": 5
       }
     ],
-    "avg_per_file": 3.45,
+    "avg_per_file": 3.49,
     "year_min": 1929,
     "year_max": 2026,
     "year_span": 97,
@@ -82,12 +82,12 @@
       "1990": 10,
       "2000": 31,
       "2010": 51,
-      "2020": 70
+      "2020": 72
     },
     "phases": {
       "1": 8,
       "10": 114,
-      "3": 22,
+      "3": 24,
       "4": 46
     }
   },
@@ -986,6 +986,46 @@
       "doi": "10.1103/PhysRevX.13.041039",
       "year": 2023,
       "lab": "LIGO/Virgo",
+      "source_file": "GravitationalWaveTest.lean",
+      "domain": "cosmology_gravity",
+      "sorry_free": true,
+      "dashboard_id": "gravitational_wave_test",
+      "phase": 3
+    },
+    {
+      "name": "gw250114_initial_total_area",
+      "display_name": "GW250114 pre-merger total horizon area (LIGO 2025)",
+      "lean_def": "gw250114_initial_total_area",
+      "value": 240000.0,
+      "uncertainty": 12000.0,
+      "unit": "km^2",
+      "theory_bound": "[100000, 500000]",
+      "theory_bound_name": "Stellar-mass BBH inspiral horizon-area range",
+      "pass": true,
+      "reference": "LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054",
+      "doi": "10.1103/PhysRevLett.kw5g-d732",
+      "year": 2025,
+      "lab": "LIGO",
+      "source_file": "GravitationalWaveTest.lean",
+      "domain": "cosmology_gravity",
+      "sorry_free": true,
+      "dashboard_id": "gravitational_wave_test",
+      "phase": 3
+    },
+    {
+      "name": "gw250114_final_area",
+      "display_name": "GW250114 remnant horizon area (LIGO 2025)",
+      "lean_def": "gw250114_final_area",
+      "value": 400000.0,
+      "uncertainty": 20000.0,
+      "unit": "km^2",
+      "theory_bound": "[200000, 800000]",
+      "theory_bound_name": "Hawking 1971 area-theorem floor: A_final >= A_initial",
+      "pass": true,
+      "reference": "LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054",
+      "doi": "10.1103/PhysRevLett.kw5g-d732",
+      "year": 2025,
+      "lab": "LIGO",
       "source_file": "GravitationalWaveTest.lean",
       "domain": "cosmology_gravity",
       "sorry_free": true,

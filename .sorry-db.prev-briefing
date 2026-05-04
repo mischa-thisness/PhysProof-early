@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-03T19:52:35.792108",
+  "generated": "2026-05-03T20:52:16.979692",
   "stats": {
     "total": 3,
     "total_sorry_tokens": 3,
@@ -34611,21 +34611,26 @@
     },
     {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "body": "# Mathlib Debt Tracker\n\nDocuments outstanding Mathlib infrastructure gaps blocking PhysProof.\n\n## Current Gaps (v4.30.0-rc1)\n\n1. **SymmetricPower InnerProductSpace** -- blocks boson Fock sectors\n2. **ExteriorPower InnerProductSpace** -- blocks fermion Fock sectors\n\n## Connection to Yang-Mills\n\nThe FockSpace module needs InnerProductSpace instances on symmetric and exterior\npowers of a Hilbert space. These are standard mathematical facts that Mathlib\nhas not yet formalized. When they arrive, multiple FockSpace sorrys become\nimmediately provable.",
+      "body": "# In-House Build Queue (Registry)\n\n> **Session 397 charter banner.** The historical name of this file is\n> \"Mathlib Debt Tracker.\" That framing is superseded by the Yang-Mills\n> construction charter (`docs/YANG-MILLS-CONSTRUCTION.md`): every axiom\n> here is something **PhysProof will build in-house**, not something we\n> wait on Mathlib for. The `mathlib-debt` axiom prefix and `mathlibDebtItems`\n> registry name are preserved for `#print axioms` and tooling continuity,\n> but the semantics are \"next on our queue.\"\n\nEach entry below has a retirement plan that names: the PhysProof file\nwhere the discharge will live, an approximate LOC, and the charter\nlayer (1-15) it belongs to. Mathlib upstreaming remains a possible side\neffect, never a precondition.\n\n## Current build-queue items (charter-tagged)\n\n1. **SymmetricPower InnerProductSpace** -- blocks boson Fock sectors.\n   Charter Layer 8. In-house target: `PhysProof/Mathlib/HilbertTensorProduct.lean`\n   (already provides the Hilbert-completion-based path used in s328-329).\n2. **ExteriorPower InnerProductSpace** -- blocks fermion Fock sectors.\n   Charter Layer 8. Same in-house target as above.\n\n## Connection to Yang-Mills\n\nThese items are charter Layer 8 (Fock space and second quantization).\nThe free Yang-Mills theory's state space is built on top of Layer 8;\nevery interacting-theory result on top of that depends ultimately on\ncharter Layers 1, 4, 10, 11. We construct each in turn \u2014 see the\ncharter \u00a73 priority order.",
       "id": "mathlib_debt",
-      "label": "Mathlib Debt Tracker",
+      "label": "In-House Build Queue (a.k.a. Mathlib-Debt Registry)",
       "phase": 0,
       "difficulty": "easy",
       "blocks": [
         "fock"
       ],
       "blockedBy": [],
-      "desc": "Principled axiom declarations tracking Mathlib gaps (SymmetricPower, ExteriorPower IPS) blocking FockSpace infrastructure",
-      "relevance": "Documents 2 outstanding Mathlib gaps. When Mathlib fills these, multiple FockSpace sorrys become immediately provable.",
+      "desc": "Registry of in-house build-queue axioms (Yang-Mills charter). Name preserved for #print axioms continuity.",
+      "relevance": "In-house build queue. Each entry names a PhysProof file + LOC (charter \u00a71).",
       "diffRationale": "Pure tracking. No proofs needed. 0 sorrys.",
-      "ref": "Reed & Simon Vol. II, Ch. X.7",
+      "ref": "Reed & Simon Vol. II, Ch. X.7; docs/YANG-MILLS-CONSTRUCTION.md (charter, session 397)",
       "url": "https://en.wikipedia.org/wiki/Inner_product_space",
       "links": [
+        {
+          "title": "Yang-Mills Construction Charter",
+          "url": "docs/YANG-MILLS-CONSTRUCTION.md",
+          "type": "doc"
+        },
         {
           "title": "Inner product space (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Inner_product_space",

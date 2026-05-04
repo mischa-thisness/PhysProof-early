@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-03T20:00:53.100358",
+  "generated": "2026-05-03T21:12:14.251276",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14687,6 +14687,53 @@
       "session": 396,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Two-arc structure of the session.** First arc (charter posture",
+      "session": 397,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The charter's tone.** The doc reads as a *commitment* to",
+      "session": 397,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`scripts/build-queue.py`.** Parsing `docs/YANG-MILLS-CONSTRUCTION.md`",
+      "session": 397,
+      "heading": "What worked",
+      "sorry_refs": [
+        "scripts/build-queue.py",
+        "docs/YANG-MILLS-CONSTRUCTION.md"
+      ]
+    },
+    {
+      "description": "**Loop policy verification.** Isolated test of `check_regime`",
+      "session": 397,
+      "heading": "What worked",
+      "sorry_refs": [
+        "check_regime"
+      ]
+    },
+    {
+      "description": "**GW250114 area-theorem witness pattern.** Direct horizon-area form",
+      "session": 397,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Lean implementation of charter Layers 1-15.** That is a multi-year",
+      "session": 397,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Deploy at end of session.** Smoke test failed pre-existing on the",
+      "session": 397,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -16857,6 +16904,21 @@
       "type": "discovery",
       "context": "courant_fischer_intermediate_k_axiom",
       "description": "axiom-discharge pattern (s394 clebsch \u2192 s396 courant) is now general: when a reformulated statement-finding closes to a Mathlib gap, name the axiom, register in mathlibDebtItems with retirement plan + LOC estimate. Honest count tracks it as axiom-discharged, not vacuous. Boundary explicit, not silen"
+    },
+    {
+      "type": "strategy",
+      "context": "session_397",
+      "description": "session 397: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "research_artefact_landed",
+      "description": "Session 397 research survey: 10 candidate Validation/ files identified across 3 anchors + holographic shape. Highest-priority: GW250114 area-law test (SNR 80, 67% area increase). Doc: docs/RESEARCH-EXPERIMENTAL-BENCHMARKS.md"
+    },
+    {
+      "type": "discovery",
+      "context": "gw250114_area_theorem_witness",
+      "description": "Iter 2 landed: GW250114 Hawking area-theorem witness (Foundations/Holography/AreaTheoremGW250114.lean). 2 measurements + 9 theorems, zero sorrys/axioms. A_initial=240k km^2, A_final=400k km^2, ratio 5/3 \u2248 1.67. Companion to s276-278 GW150914 witness. Source: arXiv:2509.08054, SNR ~80."
     }
   ],
   "effectiveness": [
@@ -20909,10 +20971,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2063,
+    "journal_insights": 2070,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 3,
+    "activity_events": 6,
     "effectiveness_scored": 269
   },
   "by_module": {
