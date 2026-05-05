@@ -173,6 +173,26 @@ def mathlibDebtItems : List String :=
   [ -- Pre-existing Mathlib debt
     "SymmetricPower_normedAddCommGroup_innerProductSpace",
     "ExteriorPower_normedAddCommGroup_innerProductSpace",
+      -- Inner-product structure on symmetric / exterior powers of a
+      -- Hilbert space (the n-particle bosonic / fermionic state spaces).
+      -- s328-329 wrapped these as HilbertSymmetricPower /
+      -- HilbertExteriorPower via UniformSpace.Completion of the algebraic
+      -- power, which inherits NormedAddCommGroup + InnerProductSpace +
+      -- CompleteSpace by inferInstance.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Physics/Quantum/HilbertSymmetricPower.lean
+      --     + HilbertExteriorPower.lean (BOTH EXTEND, +~150 LOC each,
+      --     charter Layer 8): the wrapper types are already in place;
+      --     what remains is to move the inner-product-space instance
+      --     proof from "axiom" to "instance via inferInstance" — once
+      --     the Gram-determinant identity (proved s318-329 in
+      --     FockSpace.lean) is exposed at the wrapper-type level.
+      --     Effectively: replace the bare-existential axiom shape with
+      --     a structural proof that the completion of the algebraic
+      --     power's inner-product extension is positive-definite.
+      --   Layer 8 (Fock space) is documented as "done s328-329" in
+      --   the charter; this entry retires the residual instance-level
+      --   placeholder.
     -- Session 333: `symMap_descent_injective` retired from axiom to theorem
     -- via the `piTensorOfIter` left-inverse construction in
     -- `PhysProof/Mathlib/SymMapDescent.lean`. No longer a Mathlib debt.
@@ -571,54 +591,71 @@ def mathlibDebtItems : List String :=
       -- Representations* Thm 4.18; Wigner 3j-symbol explicit construction.
       -- Asserts inhabitation of the opaque `ClebschGordanEquivariantIso`
       -- type for every (j1, j2) — the SU(2)-equivariant
-      -- V_{j1} ⊗ V_{j2} ≃ ⊕_k V_k iso. Mathlib v4.30 has abstract
-      -- `Representation` API but no SU(2)-specific Clebsch-Gordan
-      -- coefficient construction. ~500–1000 LOC if implemented in
-      -- PhysProof; awaiting upstream Mathlib infrastructure (Wigner
-      -- D-matrices + CG coefficient unitaries + Schur orthogonality).
-      -- Discharges `clebschGordanDecomp_unconditional` (session 394
-      -- reformulation: opaque-type Nonempty was misclassified as a
-      -- statement-level finding by the verifier; the honest framing is
-      -- axiom-discharge against this named axiom). Consumed by
-      -- `PhysProof/Algebra/LieGroup/SU2Irreps.lean`.
+      -- V_{j1} ⊗ V_{j2} ≃ ⊕_k V_k iso.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Algebra/LieGroup/WignerDMatrices.lean
+      --     (NEW, ~600 LOC, charter Layer 6): SU(2) Wigner D-matrices
+      --     as the explicit unitary representations on V_{j}; the
+      --     Schur orthogonality identity. Builds on PhysProof's
+      --     SU2Irreps.lean (existing).
+      --   * PhysProof/Algebra/LieGroup/ClebschGordan.lean
+      --     (NEW, ~400 LOC, charter Layer 6): the Clebsch-Gordan
+      --     coefficient unitary construction via 3j-symbols, plus
+      --     the equivariance proof making it SU(2)-equivariant.
+      --     Discharges this axiom by inhabiting
+      --     ClebschGordanEquivariantIso constructively for every
+      --     (j1, j2). The 3j-symbols are computed via Racah's
+      --     formula or the Regge-symmetry tables.
+      --   Discharges `clebschGordanDecomp_unconditional`. Consumed by
+      --   `PhysProof/Algebra/LieGroup/SU2Irreps.lean`.
     "margolus_levitin_action_lower_bound_axiom",
       -- Session 391 addition. Margolus-Levitin 1998 (Physica D 120, 188-195;
       -- arXiv:quant-ph/9710043). For any unitary quantum evolution between a
       -- state and an orthogonal state, the time-energy product satisfies
       -- E·τ ≥ π·ℏ/2 where E is the mean energy above ground state and τ is
-      -- the orthogonalization time. Mathlib referent: Stone's theorem on
-      -- one-parameter unitary groups (Mathlib.Analysis.NormedSpace.Stone,
-      -- partial — has the bijection but not the spectral-theorem
-      -- implications) + Cauchy-Schwarz on the autocorrelation derivative
-      -- d/dt ⟨ψ(0)|ψ(t)⟩ + the trigonometric estimate
-      -- |⟨ψ(0)|ψ(t)⟩| ≥ cos(πEt/(2ℏ)) for every t ≤ πℏ/(2E). The
-      -- Mathlib gap is the spectral functional calculus for unbounded
-      -- self-adjoint Hamiltonians on infinite-dimensional Hilbert spaces;
-      -- once that lands, this axiom retires to a 50–80 line proof following
-      -- Margolus-Levitin §2. Consumed by
-      -- `Foundations.InformationThermodynamics.MargolusLevitin` (s391) to
-      -- discharge the structural ML inequality powering the Lloyd
-      -- ultimate-laptop ceiling.
+      -- the orthogonalization time.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean
+      --     (EXTEND, +~80 LOC, charter Layer 1 + Layer 4): the file
+      --     already carries the structural shape (s391 OrthogonalizingEvolution
+      --     carrier + axiom statement). The retirement is a 50-80 line
+      --     proof following Margolus-Levitin §2: (1) Stone's theorem
+      --     (use stones_theorem_bijection_nontrivial discharge from L1)
+      --     to identify the unitary's spectral measure; (2) Cauchy-
+      --     Schwarz on the autocorrelation derivative
+      --     d/dt ⟨ψ(0)|ψ(t)⟩; (3) the trigonometric estimate
+      --     |⟨ψ(0)|ψ(t)⟩| ≥ cos(πEt/(2ℏ)) for every t ≤ πℏ/(2E).
+      --   Depends on: stones_theorem_bijection_nontrivial_axiom (above)
+      --   for the spectral functional calculus on unbounded SA
+      --   Hamiltonians.
+      --   Consumed by `Foundations.InformationThermodynamics.MargolusLevitin`
+      --   to discharge the structural ML inequality powering the Lloyd
+      --   ultimate-laptop ceiling.
     "courant_fischer_intermediate_k_axiom",
       -- Session 396 addition. Hard direction of Courant-Fischer min-max
       -- for intermediate k: for a self-adjoint continuous operator T on a
       -- finite-dim complex Hilbert space H and any k < finrank ℂ H, the
       -- inf over (k+1)-dim subspaces V of the sup of the Rayleigh quotient
-      -- over nonzero x ∈ V is itself an eigenvalue of T. Mathlib v4.30
-      -- has the k=0 (smallest, via `hasEigenvalue_iInf_of_finiteDimensional`)
-      -- and k=finrank-1 (largest, via `hasEigenvalue_iSup_of_finiteDimensional`)
-      -- cases, both formulated over the unrestricted nonzero-vector
-      -- Rayleigh quotient. The intermediate-k subspace-restricted min-max
-      -- characterization is absent. Reference: Reed & Simon Vol IV
-      -- Thm XIII.1; Bhatia *Matrix Analysis* Thm III.1.2. Retires to a
-      -- ~200 LOC proof (induction on k via `eigenvectorBasis` and
-      -- orthogonal-complement restriction) once Mathlib gains the
-      -- intermediate-k inf-sup-as-eigenvalue infrastructure. Discharges
-      -- `truncation_eigenvalue_upper_bound_unconditional` (session 394
-      -- reformulation closure: pre-394 vacuous existential reformulated
-      -- to honest HasEigenvalue claim; s396 axiom-discharge mirrors
-      -- s394's clebschGordanDecomp pattern). Consumed by
-      -- `PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean`.
+      -- over nonzero x ∈ V is itself an eigenvalue of T. Reference:
+      -- Reed & Simon Vol IV Thm XIII.1; Bhatia *Matrix Analysis* Thm III.1.2.
+      -- Mathlib v4.30 has k=0 (smallest, via
+      -- `hasEigenvalue_iInf_of_finiteDimensional`) and k=finrank-1
+      -- (largest, via `hasEigenvalue_iSup_of_finiteDimensional`); the
+      -- intermediate-k subspace-restricted min-max characterization is
+      -- absent.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean (NEW,
+      --     ~200 LOC, charter Layer 1): induction on k via `eigenvectorBasis`
+      --     + orthogonal-complement restriction. Composes Mathlib's
+      --     k=0 / k=finrank-1 cases as base + induction step. Builds
+      --     in the same file scoped above for hermitian_eigenvalues₀_continuous;
+      --     these two L2 axioms share the SAME in-house build target —
+      --     a "build-queue dependency bonus" via collision-on-file.
+      --   Discharges `truncation_eigenvalue_upper_bound_unconditional`
+      --   (s394 reformulation closure: pre-394 vacuous existential
+      --   reformulated to honest HasEigenvalue claim; s396 axiom-
+      --   discharge mirrors s394's clebschGordanDecomp pattern).
+      --   Consumed by `Foundations/ComputableAnalysis/FiniteDimSpectral.lean`.
   ]
 
 /-- Number of outstanding Mathlib debt items. -/
