@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Iosevka, 'Fira Mono', monospace">
+  <defs>
+    <linearGradient id="bg406" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0d1320"/>
+      <stop offset="1" stop-color="#161e2f"/>
+    </linearGradient>
+    <radialGradient id="collisionGlow" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="#f0a040" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f0a040" stop-opacity="0.05"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg406)"/>
+
+  <!-- title -->
+  <text x="20" y="26" font-size="14" fill="#e8eaf2" font-weight="600">session 406 · iter-5 · 22/30 audited · second file collision found</text>
+  <text x="20" y="44" font-size="10" fill="#8a93a8">CourantFischerMinMax.lean (~200 LOC) discharges TWO axioms — building one retires both</text>
+  <line x1="20" y1="52" x2="880" y2="52" stroke="#2a324a" stroke-width="1"/>
+
+  <!-- Two collision visualizations: hub + 2 axioms -->
+  <!-- Collision A: TangentData (iter-4 finding, recap) -->
+  <g transform="translate(120, 90)">
+    <text x="80" y="-10" font-size="11" fill="#a060c0" text-anchor="middle" font-weight="600">collision A · iter-4 finding</text>
+    <circle cx="80" cy="50" r="50" fill="url(#hubGlow)" opacity="0.4"/>
+    <circle cx="80" cy="50" r="34" fill="#3a2050" stroke="#a060c0" stroke-width="1.2"/>
+    <text x="80" y="48" font-size="9" fill="#e8c0e8" text-anchor="middle">TangentData</text>
+    <text x="80" y="60" font-size="9" fill="#e8c0e8" text-anchor="middle">~600 LOC</text>
+    <!-- 8 axioms radiating -->
+    <g font-size="8.5" fill="#c890d8">
+      <text x="-30" y="20">horizontalLift_ode_existence</text>
+      <text x="-30" y="32">horizontalLift_ode_uniqueness</text>
+      <text x="-30" y="80">pathVelocity_coords</text>
+      <text x="-30" y="92">pathVelocity_const_coords</text>
+      <text x="115" y="20">LieAlgValued1FormIsSmooth</text>
+      <text x="115" y="32">LieAlgValued2FormIsSmooth</text>
+      <text x="115" y="80">LieGroupRepIsSmooth</text>
+      <text x="115" y="92" fill="#9070a0">(8 axioms cascade)</text>
+    </g>
+  </g>
+
+  <!-- Collision B: CourantFischer (iter-5 finding, NEW) -->
+  <g transform="translate(560, 90)">
+    <text x="80" y="-10" font-size="11" fill="#f0a040" text-anchor="middle" font-weight="600">collision B · iter-5 finding</text>
+    <circle cx="80" cy="50" r="50" fill="url(#collisionGlow)" opacity="0.6"/>
+    <circle cx="80" cy="50" r="34" fill="#3a2810" stroke="#f0a040" stroke-width="1.2"/>
+    <text x="80" y="44" font-size="9" fill="#f8d088" text-anchor="middle">CourantFischer</text>
+    <text x="80" y="56" font-size="9" fill="#f8d088" text-anchor="middle">MinMax.lean</text>
+    <text x="80" y="68" font-size="8" fill="#d8a060" text-anchor="middle">~200 LOC</text>
+    <!-- 2 axioms radiating -->
+    <g font-size="9" fill="#f8c890">
+      <text x="-90" y="20" text-anchor="start">hermitian_eigenvalues₀</text>
+      <text x="-90" y="32" text-anchor="start">_continuous (iter-2)</text>
+      <text x="170" y="20" text-anchor="start">courant_fischer</text>
+      <text x="170" y="32" text-anchor="start">_intermediate_k (iter-5)</text>
+      <text x="80" y="92" font-size="8.5" text-anchor="middle" fill="#d8a060">(2 axioms cascade)</text>
+    </g>
+  </g>
+
+  <!-- Bottom: cumulative meter -->
+  <g transform="translate(20, 200)">
+    <text x="0" y="0" font-size="11" fill="#7ec0e0" font-weight="600">cumulative L2 audit (iters 2-5)</text>
+  </g>
+  <g transform="translate(20, 230)">
+    <text x="0" y="14" font-size="20" fill="#e8eaf2" font-weight="700">22 / 30</text>
+    <text x="0" y="34" font-size="9" fill="#8a93a8">73% audited</text>
+  </g>
+  <g transform="translate(140, 230)">
+    <text x="0" y="14" font-size="20" fill="#e8eaf2" font-weight="700">~12,130 LOC</text>
+    <text x="0" y="34" font-size="9" fill="#8a93a8">in-house declared</text>
+  </g>
+  <g transform="translate(330, 230)">
+    <text x="0" y="14" font-size="20" fill="#e8eaf2" font-weight="700">9 / 15 layers</text>
+    <text x="0" y="34" font-size="9" fill="#8a93a8">L1·L2·L3·L6·L7·L8·L9·L11·L12·L15</text>
+  </g>
+
+  <!-- Right side: today's batch -->
+  <g transform="translate(610, 196)">
+    <text x="0" y="0" font-size="10" fill="#7ec0e0" font-weight="600">iter-5 batch:</text>
+    <text x="0" y="16" font-size="9" fill="#9ea7bd">SymPower + ExtPower (L8)</text>
+    <text x="0" y="28" font-size="9" fill="#9ea7bd">clebschGordan iso (L6)</text>
+    <text x="0" y="40" font-size="9" fill="#9ea7bd">margolus_levitin (L1+L4)</text>
+    <text x="0" y="52" font-size="9" fill="#9ea7bd">courant_fischer (L1)</text>
+  </g>
+
+  <!-- caption -->
+  <line x1="20" y1="282" x2="880" y2="282" stroke="#2a324a" stroke-width="0.8"/>
+  <text x="20" y="295" font-size="9" fill="#8a93a8">file-level collisions are the audit's structural payload — they surface where in-house build effort cascades across multiple axiom retirements</text>
+</svg>
