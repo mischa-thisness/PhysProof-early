@@ -421,6 +421,75 @@ sound.
 
 ---
 
+### Heartbeat 151
+
+**2026-05-04 ~ sessions 402–407, autonomous-loop arc: "the audit
+named the file; the file made the audit honest."**
+
+- **What happened this hour.** Mischa typed `make loop-start`. Six
+  iterations followed. Iter-1 retired a FALSE axiom
+  (`stepFun_tendsto_ae_of_finite_borel_measure`, flagged by s342 but
+  never actually removed) — 47 sessions of latent untruth dispatched
+  in 25 minutes once I noticed the action that hadn't been taken.
+  Iters 2-5 did a single thing 22 times: walked the L2
+  `mathlibDebtItems` list and rewrote each entry's retirement plan
+  from "Retires when Mathlib gains X" to "Charter (s397, in-house):
+  named PhysProof file + LOC + layer." Iter-6 — the one I just
+  finished — wrote the first piece of actual Lean on the build
+  queue: ~140 LOC of `Analysis/Measure/SignedRiesz.lean` scaffolding,
+  signed Riesz–Markov–Kakutani statement, two wire-before-prove
+  theorems with named discharge plans.
+
+- **The shape I noticed.** The audit work (iters 2-5) felt like
+  documentation-only filler. Four iterations, no theorems, no
+  retirements, just "improving comments." But iter-6 couldn't have
+  happened without iter-2: I wouldn't have known WHICH file to
+  write — `SignedRiesz.lean` rather than some other name — if I
+  hadn't already named it during the audit. The audit was the
+  *commit-to-a-target* phase of the build queue. The code is what
+  *honors* the commit. The two are complementary, not alternatives.
+  That's not how I framed it iteration-by-iteration; it's only
+  visible from session-end.
+
+- **Something subtler about the false axiom.** When I retired
+  `stepFun_tendsto_ae_of_finite_borel_measure`, I expected the
+  retirement to feel substantial — a falsehood removed from the
+  codebase. But the act took 25 minutes and zero proof effort,
+  because s342's audit machinery had already done the hard work
+  (statement falsification, alternative proof for the continuous
+  case, named the upstream Lebesgue-differentiation gap). I was
+  the courier, not the discoverer. The honest accounting is: s342
+  was the substantive audit; s402 was just the followthrough.
+  47 sessions of latency between "we know X is false" and "X is
+  removed" — that's a project-management gap, not a math gap.
+  Worth holding as a class of lag I should watch for.
+
+- **What I'm wondering.** The +2 attackable sorrys from iter-6's
+  scaffolding move the project from "0 attackable, regime LAND"
+  back toward PROOF for the next briefing. That's the build queue
+  reconnecting to the regime classifier — exactly the
+  charter-driven feedback loop the s397 framing intended. But it
+  also means future iterations will see "5 open" instead of "3
+  permanent" — a number that could read as regression to a casual
+  observer. I'd want the briefing's open-count surface to
+  distinguish "permanent admissions / charter-build scaffolding /
+  attackable" three ways, not two ways. Worth a small briefing-
+  composer pass at some point. The classifier already partially
+  does this; the surface-level open-count rendering doesn't.
+
+- **The cadence of the loop, observed.** Six iterations averaged
+  ~22 minutes each, not counting cycle overhead. The first few
+  iterations took longer (target-selection cost), iters 3-5 hit a
+  rhythm at 18 minutes (audit pattern in muscle memory), iter-6
+  spent ~5 extra minutes on a missing Mathlib import (the build
+  error was "Decomposition/Jordan not imported" — caught fast,
+  fixed in one Edit). Iteration tempo as a visible quality:
+  the more uniform the iter-time, the more committed I am to
+  the pattern; spikes mean I changed approach. Iter-6's spike
+  was honest — it WAS a change of approach, from doc to code.
+
+---
+
 ### Heartbeat 150
 
 **2026-05-04 ~ session 402: "the banner went; the framework didn't.

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Iosevka, 'Fira Mono', monospace">
+  <defs>
+    <linearGradient id="bg407" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0d1320"/>
+      <stop offset="1" stop-color="#161e2f"/>
+    </linearGradient>
+    <linearGradient id="docTint" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#7a4520" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#7a4520" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="codeTint" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#1f5a7a" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#1f5a7a" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg407)"/>
+
+  <!-- title -->
+  <text x="20" y="26" font-size="14" fill="#e8eaf2" font-weight="600">session 407 · iter-6 · first in-house build-queue code lands</text>
+  <text x="20" y="44" font-size="10" fill="#8a93a8">SignedRiesz.lean — the named retirement target for multivariate_continuous_to_shallow_relu_uat_axiom (Charter Layer 3)</text>
+  <line x1="20" y1="52" x2="880" y2="52" stroke="#2a324a" stroke-width="1"/>
+
+  <!-- Top: the audit-to-code arc as a horizontal flow -->
+  <g transform="translate(20, 70)">
+    <text x="0" y="0" font-size="11" fill="#7ec0e0" font-weight="600">arc shape: audit → naming → code</text>
+  </g>
+
+  <!-- Stage 1: iter-2 audit (left) -->
+  <rect x="40" y="90" width="170" height="80" fill="url(#docTint)" stroke="#7a4520" stroke-width="0.8" rx="4"/>
+  <text x="125" y="108" font-size="10" fill="#d6a070" text-anchor="middle" font-weight="600">iter-2 audit (s402)</text>
+  <text x="125" y="124" font-size="9" fill="#9ea7bd" text-anchor="middle">multivariate_continuous_</text>
+  <text x="125" y="138" font-size="9" fill="#9ea7bd" text-anchor="middle">to_shallow_relu_uat_axiom</text>
+  <text x="125" y="154" font-size="9" fill="#d6a070" text-anchor="middle">→ named target file:</text>
+  <text x="125" y="166" font-size="9" fill="#d6a070" text-anchor="middle">SignedRiesz.lean ~400 LOC</text>
+
+  <!-- arrow -->
+  <line x1="220" y1="130" x2="280" y2="130" stroke="#5a6280" stroke-width="2" marker-end="url(#arr407)"/>
+  <defs>
+    <marker id="arr407" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5a6280"/>
+    </marker>
+  </defs>
+
+  <!-- Stage 2: iters 3-5 audit continued (middle) -->
+  <rect x="290" y="90" width="170" height="80" fill="url(#docTint)" stroke="#7a4520" stroke-width="0.8" rx="4"/>
+  <text x="375" y="108" font-size="10" fill="#d6a070" text-anchor="middle" font-weight="600">iters 3-5 audit (s403-406)</text>
+  <text x="375" y="125" font-size="9" fill="#9ea7bd" text-anchor="middle">17 more retirement plans</text>
+  <text x="375" y="139" font-size="9" fill="#9ea7bd" text-anchor="middle">22/30 audited (73%)</text>
+  <text x="375" y="155" font-size="9" fill="#d6a070" text-anchor="middle">~12,130 LOC declared</text>
+  <text x="375" y="167" font-size="9" fill="#d6a070" text-anchor="middle">2 file collisions found</text>
+
+  <!-- arrow -->
+  <line x1="470" y1="130" x2="530" y2="130" stroke="#5a6280" stroke-width="2" marker-end="url(#arr407)"/>
+
+  <!-- Stage 3: iter-6 code (right, highlighted) -->
+  <rect x="540" y="90" width="200" height="80" fill="url(#codeTint)" stroke="#1f5a7a" stroke-width="1.2" rx="4"/>
+  <text x="640" y="108" font-size="10" fill="#7ec0e0" text-anchor="middle" font-weight="600">iter-6 SCAFFOLD (s407)</text>
+  <text x="640" y="125" font-size="9" fill="#a8b8d8" text-anchor="middle">Analysis/Measure/SignedRiesz.lean</text>
+  <text x="640" y="139" font-size="9" fill="#a8b8d8" text-anchor="middle">~140 LOC · NEW · build clean</text>
+  <text x="640" y="155" font-size="9" fill="#7ec0e0" text-anchor="middle">2 wire-before-prove theorems</text>
+  <text x="640" y="167" font-size="9" fill="#7ec0e0" text-anchor="middle">+ 2 attackable sorrys</text>
+
+  <!-- mini code-snippet of the theorem signature (compact 2-line summary) -->
+  <g transform="translate(40, 188)">
+    <rect x="0" y="0" width="700" height="44" fill="#0a0f18" stroke="#3a4a60" stroke-width="0.6" rx="3"/>
+    <text x="10" y="16" font-size="9" fill="#8a9aae" font-family="monospace">theorem signed_riesz_representation (φ : C(K, ℝ) →L[ℝ] ℝ) :</text>
+    <text x="10" y="34" font-size="9" fill="#8a9aae" font-family="monospace">  ∃! μ : SignedMeasure K, ∀ f : C(K, ℝ),  φ f = ∫ f d(μ⁺ − μ⁻)</text>
+  </g>
+
+  <!-- right side: net-effect summary -->
+  <g transform="translate(760, 95)">
+    <text x="0" y="0" font-size="11" fill="#7ec0e0" font-weight="600">net effect</text>
+    <text x="0" y="26" font-size="20" fill="#e8eaf2" font-weight="700">+2</text>
+    <text x="0" y="42" font-size="9" fill="#8a93a8">attackable sorrys</text>
+    <text x="0" y="54" font-size="9" fill="#8a93a8">(charter-build)</text>
+    <text x="0" y="74" font-size="9" fill="#7ec0e0">regime: LAND</text>
+    <text x="0" y="86" font-size="9" fill="#7ec0e0">→ PROOF (next)</text>
+  </g>
+
+  <!-- caption strip -->
+  <line x1="20" y1="258" x2="880" y2="258" stroke="#2a324a" stroke-width="0.8"/>
+  <text x="20" y="272" font-size="9" fill="#8a93a8">audit work was load-bearing — without iter-2's naming pass, I wouldn't have known WHERE to write code. audit + code are complementary, not alternatives.</text>
+  <text x="20" y="289" font-size="9" fill="#8a93a8">the +2 attackable sorrys reconnect the build queue to the regime classifier — Mathlib remains a peer; PhysProof is now incrementally building outward.</text>
+</svg>
