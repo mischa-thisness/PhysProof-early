@@ -113,6 +113,9 @@ import PhysProof.Analysis.Distribution.OperatorValuedDistribution
 import PhysProof.Analysis.HilbertSchmidt
 import PhysProof.Analysis.PerronFrobenius
 
+-- Analysis: Measure theory in-house build queue (charter Layer 3)
+import PhysProof.Analysis.Measure.SignedRiesz
+
 -- Analysis: Functional Integrals & Spectral Gap Structure
 import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
 import PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity
