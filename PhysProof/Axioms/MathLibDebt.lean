@@ -405,6 +405,22 @@ def mathlibDebtItems : List String :=
       -- Berry-Keating 1999 / Hilbert-Polya conjecture. Existence of a
       -- self-adjoint operator whose eigenvalues are the imaginary parts
       -- of the nontrivial zeta zeros. Closes berryKeatingConjecture_unconditional.
+      -- Charter (s397, in-house) retirement plan (Riemann pillar headline):
+      --   This axiom is the operator existence half of the Hilbert-Polya
+      --   spectral approach to the Riemann Hypothesis. Retiring it would
+      --   not prove RH but would give a Lean witness for the Hilbert-
+      --   Polya program in concrete form.
+      --   * PhysProof/Targets/RiemannHypothesis.lean (EXTEND, +~400 LOC,
+      --     charter Layer 1 + Layer 15): builds the candidate Berry-
+      --     Keating xp operator on a regularised L²(ℝ⁺) domain and
+      --     proves self-adjointness via Stone (using the in-house
+      --     stones_theorem_bijection_nontrivial discharge from L1).
+      --     The eigenvalue↔zero correspondence remains conjectural;
+      --     the axiom asserts only operator EXISTENCE, not the
+      --     spectral identification. The conjectural identification
+      --     stays as a separate frontier-research item.
+      --   Depends on: stones_theorem_bijection_nontrivial_axiom (above)
+      --   for self-adjointness construction.
     -- stepFun_tendsto_ae_of_finite_borel_measure retired session 402:
     --   FALSE statement (s342 audit): for f = indicator of dyadic rationals,
     --   f(⌊t·2ⁿ⌋/2ⁿ) = 1 always but f(t) = 0 for Lebesgue-a.e. t. The averaged
@@ -439,26 +455,43 @@ def mathlibDebtItems : List String :=
       --     for other weighted-L^∞ contexts.
     -- Session 342 additions: L5 audit phase 2 promotions
     "horizontalLift_ode_existence",
-      -- Picard-Lindelof for horizontal lift on a principal bundle.
-      -- Mathlib referent: Mathlib.Analysis.ODE.PicardLindelof (partial —
-      -- has the Lipschitz-condition-implies-existence theorem but not
-      -- the smooth-manifold-with-corners specialization required to
-      -- pull pathVelocity_coords σ into ker(ω) of the connection 1-form).
-      -- Architectural upgrade: wire PhysProof's TangentSpace into
-      -- Mathlib's SmoothManifoldWithCorners. Session 252 effort-protocol
-      -- analysis; demoted from L3 to L5; s342 promoted to L2 via this
-      -- list with named Mathlib + architectural referent.
     "horizontalLift_ode_uniqueness",
-      -- Companion uniqueness theorem to horizontalLift_ode_existence.
-      -- Same Mathlib referent + architectural upgrade path.
+      -- Picard-Lindelöf for horizontal lift on a principal bundle.
+      -- Companion existence + uniqueness pair (s346 iter-19 Tier-3
+      -- structural typing kept the bare conclusions but exposed
+      -- HorizontalLiftOdeExistenceProperty / UniquenessProperty
+      -- with Path-β projections).
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean
+      --     (NEW, ~500 LOC, charter Layer 7): the smooth-manifold-
+      --     with-corners specialization of Picard-Lindelöf needed
+      --     to pull pathVelocity_coords σ into ker(ω) of the
+      --     connection 1-form. Composes Mathlib's
+      --     Mathlib.Analysis.ODE.PicardLindelof (Lipschitz-existence)
+      --     with PhysProof's TangentSpace + ConnectionForm
+      --     infrastructure. The architectural upgrade — wiring
+      --     PhysProof's TangentSpace into Mathlib's
+      --     SmoothManifoldWithCorners — is the precondition; that
+      --     wiring is itself a ~600 LOC contribution to charter
+      --     Layer 7 entry-point file
+      --     PhysProof/Geometry/FiberBundle/PrincipalBundle.lean.
     "pathVelocity_coords",
-      -- Coordinate representation of pathVelocity for a curve in the
-      -- principal bundle. Mathlib referent:
-      -- Mathlib.Geometry.Manifold.MFDeriv (manifold derivative) +
-      -- Mathlib.Geometry.Manifold.Tangent. Architectural: requires
-      -- SmoothManifoldWithCorners structure on P.
     "pathVelocity_const_coords",
-      -- Constant-velocity coordinate representation. Same referent.
+      -- Coordinate representation of pathVelocity for curves in the
+      -- principal bundle (existence + constant-curve specialisation).
+      -- Companion to the horizontalLift_ode_* pair.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Geometry/FiberBundle/PathVelocityCoords.lean
+      --     (NEW, ~300 LOC, charter Layer 7): defines pathVelocity in
+      --     local coordinates via Mathlib's MFDeriv (manifold
+      --     derivative) and proves the coordinate-representation
+      --     identity. The architectural prerequisite (TangentSpace ↔
+      --     SmoothManifoldWithCorners) is shared with
+      --     horizontalLift_ode_*.
+      --   Note: pathVelocity_const_coords retired-by-witness in s398
+      --   for the trivial existential (∃V, V(constant)=0); the s402
+      --   entry preserves the historical name for #print axioms
+      --   continuity but the live axiom no longer exists in code.
     -- ClebschGordanDecompHolds.placeholder retired session 346 iter 17:
     --   the same opaque-as-Prop antipattern as TruncationEigenvalueUpperBoundHolds
     --   (iter 5) and KraftInequalityHolds (iter 16). Replaced with concrete
@@ -470,18 +503,34 @@ def mathlibDebtItems : List String :=
     --   discharge requires SU(2)-rep infrastructure (Wigner D-matrices, Hall
     --   *Lie Groups* Thm 4.18, ~500-1000 LOC).
     "LieAlgValued1FormIsSmooth.placeholder",
-      -- Smoothness of Lie-algebra-valued 1-form (connection 1-form on
-      -- principal bundle). Mathlib referent: Mathlib.Geometry.Manifold +
-      -- Mathlib.Algebra.Lie.Basic; bundle-valued forms infrastructure
-      -- not yet in Mathlib. Kobayashi-Nomizu Vol I §II.1.
     "LieAlgValued2FormIsSmooth.placeholder",
-      -- Smoothness of Lie-algebra-valued 2-form (curvature 2-form).
-      -- Same Mathlib referent + Kobayashi-Nomizu §II.5.
     "LieGroupRepIsSmooth.placeholder",
-      -- Smoothness of Lie group representations (matrix-valued).
-      -- Mathlib referent: Mathlib.RepresentationTheory.Basic has the
-      -- abstract structure; smoothness of standard Lie group reps
-      -- awaits dedicated Mathlib infrastructure.
+      -- Smoothness of Lie-algebra-valued 1-form (connection 1-form),
+      -- 2-form (curvature 2-form), and Lie group representations.
+      -- Audited s346 iter-20 (negative finding): the opaque + axiom
+      -- shape is the honest minimum given the current placeholder
+      -- TangentData / LieAlgebraOf framework — no honest Tier-3
+      -- structural typing exists at present.
+      -- Charter (s397, in-house) retirement plan (multi-session
+      -- structural refactor, NOT a single in-iteration target):
+      --   * PhysProof/Geometry/Manifold/SmoothBundleValuedForms.lean
+      --     (NEW, ~1,200 LOC, charter Layer 6 + Layer 7): bundle-
+      --     valued differential forms with smoothness predicates
+      --     anchored in Mathlib's SmoothManifoldWithCorners. Three
+      --     phases: (1) wire PhysProof's TangentData into
+      --     SmoothManifoldWithCorners (~600 LOC, prerequisite for
+      --     horizontalLift_ode_* as well); (2) define
+      --     SmoothBundleValuedForm with ContMDiff predicate
+      --     (~300 LOC); (3) replace each placeholder Prop by
+      --     SmoothBundleValuedForm n (~300 LOC across Connection.lean
+      --     + Curvature.lean + Representations.lean callers).
+      --   * Each existing caller of LieGroupRep / Connection / Curvature
+      --     gets a one-line refactor; the multi-session cost is
+      --     concentrated in phase 1 (TangentData wiring) which is
+      --     also load-bearing for horizontalLift retirement.
+      --   Kobayashi-Nomizu Vol I §II.1, §II.5 (the textbook
+      --   formulations). Hall *Lie Groups* §3 for Lie group rep
+      --   smoothness via matrix exponential.
     -- pathVelocity_coords_property retired session 398:
     --   the s346 iter-18 axiom statement was just `PathVelocityCoordsProperty P`
     --   (an existential of a coords assignment that vanishes on constant paths).
