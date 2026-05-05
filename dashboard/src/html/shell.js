@@ -4266,7 +4266,6 @@ function renderHeaderHtml(navHtml) {
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);return false" title="First 100 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);return false" title="First 200 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);return false" title="First 300 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Curious\u2011300\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);return false" title="First 400 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Deep\u2011400\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);return false" title="First 500 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Honest\u2011500\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);return false" title="First 600 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Patient\u2011600\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadLucid700();openModal(&apos;lucid700-modal&apos;,this);return false" title="First 700 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Lucid\u2011700\u2011Done</a></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <span class="itfrombit-trigger" id="itfrombit-trigger" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span><span style="color:var(--text-muted);margin:0 8px">|</span><a href="/awareness" target="_blank" rel="noopener" title="The Participatory Proof — a formal scaffolding for digital machine awareness (paper, April 2026)" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">The Participatory Proof</a><span style="color:var(--text-muted);margin:0 8px">|</span><a href="/in-verse" target="_blank" rel="noopener" title="The In-Verse Elephant, Compiled — local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal (paper, April 2026)" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">The In-Verse Elephant</a></div>'
-    + '<div id="honest-banner" role="region" aria-label="Honest-count breakdown"></div>'
     + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>'
     + '</div>'
     + '</div>'
@@ -4643,53 +4642,8 @@ function initVideoPopups() {
   }
 }
 
-// Persistent slim banner above the stats bar surfacing the honest-count breakdown
-// at all times (vs hidden behind the proof-kind modal click). Session 247
-// honesty framework — make the difference between the headline number and the
-// genuine count visible in every view.
-function renderHonestBanner() {
-  var el = document.getElementById('honest-banner');
-  if (!el) return;
-  var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) ? intelData.proof_kind : null;
-  if (!pk) {
-    // Trigger lazy-fetch and re-render once available
-    if (typeof loadIntelData === 'function') {
-      loadIntelData().then(function(data) {
-        if (data && data.proof_kind) renderHonestBanner();
-      });
-    }
-    el.innerHTML = '';
-    return;
-  }
-  var headline = pk.headline_done != null ? pk.headline_done : pk.total_done;
-  var counts = pk.counts || {};
-  var genuine = counts.genuine != null ? counts.genuine : (pk.genuine || 0);
-  var specified = counts.specified != null ? counts.specified : (pk.specified || 0);
-  var axiomDischarged = counts.axiom_discharged != null ? counts.axiom_discharged : (pk.axiom_discharged || 0);
-  var vacuous = counts.vacuous != null ? counts.vacuous : (pk.vacuous || 0);
-  var stuck = counts.stuck != null ? counts.stuck : (pk.stuck || 0);
-  if (headline == null) headline = genuine + specified + axiomDischarged + vacuous;
-  function pill(label, value, color, hint) {
-    return '<span title="' + esc(hint || '') + '" style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--text2)"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:' + color + '"></span><strong style="color:' + color + ';font-weight:600">' + value + '</strong> ' + esc(label) + '</span>';
-  }
-  var pills = [
-    pill('headline', headline, 'var(--text)', 'Total declarations the kernel calls done'),
-    pill('genuine', genuine, 'var(--green)', 'Proofs that do real mathematical work'),
-    pill('conditional', specified, 'var(--cyan)', 'Conditional-form: hypotheses include the conclusion'),
-    pill('axiom-discharged', axiomDischarged, 'var(--purple)', 'Body is some_axiom args'),
-    pill('vacuous', vacuous, 'var(--red)', 'Exfalso-on-false or True-conclusion'),
-    pill('stuck', stuck, 'var(--amber)', 'Open sorrys blocked on external work')
-  ];
-  el.innerHTML = '<div class="honest-banner-row" role="button" tabindex="0" onclick="showStatTip(&quot;proof-kind&quot;)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();showStatTip(&quot;proof-kind&quot;)}" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:4px 0 6px;font-size:10px;color:var(--text3);cursor:pointer;border-bottom:1px dashed var(--border);margin-bottom:4px" aria-label="Honest-count breakdown — click for detail" title="The honest-count framework distinguishes genuine proofs from conditional-form, axiom-discharged, and vacuous declarations. Click for full explanation.">'
-    + '<span style="text-transform:uppercase;letter-spacing:0.6px;color:var(--text2);font-weight:600">Honest count</span>'
-    + pills.join('')
-    + '<span style="color:var(--blue);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;margin-left:auto">why this matters →</span>'
-    + '</div>';
-}
-
 function renderStats() {
   if (!appData) return;
-  renderHonestBanner();
   var state = appData.state;
   var db = (state && state.sorry_db) || { stats: {}, sorrys: [] };
   var st = db.stats || {};
@@ -11917,7 +11871,7 @@ function renderAwarenessLiveView() {
     a3Body = '<div class="state-loading"><div class="state-headline">Loading proof-kind data\\u2026</div></div>';
     // Guard: only re-render once the proof_kind payload actually arrives. Without
     // the data check, a /api/intelligence response missing proof_kind would
-    // microtask-loop the renderer (mirrors the renderHonestBanner gate).
+    // microtask-loop the renderer.
     if (typeof loadIntelData === 'function') loadIntelData().then(function(data) {
       if (data && data.proof_kind) renderAwarenessLiveView();
     });
