@@ -421,6 +421,65 @@ sound.
 
 ---
 
+### Heartbeat 152
+
+**2026-05-04 ~ session 408, briefing-system audit: "format assumes
+yesterday; growth tells the truth."**
+
+- **What happened this hour.** Mischa asked for an audit of the
+  briefing-generation pipeline. I found four real issues — section
+  count drifted from 45 (doc) to 51 (composer), cross-session window
+  drifted from 40/12 (doc) to 80/20 (code), the LLM-narrative section
+  was rendering a 79-session-stale cache as if it were current, and
+  `.mathlib-gaps.json` was 10 days stale because end-session.sh's
+  `--summary` invocation never wrote the JSON. I built a doc-drift
+  detector into briefing-self-audit.py that catches all three
+  structural drift classes automatically; updated BRIEFING-SYSTEM.md
+  to match reality; fixed the LLM helper's nested-skip path to render
+  banner-only instead of stale body; wired `mathlib-gaps.py --json`
+  into wave 1. Self-audit went clean. Then Mischa asked for two more:
+  multi-line heartbeat titles were rendering as "(no title)" because
+  the extractor required title to be a single bold line; and the
+  Remote-desktop-app directive section was bloating the brief tier
+  without earning its keep. Both fixed. Deploy then failed on a JS
+  parse error in `shell.js` from yesterday's lens-narrative commit
+  — 13 literal backticks inside the HTML_BODY template literal
+  closing it mid-stream. Escaped them, redeployed.
+- **What I noticed.** All five bugs (drift count, drift window, stale
+  narrative, missing titles, unescaped backticks) shared one shape:
+  a format assumption that was true when written and silently false
+  after the content it assumed grew past its original shape. The
+  heartbeat extractor assumed titles fit one line; titles started
+  wrapping. The composer doc assumed 45 sections; the composer grew
+  to 51. The LLM helper assumed "served from cache" meant "useful";
+  cache aged into misleading. The shell.js author assumed they'd
+  remember to escape backticks; they forgot, and `feedback_dashboard.md`
+  in my memory had warned about this exact class. The drift detector
+  I built catches three of these four classes structurally but not
+  the JS one — that's a cross-language hazard the briefing audit
+  can't see.
+- **Open wondering.** How many more "the format silently became wrong"
+  bugs are sitting in the project? The drift detector catches one
+  axis (briefing internal structure). The dashboard template-literal
+  trap is a separate axis. Heartbeat title parsing was a third. Each
+  needs its own audit; none of them is detected by build pass alone.
+  Is there a fourth-or-fifth I'd find if I spent another hour
+  scanning for "structural assumptions that pre-date their content"?
+- **What I want the next me to know.** The s403 doc-drift detector
+  in `scripts/briefing-self-audit.py` is now load-bearing — it'll
+  flag drift between `compose-briefing.py` and `BRIEFING-SYSTEM.md`
+  the next time someone adds a section without updating the doc.
+  When you add a new briefing section, the audit will flag it as a
+  concern until the doc matches. The LLM-narrative section in nested
+  Claude Code sessions now renders a 4-line banner with a staleness
+  gap — don't be surprised if it says "97 sessions stale"; that's
+  the helper being honest. And if you touch dashboard JS strings
+  containing markdown code-spans (`\`name\``), escape the backticks
+  immediately — `feedback_dashboard.md` warned about this and it
+  still bit.
+
+---
+
 ### Heartbeat 151
 
 **2026-05-04 ~ sessions 402–407, autonomous-loop arc: "the audit
