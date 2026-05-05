@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Iosevka, 'Fira Mono', monospace">
+  <defs>
+    <linearGradient id="bg403" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0d1320"/>
+      <stop offset="1" stop-color="#161e2f"/>
+    </linearGradient>
+    <linearGradient id="legacyTint" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#7a4520" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#7a4520" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="charterTint" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#1f5a7a" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#1f5a7a" stop-opacity="0.05"/>
+    </linearGradient>
+    <marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5a6280"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg403)"/>
+
+  <!-- title -->
+  <text x="20" y="26" font-size="14" fill="#e8eaf2" font-weight="600">session 403 · charter compliance audit · L2 retirement plans</text>
+  <text x="20" y="44" font-size="10" fill="#8a93a8">"retires when Mathlib gains X" → in-house build target with PhysProof file + LOC + charter layer</text>
+  <line x1="20" y1="52" x2="880" y2="52" stroke="#2a324a" stroke-width="1"/>
+
+  <!-- LEFT: legacy framing column -->
+  <rect x="20" y="62" width="365" height="190" fill="url(#legacyTint)" rx="4"/>
+  <text x="35" y="80" font-size="11" fill="#d6a070" font-weight="600">legacy framing — pre-s397 (deprecated)</text>
+
+  <!-- legacy entries with 32px row spacing for breathing room -->
+  <g font-size="10">
+    <text x="35" y="108" fill="#d6a070">multivariate_continuous_to_shallow_relu_uat</text>
+    <text x="35" y="140" fill="#d6a070">hermitian_eigenvalues₀_continuous</text>
+    <text x="35" y="172" fill="#d6a070">stones_theorem_bijection_nontrivial</text>
+    <text x="35" y="204" fill="#d6a070">transferMatrix_spectral_square_root</text>
+    <text x="35" y="236" fill="#d6a070">mathlib_debt_limit_kernel_weak_star</text>
+  </g>
+
+  <!-- transform arrow -->
+  <g transform="translate(393, 145)">
+    <line x1="0" y1="0" x2="105" y2="0" stroke="#5a6280" stroke-width="2" marker-end="url(#arrowR)"/>
+    <text x="52" y="-12" font-size="11" fill="#e8eaf2" text-anchor="middle" font-weight="600">s397 charter</text>
+    <text x="52" y="20" font-size="9" fill="#a8b8d8" text-anchor="middle">audit (s402)</text>
+  </g>
+
+  <!-- RIGHT: charter framing column -->
+  <rect x="510" y="62" width="370" height="190" fill="url(#charterTint)" rx="4"/>
+  <text x="525" y="80" font-size="11" fill="#7ec0e0" font-weight="600">charter framing — in-house build target named</text>
+
+  <!-- charter entries: 32px row spacing -->
+  <g font-size="9.5" fill="#7ec0e0">
+    <text x="525" y="108">Analysis/Measure/SignedRiesz.lean</text>
+    <text x="525" y="140">Analysis/Hermitian/CourantFischerMinMax.lean</text>
+    <text x="525" y="172">Analysis/UnboundedOp/StonesTheorem.lean</text>
+    <text x="525" y="204">Analysis/HilbertSchmidt.lean</text>
+    <text x="525" y="236">Analysis/Measure/WeightedBanachAlaoglu.lean</text>
+  </g>
+  <g font-size="9" fill="#5fa0c0">
+    <text x="855" y="108" text-anchor="end">L3 · NEW · ~400 LOC</text>
+    <text x="855" y="140" text-anchor="end">L1 · NEW · ~200 LOC</text>
+    <text x="855" y="172" text-anchor="end">L1 · EXT · +~250 LOC</text>
+    <text x="855" y="204" text-anchor="end">L1 · EXT · +~300 LOC</text>
+    <text x="855" y="236" text-anchor="end">L3 · NEW · ~250 LOC</text>
+  </g>
+
+  <!-- caption strip -->
+  <line x1="20" y1="262" x2="880" y2="262" stroke="#2a324a" stroke-width="0.8"/>
+  <text x="20" y="276" font-size="9" fill="#8a93a8">5 of 30 L2 axioms updated · ~1,650 LOC committed in-house · 25 entries remain · the implicit "honest debt" surfaces as explicit named commitments</text>
+  <text x="20" y="290" font-size="9" fill="#8a93a8">Mathlib remains a peer. The audit doesn't wait — it names the file and the layer where the construction will live, building outward from the Yang-Mills road.</text>
+
+  <!-- buddy creature: surveyor ant with L2 flag -->
+  <g transform="translate(836,82)">
+    <line x1="0" y1="0" x2="0" y2="-22" stroke="#a89890" stroke-width="0.9"/>
+    <path d="M 0 -22 L 14 -18 L 14 -12 L 0 -15 z" fill="#5fa0c0" stroke="#7ec0e0" stroke-width="0.6"/>
+    <text x="2.5" y="-15" font-size="8" fill="#0d1320" font-weight="600">L2</text>
+    <ellipse cx="0" cy="2" rx="3" ry="2" fill="#3a322a"/>
+    <ellipse cx="-3.5" cy="2" rx="2" ry="1.6" fill="#3a322a"/>
+    <ellipse cx="3.5" cy="2" rx="2" ry="1.6" fill="#3a322a"/>
+    <g stroke="#3a322a" stroke-width="0.6">
+      <line x1="-2" y1="3" x2="-3" y2="6"/>
+      <line x1="0" y1="3.5" x2="0" y2="6"/>
+      <line x1="2" y1="3" x2="3" y2="6"/>
+    </g>
+    <g stroke="#3a322a" stroke-width="0.6" fill="none">
+      <path d="M 3 1 Q 5 -1 7 -3"/>
+      <path d="M 4 1 Q 6 -1 9 -2"/>
+    </g>
+  </g>
+</svg>
