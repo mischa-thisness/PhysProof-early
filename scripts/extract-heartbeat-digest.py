@@ -51,14 +51,39 @@ def load_heartbeats(path: Path) -> List[Dict]:
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
         body = text[start:end].strip()
 
-        # Title line immediately after header is usually **YYYY-MM-DD ~ ... — "..."**
+        # Title line(s) immediately after header — usually **YYYY-MM-DD ~ ... — "..."**
+        # Titles can span multiple lines when the quoted phrase wraps; collect
+        # contiguous lines from the first `**` opener until we see a closing `**`.
         title = ""
         lines = body.splitlines()
+        in_title = False
+        title_parts: List[str] = []
         for ln in lines:
             s = ln.strip()
-            if s.startswith("**") and s.endswith("**"):
-                title = s.strip("*").strip()
-                break
+            if not in_title:
+                if not s:
+                    continue  # skip leading blank lines
+                if s.startswith("**"):
+                    in_title = True
+                    if s.endswith("**") and len(s) > 4:
+                        title_parts.append(s)
+                        break
+                    title_parts.append(s)
+                else:
+                    break  # first non-blank isn't a title — heartbeat has no title
+            else:
+                title_parts.append(s)
+                if s.endswith("**"):
+                    break
+        if title_parts:
+            joined = " ".join(p.strip() for p in title_parts).strip()
+            # Strip exactly one leading and one trailing `**`, not all asterisks
+            # (titles can contain emphasized words).
+            if joined.startswith("**"):
+                joined = joined[2:]
+            if joined.endswith("**"):
+                joined = joined[:-2]
+            title = joined.strip()
 
         heartbeats.append({"num": num, "title": title, "body": body})
 

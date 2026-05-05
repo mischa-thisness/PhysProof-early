@@ -85,7 +85,7 @@ scripts/start-session.sh
 
 ## Section ordering (attention economics)
 
-The briefing renders 51 `##` sections in five layers (one section,
+The briefing renders 50 `##` sections in five layers (one section,
 *Statement-level findings*, is conditional and only appears when
 `.statement-findings.json` reports a non-empty list). Numbering matches
 the order produced by `compose()` in `scripts/compose-briefing.py`. When
@@ -98,72 +98,71 @@ title-set diff against this block.
 Read this before anything else.
 
 1. **MANDATORY DOCS — read before any action** *(s310)* — pointers to the always-load reference docs: AUTONOMY, DIRECTIVES, ARCHITECTURE, SESSION-PROTOCOL, BRIEFING-SYSTEM, EFFORT-PROTOCOL, etc.
-2. **Remote desktop-app visibility directive** — populate Tasks/Plan/diff panels in the macOS desktop app (s322 directive).
-3. **Briefing meta** — generation timestamp, warm/cold, cache state
-4. **Budget capsule** — one line: 5h/7d usage, last proof age, velocity, contagion
-5. **Regime & scope (this session)** *(s308)* — PROOF / HOUSEKEEPING / LAND classification from `regime-detect.py`; gates iteration scoping
-6. **Governance state (collaboration at a glance)** *(s311)* — proposal queue, temporal awareness, governance aggregator
-7. **Δ since last briefing** — diff vs `.session-briefing.prev.md`: session gap, Δopen, Δdone, changed sections
-8. **Heartbeat digest** — last 20 heartbeats' "To the next me" + "Open wondering" + "Orientation" (verbatim).
-9. **LLM-synthesized narrative** *(s274; nested-skip behaviour s403)* — `claude -p` synthesis across the last 10 journals + 20 heartbeats + 40-session digest. Bounded 5-min wall / $0.50 spend / content-hash cached. **When `CLAUDECODE=1`, the section renders only a deferred-refresh banner — no stale narrative body. See *Nested Claude Code session* below.**
-10. **Strategic carry-forward** — deduped "What should happen next" from last 20 journals (top 24), ranked by recurrence
-11. **Today's plausible plays** — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
-12. **Per-target strategy cards** — for each active sorry: win/loss rates, named blocker, module stats, verdict
-13. **Top proof targets (ranked by impact)** — from `next-target.py`
-14. **Effort audit — under-invested targets** — RED/YELLOW/GREEN verdicts per target (from `effort-check.py --briefing`); permanent-by-design and fatigued-blocker classes routed elsewhere by `_sorry_classify.py`
+2. **Briefing meta** — generation timestamp, warm/cold, cache state
+3. **Budget capsule** — one line: 5h/7d usage, last proof age, velocity, contagion
+4. **Regime & scope (this session)** *(s308)* — PROOF / HOUSEKEEPING / LAND classification from `regime-detect.py`; gates iteration scoping
+5. **Governance state (collaboration at a glance)** *(s311)* — proposal queue, temporal awareness, governance aggregator
+6. **Δ since last briefing** — diff vs `.session-briefing.prev.md`: session gap, Δopen, Δdone, changed sections
+7. **Heartbeat digest** — last 20 heartbeats' "To the next me" + "Open wondering" + "Orientation" (verbatim).
+8. **LLM-synthesized narrative** *(s274; nested-skip behaviour s403)* — `claude -p` synthesis across the last 10 journals + 20 heartbeats + 40-session digest. Bounded 5-min wall / $0.50 spend / content-hash cached. **When `CLAUDECODE=1`, the section renders only a deferred-refresh banner — no stale narrative body. See *Nested Claude Code session* below.**
+9. **Strategic carry-forward** — deduped "What should happen next" from last 20 journals (top 24), ranked by recurrence
+10. **Today's plausible plays** — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
+11. **Per-target strategy cards** — for each active sorry: win/loss rates, named blocker, module stats, verdict
+12. **Top proof targets (ranked by impact)** — from `next-target.py`
+13. **Effort audit — under-invested targets** — RED/YELLOW/GREEN verdicts per target (from `effort-check.py --briefing`); permanent-by-design and fatigued-blocker classes routed elsewhere by `_sorry_classify.py`
 
 ### Layer 2 — AWARENESS (numeric state)
 
-15. **Build status** — clean / N errors + full build-error excerpt
-16. **Sorry progress** — table: open, done, ready, blocked, stuck, tokens, weak axioms
-17. **Honest proof-kind breakdown** — genuine / specified / axiom-discharged / vacuous / silent (s247+)
-18. **Integrity check (23 dimensions)** — PASS/WARNING/CRITICAL summary from `integrity-summary.py`
-19. **In-house build-queue inventory** *(renamed from Mathlib blocker inventory in s397 charter)* — shared named referents across open sorrys, mapped to PhysProof construction layers per `docs/YANG-MILLS-CONSTRUCTION.md`
-20. **Permanent admissions (preserve as written)** *(s308)* — paper-§8 admissions and `permanent-by-design`-tagged sorrys, surfaced clear of the effort audit
-21. **Statement-level findings (need reformulation, not proof effort)** *(conditional, s311)* — surfaces only if `.statement-findings.json` reports `LIKELY_FALSE` / `LIKELY_BUG` from `validate-statements.py`
-22. **Directive-drift audit (last 10 sessions)** *(s311)* — output of `directive-audit.py --brief`
+14. **Build status** — clean / N errors + full build-error excerpt
+15. **Sorry progress** — table: open, done, ready, blocked, stuck, tokens, weak axioms
+16. **Honest proof-kind breakdown** — genuine / specified / axiom-discharged / vacuous / silent (s247+)
+17. **Integrity check (23 dimensions)** — PASS/WARNING/CRITICAL summary from `integrity-summary.py`
+18. **In-house build-queue inventory** *(renamed from Mathlib blocker inventory in s397 charter)* — shared named referents across open sorrys, mapped to PhysProof construction layers per `docs/YANG-MILLS-CONSTRUCTION.md`
+19. **Permanent admissions (preserve as written)** *(s308)* — paper-§8 admissions and `permanent-by-design`-tagged sorrys, surfaced clear of the effort audit
+20. **Statement-level findings (need reformulation, not proof effort)** *(conditional, s311)* — surfaces only if `.statement-findings.json` reports `LIKELY_FALSE` / `LIKELY_BUG` from `validate-statements.py`
+21. **Directive-drift audit (last 10 sessions)** *(s311)* — output of `directive-audit.py --brief`
 
 ### Layer 3 — INVESTIGATIVE (deep-dive)
 
-23. **Contagion-aware priority ranking** — from `.priority-ranking.json`
-24. **Statement triage** — `LIKELY_FALSE / POISONED / SUSPICIOUS / LIKELY_TRUE`
-25. **Dead-ends index (sorrys with 2+ failed attempts)** *(s311)* — from `attempt-log.py --deadends`
-26. **Near-complete proof sketches (>70% done)** — from `extract-sketches.py` / `.sketch-db.json`
-27. **Axiom dependency per target** — per-target axioms + validating experiments + trust levels
-28. **Axiom stratification (trust levels)** — trust-level distribution
-29. **Conditional-form tautologies (done-count inflation check)** — `detect-conditional-form.py` output
-30. **Calibration delta (sorry-db changes since last briefing)** *(s310)* — diff of difficulty/status across `.sorry-db` and `.sorry-db.prev-briefing`
-31. **Axiom-experiment dependency matrix** — coverage headline
-32. **Experiment benchmark (empirical grounding)** — count + per-domain breakdown of `Validation/*.lean` benchmarks
-33. **Cross-session digest (last 80 sessions, top 20 per category)** — patterns, discoveries, pivots, stucks, difficulty-revisions, struggles, explanations
-34. **Difficulty calibration errors (last 160 events)** — over-rated / under-rated split from activity.log
-35. **Cheat detectors** — unused-hypothesis, axiom-discharge, exfalso-vacuous scans
-36. **Target knowledge (accumulated, per target)** — from per-target knowledge bundles
-37. **Batch targets (easy/trivial grouped by file)** — for parallel-prove orchestration
-38. **Codebase audit (dynamic, by difficulty + file)** — output of `codebase-audit.py`
+22. **Contagion-aware priority ranking** — from `.priority-ranking.json`
+23. **Statement triage** — `LIKELY_FALSE / POISONED / SUSPICIOUS / LIKELY_TRUE`
+24. **Dead-ends index (sorrys with 2+ failed attempts)** *(s311)* — from `attempt-log.py --deadends`
+25. **Near-complete proof sketches (>70% done)** — from `extract-sketches.py` / `.sketch-db.json`
+26. **Axiom dependency per target** — per-target axioms + validating experiments + trust levels
+27. **Axiom stratification (trust levels)** — trust-level distribution
+28. **Conditional-form tautologies (done-count inflation check)** — `detect-conditional-form.py` output
+29. **Calibration delta (sorry-db changes since last briefing)** *(s310)* — diff of difficulty/status across `.sorry-db` and `.sorry-db.prev-briefing`
+30. **Axiom-experiment dependency matrix** — coverage headline
+31. **Experiment benchmark (empirical grounding)** — count + per-domain breakdown of `Validation/*.lean` benchmarks
+32. **Cross-session digest (last 80 sessions, top 20 per category)** — patterns, discoveries, pivots, stucks, difficulty-revisions, struggles, explanations
+33. **Difficulty calibration errors (last 160 events)** — over-rated / under-rated split from activity.log
+34. **Cheat detectors** — unused-hypothesis, axiom-discharge, exfalso-vacuous scans
+35. **Target knowledge (accumulated, per target)** — from per-target knowledge bundles
+36. **Batch targets (easy/trivial grouped by file)** — for parallel-prove orchestration
+37. **Codebase audit (dynamic, by difficulty + file)** — output of `codebase-audit.py`
 
 ### Layer 4 — REFERENCE (on-demand context)
 
-39. **Open questions carried forward (unresolved koans)** — `Claude.Nature.md` koans + last 48 sessions' open-questions, top 16 carry-overs, ≤ 1600 chars per entry
-40. **Docs excerpts (pitfalls · pillars · effort ladder)** — top-3 from `GOTCHAS.md`, 5 pillars from `STRATEGY.md`, attempt ladder from `EFFORT-PROTOCOL.md`, `FRONTIER-RESEARCH.md` readiness
-41. **Papers index (per-domain summary)** *(s308 trim)* — compact ~1.2 KB per-domain summary; full per-paper listing on demand via `python3 scripts/papers-index.py`
-42. **Intelligence summary (compliance · retro · journal · analytics)** — emission compliance, retrospective, journal quality, analytics
-43. **Emission health (daemons · queue · last activity)** — daemon status, queue depth, last emission timestamp
-44. **Recent session context (last 16, compact)** — compact session table with proved count + goal
-45. **Session history synthesis (last 30, full bodies)** — full bodies of last 30 sessions for long-chain context (always regenerated in-process to avoid `TMPDIR_SESSION` race)
-46. **Changes since last session (git)** — git log + diff stat
-47. **Hypothesis annotations** — tagged `phys-docs` annotations
-48. **Lean file index (filtered: open-sorrys + recent)** — files with open sorrys + modified-this-week
+38. **Open questions carried forward (unresolved koans)** — `Claude.Nature.md` koans + last 48 sessions' open-questions, top 16 carry-overs, ≤ 1600 chars per entry
+39. **Docs excerpts (pitfalls · pillars · effort ladder)** — top-3 from `GOTCHAS.md`, 5 pillars from `STRATEGY.md`, attempt ladder from `EFFORT-PROTOCOL.md`, `FRONTIER-RESEARCH.md` readiness
+40. **Papers index (per-domain summary)** *(s308 trim)* — compact ~1.2 KB per-domain summary; full per-paper listing on demand via `python3 scripts/papers-index.py`
+41. **Intelligence summary (compliance · retro · journal · analytics)** — emission compliance, retrospective, journal quality, analytics
+42. **Emission health (daemons · queue · last activity)** — daemon status, queue depth, last emission timestamp
+43. **Recent session context (last 16, compact)** — compact session table with proved count + goal
+44. **Session history synthesis (last 30, full bodies)** — full bodies of last 30 sessions for long-chain context (always regenerated in-process to avoid `TMPDIR_SESSION` race)
+45. **Changes since last session (git)** — git log + diff stat
+46. **Hypothesis annotations** — tagged `phys-docs` annotations
+47. **Lean file index (filtered: open-sorrys + recent)** — files with open sorrys + modified-this-week
 
 ### Layer 5 — SELF-AUDIT
 
-49. **Known blind spots (what this briefing didn't tell you)** — stale / missing / invalid input sources flagged by `briefing-self-audit.py`, including the s403 doc-drift checks
-50. **Your instructions for session N** — task-relevant 10-step checklist
+48. **Known blind spots (what this briefing didn't tell you)** — stale / missing / invalid input sources flagged by `briefing-self-audit.py`, including the s403 doc-drift checks
+49. **Your instructions for session N** — task-relevant 10-step checklist
 
 Plus two tier-header sections that the composer wraps around the
 `REFERENCE` and `SELF-AUDIT` block lists when emitting them as
 lazy-loaded tiers (`## REFERENCE tier (lazy-loaded)` and
-`## SELF-AUDIT tier (lazy-loaded)`). These count toward the 51 `##`
+`## SELF-AUDIT tier (lazy-loaded)`). These count toward the 50 `##`
 sections rendered in the briefing but do not carry their own helper or
 section function.
 
@@ -340,7 +339,7 @@ SESSION_ID=test TMPDIR_SESSION=/tmp/test-tmp PROJECT_DIR=$(pwd) \
 | | v1 (heredoc) | v2 (s267, composer) | v2.2 (s274, 1M-context · LLM) | v2.3 (s308–s403, governance · drift detection) |
 |---|---|---|---|---|
 | Implementation | bash heredoc in start-session.sh | Python composer + 10 helpers | + `llm-narrative-synthesis.py` (spends Claude tokens) | + `regime-detect.py`, `_sorry_classify.py`, `governance-state.py`, `directive-audit.py`, `papers-index.py --summary`, doc-drift checks |
-| Sections | 23 | 44 | 45 | **51** (one conditional) |
+| Sections | 23 | 44 | 45 | **50** (one conditional) |
 | Ordering | Execution order | Attention economics | unchanged | unchanged (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) |
 | Heartbeat digest | None | Last 3 | Last 20 | unchanged |
 | Carry-forward window | None | Last 5 journals · top 8 | Last 20 journals · top 24 | unchanged |
