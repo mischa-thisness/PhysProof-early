@@ -15070,8 +15070,16 @@ function renderCurrentView() {
     if (moodStale) moodStale.remove();
   }
   if (currentView === 'graph') {
+    // Remove any stale "living-lighthouse" hero panel that may have been
+    // injected before the graph view's render-pass takes over (the panel
+    // was blocking the graph's main content area).
+    var staleLighthouse = document.getElementById('living-lighthouse');
+    if (staleLighthouse) staleLighthouse.remove();
+    if (window._lighthouseTimer) {
+      clearInterval(window._lighthouseTimer);
+      window._lighthouseTimer = null;
+    }
     renderGraphView();
-    if (typeof renderLighthouse === 'function') renderLighthouse();
     if (typeof renderClaudeMood === 'function') renderClaudeMood();
   } else if (currentView === 'live') {
     renderLiveView();
