@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Iosevka, 'Fira Mono', monospace">
+  <defs>
+    <linearGradient id="bg404" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0d1320"/>
+      <stop offset="1" stop-color="#161e2f"/>
+    </linearGradient>
+    <radialGradient id="layerStripe" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0" stop-color="#5fa0c0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5fa0c0" stop-opacity="0.10"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg404)"/>
+
+  <!-- title -->
+  <text x="20" y="26" font-size="14" fill="#e8eaf2" font-weight="600">session 404 · iter-3 · charter audit at 11/30 (37%)</text>
+  <text x="20" y="44" font-size="10" fill="#8a93a8">construction stack, sized — each L2 axiom names its in-house build target by layer</text>
+  <line x1="20" y1="52" x2="880" y2="52" stroke="#2a324a" stroke-width="1"/>
+
+  <!-- Layer stack visualization: 15 layers as horizontal bars; mark which now have committed axioms -->
+  <!-- Layout: y=70 to y=240, 15 bars at 11px each + 1px gap -->
+  <g font-size="9">
+    <!-- Layer 15 (top) -->
+    <rect x="180" y="70" width="540" height="11" fill="#1f5a7a" opacity="0.8"/>
+    <text x="170" y="79" fill="#7ec0e0" text-anchor="end">L15</text>
+    <text x="190" y="79" fill="#e8eaf2">continuum limit + mass gap (Clay headline) · Targets/YangMillsExistenceMassGap.lean +600</text>
+
+    <!-- Layer 14 -->
+    <rect x="180" y="82" width="540" height="11" fill="#3a4a5a" opacity="0.4"/>
+    <text x="170" y="91" fill="#9ea7bd" text-anchor="end">L14</text>
+    <text x="190" y="91" fill="#9ea7bd">block-spin / RG / Balaban UV stability (~30k LOC, no L2 axiom yet)</text>
+
+    <!-- Layer 13 -->
+    <rect x="180" y="94" width="540" height="11" fill="#3a4a5a" opacity="0.4"/>
+    <text x="170" y="103" fill="#9ea7bd" text-anchor="end">L13</text>
+    <text x="190" y="103" fill="#9ea7bd">cluster expansion / polymer gas (no L2 axiom yet)</text>
+
+    <!-- Layer 12 -->
+    <rect x="180" y="106" width="540" height="11" fill="#1f5a7a" opacity="0.8"/>
+    <text x="170" y="115" fill="#7ec0e0" text-anchor="end">L12</text>
+    <text x="190" y="115" fill="#e8eaf2">lattice gauge · ItFromBit/CubittPerezWolf.lean ~3-5k</text>
+
+    <!-- Layer 11 -->
+    <rect x="180" y="118" width="540" height="11" fill="#1f5a7a" opacity="0.8"/>
+    <text x="170" y="127" fill="#7ec0e0" text-anchor="end">L11</text>
+    <text x="190" y="127" fill="#e8eaf2">OS reconstruction · OS/Reconstruction.lean +900</text>
+
+    <!-- Layer 10 -->
+    <rect x="180" y="130" width="540" height="11" fill="#3a4a5a" opacity="0.4"/>
+    <text x="170" y="139" fill="#9ea7bd" text-anchor="end">L10</text>
+    <text x="190" y="139" fill="#9ea7bd">OS axioms (no L2 axiom yet)</text>
+
+    <!-- Layer 9 -->
+    <rect x="180" y="142" width="540" height="11" fill="#1f5a7a" opacity="0.8"/>
+    <text x="170" y="151" fill="#7ec0e0" text-anchor="end">L9</text>
+    <text x="190" y="151" fill="#e8eaf2">Wightman · Reconstruction.lean ~800 + HaagKastler/Borchers ~700</text>
+
+    <!-- Layer 8 -->
+    <rect x="180" y="154" width="540" height="11" fill="#3a4a5a" opacity="0.4"/>
+    <text x="170" y="163" fill="#9ea7bd" text-anchor="end">L8</text>
+    <text x="190" y="163" fill="#9ea7bd">Fock space (done s328-329; CPW is L8-L12 bridge)</text>
+
+    <!-- Layer 7 -->
+    <rect x="180" y="166" width="540" height="11" fill="#3a4a5a" opacity="0.4"/>
+    <text x="170" y="175" fill="#9ea7bd" text-anchor="end">L7</text>
+    <text x="190" y="175" fill="#9ea7bd">differential geometry / principal bundles</text>
+
+    <!-- Layer 6 -->
+    <rect x="180" y="178" width="540" height="11" fill="#3a4a5a" opacity="0.4"/>
+    <text x="170" y="187" fill="#9ea7bd" text-anchor="end">L6</text>
+    <text x="190" y="187" fill="#9ea7bd">Lie group / algebra (compact, simple)</text>
+
+    <!-- Layer 5 -->
+    <rect x="180" y="190" width="540" height="11" fill="#3a4a5a" opacity="0.4"/>
+    <text x="170" y="199" fill="#9ea7bd" text-anchor="end">L5</text>
+    <text x="190" y="199" fill="#9ea7bd">Sobolev / elliptic estimates</text>
+
+    <!-- Layer 4 -->
+    <rect x="180" y="202" width="540" height="11" fill="#3a4a5a" opacity="0.4"/>
+    <text x="170" y="211" fill="#9ea7bd" text-anchor="end">L4</text>
+    <text x="190" y="211" fill="#9ea7bd">Gaussian / cylindrical measures</text>
+
+    <!-- Layer 3 -->
+    <rect x="180" y="214" width="540" height="11" fill="#1f5a7a" opacity="0.8"/>
+    <text x="170" y="223" fill="#7ec0e0" text-anchor="end">L3</text>
+    <text x="190" y="223" fill="#e8eaf2">measure theory · SignedRiesz ~400 + WeightedBanachAlaoglu ~250</text>
+
+    <!-- Layer 2 -->
+    <rect x="180" y="226" width="540" height="11" fill="#1f5a7a" opacity="0.8"/>
+    <text x="170" y="235" fill="#7ec0e0" text-anchor="end">L2</text>
+    <text x="190" y="235" fill="#e8eaf2">distributions · HolomorphyOnTube ~600 + SpectralCondition +150</text>
+
+    <!-- Layer 1 -->
+    <rect x="180" y="238" width="540" height="11" fill="#1f5a7a" opacity="0.8"/>
+    <text x="170" y="247" fill="#7ec0e0" text-anchor="end">L1</text>
+    <text x="190" y="247" fill="#e8eaf2">functional analysis · CourantFischer + StonesTheorem + HilbertSchmidt</text>
+  </g>
+
+  <!-- left annotation: progress meter -->
+  <g transform="translate(20, 80)">
+    <text x="0" y="0" font-size="10" fill="#7ec0e0" font-weight="600">audit coverage</text>
+    <text x="0" y="22" font-size="20" fill="#e8eaf2" font-weight="700">11 / 30</text>
+    <text x="0" y="40" font-size="9" fill="#8a93a8">L2 axioms typed</text>
+    <text x="0" y="62" font-size="10" fill="#7ec0e0" font-weight="600">cumulative LOC</text>
+    <text x="0" y="84" font-size="14" fill="#e8eaf2" font-weight="700">~8,400</text>
+    <text x="0" y="100" font-size="9" fill="#8a93a8">9 new + 4 ext</text>
+    <text x="0" y="122" font-size="10" fill="#7ec0e0" font-weight="600">layers covered</text>
+    <text x="0" y="144" font-size="14" fill="#e8eaf2" font-weight="700">6 / 15</text>
+    <text x="0" y="160" font-size="9" fill="#8a93a8">L1·L2·L3·L9</text>
+    <text x="0" y="172" font-size="9" fill="#8a93a8">L11·L12·L15</text>
+  </g>
+
+  <!-- right annotation: today's headlines -->
+  <g transform="translate(740, 70)">
+    <text x="0" y="0" font-size="10" fill="#d6a070" font-weight="600">iter-3 headlines</text>
+    <text x="0" y="16" font-size="9" fill="#e8eaf2">• Cubitt-Perez-Wolf:</text>
+    <text x="10" y="28" font-size="9" fill="#9ea7bd">~3-5k LOC</text>
+    <text x="10" y="40" font-size="9" fill="#9ea7bd">6-12 mo horizon</text>
+    <text x="0" y="58" font-size="9" fill="#e8eaf2">• Yang-Mills (Clay):</text>
+    <text x="10" y="70" font-size="9" fill="#9ea7bd">+600 integration</text>
+    <text x="10" y="82" font-size="9" fill="#9ea7bd">on ~100k stack</text>
+    <text x="0" y="100" font-size="9" fill="#e8eaf2">• OS reconstruction:</text>
+    <text x="10" y="112" font-size="9" fill="#9ea7bd">+900 LOC</text>
+    <text x="10" y="124" font-size="9" fill="#9ea7bd">(headline L11)</text>
+    <text x="0" y="142" font-size="9" fill="#e8eaf2">• Borchers HK net</text>
+    <text x="0" y="154" font-size="9" fill="#e8eaf2">• Wightman GNS</text>
+  </g>
+
+  <!-- caption strip -->
+  <line x1="20" y1="263" x2="880" y2="263" stroke="#2a324a" stroke-width="0.8"/>
+  <text x="20" y="277" font-size="9" fill="#8a93a8">filled bars carry committed in-house build targets · grey bars are layers without an L2 axiom yet (or already done, e.g. Layer 8 Fock space s328-329)</text>
+  <text x="20" y="291" font-size="9" fill="#8a93a8">honest debt visible · the construction road is long, but the road is named — Mathlib remains a peer, not an upstream we wait on</text>
+</svg>
