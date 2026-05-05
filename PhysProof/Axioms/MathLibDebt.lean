@@ -258,10 +258,20 @@ def mathlibDebtItems : List String :=
     "wightman_forward_tube_analyticity_axiom",
       -- Streater-Wightman §3-3 / Bogolubov-Logunov-Oksak-Todorov §10.4.
       -- W3 spectral condition implies Wightman functions extend analytically
-      -- to the forward tube T_n. Mathlib referent: distribution-valued
-      -- holomorphic functions (Mathlib has TemperedDistribution as of April
-      -- 2025 but not multi-variable holomorphy with distributional boundary
-      -- values).
+      -- to the forward tube T_n.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Analysis/Distribution/HolomorphyOnTube.lean
+      --     (NEW, ~600 LOC, charter Layer 2): multi-variable holomorphy
+      --     with distributional boundary values. Builds on Mathlib's
+      --     TemperedDistribution + Mathlib.Analysis.Complex.Basic.
+      --     Provides the wedge-of-the-edge theorem and analytic
+      --     continuation of distributions across the forward tube
+      --     boundary T_n ⊂ ℂⁿ.
+      --   * PhysProof/Foundations/QFT/Wightman/SpectralCondition.lean
+      --     (EXTEND, +~150 LOC): the W3 spectral condition's
+      --     Fourier-side encoding (support in V_+) implies
+      --     analytic-tube extension via the Paley-Wiener theorem
+      --     for tempered distributions.
     -- Session 346 iter 7 (Stream D): bargmann_hall_wightman_extension_axiom
     -- RETIRED to a theorem. BargmannHallWightmanProperty upgraded from
     -- phantom inductive to a real def consuming WightmanForwardTubeProperty
@@ -281,21 +291,51 @@ def mathlibDebtItems : List String :=
     "wightman_reconstruction_antiunitary_axiom",
       -- Streater-Wightman §3-4 (Wightman reconstruction theorem). The
       -- Wightman-function CPT identity lifts via GNS-style reconstruction
-      -- to an antiunitary operator Θ on the Hilbert space. Mathlib referent:
-      -- GNS reconstruction for non-C*-algebraic positive functionals on the
-      -- tensor algebra of Schwartz space (Mathlib has C* GNS but not the
-      -- Wightman version).
+      -- to an antiunitary operator Θ on the Hilbert space.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Foundations/QFT/Wightman/Reconstruction.lean
+      --     (NEW, ~800 LOC, charter Layer 9): Wightman reconstruction
+      --     for the tensor algebra of Schwartz space. Builds the GNS
+      --     state space from a positive Wightman functional, then
+      --     extracts the antiunitary CPT operator via reflection
+      --     positivity + the Bargmann-Hall-Wightman extension. Uses
+      --     PhysProof's existing TemperedDistribution infrastructure
+      --     (Layer 2). The "non-C*-algebraic" obstacle is the tensor
+      --     algebra's lack of a normed structure; the workaround is
+      --     to define positivity via the Wightman cone explicitly.
     "borchers_wightman_hk_net",
     "borchers_wightman_hk_gap_transfer",
       -- Borchers 1962. Construction of a Haag-Kastler local algebra net from
       -- a Wightman theory + transfer of mass gap. Data+properties split;
       -- closes wightman_to_haagKastler_unconditional.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Foundations/QFT/HaagKastler/BorchersConstruction.lean
+      --     (NEW, ~700 LOC, charter Layer 9-bridge to Layer 11): builds
+      --     the local algebra net A(O) from a Wightman QFT by taking
+      --     polynomial combinations of smeared field operators with
+      --     test functions supported in O. Three pieces: (1) the
+      --     algebra-net constructor (data side), (2) Haag duality
+      --     and locality (properties side), (3) mass-gap transfer
+      --     via vacuum vector + spectral condition.
     "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
       -- Osterwalder-Schrader 1973/1975 / Glimm-Jaffe Ch. 6-7. Full OS
       -- reconstruction + mass gap transfer + nontriviality. Closes
       -- OS_massGap_implies_Wightman_massGap_unconditional,
       -- os_reconstruction_with_mass_gap_unconditional, and
       -- lattice_to_wightman_unconditional via specialisation.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Foundations/QFT/OS/Reconstruction.lean
+      --     (EXTEND existing, +~900 LOC, charter Layer 11 — the entire
+      --     OS reconstruction theorem layer): the existing file carries
+      --     the OS axiom signatures; what's missing is the full
+      --     reconstruction proof — (1) Wick rotation from Schwinger
+      --     functions to Wightman functions, (2) reflection-positivity
+      --     → physical Hilbert space construction, (3) spectral
+      --     condition transfer, (4) mass-gap transfer using
+      --     transferMatrix spectral square root, (5) nontriviality
+      --     via clustering. Depends on Layer 9 (Wightman) + Layer 1
+      --     (spectral theory) + transferMatrix_spectral_square_root
+      --     (above). This is the headline Layer 11 build piece.
     "transferMatrix_spectral_square_root_exists",
       -- Mercer's theorem + spectral theorem for compact self-adjoint
       -- integral operators on L²(G^N, Haar). Reed-Simon VI.14+VI.22.
@@ -321,11 +361,46 @@ def mathlibDebtItems : List String :=
       -- Data+properties split for the computable encoding from partial
       -- recursive codes to lattice Hamiltonians with halting↔gaplessness.
       -- Closes spectral_gap_halting_reduction_unconditional.
+      -- Charter (s397, in-house) retirement plan (research-frontier):
+      --   * PhysProof/Foundations/ItFromBit/CubittPerezWolf.lean
+      --     (NEW, ~3,000-5,000 LOC, charter Layer 12 + Layer 8 bridge):
+      --     the encoding from partial-recursive codes to lattice
+      --     Hamiltonians with halting ↔ gaplessness. The full Cubitt-
+      --     Perez-Garcia-Wolf 2015 paper is 146 pages of intricate
+      --     constructions: aperiodic tilings (Robinson 1971), quantum
+      --     Turing machines, weighted-tilings encoding, padding tricks
+      --     to embed the QTM execution into a translationally-invariant
+      --     Hamiltonian's ground-state structure. Highest-cost axiom
+      --     in the L2 list and the deepest single piece of the
+      --     undecidability-of-spectral-gap result. Realistic horizon:
+      --     6-12 months of dedicated work. Note: this is the
+      --     undecidability-side bridge to the It-from-Bit anchor
+      --     (cf. AreaTheorem and Bell's theorem ruling out hidden
+      --     variables); preserving the named referent matters even
+      --     before the proof lands.
     "constructive_yang_mills_existence_axiom",
       -- Clay Millennium Prize problem. The classicalAction /
       -- eulerLagrangeOp consistency conjunct that cascade from
       -- lattice_to_wightman_unconditional alone could not supply.
       -- Closes yang_mills_existence_and_mass_gap_unconditional.
+      -- Charter (s397, in-house) retirement plan (Clay Prize headline):
+      --   This axiom is the integration point of the entire 15-layer
+      --   Yang-Mills construction stack. Its retirement IS the Clay
+      --   Prize. Per docs/YANG-MILLS-CONSTRUCTION.md the road is:
+      --   * PhysProof/Targets/YangMillsExistenceMassGap.lean
+      --     (EXTEND scaffolding, +~600 LOC for the integration proof,
+      --     charter Layer 15): composes Layer 14 (block-spin / Balaban
+      --     UV stability, ~30k LOC new build) + Layer 11 (OS
+      --     reconstruction, ~1.5k LOC extend) into a Wightman QFT
+      --     for SU(N) YM in 4D. The classicalAction / eulerLagrangeOp
+      --     consistency conjunct is the bridge: continuum-limit YM
+      --     measure (Layer 14) + reconstruction (Layer 11) → Wightman
+      --     theory whose vacuum sector satisfies the YM equations of
+      --     motion in the distributional sense.
+      --   Aggregate stack to retire this single axiom: ~100k LOC
+      --   across Layers 1-15 (charter §2). Realistic horizon: years
+      --   of community work; PhysProof commits to building it
+      --   in-house regardless of Mathlib status (charter §0).
     "berry_keating_operator_existence_axiom",
       -- Berry-Keating 1999 / Hilbert-Polya conjecture. Existence of a
       -- self-adjoint operator whose eigenvalues are the imaginary parts
