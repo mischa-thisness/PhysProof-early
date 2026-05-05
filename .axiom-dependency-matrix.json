@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-04T23:46:27.283485+00:00",
+  "generated": "2026-05-05T02:39:03.901149+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -241,7 +241,7 @@
     {
       "name": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1846,
+      "line": 1858,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -274,17 +274,9 @@
       ]
     },
     {
-      "name": "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure",
-      "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 990,
-      "level": 1,
-      "level_label": "mathlib-debt",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1118,
+      "line": 1052,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -2524,7 +2516,6 @@
       "z_boson_mass",
       "z_boson_width"
     ],
-    "PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure": [],
     "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [],
     "PhysProof.courant_fischer_intermediate_k_axiom": [],
     "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom": [],
@@ -3006,21 +2997,21 @@
     ]
   },
   "stats": {
-    "total_axioms": 122,
+    "total_axioms": 121,
     "total_experiments": 55,
     "axioms_with_experiment_coverage": 35,
-    "coverage_pct": 28.7,
-    "axioms_with_any_usage": 63,
-    "reachable_coverage_pct": 51.6,
+    "coverage_pct": 28.9,
+    "axioms_with_any_usage": 62,
+    "reachable_coverage_pct": 51.2,
     "dead_axioms": 59,
-    "reserved_axioms": 28,
+    "reserved_axioms": 27,
     "by_level": {
       "kernel": {
         "count": 0,
         "covered": 0
       },
       "mathlib-debt": {
-        "count": 2,
+        "count": 1,
         "covered": 0
       },
       "physics": {

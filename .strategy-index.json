@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-04T17:46:11.539112",
+  "generated": "2026-05-04T20:38:47.951138",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14772,6 +14772,18 @@
       "session": 400,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** the survey was bounded and informative. ~30k tokens",
+      "session": 401,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't:** no new retirement landed. But a confirmed negative",
+      "session": 401,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -16957,6 +16969,31 @@
       "type": "strategy",
       "context": "session_400",
       "description": "session 400: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_401",
+      "description": "session 401: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_402",
+      "description": "session 402: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_402",
+      "description": "iteration 1 strategy: regime=LAND, all 5 pillars SHAPED, active pillar=riemann. Per s397 charter, redirecting to make build-queue (in-house construction, charter \u00a73). Goal: pick highest-priority L2 axiom or layer step and build it in PhysProof, not Mathlib upstream."
+    },
+    {
+      "type": "strategy",
+      "context": "stepFun_tendsto_ae_of_finite_borel_measure",
+      "description": "selected target: build-queue priority #1 area (Layer 1). Target is the s342-flagged FALSE axiom stepFun_tendsto_ae_of_finite_borel_measure in MathLibDebt.lean \u2014 provably wrong for f=indicator-of-dyadic-rationals. If grep confirms no live consumers, retiring the axiom IS the build-queue work: a false"
+    },
+    {
+      "type": "discovery",
+      "context": "stepFun_tendsto_ae_of_finite_borel_measure",
+      "description": "verified: 0 live consumers in code. References are docstrings (PVMIntegration.lean lines 1746,1800,1823,1829), one axiom decl (MathLibDebt.lean:990), one mathlibDebtItems registry entry (MathLibDebt.lean:285), and external metadata. The axiom is a dead intention from s253; the moral content lives in"
     }
   ],
   "effectiveness": [
@@ -21009,10 +21046,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2076,
+    "journal_insights": 2078,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 6,
+    "activity_events": 11,
     "effectiveness_scored": 269
   },
   "by_module": {
