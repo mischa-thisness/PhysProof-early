@@ -928,6 +928,122 @@ var PHASE_NARRATIVES = {
   }
 };
 
+// =====================================================// Lens-band narratives
+// Per-band descriptive text for the non-phase lenses (layer/track/pillar/
+// frontier). Cluster narratives are auto-generated at click time from cluster
+// name + member count. Each entry has title / subtitle / body fields; the
+// modal renderer applies these uniformly.
+var LENS_NARRATIVES = {
+  layer: {
+    1: {
+      title: "Layer 1 — Computation",
+      subtitle: "bottom-up: BF, Turing, Kolmogorov",
+      body: "The computational substrate the project rests on. A 95-byte Brainfuck gap detector, BF→register-machine simulation proofs, Kolmogorov-complexity bounds on the mass-gap question, the Lean kernel itself viewed as a physical computation. Layer 1 makes the bottom-up half of Wheeler's program concrete: every theorem above is checked by a Turing-complete machine whose own correctness is part of what the project proves."
+    },
+    2: {
+      title: "Layer 2 — Information Bridge",
+      subtitle: "Landauer, Bekenstein, Darwinism, Born rule",
+      body: "The bridge between bits and physics. Landauer's principle (kT ln 2 floor on irreversible computation), the Bekenstein bound (entropy ≤ 2πRE/ℏc), quantum Darwinism, derivations of the Born rule from algorithmic probability. Layer 2 is where computation acquires thermodynamic and quantum content — the layer that lets a 95-byte program count as a statement about the physical universe."
+    },
+    3: {
+      title: "Layer 3 — Physics",
+      subtitle: "top-down: spectral theory, Wightman, Fock, YM, GUT",
+      body: "The top-down formalization of physics. Unbounded operator spectral theory, Stone's theorem, Wightman/OS axioms, Fock space, Yang-Mills, GUT embeddings, AWARENESS. Every theorem about quantum reality lives here. Layer 3 meets Layer 1 at the boundary where the proof checker (computation) verifies a theorem about quantum fields (physics) — the closure of the It-from-Bit loop."
+    }
+  },
+  track: {
+    A: {
+      title: "Track A — Analysis",
+      subtitle: "functional analysis, spectral theory, distributions",
+      body: "The analysis backbone of the project. Unbounded operators (Analysis/UnboundedOperator/), spectral integration (PVMIntegration.lean), distributions (Analysis/Distribution/), Hilbert-Schmidt operators, Stone's theorem. Track A is the home of the project's most mature in-house construction — the only proof assistant project with full unbounded spectral theory."
+    },
+    B: {
+      title: "Track B — Geometry",
+      subtitle: "principal bundles, connections, curvature, gauge",
+      body: "Differential geometry for gauge theory. Principal G-bundles, connections (Geometry/FiberBundle/Connection.lean), curvature (Curvature.lean), the Yang-Mills action S[A] = ∫ Tr(F ∧ ⋆F), gauge transformations, parallel transport via horizontal lifts. Track B is the classical-geometry layer that quantization will rest on."
+    },
+    C: {
+      title: "Track C — Prerequisites",
+      subtitle: "Lie groups, representations, algebra infrastructure",
+      body: "The algebraic infrastructure shared across tracks. Compact simple Lie groups (Algebra/LieGroup/), representations, Spin(n), G₂, E₈, the suEquiv bridge to Mathlib's specialUnitaryGroup. Track C is the dependency hub — almost every other track imports from it."
+    },
+    D: {
+      title: "Track D — Computation",
+      subtitle: "Brainfuck, register machines, halting, gap detector",
+      body: "The bottom-up computational anchor. The 95-character BF gap detector, BF→register-machine simulation, the Cubitt-Perez-Garcia-Wolf undecidability boundary, Bell's theorem ruling out hidden-variable misreadings. Track D makes Wheeler's 'It from Bit' a concrete theorem about a concrete program."
+    },
+    E: {
+      title: "Track E — Information",
+      subtitle: "Landauer, Bekenstein, Kolmogorov, Born rule",
+      body: "Information-theoretic foundations. Kolmogorov complexity, Solomonoff prior, the Bekenstein bound, reversible computation, derivations of the Born rule from algorithmic probability, the honest-count framework, Claude.Nature.md as a project artefact. Track E is where computation becomes physical."
+    },
+    F: {
+      title: "Track F — Computable",
+      subtitle: "computable analysis, certified approximation, neural UAT",
+      body: "Computable analysis and verified numerics. ComputableAnalysis/, certified approximation (ComputableHydrogenSpectrum.lean), Yarotsky-style PL approximations to x², the Cybenko universal approximation theorem (in progress as charter Layer 3 in-house build). Track F is where simulation becomes verifiable."
+    },
+    G: {
+      title: "Track G — Pregeometry",
+      subtitle: "causal sets, spin networks, tensor networks, LCQFT",
+      body: "Spacetime-from-information programs. Causal sets, spin networks (BarrettCrane/EPRL), tensor networks (MERA/HaPPY), Regge calculus, locally covariant QFT. Track G formalises the conjecture that geometry is emergent from more primitive informational structure."
+    },
+    H: {
+      title: "Track H — Grand Unified",
+      subtitle: "SU(5), Spin(10), GUT embeddings, anomaly cancellation",
+      body: "The Grand Unification ladder. SU(5)/Spin(10)/E₆/E₈ embeddings, the 16-dim spinor of Spin(10), anomaly-cancellation identities, the running of coupling constants toward M_GUT ≈ 10¹⁶ GeV. Track H is where the universality of the mass-gap theorem (∀ compact simple G) gets exercised."
+    },
+    V: {
+      title: "Track V — Validation",
+      subtitle: "PDG, CODATA, falsifiers, empirical benchmarks",
+      body: "Empirical grounding of the formal proofs. ~193 experiments across 55 Validation/ files in 7 domains: particle_physics 66 · information_theory 31 · cosmology_gravity 25 · quantum_gravity 24 · quantum_info 23 · condensed_matter 22. Each file a TestablePrediction (measurement + theoretical bound + consistency proof + Popper falsifier). Track V is what makes 'empirically-certified formal physics' more than a slogan."
+    },
+    UNASSIGNED: {
+      title: "Unassigned",
+      subtitle: "no track tag in this node's metadata",
+      body: "Nodes without an explicit track assignment. Most are infrastructure or cross-cutting concerns. Reducing this bucket is part of the audit hygiene work — every node should have a track home."
+    }
+  },
+  pillar: {
+    yang_mills: {
+      title: "Yang-Mills Mass Gap",
+      subtitle: "$1M Clay Millennium Prize problem",
+      body: "The headline target: prove that for every compact simple Lie group G, a non-trivial quantum Yang-Mills theory on ℝ⁴ exists and has a mass gap Δ > 0. The 10-step constructive proof DAG, full unbounded spectral theory, PVM integration, Stone's theorem, the Wightman axioms (first formalisation in any proof assistant), 2D SU(N) toy-model validation. Charter Layer 15 (continuum limit + mass gap) is where this pillar closes."
+    },
+    gut: {
+      title: "Grand Unified Proof",
+      subtitle: "SU(5) → Spin(10) → universal mass gap",
+      body: "The mass-gap theorem quantifies over ALL compact simple Lie groups. Proving it for one proves it for all GUT embeddings simultaneously. This pillar carries the SU(5) and Spin(10) instances, the 16-dim spinor structure, the symmetry-breaking pattern that yields the Standard Model gauge group, and the running-coupling near-convergence at M_GUT."
+    },
+    bootstrap: {
+      title: "Bootstrap / It From Bit",
+      subtitle: "physics ↔ computation closure",
+      body: "Wheeler's It-from-Bit thesis made concrete. The 95-byte Brainfuck gap detector, BF→register-machine simulation, AWARENESS (the four-condition predicate that PhysProof itself satisfies as subject matter), Cubitt-Perez-Garcia-Wolf on the other side of the boundary, Bell's theorem ruling out hidden variables. The bootstrap closes when the proof checker (physics) verifies a theorem about quantum reality (which makes the proof checker possible)."
+    },
+    riemann: {
+      title: "Riemann Spectral Bridge",
+      subtitle: "Hilbert-Polya operator, Berry-Keating",
+      body: "The Riemann Hypothesis approached via spectral theory. The Hilbert-Polya conjecture: there exists a self-adjoint operator whose eigenvalues are the imaginary parts of the non-trivial zeta zeros. The Berry-Keating xp model. PhysProof commits to building the operator-existence half in-house (charter Layer 1 + 15) — the eigenvalue-identification half remains research-frontier."
+    },
+    UNASSIGNED: {
+      title: "Unassigned",
+      subtitle: "no pillar tag in this node's metadata",
+      body: "Nodes without an explicit pillar assignment. Often infrastructure that supports multiple pillars, or research-frontier work that hasn't been mapped yet."
+    }
+  },
+  frontier: {
+    active: {
+      title: "Frontier — Active Work",
+      subtitle: "open / stuck / explicitly-frontier nodes",
+      body: "Nodes with status=open, status=stuck, or is_frontier=true. The places where new theorems land or get reformulated. The frontier lens isolates them from the bulk of completed work so the active proof surface stands out."
+    },
+    context: {
+      title: "Context — 1 Hop Away",
+      subtitle: "neighbours of frontier nodes",
+      body: "One graph-edge away from any frontier node. These are the proved theorems that an open sorry directly depends on, plus the theorems waiting on the open sorry. Context for understanding what each frontier node connects to."
+    }
+  }
+};
+
 // =====================================================// Semantic axes (session 253 redesign)
 // Sub-phases, tracks, layers, pillars, clusters — derived from file path at runtime.
 // See docs/ARCHITECTURE.md for the authoritative taxonomy.
@@ -7085,12 +7201,15 @@ function _renderGraphInner(graphEl) {
     });
   });
 
-  // Phase title click handler — open narrative popup
+  // Band-title click handler — open narrative popup. Routes by current lens:
+  // phase uses PHASE_NARRATIVES; layer/track/pillar/frontier use LENS_NARRATIVES;
+  // cluster auto-generates from cluster name + member count.
   document.querySelectorAll('.phase-title-link').forEach(function(el) {
     el.addEventListener('click', function(e) {
       e.stopPropagation();
-      var phase = parseInt(el.getAttribute('data-phase'), 10);
-      openPhaseNarrative(phase);
+      var key = parseInt(el.getAttribute('data-phase'), 10);
+      var lens = (typeof GRAPH_LENS === 'string') ? GRAPH_LENS : 'phase';
+      openLensNarrative(lens, key);
     });
   });
 
@@ -9143,6 +9262,75 @@ function openPhaseNarrative(phase) {
   openModal('phase-narrative-modal');
 }
 
+// Generic narrative-modal dispatcher. Reads the current lens, finds the
+// matching narrative (or generates one for clusters), and reuses the
+// phase-narrative-modal markup. Each non-phase narrative has the simpler
+// {title, subtitle, body} shape; the phase form keeps its richer 5-field
+// schema and renders via openPhaseNarrative.
+function openLensNarrative(lens, key) {
+  if (lens === 'phase') {
+    openPhaseNarrative(key);
+    return;
+  }
+  var n = null;
+  var color = 'var(--text)';
+  var bandTag = '';
+  if (lens === 'layer') {
+    var layerNum = key - _LAYER_KEY_OFFSET;
+    n = (LENS_NARRATIVES.layer || {})[layerNum] || null;
+    color = _bandColor(key, 'layer');
+    bandTag = 'Layer ' + layerNum;
+  } else if (lens === 'track') {
+    var trackKey = Object.keys(_TRACK_KEYS).find(function(k) { return _TRACK_KEYS[k] === key; });
+    if (trackKey) {
+      n = (LENS_NARRATIVES.track || {})[trackKey] || null;
+      bandTag = 'Track ' + trackKey;
+    } else {
+      n = (LENS_NARRATIVES.track || {}).UNASSIGNED || null;
+      bandTag = 'Unassigned';
+    }
+    color = _bandColor(key, 'track');
+  } else if (lens === 'pillar') {
+    var pillarKey = Object.keys(_PILLAR_KEYS).find(function(k) { return _PILLAR_KEYS[k] === key; });
+    if (pillarKey) {
+      n = (LENS_NARRATIVES.pillar || {})[pillarKey] || null;
+      bandTag = pillarKey;
+    } else {
+      n = (LENS_NARRATIVES.pillar || {}).UNASSIGNED || null;
+      bandTag = 'Unassigned';
+    }
+    color = _bandColor(key, 'pillar');
+  } else if (lens === 'frontier') {
+    n = (LENS_NARRATIVES.frontier || {})[key === 0 ? 'active' : 'context'] || null;
+    color = key === 0 ? 'var(--coral)' : 'var(--text2)';
+    bandTag = key === 0 ? 'Frontier' : 'Context';
+  } else if (lens === 'cluster') {
+    _ensureClusterKeys();
+    var clusterName = _CLUSTER_NAMES ? _CLUSTER_NAMES[key] : null;
+    if (clusterName) {
+      var memberCount = (typeof NODES !== 'undefined' && NODES) ? NODES.filter(function(nd) { return (nd.cluster || 'unassigned') === clusterName; }).length : 0;
+      n = {
+        title: _clusterLabel(clusterName),
+        subtitle: clusterName + ' \\u00b7 ' + memberCount + ' node' + (memberCount === 1 ? '' : 's'),
+        body: 'Cluster derived from Lean file paths sharing this physics topic. Cluster names are stable across sessions; the colouring (HSL hue from the cluster-name hash) makes them visually consistent on every refresh. Click a node to inspect its file, sorrys, and dependency surface.'
+      };
+      color = _clusterColor(clusterName);
+      bandTag = 'Cluster';
+    }
+  }
+  if (!n) return;
+  var body = document.getElementById('phase-narrative-body');
+  if (!body) return;
+  var html = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">'
+    + '<span style="font-size:20px;font-weight:700;color:' + color + '">' + esc(n.title) + '</span>'
+    + (bandTag ? '<span style="font-size:11px;color:var(--text3);background:color-mix(in srgb, ' + color + ' 12%, transparent);padding:2px 8px;border-radius:4px">' + esc(bandTag) + '</span>' : '')
+    + '</div>'
+    + (n.subtitle ? '<div style="font-size:11px;color:' + color + ';opacity:0.7;margin-bottom:14px;font-style:italic">' + esc(n.subtitle) + '</div>' : '')
+    + '<div style="color:var(--text)">' + esc(n.body).replace(/\\n\\n/g, '</div><div style="color:var(--text);margin-top:14px">') + '</div>';
+  body.innerHTML = html;
+  openModal('phase-narrative-modal');
+}
+
 function focusNode(nodeId) {
   var target = NODE_MAP[nodeId];
   if (target) {
@@ -9669,12 +9857,12 @@ function renderGraphControls() {
   var html = '';
   // --- Lens selector (primary control - amber) ---
   var lensChoices = [
-    {k:'phase',    label:'Phase',    title:'Stack nodes by formalization phase (0 Primordial Computation through 9 Simulation Stack). Shows the dependency pipeline top-down.'},
-    {k:'layer',    label:'Layer',    title:'Wheeler-style three layers: Computation (bottom) / Information Bridge (middle) / Physics (top). Shows how each proof bridges information to physical reality.'},
-    {k:'track',    label:'Track',    title:'Parallel build tracks A-H. Groups nodes by which independent proof track they belong to — useful when parallelizing work across agents.'},
-    {k:'pillar',   label:'Pillar',   title:'The four attack pillars: Yang-Mills mass gap, GUT ladder, Bootstrap loop, Riemann spectral bridge. Shows strategic grouping of the proof attack.'},
-    {k:'cluster',  label:'Cluster',  title:'The finest-grained grouping: ~30 clusters derived from Lean file paths (e.g. causal-sets, spectral-theorem, awareness). Most physics-intuitive lens for navigating by topic.'},
-    {k:'frontier', label:'Frontier', title:'Only open/stuck/frontier nodes plus their 1-hop context. Hides completed work to focus on active frontier.'}
+    {k:'phase',    label:'Phase',    title:'Group by formalization phase (0–9). The dependency pipeline top-down.'},
+    {k:'layer',    label:'Layer',    title:'Three Wheeler layers: Computation / Information Bridge / Physics.'},
+    {k:'track',    label:'Track',    title:'Parallel build tracks A–H. One per independent work-stream.'},
+    {k:'pillar',   label:'Pillar',   title:'The four attack pillars: Yang-Mills, GUT, Bootstrap, Riemann.'},
+    {k:'cluster',  label:'Cluster',  title:'~30 fine-grained topic clusters from Lean file paths.'},
+    {k:'frontier', label:'Frontier', title:'Only open/stuck nodes + 1-hop context. Active surface, no noise.'}
   ];
   // Camera-lens icon (52x52) — realistic stack:
   //   housing (anodized) -> focus ring (knurled) -> coating ring -> glass with
