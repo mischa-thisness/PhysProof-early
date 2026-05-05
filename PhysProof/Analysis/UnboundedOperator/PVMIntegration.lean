@@ -1742,10 +1742,18 @@ private theorem coeff_eq_diff_at_val (f : ℝ → ℂ) (n m : ℕ) (k : ℕ) :
     `SpectralMeasure.lean`. It is a clean reduction lemma.
 
     **Why the axiom remains.** The remaining gap is showing the right-hand
-    side `‖T_m y - T_n y‖² → 0`, which by DCT applied to
-    `stepFun_tendsto_ae_of_finite_borel_measure` would yield
-    `‖T_m y - T_n y‖² = ∫|stepFun(f,m) - stepFun(f,n)|² dμ_y → 0`.
-    This bridge needs `lintegral_stepFun_eq_sum_scalarPVM`
+    side `‖T_m y - T_n y‖² → 0`, which by DCT applied to a μ-a.e. pointwise
+    convergence statement for left-endpoint dyadic approximants of bounded
+    measurable f would yield
+    `‖T_m y - T_n y‖² = ∫|stepFun(f,m) - stepFun(f,n)|² dμ_y → 0`. The s253
+    upstream-Mathlib axiom `stepFun_tendsto_ae_of_finite_borel_measure` was
+    retired in session 402 as FALSE for general measurable f (s342
+    counterexample: indicator of dyadic rationals); the route through it
+    was a dead intention. The honest path is to refactor this and downstream
+    measurable-f theorems to `Continuous f`, where pointwise convergence
+    follows from continuity alone (see
+    `weighted_stepFun_L2_convergence_continuous` below). This bridge then
+    needs `lintegral_stepFun_eq_sum_scalarPVM`
     (in PVMMeasureIntegration.lean, NOT yet imported here) plus
     ~150-300 lines of ENNReal-Real bridging. -/
 private theorem weighted_stepFun_sum_eq_norm_sq_diff
@@ -1795,44 +1803,48 @@ For bounded measurable `f`, spectral window `[-N, N)`, and `y = E([-N,N)) y`,
 the weighted Pythagorean sum of `‖f - stepFun(f,n)‖²` against the PVM
 weights converges to 0 as `n, m → ∞`.
 
-**Session 253 factoring status.** Session 253 added the sharp upstream
-Mathlib-debt axiom
-`PhysProof.Axioms.stepFun_tendsto_ae_of_finite_borel_measure`
-(in `PhysProof/Axioms/MathLibDebt.lean`) which isolates the only
-non-Mathlib ingredient: μ-a.e. convergence of left-endpoint dyadic
-approximants for bounded measurable f under any finite Borel measure on ℝ.
-Once that axiom is consumed, the remaining plumbing to derive the weighted
-L² bound is a routine chain — (a) DCT on `|f - stepFun f n|²` bounded by
-`(2C)²`, (b) the identity
+**Session 253 / 402 factoring status.** Session 253 added an upstream
+Mathlib-debt axiom `stepFun_tendsto_ae_of_finite_borel_measure` intended to
+isolate the only non-Mathlib ingredient: μ-a.e. pointwise convergence of
+left-endpoint dyadic approximants for bounded measurable `f`. Session 342's
+Statement Verification Protocol flagged that axiom FALSE (counterexample:
+indicator of dyadic rationals — pointwise convergence fails on a set of full
+Lebesgue measure). Session 402 retired the false axiom: it had no live
+consumers, only a docstring-level discharge plan that was never
+mechanically realised. The downstream plumbing chain — (a) DCT on
+`|f - stepFun f n|²` bounded by `(2C)²`, (b) the identity
   `Σ_k |g(val_k)|² · ‖E(I_k)y‖² = ∫ stepFunTrunc(|g|²,m) dμ_y`
 (from `lintegral_stepFun_eq_sum_scalarPVM` in `PVMMeasureIntegration.lean`
 bridging PhysProof-side Pythagorean sums to Mathlib-side lintegrals via
 `scalarPVMMeasure`), and (c) another DCT on the level-m Riemann
-approximation. The composition requires importing
-`PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration` into this
-file (currently an unbuilt edge in the dependency graph) plus ~200–400
-lines of Real↔ENNReal bridging. Factoring the sharp axiom alone is a net
-honesty win — the upstream dependency is now an explicit
-Mathlib-debt axiom rather than a monolithic physics axiom.
+approximation — still applies, but the pointwise μ-a.e. step must be
+formulated honestly. For continuous `f` the step is automatic
+(`stepFun_tendsto_continuous_of_finite_borel_measure`); for general
+measurable `f` the averaged form (Lebesgue differentiation, dyadic Vitali
+family) is the true substitute. The composition still requires importing
+`PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration` into this file
+(currently an unbuilt edge in the dependency graph) plus ~200–400 lines of
+Real↔ENNReal bridging.
 
 **Mathematical content (Reed & Simon Vol. I, Thm VII.2 + §II.2 DCT).** The
 weighted sum equals `‖stepApprox(E, f - stepFun(f,n), m) y‖²`, which is
 the dyadic Riemann sum for `∫|f - stepFun(f,n)|² dμ_y`. Since
 `|f - stepFun(f,n)| ≤ 2C` uniformly and `stepFun(f,n) → f` μ_y-a.e.
-(this is exactly the content of the new Mathlib-debt axiom
-`stepFun_tendsto_ae_of_finite_borel_measure`), Lebesgue's dominated
-convergence theorem gives `∫|f - stepFun(f,n)|² dμ_y → 0`, hence the
-Riemann sum → 0.
+(true for continuous f; for general measurable f the honest form is the
+averaged Lebesgue-differentiation statement, see s402 retirement note in
+`Axioms/MathLibDebt.lean`), Lebesgue's dominated convergence theorem gives
+`∫|f - stepFun(f,n)|² dμ_y → 0`, hence the Riemann sum → 0.
 
-**Why this is still an axiom, post-session-253 factoring.** The factoring
-splits the monolithic problem into (1) a Mathlib-debt axiom (the new
-stepFun_tendsto_ae_of_finite_borel_measure) and (2) routine plumbing
-(bridge lemmas + DCT). Piece (2) is tractable but cross-file, requires
-breaking the current acyclic import structure between
-`PVMIntegration.lean` and `PVMMeasureIntegration.lean`, and involves ~200+
-lines of ENNReal-Real bridging. Sessions 161, 164, 194, 200, 201, and 252
-attempted the monolithic proof and hit the same ~150–300 line Mathlib
-plumbing gap. Session 253 unblocks the moral content by factoring.
+**Why this is still an axiom, post-session-402 retirement.** The s253
+factoring split the monolithic problem into (1) an upstream pointwise-
+convergence axiom and (2) routine plumbing. After s402 the upstream piece
+(1) is no longer present in the codebase: the false axiom is gone, and the
+honest replacement either restricts to continuous f or moves to the
+averaged form. Piece (2) remains tractable but cross-file, requires
+breaking the current acyclic import structure between `PVMIntegration.lean`
+and `PVMMeasureIntegration.lean`, and involves ~200+ lines of ENNReal-Real
+bridging. Sessions 161, 164, 194, 200, 201, and 252 attempted the monolithic
+proof and hit the same plumbing gap.
 
 **Reference.**
 * Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,

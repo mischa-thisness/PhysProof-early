@@ -282,14 +282,16 @@ def mathlibDebtItems : List String :=
       -- Berry-Keating 1999 / Hilbert-Polya conjecture. Existence of a
       -- self-adjoint operator whose eigenvalues are the imaginary parts
       -- of the nontrivial zeta zeros. Closes berryKeatingConjecture_unconditional.
-    "stepFun_tendsto_ae_of_finite_borel_measure",
-      -- Session 253 addition. Lebesgue differentiation theorem
-      -- restricted to left-endpoint dyadic partitions: for any finite
-      -- Borel measure on ℝ and any bounded measurable f, the dyadic
-      -- approximants f(⌊t·2ⁿ⌋/2ⁿ) converge to f(t) μ-a.e. This is the
-      -- sharp upstream gap that blocks weighted_stepFun_L2_convergence,
-      -- sessions 161/164/194/200/201/252. Reed-Simon Vol. I Thm VII.2;
-      -- Rudin RCA 3e §6; Bogachev Measure Theory Vol. II.
+    -- stepFun_tendsto_ae_of_finite_borel_measure retired session 402:
+    --   FALSE statement (s342 audit): for f = indicator of dyadic rationals,
+    --   f(⌊t·2ⁿ⌋/2ⁿ) = 1 always but f(t) = 0 for Lebesgue-a.e. t. The averaged
+    --   form (Lebesgue differentiation, dyadic Vitali family) is the true
+    --   statement; the pointwise form encoded in the Lean type is unsound.
+    --   Zero live consumers when retired — the s253 axiom was a dead intention
+    --   for an upstream plumbing path that was never written. The continuous-f
+    --   moral content lives in stepFun_tendsto_continuous_of_finite_borel_measure
+    --   (proved sorry-free at s342). See s402 retirement docstring for full
+    --   counterexample and references.
     "mathlib_debt_limit_kernel_weak_star",
       -- Session 257 addition (s341 promoted L4→L2 via this list). Weak-*
       -- Banach-Alaoglu on weighted L^∞ for exponentially-decaying kernel
@@ -897,103 +899,35 @@ theorem exterior_gramDet_quadForm_definite
     ring
   rw [hYY_eq, hQ, mul_zero]
 
-/-- **⚠ FALSE STATEMENT — flagged session 342 ⚠**
+/-! ### Retired axiom — `stepFun_tendsto_ae_of_finite_borel_measure`
 
-    **Counterexample (session 342, Statement Verification Protocol).** This
-    axiom is provably false as stated. Take `f := indicator of dyadic
-    rationals` (i.e., `f t = 1` if `t = k/2ᵐ` for some integers k, m, else 0).
-    `f` is measurable (the dyadic rationals are countable hence Borel) and
-    bounded by 1. For ANY `t : ℝ`, the left-endpoint approximant
-    `⌊t · 2ⁿ⌋/2ⁿ` is a dyadic rational, so `f(⌊t·2ⁿ⌋/2ⁿ) = 1` for all `n`.
-    However, for Lebesgue-almost-every `t`, `t` is irrational and hence
-    non-dyadic, so `f(t) = 0`. Thus `f(left_n(t)) = 1 ↛ 0 = f(t)` on a set
-    of full Lebesgue measure. The axiom's conclusion (μ-a.e. convergence)
-    fails for `μ = Lebesgue` and this `f`.
+The session-253 axiom `stepFun_tendsto_ae_of_finite_borel_measure` was retired
+in session 402. It asserted μ-a.e. *pointwise* convergence of dyadic
+left-endpoint approximants `f(⌊t·2ⁿ⌋/2ⁿ) → f(t)` for any finite Borel μ and
+any bounded measurable `f`. Session 342's Statement Verification Protocol
+flagged it FALSE: take `f` = indicator of dyadic rationals; for Lebesgue-a.e.
+`t` (an irrational), `f(t) = 0` but `f(⌊t·2ⁿ⌋/2ⁿ) = 1` for every `n`, so
+pointwise convergence fails on a set of full measure. The averaged form
+`(1/μ(I_n(t))) ∫_{I_n(t)} f dμ → f(t)` (Lebesgue differentiation, Vitali
+family on the dyadic basis) is the true statement; the original axiom
+conflated pointwise and averaged convergence.
 
-    **Why the docstring's claim of "Lebesgue differentiation" is misleading.**
-    The Lebesgue differentiation theorem is the *averaged* statement
-    `(1/μ(I_n(t))) ∫_{I_n(t)} f dμ → f(t)` μ-a.e., NOT the *pointwise*
-    statement `f(left_endpoint_n(t)) → f(t)` μ-a.e. The averaged form is
-    true for any locally finite Borel μ on ℝ; the pointwise form is false
-    for general measurable f because pointwise evaluation samples on a
-    measure-zero set (the dyadic rationals) where measurable f can take
-    values arbitrarily different from its a.e. equivalence class.
+The axiom had **no live consumers in code** — it was a session-253 dead
+intention for an upstream-Mathlib plumbing path that was never written. The
+moral content for continuous `f` lives in
+`stepFun_tendsto_continuous_of_finite_borel_measure` below (sorry-free since
+session 342). The measurable-f variant, when needed, must be stated in the
+averaged form. The downstream chain (`weighted_stepFun_L2_convergence`,
+`cauchySeq_stepApprox_measurable_fixed`, `stepApprox_convergence`,
+`norm_integralBounded_le`, `ib_resolvent_left_inverse`) does not call this
+axiom; the s342 docstring named it as morally upstream of the closure plan,
+not as a mechanical dependency.
 
-    **Status of downstream theorems.** Several spectral-cluster theorems
-    are derived from this false axiom (`weighted_stepFun_L2_convergence`,
-    `cauchySeq_stepApprox_measurable_fixed`, `stepApprox_convergence`,
-    `norm_integralBounded_le`, `ib_resolvent_left_inverse`). For the
-    SPECIFIC continuous functions PhysProof actually uses in spectral
-    integration, the conclusions of those theorems remain TRUE (continuous
-    f satisfies pointwise dyadic convergence trivially). However, the
-    *generic* statement in `Measurable f` mode is unsound; downstream
-    theorems with `Measurable f` hypotheses inherit that unsoundness.
-
-    **Honest path forward** (heartbeat 125, session 342). Two steps:
-    (1) the new theorem `stepFun_tendsto_continuous_of_finite_borel_measure`
-    below proves the TRUE continuous-f variant (5-line proof: continuity at
-    t + dyadic shrink → 0). (2) The structural refactor of the spectral
-    cluster's `Measurable f` chain to `Continuous f` is left for a future
-    session; this is real work touching `cauchySeq_stepApprox_measurable*`
-    + `stepApprox_convergence` + `norm_integralBounded_le` use sites in
-    `PVMIntegration.lean` and `SpectralTheorem.lean`.
-
-    **Original docstring (now superseded — the claimed mathematical content
-    was the AVERAGED form, not the POINTWISE form encoded in the Lean type).**
-    The averaged form *is* true for any finite Borel μ on ℝ (dyadic family
-    is a Vitali family + Lebesgue differentiation). Mathlib has
-    `Besicovitch.vitaliFamily`, `VitaliFamily.ae_tendsto_average`, and
-    `MeasureTheory.Submartingale.ae_tendsto_limitProcess` for the proof.
-
-    **Why this is NOT a proof surrogate.** This axiom is strictly smaller than
-    the PhysProof-side theorem `weighted_stepFun_L2_convergence` that it helps
-    discharge. The latter packages a Riemann-sum convergence estimate against
-    a *projection-valued* measure together with (a) the translation between
-    the PVM Pythagorean sum and the Lebesgue integral against the scalar PVM
-    measure, (b) the domination bound `|f - stepFun f n| ≤ 2C`, and (c) the
-    dominated convergence theorem. This axiom isolates (1) only — the μ-a.e.
-    convergence — which is the unique piece that is *not* a straightforward
-    application of results already in Mathlib. Items (a), (b), (c) can be
-    closed locally once this a.e. convergence is in hand.
-
-    **Why it is still an axiom.** Mathlib has `Besicovitch.vitaliFamily` and
-    `VitaliFamily.ae_tendsto_rnDeriv`, but the connection to the dyadic family
-    and the formulation in terms of pointwise step-function approximants is
-    unwritten. Estimated 150-300 lines of upstream Mathlib plumbing to
-    discharge. Sessions 161, 164, 194, 200, 201, and 252 have attempted the
-    monolithic theorem directly; session 253 factors out this sharp upstream
-    dependency.
-
-    **Upstream infrastructure that would close it.**
-    * `Besicovitch.vitaliFamily μ` + `VitaliFamily.ae_tendsto_average` +
-      a proof that the dyadic left-endpoint averages equal the point value.
-    * Alternatively, Doob's `MeasureTheory.Submartingale.ae_tendsto_limitProcess`
-      applied to the dyadic filtration of `ℝ`, with the limit identified
-      (via `MeasureTheory.Submartingale.tendsto_eLpNorm_one_limitProcess`) as
-      `f`.
-    * Direct proof via `MeasureTheory.Covering.Differentiation` specialised to
-      the dyadic basis.
-
-    **References.**
-    * Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I, Thm VII.2
-      (spectral integral convergence).
-    * Rudin, *Real & Complex Analysis*, 3rd ed., §7 (Lebesgue differentiation;
-      a.e. convergence of averages).
-    * Bogachev, *Measure Theory* Vol. II, §5.8 (differentiation of measures
-      and convergence of conditional expectations along refining partitions).
-
-    **Callers.** This axiom is consumed only by
-    `weighted_stepFun_L2_convergence` (session 253 refactor), which in turn
-    underlies `cauchySeq_stepApprox_measurable_fixed`, `stepApprox_convergence`,
-    `norm_integralBounded_le`, and `ib_resolvent_left_inverse` in the spectral
-    cluster. -/
-axiom stepFun_tendsto_ae_of_finite_borel_measure
-    (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ]
-    (f : ℝ → ℂ) (_hf_meas : Measurable f)
-    (_hf_bdd : ∃ C : ℝ, ∀ t, ‖f t‖ ≤ C) :
-    ∀ᵐ t ∂μ, Filter.Tendsto
-      (fun n : ℕ => f ((⌊t * (2 : ℝ)^n⌋ : ℝ) / (2 : ℝ)^n))
-      Filter.atTop (nhds (f t))
+References for the true (averaged) statement:
+* Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I, Thm VII.2.
+* Rudin, *Real & Complex Analysis*, 3rd ed., §7.
+* Bogachev, *Measure Theory* Vol. II, §5.8.
+* Mathlib: `Besicovitch.vitaliFamily`, `VitaliFamily.ae_tendsto_average`. -/
 
 /-- **The TRUE continuous-f variant of the dyadic stepFun convergence theorem
     (session 342, retiring the false `_ae_of_finite_borel_measure` axiom for
