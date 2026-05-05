@@ -496,28 +496,45 @@ def main() -> int:
     # the narrative; interactive sessions read the cache.
     if not args.force and is_nested_claude_session():
         fallback = _most_recent_cache()
+        # Determine current session for staleness math (best-effort).
+        try:
+            sess_file = Path(PROJECT_DIR) / ".session-number"
+            current_sess = int(sess_file.read_text(encoding="utf-8", errors="replace").strip())
+        except Exception:
+            current_sess = 0
+
         if fallback:
+            stale_sess_raw = _cache_session_hint(fallback)
             try:
-                stale_body = fallback.read_text(encoding="utf-8", errors="replace").rstrip()
-                stale_sess = _cache_session_hint(fallback)
-                ts = dt.datetime.fromtimestamp(fallback.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
-                banner = (
-                    f"ℹ **NESTED SESSION** — running inside a Claude Code session "
-                    f"(CLAUDECODE={os.environ.get('CLAUDECODE', '?')}); recursive "
-                    f"`claude -p` calls are blocked by the parent harness, so "
-                    f"narrative refresh is deferred to cron / fresh-terminal runs. "
-                    f"Showing most-recent fresh synthesis from session {stale_sess} ({ts}).\n\n"
-                    f"---\n\n"
-                )
-                print(banner + stale_body)
-                print(f"\n<!-- llm-narrative: nested-skip key={key[:8]} "
-                      f"stale_sess={stale_sess} -->")
-                return 0
-            except Exception:
-                pass
+                stale_sess_int = int(stale_sess_raw)
+            except (TypeError, ValueError):
+                stale_sess_int = 0
+            ts = dt.datetime.fromtimestamp(fallback.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
+            gap = (current_sess - stale_sess_int) if (current_sess and stale_sess_int) else None
+            gap_text = f" — **{gap} sessions stale**" if gap is not None else ""
+            print(
+                f"ℹ **NESTED SESSION — narrative deferred.** Running inside a Claude "
+                f"Code session (CLAUDECODE={os.environ.get('CLAUDECODE', '?')}); "
+                f"recursive `claude -p` calls are blocked by the parent harness. "
+                f"The most recent fresh synthesis is from session {stale_sess_raw} "
+                f"({ts}){gap_text}; not rendered here because thematic reads decay "
+                f"fast and a session-{stale_sess_raw} read is not a directional "
+                f"signal at session {current_sess or '?'}."
+            )
+            print()
+            print(
+                f"To refresh: run `python3 scripts/llm-narrative-synthesis.py --force` "
+                f"from a fresh terminal (no `CLAUDECODE` env var) or schedule it via "
+                f"cron — the BRIEF tier's heartbeat digest, strategic carry-forward, "
+                f"and plausible plays carry the directional load in the meantime."
+            )
+            print(f"\n<!-- llm-narrative: nested-skip key={key[:8]} "
+                  f"stale_sess={stale_sess_raw} stale_gap={gap if gap is not None else '?'} -->")
+            return 0
         # No cache available — emit a clear stub but do not count as failure.
         print("_(llm-narrative-synthesis: nested Claude Code session, no cache to fall back on. "
-              "Run from a fresh terminal or cron context to refresh.)_")
+              "Run `python3 scripts/llm-narrative-synthesis.py --force` from a fresh "
+              "terminal or cron context to refresh.)_")
         print(f"\n<!-- llm-narrative: nested-skip-no-cache key={key[:8]} -->")
         return 0
 

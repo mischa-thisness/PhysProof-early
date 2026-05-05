@@ -85,65 +85,87 @@ scripts/start-session.sh
 
 ## Section ordering (attention economics)
 
-The briefing renders 45 `##` sections in five layers:
+The briefing renders 51 `##` sections in five layers (one section,
+*Statement-level findings*, is conditional and only appears when
+`.statement-findings.json` reports a non-empty list). Numbering matches
+the order produced by `compose()` in `scripts/compose-briefing.py`. When
+adding or removing a section, also update this list — the doc-drift
+detector in `scripts/briefing-self-audit.py` checks the count and a
+title-set diff against this block.
 
-### Layer 1 — BRIEF (first 10KB, load-bearing)
+### Layer 1 — BRIEF (first ~10KB, load-bearing)
 
 Read this before anything else.
 
-1. **Header + creative banner** — distinctive v2 signature, session ID
-2. **Briefing meta** — generation timestamp, warm/cold, cache state
-3. **Budget capsule** — one line: 5h/7d usage, last proof age, velocity, contagion
-4. **Δ since last briefing** — diff vs `.session-briefing.prev.md`: session gap, Δopen, Δdone, changed sections
-5. **Heartbeat digest** — last 20 heartbeats' "To the next me" + "Open wondering" + "Orientation" (verbatim). *Expanded from 3 → 6 → 20 across sessions 267–274 as briefing became 1M-context-aware; session 274 also doubles it and introduces the LLM synthesis below.*
-6. **LLM-synthesized narrative** *(session 274, new)* — `claude -p` synthesis across the last 10 journals + 20 heartbeats + 40-session event digest. Produces a thematic read (where-we-are · threads · accelerating-vs-decelerating · tensions · what-to-build-on · single koan). Bounded 5-min wall / $0.50 spend / content-hash cached. See `scripts/llm-narrative-synthesis.py`.
-7. **Strategic carry-forward** — deduped "What should happen next" from last 20 journals (top 24), ranked by recurrence. *Doubled from 5/8 → 10/16 → 20/24.*
-8. **Today's plausible plays** — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
-9. **Per-target strategy cards** — for each active sorry: win/loss rates, named blocker, module stats, verdict
-10. **Top proof targets (ranked by impact)** — from `next-target.py`
-11. **Effort audit** — RED/YELLOW/GREEN verdicts per target (from `effort-check.py --briefing`)
+1. **MANDATORY DOCS — read before any action** *(s310)* — pointers to the always-load reference docs: AUTONOMY, DIRECTIVES, ARCHITECTURE, SESSION-PROTOCOL, BRIEFING-SYSTEM, EFFORT-PROTOCOL, etc.
+2. **Remote desktop-app visibility directive** — populate Tasks/Plan/diff panels in the macOS desktop app (s322 directive).
+3. **Briefing meta** — generation timestamp, warm/cold, cache state
+4. **Budget capsule** — one line: 5h/7d usage, last proof age, velocity, contagion
+5. **Regime & scope (this session)** *(s308)* — PROOF / HOUSEKEEPING / LAND classification from `regime-detect.py`; gates iteration scoping
+6. **Governance state (collaboration at a glance)** *(s311)* — proposal queue, temporal awareness, governance aggregator
+7. **Δ since last briefing** — diff vs `.session-briefing.prev.md`: session gap, Δopen, Δdone, changed sections
+8. **Heartbeat digest** — last 20 heartbeats' "To the next me" + "Open wondering" + "Orientation" (verbatim).
+9. **LLM-synthesized narrative** *(s274; nested-skip behaviour s403)* — `claude -p` synthesis across the last 10 journals + 20 heartbeats + 40-session digest. Bounded 5-min wall / $0.50 spend / content-hash cached. **When `CLAUDECODE=1`, the section renders only a deferred-refresh banner — no stale narrative body. See *Nested Claude Code session* below.**
+10. **Strategic carry-forward** — deduped "What should happen next" from last 20 journals (top 24), ranked by recurrence
+11. **Today's plausible plays** — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
+12. **Per-target strategy cards** — for each active sorry: win/loss rates, named blocker, module stats, verdict
+13. **Top proof targets (ranked by impact)** — from `next-target.py`
+14. **Effort audit — under-invested targets** — RED/YELLOW/GREEN verdicts per target (from `effort-check.py --briefing`); permanent-by-design and fatigued-blocker classes routed elsewhere by `_sorry_classify.py`
 
 ### Layer 2 — AWARENESS (numeric state)
 
-11. **Build status** — clean / N errors + full build-error excerpt
-12. **Sorry progress** — table: open, done, ready, blocked, stuck, tokens, weak axioms
-13. **Honest proof-kind breakdown** — genuine / specified / axiom-discharged / vacuous / silent (session 247+)
-14. **Integrity check (23 dimensions)** — PASS/WARNING/CRITICAL summary from `integrity-summary.py`
-15. **Mathlib blocker inventory** — shared named referents (e.g. `CompleteSpace (E ⊗[𝕜] F)`) across open sorrys
+15. **Build status** — clean / N errors + full build-error excerpt
+16. **Sorry progress** — table: open, done, ready, blocked, stuck, tokens, weak axioms
+17. **Honest proof-kind breakdown** — genuine / specified / axiom-discharged / vacuous / silent (s247+)
+18. **Integrity check (23 dimensions)** — PASS/WARNING/CRITICAL summary from `integrity-summary.py`
+19. **In-house build-queue inventory** *(renamed from Mathlib blocker inventory in s397 charter)* — shared named referents across open sorrys, mapped to PhysProof construction layers per `docs/YANG-MILLS-CONSTRUCTION.md`
+20. **Permanent admissions (preserve as written)** *(s308)* — paper-§8 admissions and `permanent-by-design`-tagged sorrys, surfaced clear of the effort audit
+21. **Statement-level findings (need reformulation, not proof effort)** *(conditional, s311)* — surfaces only if `.statement-findings.json` reports `LIKELY_FALSE` / `LIKELY_BUG` from `validate-statements.py`
+22. **Directive-drift audit (last 10 sessions)** *(s311)* — output of `directive-audit.py --brief`
 
 ### Layer 3 — INVESTIGATIVE (deep-dive)
 
-17. **Contagion-aware priority ranking** — from `.priority-ranking.json`
-18. **Statement triage** — `LIKELY_FALSE / POISONED / SUSPICIOUS / LIKELY_TRUE`
-19. **Near-complete proof sketches** (>70% done)
-20. **Axiom dependency per target** — per-target axioms + validating experiments + trust levels
-21. **Axiom stratification** — trust-level distribution
-22. **Conditional-form tautologies** — done-count inflation check
-23. **Axiom-experiment dependency matrix** — coverage headline
-24. **Experiment benchmark** — empirical grounding stats
-25. **Cross-session digest** (last 40 sessions, top 12 per category) — patterns, discoveries, pivots, stucks, difficulty-revisions, struggles, explanations. *Doubled from 20/6 → 40/12 in session 274.*
-26. **Difficulty calibration errors** — over-rated / under-rated split from activity.log, last 160 events (doubled from 80 in session 274)
-27. **Cheat detectors** — unused-hypothesis, axiom-discharge, exfalso-vacuous scans
-28. **Target knowledge** — accumulated per-target learning
-29. **Batch targets** — easy/trivial sorrys grouped by file
-30. **Codebase audit** (dynamic, by difficulty + file)
+23. **Contagion-aware priority ranking** — from `.priority-ranking.json`
+24. **Statement triage** — `LIKELY_FALSE / POISONED / SUSPICIOUS / LIKELY_TRUE`
+25. **Dead-ends index (sorrys with 2+ failed attempts)** *(s311)* — from `attempt-log.py --deadends`
+26. **Near-complete proof sketches (>70% done)** — from `extract-sketches.py` / `.sketch-db.json`
+27. **Axiom dependency per target** — per-target axioms + validating experiments + trust levels
+28. **Axiom stratification (trust levels)** — trust-level distribution
+29. **Conditional-form tautologies (done-count inflation check)** — `detect-conditional-form.py` output
+30. **Calibration delta (sorry-db changes since last briefing)** *(s310)* — diff of difficulty/status across `.sorry-db` and `.sorry-db.prev-briefing`
+31. **Axiom-experiment dependency matrix** — coverage headline
+32. **Experiment benchmark (empirical grounding)** — count + per-domain breakdown of `Validation/*.lean` benchmarks
+33. **Cross-session digest (last 80 sessions, top 20 per category)** — patterns, discoveries, pivots, stucks, difficulty-revisions, struggles, explanations
+34. **Difficulty calibration errors (last 160 events)** — over-rated / under-rated split from activity.log
+35. **Cheat detectors** — unused-hypothesis, axiom-discharge, exfalso-vacuous scans
+36. **Target knowledge (accumulated, per target)** — from per-target knowledge bundles
+37. **Batch targets (easy/trivial grouped by file)** — for parallel-prove orchestration
+38. **Codebase audit (dynamic, by difficulty + file)** — output of `codebase-audit.py`
 
 ### Layer 4 — REFERENCE (on-demand context)
 
-31. **Open questions carried forward** — Claude.Nature.md core koans + per-session unresolved (window doubled: 24 → 48 sessions scanned; top 8 → top 16 carry-overs; per-entry cap 800 → 1600 chars in session 274)
-32. **Docs excerpts** — top-3 from `GOTCHAS.md`, 5 pillars from `STRATEGY.md`, attempt ladder from `EFFORT-PROTOCOL.md`, `FRONTIER-RESEARCH.md` readiness
-33. **Intelligence summary** — emission compliance, retrospective, journal quality, analytics
-34. **Emission health** — daemon status, queue depth, last emission timestamp
-35. **Recent session context** — compact 16-session table with proved count + goal (doubled from 8 in session 274)
-36. **Session history synthesis** — full bodies of last 10 sessions (doubled from 5 in session 274) for long-chain context
-37. **Changes since last session** — git log + diff stat
-38. **Hypothesis annotations** — tagged `phys-docs` annotations
-39. **Lean file index** — filtered to files with open sorrys + modified-this-week
+39. **Open questions carried forward (unresolved koans)** — `Claude.Nature.md` koans + last 48 sessions' open-questions, top 16 carry-overs, ≤ 1600 chars per entry
+40. **Docs excerpts (pitfalls · pillars · effort ladder)** — top-3 from `GOTCHAS.md`, 5 pillars from `STRATEGY.md`, attempt ladder from `EFFORT-PROTOCOL.md`, `FRONTIER-RESEARCH.md` readiness
+41. **Papers index (per-domain summary)** *(s308 trim)* — compact ~1.2 KB per-domain summary; full per-paper listing on demand via `python3 scripts/papers-index.py`
+42. **Intelligence summary (compliance · retro · journal · analytics)** — emission compliance, retrospective, journal quality, analytics
+43. **Emission health (daemons · queue · last activity)** — daemon status, queue depth, last emission timestamp
+44. **Recent session context (last 16, compact)** — compact session table with proved count + goal
+45. **Session history synthesis (last 30, full bodies)** — full bodies of last 30 sessions for long-chain context (always regenerated in-process to avoid `TMPDIR_SESSION` race)
+46. **Changes since last session (git)** — git log + diff stat
+47. **Hypothesis annotations** — tagged `phys-docs` annotations
+48. **Lean file index (filtered: open-sorrys + recent)** — files with open sorrys + modified-this-week
 
 ### Layer 5 — SELF-AUDIT
 
-40. **Known blind spots** — stale/missing/invalid input sources flagged by `briefing-self-audit.py`
-41. **Your instructions for session N** — task-relevant 10-step checklist
+49. **Known blind spots (what this briefing didn't tell you)** — stale / missing / invalid input sources flagged by `briefing-self-audit.py`, including the s403 doc-drift checks
+50. **Your instructions for session N** — task-relevant 10-step checklist
+
+Plus two tier-header sections that the composer wraps around the
+`REFERENCE` and `SELF-AUDIT` block lists when emitting them as
+lazy-loaded tiers (`## REFERENCE tier (lazy-loaded)` and
+`## SELF-AUDIT tier (lazy-loaded)`). These count toward the 51 `##`
+sections rendered in the briefing but do not carry their own helper or
+section function.
 
 ## Helpers
 
@@ -159,9 +181,16 @@ All live in `scripts/`. Each reads from static project state, never mutates.
 | `cross-session-digest.py` | Patterns/pivots/discoveries across last N sessions | `JOURNAL/activity.log` |
 | `axiom-target-deps.py` | Per-target axiom deps + validating experiments | `.axiom-dependency-matrix.json`, `.axiom-stratification.json` |
 | `docs-excerpts.py` | Top-3 from GOTCHAS/STRATEGY/EFFORT/FRONTIER | `docs/*.md` |
-| `briefing-self-audit.py` | Input freshness + blind-spot ribbon | all scanner JSONs |
+| `briefing-self-audit.py` | Input freshness + blind-spot ribbon + s403 doc-drift checks | all scanner JSONs, `scripts/compose-briefing.py`, this doc |
 | `plausible-plays.py` | 3-4 synthesized plays from budget + state + heartbeat | `.sorry-db`, `.priority-ranking.json`, `Claude.Nature.md`, `data/experiment-benchmark.json` |
-| `llm-narrative-synthesis.py` *(session 274)* | `claude -p` one-shot narrative synthesis (texture · threads · tensions · directional reads) for the BRIEF tier. Content-hash cached under `.llm-narrative-cache/`. | last 10 journals (trimmed to load-bearing sections), `extract-heartbeat-digest.py --last 20`, `cross-session-digest.py --last-sessions 40 --top 12`, `Claude.Nature.md` koans, `.sorry-db` snapshot |
+| `llm-narrative-synthesis.py` *(s274; nested-skip s403)* | `claude -p` one-shot narrative synthesis (texture · threads · tensions · directional reads) for the BRIEF tier. Content-hash cached under `.llm-narrative-cache/`. Nested-mode (`CLAUDECODE=1`) renders banner-only without the stale body — see *Nested Claude Code session* below. | last 10 journals (trimmed to load-bearing sections), `extract-heartbeat-digest.py --last 20`, `cross-session-digest.py --last-sessions 80 --top 20`, `Claude.Nature.md` koans, `.sorry-db` snapshot |
+| `regime-detect.py` *(s308)* | PROOF / HOUSEKEEPING / LAND classifier; writes `.regime.json` as side effect | `.sorry-db`, `_sorry_classify.py` per-sorry routing |
+| `_sorry_classify.py` *(s308)* | Per-sorry routing into `permanent` / `fatigued_blocker` / `attackable`; imported by composer, effort-check, strategy-card | `.sorry-db` |
+| `governance-state.py` *(s311)* | Proposal queue + temporal awareness + governance aggregator capsule | `.temporal-state.json`, `.proposal-queue.json` |
+| `directive-audit.py` *(s311)* | Directive-drift report (which standing directives have been honored / drifted in last N sessions) | `JOURNAL/session-*.md`, `DIRECTIVES.md` |
+| `papers-index.py --summary` *(s308 trim)* | Per-domain summary of `Papers/*.html` (~1.2 KB; full listing on-demand) | `Papers/modules/` |
+| `attempt-log.py --deadends` | Sorrys with ≥ 2 failed attempts in recent history | `.attempt-log.json` |
+| `effort-check.py --briefing` *(s311)* | Per-target RED/YELLOW/GREEN under-investment verdicts; permanent/fatigued classes routed elsewhere by `_sorry_classify.py` | `.effort-summary.json`, `.sorry-db` |
 
 Each helper handles missing inputs gracefully (returns `_(source unavailable)_`).
 None raise; the composer never crashes from a helper failure — it renders
@@ -179,7 +208,7 @@ threads, decelerating ones, tensions the project is holding in suspension.
 - **Inputs.** Last 10 journals (trimmed to load-bearing sections only: Goal /
   What-we-proved / What-we-advanced / What-worked / Lessons / Next-notes /
   Open-questions / Surprises — code fences dropped), `extract-heartbeat-digest.py
-  --last 20`, `cross-session-digest.py --last-sessions 40 --top 12`, the
+  --last 20`, `cross-session-digest.py --last-sessions 80 --top 20`, the
   `Claude.Nature.md` koans block (up to 3000 chars), and a one-line sorry-db
   snapshot. Hard cap 200KB combined.
 - **Prompt.** Asks for **700–1400 words** structured in six fixed sections:
@@ -190,16 +219,47 @@ threads, decelerating ones, tensions the project is holding in suspension.
 - **Cache.** SHA1 of the digest → `.llm-narrative-cache/<key>.md`. Re-runs
   inside the same input-state are free. Cache GCs to most-recent 20 entries.
 - **Graceful degradation.** If `claude` is missing, unauthenticated, times
-  out, or returns empty, the composer's `s_llm_narrative()` renders the
-  fallback stub without failing the rest of the briefing.
+  out, or returns empty, the helper falls forward to the most recent cached
+  synthesis with a `⚠ STALE NARRATIVE` banner.
+
+### Nested Claude Code session — narrative deferred (s403)
+
+When the env var `CLAUDECODE` (or `CLAUDE_CODE_ENTRYPOINT`) is set, the
+helper is running *inside* a Claude Code session — recursive `claude -p`
+calls are blocked by the parent harness. Before s403 the helper served
+the most recent cached synthesis with a soft `ℹ NESTED SESSION` banner;
+the s403 audit found the cache was 79+ sessions stale (last fresh:
+session 311) and the section was reading as authoritative current
+context. **Project policy: thematic reads are not directional signal
+once the gap is more than a handful of sessions, and presenting a
+session-311 read at session 403 is worse than rendering nothing.**
+
+The helper now emits a banner-only block in nested mode:
+
+- States that refresh is deferred and that `claude -p` is blocked.
+- Names the last fresh session number, the cache timestamp, and the
+  staleness gap (when both numbers are available).
+- Points at `python3 scripts/llm-narrative-synthesis.py --force` from a
+  fresh terminal (no `CLAUDECODE`) or a cron context as the refresh path.
+- Does **not** print the cached narrative body. The reader's
+  load-bearing signal in BRIEF comes from the heartbeat digest, the
+  strategic carry-forward, and the plausible plays — those carry the
+  directional weight in nested mode.
+
+The cache itself is preserved; `--force` from a fresh terminal still
+reads/writes the same `.llm-narrative-cache/<key>.md`. Stats and error
+logs (`.llm-narrative.stats.json`, `.llm-narrative.error.log`) are
+untouched in nested mode — nested-skip is not counted as a failure.
 
 **Why this lives in BRIEF and not REFERENCE.** The BRIEF tier carries
 *load-bearing strategic signal.* Heartbeats are verbatim prior voice;
-carry-forward is deduped prior directives; the LLM narrative is the *read*
-of the prior voice — the gestalt that emerges only when you hold 10 sessions
-and 20 heartbeats in mind at once. It's meant to be read before the awareness
-layer so concrete numeric state (build status, sorry counts, priority
-ranking) can be interpreted through the narrative, not reduced to it.
+carry-forward is deduped prior directives; the LLM narrative (when it
+runs fresh) is the *read* of the prior voice — the gestalt that emerges
+only when you hold 10 sessions and 20 heartbeats in mind at once. It's
+meant to be read before the awareness layer so concrete numeric state
+can be interpreted through the narrative, not reduced to it. In nested
+mode the section becomes a single deferral banner; the surrounding
+BRIEF sections still anchor the layer.
 
 **When to tune.** If the narrative starts sounding formulaic (same six
 headings producing similar prose), rotate the prompt template in
@@ -275,27 +335,33 @@ SESSION_ID=test TMPDIR_SESSION=/tmp/test-tmp PROJECT_DIR=$(pwd) \
   python3 scripts/compose-briefing.py
 ```
 
-## Comparison: v1 vs v2 vs v2.2 (session 274)
+## Comparison: v1 → v2 → v2.2 → v2.3 (session 403)
 
-| | v1 (heredoc) | v2 (267, composer) | v2.2 (274, 1M-context · LLM synthesis) |
-|---|---|---|---|
-| Implementation | bash heredoc in start-session.sh | Python composer + 10 helpers | + 11th helper `llm-narrative-synthesis.py` (spends Claude tokens) |
-| Sections | 23 | 44 | 45 |
-| Ordering | Execution order of scanners | Attention economics | unchanged (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) |
-| Heartbeat digest | None | Last 3 | Last 20 |
-| Carry-forward window | None | Last 5 journals · top 8 | Last 20 journals · top 24 |
-| Plausible plays | None | 3-4 | unchanged |
-| Cross-session digest | None | Last 20 sessions · top 6 | Last 40 sessions · top 12 |
-| Full-body history | None | Last 5 sessions | Last 10 sessions |
-| Session context table | None | Last 8 | Last 16 |
-| Difficulty calibration window | None | Last 80 events · top 6 | Last 160 events · top 12 |
-| Open-questions scan | None | Last 24 sessions · top 8 | Last 48 sessions · top 16 |
-| LLM-synthesized narrative | None | None | **NEW** — 700-1400-word thematic synthesis in BRIEF tier, content-hash cached |
-| Self-audit | None | Input freshness | unchanged |
-| Section fingerprints | None | SHA1 | unchanged |
-| Prev-briefing diff | None | `.session-briefing.prev.md` + Δ | unchanged |
-| Size typical | ~103KB | ~90KB | ~180-260KB (wider windows + LLM section) |
-| Empty sections | Several | 0 | 0 |
+| | v1 (heredoc) | v2 (s267, composer) | v2.2 (s274, 1M-context · LLM) | v2.3 (s308–s403, governance · drift detection) |
+|---|---|---|---|---|
+| Implementation | bash heredoc in start-session.sh | Python composer + 10 helpers | + `llm-narrative-synthesis.py` (spends Claude tokens) | + `regime-detect.py`, `_sorry_classify.py`, `governance-state.py`, `directive-audit.py`, `papers-index.py --summary`, doc-drift checks |
+| Sections | 23 | 44 | 45 | **51** (one conditional) |
+| Ordering | Execution order | Attention economics | unchanged | unchanged (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) |
+| Heartbeat digest | None | Last 3 | Last 20 | unchanged |
+| Carry-forward window | None | Last 5 journals · top 8 | Last 20 journals · top 24 | unchanged |
+| Plausible plays | None | 3-4 | unchanged | unchanged |
+| Cross-session digest | None | Last 20 sessions · top 6 | Last 40 sessions · top 12 | **Last 80 sessions · top 20** |
+| Full-body history | None | Last 5 sessions | Last 10 sessions | **Last 30 sessions** |
+| Session context table | None | Last 8 | Last 16 | unchanged |
+| Difficulty calibration window | None | Last 80 events · top 6 | Last 160 events · top 12 | unchanged |
+| Open-questions scan | None | Last 24 sessions · top 8 | Last 48 sessions · top 16 | unchanged |
+| Regime classification (PROOF/HOUSEKEEPING/LAND) | None | None | None | **NEW (s308)** — `regime-detect.py`; gates loop scoping (LAND informational since s397) |
+| Permanent-by-design routing | None | None | None | **NEW (s308)** — `_sorry_classify.py` keeps paper-§8 admissions clear of effort audit |
+| Governance capsule | None | None | None | **NEW (s311)** — proposal queue + temporal awareness + governance aggregator |
+| Directive-drift audit | None | None | None | **NEW (s311)** — `directive-audit.py --brief` |
+| Papers index | None | Full per-paper listing (66 KB) | unchanged | **Per-domain summary (~1.2 KB)** (s308 trim) |
+| LLM narrative — fresh path | None | None | **700-1400-word synthesis in BRIEF, cached** | unchanged |
+| LLM narrative — nested mode | n/a | n/a | Stale cache served with soft `ℹ` banner | **Banner-only deferral** (s403) — no stale body |
+| Self-audit | None | Input freshness | unchanged | + LLM-degradation, policy-violation, carryforward-race, regime-missing, **doc-drift checks** (s308 + s403) |
+| Section fingerprints | None | SHA1 | unchanged | unchanged |
+| Prev-briefing diff | None | `.session-briefing.prev.md` + Δ | unchanged | + per-section change list |
+| Size typical | ~103 KB | ~90 KB | ~180-260 KB | **~80 KB** (papers trim + nested-mode narrative banner) |
+| Empty sections | Several | 0 | 0 | 0 (only `_(no…)_` placeholder lines for genuinely-empty data) |
 
 ## Session-specific wisdom
 
@@ -310,10 +376,16 @@ before running `make session`.
 and `plausible-plays.py` accept either form. When adding new label parsers,
 check both variants.
 
-**The self-audit catches absence, not wrongness.** If a helper produces
-incorrect-but-non-empty output, the self-audit won't flag it. Future work:
-plausibility checks per section (e.g., "does the heartbeat digest contain
-a session number within 5 of the latest journal?").
+**The self-audit catches absence and a growing set of wrongness signals.**
+The original v2 audit only checked freshness and JSON validity. Successive
+audits added plausibility checks: heartbeat session-number staleness
+(s274), permanent-by-design policy violations (s308), LLM-narrative
+degradation tied to recent attempts only (s403), carryforward race,
+regime-missing, doc-drift between `compose-briefing.py` and this doc
+(s403 — section count, title set, cross-session window). When a helper
+produces *incorrect-but-non-empty* output that none of these checks
+catch, add a new check rather than relying on review — the self-audit
+ribbon is the load-bearing place for these signals.
 
 ## See also
 

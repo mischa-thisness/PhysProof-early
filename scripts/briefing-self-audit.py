@@ -166,27 +166,41 @@ def main() -> int:
 
     # Stale-cache-not-used: if LLM narrative is failing consistently AND a fresh
     # cache exists, the briefing should be falling forward to the cache. Flag
-    # if the stats file is missing or showing ≥ 3 consecutive failures.
+    # if the stats file is missing or showing ≥ 3 consecutive failures, BUT
+    # only when the failures are recent — since s403 the helper short-circuits
+    # in nested Claude Code sessions without recording an attempt, so a
+    # `last_attempt_at` more than a week old means we're in nested-skip mode
+    # and the historical counter is no longer load-bearing.
     narrative_stats = pd / ".llm-narrative.stats.json"
     if narrative_stats.exists():
         try:
             st = json.loads(narrative_stats.read_text(encoding="utf-8", errors="replace"))
             fails = int(st.get("consecutive_failures", 0))
-            if fails >= 3:
+            last_attempt = st.get("last_attempt_at", "")
+            stats_recent = True
+            try:
+                last_dt = dt.datetime.strptime(last_attempt[:19], "%Y-%m-%d %H:%M:%S")
+                stats_recent = (dt.datetime.now() - last_dt).total_seconds() < 7 * 86400
+            except (ValueError, TypeError):
+                # Unparseable last_attempt → treat as recent so we don't
+                # accidentally suppress real degradation.
+                stats_recent = True
+            if fails >= 3 and stats_recent:
                 cache_dir = pd / ".llm-narrative-cache"
                 has_cache = cache_dir.exists() and any(cache_dir.glob("*.md"))
                 if has_cache:
                     concerns.append(
                         f"- **LLM NARRATIVE DEGRADED:** {fails} consecutive `claude -p` "
-                        f"failures; fresh cache present. Verify the briefing's narrative "
-                        f"section shows the STALE-fallback banner; see "
-                        f"`.llm-narrative.error.log`."
+                        f"failures (last attempt {last_attempt}); fresh cache present. "
+                        f"Verify the briefing's narrative section shows the STALE-fallback "
+                        f"banner; see `.llm-narrative.error.log`."
                     )
                 else:
                     concerns.append(
-                        f"- **LLM NARRATIVE DOWN:** {fails} consecutive failures AND no "
-                        f"cache available. Briefing will render hard-fail fallback; "
-                        f"investigate `.llm-narrative.error.log` before next session."
+                        f"- **LLM NARRATIVE DOWN:** {fails} consecutive failures (last "
+                        f"attempt {last_attempt}) AND no cache available. Briefing will "
+                        f"render hard-fail fallback; investigate `.llm-narrative.error.log` "
+                        f"before next session."
                     )
         except Exception:
             pass
@@ -238,6 +252,99 @@ def main() -> int:
         a = age_seconds(stamp)
         if a > 6 * 3600:
             concerns.append(f"- **BUILD STAMP STALE:** `.build-clean-stamp` age {fmt_age(a)}")
+
+    # Doc-drift check (added in s403 audit): keep `docs/BRIEFING-SYSTEM.md` in
+    # sync with `scripts/compose-briefing.py`. Counts the actual `*_blocks.append(`
+    # calls in the composer and compares against the section count documented in
+    # the doc; also extracts section titles from both and reports any in code-but-
+    # not-doc or doc-but-not-code. Catches the class of drift that the s403 audit
+    # exposed: doc said 45 sections, composer had 50; cross-session window doc
+    # said 40/12, code used 80/20.
+    composer = pd / "scripts" / "compose-briefing.py"
+    doc = pd / "docs" / "BRIEFING-SYSTEM.md"
+    if composer.exists() and doc.exists():
+        try:
+            code = composer.read_text(encoding="utf-8", errors="replace")
+            doc_text = doc.read_text(encoding="utf-8", errors="replace")
+            code_titles = re.findall(
+                r'^\s+\w+_blocks\.append\(\(\s*[fr]?"([^"]+)"',
+                code,
+                flags=re.MULTILINE,
+            )
+            actual_count = len(code_titles)
+            m = re.search(r"renders\s+(\d+)\s+`?##`?\s+sections", doc_text)
+            documented_count = int(m.group(1)) if m else None
+            if documented_count is not None and documented_count != actual_count:
+                concerns.append(
+                    f"- **DOC DRIFT — section count:** `compose-briefing.py` has "
+                    f"{actual_count} `*_blocks.append` calls; "
+                    f"`docs/BRIEFING-SYSTEM.md` says {documented_count}. Update "
+                    f"either the doc's L88 'renders N `##` sections' claim or "
+                    f"the composer's `compose()` block lists."
+                )
+
+            # Best-effort title-set diff. Sections are documented in the
+            # numbered lists under `## Section ordering` (Layer 1-5). The doc
+            # uses bolded titles; the code uses raw strings. Match leniently.
+            ord_block = re.search(
+                r"## Section ordering.*?(?=\n##\s|\Z)",
+                doc_text,
+                flags=re.DOTALL,
+            )
+            if ord_block:
+                doc_titles_raw = re.findall(
+                    r"\d+\.\s+\*\*([^*]+?)\*\*",
+                    ord_block.group(0),
+                )
+                # Strip parentheticals (e.g. "Cross-session digest (last 80
+                # sessions)" vs "Cross-session digest (last 80 sessions, top
+                # 20 per category)") and trailing em-dash qualifiers before
+                # normalizing — the doc's prose qualifier doesn't have to match
+                # the code's literal string token-for-token.
+                def norm(s: str) -> str:
+                    s = re.sub(r"\([^)]*\)", "", s)
+                    s = re.sub(r"[—–]\s.*$", "", s)
+                    return re.sub(r"[^a-z0-9]+", "", s.lower())
+                code_norm = {norm(t) for t in code_titles}
+                doc_norm = {norm(t) for t in doc_titles_raw}
+                in_code_only = sorted(code_norm - doc_norm)
+                in_doc_only = sorted(doc_norm - code_norm)
+                # Tolerate up to 3 minor naming drifts (titles get rephrased
+                # frequently); flag only structural divergence.
+                if len(in_code_only) > 3 or len(in_doc_only) > 3:
+                    titles_by_norm = {norm(t): t for t in code_titles}
+                    sample = ", ".join(
+                        f"`{titles_by_norm.get(n, n)}`" for n in in_code_only[:5]
+                    )
+                    concerns.append(
+                        f"- **DOC DRIFT — section titles:** {len(in_code_only)} "
+                        f"section(s) in `compose-briefing.py` not in "
+                        f"`docs/BRIEFING-SYSTEM.md` (sample: {sample}); "
+                        f"{len(in_doc_only)} doc-only entries. Refresh the "
+                        f"`## Section ordering` block in BRIEFING-SYSTEM.md."
+                    )
+
+            # Window-size drift: spot-check the cross-session digest window.
+            cs_code = re.search(
+                r'cross-session-digest\.py.*?--last-sessions",\s*"(\d+)".*?--top",\s*"(\d+)"',
+                code,
+                flags=re.DOTALL,
+            )
+            cs_doc = re.search(
+                r"cross-session digest.*?last\s+(\d+)\s+sessions.*?top\s+(\d+)",
+                doc_text,
+                flags=re.IGNORECASE,
+            )
+            if cs_code and cs_doc:
+                if cs_code.groups() != cs_doc.groups():
+                    concerns.append(
+                        f"- **DOC DRIFT — cross-session window:** code uses "
+                        f"`--last-sessions {cs_code.group(1)} --top {cs_code.group(2)}`; "
+                        f"doc says `last {cs_doc.group(1)} sessions, top {cs_doc.group(2)}`. "
+                        f"Update BRIEFING-SYSTEM.md."
+                    )
+        except Exception:
+            pass
 
     if not concerns:
         print("*No known blind spots — all upstream data sources are fresh and valid.*")

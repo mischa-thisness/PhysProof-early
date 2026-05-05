@@ -296,6 +296,16 @@ PID_INSTANCE_SORRYS=$!
 ) > "$TMPDIR_SESSION/vacuous-axioms.out" &
 PID_VACUOUS_AXIOMS=$!
 
+# 4o-bis. Mathlib gaps refresh (writes .mathlib-gaps.json — input to
+# mathlib-blocker-inventory.py in the briefing). end-session.sh runs
+# `--summary` which does NOT update the JSON, so without this hook the
+# briefing's In-house build-queue inventory section reads stale gaps.
+# Wired into wave 1 in s403 audit.
+(
+    python3 scripts/mathlib-gaps.py --json 2>/dev/null > /dev/null || echo "(mathlib-gaps refresh failed)"
+) > "$TMPDIR_SESSION/mathlib-gaps.out" &
+PID_MATHLIB_GAPS=$!
+
 # 4p. Citation lint (sorry REFERENCE documentation coverage)
 (
     bash scripts/citation-lint.sh --summary 2>/dev/null || echo "(citation lint failed)"
@@ -476,6 +486,7 @@ wait $PID_STRUCT_FIELDS || { echo "   (struct fields failed)"; PARALLEL_FAILURES
 wait $PID_TAUTOLOGIES || { echo "   (tautologies failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_INSTANCE_SORRYS || { echo "   (instance sorrys failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_VACUOUS_AXIOMS || { echo "   (vacuous axioms failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_MATHLIB_GAPS   || { echo "   (mathlib-gaps refresh failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_CITATION_LINT  || { echo "   (citation lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_DASHBOARD_YAML || { echo "   (dashboard yaml lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_PROOF_CHAIN    || { echo "   (proof chain lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
