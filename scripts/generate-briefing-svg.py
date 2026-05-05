@@ -212,32 +212,56 @@ def metaphor_weather(session_id, build_ok, total, done, ready, stuck, pct, score
 
 
 def metaphor_strata(session_id, build_ok, total, done, ready, stuck, pct, score, pal):
-    """Geological strata layers — proved = deep foundation, open = surface."""
+    """Geological strata layers — proved = deep foundation, open/stuck = surface, fossils = ready/stuck."""
     parts = []
-    total_all = done + total
+    # Both open and stuck belong above the proved foundation
+    surface_count = total + stuck
+    total_all = done + surface_count
     if total_all == 0:
         total_all = 1
     # Done layer (deep, solid)
     done_h = max(5, int(55 * done / total_all))
     done_y = 70 - done_h
-    parts.append(f'<rect x="0" y="{done_y}" width="900" height="{done_h}" fill="{pal["warm"]}" opacity="0.12"/>')
-    # Striation lines in done layer
-    for i in range(done_h // 6):
+    parts.append(f'<rect x="0" y="{done_y}" width="900" height="{done_h}" fill="{pal["warm"]}" opacity="0.14"/>')
+    # Striation lines in done layer — varied amplitude/opacity/width per layer for rock texture
+    n_strata = max(1, done_h // 6)
+    for i in range(n_strata):
         ly = done_y + 3 + i * 6
+        amp = random.uniform(0.8, 2.5)
+        op = random.uniform(0.10, 0.28)
+        sw = random.uniform(0.3, 0.7)
         jitter_points = []
-        for x in range(0, 901, 10):
-            jy = ly + random.uniform(-0.5, 0.5)
+        for x in range(0, 901, 8):
+            jy = ly + random.uniform(-amp, amp)
             jitter_points.append(f"{x},{jy:.1f}")
-        parts.append(f'<polyline points="{" ".join(jitter_points)}" fill="none" stroke="{pal["warm"]}" stroke-width="0.3" opacity="0.15"/>')
-    # Open layer (surface, rougher)
-    open_h = max(3, int(55 * total / total_all))
-    open_y = done_y - open_h
-    parts.append(f'<rect x="0" y="{max(5,open_y)}" width="900" height="{open_h}" fill="{pal["accent"]}" opacity="0.08"/>')
-    # Fossil markers (ready sorrys)
-    for _ in range(min(ready, 8)):
+        parts.append(f'<polyline points="{" ".join(jitter_points)}" fill="none" stroke="{pal["warm"]}" stroke-width="{sw:.1f}" opacity="{op:.2f}"/>')
+    # Open surface layer — minimum 6px so it remains visible at near-done state
+    open_h = max(6, int(55 * surface_count / total_all))
+    open_y = max(5, done_y - open_h)
+    parts.append(f'<rect x="0" y="{open_y}" width="900" height="{open_h}" fill="{pal["accent"]}" opacity="0.10"/>')
+    # Irregular top edge — the unconsolidated surface
+    surface_points = [f"0,{open_y}"]
+    for x in range(20, 900, 20):
+        sy = open_y + random.uniform(-1.5, 1.5)
+        surface_points.append(f"{x},{sy:.1f}")
+    surface_points.append(f"900,{open_y}")
+    parts.append(f'<polyline points="{" ".join(surface_points)}" fill="none" stroke="{pal["accent"]}" stroke-width="0.6" opacity="0.45"/>')
+    # Fossil markers (ready) — round circles in the foundation
+    for _ in range(min(ready, 6)):
         fx = random.uniform(50, 850)
         fy = random.uniform(done_y + 2, 68)
-        parts.append(f'<circle cx="{fx:.0f}" cy="{fy:.0f}" r="{random.uniform(1,2.5):.1f}" fill="{pal["primary"]}" opacity="0.35"/>')
+        parts.append(f'<circle cx="{fx:.0f}" cy="{fy:.0f}" r="{random.uniform(1,2.2):.1f}" fill="{pal["primary"]}" opacity="0.45"/>')
+    # Stuck markers — small X marks (intractable, exposed at the surface)
+    for _ in range(min(stuck, 5)):
+        fx = random.uniform(60, 840)
+        fy = random.uniform(done_y + 4, 66)
+        parts.append(f'<line x1="{fx-2.2:.0f}" y1="{fy-2.2:.0f}" x2="{fx+2.2:.0f}" y2="{fy+2.2:.0f}" stroke="{pal["warm"]}" stroke-width="0.9" opacity="0.55"/>')
+        parts.append(f'<line x1="{fx-2.2:.0f}" y1="{fy+2.2:.0f}" x2="{fx+2.2:.0f}" y2="{fy-2.2:.0f}" stroke="{pal["warm"]}" stroke-width="0.9" opacity="0.55"/>')
+    # Occasional fault line — a diagonal cut through the strata
+    if random.random() < 0.5:
+        fx = random.uniform(120, 780)
+        fx2 = fx + random.uniform(-25, 25)
+        parts.append(f'<line x1="{fx:.0f}" y1="{open_y}" x2="{fx2:.0f}" y2="68" stroke="{pal["text"]}" stroke-width="0.4" opacity="0.18"/>')
     return '\n'.join(parts)
 
 
