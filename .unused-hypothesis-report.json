@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-05T03:01:02.183586+00:00",
+  "generated": "2026-05-05T03:26:31.201115+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -198,6 +198,17 @@
       "total_hypotheses": 1,
       "confidence": "high",
       "proof_preview": "by                                            have hTsym : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa   have hTsa : IsSelfAdjoint T := hTsym.isSelfAdjoint   have hTpos "
+    },
+    {
+      "name": "signed_riesz_nonzero_measure",
+      "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
+      "line": 129,
+      "unused": [
+        "h\u03c6"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "high",
+      "proof_preview": "by   sorry"
     },
     {
       "name": "spectralGenerator_extends",
@@ -1145,9 +1156,9 @@
     }
   ],
   "stats": {
-    "total_findings": 101,
+    "total_findings": 102,
     "findings_with_3plus": 7,
-    "high_confidence": 20,
+    "high_confidence": 21,
     "low_confidence": 81,
     "high_confidence_3plus": 3
   }

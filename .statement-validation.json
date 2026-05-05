@@ -1,12 +1,33 @@
 {
-  "generated": "2026-05-04T21:01:05.271775",
+  "generated": "2026-05-04T21:26:34.457320",
   "stats": {
-    "total": 0,
+    "total": 2,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 0,
+    "valid": 2,
     "duplicate_sets": 0
   },
-  "results": [],
+  "results": [
+    {
+      "name": "signed_riesz_representation",
+      "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
+      "line": 98,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem signed_riesz_representation (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : \u2203! \u03bc : SignedMeasure K, \u2200 f : C(K, \u211d), \u03c6 f = \u222b x, f x \u2202(\u03bc.toJordanDecomposition.posPart) - \u222b x, f x \u2202(\u03bc.toJordanDecomposition.negPart) := by",
+      "goal_state": null
+    },
+    {
+      "name": "signed_riesz_nonzero_measure",
+      "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
+      "line": 129,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem signed_riesz_nonzero_measure (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (h\u03c6 : \u03c6 \u2260 0) : \u2203 \u03bc : SignedMeasure K, \u03bc \u2260 0 \u2227 \u2200 f : C(K, \u211d), \u03c6 f = \u222b x, f x \u2202(\u03bc.toJordanDecomposition.posPart) - \u222b x, f x \u2202(\u03bc.toJordanDecomposition.negPart) := by",
+      "goal_state": null
+    }
+  ],
   "duplicates": {}
 }

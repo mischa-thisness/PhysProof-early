@@ -678,7 +678,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-04T21:01:05-06:00 -->
+<!-- Last updated: 2026-05-04T21:26:34-06:00 -->
 
 ## Current Project State
 
@@ -686,10 +686,10 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 3
+- Open: 5
 - Done: 783 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 0
+- Ready: 2
 - Blocked: 0
 - Stuck: 3
 
@@ -708,7 +708,7 @@ Build completed successfully.
 - `bosonSym_re_inner_nonneg` — session 237
 
 ### Sessions Completed
-       404 sessions
+       407 sessions
 
 ### Next Priority
 (check latest journal)

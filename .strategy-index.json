@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-04T21:00:43.590152",
+  "generated": "2026-05-04T21:26:13.689326",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16989,6 +16989,31 @@
       "type": "discovery",
       "context": "session_404",
       "description": "iter-3 charter audit: 5 more L2 retirement plans updated. Cumulative inventory: 11 of 30 axioms (37%) audited; ~8,400 LOC committed in-house across 9 new files + 4 extensions. Headline-class entries today: Cubitt-Perez-Wolf trio (~3-5k LOC, ItFromBit bridge) and the Clay-Prize integration via Target"
+    },
+    {
+      "type": "strategy",
+      "context": "session_405",
+      "description": "iter-4: continue L2 audit. Next batch: Berry-Keating (Riemann-pillar) + Lie smoothness trio (LieAlgValued1Form/2Form/LieGroupRep) + horizontalLift ODE pair (Picard-Lindel\u00f6f) + pathVelocity. ~6 axiom entries."
+    },
+    {
+      "type": "discovery",
+      "context": "session_405",
+      "description": "iter-4 audit: 6 more L2 retirement plans updated (Berry-Keating + horizontalLift ODE pair + pathVelocity pair + Lie smoothness trio). Cumulative: 17/30 (57%) audited; ~10,800 LOC declared in-house across 13 new files + 4 extensions. Layers covered: 7/15 (added Layer 6, Layer 7)."
+    },
+    {
+      "type": "strategy",
+      "context": "session_406",
+      "description": "iter-5: kernel metatheory + Hilbert symmetric/exterior power placeholders. Different framings: 5 IsDefEq* + typeCheck_sound get 'preserve as Lean4Lean external-library bridge' (proved upstream in Lean4Lean v4.29, axiomatized here for build independence); 2 SymPower/ExtPower inner-product placeholder"
+    },
+    {
+      "type": "discovery",
+      "context": "session_406",
+      "description": "iter-5 audit: 4 more L2 entries updated (SymPower/ExtPower pair + clebschGordan + margolus_levitin + courant_fischer). Cumulative: 21/30 (70%) audited; ~12,130 LOC declared in-house. Second observed file-collision dependency bonus: courant_fischer_intermediate_k_axiom and hermitian_eigenvalues\u2080_cont"
+    },
+    {
+      "type": "strategy",
+      "context": "session_407",
+      "description": "iter-6: shift from audit-documentation to real Lean. Begin Analysis/Measure/SignedRiesz.lean \u2014 the named in-house build target (iter-2) for multivariate_continuous_to_shallow_relu_uat_axiom. Charter Layer 3. Goal: imports + type definitions + signed-RMK theorem statement. ~50-100 LOC of compilable s"
     }
   ],
   "effectiveness": [
@@ -21044,7 +21069,7 @@
     "journal_insights": 2078,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 10,
+    "activity_events": 15,
     "effectiveness_scored": 269
   },
   "by_module": {
