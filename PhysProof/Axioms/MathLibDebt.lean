@@ -196,25 +196,59 @@ def mathlibDebtItems : List String :=
       -- Cybenko 1989 / Hornik 1991 / Leshno-Lin-Pinkus 1993. Single-output
       -- continuous target → single-hidden-layer ReLU MLP universal
       -- approximation theorem. Strictly weaker than the retired residual
-      -- (single-output, no `CertifiedNeuralApprox` wrapping). Mathlib
-      -- gap: signed Riesz-Markov-Kakutani / `SignedMeasure` infrastructure
-      -- (Mathlib v4.30 has positive-functional Riesz; signed-measure /
-      -- Hahn-Jordan decomposition still missing). Multivariate UAT
-      -- discharges via Hahn-Banach + signed-Riesz + ReLU-discriminatory.
-      -- Phases A-E of the retirement plan supply a constructive deep-MLP
-      -- approximation; this axiom closes the depth → shallow lift.
+      -- (single-output, no `CertifiedNeuralApprox` wrapping).
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Analysis/Measure/SignedRiesz.lean (NEW, ~400 LOC,
+      --     charter Layer 3): Hahn-Jordan-based signed RMK extension
+      --     over Mathlib's positive-functional rieszMeasure
+      --     (RieszMarkovKakutani.Real). Decomposes a bounded linear
+      --     functional φ : C(K, ℝ) → ℝ as φ⁺ - φ⁻ via Hahn decomposition,
+      --     then applies positive-Riesz to each piece. Builds on
+      --     Mathlib's SignedMeasure (VectorMeasure/Basic.lean) and
+      --     Hahn decomposition (VectorMeasure/Decomposition/Hahn.lean).
+      --   * PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean
+      --     (NEW, ~150 LOC, charter Layer 4-bridge): the ReLU
+      --     discriminatory property — ∫ relu(w·x + b) dμ = 0 ∀ w, b ⇒
+      --     μ = 0 (Cybenko 1989 Lemma 1, direct because ReLU is
+      --     non-zero on a half-space).
+      -- Discharge: Hahn-Banach (Mathlib's exists_extension_norm_eq) +
+      -- signed-RMK + ReLU-discriminatory contradicts a non-zero φ
+      -- vanishing on the closure of span{σ(w·x+b)}, so the closure is
+      -- all of C(K, ℝ). Phases A-E (sessions 345-348, ~1100 LOC)
+      -- supplied the polynomial-decomposition content; this axiom
+      -- closes the depth → shallow lift.
     "hermitian_eigenvalues₀_continuous",
       -- Weyl 1912 / Bhatia VI.2.1. Continuity of Hermitian eigenvalues in
       -- matrix entries. Closes neural_extends_bf_gap_detection_unconditional
       -- via the symmetrization bridge. Sessions 344+345 proved the slices
       -- k = ⟨n-1, _⟩ (smallest, s344) and k = ⟨0, _⟩ (largest, s345 Stream A)
-      -- redundantly via Rayleigh-iInf/iSup; mid-indices k ∈ {1, ..., n-2}
-      -- still require Mathlib's Courant-Fischer min-max with subspace
-      -- constraints (named referent: Matrix.IsHermitian.eigenvalues₀_minmax_subspaces).
+      -- redundantly via Rayleigh-iInf/iSup.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean
+      --     (NEW, ~200 LOC, charter Layer 1): Courant-Fischer min-max
+      --     formula λₖ(A) = min_{V dim k+1} max_{x ∈ V, ‖x‖=1} ⟨x, Ax⟩
+      --     for Hermitian A, with the subspace-restriction parametric
+      --     form. Builds on Mathlib's Rayleigh quotient infrastructure
+      --     (InnerProductSpace/Rayleigh.lean) which already covers
+      --     smallest and largest cases. The intermediate-k case
+      --     (related: courant_fischer_intermediate_k_axiom) follows by
+      --     induction on k via eigenvectorBasis + orthogonal-complement
+      --     restriction. Closes via continuity of finite-dim min-max
+      --     of continuous family of bounded operators.
     "stones_theorem_bijection_nontrivial_axiom",
       -- Stone 1932 / Reed-Simon VIII.8. Forward direction of Stone bijection
       -- via Borel functional calculus for unbounded self-adjoint operators.
       -- Closes the ¬ Subsingleton H branch of stones_theorem_unconditional.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+      --     (EXTEND existing, +~250 LOC, charter Layer 1): the existing
+      --     file carries the unitary→generator direction; the missing
+      --     piece is generator→unitary at the bijection level (the
+      --     non-trivial direction is established via PVM functional
+      --     calculus E_T ↦ U(t) = exp(itT) = ∫ exp(itλ) dE_T(λ)).
+      --     Composes Spectral integral (PVMIntegration.lean) +
+      --     unitary group construction. The trivial branch
+      --     (Subsingleton H) is already in StonesTheorem.lean.
     -- Session 345 (Stream D): jost_cpt_theorem decomposed into 4 named
     -- sub-axioms tracking the four ingredients of Jost's proof
     -- (forward-tube analyticity, Bargmann-Hall-Wightman, Jost-point
@@ -266,6 +300,20 @@ def mathlibDebtItems : List String :=
       -- Mercer's theorem + spectral theorem for compact self-adjoint
       -- integral operators on L²(G^N, Haar). Reed-Simon VI.14+VI.22.
       -- Closes the d≥2 ∧ L≥1 branch of transferMatrix_positive_unconditional.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Analysis/HilbertSchmidt.lean (EXTEND, +~300 LOC,
+      --     charter Layer 1): the file already carries the
+      --     Hilbert-Schmidt operator framework; what's missing is
+      --     compact-self-adjoint spectral square root via Mercer's
+      --     theorem + extension of CFC.sqrt to compact operators.
+      --     Builds on Mathlib's CFC.sqrt for bounded SA operators
+      --     (CStarAlgebra.ContinuousFunctionalCalculus.Sqrt) and
+      --     extends to compact case via spectral decomposition into
+      --     summable rank-one projections.
+      --   * PhysProof/Physics/QFT/Lattice/TransferMatrix.lean (USE):
+      --     consumer site for the d≥2 ∧ L≥1 branch.
+      --   This blocker also gates CPT, OS reconstruction, and
+      --   Berry-Keating axioms (per s336 transferMatrix_postmortem).
     "cubitt_perez_wolf_encoding",
     "cubitt_perez_wolf_encoding_computable",
     "cubitt_perez_wolf_encoding_halting",
@@ -301,10 +349,19 @@ def mathlibDebtItems : List String :=
       -- supplied by hdec, this gives the representing kernel Kinf with
       -- the same exponential bound. Closes the measure-theoretic
       -- ingredient of constructInfiniteVolumeLimit (six other OS axioms
-      -- handle the rest). Mathlib referent: Mathlib.Analysis.NormedSpace.WeakDual
-      -- (currently partial — provides the L^∞ unit ball weak-* topology
-      -- but not the weighted-norm Banach-Alaoglu specialization). Reed-Simon
-      -- Vol. I §IV.5; Bogachev Measure Theory Vol. II §6.
+      -- handle the rest). Reed-Simon Vol. I §IV.5; Bogachev Measure
+      -- Theory Vol. II §6.
+      -- Charter (s397, in-house) retirement plan:
+      --   * PhysProof/Analysis/Measure/WeightedBanachAlaoglu.lean
+      --     (NEW, ~250 LOC, charter Layer 3): the weighted-norm
+      --     Banach-Alaoglu specialization. Builds on Mathlib's
+      --     Mathlib.Analysis.NormedSpace.WeakDual (provides the L^∞
+      --     unit ball weak-* topology). The wrapper proves: weighted-
+      --     norm closed unit ball is weak-* compact, then extracts a
+      --     weak-* limit point of any sequence of kernels with uniform
+      --     exponential bound. Used by OS reconstruction infinite-
+      --     volume limit; sister theorems will reuse the same wrapper
+      --     for other weighted-L^∞ contexts.
     -- Session 342 additions: L5 audit phase 2 promotions
     "horizontalLift_ode_existence",
       -- Picard-Lindelof for horizontal lift on a principal bundle.
