@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Iosevka, 'Fira Mono', monospace">
+  <defs>
+    <linearGradient id="bg405" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0d1320"/>
+      <stop offset="1" stop-color="#161e2f"/>
+    </linearGradient>
+    <radialGradient id="hubGlow" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="#a060c0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#a060c0" stop-opacity="0.05"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg405)"/>
+
+  <!-- title -->
+  <text x="20" y="26" font-size="14" fill="#e8eaf2" font-weight="600">session 405 · iter-4 · the dependency hub surfaces</text>
+  <text x="20" y="44" font-size="10" fill="#8a93a8">17/30 audited · TangentData wiring is one ~600 LOC piece that gates 8 axioms across 3 retirement paths</text>
+  <line x1="20" y1="52" x2="880" y2="52" stroke="#2a324a" stroke-width="1"/>
+
+  <!-- central hub: TangentData wiring -->
+  <circle cx="450" cy="170" r="80" fill="url(#hubGlow)"/>
+  <circle cx="450" cy="170" r="48" fill="#3a2050" stroke="#a060c0" stroke-width="1.5"/>
+  <text x="450" y="166" font-size="11" fill="#e8c0e8" text-anchor="middle" font-weight="600">TangentData ↔</text>
+  <text x="450" y="180" font-size="11" fill="#e8c0e8" text-anchor="middle" font-weight="600">SmoothManifold</text>
+  <text x="450" y="200" font-size="9" fill="#c890d8" text-anchor="middle">~600 LOC</text>
+  <text x="450" y="212" font-size="9" fill="#c890d8" text-anchor="middle">Layer 6 + Layer 7</text>
+
+  <!-- three retirement paths radiating outward -->
+  <!-- path 1: horizontalLift (left, but right of progress meter) -->
+  <line x1="402" y1="170" x2="295" y2="195" stroke="#5a6280" stroke-width="1.2" opacity="0.7"/>
+  <g transform="translate(140, 178)">
+    <rect x="0" y="0" width="160" height="56" fill="#1a242c" stroke="#3a5060" stroke-width="0.8" rx="4"/>
+    <text x="80" y="16" font-size="10" fill="#7ec0e0" text-anchor="middle" font-weight="600">horizontalLift_ode_*</text>
+    <text x="80" y="30" font-size="9" fill="#9ea7bd" text-anchor="middle">existence + uniqueness</text>
+    <text x="80" y="46" font-size="9" fill="#5fa0c0" text-anchor="middle">HorizontalLiftPicard · NEW · ~500 · L7</text>
+  </g>
+
+  <!-- path 2: pathVelocity (top) -->
+  <line x1="450" y1="122" x2="450" y2="115" stroke="#5a6280" stroke-width="1.2" opacity="0.7"/>
+  <g transform="translate(345, 62)">
+    <rect x="0" y="0" width="210" height="50" fill="#1a242c" stroke="#3a5060" stroke-width="0.8" rx="4"/>
+    <text x="105" y="16" font-size="10" fill="#7ec0e0" text-anchor="middle" font-weight="600">pathVelocity_coords_*</text>
+    <text x="105" y="32" font-size="9" fill="#5fa0c0" text-anchor="middle">PathVelocityCoords.lean</text>
+    <text x="105" y="46" font-size="9" fill="#5fa0c0" text-anchor="middle">NEW · ~300 LOC · L7</text>
+  </g>
+
+  <!-- path 3: Lie smoothness (right) -->
+  <line x1="498" y1="170" x2="680" y2="120" stroke="#5a6280" stroke-width="1.2" opacity="0.7"/>
+  <g transform="translate(665, 95)">
+    <rect x="0" y="0" width="170" height="70" fill="#1a242c" stroke="#3a5060" stroke-width="0.8" rx="4"/>
+    <text x="85" y="16" font-size="10" fill="#7ec0e0" text-anchor="middle" font-weight="600">LieAlgValued{1,2}Form +</text>
+    <text x="85" y="30" font-size="10" fill="#7ec0e0" text-anchor="middle" font-weight="600">LieGroupRepIsSmooth</text>
+    <text x="85" y="48" font-size="9" fill="#5fa0c0" text-anchor="middle">SmoothBundleValuedForms.lean</text>
+    <text x="85" y="62" font-size="9" fill="#5fa0c0" text-anchor="middle">NEW · ~1,200 LOC · L6+L7</text>
+  </g>
+
+  <!-- below the hub: separate non-hub iter-4 entry -->
+  <g transform="translate(335, 240)">
+    <rect x="0" y="0" width="230" height="34" fill="#251a2c" stroke="#5a3060" stroke-width="0.8" rx="4"/>
+    <text x="115" y="14" font-size="10" fill="#d090d0" text-anchor="middle" font-weight="600">berry_keating_operator_existence</text>
+    <text x="115" y="28" font-size="9" fill="#a070b0" text-anchor="middle">RiemannHypothesis.lean +400 · L1+L15</text>
+  </g>
+
+  <!-- left annotation: progress meter -->
+  <g transform="translate(20, 80)">
+    <text x="0" y="0" font-size="10" fill="#7ec0e0" font-weight="600">audit progress</text>
+    <text x="0" y="22" font-size="20" fill="#e8eaf2" font-weight="700">17 / 30</text>
+    <text x="0" y="40" font-size="9" fill="#8a93a8">L2 axioms typed</text>
+    <text x="0" y="60" font-size="10" fill="#7ec0e0" font-weight="600">cumulative</text>
+    <text x="0" y="82" font-size="14" fill="#e8eaf2" font-weight="700">~10,800 LOC</text>
+    <text x="0" y="98" font-size="9" fill="#8a93a8">13 new + 4 ext</text>
+    <text x="0" y="118" font-size="10" fill="#7ec0e0" font-weight="600">layers</text>
+    <text x="0" y="140" font-size="14" fill="#e8eaf2" font-weight="700">9 / 15</text>
+    <text x="0" y="156" font-size="9" fill="#8a93a8">L1·L2·L3·L6</text>
+    <text x="0" y="168" font-size="9" fill="#8a93a8">L7·L9·L11·L12·L15</text>
+  </g>
+
+  <!-- caption strip -->
+  <line x1="20" y1="285" x2="880" y2="285" stroke="#2a324a" stroke-width="0.8"/>
+  <text x="20" y="297" font-size="9" fill="#8a93a8">the structural hub: building one wiring (TangentData ↔ Mathlib's SmoothManifoldWithCorners) cascades the retirement of 8 axioms across 3 charter Layer-7 paths</text>
+</svg>
