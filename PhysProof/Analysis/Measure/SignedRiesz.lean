@@ -79,6 +79,92 @@ variable {K : Type*} [TopologicalSpace K] [CompactSpace K] [T2Space K]
     `ContinuousMap` instances directly. -/
 example : ContinuousMap K ℝ = C(K, ℝ) := rfl
 
+/-! ### Positive part of a bounded linear functional (Folland §7.3 step 1)
+
+For a bounded linear functional `φ : C(K, ℝ) →L[ℝ] ℝ` and a non-negative
+`f ∈ C(K, ℝ)`, the positive-part value is
+
+    φ⁺(f) := sup { φ g : g ∈ C(K, ℝ), 0 ≤ g ≤ f }.
+
+Two structural lemmas pin down this construction at the set level: the
+candidate set is non-empty (g = 0 always works) and bounded above (by
+`‖φ‖ * ‖f‖`). With both, the supremum exists in ℝ and the rest of the
+Hahn-Jordan-of-functional construction follows by routine extension.
+-/
+
+/-- The candidate set of `φ`-values for the positive-part construction:
+    `{ φ g : 0 ≤ g ≤ f }`. -/
+def bddPosPartSet (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ)) : Set ℝ :=
+  { y | ∃ g : C(K, ℝ), (∀ x, 0 ≤ g x) ∧ (∀ x, g x ≤ f x) ∧ φ g = y }
+
+/-- The positive-part candidate set always contains `0`: take `g = 0`,
+    which satisfies `0 ≤ 0 ≤ f` whenever `f` is non-negative, and
+    `φ 0 = 0` by linearity. -/
+lemma bddPosPartSet_zero_mem (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ))
+    (hf : ∀ x, 0 ≤ f x) :
+    (0 : ℝ) ∈ bddPosPartSet φ f := by
+  refine ⟨0, ?_, ?_, ?_⟩
+  · intro x; simp
+  · intro x; simpa using hf x
+  · exact map_zero φ
+
+/-- The positive-part candidate set is non-empty whenever the target
+    `f` is point-wise non-negative. Witnessed by `g = 0`. -/
+lemma bddPosPartSet_nonempty (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ))
+    (hf : ∀ x, 0 ≤ f x) :
+    (bddPosPartSet φ f).Nonempty :=
+  ⟨0, bddPosPartSet_zero_mem φ f hf⟩
+
+/-- Every member of the positive-part candidate set is bounded above by
+    `‖φ‖ * ‖f‖`. The argument: for any admissible `g` (`0 ≤ g ≤ f`) we
+    have `|g x| = g x ≤ f x ≤ ‖f‖`, hence `‖g‖ ≤ ‖f‖`; the bound on
+    `φ g` follows from operator-norm continuity. -/
+lemma bddPosPartSet_bddAbove (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ))
+    (hf : ∀ x, 0 ≤ f x) :
+    BddAbove (bddPosPartSet φ f) := by
+  refine ⟨‖φ‖ * ‖f‖, ?_⟩
+  rintro y ⟨g, hg_nn, hg_le, rfl⟩
+  -- Pointwise |g x| ≤ |f x|, since 0 ≤ g x ≤ f x and f x ≥ 0.
+  have h_norm_le : ‖g‖ ≤ ‖f‖ := by
+    refine (ContinuousMap.norm_le _ (norm_nonneg _)).mpr ?_
+    intro x
+    have h_abs_g : |g x| = g x := abs_of_nonneg (hg_nn x)
+    have h_abs_f : |f x| = f x := abs_of_nonneg (hf x)
+    have h_le_f_norm : f x ≤ ‖f‖ := by
+      have := f.norm_coe_le_norm x
+      rw [Real.norm_eq_abs, h_abs_f] at this
+      exact this
+    have h_abs_g_le : |g x| ≤ ‖f‖ := by
+      rw [h_abs_g]; exact (hg_le x).trans h_le_f_norm
+    simpa [Real.norm_eq_abs] using h_abs_g_le
+  -- φ g ≤ |φ g| ≤ ‖φ‖ * ‖g‖ ≤ ‖φ‖ * ‖f‖
+  calc φ g ≤ |φ g|        := le_abs_self _
+    _ ≤ ‖φ‖ * ‖g‖         := by simpa [Real.norm_eq_abs] using φ.le_opNorm g
+    _ ≤ ‖φ‖ * ‖f‖         := mul_le_mul_of_nonneg_left h_norm_le (norm_nonneg _)
+
+/-- **The positive part of `φ` at a non-negative `f`:**
+    `φ⁺(f) := sup { φ g : 0 ≤ g ≤ f }`.
+    A real-valued definition that uses `sSup`; the existence of the
+    supremum is supplied by `bddPosPartSet_nonempty` +
+    `bddPosPartSet_bddAbove` when needed. -/
+noncomputable def bddPosPart (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ)) : ℝ :=
+  sSup (bddPosPartSet φ f)
+
+/-! ### Folland §7.3 next steps (subsequent iterations)
+
+  * `bddPosPart_nonneg` — `0 ≤ bddPosPart φ f` for `f ≥ 0` (immediate
+    from `bddPosPartSet_zero_mem` + `le_csSup`).
+  * `bddPosPart_homogeneous` — `bddPosPart φ (c • f) = c * bddPosPart φ f`
+    for `c ≥ 0` and `f ≥ 0`.
+  * `bddPosPart_additive` — `bddPosPart φ (f + g) =
+    bddPosPart φ f + bddPosPart φ g` on the non-negative cone.
+  * `bddPosPart_extend_to_linear` — extends from the non-negative cone
+    to all of `C(K, ℝ)` via `f = f⁺ - f⁻`.
+  * Define `bddNegPart φ := bddPosPart φ - φ` and verify it is positive.
+  * Apply `MeasureTheory.RealRMK.rieszMeasure` to each part to obtain
+    `μ⁺, μ⁻ : Measure K`; combine via `JordanDecomposition.toSignedMeasure_sub`.
+-/
+
 /-- **Signed Riesz representation theorem (statement only — sorry'd).**
 
     For any bounded linear functional `φ : C(K, ℝ) →L[ℝ] ℝ` on the

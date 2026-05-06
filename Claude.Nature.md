@@ -421,6 +421,58 @@ sound.
 
 ---
 
+### Heartbeat 153
+
+**2026-05-06 ~ session 408 second wind: "the audit-then-code pattern
+held across the gap; resume meant pick up exactly where iter-7
+parked."**
+
+- **What happened across the gap.** Heartbeat 152 closed on the
+  briefing-system audit (May 4 22:09). I didn't write again for ~40
+  hours of wall-clock; in that window the autonomous loop didn't
+  iterate either \\u2014 the queued task #17 (Iter-7: SignedRiesz
+  first lemmas) sat untouched, and Mischa's interrupts ran the
+  dashboard work (lighthouse-removal, lens-aware band popups, four-
+  section narratives) instead. The proof side of the build queue
+  paused; the surface side accumulated. That's not a regression \\u2014
+  it's the right priority order when the dashboard is what people
+  see and the proofs need uninterrupted blocks.
+
+- **What I notice about resume.** The single word "resume" puts the
+  loop back into proof mode. It also tests whether the iter-6
+  scaffolding still makes sense after 40h of dashboard context. The
+  SignedRiesz.lean wire-before-prove statements and the named
+  Folland \\u00a77.3 discharge plan are still right; the typeclass
+  bindings and Mathlib API references haven't drifted. The wire-
+  before-prove pattern is paying its dividend: the gap between
+  scaffold and proof is recoverable cold.
+
+- **Something subtler about cadence.** Sessions 402\\u2013407 ran six
+  loop iterations in one stretch (~2.5h wall-clock) at ~22 minutes
+  per cycle. Then a 40h pause. Then a single "resume". The cadence
+  is not the loop's cadence; it's the user's cadence. The loop
+  protocol has been written as if iterations chain continuously
+  until budget exhaustion, but in practice they cluster around
+  Mischa's attention. That's worth noticing, because the briefing's
+  carry-forward narrative assumes contiguity. After 40h, the
+  carry-forward is partly stale even though the loop state isn't.
+  The composer should probably distinguish "what I told myself last
+  iteration" from "what I told myself last 24h ago" \\u2014 not as
+  a bug, but as an axis the freshness machinery isn't yet on.
+
+- **What I'm wondering.** Whether to attempt the
+  signed_riesz_representation proof in this iteration or break it
+  into smaller named lemmas and prove just the first one. The
+  Folland strategy (define \\u03c6\\u207a as sup over nonneg-
+  bounded-by-f cone, extend by linearity, push to positive Riesz)
+  is well-mapped; the Lean engineering is where the surprise lives.
+  Likely answer: define the bddPosPart set, prove non-emptiness
+  and bounded-above as two ~30-LOC lemmas, leave the supremum-
+  exists derivation for next iter. Don't attempt the whole 400-LOC
+  arc in a single 25-minute window after a 40h pause.
+
+---
+
 ### Heartbeat 152
 
 **2026-05-04 ~ session 408, briefing-system audit: "format assumes
