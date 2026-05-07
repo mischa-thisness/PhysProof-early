@@ -274,10 +274,54 @@ lemma bddPosPart_smul_nonneg (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ))
             mul_le_mul_of_nonneg_left h_div hc
         _ = bddPosPart φ (c • f) := by field_simp
 
+/-- **Superadditivity (the easy direction of additivity):**
+    `φ⁺(f) + φ⁺(g) ≤ φ⁺(f + g)` on the non-negative cone.
+
+    Proof: for any admissible `h₁` for `f` and `h₂` for `g`, the sum
+    `h₁ + h₂` is admissible for `f + g` (`0 ≤ h₁ + h₂ ≤ f + g`), and
+    `φ(h₁ + h₂) = φ h₁ + φ h₂` by linearity. Lift through the suprema
+    via two applications of `csSup_le`.
+
+    The reverse direction `φ⁺(f + g) ≤ φ⁺(f) + φ⁺(g)` requires the
+    splitting lemma (`h ≤ f + g` gives `h = h₁ + h₂` with `h₁ ≤ f`
+    and `h₂ ≤ g`) and lands in a subsequent iteration. -/
+lemma bddPosPart_superadditive (φ : C(K, ℝ) →L[ℝ] ℝ) {f g : C(K, ℝ)}
+    (hf : ∀ x, 0 ≤ f x) (hg : ∀ x, 0 ≤ g x) :
+    bddPosPart φ f + bddPosPart φ g ≤ bddPosPart φ (f + g) := by
+  have h_fg_nn : ∀ x, 0 ≤ (f + g) x := fun x => by
+    change 0 ≤ f x + g x
+    exact add_nonneg (hf x) (hg x)
+  -- Reduce to: bddPosPart φ f ≤ bddPosPart φ (f + g) - bddPosPart φ g.
+  have h_le : bddPosPart φ f ≤ bddPosPart φ (f + g) - bddPosPart φ g := by
+    refine csSup_le (bddPosPartSet_nonempty φ f hf) ?_
+    rintro y₁ ⟨h₁, hh₁_nn, hh₁_le, rfl⟩
+    rw [le_sub_iff_add_le]
+    -- Goal: φ h₁ + bddPosPart φ g ≤ bddPosPart φ (f + g).
+    have h_g_le : bddPosPart φ g ≤ bddPosPart φ (f + g) - φ h₁ := by
+      refine csSup_le (bddPosPartSet_nonempty φ g hg) ?_
+      rintro y₂ ⟨h₂, hh₂_nn, hh₂_le, rfl⟩
+      rw [le_sub_iff_add_le']
+      -- Goal: φ h₁ + φ h₂ ≤ bddPosPart φ (f + g).
+      refine le_csSup (bddPosPartSet_bddAbove φ (f + g) h_fg_nn) ?_
+      refine ⟨h₁ + h₂, ?_, ?_, ?_⟩
+      · intro x
+        change 0 ≤ h₁ x + h₂ x
+        exact add_nonneg (hh₁_nn x) (hh₂_nn x)
+      · intro x
+        change h₁ x + h₂ x ≤ f x + g x
+        exact add_le_add (hh₁_le x) (hh₂_le x)
+      · rw [map_add]
+    linarith
+  linarith
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
 
+  * `bddPosPart_subadditive` — `bddPosPart φ (f + g) ≤
+    bddPosPart φ f + bddPosPart φ g` on the non-negative cone (uses
+    splitting `h = h ⊓ f + (h - h ⊓ f)` via `Lattice C(K, ℝ)`).
   * `bddPosPart_additive` — `bddPosPart φ (f + g) =
-    bddPosPart φ f + bddPosPart φ g` on the non-negative cone.
+    bddPosPart φ f + bddPosPart φ g` on the non-negative cone (combine
+    super and sub via `le_antisymm`).
   * `bddPosPart_extend_to_linear` — extends from the non-negative cone
     to all of `C(K, ℝ)` via `f = f⁺ - f⁻`.
   * Define `bddNegPart φ := bddPosPart φ - φ` and verify it is positive.
