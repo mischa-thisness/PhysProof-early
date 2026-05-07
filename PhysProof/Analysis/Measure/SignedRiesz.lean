@@ -150,10 +150,41 @@ lemma bddPosPartSet_bddAbove (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ))
 noncomputable def bddPosPart (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ)) : ℝ :=
   sSup (bddPosPartSet φ f)
 
+/-- The positive part is non-negative on non-negative inputs: `0 ≤ φ⁺(f)`.
+    Immediate from `0 ∈ bddPosPartSet φ f` (witness `g = 0`) and the set's
+    `BddAbove` property. -/
+lemma bddPosPart_nonneg (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ))
+    (hf : ∀ x, 0 ≤ f x) :
+    0 ≤ bddPosPart φ f :=
+  le_csSup (bddPosPartSet_bddAbove φ f hf) (bddPosPartSet_zero_mem φ f hf)
+
+/-- The positive part is bounded above by `‖φ‖ * ‖f‖`.
+    Follows from `bddPosPartSet_bddAbove`: the operator-norm bound
+    transfers from set elements to the supremum. -/
+lemma bddPosPart_le_opNorm_mul_norm (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ))
+    (hf : ∀ x, 0 ≤ f x) :
+    bddPosPart φ f ≤ ‖φ‖ * ‖f‖ := by
+  refine csSup_le (bddPosPartSet_nonempty φ f hf) ?_
+  rintro y ⟨g, hg_nn, hg_le, rfl⟩
+  -- This is exactly the bound proved inside bddPosPartSet_bddAbove.
+  have h_norm_le : ‖g‖ ≤ ‖f‖ := by
+    refine (ContinuousMap.norm_le _ (norm_nonneg _)).mpr ?_
+    intro x
+    have h_abs_g : |g x| = g x := abs_of_nonneg (hg_nn x)
+    have h_abs_f : |f x| = f x := abs_of_nonneg (hf x)
+    have h_le_f_norm : f x ≤ ‖f‖ := by
+      have := f.norm_coe_le_norm x
+      rw [Real.norm_eq_abs, h_abs_f] at this
+      exact this
+    have h_abs_g_le : |g x| ≤ ‖f‖ := by
+      rw [h_abs_g]; exact (hg_le x).trans h_le_f_norm
+    simpa [Real.norm_eq_abs] using h_abs_g_le
+  calc φ g ≤ |φ g|        := le_abs_self _
+    _ ≤ ‖φ‖ * ‖g‖         := by simpa [Real.norm_eq_abs] using φ.le_opNorm g
+    _ ≤ ‖φ‖ * ‖f‖         := mul_le_mul_of_nonneg_left h_norm_le (norm_nonneg _)
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
 
-  * `bddPosPart_nonneg` — `0 ≤ bddPosPart φ f` for `f ≥ 0` (immediate
-    from `bddPosPartSet_zero_mem` + `le_csSup`).
   * `bddPosPart_homogeneous` — `bddPosPart φ (c • f) = c * bddPosPart φ f`
     for `c ≥ 0` and `f ≥ 0`.
   * `bddPosPart_additive` — `bddPosPart φ (f + g) =
