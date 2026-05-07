@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-07T03:09:23.667553+00:00",
+  "generated": "2026-05-07T20:52:43.330656+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -279,6 +279,14 @@
       "line": 1270,
       "level": 1,
       "level_label": "mathlib-debt",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.CybenkoLemma1.relu_discriminatory_axiom",
+      "file": "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean",
+      "line": 154,
+      "level": 2,
+      "level_label": "physics",
       "experiments_depending": []
     },
     {
@@ -2517,6 +2525,7 @@
       "z_boson_width"
     ],
     "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [],
+    "PhysProof.CybenkoLemma1.relu_discriminatory_axiom": [],
     "PhysProof.courant_fischer_intermediate_k_axiom": [],
     "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom": [],
     "PhysProof.hermitian_eigenvalues\u2080_continuous": [],
@@ -2997,13 +3006,13 @@
     ]
   },
   "stats": {
-    "total_axioms": 121,
+    "total_axioms": 122,
     "total_experiments": 55,
     "axioms_with_experiment_coverage": 35,
-    "coverage_pct": 28.9,
+    "coverage_pct": 28.7,
     "axioms_with_any_usage": 62,
-    "reachable_coverage_pct": 51.2,
-    "dead_axioms": 59,
+    "reachable_coverage_pct": 50.8,
+    "dead_axioms": 60,
     "reserved_axioms": 27,
     "by_level": {
       "kernel": {
@@ -3015,7 +3024,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 119,
+        "count": 120,
         "covered": 35
       },
       "placeholder": {

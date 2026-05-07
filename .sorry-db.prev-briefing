@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-06T21:05:29.020632",
+  "generated": "2026-05-07T14:44:45.442852",
   "stats": {
-    "total": 5,
-    "total_sorry_tokens": 5,
-    "done": 783,
+    "total": 3,
+    "total_sorry_tokens": 3,
+    "done": 785,
     "vacuous": 1,
-    "ready": 2,
+    "ready": 0,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -3937,22 +3937,22 @@
     },
     {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1050,
+      "line": 1178,
       "name": "theorem signed_riesz_representation",
       "kind": "theorem",
       "decl_name": "signed_riesz_representation",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 1,
-      "last_attempt": "2026-05-06T19:39:11.206320",
-      "last_attempt_notes": "[partial] decomposition:Folland-7.3-step-1-positive-part: iter-7 added bddPosPartSet candidate set with _zero_mem/_nonempty/_bddAbove (3 sorry-free lemmas). iter-8 plan: add bddPosPart_nonneg + bddPosPart_le_norm + attempt _homogeneous. Each lemma extends the positive-part construction toward the Hahn-Jordan-of-functional decomposition required by the main theorem.",
+      "attempts": 3,
+      "last_attempt": "2026-05-07T14:31:11.719803",
+      "last_attempt_notes": "[partial] POSTMORTEM: Existence side proved sorry-free via signed_riesz_representation_exists (~50 LOC). Uniqueness remains. Tried: routing through MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported. Errored: requires Measure.Regular on both sides (\u03bc.toJordanDecomposition.posPart for arbitrary \u03bc : SignedMeasure K is not auto-regular under [CompactSpace K] [T2Space K] [MeasurableSpace K] [BorelSpace K]). Would unblock: adding [MetrizableSpace K] or [SecondCountableTopology K] hypothesis OR a Mathlib instance Regular for finite Borel on compact T2 (does not exist). Next session should try: (a) restrict statement to RegularSignedMeasure (Mathlib does not yet have this concept), (b) strengthen K hypotheses with MetrizableSpace and bridge through C_c via continuousMapEquiv + ext_of_integral_eq_on_compactlySupported, (c) leave headline \u2203! sorry permanent and use signed_riesz_representation_exists as the operational theorem.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3970,19 +3970,33 @@
           "result": "partial",
           "reason": "iter-7 added bddPosPartSet candidate set with _zero_mem/_nonempty/_bddAbove (3 sorry-free lemmas). iter-8 plan: add bddPosPart_nonneg + bddPosPart_le_norm + attempt _homogeneous. Each lemma extends the positive-part construction toward the Hahn-Jordan-of-functional decomposition required by the main theorem.",
           "timestamp": "2026-05-06T19:39:11.206320"
+        },
+        {
+          "session": 419,
+          "strategy": "mathlib-lookup:JordanSub-bridge-and-integrability",
+          "result": "partial",
+          "reason": "Located: Measure.toJordanDecomposition_toSignedMeasure_sub gives (\u03bc\u207a-\u03bc\u207b, \u03bc\u207b-\u03bc\u207a) explicit Jordan parts; sub_toSignedMeasure_eq_toSignedMeasure_sub provides the signed-measure-level identity; BoundedContinuousFunction.mkOfCompact + .integrable handles integrability under finite measure. Writing existence side; uniqueness deferred (needs Regular-measures ext lemma).",
+          "timestamp": "2026-05-07T14:08:44.866181"
+        },
+        {
+          "session": 419,
+          "strategy": "POSTMORTEM",
+          "result": "partial",
+          "reason": "Existence side proved sorry-free via signed_riesz_representation_exists (~50 LOC). Uniqueness remains. Tried: routing through MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported. Errored: requires Measure.Regular on both sides (\u03bc.toJordanDecomposition.posPart for arbitrary \u03bc : SignedMeasure K is not auto-regular under [CompactSpace K] [T2Space K] [MeasurableSpace K] [BorelSpace K]). Would unblock: adding [MetrizableSpace K] or [SecondCountableTopology K] hypothesis OR a Mathlib instance Regular for finite Borel on compact T2 (does not exist). Next session should try: (a) restrict statement to RegularSignedMeasure (Mathlib does not yet have this concept), (b) strengthen K hypotheses with MetrizableSpace and bridge through C_c via continuousMapEquiv + ext_of_integral_eq_on_compactlySupported, (c) leave headline \u2203! sorry permanent and use signed_riesz_representation_exists as the operational theorem.",
+          "timestamp": "2026-05-07T14:21:46.441354"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1081,
+      "line": 1275,
       "name": "theorem signed_riesz_nonzero_measure",
       "kind": "theorem",
       "decl_name": "signed_riesz_nonzero_measure",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -3990,7 +4004,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-07T14:18:17.795749",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4002,7 +4016,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempt_history": [

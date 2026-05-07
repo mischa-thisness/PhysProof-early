@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-07T03:09:15Z",
+  "generated_at": "2026-05-07T20:52:34Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,14 +8,14 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 5,
-    "total_attackable": 2,
+    "total_open": 3,
+    "total_attackable": 0,
     "total_fatigued_blocker": 0,
     "total_permanent": 3,
-    "red": 2,
+    "red": 0,
     "yellow": 0,
     "green": 0,
-    "zero_attempts": 1,
+    "zero_attempts": 0,
     "with_postmortem": 0
   },
   "strategy_families": [
@@ -35,64 +35,6 @@
     "verification"
   ],
   "targets": [
-    {
-      "name": "theorem signed_riesz_nonzero_measure",
-      "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1091,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem signed_riesz_representation",
-      "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1060,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 1,
-      "distinct_families": 1,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 3,
-      "family_counts": {
-        "decomposition": 1
-      },
-      "sessions_touched": [
-        408
-      ],
-      "unmet": [
-        "attempts 1/5",
-        "strategy families 1/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
     {
       "name": "theorem is_implies_ought_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",

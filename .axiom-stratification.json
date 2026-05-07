@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-07T03:09:15.187511+00:00",
+  "generated": "2026-05-07T20:52:34.170072+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -952,6 +952,14 @@
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Physics extended (some references: lean4lean)"
+    },
+    {
+      "name": "relu_discriminatory_axiom",
+      "file": "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean",
+      "line": 154,
+      "level": 4,
+      "level_name": "Physics Extended",
+      "reason": "Unclassified axiom (default level 4)"
     },
     {
       "name": "uniq_through_adapter",
@@ -3001,11 +3009,11 @@
     }
   ],
   "stats": {
-    "total_axioms": 121,
+    "total_axioms": 122,
     "by_level": {
       "2": 30,
       "3": 24,
-      "4": 67
+      "4": 68
     },
     "avg_trust_level": 1.86,
     "nodes_total": 239,

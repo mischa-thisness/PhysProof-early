@@ -17,6 +17,7 @@ import Mathlib.Topology.ContinuousMap.Ordered
 import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Algebra.Order.Module.PositiveLinearMap
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # Signed Riesz–Markov–Kakutani representation theorem (in-house build)
@@ -1287,3 +1288,11 @@ theorem signed_riesz_nonzero_measure
   exact hf.trans (ContinuousLinearMap.zero_apply f).symm
 
 end PhysProof.SignedRiesz
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.SignedRiesz
+assert_no_sorry signed_riesz_nonzero_measure
+assert_no_sorry signed_riesz_representation
+end PhysProof.SignedRiesz
+-- ============================================================
