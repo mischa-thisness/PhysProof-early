@@ -10,6 +10,7 @@ import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.ContinuousMap.Ordered
+import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.Algebra.Order.Module.PositiveLinearMap
 
 /-!
@@ -924,10 +925,72 @@ noncomputable def bddNegPartExtPLM (φ : C(K, ℝ) →L[ℝ] ℝ) :
     rw [ContinuousMap.le_def] at hfg
     exact bddNegPartExtCLM_mono φ hfg)
 
+/-! ### C_c bridge: PositiveLinearMap on compactly-supported continuous maps
+
+On compact `K`, every continuous function has compact support, so
+`C_c(K, ℝ) ≃ C(K, ℝ)`. We lift `bddPosPartExtPLM` and `bddNegPartExtPLM`
+to `C_c(K, ℝ) →ₚ[ℝ] ℝ`, the input type for `RealRMK.rieszMeasure`.
+-/
+
+open scoped CompactlySupported
+
+/-- The positive-part extended functional packaged as a
+    `C_c(K, ℝ) →ₚ[ℝ] ℝ` (PositiveLinearMap on compactly-supported
+    continuous maps). On compact `K`, this is morally identical to
+    `bddPosPartExtPLM φ` — pre-composed with the embedding
+    `C_c(K, ℝ) → C(K, ℝ)` (`f.toContinuousMap`). -/
+noncomputable def bddPosPartExtPLMcs (φ : C(K, ℝ) →L[ℝ] ℝ) :
+    C_c(K, ℝ) →ₚ[ℝ] ℝ where
+  toFun f := bddPosPartExt φ f.toContinuousMap
+  map_add' f g := by
+    change bddPosPartExt φ (f + g).toContinuousMap =
+           bddPosPartExt φ f.toContinuousMap +
+             bddPosPartExt φ g.toContinuousMap
+    have h_add : (f + g).toContinuousMap =
+                 f.toContinuousMap + g.toContinuousMap := by
+      ext x; rfl
+    rw [h_add, bddPosPartExt_add φ]
+  map_smul' c f := by
+    change bddPosPartExt φ (c • f).toContinuousMap =
+           c • bddPosPartExt φ f.toContinuousMap
+    have h_smul : (c • f).toContinuousMap = c • f.toContinuousMap := by
+      ext x; rfl
+    rw [h_smul, bddPosPartExt_smul]
+    rfl
+  monotone' f g hfg := by
+    apply bddPosPartExtCLM_mono φ
+    intro x
+    -- C_c partialOrder is via PartialOrder.lift (⇑); hfg gives pointwise.
+    exact hfg x
+
+/-- The negative-part extended functional on `C_c(K, ℝ)`. Same shape
+    as `bddPosPartExtPLMcs` but with the negative-part CLM. -/
+noncomputable def bddNegPartExtPLMcs (φ : C(K, ℝ) →L[ℝ] ℝ) :
+    C_c(K, ℝ) →ₚ[ℝ] ℝ where
+  toFun f := bddNegPartExtCLM φ f.toContinuousMap
+  map_add' f g := by
+    change bddNegPartExtCLM φ (f + g).toContinuousMap =
+           bddNegPartExtCLM φ f.toContinuousMap +
+             bddNegPartExtCLM φ g.toContinuousMap
+    have h_add : (f + g).toContinuousMap =
+                 f.toContinuousMap + g.toContinuousMap := by
+      ext x; rfl
+    rw [h_add, map_add]
+  map_smul' c f := by
+    change bddNegPartExtCLM φ (c • f).toContinuousMap =
+           c • bddNegPartExtCLM φ f.toContinuousMap
+    have h_smul : (c • f).toContinuousMap = c • f.toContinuousMap := by
+      ext x; rfl
+    rw [h_smul, map_smul]
+  monotone' f g hfg := by
+    apply bddNegPartExtCLM_mono φ
+    intro x
+    exact hfg x
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
-  * Bridge `C(K, ℝ) →ₚ[ℝ] ℝ` to `C_c(K, ℝ) →ₚ[ℝ] ℝ` for compact K.
-  * Apply `MeasureTheory.RealRMK.rieszMeasure` to each part to obtain
-    `μ⁺, μ⁻ : Measure K`; combine via `JordanDecomposition.toSignedMeasure_sub`.
+  * Apply `MeasureTheory.RealRMK.rieszMeasure` to `bddPosPartExtPLMcs φ`
+    and `bddNegPartExtPLMcs φ` to obtain `μ⁺, μ⁻ : Measure K`.
+  * Combine via `JordanDecomposition.toSignedMeasure_sub`.
 -/
 
 /-- **Signed Riesz representation theorem (statement only — sorry'd).**
