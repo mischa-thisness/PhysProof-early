@@ -5,9 +5,12 @@ Authors: Mischa / PhysProof contributors.
 -/
 
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
+import Mathlib.MeasureTheory.Measure.Sub
 import Mathlib.MeasureTheory.VectorMeasure.Basic
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
+import Mathlib.MeasureTheory.VectorMeasure.Decomposition.JordanSub
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.ContinuousMap.Ordered
 import Mathlib.Topology.ContinuousMap.CompactlySupported
@@ -1064,43 +1067,123 @@ lemma signedRieszNegMeasure_integral
             (bddNegPartExtPLMcs φ)
             (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2
 
-/-! ### Folland §7.3 next steps (subsequent iterations)
-  * Combine the integral pairing lemmas with
-    `phi_eq_bddPosPartExtCLM_sub_bddNegPartExtCLM` to obtain the
-    headline integral identity:
-    `φ f = ∫ x, f x ∂μ⁺ - ∫ x, f x ∂μ⁻`.
+/-! ### Final assembly: signed Riesz representation
+
+We assemble the existing infrastructure into the headline theorem.
+
+The bridge is the algebraic identity
+`∫ f d(μ - ν) - ∫ f d(ν - μ) = ∫ f dμ - ∫ f dν`
+for finite measures `μ, ν` and integrable `f`. Combined with
+Mathlib's `Measure.toJordanDecomposition_toSignedMeasure_sub`
+(the canonical Jordan decomposition of `μ.toSignedMeasure -
+ν.toSignedMeasure` is `(μ - ν, ν - μ)` as measure-differences),
+this lets us route the existing `signedRiesz{Pos,Neg}Measure_integral`
+identities through to the Jordan-decomposition form required by the
+representation theorem.
 -/
 
-/-- **Signed Riesz representation theorem (statement only — sorry'd).**
+/-- **Helper: integration commutes with measure subtraction up to swap.**
+    For two finite measures `μ, ν` on a measurable space and an integrable
+    function `f`,
+    `∫ f d(μ - ν) - ∫ f d(ν - μ) = ∫ f dμ - ∫ f dν`.
+
+    Proof: the measure identity `(μ - ν) + ν = μ + (ν - μ)` holds
+    (via `Measure.sub_toSignedMeasure_eq_toSignedMeasure_sub` and
+    `Measure.toSignedMeasure_eq_toSignedMeasure_iff`); take Bochner
+    integrals on both sides via `MeasureTheory.integral_add_measure`
+    and rearrange. -/
+private lemma integral_sub_measure_swap {α : Type*} [MeasurableSpace α]
+    {μ ν : Measure α} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+    {f : α → ℝ} (hμ : Integrable f μ) (hν : Integrable f ν) :
+    ∫ x, f x ∂(μ - ν) - ∫ x, f x ∂(ν - μ) = ∫ x, f x ∂μ - ∫ x, f x ∂ν := by
+  -- Step 1: measure identity (μ - ν) + ν = μ + (ν - μ).
+  have h_meas_id : (μ - ν) + ν = μ + (ν - μ) := by
+    rw [← Measure.toSignedMeasure_eq_toSignedMeasure_iff]
+    rw [Measure.toSignedMeasure_add, Measure.toSignedMeasure_add]
+    exact ((sub_eq_sub_iff_add_eq_add).mp
+      Measure.sub_toSignedMeasure_eq_toSignedMeasure_sub).symm
+  -- Step 2: integrability against the difference measures.
+  have hμ_sub : Integrable f (μ - ν) := hμ.mono_measure Measure.sub_le
+  have hν_sub : Integrable f (ν - μ) := hν.mono_measure Measure.sub_le
+  -- Step 3: integrate both sides of the measure identity.
+  have h_int_id : ∫ x, f x ∂((μ - ν) + ν) = ∫ x, f x ∂(μ + (ν - μ)) := by
+    rw [h_meas_id]
+  rw [MeasureTheory.integral_add_measure hμ_sub hν,
+      MeasureTheory.integral_add_measure hμ hν_sub] at h_int_id
+  linarith
+
+/-- **Signed Riesz representation theorem (existence side).**
+
+    For any bounded linear functional `φ : C(K, ℝ) →L[ℝ] ℝ` on the
+    space of continuous functions on a compact Hausdorff space `K`,
+    `signedRieszMeasure φ` is a finite signed Borel measure that
+    represents `φ` as the integral against its canonical Jordan
+    decomposition.
+
+    Proof: combine `phi_eq_bddPosPartExtCLM_sub_bddNegPartExtCLM`
+    (the φ = φ⁺ - φ⁻ functional decomposition),
+    `signedRiesz{Pos,Neg}Measure_integral` (the per-part integral
+    pairings), `Measure.toJordanDecomposition_toSignedMeasure_sub`
+    (Mathlib's canonical Jordan decomposition of the toSignedMeasure
+    difference), and the helper `integral_sub_measure_swap`. -/
+theorem signed_riesz_representation_exists
+    (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ)) :
+    φ f = ∫ x, f x ∂((signedRieszMeasure φ).toJordanDecomposition.posPart)
+            - ∫ x, f x ∂((signedRieszMeasure φ).toJordanDecomposition.negPart) := by
+  -- φ f = bddPosPartExtCLM φ f - bddNegPartExtCLM φ f.
+  have h_phi_decomp : φ f = bddPosPartExtCLM φ f - bddNegPartExtCLM φ f := by
+    conv_lhs => rw [phi_eq_bddPosPartExtCLM_sub_bddNegPartExtCLM φ]
+    rfl
+  -- Translate via signedRiesz integral lemmas.
+  rw [h_phi_decomp, bddPosPartExtCLM_apply,
+      ← signedRieszPosMeasure_integral φ f, ← signedRieszNegMeasure_integral φ f]
+  -- Goal: ∫ f dμ⁺ - ∫ f dμ⁻
+  --       = ∫ f d(signedRieszMeasure.toJordan.pos) - ∫ f d(...negPart)
+  -- Identify the Jordan parts as μ⁺ - μ⁻ and μ⁻ - μ⁺ (Mathlib).
+  have h_int_pos : Integrable (fun x => f x) (signedRieszPosMeasure φ) :=
+    BoundedContinuousFunction.integrable _ (BoundedContinuousFunction.mkOfCompact f)
+  have h_int_neg : Integrable (fun x => f x) (signedRieszNegMeasure φ) :=
+    BoundedContinuousFunction.integrable _ (BoundedContinuousFunction.mkOfCompact f)
+  unfold signedRieszMeasure
+  rw [Measure.toJordanDecomposition_toSignedMeasure_sub,
+      Measure.jordanDecompositionOfToSignedMeasureSub_posPart,
+      Measure.jordanDecompositionOfToSignedMeasureSub_negPart]
+  exact (integral_sub_measure_swap h_int_pos h_int_neg).symm
+
+/-- **Signed Riesz representation theorem.**
 
     For any bounded linear functional `φ : C(K, ℝ) →L[ℝ] ℝ` on the
     space of continuous functions on a compact Hausdorff space `K`,
     there exists a unique finite signed Borel measure `μ` on `K` such
-    that `φ f = ∫ f dμ` for every `f ∈ C(K, ℝ)`.
+    that `φ f = ∫ f dμ⁺ - ∫ f dμ⁻` for every `f ∈ C(K, ℝ)`, where
+    `(μ⁺, μ⁻)` is `μ`'s canonical Jordan decomposition.
 
-    This is the signed analogue of `MeasureTheory.RealRMK.rieszMeasure`
-    + `integral_rieszMeasure` for positive linear functionals. The
-    proof routes through Hahn-Jordan decomposition of `φ` followed by
-    application of the positive Riesz theorem to each component.
+    Existence is `signedRieszMeasure φ` (the in-house construction)
+    and is established by `signed_riesz_representation_exists`.
 
-    NOTE: Scaffolding stub for s402 iter-6 charter Layer 3 build.
-    The proof is the in-house build target (~400 LOC) named in
-    `PhysProof/Axioms/MathLibDebt.lean` for retirement of
-    `multivariate_continuous_to_shallow_relu_uat_axiom`. -/
+    Uniqueness — the open sorry below — requires that finite Borel
+    measures on `K` be measure-determined by their integrals against
+    `C(K, ℝ)`. Mathlib's `Measure.ext_of_integral_eq_on_compactlySupported`
+    provides this on `Measure.Regular` measures. Our `K` (compact T2
+    Borel) is not strong enough for an automatic `Regular` instance on
+    arbitrary `μ.toJordanDecomposition.posPart`; the standard signed
+    Riesz theorem typically restricts to regular signed measures.
+    Closing this sorry honestly will involve either strengthening
+    hypotheses (e.g. `[MetrizableSpace K]` or `[SecondCountableTopology K]`)
+    or restricting the existential to a `Regular` subclass. -/
 theorem signed_riesz_representation
     (φ : C(K, ℝ) →L[ℝ] ℝ) :
     ∃! μ : SignedMeasure K, ∀ f : C(K, ℝ),
       φ f = ∫ x, f x ∂(μ.toJordanDecomposition.posPart)
               - ∫ x, f x ∂(μ.toJordanDecomposition.negPart) := by
+  refine ⟨signedRieszMeasure φ, fun f => signed_riesz_representation_exists φ f, ?_⟩
+  intro μ' hμ'
   sorry
-  -- NOTE: scaffolding. Discharge plan (per Folland §7.3):
-  --   1. Construct φ⁺ via Hahn-Jordan-of-functional:
-  --      φ⁺(f) := sup { φ(g) : 0 ≤ g ≤ f, g ∈ C(K, ℝ) }
-  --      for f ≥ 0; extended to all of C(K, ℝ) by linearity.
-  --   2. Define φ⁻ := φ⁺ - φ. Verify φ⁻ is positive.
-  --   3. Apply RealRMK.rieszMeasure to φ⁺ ↦ μ⁺ and φ⁻ ↦ μ⁻.
-  --   4. Set μ := μ⁺ - μ⁻ as a SignedMeasure (using
-  --      JordanDecomposition.toSignedMeasure_sub).
+  -- NOTE: uniqueness — open sorry, structurally bounded by
+  -- regularity hypotheses missing from the current `K` setup. See
+  -- the docstring for the obstacle. Tag: build-queue (in-house file:
+  -- this same file, ~50-100 LOC under added `[MetrizableSpace K]` or
+  -- `[SecondCountableTopology K]` instance).
   --   5. Uniqueness: standard separation argument (any two signed
   --      Borel measures with the same integrals against C(K, ℝ)
   --      coincide via Riesz uniqueness applied to positive parts).
@@ -1116,17 +1199,23 @@ theorem signed_riesz_representation
     (`CybenkoLemma1` to be built), this contradicts the existence of
     such a `φ`, so the closure is all of `C(K, ℝ)`.
 
-    NOTE: Scaffolding stub. The body is `simp` once
-    `signed_riesz_representation` lands. -/
+    Proof: take `μ = signedRieszMeasure φ`. The integral identity holds
+    by `signed_riesz_representation_exists`. If `μ = 0` then both Jordan
+    parts are zero, so every integral is zero, hence `φ f = 0` for all
+    `f`; by `ContinuousLinearMap.ext` this contradicts `hφ : φ ≠ 0`. -/
 theorem signed_riesz_nonzero_measure
     (φ : C(K, ℝ) →L[ℝ] ℝ) (hφ : φ ≠ 0) :
     ∃ μ : SignedMeasure K, μ ≠ 0 ∧
       ∀ f : C(K, ℝ),
         φ f = ∫ x, f x ∂(μ.toJordanDecomposition.posPart)
                 - ∫ x, f x ∂(μ.toJordanDecomposition.negPart) := by
-  sorry
-  -- NOTE: scaffolding. Discharge: apply signed_riesz_representation
-  -- to obtain μ; if μ = 0 then both Jordan parts are 0 so φ = 0 by
-  -- the integral identity, contradicting hφ.
+  refine ⟨signedRieszMeasure φ, ?_, fun f => signed_riesz_representation_exists φ f⟩
+  intro h_zero
+  apply hφ
+  ext f
+  have hf := signed_riesz_representation_exists φ f
+  rw [h_zero] at hf
+  simp [MeasureTheory.SignedMeasure.toJordanDecomposition_zero] at hf
+  exact hf.trans (ContinuousLinearMap.zero_apply f).symm
 
 end PhysProof.SignedRiesz
