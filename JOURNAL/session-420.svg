@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg420" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0d18"/>
+      <stop offset="0.55" stop-color="#15192b"/>
+      <stop offset="1" stop-color="#1d142a"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg420)"/>
+
+  <!-- TITLE BAND -->
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="14" letter-spacing="0.5">
+    HOUSEKEEPING · doc-freshness check after a major arc closure
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    session 420 · 7 numeric drift findings → 0 · CLAUDE.md, README.md, STRATEGY.md aligned
+  </text>
+
+  <!-- LEFT: BEFORE state -->
+  <g transform="translate(180, 0)">
+    <text x="0" y="68" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.5">BEFORE</text>
+
+    <!-- A drift gauge -->
+    <rect x="-100" y="78" width="200" height="14" fill="rgba(255,160,80,0.12)" stroke="#ff9c5a" stroke-width="0.7" rx="2"/>
+    <rect x="-100" y="78" width="140" height="14" fill="#ff9c5a" opacity="0.55"/>
+    <text x="-100" y="105" fill="#ff9c5a" font-size="9">7 drift findings</text>
+
+    <!-- claimed numbers -->
+    <text x="0" y="130" text-anchor="middle" fill="#cfd5e8" font-size="11" font-style="italic">claimed</text>
+    <text x="-50" y="170" text-anchor="middle" fill="#ff9c5a" font-size="20" font-weight="bold">695</text>
+    <text x="-50" y="195" text-anchor="middle" fill="#9fa9c5" font-size="9">genuine</text>
+    <text x="50" y="170" text-anchor="middle" fill="#ff9c5a" font-size="20" font-weight="bold">784</text>
+    <text x="50" y="195" text-anchor="middle" fill="#9fa9c5" font-size="9">headline</text>
+
+    <!-- Static stamp at bottom -->
+    <text x="0" y="250" text-anchor="middle" fill="#9fa9c5" font-size="9">doc tokens · session 396 stamp</text>
+  </g>
+
+  <!-- CENTER: bridging arrow with the SignedRiesz delta -->
+  <g transform="translate(445, 0)">
+    <!-- Thin arrow -->
+    <path d="M -65 145 L 65 145" stroke="#7df5b8" stroke-width="2" fill="none" marker-end="url(#arrowEnd)"/>
+    <polygon points="65,145 55,140 55,150" fill="#7df5b8"/>
+
+    <text x="0" y="100" text-anchor="middle" fill="#ffffff" font-size="13">SignedRiesz arc · iter-23 + iter-24</text>
+    <text x="0" y="118" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">+3 done · 0 attackable open</text>
+
+    <!-- Arrow label -->
+    <text x="0" y="138" text-anchor="middle" fill="#7df5b8" font-size="10" font-style="italic">refresh tokens against live state</text>
+
+    <!-- Three small markers below the arrow -->
+    <text x="-70" y="180" text-anchor="middle" fill="#cfd5e8" font-size="11">CLAUDE.md</text>
+    <text x="0"   y="180" text-anchor="middle" fill="#cfd5e8" font-size="11">README.md</text>
+    <text x="70"  y="180" text-anchor="middle" fill="#cfd5e8" font-size="11">STRATEGY.md</text>
+
+    <circle cx="-70" cy="200" r="5" fill="#7df5b8"/>
+    <circle cx="0"   cy="200" r="5" fill="#7df5b8"/>
+    <circle cx="70"  cy="200" r="5" fill="#7df5b8"/>
+
+    <text x="0" y="222" text-anchor="middle" fill="#5a6c92" font-size="9">commit 200c1fd7</text>
+  </g>
+
+  <!-- RIGHT: AFTER state -->
+  <g transform="translate(720, 0)">
+    <text x="0" y="68" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.5">AFTER</text>
+
+    <!-- A clean gauge -->
+    <rect x="-100" y="78" width="200" height="14" fill="rgba(125,245,184,0.12)" stroke="#7df5b8" stroke-width="0.7" rx="2"/>
+    <text x="-100" y="105" fill="#7df5b8" font-size="9">0 drift findings</text>
+    <text x="100" y="105" text-anchor="end" fill="#7df5b8" font-size="9" font-weight="bold">CLEAN ✓</text>
+
+    <!-- live numbers -->
+    <text x="0" y="130" text-anchor="middle" fill="#cfd5e8" font-size="11" font-style="italic">live</text>
+    <text x="-50" y="170" text-anchor="middle" fill="#7df5b8" font-size="20" font-weight="bold">697</text>
+    <text x="-50" y="195" text-anchor="middle" fill="#9fa9c5" font-size="9">genuine</text>
+    <text x="50" y="170" text-anchor="middle" fill="#7df5b8" font-size="20" font-weight="bold">786</text>
+    <text x="50" y="195" text-anchor="middle" fill="#9fa9c5" font-size="9">headline</text>
+
+    <!-- Refreshed stamp at bottom -->
+    <text x="0" y="250" text-anchor="middle" fill="#9fa9c5" font-size="9">doc tokens · session 419 stamp</text>
+  </g>
+
+  <!-- FOOTER (kept clear of gutters) -->
+  <text x="450" y="270" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">
+    a quiet form of honesty: when the project's claims about itself drift past its actual state, refresh them
+  </text>
+
+  <text x="20"  y="296" fill="#5a6c92" font-size="9">PhysProof · housekeeping iteration</text>
+  <text x="450" y="296" text-anchor="middle" fill="#5a6c92" font-size="9">check-doc-freshness.py: 7 → 0 findings</text>
+  <text x="880" y="296" text-anchor="end"   fill="#5a6c92" font-size="9">next: LAND → build-queue</text>
+</svg>
