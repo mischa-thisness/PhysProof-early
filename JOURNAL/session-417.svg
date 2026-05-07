@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="ysky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1424"/>
+      <stop offset="1" stop-color="#1c2750"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#ysky)"/>
+
+  <!-- Title strip -->
+  <text x="20" y="22" font-size="14" fill="#9bd0ff" letter-spacing="1.5">SESSION 417 · SignedRiesz iter-21 · the free instance</text>
+  <text x="20" y="40" font-size="11" fill="#7790c0">Mathlib auto-derives IsFiniteMeasure for rieszMeasure on CompactSpace — we lift it via unfold + infer_instance</text>
+
+  <!-- Diagram: instance-derivation flow -->
+  <g transform="translate(40,80)">
+    <!-- Mathlib source -->
+    <rect x="0" y="0" width="320" height="60" fill="#1a2547" stroke="#5be39a" stroke-width="1.5" rx="4"/>
+    <text x="10" y="18" font-size="10" fill="#5be39a">Mathlib (RieszMarkovKakutani/Real.lean:444)</text>
+    <text x="10" y="35" font-size="10" fill="#9bd0ff">instance [CompactSpace X]</text>
+    <text x="10" y="50" font-size="10" fill="#9bd0ff">  : IsFiniteMeasure (rieszMeasure Λ)</text>
+
+    <!-- arrow with label below -->
+    <line x1="325" y1="30" x2="365" y2="30" stroke="#ffd86e" stroke-width="1.4"/>
+    <path d="M 360 26 L 365 30 L 360 34" fill="none" stroke="#ffd86e" stroke-width="1.4"/>
+
+    <!-- Our instance -->
+    <rect x="370" y="0" width="380" height="60" fill="#1a2547" stroke="#ffd86e" stroke-width="1.5" rx="4"/>
+    <text x="380" y="18" font-size="10" fill="#ffd86e">PhysProof.SignedRiesz</text>
+    <text x="380" y="35" font-size="10" fill="#9bd0ff">instance signedRieszPosMeasure_isFiniteMeasure</text>
+    <text x="380" y="50" font-size="10" fill="#9bd0ff">  : IsFiniteMeasure (signedRieszPosMeasure φ)</text>
+  </g>
+
+  <!-- Below: the impact -->
+  <g transform="translate(40,170)">
+    <text x="0" y="0" font-size="10" fill="#5e6e9c">previously:</text>
+    <text x="100" y="0" font-size="10" fill="#7e94d6">signedRieszMeasure φ [IsFiniteMeasure μ⁺] [IsFiniteMeasure μ⁻] : SignedMeasure K</text>
+
+    <text x="0" y="22" font-size="10" fill="#5e6e9c">now:</text>
+    <text x="100" y="22" font-size="11" fill="#5be39a">signedRieszMeasure φ : SignedMeasure K</text>
+
+    <text x="0" y="46" font-size="9" fill="#7790c0">The instances now flow ambiently from CompactSpace K → IsFiniteMeasure μ⁺ → ContinuousMap.toSignedMeasure.</text>
+  </g>
+
+  <!-- bottom strip -->
+  <g transform="translate(0,250)">
+    <rect x="0" y="0" width="900" height="50" fill="#08101e"/>
+    <text x="20" y="18" font-size="10" fill="#7e94d6" letter-spacing="0.5">iter-21: 3 declarations · ~15 LOC</text>
+    <text x="280" y="18" font-size="10" fill="#9bd0ff">2 isFiniteMeasure instances · simplified signedRieszMeasure</text>
+    <text x="20" y="36" font-size="9" fill="#5e6e9c">Reading Mathlib carefully revealed a free instance. Always check for upstream-derived instances before writing custom proofs.</text>
+  </g>
+
+  <!-- buddy creature: a tiny ∞∉ cross marker -->
+  <g transform="translate(870,75)">
+    <text x="0" y="0" font-size="14" fill="#ffd86e" text-anchor="middle">∞</text>
+  </g>
+</svg>
