@@ -1008,10 +1008,27 @@ noncomputable def signedRieszNegMeasure
     (φ : C(K, ℝ) →L[ℝ] ℝ) : MeasureTheory.Measure K :=
   RealRMK.rieszMeasure (bddNegPartExtPLMcs φ)
 
+/-- The signed measure represented by `φ`:
+    `μ := (μ⁺).toSignedMeasure - (μ⁻).toSignedMeasure`.
+
+    Requires `IsFiniteMeasure` instances for both `μ⁺` and `μ⁻`,
+    which hold on compact `K` since `rieszMeasure Λ` is finite when
+    the underlying space is compact (the total mass is bounded by
+    `Λ 1`). On compact `K`, `RealRMK.rieszMeasure` produces regular
+    (hence finite) Borel measures. -/
+noncomputable def signedRieszMeasure
+    (φ : C(K, ℝ) →L[ℝ] ℝ)
+    [IsFiniteMeasure (signedRieszPosMeasure φ)]
+    [IsFiniteMeasure (signedRieszNegMeasure φ)] :
+    SignedMeasure K :=
+  (signedRieszPosMeasure φ).toSignedMeasure
+    - (signedRieszNegMeasure φ).toSignedMeasure
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
-  * Combine `μ⁺, μ⁻` into `SignedMeasure K` via
-    `JordanDecomposition.toSignedMeasure_sub`.
   * Verify integral pairing: `φ f = ∫ f dμ⁺ - ∫ f dμ⁻` for `f ∈ C(K, ℝ)`.
+  * Establish `IsFiniteMeasure` instances on compact `K` (via the
+    bound `μ⁺(K) = Λ⁺(1) ≤ ‖φ‖ < ∞`). May need a custom finiteness
+    instance for `RealRMK.rieszMeasure` on compact space.
 -/
 
 /-- **Signed Riesz representation theorem (statement only — sorry'd).**
