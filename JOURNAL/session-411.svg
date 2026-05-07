@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="ysky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1424"/>
+      <stop offset="1" stop-color="#1c2750"/>
+    </linearGradient>
+    <linearGradient id="boxgrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9d7bff" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#9d7bff" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#ysky)"/>
+
+  <!-- Title strip -->
+  <text x="20" y="22" font-size="14" fill="#9bd0ff" letter-spacing="1.5">SESSION 411 · SignedRiesz iter-11 · the four-step lift</text>
+  <text x="20" y="40" font-size="11" fill="#7790c0">bddPosPartExt phi (f + g) = bddPosPartExt phi f + bddPosPartExt phi g  -- additivity from cone identity</text>
+
+  <!-- =============== Step 1: two decompositions =============== -->
+  <g transform="translate(20,60)">
+    <rect x="0" y="0" width="200" height="80" fill="url(#boxgrad)" stroke="#9d7bff" stroke-width="1" rx="4"/>
+    <text x="10" y="18" font-size="10" fill="#ffd86e">Step 1: two decompositions</text>
+    <text x="10" y="36" font-size="9" fill="#9bd0ff">f + g  =  (f+g)+ - (f+g)-</text>
+    <text x="10" y="50" font-size="9" fill="#9bd0ff">f + g  =  (f+ + g+) - (f- + g-)</text>
+    <text x="10" y="64" font-size="8" fill="#7790c0">posPart_sub_negPart x3 + linear_combination</text>
+  </g>
+
+  <!-- arrow -->
+  <g transform="translate(228,100)">
+    <path d="M 0 0 L 22 0 M 17 -4 L 22 0 L 17 4" stroke="#ffd86e" stroke-width="1.4" fill="none"/>
+  </g>
+
+  <!-- =============== Step 2: well-definedness =============== -->
+  <g transform="translate(258,60)">
+    <rect x="0" y="0" width="200" height="80" fill="url(#boxgrad)" stroke="#9d7bff" stroke-width="1" rx="4"/>
+    <text x="10" y="18" font-size="10" fill="#ffd86e">Step 2: well-definedness</text>
+    <text x="10" y="36" font-size="9" fill="#9bd0ff">phi+((f+g)+) - phi+((f+g)-)</text>
+    <text x="10" y="50" font-size="9" fill="#9bd0ff">  =  phi+(f+ + g+) - phi+(f- + g-)</text>
+    <text x="10" y="70" font-size="8" fill="#7790c0">bddPosPart_decomp_well_defined</text>
+  </g>
+
+  <!-- arrow -->
+  <g transform="translate(465,100)">
+    <path d="M 0 0 L 22 0 M 17 -4 L 22 0 L 17 4" stroke="#ffd86e" stroke-width="1.4" fill="none"/>
+  </g>
+
+  <!-- =============== Step 3: cone additivity =============== -->
+  <g transform="translate(495,60)">
+    <rect x="0" y="0" width="200" height="80" fill="url(#boxgrad)" stroke="#9d7bff" stroke-width="1" rx="4"/>
+    <text x="10" y="18" font-size="10" fill="#ffd86e">Step 3: cone additivity</text>
+    <text x="10" y="36" font-size="9" fill="#9bd0ff">phi+(f+ + g+) = phi+(f+) + phi+(g+)</text>
+    <text x="10" y="50" font-size="9" fill="#9bd0ff">phi+(f- + g-) = phi+(f-) + phi+(g-)</text>
+    <text x="10" y="70" font-size="8" fill="#7790c0">bddPosPart_add (iter-9)</text>
+  </g>
+
+  <!-- arrow -->
+  <g transform="translate(702,100)">
+    <path d="M 0 0 L 22 0 M 17 -4 L 22 0 L 17 4" stroke="#ffd86e" stroke-width="1.4" fill="none"/>
+  </g>
+
+  <!-- =============== Step 4: read off =============== -->
+  <g transform="translate(732,60)">
+    <rect x="0" y="0" width="148" height="80" fill="url(#boxgrad)" stroke="#5be39a" stroke-width="1.5" rx="4"/>
+    <text x="10" y="18" font-size="10" fill="#5be39a">Step 4: read off</text>
+    <text x="10" y="38" font-size="9" fill="#5be39a">unfold bddPosPartExt</text>
+    <text x="10" y="52" font-size="9" fill="#5be39a">+ linarith</text>
+    <text x="10" y="72" font-size="8" fill="#ffd86e">QED additivity</text>
+  </g>
+
+  <!-- =============== bottom: the conclusion =============== -->
+  <g transform="translate(0,170)">
+    <line x1="20" y1="0" x2="880" y2="0" stroke="#2a3a68" stroke-width="0.7" stroke-dasharray="3 3"/>
+    <text x="450" y="28" font-size="14" fill="#ffd86e" text-anchor="middle">bddPosPartExt phi (f + g)  =  bddPosPartExt phi f  +  bddPosPartExt phi g</text>
+    <text x="450" y="46" font-size="9" fill="#7790c0" text-anchor="middle">half of linearity. scalar homogeneity (the other half) needs sign-flip lemma — iter-12.</text>
+  </g>
+
+  <!-- bottom strip -->
+  <g transform="translate(0,225)">
+    <rect x="0" y="0" width="900" height="75" fill="#08101e"/>
+    <text x="20" y="18" font-size="10" fill="#7e94d6" letter-spacing="0.5">iter-11 (1 def + 1 theorem):</text>
+    <text x="180" y="18" font-size="10" fill="#9bd0ff">bddPosPartExt</text>
+    <text x="280" y="18" font-size="10" fill="#5e6e9c">·</text>
+    <text x="290" y="18" font-size="10" fill="#ffd86e">bddPosPartExt_add</text>
+    <text x="20" y="34" font-size="9" fill="#5e6e9c">linear_combination of three pos-minus-neg identities → well-definedness → cone-additivity → linarith. ~50 LOC.</text>
+    <text x="20" y="50" font-size="9" fill="#5e6e9c">Total iter-7..iter-11: 24 sorry-free decls across 5 loop iters on Folland 7.3 construction.</text>
+  </g>
+
+  <!-- buddy creature: a tiny "+" symbol radiating, marking the additivity moment -->
+  <g transform="translate(450,200)">
+    <line x1="-6" y1="0" x2="6" y2="0" stroke="#ffd86e" stroke-width="1.6"/>
+    <line x1="0" y1="-6" x2="0" y2="6" stroke="#ffd86e" stroke-width="1.6"/>
+  </g>
+</svg>
