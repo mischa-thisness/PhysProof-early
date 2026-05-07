@@ -739,10 +739,58 @@ noncomputable def bddPosPartExtCLM (φ : C(K, ℝ) →L[ℝ] ℝ) :
     (f : C(K, ℝ)) :
     (bddPosPartExtCLM φ) f = bddPosPartExt φ f := rfl
 
-/-! ### Folland §7.3 next steps (subsequent iterations)
+/-- For non-negative `f`, the positive part is `f` itself. -/
+lemma posPart_of_nonneg {f : C(K, ℝ)} (hf : ∀ x, 0 ≤ f x) :
+    posPart f = f := by
+  ext x
+  rw [posPart_apply, sup_eq_left.mpr (hf x)]
 
-  * Verify `bddPosPartExtCLM φ` is *positive*: for nonneg `f`,
-    `bddPosPartExtCLM φ f ≥ 0`.
+/-- For non-negative `f`, the negative part is the zero function. -/
+lemma negPart_of_nonneg {f : C(K, ℝ)} (hf : ∀ x, 0 ≤ f x) :
+    negPart f = 0 := by
+  ext x
+  rw [negPart_apply]
+  have : -f x ≤ 0 := neg_nonpos.mpr (hf x)
+  rw [sup_eq_right.mpr this]
+  rfl
+
+/-- `bddPosPart φ 0 = 0` — the empty-cone identity.
+
+    Proof: every admissible witness for the zero function must
+    itself be the zero function (forced by `0 ≤ g ≤ 0`), so
+    `φ g = φ 0 = 0`. The candidate set is `{0}`, sSup is `0`. -/
+lemma bddPosPart_zero (φ : C(K, ℝ) →L[ℝ] ℝ) :
+    bddPosPart φ (0 : C(K, ℝ)) = 0 := by
+  have h_zero_nn : ∀ x, 0 ≤ (0 : C(K, ℝ)) x := fun x => le_refl 0
+  apply le_antisymm
+  · refine csSup_le (bddPosPartSet_nonempty φ 0 h_zero_nn) ?_
+    rintro y ⟨g, hg_nn, hg_le, rfl⟩
+    have hg_eq : g = 0 := by
+      ext x
+      have h_le : g x ≤ 0 := by
+        have := hg_le x
+        change g x ≤ 0
+        simpa using this
+      exact le_antisymm h_le (hg_nn x)
+    rw [hg_eq, map_zero]
+  · exact bddPosPart_nonneg φ 0 h_zero_nn
+
+/-- **Positivity of `bddPosPartExtCLM φ`** (the Hahn-Jordan-of-
+    functional payoff): for non-negative `f`,
+    `0 ≤ bddPosPartExtCLM φ f`.
+
+    Proof: for nonneg `f`, `posPart f = f` and `negPart f = 0`, so
+    `bddPosPartExt φ f = bddPosPart φ f - bddPosPart φ 0 =
+    bddPosPart φ f ≥ 0` by `bddPosPart_nonneg`. -/
+lemma bddPosPartExtCLM_nonneg (φ : C(K, ℝ) →L[ℝ] ℝ) {f : C(K, ℝ)}
+    (hf : ∀ x, 0 ≤ f x) :
+    0 ≤ bddPosPartExtCLM φ f := by
+  rw [bddPosPartExtCLM_apply]
+  unfold bddPosPartExt
+  rw [posPart_of_nonneg hf, negPart_of_nonneg hf, bddPosPart_zero, sub_zero]
+  exact bddPosPart_nonneg φ f hf
+
+/-! ### Folland §7.3 next steps (subsequent iterations)
   * Define `bddNegPart φ := bddPosPart φ - φ` and verify it is positive.
   * Apply `MeasureTheory.RealRMK.rieszMeasure` to each part to obtain
     `μ⁺, μ⁻ : Measure K`; combine via `JordanDecomposition.toSignedMeasure_sub`.
