@@ -7,6 +7,7 @@ Authors: Mischa / PhysProof contributors.
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import Mathlib.MeasureTheory.Measure.Sub
+import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.MeasureTheory.VectorMeasure.Basic
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
@@ -14,6 +15,7 @@ import Mathlib.MeasureTheory.VectorMeasure.Decomposition.JordanSub
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.ContinuousMap.Ordered
 import Mathlib.Topology.ContinuousMap.CompactlySupported
+import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Algebra.Order.Module.PositiveLinearMap
 
 /-!
@@ -1153,37 +1155,103 @@ theorem signed_riesz_representation_exists
 /-- **Signed Riesz representation theorem.**
 
     For any bounded linear functional `φ : C(K, ℝ) →L[ℝ] ℝ` on the
-    space of continuous functions on a compact Hausdorff space `K`,
-    there exists a unique finite signed Borel measure `μ` on `K` such
-    that `φ f = ∫ f dμ⁺ - ∫ f dμ⁻` for every `f ∈ C(K, ℝ)`, where
-    `(μ⁺, μ⁻)` is `μ`'s canonical Jordan decomposition.
+    space of continuous functions on a compact pseudo-metrizable
+    Hausdorff space `K`, there exists a unique finite signed Borel
+    measure `μ` on `K` such that `φ f = ∫ f dμ⁺ - ∫ f dμ⁻` for every
+    `f ∈ C(K, ℝ)`, where `(μ⁺, μ⁻)` is `μ`'s canonical Jordan
+    decomposition.
 
     Existence is `signedRieszMeasure φ` (the in-house construction)
     and is established by `signed_riesz_representation_exists`.
 
-    Uniqueness — the open sorry below — requires that finite Borel
-    measures on `K` be measure-determined by their integrals against
-    `C(K, ℝ)`. Mathlib's `Measure.ext_of_integral_eq_on_compactlySupported`
-    provides this on `Measure.Regular` measures. Our `K` (compact T2
-    Borel) is not strong enough for an automatic `Regular` instance on
-    arbitrary `μ.toJordanDecomposition.posPart`; the standard signed
-    Riesz theorem typically restricts to regular signed measures.
-    Closing this sorry honestly will involve either strengthening
-    hypotheses (e.g. `[MetrizableSpace K]` or `[SecondCountableTopology K]`)
-    or restricting the existential to a `Regular` subclass. -/
+    Uniqueness uses Mathlib's
+    `Measure.ext_of_integral_eq_on_compactlySupported`: any two
+    `Regular` measures with the same integrals against `C_c(K, ℝ)`
+    are equal. Under `[PseudoMetrizableSpace K]` plus the existing
+    compact + Borel hypotheses, every finite measure is
+    automatically `Regular` (Mathlib instance
+    `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure`). The
+    bridge `C(K, ℝ) ≃ C_c(K, ℝ)` (compact `K`,
+    `CompactlySupportedContinuousMap.continuousMapEquiv`) lets us
+    transfer integral equalities between the two function spaces. -/
 theorem signed_riesz_representation
+    [TopologicalSpace.PseudoMetrizableSpace K]
     (φ : C(K, ℝ) →L[ℝ] ℝ) :
     ∃! μ : SignedMeasure K, ∀ f : C(K, ℝ),
       φ f = ∫ x, f x ∂(μ.toJordanDecomposition.posPart)
               - ∫ x, f x ∂(μ.toJordanDecomposition.negPart) := by
   refine ⟨signedRieszMeasure φ, fun f => signed_riesz_representation_exists φ f, ?_⟩
   intro μ' hμ'
-  sorry
-  -- NOTE: uniqueness — open sorry, structurally bounded by
-  -- regularity hypotheses missing from the current `K` setup. See
-  -- the docstring for the obstacle. Tag: build-queue (in-house file:
-  -- this same file, ~50-100 LOC under added `[MetrizableSpace K]` or
-  -- `[SecondCountableTopology K]` instance).
+  -- Step 1: integrals against `C(K, ℝ)` agree on `μ'`'s Jordan parts vs. `signedRieszMeasure φ`'s.
+  have h_int_eq : ∀ f : C(K, ℝ),
+      ∫ x, f x ∂(μ'.toJordanDecomposition.posPart)
+        - ∫ x, f x ∂(μ'.toJordanDecomposition.negPart)
+      = ∫ x, f x ∂((signedRieszMeasure φ).toJordanDecomposition.posPart)
+        - ∫ x, f x ∂((signedRieszMeasure φ).toJordanDecomposition.negPart) := by
+    intro f
+    rw [← hμ' f, ← signed_riesz_representation_exists φ f]
+  -- Step 2: rearrange to: ∫ f d(μ'.pos + SRM.neg) = ∫ f d(μ'.neg + SRM.pos).
+  have h_int_add : ∀ f : C(K, ℝ),
+      ∫ x, f x ∂(μ'.toJordanDecomposition.posPart
+                  + (signedRieszMeasure φ).toJordanDecomposition.negPart)
+      = ∫ x, f x ∂(μ'.toJordanDecomposition.negPart
+                    + (signedRieszMeasure φ).toJordanDecomposition.posPart) := by
+    intro f
+    have hf := h_int_eq f
+    have h_int_mp : Integrable (fun x => f x) (μ'.toJordanDecomposition.posPart) :=
+      BoundedContinuousFunction.integrable _ (BoundedContinuousFunction.mkOfCompact f)
+    have h_int_mn : Integrable (fun x => f x) (μ'.toJordanDecomposition.negPart) :=
+      BoundedContinuousFunction.integrable _ (BoundedContinuousFunction.mkOfCompact f)
+    have h_int_sp : Integrable (fun x => f x)
+        ((signedRieszMeasure φ).toJordanDecomposition.posPart) :=
+      BoundedContinuousFunction.integrable _ (BoundedContinuousFunction.mkOfCompact f)
+    have h_int_sn : Integrable (fun x => f x)
+        ((signedRieszMeasure φ).toJordanDecomposition.negPart) :=
+      BoundedContinuousFunction.integrable _ (BoundedContinuousFunction.mkOfCompact f)
+    rw [MeasureTheory.integral_add_measure h_int_mp h_int_sn,
+        MeasureTheory.integral_add_measure h_int_mn h_int_sp]
+    linarith
+  -- Step 3: bridge to `C_c(K, ℝ)` via `continuousMapEquiv`, then apply
+  -- `Measure.ext_of_integral_eq_on_compactlySupported`.
+  have h_meas_eq :
+      μ'.toJordanDecomposition.posPart
+        + (signedRieszMeasure φ).toJordanDecomposition.negPart
+      = μ'.toJordanDecomposition.negPart
+        + (signedRieszMeasure φ).toJordanDecomposition.posPart := by
+    apply MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported
+    intro fc
+    -- `fc : C_c(K, ℝ)` corresponds to a `f : C(K, ℝ)` via `continuousMapEquiv.symm`.
+    have h := h_int_add (CompactlySupportedContinuousMap.continuousMapEquiv.symm fc)
+    -- The underlying functions agree pointwise.
+    convert h using 2
+  -- Step 4: convert measure equality into signed-measure equality
+  -- and then to `μ' = signedRieszMeasure φ`.
+  -- Reformulate as: μ'.pos.toSignedMeasure - μ'.neg.toSignedMeasure
+  --              = SRM.pos.toSignedMeasure - SRM.neg.toSignedMeasure
+  -- which equals μ'.toJordanDecomposition.toSignedMeasure (= μ') and
+  -- (signedRieszMeasure φ).toJordanDecomposition.toSignedMeasure
+  -- (= signedRieszMeasure φ) respectively.
+  have h_signed :
+      μ'.toJordanDecomposition.toSignedMeasure
+      = (signedRieszMeasure φ).toJordanDecomposition.toSignedMeasure := by
+    -- toSignedMeasure of a Jordan decomp is posPart.toSignedMeasure - negPart.toSignedMeasure.
+    change μ'.toJordanDecomposition.posPart.toSignedMeasure
+            - μ'.toJordanDecomposition.negPart.toSignedMeasure
+          = (signedRieszMeasure φ).toJordanDecomposition.posPart.toSignedMeasure
+            - (signedRieszMeasure φ).toJordanDecomposition.negPart.toSignedMeasure
+    rw [sub_eq_sub_iff_add_eq_add]
+    rw [← Measure.toSignedMeasure_add, ← Measure.toSignedMeasure_add]
+    -- h_meas_eq : μ'.pos + SRM.neg = μ'.neg + SRM.pos
+    -- Goal:       (μ'.pos + SRM.neg).toSignedMeasure = (SRM.pos + μ'.neg).toSignedMeasure
+    -- Chain: h_meas_eq + add_comm to get μ'.pos + SRM.neg = SRM.pos + μ'.neg.
+    exact Measure.toSignedMeasure_congr (h_meas_eq.trans (add_comm _ _))
+  -- Apply SignedMeasure.toSignedMeasure_toJordanDecomposition:
+  -- the SignedMeasure → JordanDecomposition → SignedMeasure round-trip is the identity.
+  calc μ' = μ'.toJordanDecomposition.toSignedMeasure :=
+        (MeasureTheory.SignedMeasure.toSignedMeasure_toJordanDecomposition μ').symm
+    _ = (signedRieszMeasure φ).toJordanDecomposition.toSignedMeasure := h_signed
+    _ = signedRieszMeasure φ :=
+        MeasureTheory.SignedMeasure.toSignedMeasure_toJordanDecomposition _
   --   5. Uniqueness: standard separation argument (any two signed
   --      Borel measures with the same integrals against C(K, ℝ)
   --      coincide via Riesz uniqueness applied to positive parts).
