@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-06T20:09:37.278594",
+  "generated": "2026-05-06T20:17:33.566100",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16942,16 +16942,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_408",
-      "description": "session 408: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "SignedRiesz",
-      "description": "selected because: 2 attackable RED targets, both in SignedRiesz.lean (Layer 3 charter build, retires Cybenko1989 axiom). Focus on incremental sorry-free helper lemmas \u2014 the iter-7 audit-then-code pattern."
-    },
-    {
-      "type": "strategy",
       "context": "bddPosPart_smul_nonneg",
       "description": "next: scalar homogeneity. Key trick \u2014 case-split on c=0 (where c\u2022f = 0 forces g = 0) vs c>0 (bijection g \u2194 c\u207b\u00b9\u2022g between candidate sets)."
     },
@@ -16979,6 +16969,16 @@
       "type": "discovery",
       "context": "posPart",
       "description": "Lattice C(K, \u211d) gives f \u2294 0 directly via ContinuousMap.Ordered. (posPart f) x = f x \u2294 0 holds by rfl \u2014 no need for explicit lifting."
+    },
+    {
+      "type": "strategy",
+      "context": "session_411",
+      "description": "session 411: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "pattern",
+      "context": "bddPosPartExt",
+      "description": "Pattern: when extending a cone-defined map to a vector space via canonical decomposition, the well-definedness lemma + linear_combination of decomposition identities is the universal way to lift additivity. Reusable for any pos-part-based functional construction."
     }
   ],
   "effectiveness": [
