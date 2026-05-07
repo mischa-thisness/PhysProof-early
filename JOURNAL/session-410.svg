@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="ysky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1424"/>
+      <stop offset="1" stop-color="#1c2750"/>
+    </linearGradient>
+    <linearGradient id="posgrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5be39a" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#5be39a" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="neggrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff7e8a" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ff7e8a" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#ysky)"/>
+
+  <!-- Title strip -->
+  <text x="20" y="22" font-size="14" fill="#9bd0ff" letter-spacing="1.5">SESSION 410 · SignedRiesz iter-10 · the decomposition f = f-plus minus f-minus</text>
+  <text x="20" y="40" font-size="11" fill="#7790c0">posPart f := f sup 0   |   negPart f := (-f) sup 0   |   well-definedness via add_eq</text>
+
+  <!-- =============== LEFT PANEL: f as continuous function with sign changes =============== -->
+  <g transform="translate(20,60)">
+    <text x="0" y="10" font-size="10" fill="#ffd86e">a continuous f changing sign on K</text>
+
+    <!-- baseline (zero) -->
+    <line x1="0" y1="100" x2="270" y2="100" stroke="#3a4a78" stroke-width="1" stroke-dasharray="2 2"/>
+    <text x="-5" y="103" font-size="9" fill="#5e6e9c" text-anchor="end">0</text>
+
+    <!-- f curve crossing zero twice -->
+    <path d="M 0 130 Q 40 30, 90 50 Q 140 75, 180 130 Q 220 175, 270 140"
+          fill="none" stroke="#9bd0ff" stroke-width="2"/>
+    <text x="60" y="40" font-size="11" fill="#9bd0ff">f</text>
+
+    <!-- positive region (f > 0): green shading above zero where f > 0 -->
+    <path d="M 0 130 L 0 100 Q 0 100, 0 100 Q 40 30, 90 50 Q 110 60, 130 100 L 130 130 Q 90 130, 0 130 Z"
+          fill="url(#posgrad)" opacity="0.5"/>
+
+    <!-- negative region (f < 0): red shading below zero -->
+    <path d="M 130 100 Q 145 110, 180 130 Q 220 175, 230 175 L 240 140 Q 220 130, 200 100 L 130 100 Z"
+          fill="url(#neggrad)" opacity="0.5"/>
+
+    <text x="0" y="160" font-size="9" fill="#5be39a">f gt 0 here</text>
+    <text x="180" y="155" font-size="9" fill="#ff7e8a">f lt 0 here</text>
+  </g>
+
+  <!-- =============== MIDDLE PANEL: posPart f (above zero) =============== -->
+  <g transform="translate(310,60)">
+    <text x="0" y="10" font-size="10" fill="#5be39a">posPart f = f sup 0 (truncate below)</text>
+
+    <line x1="0" y1="100" x2="270" y2="100" stroke="#3a4a78" stroke-width="1" stroke-dasharray="2 2"/>
+
+    <!-- posPart: same as f where f > 0, else 0 -->
+    <path d="M 0 100 L 0 100 Q 0 100, 0 100 Q 40 30, 90 50 Q 110 60, 130 100
+             L 270 100"
+          fill="url(#posgrad)" stroke="none"/>
+    <path d="M 0 100 Q 0 100, 0 100 Q 40 30, 90 50 Q 110 60, 130 100"
+          fill="none" stroke="#5be39a" stroke-width="2"/>
+    <path d="M 130 100 L 270 100" stroke="#5be39a" stroke-width="2"/>
+
+    <text x="50" y="55" font-size="11" fill="#5be39a">f-plus</text>
+    <text x="180" y="115" font-size="9" fill="#5be39a">= 0 where f le 0</text>
+  </g>
+
+  <!-- =============== RIGHT PANEL: negPart f (above zero, mirrored) =============== -->
+  <g transform="translate(610,60)">
+    <text x="0" y="10" font-size="10" fill="#ff7e8a">negPart f = (-f) sup 0 (mirror of negative region)</text>
+
+    <line x1="0" y1="100" x2="270" y2="100" stroke="#3a4a78" stroke-width="1" stroke-dasharray="2 2"/>
+
+    <!-- negPart: 0 where f >= 0, |f| where f < 0 (mirrored above zero) -->
+    <path d="M 0 100 L 130 100 Q 145 90, 180 70 Q 220 25, 230 25 L 240 60 Q 220 70, 200 100 L 270 100"
+          fill="url(#neggrad)" stroke="none" opacity="0.6"/>
+    <path d="M 0 100 L 130 100" stroke="#ff7e8a" stroke-width="2"/>
+    <path d="M 130 100 Q 145 90, 180 70 Q 220 25, 230 25 L 240 60 Q 220 70, 200 100 L 270 100"
+          fill="none" stroke="#ff7e8a" stroke-width="2"/>
+
+    <text x="170" y="55" font-size="11" fill="#ff7e8a">f-minus</text>
+    <text x="20" y="115" font-size="9" fill="#ff7e8a">= 0 where f ge 0</text>
+  </g>
+
+  <!-- =============== bottom: equation strip =============== -->
+  <g transform="translate(0,188)">
+    <line x1="20" y1="0" x2="880" y2="0" stroke="#2a3a68" stroke-width="0.7" stroke-dasharray="3 3"/>
+    <text x="450" y="18" font-size="14" fill="#ffd86e" text-anchor="middle">f = f-plus  -  f-minus</text>
+    <text x="450" y="33" font-size="9" fill="#7790c0" text-anchor="middle">(canonical decomposition; lifted from R via Lattice C(K, R))</text>
+  </g>
+
+  <!-- bottom strip -->
+  <g transform="translate(0,250)">
+    <rect x="0" y="0" width="900" height="50" fill="#08101e"/>
+    <text x="20" y="18" font-size="10" fill="#7e94d6" letter-spacing="0.5">iter-10 (8 declarations):</text>
+    <text x="160" y="18" font-size="10" fill="#9bd0ff">_decomp_well_defined</text>
+    <text x="290" y="18" font-size="10" fill="#9bd0ff">posPart, negPart (def)</text>
+    <text x="430" y="18" font-size="10" fill="#9bd0ff">posPart_apply, negPart_apply</text>
+    <text x="600" y="18" font-size="10" fill="#9bd0ff">_nonneg pair</text>
+    <text x="690" y="18" font-size="10" fill="#ffd86e">posPart_sub_negPart</text>
+    <text x="20" y="36" font-size="9" fill="#5e6e9c">Lattice C(K, R) gives (f sup 0) x = f x sup 0 by rfl. Sets up extend_to_linear in iter-11.</text>
+  </g>
+
+  <!-- buddy creature: a tiny ± symbol (the sign of f) -->
+  <g transform="translate(140,180)">
+    <circle cx="0" cy="0" r="5" fill="none" stroke="#ffd86e" stroke-width="1"/>
+    <text x="0" y="3" font-size="8" fill="#ffd86e" text-anchor="middle">±</text>
+  </g>
+</svg>
