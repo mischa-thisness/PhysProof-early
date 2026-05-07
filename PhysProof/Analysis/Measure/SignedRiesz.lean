@@ -425,6 +425,59 @@ lemma bddPosPart_decomp_well_defined (φ : C(K, ℝ) →L[ℝ] ℝ)
     rw [← h₁, ← h₂, h_add_eq]
   linarith
 
+/-! ### Positive/negative parts of a continuous function
+
+Now we set up the decomposition `f = f⁺ - f⁻` that lifts `bddPosPart`
+from the non-negative cone to all of `C(K, ℝ)`.
+
+Mathlib's `Lattice C(K, ℝ)` (from `ContinuousMap.Ordered`) gives
+`f ⊔ g` and `f ⊓ g` definitionally as pointwise max/min, since ℝ
+is a lattice. We use these to define `posPart` and `negPart`.
+-/
+
+/-- The **positive part** of `f : C(K, ℝ)` — the pointwise
+    `max(f, 0)`, which is itself a continuous map. -/
+noncomputable def posPart (f : C(K, ℝ)) : C(K, ℝ) := f ⊔ 0
+
+/-- The **negative part** of `f : C(K, ℝ)` — the pointwise
+    `max(-f, 0)`. -/
+noncomputable def negPart (f : C(K, ℝ)) : C(K, ℝ) := (-f) ⊔ 0
+
+/-- Pointwise: `(posPart f) x = f x ⊔ 0`. -/
+lemma posPart_apply (f : C(K, ℝ)) (x : K) : (posPart f) x = f x ⊔ 0 := rfl
+
+/-- Pointwise: `(negPart f) x = (-f x) ⊔ 0`. -/
+lemma negPart_apply (f : C(K, ℝ)) (x : K) : (negPart f) x = (-f x) ⊔ 0 := rfl
+
+/-- The positive part is non-negative pointwise. -/
+lemma posPart_nonneg (f : C(K, ℝ)) (x : K) : 0 ≤ (posPart f) x := by
+  rw [posPart_apply]
+  exact le_sup_right
+
+/-- The negative part is non-negative pointwise. -/
+lemma negPart_nonneg (f : C(K, ℝ)) (x : K) : 0 ≤ (negPart f) x := by
+  rw [negPart_apply]
+  exact le_sup_right
+
+/-- **Canonical decomposition:** `f = f⁺ - f⁻`.
+    Proof: pointwise via the ℝ-identity `a = (a ⊔ 0) - ((-a) ⊔ 0)`,
+    which holds because:
+      - if `a ≥ 0`: `a ⊔ 0 = a`, `(-a) ⊔ 0 = 0`, so `a - 0 = a`.
+      - if `a < 0`: `a ⊔ 0 = 0`, `(-a) ⊔ 0 = -a`, so `0 - (-a) = a`. -/
+lemma posPart_sub_negPart (f : C(K, ℝ)) : posPart f - negPart f = f := by
+  ext x
+  change (posPart f) x - (negPart f) x = f x
+  rw [posPart_apply, negPart_apply]
+  by_cases h : 0 ≤ f x
+  · -- 0 ≤ f x: posPart = f x, negPart = 0
+    have h_neg : -f x ≤ 0 := neg_nonpos.mpr h
+    rw [sup_eq_left.mpr h, sup_eq_right.mpr h_neg, sub_zero]
+  · -- f x < 0: posPart = 0, negPart = -f x
+    have h_lt : f x < 0 := lt_of_not_ge h
+    have h_neg_nn : 0 ≤ -f x := neg_nonneg.mpr h_lt.le
+    rw [sup_eq_right.mpr h_lt.le, sup_eq_left.mpr h_neg_nn]
+    ring
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
 
   * `bddPosPart_extend_to_linear` — extends from the non-negative cone
