@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="ysky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1424"/>
+      <stop offset="1" stop-color="#1c2750"/>
+    </linearGradient>
+    <radialGradient id="dotglow">
+      <stop offset="0" stop-color="#ffd86e" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ffd86e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#ysky)"/>
+
+  <!-- Title strip -->
+  <text x="20" y="22" font-size="14" fill="#9bd0ff" letter-spacing="1.5">SESSION 418 · SignedRiesz iter-22 · the integral pairing</text>
+  <text x="20" y="40" font-size="11" fill="#7790c0">∫ f dμ⁺ = bddPosPartExt φ f   ·   ∫ f dμ⁻ = bddNegPartExtCLM φ f</text>
+
+  <!-- Equation chain (4 stages, generously spaced) -->
+  <g transform="translate(0,60)">
+    <text x="450" y="22" font-size="14" fill="#5be39a" text-anchor="middle">φ f</text>
+
+    <text x="450" y="50" font-size="11" fill="#9bd0ff" text-anchor="middle">= bddPosPartExtCLM φ f − bddNegPartExtCLM φ f</text>
+    <text x="450" y="64" font-size="8" fill="#7790c0" text-anchor="middle">[iter-16: Hahn-Jordan]</text>
+
+    <text x="450" y="92" font-size="11" fill="#9bd0ff" text-anchor="middle">= bddPosPartExt φ f − bddNegPartExtCLM φ f</text>
+    <text x="450" y="106" font-size="8" fill="#7790c0" text-anchor="middle">[iter-14: apply]</text>
+
+    <text x="450" y="134" font-size="13" fill="#ffd86e" text-anchor="middle">= ∫ f dμ⁺ − ∫ f dμ⁻</text>
+    <text x="450" y="148" font-size="8" fill="#ffd86e" text-anchor="middle">[iter-22: integral pairing — this session]</text>
+  </g>
+
+  <!-- Arc summary -->
+  <g transform="translate(40,225)">
+    <text x="0" y="0" font-size="10" fill="#7e94d6">arc summary: iter-7 → iter-22 · ~50 decls · ~700 LOC</text>
+    <line x1="0" y1="10" x2="820" y2="10" stroke="#3a4a78" stroke-width="0.5"/>
+    <g transform="translate(0,15)">
+      <circle cx="20"  cy="0" r="3" fill="#5be39a"/>
+      <circle cx="55"  cy="0" r="3" fill="#5be39a"/>
+      <circle cx="90"  cy="0" r="3" fill="#5be39a"/>
+      <circle cx="125" cy="0" r="3" fill="#5be39a"/>
+      <circle cx="160" cy="0" r="3" fill="#5be39a"/>
+      <circle cx="195" cy="0" r="3" fill="#5be39a"/>
+      <circle cx="230" cy="0" r="3" fill="#5be39a"/>
+      <circle cx="265" cy="0" r="3" fill="#5be39a"/>
+      <circle cx="300" cy="0" r="3" fill="#5be39a"/>
+      <circle cx="335" cy="0" r="3" fill="#9d7bff"/>
+      <circle cx="370" cy="0" r="3" fill="#9d7bff"/>
+      <circle cx="405" cy="0" r="3" fill="#9d7bff"/>
+      <circle cx="440" cy="0" r="3" fill="#9d7bff"/>
+      <circle cx="475" cy="0" r="3" fill="#ffd86e"/>
+      <circle cx="510" cy="0" r="3" fill="#ffd86e"/>
+      <circle cx="545" cy="0" r="3" fill="#ffd86e"/>
+      <circle cx="580" cy="0" r="3" fill="#ffd86e"/>
+      <circle cx="615" cy="0" r="6" fill="url(#dotglow)"/>
+      <circle cx="615" cy="0" r="3" fill="#ffd86e"/>
+    </g>
+  </g>
+
+  <!-- bottom strip -->
+  <g transform="translate(0,260)">
+    <rect x="0" y="0" width="900" height="40" fill="#08101e"/>
+    <text x="20" y="14" font-size="10" fill="#7e94d6" letter-spacing="0.5">iter-22:</text>
+    <text x="80" y="14" font-size="10" fill="#9bd0ff">signedRieszPos/NegMeasure_integral via convert + integral_rieszMeasure + continuousMapEquiv</text>
+    <text x="20" y="30" font-size="9" fill="#5e6e9c">cone (green) → PLM (purple) → Mathlib bridge (gold). Next: signed-measure linearity to close headline theorem.</text>
+  </g>
+
+  <!-- buddy creature: tiny ∫ symbol -->
+  <g transform="translate(870,75)">
+    <text x="0" y="0" font-size="14" fill="#ffd86e" text-anchor="middle">∫</text>
+  </g>
+</svg>
