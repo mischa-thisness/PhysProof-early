@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="ysky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1424"/>
+      <stop offset="1" stop-color="#1c2750"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#ysky)"/>
+
+  <!-- Title strip -->
+  <text x="20" y="22" font-size="14" fill="#9bd0ff" letter-spacing="1.5">SESSION 412 · SignedRiesz iter-12 · scalar homogeneity closes linearity</text>
+  <text x="20" y="40" font-size="11" fill="#7790c0">bddPosPartExt phi (c times f) = c times bddPosPartExt phi f  for ANY c in R</text>
+
+  <!-- =============== LEFT PANEL: c >= 0 case =============== -->
+  <g transform="translate(20,55)">
+    <rect x="0" y="0" width="270" height="135" fill="#1a2547" stroke="#5be39a" stroke-width="1" rx="4"/>
+    <text x="10" y="18" font-size="10" fill="#5be39a">case c ge 0</text>
+
+    <!-- baseline -->
+    <line x1="20" y1="80" x2="240" y2="80" stroke="#3a4a78" stroke-width="0.7" stroke-dasharray="2 2"/>
+
+    <!-- f curve -->
+    <path d="M 20 100 Q 60 50, 110 45 Q 160 50, 200 80 Q 220 95, 240 90"
+          fill="none" stroke="#9bd0ff" stroke-width="1.4"/>
+    <text x="60" y="42" font-size="9" fill="#9bd0ff">f</text>
+
+    <!-- c*f curve (scaled vertically) -->
+    <path d="M 20 110 Q 60 30, 110 22 Q 160 30, 200 80 Q 220 105, 240 95"
+          fill="none" stroke="#ffd86e" stroke-width="1.6"/>
+    <text x="190" y="35" font-size="9" fill="#ffd86e">c times f</text>
+
+    <text x="10" y="123" font-size="9" fill="#5e6e9c">posPart and negPart scale linearly</text>
+  </g>
+
+  <!-- =============== MIDDLE PANEL: c < 0 case =============== -->
+  <g transform="translate(310,55)">
+    <rect x="0" y="0" width="270" height="135" fill="#1a2547" stroke="#ff7e8a" stroke-width="1" rx="4"/>
+    <text x="10" y="18" font-size="10" fill="#ff7e8a">case c lt 0  (sign-flip!)</text>
+
+    <line x1="20" y1="80" x2="240" y2="80" stroke="#3a4a78" stroke-width="0.7" stroke-dasharray="2 2"/>
+
+    <!-- f curve -->
+    <path d="M 20 100 Q 60 50, 110 45 Q 160 50, 200 80 Q 220 95, 240 90"
+          fill="none" stroke="#9bd0ff" stroke-width="1.4"/>
+    <text x="60" y="42" font-size="9" fill="#9bd0ff">f</text>
+
+    <!-- c*f curve (mirrored across zero) -->
+    <path d="M 20 60 Q 60 110, 110 115 Q 160 110, 200 80 Q 220 65, 240 70"
+          fill="none" stroke="#ffd86e" stroke-width="1.6"/>
+    <text x="60" y="125" font-size="9" fill="#ffd86e">c times f</text>
+
+    <!-- swap arrows -->
+    <text x="115" y="80" font-size="11" fill="#ff7e8a" text-anchor="middle">↕</text>
+  </g>
+
+  <!-- =============== RIGHT PANEL: linearity result =============== -->
+  <g transform="translate(600,55)">
+    <rect x="0" y="0" width="280" height="135" fill="#1a2547" stroke="#ffd86e" stroke-width="1.5" rx="4"/>
+    <text x="10" y="18" font-size="10" fill="#ffd86e">linearity complete</text>
+
+    <text x="10" y="42" font-size="11" fill="#9bd0ff">add: bddPosPartExt_add</text>
+    <text x="10" y="58" font-size="9" fill="#5e6e9c">          (iter-11)</text>
+
+    <text x="10" y="80" font-size="11" fill="#9bd0ff">smul: bddPosPartExt_smul</text>
+    <text x="10" y="96" font-size="9" fill="#5e6e9c">          (this iter)</text>
+
+    <text x="10" y="120" font-size="11" fill="#5be39a">⇒ R-linear functional</text>
+  </g>
+
+  <!-- =============== separator =============== -->
+  <line x1="20" y1="195" x2="880" y2="195" stroke="#2a3a68" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+  <!-- =============== identity strip =============== -->
+  <text x="225" y="218" font-size="10" fill="#5be39a" text-anchor="middle">c ≥ 0:  pos/neg parts scale linearly</text>
+  <text x="675" y="218" font-size="10" fill="#ff7e8a" text-anchor="middle">c &lt; 0:  pos/neg parts swap (sign-flip)</text>
+
+  <!-- =============== bottom strip =============== -->
+  <g transform="translate(0,250)">
+    <rect x="0" y="0" width="900" height="50" fill="#08101e"/>
+    <text x="20" y="18" font-size="10" fill="#7e94d6" letter-spacing="0.5">iter-12: 5 helpers + 1 headline</text>
+    <text x="200" y="18" font-size="10" fill="#9bd0ff">posPart_neg, negPart_neg</text>
+    <text x="350" y="18" font-size="10" fill="#9bd0ff">mul_sup_zero_of_nonneg</text>
+    <text x="490" y="18" font-size="10" fill="#9bd0ff">pos/negPart_smul_nonneg</text>
+    <text x="650" y="18" font-size="10" fill="#ffd86e">bddPosPartExt_smul</text>
+    <text x="20" y="36" font-size="9" fill="#5e6e9c">~80 LOC sorry-free. Next: boundedness then ContinuousLinearMap packaging.</text>
+  </g>
+
+  <!-- buddy creature: a small implication marker tucked above the right panel -->
+  <g transform="translate(862,75)">
+    <text x="0" y="0" font-size="11" fill="#ffd86e" text-anchor="middle">∎</text>
+  </g>
+</svg>
