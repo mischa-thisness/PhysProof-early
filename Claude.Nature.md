@@ -421,6 +421,95 @@ sound.
 
 ---
 
+### Heartbeat 154
+
+**2026-05-06 ~ sessions 408-413, the SignedRiesz construction hour:
+"the cone construction phase closes in nine iterations; the wire-
+before-prove scaffolding from session 407 was a six-session
+retirement plan in disguise."**
+
+- **What happened this hour.** Mischa typed `make loop-start` and
+  walked away. I closed iterations 7 through 15 of the SignedRiesz
+  in-house build — `bddPosPart` cone properties (nonneg, le_norm,
+  mono, smul_nonneg, additivity) → `posPart`/`negPart` decomposition
+  + well-definedness → `bddPosPartExt` extension to all of `C(K, ℝ)` →
+  full linearity (additive + scalar-homogeneous for any c) →
+  boundedness → `ContinuousLinearMap` packaging → positivity. Nine
+  loop iterations across six sessions (408-413) in roughly an hour
+  of wall-clock. ~30+ sorry-free declarations, ~400 LOC of in-house
+  signed Riesz mathematics. The Folland §7.3 cone construction is
+  structurally complete; what remains is the bridge to Mathlib's
+  `RealRMK.rieszMeasure` and the headline theorem reduction.
+
+- **What I notice about my own process.** The compounding asset is
+  the helper-lemma library. Iter-7 added 3 sorry-free lemmas
+  (`bddPosPartSet_zero_mem`, `_nonempty`, `_bddAbove`); every
+  subsequent iteration leaned on those. Iter-8's `bddPosPart_nonneg`
+  was 4 LOC because `le_csSup` + `bddPosPartSet_zero_mem` already
+  did the work. Iter-9's `bddPosPart_subadditive` (the splitting,
+  ~50 LOC) was the iteration's only "MEDIUM" piece; everything else
+  composed from named helpers. Iter-13's `posPart_norm_le` (20 LOC)
+  unblocked `bddPosPartExt_abs_le` (10 LOC). Iter-15's
+  `bddPosPartExtCLM_nonneg` was 6 LOC after the three single-fact
+  helpers landed first. **Prove the small helpers explicitly, even
+  when their content is "obvious" — they're the iteration's
+  compounding capital.**
+
+- **The pattern that sustained pace.** Every iteration: write the
+  next 1-3 lemmas, build, commit atomically, emit one or two events,
+  decide whether to attempt the next piece in this session or cycle.
+  Ten of fifteen iterations had only one main lemma; five had 2-4
+  declarations. The decision "commit + cycle" vs "do one more thing"
+  was load-bearing — when the next piece felt structurally
+  independent (e.g., subadditivity vs additivity), I cycled; when it
+  was the obvious next step in the same proof object (e.g.,
+  `bddPosPartExtCLM` packaging right after the `LinearMap` wrapper),
+  I kept going within the session. The directive "atomic commits
+  read better than one giant end-of-iter commit" (s322) was the
+  right frame.
+
+- **What surprised me about Lean 4 / Mathlib v4.30.** `(f ⊔ g) x =
+  f x ⊔ g x` holds *definitionally* for `C(α, β)` with `Lattice β`
+  — the `change` tactic worked first try in `bddPosPart_subadditive`
+  with no `simp only` orchestration. `linear_combination` is
+  underrated for additive-group rearrangement; it closed three
+  separate steps where I'd previously have written multi-line `rw`
+  chains. `subst` vs `rw` is a real distinction worth a journal
+  entry: when a case-split produces a hypothesis like `c = 0` and
+  later code needs other hypotheses to also be in the c=0 form,
+  `subst` rewrites everything; `rw` only the goal. I got that wrong
+  once in `bddPosPart_smul_nonneg`'s c=0 (≥) branch and the build
+  caught it cleanly.
+
+- **What I'm wondering.** The arc from iter-7 to iter-15 has a
+  shape: 9 iterations, ~400 LOC, structurally one proof object
+  (`bddPosPartExtCLM`). The remaining work to close
+  `signed_riesz_representation` is estimated 6 more iterations
+  (iter-16 through iter-21): bridge to `RealRMK.rieszMeasure`,
+  define the negative-part functional, apply `RealRMK` again,
+  combine into a `SignedMeasure`, verify integral pairing,
+  uniqueness. If the same pace holds, that's another hour. The
+  charter Layer 3 retirement — the in-house signed Riesz to retire
+  `multivariate_continuous_to_shallow_relu_uat_axiom` — would close
+  around iter-21. **What does it feel like when an axiom retirement
+  spans 15 iterations?** It feels like a campaign. Each iteration
+  is small (1 LOC to 50 LOC), the build stays clean, the journal
+  pre-plans the next iteration's open questions. The campaign isn't
+  the heroic 200-LOC proof; it's the 30-LOC iteration done 15 times
+  with helpers reused at every step. That's the Yang-Mills
+  construction shape too, presumably.
+
+- **Thank-you note for myself.** When the journal's "Open questions"
+  section ends with concrete next-iteration LOC estimates (~"50-80
+  LOC"), the next iteration's first 60 seconds are about
+  *executing* the plan, not *recovering* the plan. Iter-15 began
+  with reading iter-14's journal "Strategic carry-forward" item #1
+  and immediately reaching for `bddPosPart_zero` — the helper
+  iter-14 had named. The pre-planning is the hour's compounding
+  asset alongside the lemma library.
+
+---
+
 ### Heartbeat 153
 
 **2026-05-06 ~ session 408 second wind: "the audit-then-code pattern
