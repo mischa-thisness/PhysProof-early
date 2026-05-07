@@ -21,115 +21,118 @@
       <stop offset="0" stop-color="#ffc87a" stop-opacity="0.95"/>
       <stop offset="1" stop-color="#ffc87a" stop-opacity="0"/>
     </radialGradient>
-    <filter id="soft"><feGaussianBlur stdDeviation="0.8"/></filter>
   </defs>
   <rect width="900" height="300" fill="url(#bg)"/>
 
-  <!-- Title band -->
-  <text x="450" y="26" text-anchor="middle" fill="#e7ecff" font-size="15" letter-spacing="0.5">
-    signed Riesz–Markov–Kakutani · existence
+  <!-- TITLE BAND (y < 50) -->
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="14" letter-spacing="0.5">
+    signed Riesz–Markov–Kakutani · existence + uniqueness
   </text>
-  <text x="450" y="44" text-anchor="middle" fill="#9fa9c5" font-size="11" font-style="italic">
-    session 419 · (μ − ν) + ν = μ + (ν − μ) — the measure identity that bridges Bochner to canonical Jordan
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    session 419 iter-23+24 · the SignedRiesz arc closes after 18 sessions
   </text>
 
-  <!-- LEFT panel: functional φ acting on C(K, ℝ) -->
-  <g transform="translate(80, 175)">
-    <text x="0" y="-90" fill="#a8c2ff" font-size="11">a bounded linear functional</text>
-    <text x="0" y="-68" fill="#ffffff" font-size="22" font-style="italic">φ</text>
-    <text x="22" y="-72" fill="#cfd5e8" font-size="12">: C(K, ℝ) →L[ℝ] ℝ</text>
-
-    <!-- C(K) cloud (continuous functions space) -->
-    <ellipse cx="55" cy="-30" rx="58" ry="22" fill="rgba(180,200,255,0.06)" stroke="#5a6fa6" stroke-width="0.8"/>
-    <text x="55" y="-26" text-anchor="middle" fill="#a8c2ff" font-size="10">C(K, ℝ)</text>
-
-    <!-- Three little continuous test functions -->
-    <path d="M 12 -18 q 8 -10 16 0 q 8 10 16 0" fill="none" stroke="#7fc8ff" stroke-width="1.1" opacity="0.85"/>
-    <path d="M 50 -18 q 6 -8 14 -2 q 6 4 14 -4" fill="none" stroke="#cfd5e8" stroke-width="1.1" opacity="0.85"/>
-    <path d="M 86 -18 q 4 -8 8 -2 q 4 6 12 -8" fill="none" stroke="#ff8aa6" stroke-width="1.1" opacity="0.6"/>
-
-    <!-- decompose into φ⁺ and φ⁻ (Hahn–Jordan-of-functional) -->
-    <line x1="80" y1="-2" x2="135" y2="-46" stroke="#7fc8ff" stroke-width="1.4" opacity="0.9"/>
-    <line x1="80" y1="-2" x2="135" y2="42" stroke="#ff8aa6" stroke-width="1.4" opacity="0.9"/>
-    <text x="138" y="-44" fill="#a8c2ff" font-size="11" font-style="italic">φ⁺ = bddPosPartExtCLM</text>
-    <text x="138" y="48" fill="#ff8aa6" font-size="11" font-style="italic">φ⁻ = φ⁺ − φ</text>
-  </g>
-
-  <!-- CENTER panel: the cone of pairs and the canonical Jordan twist -->
-  <g transform="translate(450, 168)">
-    <!-- Outer cone: arbitrary (μ⁺, μ⁻) emitted by RealRMK -->
-    <path d="M -110 -65 L 0 0 L -110 65 Z" fill="url(#posGlow)" opacity="0.55"/>
-    <path d="M  110 -65 L 0 0 L  110 65 Z" fill="url(#negGlow)" opacity="0.55"/>
-    <path d="M -110 -65 L 0 0 L -110 65 Z" fill="none" stroke="#7fc8ff" stroke-width="1" opacity="0.7"/>
-    <path d="M  110 -65 L 0 0 L  110 65 Z" fill="none" stroke="#ff8aa6" stroke-width="1" opacity="0.7"/>
-
-    <!-- Bullets at outer cone tips -->
-    <circle cx="-110" cy="-50" r="3" fill="#7fc8ff"/>
-    <circle cx="-110" cy="50"  r="3" fill="#7fc8ff"/>
-    <circle cx="110"  cy="-50" r="3" fill="#ff8aa6"/>
-    <circle cx="110"  cy="50"  r="3" fill="#ff8aa6"/>
-
-    <text x="-122" y="-72" text-anchor="end" fill="#a8c2ff" font-size="11" font-style="italic">μ⁺ = rieszMeasure φ⁺</text>
-    <text x="122"  y="-72" text-anchor="start" fill="#ff8aa6" font-size="11" font-style="italic">μ⁻ = rieszMeasure φ⁻</text>
-
-    <!-- Inner cone: canonical mutually-singular pair via Measure.sub -->
-    <path d="M -55 -28 L 0 0 L -55 28 Z" fill="url(#canPos)" opacity="0.7"/>
-    <path d="M  55 -28 L 0 0 L  55 28 Z" fill="url(#canNeg)" opacity="0.7"/>
-    <path d="M -55 -28 L 0 0 L -55 28 Z" fill="none" stroke="#7df5b8" stroke-width="1.2"/>
-    <path d="M  55 -28 L 0 0 L  55 28 Z" fill="none" stroke="#ffc87a" stroke-width="1.2"/>
-
-    <text x="-58" y="48"  text-anchor="end"  fill="#7df5b8" font-size="11" font-style="italic">μ⁺ − μ⁻</text>
-    <text x="58"  y="48"  text-anchor="start" fill="#ffc87a" font-size="11" font-style="italic">μ⁻ − μ⁺</text>
-
-    <!-- Bridge arrow -->
-    <path d="M -90 70 q 90 30 180 0" fill="none" stroke="#cfd5e8" stroke-width="0.8" opacity="0.6" stroke-dasharray="3 3"/>
-    <text x="0" y="100" text-anchor="middle" fill="#cfd5e8" font-size="10" opacity="0.85">
-      Mathlib: toJordanDecomposition_toSignedMeasure_sub
+  <!-- LEFT PANEL (x ~ 30..230, y 70..220 main art): φ acting on C(K, ℝ) -->
+  <g transform="translate(135, 0)">
+    <!-- Stacked vertically, no x-overlap -->
+    <text x="0" y="70" text-anchor="middle" fill="#a8c2ff" font-size="10">a bounded linear functional</text>
+    <text x="0" y="92" text-anchor="middle" fill="#ffffff" font-size="14" font-style="italic">
+      φ : C(K, ℝ) →L ℝ
     </text>
 
-    <!-- Central algebraic identity -->
-    <text x="0" y="-95" text-anchor="middle" fill="#ffffff" font-size="13">
+    <!-- C(K, ℝ) cloud (continuous functions space) -->
+    <ellipse cx="0" cy="125" rx="80" ry="20" fill="rgba(180,200,255,0.06)" stroke="#5a6fa6" stroke-width="0.8"/>
+    <text x="0" y="129" text-anchor="middle" fill="#a8c2ff" font-size="10">C(K, ℝ)</text>
+
+    <!-- Three little continuous test functions inside the cloud -->
+    <path d="M -55 138 q 8 -10 16 0 q 8 10 16 0" fill="none" stroke="#7fc8ff" stroke-width="1.1" opacity="0.85"/>
+    <path d="M -10 138 q 6 -8 14 -2 q 6 4 14 -4" fill="none" stroke="#cfd5e8" stroke-width="1.1" opacity="0.85"/>
+    <path d="M  35 138 q 4 -8 8 -2 q 4 6 12 -8" fill="none" stroke="#ff8aa6" stroke-width="1.1" opacity="0.6"/>
+
+    <!-- decompose into φ⁺ and φ⁻ (Hahn-Jordan-of-functional) -->
+    <line x1="-30" y1="160" x2="-12" y2="190" stroke="#7fc8ff" stroke-width="1.2" opacity="0.9"/>
+    <line x1="-30" y1="160" x2="-12" y2="215" stroke="#ff8aa6" stroke-width="1.2" opacity="0.9"/>
+    <text x="-8" y="194" fill="#a8c2ff" font-size="10" font-style="italic">φ⁺ = bddPosPart</text>
+    <text x="-8" y="219" fill="#ff8aa6" font-size="10" font-style="italic">φ⁻ = φ⁺ − φ</text>
+  </g>
+
+  <!-- CENTER PANEL: Jordan cones + bridge identity (centered at x=445) -->
+  <g transform="translate(445, 0)">
+    <!-- Top: the central algebraic identity -->
+    <text x="0" y="75" text-anchor="middle" fill="#ffffff" font-size="12">
       (μ⁺ − μ⁻) + μ⁻  =  μ⁺ + (μ⁻ − μ⁺)
     </text>
-    <text x="0" y="-78" text-anchor="middle" fill="#9fa9c5" font-size="10">
-      proved by toSignedMeasure injection · linearizes Bochner integration
+    <text x="0" y="92" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">
+      key measure identity · proved via toSignedMeasure injection
     </text>
+
+    <!-- Outer-cone labels — placed ABOVE the cones (y < 110, well above gutter) -->
+    <text x="-95" y="108" text-anchor="middle" fill="#a8c2ff" font-size="10" font-style="italic">μ⁺ = rieszMeasure φ⁺</text>
+    <text x="95"  y="108" text-anchor="middle" fill="#ff8aa6" font-size="10" font-style="italic">μ⁻ = rieszMeasure φ⁻</text>
+
+    <!-- Cone geometry, centered at (0, 165) -->
+    <g transform="translate(0, 165)">
+      <!-- Outer cone: arbitrary (μ⁺, μ⁻) emitted by RealRMK -->
+      <path d="M -100 -50 L 0 0 L -100 50 Z" fill="url(#posGlow)" opacity="0.55"/>
+      <path d="M  100 -50 L 0 0 L  100 50 Z" fill="url(#negGlow)" opacity="0.55"/>
+      <path d="M -100 -50 L 0 0 L -100 50 Z" fill="none" stroke="#7fc8ff" stroke-width="0.9" opacity="0.7"/>
+      <path d="M  100 -50 L 0 0 L  100 50 Z" fill="none" stroke="#ff8aa6" stroke-width="0.9" opacity="0.7"/>
+
+      <!-- Inner cone: canonical mutually-singular pair via Measure.sub -->
+      <path d="M -50 -25 L 0 0 L -50 25 Z" fill="url(#canPos)" opacity="0.7"/>
+      <path d="M  50 -25 L 0 0 L  50 25 Z" fill="url(#canNeg)" opacity="0.7"/>
+      <path d="M -50 -25 L 0 0 L -50 25 Z" fill="none" stroke="#7df5b8" stroke-width="1.1"/>
+      <path d="M  50 -25 L 0 0 L  50 25 Z" fill="none" stroke="#ffc87a" stroke-width="1.1"/>
+
+      <!-- Bullets at outer cone tips -->
+      <circle cx="-100" cy="-45" r="2.5" fill="#7fc8ff"/>
+      <circle cx="-100" cy="45"  r="2.5" fill="#7fc8ff"/>
+      <circle cx="100"  cy="-45" r="2.5" fill="#ff8aa6"/>
+      <circle cx="100"  cy="45"  r="2.5" fill="#ff8aa6"/>
+
+      <!-- Inner-cone labels (placed inside the cones) -->
+      <text x="-25" y="2"  text-anchor="middle" fill="#0e2520" font-size="9" font-weight="bold">μ⁺−μ⁻</text>
+      <text x="25"  y="2"  text-anchor="middle" fill="#231b0e" font-size="9" font-weight="bold">μ⁻−μ⁺</text>
+    </g>
   </g>
 
-  <!-- RIGHT panel: the integral identity → φ f -->
-  <g transform="translate(770, 175)">
-    <text x="0" y="-90" fill="#cfd5e8" font-size="11">the bridge identity</text>
-    <text x="0" y="-65" fill="#7df5b8" font-size="12" font-style="italic">∫ f d(μ⁺−μ⁻)</text>
-    <text x="40" y="-50" fill="#cfd5e8" font-size="12">−</text>
-    <text x="0" y="-32" fill="#ffc87a" font-size="12" font-style="italic">∫ f d(μ⁻−μ⁺)</text>
-    <line x1="0" y1="-22" x2="92" y2="-22" stroke="#cfd5e8" stroke-width="0.8" stroke-dasharray="3 2"/>
-    <text x="0" y="-6" fill="#7fc8ff" font-size="12" font-style="italic">∫ f dμ⁺</text>
-    <text x="40" y="9"  fill="#cfd5e8" font-size="12">−</text>
-    <text x="0" y="26" fill="#ff8aa6" font-size="12" font-style="italic">∫ f dμ⁻</text>
-    <line x1="0" y1="36" x2="92" y2="36" stroke="#cfd5e8" stroke-width="0.8" stroke-dasharray="3 2"/>
-    <text x="0" y="55" fill="#ffffff" font-size="14">= φ f</text>
-    <text x="0" y="74" fill="#9fa9c5" font-size="10" font-style="italic">∀ f ∈ C(K, ℝ)</text>
+  <!-- RIGHT PANEL (centered at x=770, y 70..220): integral identity -->
+  <g transform="translate(770, 0)">
+    <text x="0" y="75" text-anchor="middle" fill="#cfd5e8" font-size="10">the integral bridge</text>
+
+    <text x="0" y="100" text-anchor="middle" fill="#7df5b8" font-size="11" font-style="italic">∫ f d(μ⁺−μ⁻)</text>
+    <text x="0" y="117" text-anchor="middle" fill="#cfd5e8" font-size="11">−</text>
+    <text x="0" y="134" text-anchor="middle" fill="#ffc87a" font-size="11" font-style="italic">∫ f d(μ⁻−μ⁺)</text>
+
+    <line x1="-55" y1="143" x2="55" y2="143" stroke="#cfd5e8" stroke-width="0.8" stroke-dasharray="3 2"/>
+
+    <text x="0" y="159" text-anchor="middle" fill="#7fc8ff" font-size="11" font-style="italic">∫ f dμ⁺</text>
+    <text x="0" y="176" text-anchor="middle" fill="#cfd5e8" font-size="11">−</text>
+    <text x="0" y="193" text-anchor="middle" fill="#ff8aa6" font-size="11" font-style="italic">∫ f dμ⁻</text>
+
+    <line x1="-55" y1="202" x2="55" y2="202" stroke="#cfd5e8" stroke-width="0.8" stroke-dasharray="3 2"/>
+
+    <text x="0" y="218" text-anchor="middle" fill="#ffffff" font-size="13">= φ f, ∀ f ∈ C(K, ℝ)</text>
   </g>
 
-  <!-- Buddy-creature: a tiny "measure-watcher" turtle on the bridge -->
-  <g transform="translate(450, 268)">
-    <!-- shell -->
-    <ellipse cx="0" cy="0" rx="11" ry="7" fill="#7df5b8" opacity="0.85"/>
-    <path d="M -8 -1 q 0 -5 8 -5 q 8 0 8 5" fill="none" stroke="#0e2520" stroke-width="0.7"/>
-    <line x1="-4" y1="-3" x2="4" y2="3" stroke="#0e2520" stroke-width="0.5"/>
-    <line x1="4"  y1="-3" x2="-4" y2="3" stroke="#0e2520" stroke-width="0.5"/>
-    <!-- head -->
-    <circle cx="13" cy="0" r="3.5" fill="#7df5b8"/>
-    <circle cx="14.5" cy="-0.7" r="0.7" fill="#0e2520"/>
-    <!-- legs -->
-    <line x1="-7" y1="6" x2="-9" y2="9" stroke="#7df5b8" stroke-width="2"/>
-    <line x1="7"  y1="6" x2="9"  y2="9" stroke="#7df5b8" stroke-width="2"/>
-    <line x1="-9" y1="-5" x2="-11" y2="-7" stroke="#7df5b8" stroke-width="2"/>
-    <line x1="9"  y1="-5" x2="11"  y2="-7" stroke="#7df5b8" stroke-width="2"/>
-    <text x="20" y="3" fill="#9fa9c5" font-size="9" font-style="italic">μ-watcher carries the singular pair</text>
-  </g>
+  <!-- METRICS BAND (y 240..275, between gutters 225-235 and 278-285) -->
+  <text x="450" y="252" text-anchor="middle" fill="#cfd5e8" font-size="10" font-style="italic">
+    SignedRiesz arc · iter-23 (existence + nonzero) + iter-24 (uniqueness via [PseudoMetrizableSpace K])
+  </text>
+  <text x="450" y="270" text-anchor="middle" fill="#9fa9c5" font-size="9">
+    sessions 408–419 closed · 0 attackable open · 3 paper-§8 permanent admissions remain
+  </text>
 
-  <!-- Footer details -->
-  <text x="20" y="290" fill="#5a6c92" font-size="9">PhysProof · in-house signed Riesz · iter-23 of the SignedRiesz arc</text>
-  <text x="880" y="290" text-anchor="end" fill="#5a6c92" font-size="9">+2 done · 1 attackable open (uniqueness, regularity-bounded)</text>
+  <!-- ATTRIBUTION BAND (y > 285): buddy creature -->
+  <g transform="translate(60, 293)">
+    <ellipse cx="0" cy="0" rx="8" ry="5" fill="#7df5b8" opacity="0.85"/>
+    <path d="M -6 -1 q 0 -3.5 6 -3.5 q 6 0 6 3.5" fill="none" stroke="#0e2520" stroke-width="0.7"/>
+    <line x1="-3" y1="-2" x2="3" y2="2" stroke="#0e2520" stroke-width="0.5"/>
+    <line x1="3"  y1="-2" x2="-3" y2="2" stroke="#0e2520" stroke-width="0.5"/>
+    <circle cx="10" cy="0" r="2.5" fill="#7df5b8"/>
+    <circle cx="11" cy="-0.5" r="0.5" fill="#0e2520"/>
+  </g>
+  <text x="80" y="296" fill="#5a6c92" font-size="9" font-style="italic">μ-watcher</text>
+  <text x="450" y="296" text-anchor="middle" fill="#5a6c92" font-size="9">PhysProof · in-house signed Riesz–Markov–Kakutani</text>
+  <text x="880" y="296" text-anchor="end" fill="#5a6c92" font-size="9">+3 done · 786 total</text>
 </svg>
