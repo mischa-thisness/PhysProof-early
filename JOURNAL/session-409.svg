@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="ysky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1424"/>
+      <stop offset="1" stop-color="#1c2750"/>
+    </linearGradient>
+    <linearGradient id="hgrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9d7bff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#9d7bff" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="fgrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5be39a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#5be39a" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="ggrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd86e" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffd86e" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#ysky)"/>
+
+  <!-- Title strip -->
+  <text x="20" y="22" font-size="14" fill="#9bd0ff" letter-spacing="1.5">SESSION 409 · SignedRiesz iter-9 · the splitting closes additivity</text>
+  <text x="20" y="40" font-size="11" fill="#7790c0">phi-plus(f + g) = phi-plus(f) + phi-plus(g) -- via h = (h inf f) + (h - h inf f)</text>
+
+  <!-- =============== LEFT PANEL: f, g, and h with h ≤ f+g (y 60-220) =============== -->
+  <g transform="translate(20,60)">
+    <text x="0" y="10" font-size="10" fill="#ffd86e">f, g (sum), and admissible h with h le f+g</text>
+
+    <!-- baseline -->
+    <line x1="0" y1="160" x2="270" y2="160" stroke="#3a4a78" stroke-width="1"/>
+
+    <!-- f curve (lower hump, green) -->
+    <path d="M 0 158 Q 70 100, 135 90 Q 200 80, 270 130"
+          fill="url(#fgrad)" stroke="none" opacity="0.7"/>
+    <path d="M 0 158 Q 70 100, 135 90 Q 200 80, 270 130"
+          fill="none" stroke="#5be39a" stroke-width="1.6"/>
+    <text x="135" y="80" font-size="10" fill="#5be39a">f</text>
+
+    <!-- g curve (upper hump above f, gold) - draw f+g and shade between f and f+g for g region -->
+    <path d="M 0 158 Q 70 50, 135 30 Q 200 15, 270 100"
+          fill="none" stroke="#ffd86e" stroke-width="1.6"/>
+    <text x="180" y="40" font-size="10" fill="#ffd86e">f + g</text>
+
+    <!-- shaded region between f and f+g represents g amplitude -->
+    <path d="M 0 158 Q 70 100, 135 90 Q 200 80, 270 130
+             L 270 100 Q 200 15, 135 30 Q 70 50, 0 158 Z"
+          fill="url(#ggrad)" opacity="0.35"/>
+
+    <!-- h curve (admissible, between 0 and f+g, dashed purple) -->
+    <path d="M 0 158 Q 70 75, 135 65 Q 200 55, 270 125"
+          fill="none" stroke="#c8b6ff" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="240" y="115" font-size="10" fill="#c8b6ff">h</text>
+
+    <text x="0" y="186" font-size="9" fill="#7790c0">0 le h le f + g; we want phi h le phi-plus(f) + phi-plus(g).</text>
+  </g>
+
+  <!-- arrow connecting left → right (the splitting move) -->
+  <g transform="translate(300,140)">
+    <path d="M 0 0 L 30 0 M 22 -5 L 30 0 L 22 5" stroke="#ffd86e" stroke-width="1.6" fill="none"/>
+    <text x="0" y="-12" font-size="9" fill="#ffd86e">split</text>
+    <text x="-2" y="20" font-size="9" fill="#ffd86e">h = h_1 + h_2</text>
+  </g>
+
+  <!-- =============== RIGHT PANEL: the splitting result (y 60-220) =============== -->
+  <g transform="translate(355,60)">
+    <text x="0" y="10" font-size="10" fill="#ffd86e">h_1 := h inf f (truncate at f)   h_2 := h - h_1 (excess)</text>
+
+    <!-- baseline -->
+    <line x1="0" y1="160" x2="520" y2="160" stroke="#3a4a78" stroke-width="1"/>
+
+    <!-- f curve (green) -->
+    <path d="M 0 158 Q 130 100, 260 90 Q 390 80, 520 130"
+          fill="url(#fgrad)" stroke="none" opacity="0.6"/>
+    <path d="M 0 158 Q 130 100, 260 90 Q 390 80, 520 130"
+          fill="none" stroke="#5be39a" stroke-width="1.4"/>
+    <text x="260" y="80" font-size="9" fill="#5be39a">f</text>
+
+    <!-- h curve (dashed purple) -->
+    <path d="M 0 158 Q 130 75, 260 65 Q 390 55, 520 125"
+          fill="none" stroke="#c8b6ff" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="490" y="115" font-size="9" fill="#c8b6ff">h</text>
+
+    <!-- h_1 = h ⊓ f: traces minimum of the two curves -->
+    <path d="M 0 158 Q 80 95, 160 85 L 360 85 Q 440 88, 520 130"
+          fill="url(#hgrad)" stroke="none" opacity="0.5"/>
+    <path d="M 0 158 Q 80 95, 160 85 L 360 85 Q 440 88, 520 130"
+          fill="none" stroke="#9d7bff" stroke-width="2" stroke-dasharray="2 2"/>
+    <text x="160" y="100" font-size="9" fill="#9d7bff">h_1 = h inf f (lies under f and under h)</text>
+
+    <!-- h_2 = h - h_1: shaded as the gap between h and h_1 (where h x > f x) -->
+    <path d="M 160 85 Q 200 70, 260 65 Q 320 60, 360 85 L 360 85 Q 320 60, 260 65 Q 200 70, 160 85 Z"
+          fill="#ffb84e" opacity="0.55"/>
+    <text x="220" y="48" font-size="9" fill="#ffb84e">h_2 = h - h_1 (excess) le g</text>
+
+    <!-- annotation: where h ≤ f, h_2 = 0 -->
+    <text x="0" y="186" font-size="9" fill="#7790c0">where h le f: h_1 = h, h_2 = 0;   where h gt f: h_1 = f, h_2 = h - f le g.</text>
+  </g>
+
+  <!-- =============== bottom strip (y 240-300) =============== -->
+  <g transform="translate(0,240)">
+    <rect x="0" y="0" width="900" height="60" fill="#08101e"/>
+    <text x="20" y="20" font-size="10" fill="#7e94d6" letter-spacing="0.5">iter-9 sorry-free lemmas (Folland 7.3 step 1, additivity):</text>
+    <text x="20" y="38" font-size="10" fill="#9bd0ff">_superadditive (le ge, ~37 LOC)</text>
+    <text x="220" y="38" font-size="10" fill="#9bd0ff">_subadditive (le, splitting, ~50 LOC)</text>
+    <text x="450" y="38" font-size="10" fill="#ffd86e">_add (le_antisymm capstone)</text>
+    <text x="20" y="54" font-size="9" fill="#5e6e9c">cone properties COMPLETE: nonneg, le_norm, mono, smul_nonneg, add. Next: extend_to_linear via f = f-plus - f-minus.</text>
+  </g>
+
+  <!-- buddy creature: a tiny "min" symbol (V-shape) at the splitting moment -->
+  <g transform="translate(335,205)">
+    <path d="M 0 0 L 5 8 L 10 0" stroke="#ffd86e" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="14" y="6" font-size="8" fill="#7e94d6" opacity="0.7">"min splits the chord."</text>
+  </g>
+</svg>
