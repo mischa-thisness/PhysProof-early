@@ -478,10 +478,73 @@ lemma posPart_sub_negPart (f : C(K, ℝ)) : posPart f - negPart f = f := by
     rw [sup_eq_right.mpr h_lt.le, sup_eq_left.mpr h_neg_nn]
     ring
 
+/-! ### The extended positive-part functional `bddPosPartExt`
+
+`bddPosPart` is defined only on the non-negative cone of `C(K, ℝ)`.
+We extend it to all of `C(K, ℝ)` via the canonical `posPart`/`negPart`
+decomposition, then prove additivity using the well-definedness
+lemma + cone-additivity.
+-/
+
+/-- The **extension of `bddPosPart` to all of `C(K, ℝ)`** via the
+    canonical decomposition `f = f⁺ - f⁻`:
+    `bddPosPartExt φ f := φ⁺(f⁺) - φ⁺(f⁻)`.
+
+    This will be the positive part of the functional φ. Linearity
+    is established via additivity (this lemma) and scalar
+    homogeneity (subsequent iteration). -/
+noncomputable def bddPosPartExt (φ : C(K, ℝ) →L[ℝ] ℝ)
+    (f : C(K, ℝ)) : ℝ :=
+  bddPosPart φ (posPart f) - bddPosPart φ (negPart f)
+
+/-- **Additivity of `bddPosPartExt`.** The extended functional is
+    additive: `bddPosPartExt φ (f + g) = bddPosPartExt φ f +
+    bddPosPartExt φ g` for any `f, g : C(K, ℝ)`.
+
+    Proof: both `(f + g)⁺ - (f + g)⁻` and `(f⁺ + g⁺) - (f⁻ + g⁻)`
+    equal `f + g` (the first by `posPart_sub_negPart`, the second
+    by linear-combination of the same identity for `f, g`). By
+    `bddPosPart_decomp_well_defined`,
+        `φ⁺((f+g)⁺) - φ⁺((f+g)⁻) = φ⁺(f⁺ + g⁺) - φ⁺(f⁻ + g⁻)`.
+    Apply `bddPosPart_add` to expand the right-hand side, and the
+    desired identity reads off via `linarith`. -/
+lemma bddPosPartExt_add (φ : C(K, ℝ) →L[ℝ] ℝ) (f g : C(K, ℝ)) :
+    bddPosPartExt φ (f + g) = bddPosPartExt φ f + bddPosPartExt φ g := by
+  -- Step 1: the two decompositions of f + g.
+  have h_decomp : posPart (f + g) - negPart (f + g)
+                = (posPart f + posPart g) - (negPart f + negPart g) := by
+    have hfg : posPart (f + g) - negPart (f + g) = f + g :=
+      posPart_sub_negPart (f + g)
+    have hf : posPart f - negPart f = f := posPart_sub_negPart f
+    have hg : posPart g - negPart g = g := posPart_sub_negPart g
+    linear_combination hfg - hf - hg
+  -- Step 2: well-definedness yields the φ⁺-equation across decompositions.
+  have h_pos_g_nn : ∀ x, 0 ≤ (posPart f + posPart g) x := fun x => by
+    change 0 ≤ (posPart f) x + (posPart g) x
+    exact add_nonneg (posPart_nonneg f x) (posPart_nonneg g x)
+  have h_neg_g_nn : ∀ x, 0 ≤ (negPart f + negPart g) x := fun x => by
+    change 0 ≤ (negPart f) x + (negPart g) x
+    exact add_nonneg (negPart_nonneg f x) (negPart_nonneg g x)
+  have h_well : bddPosPart φ (posPart (f + g))
+                  - bddPosPart φ (negPart (f + g))
+              = bddPosPart φ (posPart f + posPart g)
+                  - bddPosPart φ (negPart f + negPart g) :=
+    bddPosPart_decomp_well_defined φ
+      (posPart_nonneg (f + g)) (negPart_nonneg (f + g))
+      h_pos_g_nn h_neg_g_nn h_decomp
+  -- Step 3: cone additivity expands the right-hand side.
+  rw [bddPosPart_add φ (posPart_nonneg f) (posPart_nonneg g),
+      bddPosPart_add φ (negPart_nonneg f) (negPart_nonneg g)] at h_well
+  -- Step 4: unfold bddPosPartExt and read off the identity.
+  unfold bddPosPartExt
+  linarith
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
 
-  * `bddPosPart_extend_to_linear` — extends from the non-negative cone
-    to all of `C(K, ℝ)` via `f = f⁺ - f⁻`.
+  * `bddPosPartExt_smul` — scalar homogeneity (any c, not just c ≥ 0,
+    via case-split + the lemma `posPart (-f) = negPart f`).
+  * `bddPosPartExt_bounded` — operator-norm bound (sum of pos/neg parts).
+  * Package `bddPosPartExt φ` as `C(K, ℝ) →L[ℝ] ℝ` (positive linear).
   * Define `bddNegPart φ := bddPosPart φ - φ` and verify it is positive.
   * Apply `MeasureTheory.RealRMK.rieszMeasure` to each part to obtain
     `μ⁺, μ⁻ : Measure K`; combine via `JordanDecomposition.toSignedMeasure_sub`.
