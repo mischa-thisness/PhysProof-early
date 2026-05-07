@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-06T20:44:42.844080",
+  "generated": "2026-05-06T21:02:31.358163",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16942,53 +16942,13 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "bddPosPart_smul_nonneg",
-      "description": "next: scalar homogeneity. Key trick \u2014 case-split on c=0 (where c\u2022f = 0 forces g = 0) vs c>0 (bijection g \u2194 c\u207b\u00b9\u2022g between candidate sets)."
-    },
-    {
-      "type": "discovery",
-      "context": "bddPosPart_smul_nonneg",
-      "description": "subst > rw when case-split substitutes a variable that other hypotheses reference. rw [hc0] only rewrites the goal; subst hc0 rewrites everywhere, including h_cf_nn that bddPosPart_nonneg needs."
+      "context": "session_415",
+      "description": "session 415: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "strategy",
-      "context": "session_409",
-      "description": "session 409: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "bddPosPart_add",
-      "description": "Mathlib.Topology.ContinuousMap.Ordered provides the (f \u2293 g) and (f \u2294 g) instances on C(\u03b1, \u03b2) for Lattice \u03b2. \u211d has Lattice. Splitting lemma h = h\u2081 + h\u2082 where h\u2081 = h \u2293 f, h\u2082 = h - h\u2081."
-    },
-    {
-      "type": "strategy",
-      "context": "session_410",
-      "description": "session 410: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "posPart",
-      "description": "Lattice C(K, \u211d) gives f \u2294 0 directly via ContinuousMap.Ordered. (posPart f) x = f x \u2294 0 holds by rfl \u2014 no need for explicit lifting."
-    },
-    {
-      "type": "strategy",
-      "context": "session_411",
-      "description": "session 411: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "pattern",
-      "context": "bddPosPartExt",
-      "description": "Pattern: when extending a cone-defined map to a vector space via canonical decomposition, the well-definedness lemma + linear_combination of decomposition identities is the universal way to lift additivity. Reusable for any pos-part-based functional construction."
-    },
-    {
-      "type": "strategy",
-      "context": "session_412",
-      "description": "session 412: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_413",
-      "description": "session 413: briefing ingested; specific strategy events to follow as work begins"
+      "context": "session_416",
+      "description": "session 416: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -21044,7 +21004,7 @@
     "journal_insights": 2078,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 10,
+    "activity_events": 2,
     "effectiveness_scored": 269
   },
   "by_module": {
