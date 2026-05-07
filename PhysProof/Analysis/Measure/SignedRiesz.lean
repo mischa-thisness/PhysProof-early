@@ -705,11 +705,44 @@ lemma bddPosPartExt_abs_le (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ)) :
     refine ⟨?_, ?_⟩ <;> linarith
   exact abs_le.mpr h_diff
 
+/-- `bddPosPartExt φ` packaged as an `ℝ`-linear map `C(K, ℝ) →ₗ[ℝ] ℝ`.
+    Linearity follows from `bddPosPartExt_add` (additivity) and
+    `bddPosPartExt_smul` (scalar homogeneity, both signs). -/
+noncomputable def bddPosPartExtL (φ : C(K, ℝ) →L[ℝ] ℝ) :
+    C(K, ℝ) →ₗ[ℝ] ℝ where
+  toFun := bddPosPartExt φ
+  map_add' := bddPosPartExt_add φ
+  map_smul' c f := by
+    change bddPosPartExt φ (c • f) = c • bddPosPartExt φ f
+    rw [bddPosPartExt_smul]
+    rfl
+
+/-- **`bddPosPartExt φ` packaged as a bounded ℝ-linear functional**
+    `C(K, ℝ) →L[ℝ] ℝ`. Linearity supplied by `bddPosPartExtL`,
+    boundedness by `bddPosPartExt_abs_le` (constant `2 * ‖φ‖`).
+
+    This is the central object of the Hahn-Jordan-of-functional
+    decomposition: `φ = bddPosPartExtCLM φ - (bddPosPartExtCLM φ - φ)`,
+    where both pieces are positive bounded linear functionals
+    (the second is verified positive in the next iteration). -/
+noncomputable def bddPosPartExtCLM (φ : C(K, ℝ) →L[ℝ] ℝ) :
+    C(K, ℝ) →L[ℝ] ℝ :=
+  LinearMap.mkContinuous (bddPosPartExtL φ) (2 * ‖φ‖) (by
+    intro f
+    change ‖bddPosPartExt φ f‖ ≤ 2 * ‖φ‖ * ‖f‖
+    rw [Real.norm_eq_abs]
+    exact bddPosPartExt_abs_le φ f)
+
+/-- The packaged functional applied to a function returns the
+    extension value: `(bddPosPartExtCLM φ) f = bddPosPartExt φ f`. -/
+@[simp] lemma bddPosPartExtCLM_apply (φ : C(K, ℝ) →L[ℝ] ℝ)
+    (f : C(K, ℝ)) :
+    (bddPosPartExtCLM φ) f = bddPosPartExt φ f := rfl
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
 
-  * Package `bddPosPartExt φ` as `C(K, ℝ) →L[ℝ] ℝ` (use
-    `LinearMap.mkContinuous` with the `bddPosPartExt_abs_le` bound).
-  * Package `bddPosPartExt φ` as `C(K, ℝ) →L[ℝ] ℝ` (positive linear).
+  * Verify `bddPosPartExtCLM φ` is *positive*: for nonneg `f`,
+    `bddPosPartExtCLM φ f ≥ 0`.
   * Define `bddNegPart φ := bddPosPart φ - φ` and verify it is positive.
   * Apply `MeasureTheory.RealRMK.rieszMeasure` to each part to obtain
     `μ⁺, μ⁻ : Measure K`; combine via `JordanDecomposition.toSignedMeasure_sub`.
