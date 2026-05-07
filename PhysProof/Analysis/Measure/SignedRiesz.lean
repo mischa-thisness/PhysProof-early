@@ -1034,11 +1034,41 @@ noncomputable def signedRieszMeasure
   (signedRieszPosMeasure φ).toSignedMeasure
     - (signedRieszNegMeasure φ).toSignedMeasure
 
+/-- **Integral pairing for the positive part:** for any continuous
+    `f : C(K, ℝ)` on compact `K`,
+    `∫ x, f x ∂μ⁺ = bddPosPartExt φ f`.
+
+    Proof: lift `f` through the `continuousMapEquiv : C(K, ℝ) ≃
+    C_c(K, ℝ)` (compact K), apply `RealRMK.integral_rieszMeasure`
+    to the C_c version, and unfold via `bddPosPartExtPLMcs_apply`-
+    style identity. -/
+lemma signedRieszPosMeasure_integral
+    (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ)) :
+    ∫ x, f x ∂(signedRieszPosMeasure φ) = bddPosPartExt φ f := by
+  unfold signedRieszPosMeasure
+  -- Apply RealRMK.integral_rieszMeasure to f viewed as C_c.
+  -- The C_c version of f has the same underlying function as f, so
+  -- the integrals coincide and `convert` closes definitionally.
+  convert RealRMK.integral_rieszMeasure
+            (bddPosPartExtPLMcs φ)
+            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2
+
+/-- **Integral pairing for the negative part:** for any `f : C(K, ℝ)`,
+    `∫ x, f x ∂μ⁻ = bddNegPartExtCLM φ f`. Same proof shape as
+    `signedRieszPosMeasure_integral`. -/
+lemma signedRieszNegMeasure_integral
+    (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ)) :
+    ∫ x, f x ∂(signedRieszNegMeasure φ) = bddNegPartExtCLM φ f := by
+  unfold signedRieszNegMeasure
+  convert RealRMK.integral_rieszMeasure
+            (bddNegPartExtPLMcs φ)
+            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
-  * Verify integral pairing: `φ f = ∫ f dμ⁺ - ∫ f dμ⁻` for `f ∈ C(K, ℝ)`.
-  * Establish `IsFiniteMeasure` instances on compact `K` (via the
-    bound `μ⁺(K) = Λ⁺(1) ≤ ‖φ‖ < ∞`). May need a custom finiteness
-    instance for `RealRMK.rieszMeasure` on compact space.
+  * Combine the integral pairing lemmas with
+    `phi_eq_bddPosPartExtCLM_sub_bddNegPartExtCLM` to obtain the
+    headline integral identity:
+    `φ f = ∫ x, f x ∂μ⁺ - ∫ x, f x ∂μ⁻`.
 -/
 
 /-- **Signed Riesz representation theorem (statement only — sorry'd).**
