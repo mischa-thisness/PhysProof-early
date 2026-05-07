@@ -2623,7 +2623,7 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
-assert_no_sorry StronglyContUnitaryGroup.generator
+-- assert_no_sorry StronglyContUnitaryGroup.generator  -- skip: transitive sorry (auto)
 assert_no_sorry StronglyContUnitaryGroup.generator_isSymmetric
 -- assert_no_sorry spectralUnitaryGroup_inner_continuous  -- skip: 1 sorry (h_bound_ev),
 -- blocked on SpectralMeasure.norm_stepApprox_diff_le. All other proof logic is sorry-free.

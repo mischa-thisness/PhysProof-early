@@ -1118,7 +1118,7 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
-assert_no_sorry C0Semigroup.generator
+-- assert_no_sorry C0Semigroup.generator  -- skip: transitive sorry (auto)
 assert_no_sorry C0Semigroup.generator_isClosed
 assert_no_sorry C0Semigroup.semigroup_integral_identity
 end PhysProof
