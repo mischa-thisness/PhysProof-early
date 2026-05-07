@@ -1008,19 +1008,29 @@ noncomputable def signedRieszNegMeasure
     (φ : C(K, ℝ) →L[ℝ] ℝ) : MeasureTheory.Measure K :=
   RealRMK.rieszMeasure (bddNegPartExtPLMcs φ)
 
+/-- On compact `K`, `signedRieszPosMeasure φ` is a finite measure.
+    Inherited from Mathlib's
+    `instance [CompactSpace X] : IsFiniteMeasure (RealRMK.rieszMeasure Λ)`. -/
+instance signedRieszPosMeasure_isFiniteMeasure
+    (φ : C(K, ℝ) →L[ℝ] ℝ) :
+    IsFiniteMeasure (signedRieszPosMeasure φ) := by
+  unfold signedRieszPosMeasure
+  infer_instance
+
+/-- On compact `K`, `signedRieszNegMeasure φ` is a finite measure. -/
+instance signedRieszNegMeasure_isFiniteMeasure
+    (φ : C(K, ℝ) →L[ℝ] ℝ) :
+    IsFiniteMeasure (signedRieszNegMeasure φ) := by
+  unfold signedRieszNegMeasure
+  infer_instance
+
 /-- The signed measure represented by `φ`:
     `μ := (μ⁺).toSignedMeasure - (μ⁻).toSignedMeasure`.
 
-    Requires `IsFiniteMeasure` instances for both `μ⁺` and `μ⁻`,
-    which hold on compact `K` since `rieszMeasure Λ` is finite when
-    the underlying space is compact (the total mass is bounded by
-    `Λ 1`). On compact `K`, `RealRMK.rieszMeasure` produces regular
-    (hence finite) Borel measures. -/
+    Both `μ⁺` and `μ⁻` are finite on compact `K` (instance lifted
+    from Mathlib's `RealRMK.rieszMeasure` finiteness). -/
 noncomputable def signedRieszMeasure
-    (φ : C(K, ℝ) →L[ℝ] ℝ)
-    [IsFiniteMeasure (signedRieszPosMeasure φ)]
-    [IsFiniteMeasure (signedRieszNegMeasure φ)] :
-    SignedMeasure K :=
+    (φ : C(K, ℝ) →L[ℝ] ℝ) : SignedMeasure K :=
   (signedRieszPosMeasure φ).toSignedMeasure
     - (signedRieszNegMeasure φ).toSignedMeasure
 
