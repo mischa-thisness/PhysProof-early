@@ -1,8 +1,8 @@
 {
-  "generated": "2026-04-24T15:49:56.595240",
+  "generated": "2026-05-06T20:03:35.771257",
   "stats": {
     "active_gaps": 6,
-    "total_file_mentions": 10,
+    "total_file_mentions": 14,
     "total_blocked_sorrys": 0
   },
   "gaps": {
@@ -13,13 +13,13 @@
       "file_mentions": [
         {
           "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-          "line": 1813,
-          "comment": "-- Mathlib gap. Stale guard introduced by auto session-update."
+          "line": 1983,
+          "comment": "-- Mathlib gap. Stale guard introduced by auto session-update, re-added by"
         },
         {
           "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-          "line": 448,
-          "comment": "-- which is sorry'd (Mathlib gap). Stale guard introduced by auto session-update."
+          "line": 451,
+          "comment": "-- which is sorry'd (Mathlib gap). Stale guard introduced by auto session-update,"
         }
       ],
       "blocked_sorrys": [],
@@ -99,14 +99,34 @@
       "mathlib_area": "(various)",
       "file_mentions": [
         {
+          "file": "PhysProof/Axioms/MathLibDebt.lean",
+          "line": 302,
+          "comment": "-- Ingredient D's Mathlib gap; iter-7's def captures the"
+        },
+        {
+          "file": "PhysProof/Axioms/MathLibDebt.lean",
+          "line": 309,
+          "comment": "-- witness for -I in LorentzGroupC. Mathlib gap on SO(4, \u2102)"
+        },
+        {
+          "file": "PhysProof/Axioms/MathLibDebt.lean",
+          "line": 740,
+          "comment": "-- LCQFT framework not yet in Mathlib)"
+        },
+        {
           "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-          "line": 512,
+          "line": 5779,
           "comment": "--   Not in Mathlib v4.30 as of this session. Full proof:"
         },
         {
           "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
           "line": 10,
           "comment": "diffRationale: Hard. The equal-coefficient case is clean (permutation symmetry). The extension to unequal coefficients requires rational approximation and continuity arguments. The Schmidt decompositi"
+        },
+        {
+          "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+          "line": 488,
+          "comment": "--     The Mathlib gap: distribution-valued holomorphy is not yet"
         },
         {
           "file": "PhysProof/Targets/MassGapFromLattice.lean",

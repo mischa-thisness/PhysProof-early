@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-04T21:26:13.689326",
+  "generated": "2026-05-06T20:09:37.278594",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16942,78 +16942,43 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_402",
-      "description": "session 402: briefing ingested; specific strategy events to follow as work begins"
+      "context": "session_408",
+      "description": "session 408: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "strategy",
-      "context": "session_402",
-      "description": "iteration 1 strategy: regime=LAND, all 5 pillars SHAPED, active pillar=riemann. Per s397 charter, redirecting to make build-queue (in-house construction, charter \u00a73). Goal: pick highest-priority L2 axiom or layer step and build it in PhysProof, not Mathlib upstream."
+      "context": "SignedRiesz",
+      "description": "selected because: 2 attackable RED targets, both in SignedRiesz.lean (Layer 3 charter build, retires Cybenko1989 axiom). Focus on incremental sorry-free helper lemmas \u2014 the iter-7 audit-then-code pattern."
     },
     {
       "type": "strategy",
-      "context": "stepFun_tendsto_ae_of_finite_borel_measure",
-      "description": "selected target: build-queue priority #1 area (Layer 1). Target is the s342-flagged FALSE axiom stepFun_tendsto_ae_of_finite_borel_measure in MathLibDebt.lean \u2014 provably wrong for f=indicator-of-dyadic-rationals. If grep confirms no live consumers, retiring the axiom IS the build-queue work: a false"
+      "context": "bddPosPart_smul_nonneg",
+      "description": "next: scalar homogeneity. Key trick \u2014 case-split on c=0 (where c\u2022f = 0 forces g = 0) vs c>0 (bijection g \u2194 c\u207b\u00b9\u2022g between candidate sets)."
     },
     {
       "type": "discovery",
-      "context": "stepFun_tendsto_ae_of_finite_borel_measure",
-      "description": "verified: 0 live consumers in code. References are docstrings (PVMIntegration.lean lines 1746,1800,1823,1829), one axiom decl (MathLibDebt.lean:990), one mathlibDebtItems registry entry (MathLibDebt.lean:285), and external metadata. The axiom is a dead intention from s253; the moral content lives in"
+      "context": "bddPosPart_smul_nonneg",
+      "description": "subst > rw when case-split substitutes a variable that other hypotheses reference. rw [hc0] only rewrites the goal; subst hc0 rewrites everywhere, including h_cf_nn that bddPosPart_nonneg needs."
     },
     {
       "type": "strategy",
-      "context": "session_403",
-      "description": "session 403: briefing ingested; specific strategy events to follow as work begins"
+      "context": "session_409",
+      "description": "session 409: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "strategy",
-      "context": "session_403",
-      "description": "iter-2 strategy: continue iter-1 pattern. iter-1 retired the FALSE stepFun_tendsto_ae_of_finite_borel_measure (s342 audit finding closed at axiom level). Open question from iter-1 journal: are there OTHER dead-intention axioms in mathlibDebtItems where (a) the existential is already inhabited (s398 "
+      "context": "bddPosPart_add",
+      "description": "Mathlib.Topology.ContinuousMap.Ordered provides the (f \u2293 g) and (f \u2294 g) instances on C(\u03b1, \u03b2) for Lattice \u03b2. \u211d has Lattice. Splitting lemma h = h\u2081 + h\u2082 where h\u2081 = h \u2293 f, h\u2082 = h - h\u2081."
     },
     {
       "type": "strategy",
-      "context": "session_403",
-      "description": "iter-2: charter-compliance audit of L2 axiom retirement plans. Per s397 charter, each L2 axiom in mathlibDebtItems should name (a) the PhysProof file where the in-house build will live, (b) rough LOC estimate, (c) charter layer. Non-compliant entries (legacy 'retires when Mathlib gains X' framing) g"
+      "context": "session_410",
+      "description": "session 410: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "discovery",
-      "context": "session_403",
-      "description": "5 L2 axiom retirement plans updated with charter-compliant in-house build targets. Total committed in-house LOC: ~1,650 across SignedRiesz.lean (NEW, ~400) + CybenkoLemma1.lean (NEW, ~150) + CourantFischerMinMax.lean (NEW, ~200) + WeightedBanachAlaoglu.lean (NEW, ~250) + StonesTheorem.lean (EXTEND, "
-    },
-    {
-      "type": "strategy",
-      "context": "session_404",
-      "description": "iter-3 strategy: continue iter-2's L2 charter-compliance audit. Next 5 entries per iter-2 carry-forward: Cubitt-Perez-Wolf trio (3 axioms) + constructive_yang_mills_existence_axiom (Clay headline) + wightman_forward_tube_analyticity_axiom. Pattern: each gets named PhysProof file + LOC + charter laye"
-    },
-    {
-      "type": "discovery",
-      "context": "session_404",
-      "description": "iter-3 charter audit: 5 more L2 retirement plans updated. Cumulative inventory: 11 of 30 axioms (37%) audited; ~8,400 LOC committed in-house across 9 new files + 4 extensions. Headline-class entries today: Cubitt-Perez-Wolf trio (~3-5k LOC, ItFromBit bridge) and the Clay-Prize integration via Target"
-    },
-    {
-      "type": "strategy",
-      "context": "session_405",
-      "description": "iter-4: continue L2 audit. Next batch: Berry-Keating (Riemann-pillar) + Lie smoothness trio (LieAlgValued1Form/2Form/LieGroupRep) + horizontalLift ODE pair (Picard-Lindel\u00f6f) + pathVelocity. ~6 axiom entries."
-    },
-    {
-      "type": "discovery",
-      "context": "session_405",
-      "description": "iter-4 audit: 6 more L2 retirement plans updated (Berry-Keating + horizontalLift ODE pair + pathVelocity pair + Lie smoothness trio). Cumulative: 17/30 (57%) audited; ~10,800 LOC declared in-house across 13 new files + 4 extensions. Layers covered: 7/15 (added Layer 6, Layer 7)."
-    },
-    {
-      "type": "strategy",
-      "context": "session_406",
-      "description": "iter-5: kernel metatheory + Hilbert symmetric/exterior power placeholders. Different framings: 5 IsDefEq* + typeCheck_sound get 'preserve as Lean4Lean external-library bridge' (proved upstream in Lean4Lean v4.29, axiomatized here for build independence); 2 SymPower/ExtPower inner-product placeholder"
-    },
-    {
-      "type": "discovery",
-      "context": "session_406",
-      "description": "iter-5 audit: 4 more L2 entries updated (SymPower/ExtPower pair + clebschGordan + margolus_levitin + courant_fischer). Cumulative: 21/30 (70%) audited; ~12,130 LOC declared in-house. Second observed file-collision dependency bonus: courant_fischer_intermediate_k_axiom and hermitian_eigenvalues\u2080_cont"
-    },
-    {
-      "type": "strategy",
-      "context": "session_407",
-      "description": "iter-6: shift from audit-documentation to real Lean. Begin Analysis/Measure/SignedRiesz.lean \u2014 the named in-house build target (iter-2) for multivariate_continuous_to_shallow_relu_uat_axiom. Charter Layer 3. Goal: imports + type definitions + signed-RMK theorem statement. ~50-100 LOC of compilable s"
+      "context": "posPart",
+      "description": "Lattice C(K, \u211d) gives f \u2294 0 directly via ContinuousMap.Ordered. (posPart f) x = f x \u2294 0 holds by rfl \u2014 no need for explicit lifting."
     }
   ],
   "effectiveness": [
@@ -21069,7 +21034,7 @@
     "journal_insights": 2078,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 15,
+    "activity_events": 8,
     "effectiveness_scored": 269
   },
   "by_module": {
