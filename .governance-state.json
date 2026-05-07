@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "generated_at": "2026-05-07T20:52:47Z",
+  "generated_at": "2026-05-07T20:57:50Z",
   "temporal": {
     "date": "2026-05-07",
     "day_of_week": "Thursday",
-    "last_session_end": "2026-05-07T20:44:33Z",
+    "last_session_end": "2026-05-07T20:55:14Z",
     "hours_since_last_session": 0.0,
     "gap_class": "active",
-    "session_number": 421
+    "session_number": 422
   },
   "budget": {
     "used_pct": 14,
-    "secs_remaining": 14781
+    "secs_remaining": 14100
   },
   "regime": {
-    "kind": "LAND",
-    "reason": "no attackable sorrys; 3 permanent, 0 fatigued; no housekeeping signals \u2014 per s397 charter, iteration redirects to charter build queue (`make build-queue`)"
+    "kind": "HOUSEKEEPING",
+    "reason": "doc freshness: check-doc-freshness.py reports drift / stale references"
   },
   "directives_active": 40,
   "proposals": {
@@ -40,7 +40,7 @@
     "last_review_session": 410,
     "last_review_date": "2026-05-07T02:09:57Z",
     "next_due_session": 430,
-    "sessions_until_due": 9
+    "sessions_until_due": 8
   },
   "honest_count": {
     "available": true,
