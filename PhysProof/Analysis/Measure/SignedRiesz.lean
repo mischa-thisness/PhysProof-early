@@ -183,6 +183,20 @@ lemma bddPosPart_le_opNorm_mul_norm (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ
     _ ≤ ‖φ‖ * ‖g‖         := by simpa [Real.norm_eq_abs] using φ.le_opNorm g
     _ ≤ ‖φ‖ * ‖f‖         := mul_le_mul_of_nonneg_left h_norm_le (norm_nonneg _)
 
+/-- **Monotonicity of the positive part:** if `0 ≤ f ≤ g` pointwise,
+    then `φ⁺(f) ≤ φ⁺(g)`. The proof: every admissible `h` for `f`
+    (`0 ≤ h ≤ f`) is also admissible for `g` (`0 ≤ h ≤ g`), so the
+    candidate set for `f` is a subset of the candidate set for `g`,
+    and `csSup_le_csSup` closes. -/
+lemma bddPosPart_mono (φ : C(K, ℝ) →L[ℝ] ℝ) {f g : C(K, ℝ)}
+    (hf : ∀ x, 0 ≤ f x) (hfg : ∀ x, f x ≤ g x) :
+    bddPosPart φ f ≤ bddPosPart φ g := by
+  have hg : ∀ x, 0 ≤ g x := fun x => (hf x).trans (hfg x)
+  refine csSup_le_csSup (bddPosPartSet_bddAbove φ g hg)
+    (bddPosPartSet_nonempty φ f hf) ?_
+  rintro y ⟨h, hh_nn, hh_le, rfl⟩
+  exact ⟨h, hh_nn, fun x => (hh_le x).trans (hfg x), rfl⟩
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
 
   * `bddPosPart_homogeneous` — `bddPosPart φ (c • f) = c * bddPosPart φ f`
