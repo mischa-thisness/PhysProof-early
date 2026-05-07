@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="ysky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1424"/>
+      <stop offset="1" stop-color="#1c2750"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#ysky)"/>
+
+  <!-- Title strip -->
+  <text x="20" y="22" font-size="14" fill="#9bd0ff" letter-spacing="1.5">SESSION 415 · SignedRiesz iter-17 · PositiveLinearMap packaging</text>
+  <text x="20" y="40" font-size="11" fill="#7790c0">CLM → PLM: both Hahn-Jordan pieces are now Mathlib-typed positive linear maps</text>
+
+  <!-- Two columns: positive-side, negative-side -->
+
+  <!-- POS column -->
+  <g transform="translate(40,60)">
+    <text x="0" y="0" font-size="11" fill="#5be39a">positive part</text>
+
+    <!-- CLM box -->
+    <rect x="0" y="14" width="220" height="40" fill="#1a2547" stroke="#5be39a" stroke-width="1" rx="4"/>
+    <text x="10" y="32" font-size="11" fill="#9bd0ff">bddPosPartExtCLM φ</text>
+    <text x="10" y="46" font-size="9" fill="#7790c0">: C(K, ℝ) →L[ℝ] ℝ</text>
+
+    <!-- arrow down -->
+    <line x1="110" y1="56" x2="110" y2="78" stroke="#ffd86e" stroke-width="1.4"/>
+    <path d="M 106 74 L 110 78 L 114 74" fill="none" stroke="#ffd86e" stroke-width="1.4"/>
+    <text x="120" y="72" font-size="9" fill="#ffd86e">PLM.mk + mono</text>
+
+    <!-- PLM box -->
+    <rect x="0" y="80" width="220" height="40" fill="#1a2547" stroke="#5be39a" stroke-width="1.5" rx="4"/>
+    <text x="10" y="98" font-size="11" fill="#5be39a">bddPosPartExtPLM φ</text>
+    <text x="10" y="112" font-size="9" fill="#7790c0">: C(K, ℝ) →ₚ[ℝ] ℝ</text>
+  </g>
+
+  <!-- NEG column -->
+  <g transform="translate(640,60)">
+    <text x="0" y="0" font-size="11" fill="#ff7e8a">negative part</text>
+
+    <rect x="0" y="14" width="220" height="40" fill="#1a2547" stroke="#ff7e8a" stroke-width="1" rx="4"/>
+    <text x="10" y="32" font-size="11" fill="#9bd0ff">bddNegPartExtCLM φ</text>
+    <text x="10" y="46" font-size="9" fill="#7790c0">: C(K, ℝ) →L[ℝ] ℝ</text>
+
+    <line x1="110" y1="56" x2="110" y2="78" stroke="#ffd86e" stroke-width="1.4"/>
+    <path d="M 106 74 L 110 78 L 114 74" fill="none" stroke="#ffd86e" stroke-width="1.4"/>
+    <text x="120" y="72" font-size="9" fill="#ffd86e">PLM.mk + mono</text>
+
+    <rect x="0" y="80" width="220" height="40" fill="#1a2547" stroke="#ff7e8a" stroke-width="1.5" rx="4"/>
+    <text x="10" y="98" font-size="11" fill="#ff7e8a">bddNegPartExtPLM φ</text>
+    <text x="10" y="112" font-size="9" fill="#7790c0">: C(K, ℝ) →ₚ[ℝ] ℝ</text>
+  </g>
+
+  <!-- center: equation -->
+  <g transform="translate(450,90)" text-anchor="middle">
+    <text x="0" y="0" font-size="14" fill="#ffd86e">PositiveLinearMap = LinearMap + OrderHom</text>
+    <text x="0" y="20" font-size="9" fill="#7790c0">linearity from bddPosPartExtL / .toLinearMap</text>
+    <text x="0" y="34" font-size="9" fill="#7790c0">monotonicity from positivity → map_sub → linarith</text>
+  </g>
+
+  <!-- bottom: roadmap -->
+  <g transform="translate(0,200)">
+    <line x1="20" y1="0" x2="880" y2="0" stroke="#2a3a68" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+    <text x="450" y="20" font-size="12" fill="#5be39a" text-anchor="middle">PositiveLinearMap.mk (linMap) (mono : Monotone linMap)</text>
+
+    <!-- Next step indicator -->
+    <text x="450" y="40" font-size="10" fill="#9bd0ff" text-anchor="middle">→ next: C_c(K, ℝ) bridge → RealRMK.rieszMeasure</text>
+  </g>
+
+  <!-- bottom strip -->
+  <g transform="translate(0,260)">
+    <rect x="0" y="0" width="900" height="40" fill="#08101e"/>
+    <text x="20" y="16" font-size="10" fill="#7e94d6" letter-spacing="0.5">iter-17: 5 declarations</text>
+    <text x="170" y="16" font-size="10" fill="#9bd0ff">zero_le_iff_pointwise · bddPosPartExtPLM(_apply) · bddNegPartExtCLM_mono · bddNegPartExtPLM</text>
+    <text x="20" y="32" font-size="9" fill="#5e6e9c">~30 LOC. Pattern: extract a named monotone helper before composing into PLM.mk to avoid CLM/LinearMap coercion mismatch.</text>
+  </g>
+
+  <!-- buddy creature: a tiny ₚ subscript marker -->
+  <g transform="translate(870,75)">
+    <text x="0" y="0" font-size="14" fill="#ffd86e" text-anchor="middle">→ₚ</text>
+  </g>
+</svg>
