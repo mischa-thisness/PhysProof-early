@@ -987,10 +987,31 @@ noncomputable def bddNegPartExtPLMcs (φ : C(K, ℝ) →L[ℝ] ℝ) :
     intro x
     exact hfg x
 
+/-! ### Apply `RealRMK.rieszMeasure` to obtain `μ⁺, μ⁻`
+
+We apply Mathlib's positive Riesz–Markov–Kakutani to each piece of
+the Hahn-Jordan-of-functional decomposition to obtain the two
+positive Borel measures.
+-/
+
+variable [LocallyCompactSpace K]
+
+/-- The positive part of the signed measure represented by `φ`:
+    `μ⁺ := RealRMK.rieszMeasure (bddPosPartExtPLMcs φ)`. -/
+noncomputable def signedRieszPosMeasure
+    (φ : C(K, ℝ) →L[ℝ] ℝ) : MeasureTheory.Measure K :=
+  RealRMK.rieszMeasure (bddPosPartExtPLMcs φ)
+
+/-- The negative part of the signed measure represented by `φ`:
+    `μ⁻ := RealRMK.rieszMeasure (bddNegPartExtPLMcs φ)`. -/
+noncomputable def signedRieszNegMeasure
+    (φ : C(K, ℝ) →L[ℝ] ℝ) : MeasureTheory.Measure K :=
+  RealRMK.rieszMeasure (bddNegPartExtPLMcs φ)
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
-  * Apply `MeasureTheory.RealRMK.rieszMeasure` to `bddPosPartExtPLMcs φ`
-    and `bddNegPartExtPLMcs φ` to obtain `μ⁺, μ⁻ : Measure K`.
-  * Combine via `JordanDecomposition.toSignedMeasure_sub`.
+  * Combine `μ⁺, μ⁻` into `SignedMeasure K` via
+    `JordanDecomposition.toSignedMeasure_sub`.
+  * Verify integral pairing: `φ f = ∫ f dμ⁺ - ∫ f dμ⁻` for `f ∈ C(K, ℝ)`.
 -/
 
 /-- **Signed Riesz representation theorem (statement only — sorry'd).**
