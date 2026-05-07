@@ -633,9 +633,82 @@ lemma bddPosPartExt_smul (φ : C(K, ℝ) →L[ℝ] ℝ) (c : ℝ) (f : C(K, ℝ)
         bddPosPart_smul_nonneg φ (negPart f) hc_nn (negPart_nonneg f)]
     ring
 
+/-- **Norm bound for the positive part:** `‖posPart f‖ ≤ ‖f‖`.
+    Pointwise: `(posPart f) x = f x ⊔ 0 ≤ |f x|` (case-split on
+    sign), and `|f x| ≤ ‖f‖` is `f.norm_coe_le_norm`. -/
+lemma posPart_norm_le (f : C(K, ℝ)) : ‖posPart f‖ ≤ ‖f‖ := by
+  refine (ContinuousMap.norm_le _ (norm_nonneg _)).mpr ?_
+  intro x
+  have h_le_abs : (posPart f) x ≤ |f x| := by
+    rw [posPart_apply]
+    by_cases hfx : 0 ≤ f x
+    · rw [sup_eq_left.mpr hfx, abs_of_nonneg hfx]
+    · have hfx_neg : f x < 0 := lt_of_not_ge hfx
+      rw [sup_eq_right.mpr hfx_neg.le, abs_of_neg hfx_neg]
+      exact neg_nonneg.mpr hfx_neg.le
+  have h_abs_le_norm : |f x| ≤ ‖f‖ := by
+    have := f.norm_coe_le_norm x
+    rw [Real.norm_eq_abs] at this
+    exact this
+  have h_pos_nn : 0 ≤ (posPart f) x := posPart_nonneg f x
+  rw [Real.norm_eq_abs, abs_of_nonneg h_pos_nn]
+  exact le_trans h_le_abs h_abs_le_norm
+
+/-- **Norm bound for the negative part:** `‖negPart f‖ ≤ ‖f‖`.
+    Same argument applied to `-f`. -/
+lemma negPart_norm_le (f : C(K, ℝ)) : ‖negPart f‖ ≤ ‖f‖ := by
+  refine (ContinuousMap.norm_le _ (norm_nonneg _)).mpr ?_
+  intro x
+  have h_le_abs : (negPart f) x ≤ |f x| := by
+    rw [negPart_apply]
+    by_cases hfx : 0 ≤ -f x
+    · -- f x ≤ 0
+      rw [sup_eq_left.mpr hfx]
+      have : f x ≤ 0 := neg_nonneg.mp hfx
+      rw [abs_of_nonpos this]
+    · have h_lt : -f x < 0 := lt_of_not_ge hfx
+      have h_fx_nn : 0 ≤ f x := neg_nonpos.mp h_lt.le
+      rw [sup_eq_right.mpr h_lt.le, abs_of_nonneg h_fx_nn]
+      exact h_fx_nn
+  have h_abs_le_norm : |f x| ≤ ‖f‖ := by
+    have := f.norm_coe_le_norm x
+    rw [Real.norm_eq_abs] at this
+    exact this
+  have h_neg_nn : 0 ≤ (negPart f) x := negPart_nonneg f x
+  rw [Real.norm_eq_abs, abs_of_nonneg h_neg_nn]
+  exact le_trans h_le_abs h_abs_le_norm
+
+/-- **Boundedness of `bddPosPartExt`:** `|bddPosPartExt φ f| ≤ 2 ‖φ‖ ‖f‖`.
+
+    Proof: `|a - b| ≤ |a| + |b|`, with `a = bddPosPart φ (posPart f)`
+    and `b = bddPosPart φ (negPart f)`. Both are non-negative
+    (`bddPosPart_nonneg`), so `|a| = a` and `|b| = b`. Each is
+    bounded by `‖φ‖ · ‖posPart f‖` resp. `‖φ‖ · ‖negPart f‖`
+    (`bddPosPart_le_opNorm_mul_norm`). The norms are bounded by
+    `‖f‖` (`posPart_norm_le`, `negPart_norm_le`). Combine via
+    `linarith`. -/
+lemma bddPosPartExt_abs_le (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ)) :
+    |bddPosPartExt φ f| ≤ 2 * ‖φ‖ * ‖f‖ := by
+  have h_pos : 0 ≤ bddPosPart φ (posPart f) :=
+    bddPosPart_nonneg φ (posPart f) (posPart_nonneg f)
+  have h_neg : 0 ≤ bddPosPart φ (negPart f) :=
+    bddPosPart_nonneg φ (negPart f) (negPart_nonneg f)
+  have h_pos_le : bddPosPart φ (posPart f) ≤ ‖φ‖ * ‖f‖ :=
+    le_trans (bddPosPart_le_opNorm_mul_norm φ (posPart f) (posPart_nonneg f))
+             (mul_le_mul_of_nonneg_left (posPart_norm_le f) (norm_nonneg _))
+  have h_neg_le : bddPosPart φ (negPart f) ≤ ‖φ‖ * ‖f‖ :=
+    le_trans (bddPosPart_le_opNorm_mul_norm φ (negPart f) (negPart_nonneg f))
+             (mul_le_mul_of_nonneg_left (negPart_norm_le f) (norm_nonneg _))
+  have h_diff : -(2 * ‖φ‖ * ‖f‖) ≤ bddPosPartExt φ f ∧
+                bddPosPartExt φ f ≤ 2 * ‖φ‖ * ‖f‖ := by
+    unfold bddPosPartExt
+    refine ⟨?_, ?_⟩ <;> linarith
+  exact abs_le.mpr h_diff
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
 
-  * `bddPosPartExt_bounded` — operator-norm bound (sum of pos/neg parts).
+  * Package `bddPosPartExt φ` as `C(K, ℝ) →L[ℝ] ℝ` (use
+    `LinearMap.mkContinuous` with the `bddPosPartExt_abs_le` bound).
   * Package `bddPosPartExt φ` as `C(K, ℝ) →L[ℝ] ℝ` (positive linear).
   * Define `bddNegPart φ := bddPosPart φ - φ` and verify it is positive.
   * Apply `MeasureTheory.RealRMK.rieszMeasure` to each part to obtain
