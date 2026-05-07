@@ -478,6 +478,47 @@ lemma posPart_sub_negPart (f : C(K, ℝ)) : posPart f - negPart f = f := by
     rw [sup_eq_right.mpr h_lt.le, sup_eq_left.mpr h_neg_nn]
     ring
 
+/-- **Sign-flip:** `posPart (-f) = negPart f`. By construction —
+    `posPart g := g ⊔ 0`, `negPart f := (-f) ⊔ 0`, so applied to
+    `g = -f` the two definitions coincide. -/
+lemma posPart_neg (f : C(K, ℝ)) : posPart (-f) = negPart f := rfl
+
+/-- **Sign-flip dual:** `negPart (-f) = posPart f`.
+    `negPart (-f) = (-(-f)) ⊔ 0 = f ⊔ 0 = posPart f`. -/
+lemma negPart_neg (f : C(K, ℝ)) : negPart (-f) = posPart f := by
+  ext x
+  change (- (-f)) x ⊔ 0 = f x ⊔ 0
+  rw [neg_neg]
+
+/-- **Pointwise lemma for scalar homogeneity:** for `c ≥ 0` and
+    `a : ℝ`, `c * (a ⊔ 0) = (c * a) ⊔ 0`. The lifted version on
+    `C(K, ℝ)` follows by `ext + this`. -/
+private lemma mul_sup_zero_of_nonneg {c : ℝ} (hc : 0 ≤ c) (a : ℝ) :
+    c * (a ⊔ 0) = (c * a) ⊔ 0 := by
+  by_cases ha : 0 ≤ a
+  · rw [sup_eq_left.mpr ha, sup_eq_left.mpr (mul_nonneg hc ha)]
+  · have ha_lt : a < 0 := lt_of_not_ge ha
+    have h_ca_nonpos : c * a ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hc ha_lt.le
+    rw [sup_eq_right.mpr ha_lt.le, sup_eq_right.mpr h_ca_nonpos, mul_zero]
+
+/-- **Scalar homogeneity for `posPart` on the non-negative side:**
+    `posPart (c • f) = c • posPart f` for `c ≥ 0`. -/
+lemma posPart_smul_nonneg {c : ℝ} (hc : 0 ≤ c) (f : C(K, ℝ)) :
+    posPart (c • f) = c • posPart f := by
+  ext x
+  change (c * f x) ⊔ 0 = c * (f x ⊔ 0)
+  rw [mul_sup_zero_of_nonneg hc]
+
+/-- **Scalar homogeneity for `negPart` on the non-negative side:**
+    `negPart (c • f) = c • negPart f` for `c ≥ 0`. Reduces to
+    `posPart_smul_nonneg` via the identity
+    `(c • (-f)) = -(c • f)`. -/
+lemma negPart_smul_nonneg {c : ℝ} (hc : 0 ≤ c) (f : C(K, ℝ)) :
+    negPart (c • f) = c • negPart f := by
+  ext x
+  change (-(c * f x)) ⊔ 0 = c * ((-f x) ⊔ 0)
+  rw [mul_sup_zero_of_nonneg hc, mul_neg]
+
 /-! ### The extended positive-part functional `bddPosPartExt`
 
 `bddPosPart` is defined only on the non-negative cone of `C(K, ℝ)`.
@@ -539,10 +580,61 @@ lemma bddPosPartExt_add (φ : C(K, ℝ) →L[ℝ] ℝ) (f g : C(K, ℝ)) :
   unfold bddPosPartExt
   linarith
 
+/-- **Scalar homogeneity of `bddPosPartExt`** (the second half of
+    linearity). For any `c : ℝ` and `f : C(K, ℝ)`,
+    `bddPosPartExt φ (c • f) = c * bddPosPartExt φ f`.
+
+    Proof: case-split on sign of `c`.
+
+    * `c ≥ 0`: `posPart (c • f) = c • posPart f` and similarly
+      for negPart. Then `bddPosPart_smul_nonneg` factors `c` out
+      of each piece, and the identity reads off via `ring_nf`.
+    * `c < 0`: write `c = -d` with `d > 0`. Then
+      `c • f = -(d • f)`, and the sign-flip lemmas
+      (`posPart_neg`, `negPart_neg`) swap `posPart ↔ negPart` after
+      the negation, while `posPart_smul_nonneg` / `negPart_smul_nonneg`
+      with `d ≥ 0` factor `d` out. The result is
+      `bddPosPartExt φ (c • f) = d * bddPosPart φ (negPart f) -
+      d * bddPosPart φ (posPart f) = -d * bddPosPartExt φ f =
+      c * bddPosPartExt φ f`. -/
+lemma bddPosPartExt_smul (φ : C(K, ℝ) →L[ℝ] ℝ) (c : ℝ) (f : C(K, ℝ)) :
+    bddPosPartExt φ (c • f) = c * bddPosPartExt φ f := by
+  rcases lt_or_ge c 0 with hc_neg | hc_nn
+  · -- c < 0 branch.
+    set d : ℝ := -c with hd_def
+    have hd_pos : 0 < d := neg_pos.mpr hc_neg
+    have hd_nn : 0 ≤ d := hd_pos.le
+    have hcd : c = -d := by simp [hd_def]
+    -- c • f = -(d • f).
+    have h_smul_neg : c • f = -(d • f) := by
+      rw [hcd, neg_smul]
+    -- posPart (c • f) = posPart (-(d • f)) = negPart (d • f) = d • negPart f.
+    have h_pos_cf : posPart (c • f) = d • negPart f := by
+      rw [h_smul_neg, posPart_neg, negPart_smul_nonneg hd_nn]
+    -- negPart (c • f) = negPart (-(d • f)) = posPart (d • f) = d • posPart f.
+    have h_neg_cf : negPart (c • f) = d • posPart f := by
+      rw [h_smul_neg, negPart_neg, posPart_smul_nonneg hd_nn]
+    -- Apply bddPosPart_smul_nonneg with d on each piece.
+    unfold bddPosPartExt
+    rw [h_pos_cf, h_neg_cf,
+        bddPosPart_smul_nonneg φ (negPart f) hd_nn (negPart_nonneg f),
+        bddPosPart_smul_nonneg φ (posPart f) hd_nn (posPart_nonneg f),
+        hcd]
+    ring
+  · -- c ≥ 0 branch.
+    -- posPart (c • f) = c • posPart f, similarly negPart.
+    have h_pos_cf : posPart (c • f) = c • posPart f :=
+      posPart_smul_nonneg hc_nn f
+    have h_neg_cf : negPart (c • f) = c • negPart f :=
+      negPart_smul_nonneg hc_nn f
+    unfold bddPosPartExt
+    rw [h_pos_cf, h_neg_cf,
+        bddPosPart_smul_nonneg φ (posPart f) hc_nn (posPart_nonneg f),
+        bddPosPart_smul_nonneg φ (negPart f) hc_nn (negPart_nonneg f)]
+    ring
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
 
-  * `bddPosPartExt_smul` — scalar homogeneity (any c, not just c ≥ 0,
-    via case-split + the lemma `posPart (-f) = negPart f`).
   * `bddPosPartExt_bounded` — operator-norm bound (sum of pos/neg parts).
   * Package `bddPosPartExt φ` as `C(K, ℝ) →L[ℝ] ℝ` (positive linear).
   * Define `bddNegPart φ := bddPosPart φ - φ` and verify it is positive.
