@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg421" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0d18"/>
+      <stop offset="0.5" stop-color="#15182a"/>
+      <stop offset="1" stop-color="#1d1530"/>
+    </linearGradient>
+    <linearGradient id="ramp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d1530"/>
+      <stop offset="0.45" stop-color="#1d1530"/>
+      <stop offset="0.46" stop-color="#7df5b8"/>
+      <stop offset="1" stop-color="#7df5b8"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg421)"/>
+
+  <!-- TITLE BAND -->
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="14" letter-spacing="0.4">
+    Cybenko Lemma 1 · the ReLU discriminatory property
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    session 421 · scaffold the second prerequisite for the multivariate Cybenko retirement
+  </text>
+
+  <!-- LEFT PANEL: ReLU ramp shape (the function family that drives the lemma) -->
+  <g transform="translate(70, 80)">
+    <text x="100" y="-2" text-anchor="middle" fill="#cfd5e8" font-size="11">ramps · relu(w · x + b)</text>
+
+    <!-- Axes -->
+    <line x1="0" y1="100" x2="200" y2="100" stroke="#5a6c92" stroke-width="0.7"/>
+    <line x1="100" y1="20" x2="100" y2="110" stroke="#5a6c92" stroke-width="0.7"/>
+
+    <!-- Three sample ramps with varying b (kink position shifts) -->
+    <!-- relu(x + 0.5) -->
+    <path d="M 0 100 L 60 100 L 200 30" fill="none" stroke="#7fc8ff" stroke-width="1.6" opacity="0.85"/>
+    <!-- relu(x) -->
+    <path d="M 0 100 L 100 100 L 200 50" fill="none" stroke="#7df5b8" stroke-width="1.6" opacity="0.85"/>
+    <!-- relu(x - 0.5) -->
+    <path d="M 0 100 L 140 100 L 200 70" fill="none" stroke="#ffc87a" stroke-width="1.6" opacity="0.85"/>
+
+    <!-- kink markers -->
+    <circle cx="60"  cy="100" r="2" fill="#7fc8ff"/>
+    <circle cx="100" cy="100" r="2" fill="#7df5b8"/>
+    <circle cx="140" cy="100" r="2" fill="#ffc87a"/>
+
+    <text x="100" y="125" text-anchor="middle" fill="#9fa9c5" font-size="9">b varies → kink shifts → covers half-spaces</text>
+    <text x="100" y="142" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">d/db = 𝟙[w·x + b &gt; 0]</text>
+  </g>
+
+  <!-- CENTER: the discriminatory property statement -->
+  <g transform="translate(450, 0)">
+    <text x="0" y="80"  text-anchor="middle" fill="#ffffff" font-size="13">if  ∫ relu(w · x + b) dμ = 0  ∀ w, b</text>
+    <text x="0" y="100" text-anchor="middle" fill="#ffffff" font-size="13">then  μ = 0</text>
+    <text x="0" y="120" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+      Cybenko 1989, Lemma 1 (specialized to σ = ReLU)
+    </text>
+
+    <!-- Cascade visualization: SignedRiesz s419 + CybenkoLemma1 s421 + Hahn-Banach (Mathlib) -->
+    <g transform="translate(0, 165)">
+      <text x="0" y="-5" text-anchor="middle" fill="#cfd5e8" font-size="10">cascade prerequisites</text>
+
+      <rect x="-110" y="3" width="60" height="22" fill="rgba(125,245,184,0.18)" stroke="#7df5b8" stroke-width="0.8" rx="3"/>
+      <text x="-80" y="18" text-anchor="middle" fill="#7df5b8" font-size="10" font-weight="bold">s419 ✓</text>
+      <text x="-80" y="35" text-anchor="middle" fill="#9fa9c5" font-size="8">signed Riesz</text>
+
+      <rect x="-30" y="3" width="60" height="22" fill="rgba(255,200,122,0.18)" stroke="#ffc87a" stroke-width="0.8" rx="3"/>
+      <text x="0" y="18" text-anchor="middle" fill="#ffc87a" font-size="10" font-weight="bold">s421 ◐</text>
+      <text x="0" y="35" text-anchor="middle" fill="#9fa9c5" font-size="8">CybenkoLemma1</text>
+
+      <rect x="50" y="3" width="60" height="22" fill="rgba(127,200,255,0.18)" stroke="#7fc8ff" stroke-width="0.8" rx="3"/>
+      <text x="80" y="18" text-anchor="middle" fill="#7fc8ff" font-size="10" font-weight="bold">Mathlib ✓</text>
+      <text x="80" y="35" text-anchor="middle" fill="#9fa9c5" font-size="8">Hahn-Banach</text>
+
+      <!-- arrow toward retirement -->
+      <line x1="-110" y1="55" x2="110" y2="55" stroke="#cfd5e8" stroke-width="0.6" stroke-dasharray="2 2"/>
+      <text x="0" y="73" text-anchor="middle" fill="#cfd5e8" font-size="10" font-style="italic">
+        composes → retires multivariate_continuous_to_shallow_relu_uat_axiom
+      </text>
+    </g>
+  </g>
+
+  <!-- RIGHT PANEL: half-space indicator visual -->
+  <g transform="translate(720, 80)">
+    <text x="0" y="-2" text-anchor="middle" fill="#cfd5e8" font-size="11">half-space indicator</text>
+
+    <!-- A 2D space with a half-space shaded -->
+    <rect x="-70" y="20" width="140" height="80" fill="rgba(255,255,255,0.03)" stroke="#5a6c92" stroke-width="0.7"/>
+    <!-- The half-space {x : w·x + b > 0} -->
+    <polygon points="-70,80 70,30 70,100 -70,100" fill="rgba(125,245,184,0.22)" stroke="#7df5b8" stroke-width="0.9"/>
+    <!-- Boundary line -->
+    <line x1="-70" y1="80" x2="70" y2="30" stroke="#7df5b8" stroke-width="1.4"/>
+    <!-- Normal vector -->
+    <line x1="0" y1="55" x2="20" y2="35" stroke="#ffc87a" stroke-width="1.5"/>
+    <polygon points="20,35 14,40 18,42" fill="#ffc87a"/>
+    <text x="25" y="38" fill="#ffc87a" font-size="9" font-style="italic">w</text>
+
+    <!-- label inside the half-space -->
+    <text x="0" y="80" text-anchor="middle" fill="#7df5b8" font-size="9" font-style="italic">w · x + b &gt; 0</text>
+
+    <text x="0" y="125" text-anchor="middle" fill="#9fa9c5" font-size="9">half-spaces generate Borel σ-algebra</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="450" y="270" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">
+    naming the proof strategy: half-space indicator route is more elementary than Wiener-Tauberian
+  </text>
+
+  <text x="20"  y="296" fill="#5a6c92" font-size="9">PhysProof · charter Layer 4-bridge · 180 LOC scaffold</text>
+  <text x="450" y="296" text-anchor="middle" fill="#5a6c92" font-size="9">+1 named axiom · retirement plan: ~150 LOC</text>
+  <text x="880" y="296" text-anchor="end"   fill="#5a6c92" font-size="9">next: retire multivariate Cybenko</text>
+</svg>
