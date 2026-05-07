@@ -394,14 +394,39 @@ lemma bddPosPart_add (φ : C(K, ℝ) →L[ℝ] ℝ) {f g : C(K, ℝ)}
     bddPosPart φ (f + g) = bddPosPart φ f + bddPosPart φ g :=
   le_antisymm (bddPosPart_subadditive φ hf hg) (bddPosPart_superadditive φ hf hg)
 
+/-- **Decomposition well-definedness.** If two pairs of non-negative
+    functions yield the same difference (`f₁ - f₂ = g₁ - g₂`), then
+    `φ⁺(f₁) - φ⁺(f₂) = φ⁺(g₁) - φ⁺(g₂)`.
+
+    This is the key lemma enabling the extension of `bddPosPart` from
+    the non-negative cone to all of `C(K, ℝ)` via the canonical
+    decomposition `f = f⁺ - f⁻`.
+
+    Proof: from `f₁ - f₂ = g₁ - g₂`, additive-group rearrangement
+    gives `f₁ + g₂ = g₁ + f₂`. Apply `bddPosPart_add` to both sides
+    (each is a sum of non-negatives), then `linarith`. -/
+lemma bddPosPart_decomp_well_defined (φ : C(K, ℝ) →L[ℝ] ℝ)
+    {f₁ f₂ g₁ g₂ : C(K, ℝ)}
+    (hf₁ : ∀ x, 0 ≤ f₁ x) (hf₂ : ∀ x, 0 ≤ f₂ x)
+    (hg₁ : ∀ x, 0 ≤ g₁ x) (hg₂ : ∀ x, 0 ≤ g₂ x)
+    (hfg : f₁ - f₂ = g₁ - g₂) :
+    bddPosPart φ f₁ - bddPosPart φ f₂ = bddPosPart φ g₁ - bddPosPart φ g₂ := by
+  -- From f₁ - f₂ = g₁ - g₂, infer f₁ + g₂ = g₁ + f₂.
+  have h_add_eq : f₁ + g₂ = g₁ + f₂ := by
+    have := hfg
+    -- additive-group: a - b = c - d → a + d = c + b
+    linear_combination this
+  -- Apply additivity to both sides.
+  have h₁ : bddPosPart φ (f₁ + g₂) = bddPosPart φ f₁ + bddPosPart φ g₂ :=
+    bddPosPart_add φ hf₁ hg₂
+  have h₂ : bddPosPart φ (g₁ + f₂) = bddPosPart φ g₁ + bddPosPart φ f₂ :=
+    bddPosPart_add φ hg₁ hf₂
+  have : bddPosPart φ f₁ + bddPosPart φ g₂ = bddPosPart φ g₁ + bddPosPart φ f₂ := by
+    rw [← h₁, ← h₂, h_add_eq]
+  linarith
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
 
-  * `bddPosPart_subadditive` — `bddPosPart φ (f + g) ≤
-    bddPosPart φ f + bddPosPart φ g` on the non-negative cone (uses
-    splitting `h = h ⊓ f + (h - h ⊓ f)` via `Lattice C(K, ℝ)`).
-  * `bddPosPart_additive` — `bddPosPart φ (f + g) =
-    bddPosPart φ f + bddPosPart φ g` on the non-negative cone (combine
-    super and sub via `le_antisymm`).
   * `bddPosPart_extend_to_linear` — extends from the non-negative cone
     to all of `C(K, ℝ)` via `f = f⁺ - f⁻`.
   * Define `bddNegPart φ := bddPosPart φ - φ` and verify it is positive.
