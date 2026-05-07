@@ -197,10 +197,85 @@ lemma bddPosPart_mono (φ : C(K, ℝ) →L[ℝ] ℝ) {f g : C(K, ℝ)}
   rintro y ⟨h, hh_nn, hh_le, rfl⟩
   exact ⟨h, hh_nn, fun x => (hh_le x).trans (hfg x), rfl⟩
 
+/-- **Scalar homogeneity (non-negative scalar):**
+    `φ⁺(c • f) = c * φ⁺(f)` for `c ≥ 0` and `f ≥ 0`.
+
+    Proof structure (`le_antisymm`):
+
+    * **(≤):** for any admissible `g` (`0 ≤ g ≤ c • f`),
+      - if `c = 0`, then `g = 0` (forced by `0 ≤ g ≤ 0`), so `φ g = 0`;
+      - if `c > 0`, set `h := c⁻¹ • g`. Then `0 ≤ h ≤ f`, and
+        `φ g = c * φ h ≤ c * φ⁺(f)`.
+    * **(≥):** for any admissible `h` (`0 ≤ h ≤ f`), `c • h` is
+      admissible for `c • f` and `φ(c • h) = c * φ h`, so
+      `c * φ h ≤ φ⁺(c • f)`. Take `csSup` over `h` to lift. -/
+lemma bddPosPart_smul_nonneg (φ : C(K, ℝ) →L[ℝ] ℝ) (f : C(K, ℝ))
+    {c : ℝ} (hc : 0 ≤ c) (hf : ∀ x, 0 ≤ f x) :
+    bddPosPart φ (c • f) = c * bddPosPart φ f := by
+  have h_cf_nn : ∀ x, 0 ≤ (c • f) x := fun x => by
+    change 0 ≤ c * f x
+    exact mul_nonneg hc (hf x)
+  apply le_antisymm
+  · -- (≤) direction
+    refine csSup_le (bddPosPartSet_nonempty φ (c • f) h_cf_nn) ?_
+    rintro y ⟨g, hg_nn, hg_le, rfl⟩
+    rcases hc.eq_or_lt with hc_eq | hc_pos
+    · -- c = 0 forces g = 0
+      have hc0 : c = 0 := hc_eq.symm
+      have hg_eq_zero : g = 0 := by
+        ext x
+        have h_le_zero : g x ≤ 0 :=
+          calc g x ≤ (c • f) x := hg_le x
+            _ = c * f x := rfl
+            _ = 0 := by rw [hc0]; ring
+        exact le_antisymm h_le_zero (hg_nn x)
+      rw [hg_eq_zero, map_zero, hc0, zero_mul]
+    · -- c > 0: scale by c⁻¹
+      have hc_ne : c ≠ 0 := ne_of_gt hc_pos
+      have hc_inv_nn : 0 ≤ c⁻¹ := (inv_pos.mpr hc_pos).le
+      let h := c⁻¹ • g
+      have h_nn : ∀ x, 0 ≤ h x := fun x => by
+        change 0 ≤ c⁻¹ * g x
+        exact mul_nonneg hc_inv_nn (hg_nn x)
+      have h_le_f : ∀ x, h x ≤ f x := fun x => by
+        have hgle : g x ≤ c * f x := hg_le x
+        change c⁻¹ * g x ≤ f x
+        calc c⁻¹ * g x
+            ≤ c⁻¹ * (c * f x) := mul_le_mul_of_nonneg_left hgle hc_inv_nn
+          _ = f x := by field_simp
+      have h_phi_le : φ h ≤ bddPosPart φ f :=
+        le_csSup (bddPosPartSet_bddAbove φ f hf) ⟨h, h_nn, h_le_f, rfl⟩
+      have h_g_eq : g = c • h := by
+        ext x
+        change g x = c * (c⁻¹ * g x)
+        rw [← mul_assoc, mul_inv_cancel₀ hc_ne, one_mul]
+      have h_phi_eq : φ g = c * φ h := by
+        rw [h_g_eq, map_smul]; rfl
+      rw [h_phi_eq]
+      exact mul_le_mul_of_nonneg_left h_phi_le hc
+  · -- (≥) direction
+    rcases hc.eq_or_lt with hc_eq | hc_pos
+    · have hc0 : c = 0 := hc_eq.symm
+      subst hc0
+      rw [zero_mul]
+      exact bddPosPart_nonneg φ (0 • f) h_cf_nn
+    · have h_div : bddPosPart φ f ≤ bddPosPart φ (c • f) / c := by
+        refine csSup_le (bddPosPartSet_nonempty φ f hf) ?_
+        rintro y ⟨h, hh_nn, hh_le, rfl⟩
+        rw [le_div_iff₀ hc_pos]
+        refine le_csSup (bddPosPartSet_bddAbove φ (c • f) h_cf_nn) ?_
+        refine ⟨c • h, ?_, ?_, ?_⟩
+        · intro x; change 0 ≤ c * h x; exact mul_nonneg hc (hh_nn x)
+        · intro x; change c * h x ≤ c * f x
+          exact mul_le_mul_of_nonneg_left (hh_le x) hc
+        · rw [map_smul, smul_eq_mul, mul_comm]
+      calc c * bddPosPart φ f
+          ≤ c * (bddPosPart φ (c • f) / c) :=
+            mul_le_mul_of_nonneg_left h_div hc
+        _ = bddPosPart φ (c • f) := by field_simp
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
 
-  * `bddPosPart_homogeneous` — `bddPosPart φ (c • f) = c * bddPosPart φ f`
-    for `c ≥ 0` and `f ≥ 0`.
   * `bddPosPart_additive` — `bddPosPart φ (f + g) =
     bddPosPart φ f + bddPosPart φ g` on the non-negative cone.
   * `bddPosPart_extend_to_linear` — extends from the non-negative cone
