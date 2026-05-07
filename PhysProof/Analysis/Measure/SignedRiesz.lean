@@ -790,8 +790,82 @@ lemma bddPosPartExtCLM_nonneg (φ : C(K, ℝ) →L[ℝ] ℝ) {f : C(K, ℝ)}
   rw [posPart_of_nonneg hf, negPart_of_nonneg hf, bddPosPart_zero, sub_zero]
   exact bddPosPart_nonneg φ f hf
 
+/-- **Monotonicity of `bddPosPartExtCLM`** (immediate from positivity
+    + linearity): if `f ≤ g` pointwise, then
+    `bddPosPartExtCLM φ f ≤ bddPosPartExtCLM φ g`.
+
+    Proof: `g - f ≥ 0` pointwise, so `bddPosPartExtCLM φ (g - f) ≥ 0`
+    by positivity. By linearity of the CLM (`map_sub`),
+    `bddPosPartExtCLM φ (g - f) = bddPosPartExtCLM φ g -
+    bddPosPartExtCLM φ f`. So the difference is non-negative,
+    and `bddPosPartExtCLM φ f ≤ bddPosPartExtCLM φ g`. -/
+lemma bddPosPartExtCLM_mono (φ : C(K, ℝ) →L[ℝ] ℝ) {f g : C(K, ℝ)}
+    (hfg : ∀ x, f x ≤ g x) :
+    bddPosPartExtCLM φ f ≤ bddPosPartExtCLM φ g := by
+  have h_diff_nn : ∀ x, 0 ≤ (g - f) x := fun x => by
+    change 0 ≤ g x - f x
+    linarith [hfg x]
+  have h_diff_pos : 0 ≤ bddPosPartExtCLM φ (g - f) :=
+    bddPosPartExtCLM_nonneg φ h_diff_nn
+  have h_map_sub : bddPosPartExtCLM φ (g - f) =
+                   bddPosPartExtCLM φ g - bddPosPartExtCLM φ f := by
+    rw [map_sub]
+  linarith [h_diff_pos, h_map_sub]
+
+/-- **Self-witnessing identity:** for non-negative `f`, the value
+    `φ f` is itself in the positive-part candidate set
+    `bddPosPartSet φ f` (taking witness `g := f`). -/
+lemma phi_mem_bddPosPartSet (φ : C(K, ℝ) →L[ℝ] ℝ) {f : C(K, ℝ)}
+    (hf : ∀ x, 0 ≤ f x) :
+    φ f ∈ bddPosPartSet φ f :=
+  ⟨f, hf, fun x => le_refl (f x), rfl⟩
+
+/-- **`φ f ≤ bddPosPart φ f`** on the non-negative cone: the original
+    functional value is bounded above by its positive part. Direct
+    consequence of `phi_mem_bddPosPartSet` + `le_csSup`. -/
+lemma phi_le_bddPosPart (φ : C(K, ℝ) →L[ℝ] ℝ) {f : C(K, ℝ)}
+    (hf : ∀ x, 0 ≤ f x) :
+    φ f ≤ bddPosPart φ f :=
+  le_csSup (bddPosPartSet_bddAbove φ f hf) (phi_mem_bddPosPartSet φ hf)
+
+/-- **The negative-part functional** `bddNegPartExtCLM φ`, defined
+    as `bddPosPartExtCLM φ - φ`. This is the second piece of the
+    Hahn-Jordan-of-functional decomposition: `φ = bddPosPartExtCLM φ
+    - bddNegPartExtCLM φ`, with both pieces positive (this iter's
+    headline below). -/
+noncomputable def bddNegPartExtCLM (φ : C(K, ℝ) →L[ℝ] ℝ) :
+    C(K, ℝ) →L[ℝ] ℝ :=
+  bddPosPartExtCLM φ - φ
+
+/-- **Hahn-Jordan-of-functional decomposition equation:**
+    `φ = bddPosPartExtCLM φ - bddNegPartExtCLM φ`. By construction. -/
+lemma phi_eq_bddPosPartExtCLM_sub_bddNegPartExtCLM
+    (φ : C(K, ℝ) →L[ℝ] ℝ) :
+    φ = bddPosPartExtCLM φ - bddNegPartExtCLM φ := by
+  unfold bddNegPartExtCLM
+  rw [sub_sub_cancel]
+
+/-- **Positivity of the negative-part functional:** for non-negative
+    `f`, `0 ≤ bddNegPartExtCLM φ f`.
+
+    Proof: `bddNegPartExtCLM φ f = bddPosPartExtCLM φ f - φ f =
+    bddPosPart φ (posPart f) - bddPosPart φ (negPart f) - φ f`. For
+    nonneg f, `posPart f = f`, `negPart f = 0`, so this becomes
+    `bddPosPart φ f - 0 - φ f = bddPosPart φ f - φ f ≥ 0` by
+    `phi_le_bddPosPart`. -/
+lemma bddNegPartExtCLM_nonneg (φ : C(K, ℝ) →L[ℝ] ℝ) {f : C(K, ℝ)}
+    (hf : ∀ x, 0 ≤ f x) :
+    0 ≤ bddNegPartExtCLM φ f := by
+  unfold bddNegPartExtCLM
+  rw [ContinuousLinearMap.sub_apply, bddPosPartExtCLM_apply]
+  unfold bddPosPartExt
+  rw [posPart_of_nonneg hf, negPart_of_nonneg hf, bddPosPart_zero, sub_zero]
+  linarith [phi_le_bddPosPart φ hf]
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
-  * Define `bddNegPart φ := bddPosPart φ - φ` and verify it is positive.
+  * Bridge `bddPosPartExtCLM` and `bddNegPartExtCLM` to Mathlib's
+    `RealRMK` framework (PositiveLinearMap on C_c). On compact `K`,
+    `C_c(K, ℝ) ≃ C(K, ℝ)`.
   * Apply `MeasureTheory.RealRMK.rieszMeasure` to each part to obtain
     `μ⁺, μ⁻ : Measure K`; combine via `JordanDecomposition.toSignedMeasure_sub`.
 -/
