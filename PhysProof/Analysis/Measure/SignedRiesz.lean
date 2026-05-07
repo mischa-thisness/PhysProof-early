@@ -9,6 +9,7 @@ import Mathlib.MeasureTheory.VectorMeasure.Basic
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 import Mathlib.Topology.ContinuousMap.Compact
+import Mathlib.Topology.ContinuousMap.Ordered
 
 /-!
 # Signed Riesz–Markov–Kakutani representation theorem (in-house build)
@@ -313,6 +314,85 @@ lemma bddPosPart_superadditive (φ : C(K, ℝ) →L[ℝ] ℝ) {f g : C(K, ℝ)}
       · rw [map_add]
     linarith
   linarith
+
+/-- **Subadditivity (the harder direction of additivity):**
+    `φ⁺(f + g) ≤ φ⁺(f) + φ⁺(g)` on the non-negative cone.
+
+    Proof via the splitting lemma: for `h` admissible for `f + g`
+    (`0 ≤ h ≤ f + g`), define
+      h₁ := h ⊓ f          (pointwise minimum)
+      h₂ := h - h₁
+    Then:
+      - `0 ≤ h₁ ≤ f`  (h₁ ≥ 0 since both h, f ≥ 0; h₁ ≤ f by min_le_right).
+      - `0 ≤ h₂ ≤ g`  (h₂ ≥ 0 since h₁ ≤ h; h₂ ≤ g by case-split on
+                       whether h x ≤ f x or h x > f x at each point).
+      - `h = h₁ + h₂` definitionally.
+    Linearity gives `φ h = φ h₁ + φ h₂`, each ≤ its respective bddPosPart.
+
+    Imports `Mathlib.Topology.ContinuousMap.Ordered` for the
+    `Min C(K, ℝ)` instance providing `(h ⊓ f) x = h x ⊓ f x`. -/
+lemma bddPosPart_subadditive (φ : C(K, ℝ) →L[ℝ] ℝ) {f g : C(K, ℝ)}
+    (hf : ∀ x, 0 ≤ f x) (hg : ∀ x, 0 ≤ g x) :
+    bddPosPart φ (f + g) ≤ bddPosPart φ f + bddPosPart φ g := by
+  have h_fg_nn : ∀ x, 0 ≤ (f + g) x := fun x => by
+    change 0 ≤ f x + g x
+    exact add_nonneg (hf x) (hg x)
+  refine csSup_le (bddPosPartSet_nonempty φ (f + g) h_fg_nn) ?_
+  rintro y ⟨h, hh_nn, hh_le, rfl⟩
+  -- Splitting: h = (h ⊓ f) + (h - h ⊓ f).
+  let h₁ : C(K, ℝ) := h ⊓ f
+  let h₂ : C(K, ℝ) := h - h₁
+  -- Pointwise admissibility:
+  have hh₁_nn : ∀ x, 0 ≤ h₁ x := fun x => by
+    change 0 ≤ h x ⊓ f x
+    exact le_min (hh_nn x) (hf x)
+  have hh₁_le : ∀ x, h₁ x ≤ f x := fun x => by
+    change h x ⊓ f x ≤ f x
+    exact min_le_right _ _
+  have hh₁_le_h : ∀ x, h₁ x ≤ h x := fun x => by
+    change h x ⊓ f x ≤ h x
+    exact min_le_left _ _
+  have hh₂_nn : ∀ x, 0 ≤ h₂ x := fun x => by
+    change 0 ≤ h x - h₁ x
+    linarith [hh₁_le_h x]
+  have hh₂_le : ∀ x, h₂ x ≤ g x := fun x => by
+    change h x - h₁ x ≤ g x
+    have hh_le_x : h x ≤ f x + g x := hh_le x
+    rcases le_total (h x) (f x) with h_lo | h_hi
+    · -- h x ≤ f x: h₁ x = h x, h₂ x = 0 ≤ g x.
+      have h₁_eq : h₁ x = h x := by
+        change h x ⊓ f x = h x; exact min_eq_left h_lo
+      rw [h₁_eq]; linarith [hg x]
+    · -- f x ≤ h x: h₁ x = f x, h₂ x = h x - f x ≤ g x.
+      have h₁_eq : h₁ x = f x := by
+        change h x ⊓ f x = f x; exact min_eq_right h_hi
+      rw [h₁_eq]; linarith
+  -- The splitting equation: h = h₁ + h₂.
+  have h_split : h = h₁ + h₂ := by
+    ext x
+    change h x = h₁ x + (h x - h₁ x)
+    ring
+  -- φ h = φ h₁ + φ h₂.
+  have h_phi_eq : φ h = φ h₁ + φ h₂ := by
+    conv_lhs => rw [h_split]
+    rw [map_add]
+  -- Each component bounded:
+  have h_phi₁_le : φ h₁ ≤ bddPosPart φ f :=
+    le_csSup (bddPosPartSet_bddAbove φ f hf) ⟨h₁, hh₁_nn, hh₁_le, rfl⟩
+  have h_phi₂_le : φ h₂ ≤ bddPosPart φ g :=
+    le_csSup (bddPosPartSet_bddAbove φ g hg) ⟨h₂, hh₂_nn, hh₂_le, rfl⟩
+  rw [h_phi_eq]
+  linarith
+
+/-- **Additivity on the non-negative cone (capstone of Folland §7.3 step 1):**
+    `φ⁺(f + g) = φ⁺(f) + φ⁺(g)` for `f, g ≥ 0`.
+
+    Combines `bddPosPart_superadditive` (≥) and `bddPosPart_subadditive`
+    (≤) via `le_antisymm`. -/
+lemma bddPosPart_add (φ : C(K, ℝ) →L[ℝ] ℝ) {f g : C(K, ℝ)}
+    (hf : ∀ x, 0 ≤ f x) (hg : ∀ x, 0 ≤ g x) :
+    bddPosPart φ (f + g) = bddPosPart φ f + bddPosPart φ g :=
+  le_antisymm (bddPosPart_subadditive φ hf hg) (bddPosPart_superadditive φ hf hg)
 
 /-! ### Folland §7.3 next steps (subsequent iterations)
 
