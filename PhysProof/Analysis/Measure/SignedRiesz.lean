@@ -10,6 +10,7 @@ import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.ContinuousMap.Ordered
+import Mathlib.Algebra.Order.Module.PositiveLinearMap
 
 /-!
 # Signed Riesz–Markov–Kakutani representation theorem (in-house build)
@@ -862,10 +863,69 @@ lemma bddNegPartExtCLM_nonneg (φ : C(K, ℝ) →L[ℝ] ℝ) {f : C(K, ℝ)}
   rw [posPart_of_nonneg hf, negPart_of_nonneg hf, bddPosPart_zero, sub_zero]
   linarith [phi_le_bddPosPart φ hf]
 
+/-! ### PositiveLinearMap packaging
+
+We package `bddPosPartExtCLM φ` and `bddNegPartExtCLM φ` as
+`PositiveLinearMap`s, the Mathlib structure consumed by
+`RealRMK.rieszMeasure` (after composition with the
+`C_c(K, ℝ) ↪ C(K, ℝ)` bridge in subsequent iterations).
+-/
+
+/-- The bridge from pointwise non-negativity to the partial order on
+    `C(K, ℝ)`: `(∀ x, 0 ≤ f x) ↔ 0 ≤ f` (in `ContinuousMap.partialOrder`). -/
+private lemma zero_le_iff_pointwise (f : C(K, ℝ)) :
+    0 ≤ f ↔ ∀ x, 0 ≤ f x := by
+  rw [ContinuousMap.le_def]
+  simp
+
+/-- **`bddPosPartExtCLM φ` packaged as a `PositiveLinearMap`** —
+    monotone + linear. Monotonicity comes from
+    `bddPosPartExtCLM_mono`; linearity is inherited from
+    `bddPosPartExtL`. -/
+noncomputable def bddPosPartExtPLM (φ : C(K, ℝ) →L[ℝ] ℝ) :
+    C(K, ℝ) →ₚ[ℝ] ℝ :=
+  PositiveLinearMap.mk (bddPosPartExtL φ) (by
+    intro f g hfg
+    rw [ContinuousMap.le_def] at hfg
+    exact bddPosPartExtCLM_mono φ hfg)
+
+/-- The packaged PositiveLinearMap applied to a function returns the
+    extension value. -/
+@[simp] lemma bddPosPartExtPLM_apply (φ : C(K, ℝ) →L[ℝ] ℝ)
+    (f : C(K, ℝ)) :
+    (bddPosPartExtPLM φ) f = bddPosPartExt φ f := rfl
+
+/-- **Monotonicity of `bddNegPartExtCLM`** (twin of
+    `bddPosPartExtCLM_mono`): if `f ≤ g` pointwise, then
+    `bddNegPartExtCLM φ f ≤ bddNegPartExtCLM φ g`.
+
+    Proof: `g - f ≥ 0` pointwise → `bddNegPartExtCLM φ (g - f) ≥ 0`
+    (positivity from iter-16) + linearity (`map_sub`) → linarith. -/
+lemma bddNegPartExtCLM_mono (φ : C(K, ℝ) →L[ℝ] ℝ) {f g : C(K, ℝ)}
+    (hfg : ∀ x, f x ≤ g x) :
+    bddNegPartExtCLM φ f ≤ bddNegPartExtCLM φ g := by
+  have h_diff_nn : ∀ x, 0 ≤ (g - f) x := fun x => by
+    change 0 ≤ g x - f x
+    linarith [hfg x]
+  have h_diff_pos : 0 ≤ bddNegPartExtCLM φ (g - f) :=
+    bddNegPartExtCLM_nonneg φ h_diff_nn
+  have h_map_sub : bddNegPartExtCLM φ (g - f) =
+                   bddNegPartExtCLM φ g - bddNegPartExtCLM φ f := by
+    rw [map_sub]
+  linarith
+
+/-- **`bddNegPartExtCLM φ` packaged as a `PositiveLinearMap`**.
+    Linearity from `(bddNegPartExtCLM φ).toLinearMap`; monotonicity
+    from `bddNegPartExtCLM_mono`. -/
+noncomputable def bddNegPartExtPLM (φ : C(K, ℝ) →L[ℝ] ℝ) :
+    C(K, ℝ) →ₚ[ℝ] ℝ :=
+  PositiveLinearMap.mk (bddNegPartExtCLM φ).toLinearMap (by
+    intro f g hfg
+    rw [ContinuousMap.le_def] at hfg
+    exact bddNegPartExtCLM_mono φ hfg)
+
 /-! ### Folland §7.3 next steps (subsequent iterations)
-  * Bridge `bddPosPartExtCLM` and `bddNegPartExtCLM` to Mathlib's
-    `RealRMK` framework (PositiveLinearMap on C_c). On compact `K`,
-    `C_c(K, ℝ) ≃ C(K, ℝ)`.
+  * Bridge `C(K, ℝ) →ₚ[ℝ] ℝ` to `C_c(K, ℝ) →ₚ[ℝ] ℝ` for compact K.
   * Apply `MeasureTheory.RealRMK.rieszMeasure` to each part to obtain
     `μ⁺, μ⁻ : Measure K`; combine via `JordanDecomposition.toSignedMeasure_sub`.
 -/
