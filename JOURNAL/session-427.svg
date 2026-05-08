@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg427" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1d"/>
+      <stop offset="0.5" stop-color="#101830"/>
+      <stop offset="1" stop-color="#1a142e"/>
+    </linearGradient>
+    <radialGradient id="dot427" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7df5b8"/>
+      <stop offset="1" stop-color="#36a26e"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg427)"/>
+
+  <!-- TITLE -->
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="14" letter-spacing="0.5">
+    LAND iter · wrap-up · density bridge + charter document update
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    session 427 · the 6-iteration arc on AnalyticVector.lean is now coherent and self-documenting
+  </text>
+
+  <!-- LEFT: 6-iter timeline -->
+  <g transform="translate(40, 70)">
+    <text x="160" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">six-iteration arc</text>
+
+    <!-- Vertical timeline -->
+    <line x1="40" y1="35" x2="40" y2="195" stroke="#3b4670" stroke-width="0.7"/>
+
+    <!-- Six iter markers -->
+    <circle cx="40" cy="50" r="4" fill="url(#dot427)"/>
+    <text x="50" y="46" fill="#a5b4fc" font-size="9" font-weight="bold">s423 i-2</text>
+    <text x="120" y="46" fill="#cfd5e8" font-size="9">scaffold</text>
+    <text x="290" y="46" text-anchor="end" fill="#9fa9c5" font-size="8">~250 LOC + 1 axiom</text>
+
+    <circle cx="40" cy="78" r="4" fill="url(#dot427)"/>
+    <text x="50" y="74" fill="#a5b4fc" font-size="9" font-weight="bold">s424 i-3</text>
+    <text x="120" y="74" fill="#cfd5e8" font-size="9">smul closure</text>
+    <text x="290" y="74" text-anchor="end" fill="#9fa9c5" font-size="8">+50 LOC</text>
+
+    <circle cx="40" cy="106" r="4" fill="url(#dot427)"/>
+    <text x="50" y="102" fill="#a5b4fc" font-size="9" font-weight="bold">s425 i-4</text>
+    <text x="120" y="102" fill="#cfd5e8" font-size="9">add closure</text>
+    <text x="290" y="102" text-anchor="end" fill="#9fa9c5" font-size="8">+100 LOC + helper</text>
+
+    <circle cx="40" cy="134" r="4" fill="url(#dot427)"/>
+    <text x="50" y="130" fill="#a5b4fc" font-size="9" font-weight="bold">s426 i-5</text>
+    <text x="120" y="130" fill="#cfd5e8" font-size="9">Submodule lift</text>
+    <text x="290" y="130" text-anchor="end" fill="#9fa9c5" font-size="8">+30 LOC</text>
+
+    <circle cx="40" cy="148" r="5" fill="#7df5b8" stroke="#7df5b8" stroke-width="1"/>
+    <text x="50" y="144" fill="#7df5b8" font-size="9" font-weight="bold">s427 i-6</text>
+    <text x="120" y="144" fill="#7df5b8" font-size="9">density bridge + doc</text>
+
+  </g>
+
+  <!-- RIGHT: density bridge diagram -->
+  <g transform="translate(390, 70)">
+    <text x="240" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">the bridge — Iff.rfl</text>
+
+    <!-- Left side: Submodule.IsDense -->
+    <rect x="20" y="40" width="200" height="60" fill="rgba(165,180,252,0.10)" stroke="#a5b4fc" stroke-width="0.8" rx="6"/>
+    <text x="120" y="60" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="bold">Dense (analyticSubmodule T : Set H)</text>
+    <text x="120" y="78" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">Submodule API · Mathlib-facing</text>
+    <text x="120" y="92" text-anchor="middle" fill="#9fa9c5" font-size="8">composes with Submodule.IsDense, etc.</text>
+
+    <!-- Bidirectional arrow -->
+    <path d="M 230 70 L 270 70" stroke="#7df5b8" stroke-width="2" fill="none"/>
+    <polygon points="230,70 240,65 240,75" fill="#7df5b8"/>
+    <polygon points="270,70 260,65 260,75" fill="#7df5b8"/>
+    <text x="250" y="62" text-anchor="middle" fill="#7df5b8" font-size="10" font-weight="bold">↔</text>
+    <text x="250" y="86" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">Iff.rfl</text>
+
+    <!-- Right side: HasDenseAnalyticVectors -->
+    <rect x="280" y="40" width="200" height="60" fill="rgba(125,245,184,0.10)" stroke="#7df5b8" stroke-width="0.8" rx="6"/>
+    <text x="380" y="60" text-anchor="middle" fill="#7df5b8" font-size="11" font-weight="bold">HasDenseAnalyticVectors T</text>
+    <text x="380" y="78" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">predicate API · Nelson-axiom hypothesis</text>
+    <text x="380" y="92" text-anchor="middle" fill="#9fa9c5" font-size="8">used directly by the s423 axiom</text>
+
+    <!-- Charter doc update note -->
+    <line x1="20" y1="118" x2="480" y2="118" stroke="#3b4670" stroke-width="0.5" stroke-dasharray="2 2"/>
+    <text x="240" y="134" text-anchor="middle" fill="#cfd5e8" font-size="10">+ docs/YANG-MILLS-CONSTRUCTION.md §1 Layer 1</text>
+    <text x="240" y="150" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">charter now points to AnalyticVector.lean explicitly</text>
+  </g>
+
+  <!-- FOOTER -->
+  <text x="450" y="252" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    six iterations · one coherent module · the charter now reflects the work
+  </text>
+  <text x="20"  y="288" fill="#5a6c92" font-size="9">PhysProof · session 427 · Layer 1 wrap-up</text>
+  <text x="450" y="288" text-anchor="middle" fill="#5a6c92" font-size="9">+1 lemma · +1 doc paragraph · 0 axioms · 0 sorrys</text>
+  <text x="880" y="288" text-anchor="end"   fill="#5a6c92" font-size="9">arc complete ✓</text>
+</svg>

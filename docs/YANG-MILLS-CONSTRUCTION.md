@@ -106,7 +106,18 @@ theory" claim is true and remains an asset.
   (the unbounded analogue of the matrix exponential).
 - Analytic vectors, Nelson's theorem (essential self-adjointness from a
   dense set of analytic vectors). This is the standard route to verify
-  Wightman's positivity-of-energy axiom.
+  Wightman's positivity-of-energy axiom. **Scaffold landed s423-426 in
+  `PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean`** (~445 LOC,
+  1 axiom `nelson_analytic_vector_ess_self_adjoint_axiom`, 1 structure
+  `AnalyticOrbit`, 5 defs incl. `AnalyticVector` + `analyticVectorSet`
+  + `HasDenseAnalyticVectors` + `analyticSubmodule` + closure operators,
+  9 sorry-free lemmas covering the three vector-subspace closure
+  properties + Submodule lift). The Nelson axiom retirement plan in
+  the file's docstring is a 5-step ~360 LOC arc: (1) power-series
+  convergence on the orbit; (2) `e^{itT} x` curve `C^∞`-differentiable;
+  (3) closability/boundedness of partial sums on the dense core;
+  (4) Stone reconstruction of the self-adjoint generator;
+  (5) finite-dim test instance.
 
 **Entry-point file.** `PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean` (extend).
 

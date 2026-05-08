@@ -451,6 +451,18 @@ def analyticSubmodule (T : UnboundedOperator H) : Submodule ℂ H where
 lemma mem_analyticSubmodule_iff {T : UnboundedOperator H} {x : H} :
     x ∈ analyticSubmodule T ↔ AnalyticVector T x := Iff.rfl
 
+/-- **Density of `analyticSubmodule` is `HasDenseAnalyticVectors`.**
+
+    The Submodule's underlying set is `analyticVectorSet T` by `rfl`
+    (`analyticSubmodule_coe`), so `Dense ((analyticSubmodule T : Set H))`
+    is definitionally `HasDenseAnalyticVectors T`. This bridge lets
+    callers reach for either Mathlib's `Submodule`-flavoured density
+    API or the raw `Dense (analyticVectorSet T)` as their proof goal
+    requires. -/
+lemma dense_analyticSubmodule_iff_hasDense (T : UnboundedOperator H) :
+    Dense ((analyticSubmodule T : Set H)) ↔ HasDenseAnalyticVectors T :=
+  Iff.rfl
+
 end UnboundedOperator
 
 end PhysProof
