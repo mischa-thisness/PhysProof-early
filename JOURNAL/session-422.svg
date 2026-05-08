@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg422" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0e1c"/>
+      <stop offset="0.5" stop-color="#141a30"/>
+      <stop offset="1" stop-color="#1a1530"/>
+    </linearGradient>
+    <linearGradient id="passband422" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="rgba(125,245,184,0)"/>
+      <stop offset="0.5" stop-color="rgba(125,245,184,0.32)"/>
+      <stop offset="1" stop-color="rgba(125,245,184,0)"/>
+    </linearGradient>
+    <filter id="glow422" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg422)"/>
+
+  <!-- TITLE BAND -->
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="14" letter-spacing="0.5">
+    HOUSEKEEPING · the regex caught one; three slipped past
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    session 422 · check-doc-freshness.py is a band-pass sieve · most of the drift was out of band
+  </text>
+
+  <!-- LEFT TWO-THIRDS: BAND-PASS FILTER (rendered y=55..220) -->
+  <g transform="translate(0, 55)">
+    <!-- frequency axis -->
+    <line x1="40" y1="125" x2="640" y2="125" stroke="#3b4670" stroke-width="0.8"/>
+
+    <!-- the passband (what the regex catches) -->
+    <rect x="270" y="40" width="100" height="85" fill="url(#passband422)" stroke="#7df5b8" stroke-width="0.6" stroke-dasharray="2 2"/>
+    <text x="320" y="34" text-anchor="middle" fill="#7df5b8" font-size="9">passband: \b(\d{1,3}) at physics-extended (L4</text>
+    <text x="320" y="62" text-anchor="middle" fill="#7df5b8" font-size="13" font-weight="bold" filter="url(#glow422)">67 → 68</text>
+    <text x="320" y="80" text-anchor="middle" fill="#cfd5e8" font-size="9" font-style="italic">caught · L4 axioms</text>
+    <text x="320" y="98" text-anchor="middle" fill="#9fa9c5" font-size="8">CLAUDE.md L475</text>
+    <text x="320" y="118" text-anchor="middle" fill="#7df5b8" font-size="8">✓ flagged</text>
+
+    <!-- spike 1: 121 axioms (≈55 defeats \d+) -->
+    <line x1="100" y1="125" x2="100" y2="74" stroke="#ff9c5a" stroke-width="1.5"/>
+    <circle cx="100" cy="74" r="4" fill="#ff9c5a"/>
+    <text x="100" y="62" text-anchor="middle" fill="#ff9c5a" font-size="11" font-weight="bold">121 → 122</text>
+    <text x="100" y="98" text-anchor="middle" fill="#cfd5e8" font-size="8">total axioms</text>
+    <text x="100" y="111" text-anchor="middle" fill="#ff9c5a" font-size="8">"≈55" blocks \d+</text>
+
+    <!-- spike 2: 222 nodes (no pattern) -->
+    <line x1="180" y1="125" x2="180" y2="90" stroke="#ff9c5a" stroke-width="1.5"/>
+    <circle cx="180" cy="90" r="4" fill="#ff9c5a"/>
+    <text x="180" y="78" text-anchor="middle" fill="#ff9c5a" font-size="11" font-weight="bold">222 → 239</text>
+    <text x="180" y="105" text-anchor="middle" fill="#cfd5e8" font-size="8">graph nodes</text>
+    <text x="180" y="118" text-anchor="middle" fill="#ff9c5a" font-size="8">no pattern</text>
+
+    <!-- spike 3: 2.03 trust avg (phrasing-specific) -->
+    <line x1="490" y1="125" x2="490" y2="82" stroke="#ff9c5a" stroke-width="1.5"/>
+    <circle cx="490" cy="82" r="4" fill="#ff9c5a"/>
+    <text x="490" y="70" text-anchor="middle" fill="#ff9c5a" font-size="11" font-weight="bold">2.03 → 1.86</text>
+    <text x="490" y="98" text-anchor="middle" fill="#cfd5e8" font-size="8">trust-weighted avg</text>
+    <text x="490" y="111" text-anchor="middle" fill="#ff9c5a" font-size="8">"avg" ≠ "Average"</text>
+
+    <!-- spike 4: 1.89 README:161 (different phrasing) -->
+    <line x1="570" y1="125" x2="570" y2="98" stroke="#ff9c5a" stroke-width="1" opacity="0.7"/>
+    <circle cx="570" cy="98" r="3" fill="#ff9c5a" opacity="0.7"/>
+    <text x="570" y="86" text-anchor="middle" fill="#ff9c5a" font-size="9" opacity="0.85">1.89 → 1.86</text>
+    <text x="570" y="111" text-anchor="middle" fill="#9fa9c5" font-size="8" opacity="0.85">"trust-weighted"</text>
+
+    <!-- detection-ratio readout (single tight line above gutter) -->
+    <text x="40" y="148" fill="#cfd5e8" font-size="11" font-style="italic">detection ratio: 1 of 4 caught — phrasing &amp; punctuation gaps in the regex</text>
+    <text x="40" y="162" fill="#9fa9c5" font-size="9">CLAUDE.md · README.md · DIRECTIVES.md  →  all fresh now</text>
+  </g>
+
+  <!-- RIGHT PANEL: directive supersession + proposal (rendered y=55..210) -->
+  <g transform="translate(670, 55)">
+    <rect x="0" y="0" width="220" height="155" fill="rgba(115,135,200,0.06)" stroke="#3b4670" stroke-width="0.7" rx="4"/>
+
+    <text x="110" y="18" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.5">DIRECTIVE LINEAGE</text>
+    <line x1="20" y1="26" x2="200" y2="26" stroke="#3b4670" stroke-width="0.5"/>
+
+    <!-- pre-s310 entry, struck through -->
+    <text x="14" y="42" fill="#9fa9c5" font-size="9">[pre-s310]</text>
+    <text x="14" y="56" fill="#ff9c5a" font-size="10" text-decoration="line-through">15-25 manual · 10 thinking · 3 SVGs</text>
+
+    <!-- arrow down -->
+    <path d="M 110 64 L 110 76" stroke="#7df5b8" stroke-width="1.2"/>
+    <polygon points="110,78 105,72 115,72" fill="#7df5b8"/>
+
+    <!-- s310 entry, active (two stacked lines, no x-overlap) -->
+    <text x="14" y="92" fill="#9fa9c5" font-size="9">[s310 axis split]</text>
+    <text x="14" y="106" fill="#7df5b8" font-size="11" font-weight="bold">15 manual · 3 thinking · 1 SVG</text>
+    <text x="14" y="120" fill="#9fa9c5" font-size="8">vocab halving 17 → 11 + 6 dep</text>
+
+    <!-- proposal filed (extra spacing, separator) -->
+    <line x1="20" y1="128" x2="200" y2="128" stroke="#3b4670" stroke-width="0.5" stroke-dasharray="2 2"/>
+    <text x="14" y="139" fill="#a5b4fc" font-size="9" font-weight="bold">prop-2026-05-08-001</text>
+    <text x="14" y="153" fill="#9fa9c5" font-size="8">align meta-review.py to s310</text>
+  </g>
+
+  <!-- FOOTER (below gutter at 235+) -->
+  <text x="450" y="252" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    a band-pass sieve only catches drift it knows the shape of — the rest needs a reader
+  </text>
+  <text x="20"  y="290" fill="#5a6c92" font-size="9">PhysProof · session 422 · housekeeping</text>
+  <text x="450" y="290" text-anchor="middle" fill="#5a6c92" font-size="9">4 doc drifts fixed · 1 directive superseded · 1 proposal filed</text>
+  <text x="880" y="290" text-anchor="end"   fill="#5a6c92" font-size="9">checker: 1/4 → 4/4 fresh</text>
+</svg>

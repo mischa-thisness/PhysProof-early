@@ -204,6 +204,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-05-08-001",
+      "created_at": "2026-05-08T02:03:13Z",
+      "expires_at": "2026-06-07T02:03:13Z",
+      "session": 422,
+      "level": 2,
+      "title": "Align meta-review.py COMPLIANCE_TARGETS with CLAUDE.md s310 spec (15/3/1)",
+      "rationale": "scripts/meta-review.py:69-71 hardcodes manual_activity=15, thinking=10, svg=3 with comment 'Compliance targets from CLAUDE.md Emission Protocol'. CLAUDE.md s310 explicitly states: 'Compliance target: 15 manual activity + 3 thinking + 1 SVG per session'. The mismatch causes meta-review to flag thinking=0/10 and svg=0.6/3 as critical drift even when sessions hit the s310 floor. DIRECTIVES.md L62 was just marked superseded by s310 in s422 with the new 15/3/1 numbers. Proposed change: update COMPLIANCE_TARGETS in scripts/meta-review.py to {manual_activity: 15, thinking: 3, svg: 1}. Two open meta-review proposals (prop-2026-05-01-001, prop-2026-05-07-001) cite the same /10 and /3 stale targets \u2014 closing this drift would re-baseline both.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

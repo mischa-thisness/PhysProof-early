@@ -59,7 +59,7 @@ Last updated: 2026-05-03 (session 397 — Yang-Mills in-house construction commi
 
 ### Emission and live feed
 
-- [pre-s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session.
+- [pre-s310, superseded by s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session. **(SUPERSEDED 2026-05-07 s422: canonical target lives in CLAUDE.md § Emission Protocol "Session 310 axis split" — **15 manual activity + 3 thinking + 1 SVG per session**. The s310 vocabulary halving (17 → 11 primary + 6 deprecated event types) lowered the thinking floor from 10 to 3, and the lifecycle now auto-emits 1 mandatory session-end SVG plus opportunistic briefing/celebration SVGs. Companion: `scripts/meta-review.py:69-71` still hardcodes 15/10/3 — alignment proposed via the queue.)**
 - [pre-s310] Let `make end` emit `session_end` automatically — it handles the lifecycle.
 - [pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.
 - [pre-s310] Compose the 900×300 session-end SVG to `JOURNAL/session-NNN.svg` only — emitting it via `emit.sh insight` would duplicate the journal panel.

@@ -158,7 +158,7 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 3 (precisely typed) |
 | Headline done | 786 = 697 genuine + 20 specified + 68 axiom-discharged + 1 vacuous |
-| Axioms | 121 across ≈55 files; ~33% with experimental coverage; trust-weighted avg 1.89 (target ≤ 2.20) |
+| Axioms | 122 across ≈55 files; ~33% with experimental coverage; trust-weighted avg 1.86 (target ≤ 2.20) |
 | Experiments | 193 across 55 Validation/ files (7 domains — the "PDG for proof assistants") |
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 222 (across 11 phases, 0–10) |
@@ -495,7 +495,7 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 
 ## Feasibility
 
-Counts as of session 419 (2026-05-07): 789 declarations · 786 honest headline done (697 genuine + 20 specified + 68 axiom-discharged + 1 vacuous) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 0 attackable open · 0 statement-level findings · 121 axioms (avg trust level 2.03, exceeding the 2.20 target) · 193 experiments across 55 `Validation/` files in 7 domains. **All five pillars + L5 audit SHAPED**. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative) — `signed_riesz_representation` (headline ∃!), `signed_riesz_representation_exists`, and `signed_riesz_nonzero_measure` retire the measure-theoretic prerequisite for the Cybenko 1989 universal approximation theorem retirement plan (`multivariate_continuous_to_shallow_relu_uat_axiom`); uniqueness uses Mathlib's `ext_of_integral_eq_on_compactlySupported` + `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` under added `[PseudoMetrizableSpace K]` hypothesis. Session 396 closed the prior-most attackable open sorry by axiom-discharge against `courant_fischer_intermediate_k_axiom`; session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
+Counts as of session 419 (2026-05-07): 789 declarations · 786 honest headline done (697 genuine + 20 specified + 68 axiom-discharged + 1 vacuous) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 0 attackable open · 0 statement-level findings · 122 axioms (avg trust level 1.86, exceeding the 2.20 target) · 193 experiments across 55 `Validation/` files in 7 domains. **All five pillars + L5 audit SHAPED**. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative) — `signed_riesz_representation` (headline ∃!), `signed_riesz_representation_exists`, and `signed_riesz_nonzero_measure` retire the measure-theoretic prerequisite for the Cybenko 1989 universal approximation theorem retirement plan (`multivariate_continuous_to_shallow_relu_uat_axiom`); uniqueness uses Mathlib's `ext_of_integral_eq_on_compactlySupported` + `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` under added `[PseudoMetrizableSpace K]` hypothesis. Session 396 closed the prior-most attackable open sorry by axiom-discharge against `courant_fischer_intermediate_k_axiom`; session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
 
 | Tier | Target | Status |
 |------|--------|--------|
