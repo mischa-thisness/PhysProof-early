@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-07T20:31:14.274428",
+  "generated": "2026-05-07T20:40:25.165631",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14820,6 +14820,28 @@
       "session": 423,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**Definitional rewriting at subtypes.** The `Submodule` SMul",
+      "session": 424,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Submodule"
+      ]
+    },
+    {
+      "description": "**`Summable.mul_left \u2016c\u2016`.** Mathlib's API for \"constant multiple",
+      "session": 424,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Summable.mul_left \u2016c\u2016"
+      ]
+    },
+    {
+      "description": "**Single-iteration scope.** The smul closure is one of three",
+      "session": 424,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -17020,6 +17042,16 @@
       "type": "pattern",
       "context": "scaffold",
       "description": "named-axiom + retirement-plan template (CybenkoLemma1 s421 + AnalyticVector s422): file with module docstring, charter context, retirement plan (~80 + 120 + 60 + 80 + 20 LOC pieces), principled axiom, sanity-check lemmas. Reusable for any Layer-N build target where a textbook result lacks Mathlib in"
+    },
+    {
+      "type": "strategy",
+      "context": "session_424",
+      "description": "session 424: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "iter-3",
+      "description": "iter-3 LAND redirect: extend AnalyticVector.lean with closure-under-scalar-multiplication lemma. Pure proof work (no new axioms), fills out the orbit structure's algebraic properties \u2014 building toward the analytic vectors form a vector subspace. Charter Layer 1 continuation"
     }
   ],
   "effectiveness": [
@@ -21072,10 +21104,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2084,
+    "journal_insights": 2087,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 9,
+    "activity_events": 11,
     "effectiveness_scored": 269
   },
   "by_module": {

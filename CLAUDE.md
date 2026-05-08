@@ -678,7 +678,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-07T20:31:35-06:00 -->
+<!-- Last updated: 2026-05-07T20:40:46-06:00 -->
 
 ## Current Project State
 
@@ -708,15 +708,7 @@ Build completed successfully.
 - `bosonSym_re_inner_nonneg` — session 237
 
 ### Sessions Completed
-       423 sessions
+       424 sessions
 
 ### Next Priority
-- Iter-3 candidate: another Layer 1 piece. Options listed in
-  `docs/YANG-MILLS-CONSTRUCTION.md` §1: (a) `weighted_stepFun_L2_convergence`
-  retirement (the closure of the unbounded spectral theorem the
-  charter named first), (b) one-parameter unitary group infrastructure
-  (the bounded analogue of the matrix exponential extended to
-  unbounded), or (c) the operator-iterate machinery `iterDomain` /
-  `iterApply` if a future call site needs explicit `T^n x` rather
-  than orbit data.
-- Future-ses
+(check latest journal)
