@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg432" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1d"/>
+      <stop offset="0.5" stop-color="#101830"/>
+      <stop offset="1" stop-color="#1a142e"/>
+    </linearGradient>
+    <radialGradient id="dotBound432" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7df5b8"/>
+      <stop offset="1" stop-color="#36a26e"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg432)"/>
+
+  <!-- TITLE -->
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="14" letter-spacing="0.5">
+    LAND iter · norm_expOrbit_le — the quantitative bound for step-3 closability
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    session 432 · ‖expOrbit o t‖ ≤ ∑' ‖seq n‖ ‖t‖ⁿ / n!  ·  norm_tsum_le_tsum_norm
+  </text>
+
+  <!-- LEFT: the inequality -->
+  <g transform="translate(40, 70)">
+    <text x="160" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">norm bound on the curve</text>
+
+    <!-- LHS: norm of curve value -->
+    <text x="160" y="50" text-anchor="middle" fill="#a5b4fc" font-size="13" font-weight="bold">‖ expOrbit o t ‖</text>
+    <text x="160" y="66" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">Hilbert-space norm of the curve value</text>
+
+    <!-- ≤ -->
+    <text x="160" y="98" text-anchor="middle" fill="#7df5b8" font-size="14" font-weight="bold">≤</text>
+
+    <!-- RHS: absolute summable bound -->
+    <text x="160" y="128" text-anchor="middle" fill="#7df5b8" font-size="13" font-weight="bold">∑'  ‖seq n‖ · ‖t‖ⁿ / n!</text>
+    <text x="160" y="146" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">absolute-summable real series at radius ‖t‖</text>
+
+    <line x1="20" y1="160" x2="300" y2="160" stroke="#3b4670" stroke-width="0.5" stroke-dasharray="2 2"/>
+  </g>
+
+  <!-- CENTER: bar visualization showing bound -->
+  <g transform="translate(380, 80)">
+    <text x="80" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">term-wise dominance</text>
+
+    <!-- Axes -->
+    <line x1="20" y1="120" x2="200" y2="120" stroke="#3b4670" stroke-width="0.7"/>
+
+    <!-- Decreasing bars (the absolute series terms) -->
+    <rect x="25" y="60" width="14" height="60" fill="url(#dotBound432)" opacity="0.7"/>
+    <rect x="50" y="78" width="14" height="42" fill="url(#dotBound432)" opacity="0.7"/>
+    <rect x="75" y="92" width="14" height="28" fill="url(#dotBound432)" opacity="0.7"/>
+    <rect x="100" y="102" width="14" height="18" fill="url(#dotBound432)" opacity="0.7"/>
+    <rect x="125" y="108" width="14" height="12" fill="url(#dotBound432)" opacity="0.7"/>
+    <rect x="150" y="113" width="14" height="7" fill="url(#dotBound432)" opacity="0.7"/>
+    <rect x="175" y="116" width="14" height="4" fill="url(#dotBound432)" opacity="0.7"/>
+
+    <!-- LHS norm: a single bar showing total -->
+    <rect x="220" y="30" width="20" height="90" fill="rgba(165,180,252,0.6)" stroke="#a5b4fc" stroke-width="1"/>
+    <text x="230" y="22" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="bold">‖tsum‖</text>
+
+    <!-- ≤ between -->
+    <text x="208" y="70" text-anchor="middle" fill="#7df5b8" font-size="13" font-weight="bold">≤</text>
+
+    <text x="80" y="140" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">bars sum to dominate ‖tsum‖</text>
+  </g>
+
+  <!-- RIGHT: proof recipe + step status -->
+  <g transform="translate(620, 70)">
+    <rect x="0" y="0" width="240" height="160" fill="rgba(115,135,200,0.06)" stroke="#3b4670" stroke-width="0.7" rx="4"/>
+
+    <text x="120" y="18" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.5">PROOF RECIPE + STATUS</text>
+    <line x1="20" y1="26" x2="220" y2="26" stroke="#3b4670" stroke-width="0.5"/>
+
+    <text x="14" y="42" fill="#a5b4fc" font-size="9" font-weight="bold">①</text>
+    <text x="34" y="42" fill="#cfd5e8" font-size="9">unfold expOrbit (tsum)</text>
+
+    <text x="14" y="58" fill="#a5b4fc" font-size="9" font-weight="bold">②</text>
+    <text x="34" y="58" fill="#cfd5e8" font-size="9">summable_at_smaller_radius</text>
+
+    <text x="14" y="74" fill="#a5b4fc" font-size="9" font-weight="bold">③</text>
+    <text x="34" y="74" fill="#cfd5e8" font-size="9">norm_tsum_le_tsum_norm</text>
+
+    <text x="14" y="90" fill="#a5b4fc" font-size="9" font-weight="bold">④</text>
+    <text x="34" y="90" fill="#cfd5e8" font-size="9">funext + h_norm_eq rewrite</text>
+
+    <text x="14" y="106" fill="#a5b4fc" font-size="9" font-weight="bold">⑤</text>
+    <text x="34" y="106" fill="#cfd5e8" font-size="9">calc-chain close</text>
+
+    <line x1="20" y1="118" x2="220" y2="118" stroke="#3b4670" stroke-width="0.5" stroke-dasharray="2 2"/>
+
+    <text x="14" y="134" fill="#7df5b8" font-size="9" font-weight="bold">step 3</text>
+    <text x="60" y="134" fill="#cfd5e8" font-size="9">prerequisite ✓</text>
+
+    <text x="14" y="148" fill="#9fa9c5" font-size="8" font-style="italic">load-bearing for closability</text>
+  </g>
+
+  <!-- FOOTER -->
+  <text x="450" y="252" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    a finite real number bounds the Hilbert-space-valued curve at every t inside the radius
+  </text>
+  <text x="20"  y="288" fill="#5a6c92" font-size="9">PhysProof · session 432 · Nelson retirement step 3 prerequisite</text>
+  <text x="500" y="288" text-anchor="middle" fill="#5a6c92" font-size="9">+1 lemma · 0 axioms · 0 sorrys</text>
+  <text x="880" y="288" text-anchor="end"   fill="#5a6c92" font-size="9">norm bound ✓</text>
+</svg>

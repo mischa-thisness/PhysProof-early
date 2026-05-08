@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-07T19:54:17.974362",
+  "generated": "2026-05-07T21:55:30.383707",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 231,
+    "files_audited": 232,
     "files_with_findings": 8,
-    "files_clean": 223,
+    "files_clean": 224,
     "integrity_avg": 94
   },
   "findings": [
@@ -291,6 +291,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "id": "analytic_vector",
+      "label": "Analytic Vectors & Nelson's Theorem",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-05-07"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",

@@ -627,6 +627,49 @@ lemma AnalyticOrbit.expOrbit_smul
   unfold AnalyticOrbit.expOrbit
   exact hsum.tsum_eq
 
+/-- **Step 3 prerequisite: `expOrbit` is norm-bounded by the absolute series.**
+
+    For any analytic orbit `o` and `t : ℂ` with `‖t‖ < o.radius`:
+
+        ‖o.expOrbit t‖ ≤ ∑' n, ‖o.seq n‖ · ‖t‖ⁿ / n!
+
+    The right-hand side is the absolutely-summable real series at
+    radius `‖t‖` (`summable_at_smaller_radius`), which dominates the
+    Hilbert-space-valued tsum by the standard norm-of-tsum inequality
+    (`norm_tsum_le_tsum_norm`).
+
+    This bound is the load-bearing fact for step 3 of the Nelson
+    retirement plan: closability/boundedness of the partial-sum
+    candidate `e^{itT}` on the dense analytic-vector core. The
+    follow-on lemma (deferred) refines this into a uniform-in-orbit
+    bound suitable for extending the candidate `U(t)` from the
+    dense core to all of `H`. -/
+lemma AnalyticOrbit.norm_expOrbit_le
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius) :
+    ‖o.expOrbit t‖
+        ≤ ∑' n : ℕ, ‖o.seq n‖ * ‖t‖ ^ n / (Nat.factorial n : ℝ) := by
+  -- expOrbit is the tsum; norm_tsum_le_tsum_norm gives the inequality
+  -- against ∑' n, ‖(t^n/n!) • seq n‖. Rewrite that to the canonical
+  -- absolute series form.
+  unfold AnalyticOrbit.expOrbit
+  have h_norm_eq :
+      (fun n : ℕ => ‖(t ^ n / (Nat.factorial n : ℂ)) • o.seq n‖)
+        = (fun n : ℕ =>
+            ‖o.seq n‖ * ‖t‖ ^ n / (Nat.factorial n : ℝ)) := by
+    funext n
+    rw [norm_smul, norm_div, norm_pow, RCLike.norm_natCast]
+    ring
+  have h_summable_norm :
+      Summable (fun n : ℕ => ‖(t ^ n / (Nat.factorial n : ℂ)) • o.seq n‖) := by
+    rw [h_norm_eq]
+    exact o.summable_at_smaller_radius (norm_nonneg _) ht.le
+  calc ‖∑' n : ℕ, (t ^ n / (Nat.factorial n : ℂ)) • o.seq n‖
+      ≤ ∑' n : ℕ, ‖(t ^ n / (Nat.factorial n : ℂ)) • o.seq n‖ :=
+        norm_tsum_le_tsum_norm h_summable_norm
+    _ = ∑' n : ℕ, ‖o.seq n‖ * ‖t‖ ^ n / (Nat.factorial n : ℝ) := by
+        rw [h_norm_eq]
+
 end UnboundedOperator
 
 end PhysProof
