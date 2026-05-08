@@ -1349,6 +1349,23 @@ lemma AnalyticOrbit.seq_one_isAnalyticVector
     AnalyticVector T (o.seq 1) :=
   ⟨o.shift⟩
 
+/-- **Derivative-at-0 in shifted-orbit-evaluation form.**
+
+    Notational restatement of `hasDerivAt_expOrbit_zero` using
+    `(o.shift).expOrbit 0 = o.seq 1`. The structural fact behind this
+    is that differentiating `expOrbit o` shifts the orbit:
+    `(d/dt) expOrbit o = expOrbit (o.shift)` (as a function of t).
+    At `t = 0`, this evaluates to `(o.shift).expOrbit 0 = o.seq 1`.
+
+    This form anticipates the general-`t` derivative
+    `HasDerivAt o.expOrbit ((o.shift).expOrbit t) t` for
+    `‖t‖ < o.radius / 2`, which is the next iteration's target. -/
+lemma AnalyticOrbit.hasDerivAt_expOrbit_zero_via_shift
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    HasDerivAt o.expOrbit ((o.shift).expOrbit 0) 0 := by
+  rw [o.shift.expOrbit_zero]
+  exact o.hasDerivAt_expOrbit_zero
+
 end UnboundedOperator
 
 end PhysProof
