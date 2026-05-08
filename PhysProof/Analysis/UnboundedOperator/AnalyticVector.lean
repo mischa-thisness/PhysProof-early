@@ -593,6 +593,40 @@ lemma AnalyticOrbit.expOrbit_add
   unfold AnalyticOrbit.expOrbit
   exact hsum.tsum_eq
 
+/-- **`expOrbit` is `c`-homogeneous in the orbit (compatibility with
+    `AnalyticOrbit.smul`).**
+
+    For any analytic orbit `o`, complex constant `c`, and parameter
+    `t : ℂ` inside `o.radius` (the smul-orbit has the *same* radius,
+    so a single hypothesis suffices):
+        `(o.smul c).expOrbit t = c • o.expOrbit t`.
+
+    Proof: the term-wise series for the smul-orbit unfolds to
+    `(t^n / n!) • (c • seq n) = c • ((t^n / n!) • seq n)` by
+    `smul_comm` (commutativity of two ℂ-scalar multiplications on
+    `H`). The c-scaled series has `HasSum` to `c • o.expOrbit t`
+    via `HasSum.const_smul` on `o.hasSum_expOrbit`. Apply
+    `HasSum.tsum_eq` to discharge the tsum equality. -/
+lemma AnalyticOrbit.expOrbit_smul
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (c : ℂ) (t : ℂ) (ht : ‖t‖ < o.radius) :
+    (o.smul c).expOrbit t = c • o.expOrbit t := by
+  have h_func_eq :
+      (fun n : ℕ => (t ^ n / (Nat.factorial n : ℂ)) • (o.smul c).seq n)
+        = (fun n : ℕ =>
+            c • ((t ^ n / (Nat.factorial n : ℂ)) • o.seq n)) := by
+    funext n
+    show (t ^ n / (Nat.factorial n : ℂ)) • (c • o.seq n)
+        = c • ((t ^ n / (Nat.factorial n : ℂ)) • o.seq n)
+    exact smul_comm _ _ _
+  have hsum :
+      HasSum (fun n : ℕ => (t ^ n / (Nat.factorial n : ℂ)) • (o.smul c).seq n)
+             (c • o.expOrbit t) := by
+    rw [h_func_eq]
+    exact (o.hasSum_expOrbit t ht).const_smul c
+  unfold AnalyticOrbit.expOrbit
+  exact hsum.tsum_eq
+
 end UnboundedOperator
 
 end PhysProof

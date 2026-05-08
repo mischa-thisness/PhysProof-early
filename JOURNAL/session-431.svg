@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg431" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1d"/>
+      <stop offset="0.5" stop-color="#101830"/>
+      <stop offset="1" stop-color="#1a142e"/>
+    </linearGradient>
+    <radialGradient id="origGlow431" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a5b4fc"/>
+      <stop offset="1" stop-color="#5a4fcf"/>
+    </radialGradient>
+    <radialGradient id="scaledGlow431" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7df5b8"/>
+      <stop offset="1" stop-color="#36a26e"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg431)"/>
+
+  <!-- TITLE -->
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="14" letter-spacing="0.5">
+    LAND iter · expOrbit_smul — c-homogeneity completes ℂ-linearity in the orbit
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    session 431 · (o.smul c).expOrbit t = c • o.expOrbit t  ·  smul_comm + HasSum.const_smul
+  </text>
+
+  <!-- LEFT: original orbit + c-scaled -->
+  <g transform="translate(40, 70)">
+    <text x="120" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">orbit-smul ↔ curve-smul</text>
+
+    <!-- orbit o representation -->
+    <circle cx="40" cy="50" r="8" fill="url(#origGlow431)"/>
+    <text x="55" y="54" fill="#a5b4fc" font-size="10" font-weight="bold">o : orbit T x</text>
+
+    <!-- · c arrow -->
+    <text x="40" y="90" text-anchor="middle" fill="#7df5b8" font-size="14" font-weight="bold">· c</text>
+    <text x="40" y="105" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">smul</text>
+
+    <!-- scaled orbit -->
+    <circle cx="40" cy="135" r="10" fill="url(#scaledGlow431)"/>
+    <text x="55" y="139" fill="#7df5b8" font-size="10" font-weight="bold">o.smul c : orbit T (c • x)</text>
+    <text x="55" y="151" fill="#9fa9c5" font-size="8" font-style="italic">same radius — no min needed</text>
+
+    <!-- ℂ-linearity callout -->
+    <line x1="20" y1="170" x2="220" y2="170" stroke="#3b4670" stroke-width="0.5" stroke-dasharray="2 2"/>
+  </g>
+
+  <!-- CENTER ARROW: expOrbit -->
+  <g transform="translate(290, 130)">
+    <path d="M 0 0 L 80 0" stroke="#7df5b8" stroke-width="2.5" fill="none"/>
+    <polygon points="80,0 70,-5 70,5" fill="#7df5b8"/>
+    <text x="40" y="-12" text-anchor="middle" fill="#7df5b8" font-size="11" font-weight="bold">expOrbit · t</text>
+    <text x="40" y="22" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">tsum(tⁿ/n! • seq n)</text>
+  </g>
+
+  <!-- RIGHT-CENTER: equality -->
+  <g transform="translate(390, 70)">
+    <text x="240" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">expOrbit homogeneity</text>
+
+    <!-- LHS -->
+    <text x="240" y="50" text-anchor="middle" fill="#7df5b8" font-size="11" font-weight="bold">(o.smul c).expOrbit t</text>
+    <text x="240" y="66" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">∑ (tⁿ/n!) • (c • seq n)</text>
+
+    <!-- equals -->
+    <text x="240" y="98" text-anchor="middle" fill="#cfd5e8" font-size="14" font-weight="bold">=</text>
+
+    <!-- RHS -->
+    <text x="240" y="130" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="bold">c • o.expOrbit t</text>
+    <text x="240" y="146" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">c • ∑ (tⁿ/n!) • seq n</text>
+
+    <!-- proof recipe -->
+    <line x1="20" y1="160" x2="460" y2="160" stroke="#3b4670" stroke-width="0.5" stroke-dasharray="2 2"/>
+  </g>
+
+  <!-- FOOTER -->
+  <text x="450" y="252" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    the evolution map is ℂ-linear in the orbit · differentiability in t is the analytical half
+  </text>
+  <text x="20"  y="288" fill="#5a6c92" font-size="9">PhysProof · session 431 · Nelson retirement step 2 · ℂ-linearity</text>
+  <text x="500" y="288" text-anchor="middle" fill="#5a6c92" font-size="9">+1 lemma · 0 axioms · 0 sorrys</text>
+  <text x="880" y="288" text-anchor="end"   fill="#5a6c92" font-size="9">add+smul ✓</text>
+</svg>
