@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg430" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1d"/>
+      <stop offset="0.5" stop-color="#101830"/>
+      <stop offset="1" stop-color="#1a142e"/>
+    </linearGradient>
+    <radialGradient id="aGlow430" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a5b4fc"/>
+      <stop offset="1" stop-color="#5a4fcf"/>
+    </radialGradient>
+    <radialGradient id="bGlow430" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fbbf77"/>
+      <stop offset="1" stop-color="#c1782f"/>
+    </radialGradient>
+    <radialGradient id="sumGlow430" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7df5b8"/>
+      <stop offset="1" stop-color="#36a26e"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg430)"/>
+
+  <!-- TITLE -->
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="14" letter-spacing="0.5">
+    LAND iter · expOrbit_add — orbit-add commutes with curve-evolution
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    session 430 · (a.add b).expOrbit t = a.expOrbit t + b.expOrbit t for ‖t‖ &lt; min(r_a, r_b)
+  </text>
+
+  <!-- LEFT: orbit a + orbit b → combined orbit -->
+  <g transform="translate(40, 70)">
+    <text x="100" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">two orbits</text>
+
+    <!-- orbit a representation -->
+    <circle cx="40" cy="50" r="8" fill="url(#aGlow430)"/>
+    <text x="55" y="54" fill="#a5b4fc" font-size="10" font-weight="bold">a : orbit T x</text>
+
+    <!-- orbit b representation -->
+    <circle cx="40" cy="80" r="8" fill="url(#bGlow430)"/>
+    <text x="55" y="84" fill="#fbbf77" font-size="10" font-weight="bold">b : orbit T y</text>
+
+    <!-- + arrow -->
+    <text x="100" y="120" text-anchor="middle" fill="#7df5b8" font-size="14" font-weight="bold">+</text>
+    <text x="100" y="135" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">a.add b</text>
+
+    <!-- combined orbit representation -->
+    <circle cx="40" cy="170" r="10" fill="url(#sumGlow430)"/>
+    <text x="55" y="174" fill="#7df5b8" font-size="10" font-weight="bold">a.add b : orbit T (x+y)</text>
+    <text x="55" y="186" fill="#9fa9c5" font-size="8" font-style="italic">radius = min(r_a, r_b)</text>
+  </g>
+
+  <!-- CENTER ARROW: expOrbit applied -->
+  <g transform="translate(290, 130)">
+    <path d="M 0 0 L 80 0" stroke="#7df5b8" stroke-width="2.5" fill="none"/>
+    <polygon points="80,0 70,-5 70,5" fill="#7df5b8"/>
+    <text x="40" y="-12" text-anchor="middle" fill="#7df5b8" font-size="11" font-weight="bold">expOrbit · t</text>
+    <text x="40" y="22" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">tsum(tⁿ/n! · seq n)</text>
+  </g>
+
+  <!-- RIGHT-CENTER: equality -->
+  <g transform="translate(390, 70)">
+    <text x="240" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">expOrbit additivity</text>
+
+    <!-- LHS: combined evolution -->
+    <text x="240" y="50" text-anchor="middle" fill="#7df5b8" font-size="11" font-weight="bold">(a.add b).expOrbit t</text>
+    <text x="240" y="66" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">∑ (tⁿ/n!) • (a.seq n + b.seq n)</text>
+
+    <!-- equals -->
+    <text x="240" y="98" text-anchor="middle" fill="#cfd5e8" font-size="14" font-weight="bold">=</text>
+
+    <!-- RHS: split evolution -->
+    <text x="120" y="130" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="bold">a.expOrbit t</text>
+    <text x="240" y="130" text-anchor="middle" fill="#cfd5e8" font-size="14" font-weight="bold">+</text>
+    <text x="360" y="130" text-anchor="middle" fill="#fbbf77" font-size="11" font-weight="bold">b.expOrbit t</text>
+
+    <!-- proof recipe -->
+    <line x1="20" y1="148" x2="460" y2="148" stroke="#3b4670" stroke-width="0.5" stroke-dasharray="2 2"/>
+    <text x="240" y="166" text-anchor="middle" fill="#cfd5e8" font-size="9" font-style="italic">funext · smul_add · HasSum.add · HasSum.tsum_eq</text>
+  </g>
+
+  <!-- FOOTER -->
+  <text x="450" y="252" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    the evolution map respects the orbit"s additive structure
+  </text>
+  <text x="20"  y="288" fill="#5a6c92" font-size="9">PhysProof · session 430 · Nelson retirement step 2</text>
+  <text x="500" y="288" text-anchor="middle" fill="#5a6c92" font-size="9">+1 lemma · 0 axioms · 0 sorrys</text>
+  <text x="880" y="288" text-anchor="end"   fill="#5a6c92" font-size="9">step 2 additivity ✓</text>
+</svg>

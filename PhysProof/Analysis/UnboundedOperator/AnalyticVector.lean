@@ -553,6 +553,46 @@ lemma AnalyticOrbit.hasSum_expOrbit
     have h_n_pos : 0 < n := Nat.pos_of_ne_zero hn
     rw [zero_pow h_n_pos.ne', zero_div, zero_smul]
 
+/-- **`expOrbit` is additive in the orbit (compatibility with `AnalyticOrbit.add`).**
+
+    For two analytic orbits `a, b` with shared parameter `t : ℂ`
+    inside both convergence radii, evolving the combined orbit
+    `a.add b` agrees with the sum of individual evolutions:
+    `(a.add b).expOrbit t = a.expOrbit t + b.expOrbit t`.
+
+    Proof: the term-wise series for the combined orbit unfolds to
+    `(t^n / n!) • (a.seq n + b.seq n) = (t^n / n!) • a.seq n + (t^n / n!) • b.seq n`
+    by `smul_add`. The summed-pair series has `HasSum` to
+    `a.expOrbit t + b.expOrbit t` via `HasSum.add` on the two
+    individual `hasSum_expOrbit`s. Apply `HasSum.tsum_eq` to convert
+    to the desired equality. -/
+lemma AnalyticOrbit.expOrbit_add
+    {T : UnboundedOperator H} {x y : H}
+    (a : AnalyticOrbit T x) (b : AnalyticOrbit T y) (t : ℂ)
+    (ha : ‖t‖ < a.radius) (hb : ‖t‖ < b.radius) :
+    (a.add b).expOrbit t = a.expOrbit t + b.expOrbit t := by
+  -- The combined-orbit term-wise series equals the sum of the individual
+  -- term-wise series (smul_add on the summands).
+  have h_func_eq :
+      (fun n : ℕ => (t ^ n / (Nat.factorial n : ℂ)) • (a.add b).seq n)
+        = (fun n : ℕ => (t ^ n / (Nat.factorial n : ℂ)) • a.seq n
+              + (t ^ n / (Nat.factorial n : ℂ)) • b.seq n) := by
+    funext n
+    -- (a.add b).seq n = a.seq n + b.seq n by definition
+    show (t ^ n / (Nat.factorial n : ℂ)) • (a.seq n + b.seq n)
+        = (t ^ n / (Nat.factorial n : ℂ)) • a.seq n
+            + (t ^ n / (Nat.factorial n : ℂ)) • b.seq n
+    exact smul_add _ _ _
+  -- The summed-pair series has HasSum to a.expOrbit t + b.expOrbit t.
+  have hsum :
+      HasSum (fun n : ℕ => (t ^ n / (Nat.factorial n : ℂ)) • (a.add b).seq n)
+             (a.expOrbit t + b.expOrbit t) := by
+    rw [h_func_eq]
+    exact (a.hasSum_expOrbit t ha).add (b.hasSum_expOrbit t hb)
+  -- (a.add b).expOrbit t = ∑' (...) by def; HasSum.tsum_eq closes.
+  unfold AnalyticOrbit.expOrbit
+  exact hsum.tsum_eq
+
 end UnboundedOperator
 
 end PhysProof
