@@ -413,11 +413,43 @@ lemma AnalyticVector.add {T : UnboundedOperator H} {x y : H}
     Membership-form of `AnalyticVector.add`. Together with
     `zero_mem_analyticVectorSet` and `analyticVectorSet_smul_mem`,
     this gives the three closure properties of a complex linear
-    subspace. The `Submodule` lift is deferred to a future iteration. -/
+    subspace; see `analyticSubmodule` below for the Submodule lift. -/
 lemma analyticVectorSet_add_mem {T : UnboundedOperator H} {x y : H}
     (hx : x ∈ analyticVectorSet T) (hy : y ∈ analyticVectorSet T) :
     x + y ∈ analyticVectorSet T :=
   AnalyticVector.add hx hy
+
+/-- **The analytic vectors of `T` as a complex linear subspace of `H`.**
+
+    With the three closure properties in place
+    (`zero_mem_analyticVectorSet`, `analyticVectorSet_add_mem`,
+    `analyticVectorSet_smul_mem`), the analytic vector set lifts to a
+    `Submodule ℂ H`. Downstream callers preferring the `Submodule` API
+    (e.g. `Submodule.IsDense`, `Submodule.span`, the various
+    `Submodule.coe_*` simp lemmas) can use this directly; the original
+    `Set H`-valued `analyticVectorSet` remains for callers happy with
+    the predicate form. -/
+def analyticSubmodule (T : UnboundedOperator H) : Submodule ℂ H where
+  carrier := analyticVectorSet T
+  zero_mem' := zero_mem_analyticVectorSet T
+  add_mem' := analyticVectorSet_add_mem
+  smul_mem' c _ hx := analyticVectorSet_smul_mem c hx
+
+/-- **The carrier of `analyticSubmodule` is exactly `analyticVectorSet`.**
+
+    Sanity-check identity: the Submodule lift's underlying `Set H` is
+    definitionally equal to `analyticVectorSet T`. Used to bridge
+    between the two presentations. -/
+@[simp] lemma analyticSubmodule_coe (T : UnboundedOperator H) :
+    (analyticSubmodule T : Set H) = analyticVectorSet T := rfl
+
+/-- **Membership in `analyticSubmodule` is equivalent to being an
+    analytic vector.**
+
+    Bridge lemma between the `Submodule`-flavoured membership and the
+    `AnalyticVector` predicate. -/
+lemma mem_analyticSubmodule_iff {T : UnboundedOperator H} {x : H} :
+    x ∈ analyticSubmodule T ↔ AnalyticVector T x := Iff.rfl
 
 end UnboundedOperator
 

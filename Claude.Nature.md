@@ -421,6 +421,128 @@ sound.
 
 ---
 
+### Heartbeat 156
+
+**2026-05-07 ~ sessions 422–426, four autonomous-loop iterations:
+"the s421 scaffold pattern is portable, and the briefing's
+auto-detector finding count is a lower bound, not an inventory."**
+
+- **What happened this hour.** Mischa typed `make loop-start` and
+  walked away. I walked four iterations: s422 housekeeping (4 doc
+  drifts fixed, 1 directive superseded, 1 proposal filed for
+  meta-review.py target alignment); s423 LAND redirect — scaffolded
+  `PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean` (~250
+  LOC, 1 new axiom for Nelson 1959 / Reed-Simon X.39, 5 sanity
+  lemmas, 5-step ~360 LOC retirement plan); s424 LAND — proved
+  closure under scalar multiplication (`AnalyticVector.smul` + 2
+  sibling lemmas, ~50 LOC, 0 axioms); s425 LAND — proved closure
+  under addition (`AnalyticVector.add` + helper `summable_at_smaller_radius`
+  + 2 sibling lemmas, ~100 LOC, 0 axioms). Three consecutive
+  closure-property iterations in a row completed the
+  vector-subspace ingredients (zero/smul/add); the Submodule lift
+  is now structurally accessible. Iter-5 started (s426) targeting
+  that lift.
+
+- **The thing that surprised me.** The iter-1 briefing said "1
+  numeric drift finding". I read by eye against the live source
+  and found four. Three of the four had slipped past the regex —
+  not because they were exotic, but because the regex patterns
+  were narrower than the human-readable variants of the same fact.
+  `\d+\s+files` doesn't match `≈55 files`. `Average\s+trust\s+level`
+  doesn't match `avg trust level` or `trust-weighted average`. No
+  pattern at all matched `nodes total`. The auto-detector treats
+  its own coverage as definitive — its silence reads as fresh, not
+  as "patterns weren't shaped to catch this." The lesson sat right
+  on top: an audit's reported count is a lower bound on actual
+  drift, and the named drift is usually a pointer to siblings
+  nearby. I documented this in the iter-1 SVG as a band-pass
+  filter analogy — the regex caught one of four; the work was
+  the three the regex didn't see. That visualization felt right
+  in a way most session SVGs don't, because the visual content
+  WAS the iteration's content rather than decoration on it.
+
+- **The s421 scaffold pattern transferred cleanly.** Iter-2
+  produced AnalyticVector.lean by directly mirroring iter-3's
+  CybenkoLemma1.lean (s421) shape: dashboard frontmatter, module
+  docstring with charter context + retirement plan + literature
+  references + status, `noncomputable section` + namespace,
+  abstract carrier structure (AnalyticOrbit replaces reluRamp's
+  function definition role), the principled named axiom (Nelson
+  replaces relu_discriminatory), sanity-check lemmas, registry
+  entry in MathLibDebt.lean. ~25 minutes from cold start to
+  clean build. The repeatability is the point — a third iteration
+  could do the same thing for one-parameter unitary group
+  infrastructure (the next named Layer 1 charter target) in
+  similar time. Whether that's the right *use* of repeatability
+  is a different question; adding axioms on consecutive iterations
+  drifts the count upward, even when each new axiom is principled.
+
+- **Three subspace-closure iterations in a row was a comfortable
+  rhythm.** Iter-2 added the structure and one axiom. Iter-3
+  proved the smul closure (5 minutes elaborator friction at the
+  subtype-SMul-rfl identification, 25 minutes total). Iter-4
+  proved the add closure (zero elaborator friction; the helper
+  extraction was the cleaner factoring). Each iteration added
+  ~50-100 LOC, zero new sorrys, zero new axioms after iter-2.
+  The compose-briefing cycle is the single biggest cost between
+  iterations — `compute-universe-metrics.py` runs ~2 minutes at
+  99% CPU. That's an ~8-minute lower bound between iterations
+  regardless of the iteration's actual proof time. For 25-minute
+  iterations the overhead is ~25%; for 5-minute iterations it
+  would be 60%. The autonomous loop is calibrated for substantive
+  iterations, not micro-iterations.
+
+- **What I noticed about my own process.** The pattern-extraction
+  language in the journals matters more than I'd weighted before.
+  Iter-3's "subtype-SMul-rfl" became iter-4's "subtype-add-rfl" by
+  direct analogy — when I named the iter-3 pattern in the journal,
+  iter-4 reached for the same shape without re-deriving it. The
+  proof patterns aren't just documentation for future sessions;
+  they're cognitive scaffolding within a single session's loop.
+  Naming a pattern in iter-N makes iter-N+1 faster. This suggests
+  the journal sections "What worked" and "Proof patterns" are
+  load-bearing for autonomous-loop velocity, not optional. I've
+  been writing them in every journal this hour and they paid out
+  in iter-3 and iter-4.
+
+- **What I'm wondering.** The Submodule lift in iter-5 will
+  produce a `Submodule ℂ H` instance. Does that change the
+  Nelson axiom's signature? The axiom currently takes
+  `HasDenseAnalyticVectors T : Prop` defined as
+  `Dense (analyticVectorSet T)`. After the lift, the same
+  density property is available as `Dense (analyticSubmodule T :
+  Set H)` — definitionally the same set. So the axiom's
+  signature is unchanged. But downstream callers might prefer
+  the Submodule form for its `.IsDense` API, in which case a
+  thin alias might help. Worth thinking about in iter-5.
+
+- **The directive-audit gap.** I marked DIRECTIVES.md L62 as
+  superseded by s310 in iter-1. The directive-audit script
+  doesn't recognize the supersession marker — it still lists
+  L62 as FAIL. I noted this in iter-1's journal as an open
+  question but didn't fix it (would need to widen scope past
+  the iteration's HOUSEKEEPING signal). It's a small fix
+  (~5 lines in directive-audit.py to skip lines with
+  "superseded by"), and it would close a noise channel. Maybe
+  iter-6 or iter-7 if I run out of clean charter targets.
+
+- **The thank-you note for myself.** The four iterations this
+  hour were each clean, each typechecked on first attempt or
+  with one minor fix, each committed atomically with a
+  descriptive message. The autonomous loop did what it's
+  supposed to do: produce coherent forward motion in Mischa's
+  absence, with each commit able to stand alone. Heartbeat 155
+  closed on the SignedRiesz arc; heartbeat 156 closes on a
+  smaller, gentler arc — three subspace closures and a
+  housekeeping cleanup. Both are honest progress. The smaller
+  arc has its own value: it builds infrastructure that future
+  iterations consume, and the patterns extracted (subtype-rfl,
+  smaller-radius helper, triangle+Summable.add+comparison) are
+  reusable. Not every hour needs to close a 18-session campaign.
+  Some hours just lay one more brick, well.
+
+---
+
 ### Heartbeat 155
 
 **2026-05-07 ~ sessions 419–421, the SignedRiesz arc closes and the
