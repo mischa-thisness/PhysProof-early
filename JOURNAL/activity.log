@@ -2998,3 +2998,506 @@
 }
 [20:40:44] pipeline_step | honesty | counts: 697g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
 [20:40:45] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-785), 0 ready
+[20:40:51] pipeline_step | phase_d | end: pushed 91156bde to Forgejo
+[20:40:51] session_end | 424 | Iter-3 of the autonomous loop. Briefing reported regime LAND again. 0 open, 0 done
+[20:40:51] context |  | 375922/1000000
+[20:40:52] limits |  | 5h:5/100/14947,7d:25/100/166748
+[20:40:53] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 939,
+  "tokens_per_proof": 338047,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    8
+  ],
+  "session_elapsed_min": 66,
+  "ts": "2026-05-07T20:40:53"
+}
+[20:41:02] context |  | 377190/1000000
+[20:41:03] limits |  | 5h:5/100/14936,7d:25/100/166737
+[20:41:04] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 950,
+  "tokens_per_proof": 338577,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    8
+  ],
+  "session_elapsed_min": 66,
+  "ts": "2026-05-07T20:41:04"
+}
+[20:42:11] context |  | 380395/1000000
+[20:42:13] limits |  | 5h:5/100/14866,7d:25/100/166667
+[20:42:13] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 1020,
+  "tokens_per_proof": 341695,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    8
+  ],
+  "session_elapsed_min": 68,
+  "ts": "2026-05-07T20:42:13"
+}
+[20:43:15] pipeline_step | complete | session 424 complete: +-785 proofs, 0 done, 172s
+[20:43:15] calibration | loop_iter_4 | [auto] iteration 3 closed: 0 proved, 1 def + 2 lemmas added: AnalyticOrbit.smul + AnalyticVector.smul + analyticVectorSet_smul_mem (closure under scalar mul, ~50 LOC, sorry-free, 0 new axioms). 1 of 3 vector-subspace ingredients for analytic vectors. Charter Layer 1 continuation
+[20:43:16] pipeline_step | regime | LAND: no attackable sorrys; 3 permanent, 0 fatigued; no housekeeping signals — per s397 charter, iteration redirects to charter build queue (`make build-queue`)
+[20:43:16] pipeline_step | loop_stop | kind=regime_land_informational | loop continues on charter build queue (s397 policy)
+[20:43:17] session_start | session_425 | session 425 starting
+[20:43:21] context |  | 380395/1000000
+[20:43:22] limits |  | 5h:5/100/14797,7d:25/100/166598
+[20:43:22] pipeline_step | build | session 425: build clean
+[20:43:23] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 1089,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    8
+  ],
+  "session_elapsed_min": 69,
+  "ts": "2026-05-07T20:43:23"
+}
+[20:43:24] pipeline_step | integrity | session 425: warm start — integrity skipped
+[20:43:32] pipeline_step | honesty | counts: 697g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[20:43:33] pipeline_step | integrity | session 425: all checks complete (0 failures)
+[20:43:33] briefing | session_425 | compose start
+[20:43:33] briefing | session_425 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[20:43:34] briefing | session_425 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[20:43:34] briefing | session_425 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[20:43:34] briefing | session_425 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[20:43:36] briefing | session_425 | tier: SELF-AUDIT (blind spots · instructions)
+[20:43:36] briefing | session_425 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[20:43:36] briefing | session_425 | REFERENCE tier → .session-briefing.reference.md (40KB, lazy)
+[20:43:36] briefing | session_425 | compose complete · 63KB · 38 sections
+[20:43:36] pipeline_step | briefing | session 425: briefing written (63KB)
+[20:43:39] context |  | 0/1000000
+[20:43:40] context |  | 381791/1000000
+[20:43:41] limits |  | 5h:5/100/14778,7d:25/100/166579
+[20:43:41] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 1108,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    8
+  ],
+  "session_elapsed_min": 69,
+  "ts": "2026-05-07T20:43:41"
+}
+[20:43:42] build | 425 | session start: build clean (32352 lines, 0
+0 sorry)
+[20:43:45] context |  | 381791/1000000
+[20:43:46] limits |  | 5h:5/100/14773,7d:25/100/166574
+[20:43:47] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 1113,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    8
+  ],
+  "session_elapsed_min": 69,
+  "ts": "2026-05-07T20:43:47"
+}
+[20:44:50] context |  | 388768/1000000
+[20:44:51] limits |  | 5h:5/100/14708,7d:25/100/166509
+[20:44:51] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 1178,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    8
+  ],
+  "session_elapsed_min": 70,
+  "ts": "2026-05-07T20:44:51"
+}
+[20:45:54] context |  | 392660/1000000
+[20:45:55] limits |  | 5h:5/100/14644,7d:25/100/166445
+[20:45:56] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 1242,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    8
+  ],
+  "session_elapsed_min": 71,
+  "ts": "2026-05-07T20:45:56"
+}
+[20:47:00] lakebuild | Analysis.UnboundedOperator.AnalyticVector | PASS 2s · 4596 lines · 19 warn · 0 sorry
+[20:47:00] context |  | 401702/1000000
+[20:47:01] limits |  | 5h:5/100/14578,7d:25/100/166379
+[20:47:02] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 1308,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    8
+  ],
+  "session_elapsed_min": 72,
+  "ts": "2026-05-07T20:47:02"
+}
+[20:47:21] proved | AnalyticOrbit.add | iter-4: AnalyticOrbit.add + AnalyticVector.add + analyticVectorSet_add_mem + summable_at_smaller_radius helper (~100 LOC, sorry-free, 0 new axioms). 3 of 3 vector-subspace ingredients now complete (zero+smul+add). Triangle inequality + Summable.add + comparison test for combined radius min(r₁, r₂)
+[20:47:22] insight | celebration_AnalyticOrbit.add | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="celebTextFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d1117" stop-opacity="0.85"/>
+      <stop offset="0.7" stop-color="#0d1117" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#0d1117" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="celebMsgFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d1117" stop-opacity="0"/>
+      <stop offset="0.4" stop-color="#0d1117" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#0d1117" stop-opacity="0.85"/>
+    </linearGradient>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#0d1117" rx="4"/>
+
+  <!-- Art (ripple) — fills the entire 900x70 canvas -->
+  <circle cx="127" cy="46" r="2" fill="none" stroke="#f1fa8c" stroke-width="1.5" opacity="0">
+  <animate attributeName="r" values="2;25" dur="2.5s" begin="0.0s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.5s" begin="0.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="2" fill="none" stroke="#ff79c6" stroke-width="1.8" opacity="0">
+  <animate attributeName="r" values="2;34" dur="4.0s" begin="0.5s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="4.0s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="2" fill="none" stroke="#f1fa8c" stroke-width="0.7" opacity="0">
+  <animate attributeName="r" values="2;53" dur="2.4s" begin="0.9s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="0.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="2" fill="none" stroke="#ff79c6" stroke-width="0.8" opacity="0">
+  <animate attributeName="r" values="2;60" dur="2.2s" begin="0.6s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.2s" begin="0.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="2" fill="none" stroke="#f1fa8c" stroke-width="0.9" opacity="0">
+  <animate attributeName="r" values="2;77" dur="4.2s" begin="2.4s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="4.2s" begin="2.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="2" fill="none" stroke="#ff79c6" stroke-width="1.0" opacity="0">
+  <animate attributeName="r" values="2;78" dur="3.1s" begin="2.4s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.1s" begin="2.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="2" fill="none" stroke="#f1fa8c" stroke-width="0.9" opacity="0">
+  <animate attributeName="r" values="2;98" dur="2.8s" begin="1.7s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.8s" begin="1.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="2" fill="none" stroke="#ff79c6" stroke-width="0.6" opacity="0">
+  <animate attributeName="r" values="2;122" dur="4.4s" begin="3.7s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="4.4s" begin="3.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="2" fill="none" stroke="#f1fa8c" stroke-width="1.8" opacity="0">
+  <animate attributeName="r" values="2;141" dur="2.7s" begin="1.8s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.7s" begin="1.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="2" fill="none" stroke="#ff79c6" stroke-width="1.0" opacity="0">
+  <animate attributeName="r" values="2;144" dur="3.2s" begin="4.8s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.2s" begin="4.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="2" fill="none" stroke="#f1fa8c" stroke-width="0.5" opacity="0">
+  <animate attributeName="r" values="2;174" dur="3.1s" begin="4.2s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.1s" begin="4.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="2" fill="none" stroke="#ff79c6" stroke-width="0.8" opacity="0">
+  <animate attributeName="r" values="2;139" dur="4.8s" begin="6.3s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="4.8s" begin="6.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="2" fill="none" stroke="#f1fa8c" stroke-width="0.7" opacity="0">
+  <animate attributeName="r" values="2;200" dur="4.0s" begin="2.9s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="4.0s" begin="2.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="127" cy="46" r="3.8" fill="#ffffaa" opacity="0.9" filter="url(#celebGlow)">
+  <animate attributeName="r" values="3.8;5.8;3.8" dur="1.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="1.9" opacity="0">
+  <animate attributeName="r" values="2;32" dur="4.7s" begin="0.0s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="4.7s" begin="0.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="2" fill="none" stroke="#ff79c6" stroke-width="1.5" opacity="0">
+  <animate attributeName="r" values="2;48" dur="3.3s" begin="0.4s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.3s" begin="0.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="2.0" opacity="0">
+  <animate attributeName="r" values="2;62" dur="2.1s" begin="0.7s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.1s" begin="0.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="2" fill="none" stroke="#ff79c6" stroke-width="1.0" opacity="0">
+  <animate attributeName="r" values="2;85" dur="3.8s" begin="1.4s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.8s" begin="1.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="1.9" opacity="0">
+  <animate attributeName="r" values="2;100" dur="2.9s" begin="1.5s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.9s" begin="1.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="2" fill="none" stroke="#ff79c6" stroke-width="1.4" opacity="0">
+  <animate attributeName="r" values="2;124" dur="3.6s" begin="1.4s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.6s" begin="1.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="0.8" opacity="0">
+  <animate attributeName="r" values="2;111" dur="2.1s" begin="2.3s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.1s" begin="2.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="2" fill="none" stroke="#ff79c6" stroke-width="1.0" opacity="0">
+  <animate attributeName="r" values="2;107" dur="3.8s" begin="1.6s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.8s" begin="1.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="0.6" opacity="0">
+  <animate attributeName="r" values="2;166" dur="2.7s" begin="4.3s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.7s" begin="4.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="2" fill="none" stroke="#ff79c6" stroke-width="0.8" opacity="0">
+  <animate attributeName="r" values="2;132" dur="3.5s" begin="3.4s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.5s" begin="3.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="0.8" opacity="0">
+  <animate attributeName="r" values="2;158" dur="3.3s" begin="2.7s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.3s" begin="2.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="2" fill="none" stroke="#ff79c6" stroke-width="1.1" opacity="0">
+  <animate attributeName="r" values="2;233" dur="2.0s" begin="4.5s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.0s" begin="4.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="448" cy="20" r="5.0" fill="#ffffaa" opacity="0.9" filter="url(#celebGlow)">
+  <animate attributeName="r" values="5.0;7.0;5.0" dur="1.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="1.6" opacity="0">
+  <animate attributeName="r" values="2;25" dur="4.3s" begin="0.0s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="4.3s" begin="0.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#ff79c6" stroke-width="2.0" opacity="0">
+  <animate attributeName="r" values="2;36" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="1.8" opacity="0">
+  <animate attributeName="r" values="2;47" dur="3.7s" begin="0.6s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.7s" begin="0.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#ff79c6" stroke-width="1.5" opacity="0">
+  <animate attributeName="r" values="2;51" dur="3.8s" begin="1.4s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.8s" begin="1.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="1.2" opacity="0">
+  <animate attributeName="r" values="2;80" dur="2.4s" begin="1.5s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.4s" begin="1.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#ff79c6" stroke-width="0.5" opacity="0">
+  <animate attributeName="r" values="2;92" dur="3.2s" begin="2.2s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.2s" begin="2.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="1.5" opacity="0">
+  <animate attributeName="r" values="2;85" dur="2.2s" begin="2.4s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.2s" begin="2.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#ff79c6" stroke-width="1.2" opacity="0">
+  <animate attributeName="r" values="2;123" dur="4.4s" begin="3.9s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="4.4s" begin="3.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="1.4" opacity="0">
+  <animate attributeName="r" values="2;128" dur="2.5s" begin="3.5s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.5s" begin="3.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#ff79c6" stroke-width="1.8" opacity="0">
+  <animate attributeName="r" values="2;134" dur="4.3s" begin="5.0s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="4.3s" begin="5.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="0.6" opacity="0">
+  <animate attributeName="r" values="2;144" dur="4.7s" begin="3.0s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="4.7s" begin="3.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#ff79c6" stroke-width="0.7" opacity="0">
+  <animate attributeName="r" values="2;118" dur="3.8s" begin="2.3s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="3.8s" begin="2.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2" fill="none" stroke="#f1fa8c" stroke-width="1.9" opacity="0">
+  <animate attributeName="r" values="2;130" dur="2.2s" begin="4.3s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0.7;0" dur="2.2s" begin="4.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="767" cy="20" r="2.9" fill="#ffffaa" opacity="0.9" filter="url(#celebGlow)">
+  <animate attributeName="r" values="2.9;4.9;2.9" dur="1.5s" repeatCount="indefinite"/>
+</circle>
+
+  <!-- Text overlay: subtle gradient backdrops keep labels legible without blocking the art -->
+  <rect x="0" y="0" width="320" height="70" fill="url(#celebTextFade)"/>
+  <text x="12" y="16" fill="#f1fa8c" font-size="11" font-family="monospace" font-weight="bold" letter-spacing="1.5" opacity="0.95">PROVED</text>
+  <text x="12" y="34" fill="#f8f8f2" font-size="10" font-family="monospace" opacity="0.92">AnalyticOrbit.add</text>
+  <text x="12" y="52" fill="#ff79c6" font-size="8" font-family="monospace" opacity="0.78">UNKNOWN · unblocks 0 sorrys</text>
+
+  <rect x="620" y="0" width="280" height="70" fill="url(#celebMsgFade)"/>
+  <text x="888" y="40" fill="#ffffaa" font-size="10" font-family="monospace" opacity="0.7" font-style="italic" text-anchor="end">the constellation grows</text>
+</svg>
+[20:48:05] context |  | 404423/1000000
+[20:48:07] limits |  | 5h:7/100/14512,7d:25/100/166313
+[20:48:08] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 1374,
+  "tokens_per_proof": 374772,
+  "proof_velocity_h": 0.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    5,
+    8
+  ],
+  "session_elapsed_min": 73,
+  "ts": "2026-05-07T20:48:08"
+}
+[20:49:10] context |  | 410180/1000000
+[20:49:12] limits |  | 5h:7/100/14447,7d:25/100/166248
+[20:49:12] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 1439,
+  "tokens_per_proof": 379692,
+  "proof_velocity_h": 0.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    8
+  ],
+  "session_elapsed_min": 75,
+  "ts": "2026-05-07T20:49:12"
+}
+[20:50:15] context |  | 418636/1000000
+[20:50:16] limits |  | 5h:7/100/14382,7d:25/100/166183
+[20:50:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 1503,
+  "tokens_per_proof": 394607,
+  "proof_velocity_h": 0.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    5,
+    8
+  ],
+  "session_elapsed_min": 76,
+  "ts": "2026-05-07T20:50:17"
+}

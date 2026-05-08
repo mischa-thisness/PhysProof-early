@@ -307,6 +307,118 @@ lemma analyticVectorSet_smul_mem {T : UnboundedOperator H} {x : H} (c : ℂ)
     (hx : x ∈ analyticVectorSet T) : c • x ∈ analyticVectorSet T :=
   AnalyticVector.smul c hx
 
+/-- **Internal helper: an `AnalyticOrbit` survives passage to a smaller
+    radius.**
+
+    Given `o : AnalyticOrbit T x` and `0 < r ≤ o.radius`, the formal
+    power series `∑ ‖o.seq n‖ · r^n / n!` is summable. The proof is a
+    term-wise comparison: `r^n ≤ o.radius^n` (since both bases are
+    nonneg with `r ≤ o.radius`), so each new term is `≤` the
+    corresponding original term. Apply `Summable.of_nonneg_of_le`.
+
+    This helper is the load-bearing step in `AnalyticOrbit.add` because
+    the combined orbit's radius is `min a.radius b.radius`, which is
+    `≤` both individual radii. -/
+private lemma AnalyticOrbit.summable_at_smaller_radius
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    {r : ℝ} (hr_pos : 0 < r) (hr_le : r ≤ o.radius) :
+    Summable (fun n : ℕ => ‖o.seq n‖ * r ^ n / (Nat.factorial n : ℝ)) := by
+  apply Summable.of_nonneg_of_le _ _ o.series_summable
+  · intro n
+    have : 0 ≤ r ^ n := pow_nonneg hr_pos.le n
+    have : 0 ≤ ‖o.seq n‖ := norm_nonneg _
+    positivity
+  · intro n
+    have h_pow : r ^ n ≤ o.radius ^ n := pow_le_pow_left₀ hr_pos.le hr_le n
+    have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
+      exact_mod_cast Nat.factorial_pos n
+    apply div_le_div_of_nonneg_right _ h_fact_pos.le
+    exact mul_le_mul_of_nonneg_left h_pow (norm_nonneg _)
+
+/-- **Closure under addition: `AnalyticOrbit` for `x + y`.**
+
+    Given orbits `a : AnalyticOrbit T x` and `b : AnalyticOrbit T y`,
+    the term-wise sum `(fun n => a.seq n + b.seq n)` is itself an
+    analytic orbit of `x + y`. The radius is `min a.radius b.radius`
+    (the largest radius where both individual series are still
+    summable). Domain membership uses `Submodule.add_mem`; step relation
+    uses `LinearMap.map_add` (linearity of `T.toFun`). Summability of
+    the combined series is by triangle inequality
+    `‖a.seq n + b.seq n‖ ≤ ‖a.seq n‖ + ‖b.seq n‖` and
+    `Summable.add` after passing to the smaller radius via
+    `AnalyticOrbit.summable_at_smaller_radius`. -/
+def AnalyticOrbit.add {T : UnboundedOperator H} {x y : H}
+    (a : AnalyticOrbit T x) (b : AnalyticOrbit T y) :
+    AnalyticOrbit T (x + y) where
+  seq n := a.seq n + b.seq n
+  seq_zero := by rw [a.seq_zero, b.seq_zero]
+  seq_in_domain n :=
+    Submodule.add_mem _ (a.seq_in_domain n) (b.seq_in_domain n)
+  seq_step n := by
+    have h_subtype :
+        (⟨a.seq n + b.seq n,
+            Submodule.add_mem _ (a.seq_in_domain n) (b.seq_in_domain n)⟩
+            : T.domain)
+          = (⟨a.seq n, a.seq_in_domain n⟩ : T.domain)
+              + ⟨b.seq n, b.seq_in_domain n⟩ := rfl
+    rw [h_subtype, LinearMap.map_add, a.seq_step, b.seq_step]
+  radius := min a.radius b.radius
+  radius_pos := lt_min a.radius_pos b.radius_pos
+  series_summable := by
+    set r : ℝ := min a.radius b.radius with hr_def
+    have hr_pos : 0 < r := lt_min a.radius_pos b.radius_pos
+    have hr_le_a : r ≤ a.radius := min_le_left _ _
+    have hr_le_b : r ≤ b.radius := min_le_right _ _
+    have ha_at_r : Summable (fun n : ℕ =>
+        ‖a.seq n‖ * r ^ n / (Nat.factorial n : ℝ)) :=
+      a.summable_at_smaller_radius hr_pos hr_le_a
+    have hb_at_r : Summable (fun n : ℕ =>
+        ‖b.seq n‖ * r ^ n / (Nat.factorial n : ℝ)) :=
+      b.summable_at_smaller_radius hr_pos hr_le_b
+    have hab_at_r : Summable (fun n : ℕ =>
+        ‖a.seq n‖ * r ^ n / (Nat.factorial n : ℝ)
+          + ‖b.seq n‖ * r ^ n / (Nat.factorial n : ℝ)) :=
+      ha_at_r.add hb_at_r
+    apply Summable.of_nonneg_of_le _ _ hab_at_r
+    · intro n
+      positivity
+    · intro n
+      have h_tri : ‖a.seq n + b.seq n‖ ≤ ‖a.seq n‖ + ‖b.seq n‖ :=
+        norm_add_le _ _
+      have h_rn : 0 ≤ r ^ n := pow_nonneg hr_pos.le n
+      have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
+        exact_mod_cast Nat.factorial_pos n
+      calc ‖a.seq n + b.seq n‖ * r ^ n / (Nat.factorial n : ℝ)
+          ≤ (‖a.seq n‖ + ‖b.seq n‖) * r ^ n / (Nat.factorial n : ℝ) := by
+            apply div_le_div_of_nonneg_right _ h_fact_pos.le
+            exact mul_le_mul_of_nonneg_right h_tri h_rn
+        _ = ‖a.seq n‖ * r ^ n / (Nat.factorial n : ℝ)
+              + ‖b.seq n‖ * r ^ n / (Nat.factorial n : ℝ) := by ring
+
+/-- **Closure under addition: `AnalyticVector` is `Add`-closed.**
+
+    The set of analytic vectors of `T` is closed under addition. With
+    `zero_isAnalyticVector` (iter-2) and `AnalyticVector.smul` (this
+    file), this completes the three-ingredient proof that the analytic
+    vector set is a complex linear subspace of `H`. -/
+lemma AnalyticVector.add {T : UnboundedOperator H} {x y : H}
+    (hx : AnalyticVector T x) (hy : AnalyticVector T y) :
+    AnalyticVector T (x + y) := by
+  obtain ⟨a⟩ := hx
+  obtain ⟨b⟩ := hy
+  exact ⟨a.add b⟩
+
+/-- **Closure under addition for the analytic vector set.**
+
+    Membership-form of `AnalyticVector.add`. Together with
+    `zero_mem_analyticVectorSet` and `analyticVectorSet_smul_mem`,
+    this gives the three closure properties of a complex linear
+    subspace. The `Submodule` lift is deferred to a future iteration. -/
+lemma analyticVectorSet_add_mem {T : UnboundedOperator H} {x y : H}
+    (hx : x ∈ analyticVectorSet T) (hy : y ∈ analyticVectorSet T) :
+    x + y ∈ analyticVectorSet T :=
+  AnalyticVector.add hx hy
+
 end UnboundedOperator
 
 end PhysProof

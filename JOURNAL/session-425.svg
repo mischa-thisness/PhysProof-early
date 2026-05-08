@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg425" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1d"/>
+      <stop offset="0.5" stop-color="#101830"/>
+      <stop offset="1" stop-color="#1a142e"/>
+    </linearGradient>
+    <radialGradient id="aDot425" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a5b4fc"/>
+      <stop offset="1" stop-color="#5a4fcf"/>
+    </radialGradient>
+    <radialGradient id="bDot425" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fbbf77"/>
+      <stop offset="1" stop-color="#c1782f"/>
+    </radialGradient>
+    <radialGradient id="sumDot425" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7df5b8"/>
+      <stop offset="1" stop-color="#36a26e"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg425)"/>
+
+  <!-- TITLE BAND -->
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="14" letter-spacing="0.5">
+    LAND iter · closure under addition · 3/3 vector-subspace ingredients complete
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    session 425 · AnalyticVector.add — radius = min(r₁, r₂), triangle inequality + Summable.add + comparison
+  </text>
+
+  <!-- LEFT GROUP: orbit a + orbit b → combined orbit -->
+  <g transform="translate(40, 60)">
+    <text x="100" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">two orbits with different radii</text>
+
+    <!-- Axes -->
+    <line x1="40" y1="40" x2="40" y2="170" stroke="#3b4670" stroke-width="0.7"/>
+    <text x="34" y="178" text-anchor="end" fill="#5a6c92" font-size="8">‖·‖</text>
+    <line x1="40" y1="170" x2="200" y2="170" stroke="#3b4670" stroke-width="0.7"/>
+
+    <!-- Orbit a — purple, radius r_a (steeper-decay envelope, shorter range) -->
+    <path d="M 50 165 Q 90 158 130 138 Q 170 100 195 60" stroke="#a5b4fc" stroke-width="0.7" fill="none" stroke-dasharray="2 2" opacity="0.6"/>
+    <circle cx="50" cy="165" r="3.5" fill="url(#aDot425)"/>
+    <circle cx="80" cy="158" r="3.5" fill="url(#aDot425)"/>
+    <circle cx="110" cy="148" r="3.5" fill="url(#aDot425)"/>
+    <circle cx="140" cy="130" r="3.5" fill="url(#aDot425)"/>
+    <circle cx="170" cy="100" r="3.5" fill="url(#aDot425)"/>
+    <text x="70" y="60" fill="#a5b4fc" font-size="9" font-style="italic">a · radius r_a</text>
+
+    <!-- Orbit b — orange, radius r_b (different decay) -->
+    <path d="M 50 155 Q 90 148 130 130 Q 170 92 195 50" stroke="#fbbf77" stroke-width="0.7" fill="none" stroke-dasharray="2 2" opacity="0.6"/>
+    <circle cx="50" cy="155" r="3.5" fill="url(#bDot425)"/>
+    <circle cx="80" cy="146" r="3.5" fill="url(#bDot425)"/>
+    <circle cx="110" cy="135" r="3.5" fill="url(#bDot425)"/>
+    <circle cx="140" cy="115" r="3.5" fill="url(#bDot425)"/>
+    <circle cx="170" cy="85" r="3.5" fill="url(#bDot425)"/>
+    <text x="155" y="38" fill="#fbbf77" font-size="9" font-style="italic">b · radius r_b</text>
+  </g>
+
+  <!-- CENTER ARROW: + → combined orbit -->
+  <g transform="translate(255, 130)">
+    <path d="M 0 0 L 60 0" stroke="#7df5b8" stroke-width="2.5" fill="none"/>
+    <polygon points="60,0 50,-5 50,5" fill="#7df5b8"/>
+    <text x="30" y="-10" text-anchor="middle" fill="#7df5b8" font-size="10" font-weight="bold">+</text>
+    <text x="30" y="22" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">linearity</text>
+    <text x="30" y="34" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">+ triangle</text>
+  </g>
+
+  <!-- RIGHT-CENTER: combined orbit at radius min(r_a, r_b) -->
+  <g transform="translate(335, 60)">
+    <text x="100" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">combined · radius = min(r_a, r_b)</text>
+
+    <line x1="40" y1="40" x2="40" y2="170" stroke="#3b4670" stroke-width="0.7"/>
+    <line x1="40" y1="170" x2="200" y2="170" stroke="#3b4670" stroke-width="0.7"/>
+
+    <!-- Combined envelope (uses smaller of two radii — bounded above) -->
+    <path d="M 50 160 Q 90 152 130 132 Q 170 95 195 60" stroke="#7df5b8" stroke-width="0.7" fill="none" stroke-dasharray="2 2" opacity="0.7"/>
+
+    <!-- Combined orbit dots (sum of a + b at each step, shown shifted up to indicate larger combined norm) -->
+    <circle cx="50" cy="160" r="4" fill="url(#sumDot425)"/>
+    <circle cx="80" cy="150" r="4" fill="url(#sumDot425)"/>
+    <circle cx="110" cy="138" r="4" fill="url(#sumDot425)"/>
+    <circle cx="140" cy="118" r="4" fill="url(#sumDot425)"/>
+    <circle cx="170" cy="88" r="4" fill="url(#sumDot425)"/>
+
+    <text x="100" y="60" fill="#7df5b8" font-size="9" font-style="italic">‖a_n + b_n‖ ≤ ‖a_n‖+‖b_n‖</text>
+  </g>
+
+  <!-- RIGHT PANEL: subspace ingredients tally -->
+  <g transform="translate(620, 60)">
+    <rect x="0" y="0" width="240" height="160" fill="rgba(115,135,200,0.06)" stroke="#3b4670" stroke-width="0.7" rx="4"/>
+
+    <text x="120" y="18" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.5">SUBSPACE INGREDIENTS</text>
+    <line x1="20" y1="26" x2="220" y2="26" stroke="#3b4670" stroke-width="0.5"/>
+
+    <!-- Three ingredients -->
+    <text x="14" y="44" fill="#7df5b8" font-size="9" font-weight="bold">✓ zero</text>
+    <text x="60" y="44" fill="#cfd5e8" font-size="9">zero_isAnalyticVector</text>
+    <text x="220" y="56" text-anchor="end" fill="#9fa9c5" font-size="8">s423 iter-2</text>
+
+    <text x="14" y="74" fill="#7df5b8" font-size="9" font-weight="bold">✓ smul</text>
+    <text x="60" y="74" fill="#cfd5e8" font-size="9">AnalyticVector.smul</text>
+    <text x="220" y="86" text-anchor="end" fill="#9fa9c5" font-size="8">s424 iter-3</text>
+
+    <text x="14" y="104" fill="#7df5b8" font-size="9" font-weight="bold">✓ add</text>
+    <text x="60" y="104" fill="#cfd5e8" font-size="9">AnalyticVector.add</text>
+    <text x="220" y="116" text-anchor="end" fill="#9fa9c5" font-size="8">s425 iter-4</text>
+
+    <line x1="20" y1="100" x2="220" y2="100" stroke="#3b4670" stroke-width="0.5" stroke-dasharray="2 2"/>
+
+    <text x="14" y="118" fill="#cfd5e8" font-size="10" font-style="italic">analyticVectorSet T</text>
+    <text x="14" y="132" fill="#a5b4fc" font-size="10" font-weight="bold">→ Submodule ℂ H</text>
+    <text x="14" y="148" fill="#9fa9c5" font-size="8" font-style="italic">structurally accessible · ~30 LOC pack</text>
+  </g>
+
+  <!-- FOOTER -->
+  <text x="450" y="252" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    three closures · one subspace · the dense core for Nelson's theorem now has algebraic structure
+  </text>
+  <text x="20"  y="288" fill="#5a6c92" font-size="9">PhysProof · session 425 · charter Layer 1</text>
+  <text x="450" y="288" text-anchor="middle" fill="#5a6c92" font-size="9">+1 def · +2 lemmas · +1 helper · 0 axioms · 0 sorrys</text>
+  <text x="880" y="288" text-anchor="end"   fill="#5a6c92" font-size="9">subspace 3/3 ✓</text>
+</svg>
