@@ -687,6 +687,221 @@ lemma AnalyticOrbit.norm_expOrbit_le
   show (∑' _n : ℕ, (t ^ _n / (Nat.factorial _n : ℂ)) • (0 : H)) = 0
   simp
 
+/-- **Step 2 prerequisite: `‖expOrbit t - x‖` is bounded by the n≥1 tail
+    of the absolute series.**
+
+    For an analytic orbit `o : AnalyticOrbit T x` and `t : ℂ` with
+    `‖t‖ < o.radius`,
+
+        ‖o.expOrbit t - x‖ ≤ ∑' n, ‖o.seq (n+1)‖ · ‖t‖^(n+1) / (n+1)!
+
+    The right-hand side is the n≥1 tail of the absolutely-convergent
+    series `∑ ‖seq n‖ ‖t‖^n / n!`. Each term of the tail vanishes
+    polynomially in `‖t‖` (factor of `‖t‖^(n+1)`), so the tail goes to
+    zero as `t → 0` — this is the load-bearing inequality for
+    `Filter.Tendsto o.expOrbit (𝓝 0) (𝓝 x)` and ultimately the
+    Step-2 continuity prerequisite of the Nelson-axiom retirement plan
+    (this file's docstring).
+
+    **Proof.** Split `o.expOrbit t = (n=0 term) + (n≥1 tsum)` via
+    `Summable.tsum_eq_zero_add` on `summable_complex_smul`. The n=0
+    term is `(t^0/0!) • seq 0 = 1 • x = x`, so subtracting `x` leaves
+    the n≥1 tail. Apply `norm_tsum_le_tsum_norm` (using the shifted
+    norm-summability via `summable_nat_add_iff 1`) and compute
+    term-wise norms via the same `norm_smul / norm_div / norm_pow /
+    RCLike.norm_natCast` chain used by `norm_expOrbit_le`. -/
+lemma AnalyticOrbit.norm_expOrbit_sub_seq_zero_le
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius) :
+    ‖o.expOrbit t - x‖
+        ≤ ∑' n : ℕ,
+            ‖o.seq (n + 1)‖ * ‖t‖ ^ (n + 1) / (Nat.factorial (n + 1) : ℝ) := by
+  -- Step 1: split the tsum at n = 0.
+  have h_summable := o.summable_complex_smul t ht
+  have h_split :
+      o.expOrbit t
+        = (t ^ 0 / (Nat.factorial 0 : ℂ)) • o.seq 0 +
+            ∑' n : ℕ,
+              (t ^ (n + 1) / (Nat.factorial (n + 1) : ℂ)) • o.seq (n + 1) := by
+    unfold AnalyticOrbit.expOrbit
+    exact h_summable.tsum_eq_zero_add
+  -- Step 2: simplify the n=0 term to x.
+  have h_zero_term :
+      (t ^ 0 / (Nat.factorial 0 : ℂ)) • o.seq 0 = x := by
+    simp [o.seq_zero]
+  -- Step 3: rewrite the difference as the n≥1 tail tsum.
+  have h_diff :
+      o.expOrbit t - x
+        = ∑' n : ℕ,
+            (t ^ (n + 1) / (Nat.factorial (n + 1) : ℂ)) • o.seq (n + 1) := by
+    rw [h_split, h_zero_term]
+    abel
+  -- Step 4: term-wise norm computation (mirrors `norm_expOrbit_le`).
+  have h_norm_eq :
+      (fun n : ℕ =>
+          ‖(t ^ (n + 1) / (Nat.factorial (n + 1) : ℂ)) • o.seq (n + 1)‖)
+        = (fun n : ℕ =>
+            ‖o.seq (n + 1)‖ * ‖t‖ ^ (n + 1)
+              / (Nat.factorial (n + 1) : ℝ)) := by
+    funext n
+    rw [norm_smul, norm_div, norm_pow, RCLike.norm_natCast]
+    ring
+  -- Step 5: shifted-series summability of the term-norms.
+  have h_norm_summable_full :=
+    o.summable_at_smaller_radius (norm_nonneg t) ht.le
+  have h_norm_summable_shifted :
+      Summable (fun n : ℕ =>
+        ‖(t ^ (n + 1) / (Nat.factorial (n + 1) : ℂ)) • o.seq (n + 1)‖) := by
+    rw [h_norm_eq]
+    exact (summable_nat_add_iff 1).mpr h_norm_summable_full
+  -- Step 6: combine via `norm_tsum_le_tsum_norm`.
+  calc ‖o.expOrbit t - x‖
+      = ‖∑' n : ℕ,
+            (t ^ (n + 1) / (Nat.factorial (n + 1) : ℂ)) • o.seq (n + 1)‖ := by
+        rw [h_diff]
+    _ ≤ ∑' n : ℕ,
+            ‖(t ^ (n + 1) / (Nat.factorial (n + 1) : ℂ)) • o.seq (n + 1)‖ :=
+        norm_tsum_le_tsum_norm h_norm_summable_shifted
+    _ = ∑' n : ℕ,
+            ‖o.seq (n + 1)‖ * ‖t‖ ^ (n + 1)
+              / (Nat.factorial (n + 1) : ℝ) := by
+        rw [h_norm_eq]
+
+/-- **Step 2 prerequisite (factored): `‖expOrbit t - x‖` factors as
+    `‖t‖ ·`-tail.**
+
+    For an analytic orbit `o : AnalyticOrbit T x` and `t : ℂ` with
+    `‖t‖ < o.radius`,
+
+        ‖o.expOrbit t - x‖ ≤ ‖t‖ · ∑' n, ‖seq(n+1)‖ · ‖t‖^n / (n+1)!
+
+    Direct algebraic restatement of `norm_expOrbit_sub_seq_zero_le`
+    using `pow_succ` to factor `‖t‖^(n+1) = ‖t‖ · ‖t‖^n` term-wise
+    and `tsum_mul_left` to pull the constant `‖t‖` out of the tsum.
+
+    This factored form is the sharpest input to the continuity-at-0
+    proof: as `t → 0`, the prefactor `‖t‖ → 0` while the inner tsum
+    is uniformly bounded on any `‖t‖ ≤ r < o.radius` (term-wise
+    comparison with the n≥1 tail of `summable_at_smaller_radius`). -/
+lemma AnalyticOrbit.norm_expOrbit_sub_seq_zero_factor
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius) :
+    ‖o.expOrbit t - x‖
+        ≤ ‖t‖ *
+            ∑' n : ℕ,
+              ‖o.seq (n + 1)‖ * ‖t‖ ^ n
+                / (Nat.factorial (n + 1) : ℝ) := by
+  have h_bound := o.norm_expOrbit_sub_seq_zero_le t ht
+  have h_eq :
+      (fun n : ℕ =>
+          ‖o.seq (n + 1)‖ * ‖t‖ ^ (n + 1)
+            / (Nat.factorial (n + 1) : ℝ))
+        = (fun n : ℕ =>
+            ‖t‖ *
+              (‖o.seq (n + 1)‖ * ‖t‖ ^ n
+                / (Nat.factorial (n + 1) : ℝ))) := by
+    funext n
+    rw [pow_succ]
+    ring
+  rw [h_eq, tsum_mul_left] at h_bound
+  exact h_bound
+
+/-- **Step 2 (closure): `expOrbit` is continuous at `t = 0`.**
+
+    For an analytic orbit `o : AnalyticOrbit T x`, the `expOrbit`
+    map `t ↦ expOrbit o t` is continuous at `t = 0`, where it
+    evaluates to `x = o.seq 0`.
+
+    This is the Step-2 closure of the Nelson-axiom retirement plan.
+    Combined with the `expOrbit_zero` simp identity, it gives the
+    `Filter.Tendsto o.expOrbit (𝓝 0) (𝓝 x)` form needed for the
+    `C^∞`-curve argument later in step 2.
+
+    **Proof.** Squeeze theorem on the bound chain
+    `0 ≤ ‖expOrbit t - x‖ ≤ ‖t‖ · K(r)` (where `r := o.radius / 2`
+    and `K(r) := ∑' n, ‖seq(n+1)‖ · r^n / (n+1)!`):
+
+    * Lower bound `0` tends to `0` (constant).
+    * Upper bound `‖t‖ · K(r)` tends to `0 · K(r) = 0` as `t → 0`.
+    * Inner-tsum-at-‖t‖ ≤ inner-tsum-at-r by term-wise `pow_le_pow_left₀`
+      since `‖t‖ ≤ r` on the safe ball `Metric.ball 0 r`.
+    * `K(r)` is summable: factor `r^n = r^(n+1) / r` (via `pow_succ`)
+      and apply `summable_nat_add_iff 1` + `Summable.mul_left` on
+      `summable_at_smaller_radius` at radius `r < o.radius`. -/
+lemma AnalyticOrbit.continuousAt_expOrbit_zero
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    ContinuousAt o.expOrbit 0 := by
+  rw [ContinuousAt, o.expOrbit_zero, tendsto_iff_norm_sub_tendsto_zero]
+  -- Set up the safe radius r := o.radius / 2 and Lipschitz constant K.
+  set r : ℝ := o.radius / 2 with hr_def
+  have hr_pos : 0 < r := half_pos o.radius_pos
+  have hr_lt_radius : r < o.radius := half_lt_self o.radius_pos
+  have h_summable_at_r := o.summable_at_smaller_radius hr_pos.le hr_lt_radius.le
+  have h_shifted_at_r :
+      Summable (fun n : ℕ =>
+        ‖o.seq (n + 1)‖ * r ^ (n + 1) / (Nat.factorial (n + 1) : ℝ)) :=
+    (summable_nat_add_iff 1).mpr h_summable_at_r
+  have h_summable_K :
+      Summable (fun n : ℕ =>
+        ‖o.seq (n + 1)‖ * r ^ n / (Nat.factorial (n + 1) : ℝ)) := by
+    have h_eq :
+        (fun n : ℕ =>
+            ‖o.seq (n + 1)‖ * r ^ n / (Nat.factorial (n + 1) : ℝ))
+          = (fun n : ℕ =>
+              (1 / r) *
+                (‖o.seq (n + 1)‖ * r ^ (n + 1)
+                  / (Nat.factorial (n + 1) : ℝ))) := by
+      funext n
+      rw [pow_succ]
+      field_simp
+    rw [h_eq]
+    exact h_shifted_at_r.mul_left _
+  set K : ℝ :=
+    ∑' n : ℕ, ‖o.seq (n + 1)‖ * r ^ n / (Nat.factorial (n + 1) : ℝ) with hK_def
+  -- Apply the squeeze theorem.
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    (g := fun _ : ℂ => (0 : ℝ)) (h := fun t : ℂ => ‖t‖ * K)
+  · -- Lower bound tends to 0
+    exact tendsto_const_nhds
+  · -- Upper bound tends to 0
+    have h_norm : Filter.Tendsto (fun t : ℂ => ‖t‖) (nhds 0) (nhds 0) := by
+      simpa using continuous_norm.tendsto (0 : ℂ)
+    simpa using h_norm.mul_const K
+  · -- Eventually 0 ≤ ‖expOrbit t - x‖
+    exact Filter.Eventually.of_forall (fun _ => norm_nonneg _)
+  · -- Eventually ‖expOrbit t - x‖ ≤ ‖t‖ * K
+    refine Filter.eventually_of_mem (Metric.ball_mem_nhds 0 hr_pos) (fun t ht => ?_)
+    rw [Metric.mem_ball, dist_zero_right] at ht
+    have h_t_le_r : ‖t‖ ≤ r := ht.le
+    have h_t_lt_radius : ‖t‖ < o.radius := lt_trans ht hr_lt_radius
+    have h_factor_bound := o.norm_expOrbit_sub_seq_zero_factor t h_t_lt_radius
+    -- Inner tsum at ‖t‖ ≤ K (= inner tsum at r) by term-wise comparison.
+    have h_inner_summable :
+        Summable (fun n : ℕ =>
+          ‖o.seq (n + 1)‖ * ‖t‖ ^ n / (Nat.factorial (n + 1) : ℝ)) := by
+      apply Summable.of_nonneg_of_le _ _ h_summable_K
+      · intro n; positivity
+      · intro n
+        have h_pow_le : ‖t‖ ^ n ≤ r ^ n :=
+          pow_le_pow_left₀ (norm_nonneg _) h_t_le_r n
+        have h_seq_norm : 0 ≤ ‖o.seq (n + 1)‖ := norm_nonneg _
+        have h_fact_pos : 0 < (Nat.factorial (n + 1) : ℝ) := by
+          exact_mod_cast Nat.factorial_pos (n + 1)
+        apply div_le_div_of_nonneg_right _ h_fact_pos.le
+        exact mul_le_mul_of_nonneg_left h_pow_le h_seq_norm
+    have h_inner_le_K :
+        ∑' n : ℕ, ‖o.seq (n + 1)‖ * ‖t‖ ^ n / (Nat.factorial (n + 1) : ℝ) ≤ K := by
+      apply Summable.tsum_le_tsum _ h_inner_summable h_summable_K
+      intro n
+      have h_pow_le : ‖t‖ ^ n ≤ r ^ n :=
+        pow_le_pow_left₀ (norm_nonneg _) h_t_le_r n
+      have h_fact_pos : 0 < (Nat.factorial (n + 1) : ℝ) := by
+        exact_mod_cast Nat.factorial_pos (n + 1)
+      apply div_le_div_of_nonneg_right _ h_fact_pos.le
+      exact mul_le_mul_of_nonneg_left h_pow_le (norm_nonneg _)
+    exact le_trans h_factor_bound
+      (mul_le_mul_of_nonneg_left h_inner_le_K (norm_nonneg _))
+
 end UnboundedOperator
 
 end PhysProof
