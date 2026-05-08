@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-07T21:29:51.702577",
+  "generated": "2026-05-07T21:39:18.033899",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14956,6 +14956,21 @@
         "Nat.pos_of_ne_zero",
         "n \u2260 0 \u2192 0 < n"
       ]
+    },
+    {
+      "description": "**Reusing iter-4 + iter-8 results.** The `(a.add b).seq n =",
+      "session": 430,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`show ...` for guiding `rfl`-equal subtype work.** When the goal",
+      "session": 430,
+      "heading": "What worked",
+      "sorry_refs": [
+        "show ...",
+        "rfl"
+      ]
     }
   ],
   "successful_strategies": [
@@ -21213,7 +21228,7 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2102,
+    "journal_insights": 2104,
     "successful_attempts": 292,
     "failed_attempts": 15,
     "activity_events": 10,
