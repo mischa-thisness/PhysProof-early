@@ -507,6 +507,52 @@ lemma AnalyticOrbit.summable_complex_smul
   rw [h_norm_eq]
   exact o.summable_at_smaller_radius (norm_nonneg _) ht.le
 
+/-- **Step 2 of the Nelson-axiom retirement (partial): the candidate
+    `e^{itT} x` evolution as a tsum.**
+
+    The orbit-evolution map `expOrbit o t : H` is defined as
+    `∑' n : ℕ, (tⁿ / n!) • o.seq n` — the formal Taylor series for
+    `e^{itT} x` (with the `i` absorbed into `t : ℂ`). Outside the
+    radius of convergence, Mathlib's tsum convention returns 0; inside
+    `‖t‖ < o.radius`, the tsum returns the legitimate analytic-vector
+    evolution by `summable_complex_smul`.
+
+    This is the carrier definition for step 2 of the Nelson retirement
+    plan; subsequent iterations prove differentiability of `t ↦ expOrbit
+    o t` and identify its derivative as `i • T (expOrbit o t)`. -/
+noncomputable def AnalyticOrbit.expOrbit
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : ℂ) : H :=
+  ∑' n : ℕ, (t ^ n / (Nat.factorial n : ℂ)) • o.seq n
+
+/-- **Inside the radius of convergence, `expOrbit` is the limit of partial
+    sums.**
+
+    `HasSum`-form of `summable_complex_smul`: the partial-sum series
+    converges to `expOrbit o t` for every `t : ℂ` with
+    `‖t‖ < o.radius`. -/
+lemma AnalyticOrbit.hasSum_expOrbit
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius) :
+    HasSum (fun n : ℕ => (t ^ n / (Nat.factorial n : ℂ)) • o.seq n)
+           (o.expOrbit t) :=
+  (o.summable_complex_smul t ht).hasSum
+
+/-- **`expOrbit` at `t = 0` is the orbit head.**
+
+    The Taylor series at `t = 0` collapses to its `n = 0` term:
+    `0^0 / 0! · seq 0 = 1 · seq 0 = seq 0 = x`. All higher-index
+    terms vanish because `0^(n+1) = 0`. -/
+@[simp] lemma AnalyticOrbit.expOrbit_zero
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    o.expOrbit 0 = x := by
+  unfold AnalyticOrbit.expOrbit
+  -- Show the tsum reduces to the n = 0 term, which is o.seq 0 = x.
+  rw [tsum_eq_single 0]
+  · simp [o.seq_zero]
+  · intro n hn
+    have h_n_pos : 0 < n := Nat.pos_of_ne_zero hn
+    rw [zero_pow h_n_pos.ne', zero_div, zero_smul]
+
 end UnboundedOperator
 
 end PhysProof
