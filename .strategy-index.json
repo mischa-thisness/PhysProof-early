@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-08T09:43:10.705348",
+  "generated": "2026-05-08T09:57:11.559435",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -15056,6 +15056,20 @@
         "exists_between",
         "\u2016t\u2080\u2016 < o.radius"
       ]
+    },
+    {
+      "description": "**Calc-chain over `field_simp; ring`**: When the goal is an",
+      "session": 435,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "field_simp; ring"
+      ]
+    },
+    {
+      "description": "**Stand-alone summability lemma before structure construction**:",
+      "session": 435,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -17261,6 +17275,11 @@
       "type": "strategy",
       "context": "AnalyticOrbit.continuousOn_expOrbit_ball",
       "description": "s435 iter-1: extend continuity to open ball Metric.ball 0 o.radius via continuousAt_expOrbit pointwise. Quick corollary."
+    },
+    {
+      "type": "strategy",
+      "context": "session_435",
+      "description": "session 435: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -21313,10 +21332,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2115,
+    "journal_insights": 2117,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 10,
+    "activity_events": 11,
     "effectiveness_scored": 269
   },
   "by_module": {
