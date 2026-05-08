@@ -979,6 +979,82 @@ lemma AnalyticOrbit.continuousAt_expOrbit
       _ = r := by ring
   exact h_continuousOn.continuousAt h_ball_mem
 
+/-- **Step 2 prerequisite (second-order remainder): bound on the n≥2 tail.**
+
+    For an analytic orbit `o : AnalyticOrbit T x` and `t : ℂ` with
+    `‖t‖ < o.radius`,
+
+        ‖o.expOrbit t - x - t • o.seq 1‖
+            ≤ ∑' n, ‖seq(n+2)‖ · ‖t‖^(n+2) / (n+2)!.
+
+    The right-hand side is the n≥2 tail of the absolute series. By
+    peeling off both the n=0 (= x) and n=1 (= t • seq 1) terms via
+    `Summable.sum_add_tsum_nat_add` with `k = 2`, the difference
+    reduces to the n≥2 tsum; `norm_tsum_le_tsum_norm` (using shifted
+    summability via `summable_nat_add_iff 2`) closes the bound.
+
+    Direct setup for `HasDerivAt o.expOrbit (o.seq 1) 0`: each term
+    in the n≥2 bound has factor `‖t‖^(n+2)`, so the bound is
+    `O(‖t‖^2)`, hence `o(‖t‖)` as `t → 0`, witnessing the derivative
+    at zero. -/
+lemma AnalyticOrbit.norm_expOrbit_sub_first_two_le
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius) :
+    ‖o.expOrbit t - x - t • o.seq 1‖
+        ≤ ∑' n : ℕ,
+            ‖o.seq (n + 2)‖ * ‖t‖ ^ (n + 2)
+              / (Nat.factorial (n + 2) : ℝ) := by
+  have h_summable := o.summable_complex_smul t ht
+  -- Step 1: split o.expOrbit t = (sum over 0,1) + n≥2 tail
+  have h_split :
+      o.expOrbit t
+        = (∑ i ∈ Finset.range 2, (t ^ i / (Nat.factorial i : ℂ)) • o.seq i) +
+          ∑' n : ℕ, (t ^ (n + 2) / (Nat.factorial (n + 2) : ℂ)) • o.seq (n + 2) := by
+    unfold AnalyticOrbit.expOrbit
+    exact (h_summable.sum_add_tsum_nat_add 2).symm
+  -- Step 2: the first two terms sum to x + t • seq 1
+  have h_two_sum :
+      (∑ i ∈ Finset.range 2, (t ^ i / (Nat.factorial i : ℂ)) • o.seq i)
+        = x + t • o.seq 1 := by
+    rw [show (2 : ℕ) = 1 + 1 from rfl, Finset.sum_range_succ, Finset.sum_range_one]
+    simp [o.seq_zero]
+  -- Step 3: rewrite the difference as the n≥2 tail tsum
+  have h_diff :
+      o.expOrbit t - x - t • o.seq 1
+        = ∑' n : ℕ, (t ^ (n + 2) / (Nat.factorial (n + 2) : ℂ)) • o.seq (n + 2) := by
+    rw [h_split, h_two_sum]
+    abel
+  -- Step 4: term-wise norm computation
+  have h_norm_eq :
+      (fun n : ℕ =>
+          ‖(t ^ (n + 2) / (Nat.factorial (n + 2) : ℂ)) • o.seq (n + 2)‖)
+        = (fun n : ℕ =>
+            ‖o.seq (n + 2)‖ * ‖t‖ ^ (n + 2)
+              / (Nat.factorial (n + 2) : ℝ)) := by
+    funext n
+    rw [norm_smul, norm_div, norm_pow, RCLike.norm_natCast]
+    ring
+  -- Step 5: shifted-by-2 summability of the term-norms
+  have h_norm_summable_full :=
+    o.summable_at_smaller_radius (norm_nonneg t) ht.le
+  have h_norm_summable_shifted_2 :
+      Summable (fun n : ℕ =>
+        ‖(t ^ (n + 2) / (Nat.factorial (n + 2) : ℂ)) • o.seq (n + 2)‖) := by
+    rw [h_norm_eq]
+    exact (summable_nat_add_iff 2).mpr h_norm_summable_full
+  -- Step 6: combine via norm_tsum_le_tsum_norm
+  calc ‖o.expOrbit t - x - t • o.seq 1‖
+      = ‖∑' n : ℕ,
+            (t ^ (n + 2) / (Nat.factorial (n + 2) : ℂ)) • o.seq (n + 2)‖ := by
+        rw [h_diff]
+    _ ≤ ∑' n : ℕ,
+            ‖(t ^ (n + 2) / (Nat.factorial (n + 2) : ℂ)) • o.seq (n + 2)‖ :=
+        norm_tsum_le_tsum_norm h_norm_summable_shifted_2
+    _ = ∑' n : ℕ,
+            ‖o.seq (n + 2)‖ * ‖t‖ ^ (n + 2)
+              / (Nat.factorial (n + 2) : ℝ) := by
+        rw [h_norm_eq]
+
 end UnboundedOperator
 
 end PhysProof
