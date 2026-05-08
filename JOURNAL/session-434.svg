@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg434" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1d"/>
+      <stop offset="0.5" stop-color="#101830"/>
+      <stop offset="1" stop-color="#1a142e"/>
+    </linearGradient>
+    <radialGradient id="originGlow434" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7df5b8"/>
+      <stop offset="1" stop-color="#36a26e"/>
+    </radialGradient>
+    <linearGradient id="seqGrad434" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5b4fc"/>
+      <stop offset="1" stop-color="#5a6c92"/>
+    </linearGradient>
+    <filter id="curveGlow434" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg434)"/>
+
+  <!-- TITLE -->
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="13" letter-spacing="0.5">
+    Step 2 · Nelson retirement plan · continuity + first derivative at 0
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    session 434 · the analytic-vector Taylor series gains a tangent at t=0 of slope T(x)
+  </text>
+
+  <!-- LEFT: Orbit ladder (T-iterates) -->
+  <g transform="translate(50, 70)">
+    <text x="80" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">
+      analytic orbit
+    </text>
+
+    <!-- seq 0 = x (origin glow) -->
+    <circle cx="80" cy="42" r="9" fill="url(#originGlow434)"/>
+    <text x="100" y="46" fill="#cfd5e8" font-size="10" font-family="monospace">seq 0 = x</text>
+
+    <!-- T arrow down -->
+    <path d="M 80 52 L 80 72" stroke="#a5b4fc" stroke-width="1.4" fill="none"/>
+    <polygon points="80,77 75,69 85,69" fill="#a5b4fc"/>
+    <text x="64" y="67" text-anchor="end" fill="#a5b4fc" font-size="9" font-style="italic">T</text>
+
+    <!-- seq 1 = T x -->
+    <circle cx="80" cy="86" r="7" fill="url(#seqGrad434)"/>
+    <text x="100" y="90" fill="#cfd5e8" font-size="10" font-family="monospace">seq 1 = T(x)</text>
+
+    <!-- T arrow down -->
+    <path d="M 80 94 L 80 113" stroke="#a5b4fc" stroke-width="1.4" fill="none"/>
+    <polygon points="80,118 75,110 85,110" fill="#a5b4fc"/>
+    <text x="64" y="108" text-anchor="end" fill="#a5b4fc" font-size="9" font-style="italic">T</text>
+
+    <!-- seq 2 -->
+    <circle cx="80" cy="126" r="6" fill="url(#seqGrad434)" opacity="0.85"/>
+    <text x="100" y="130" fill="#cfd5e8" font-size="10" font-family="monospace">seq 2</text>
+
+    <!-- T arrow -->
+    <path d="M 80 132 L 80 148" stroke="#a5b4fc" stroke-width="1.2" fill="none" opacity="0.7"/>
+    <polygon points="80,153 76,147 84,147" fill="#a5b4fc" opacity="0.7"/>
+
+    <!-- ⋮ -->
+    <text x="80" y="168" text-anchor="middle" fill="#9fa9c5" font-size="14">⋮</text>
+
+    <!-- summability annotation -->
+    <rect x="0" y="180" width="160" height="36" fill="rgba(165,180,252,0.05)" stroke="#5a6c92" stroke-width="0.5" rx="3"/>
+    <text x="80" y="195" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">
+      ∑ ‖seq n‖·rⁿ/n! &lt; ∞
+    </text>
+    <text x="80" y="208" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">
+      for any r &lt; o.radius
+    </text>
+  </g>
+
+  <!-- MIDDLE: The curve + tangent at 0 -->
+  <g transform="translate(260, 70)">
+    <text x="180" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">
+      expOrbit(t) = ∑ (tⁿ/n!) · seq n
+    </text>
+
+    <!-- mini-axis frame -->
+    <g transform="translate(20, 30)">
+      <line x1="0" y1="120" x2="340" y2="120" stroke="#5a6c92" stroke-width="0.6"/>
+      <line x1="170" y1="20" x2="170" y2="140" stroke="#5a6c92" stroke-width="0.6"/>
+      <text x="345" y="124" fill="#9fa9c5" font-size="9">t (ℂ)</text>
+      <text x="163" y="18" fill="#9fa9c5" font-size="9" text-anchor="end">H</text>
+
+      <!-- t = 0 marker -->
+      <text x="174" y="135" fill="#9fa9c5" font-size="8">0</text>
+
+      <!-- the expOrbit curve -->
+      <path d="M 30 105 C 90 100 140 90 170 70 C 200 50 260 28 320 15"
+            stroke="#7df5b8" stroke-width="1.8" fill="none"
+            filter="url(#curveGlow434)"/>
+
+      <!-- t=0 point at x -->
+      <circle cx="170" cy="70" r="4.5" fill="#7df5b8"/>
+      <text x="158" y="60" fill="#cfd5e8" font-size="10" text-anchor="end">x</text>
+
+      <!-- the tangent line at 0 with slope T(x) -->
+      <line x1="105" y1="93" x2="235" y2="47"
+            stroke="#fbbf77" stroke-width="1.4" stroke-dasharray="4 2.5"/>
+      <text x="245" y="46" fill="#fbbf77" font-size="9">d/dt |₀ = T(x)</text>
+
+      <!-- continuity bracket: ‖t‖ small ⇒ stays near x -->
+      <line x1="158" y1="70" x2="158" y2="78" stroke="#a5b4fc" stroke-width="0.7"/>
+      <line x1="182" y1="70" x2="182" y2="78" stroke="#a5b4fc" stroke-width="0.7"/>
+      <text x="170" y="92" text-anchor="middle" fill="#a5b4fc" font-size="8" font-style="italic">‖t‖ → 0 ⇒ expOrbit(t) → x</text>
+    </g>
+  </g>
+
+  <!-- RIGHT: Lemma chain (4 iters) -->
+  <g transform="translate(630, 70)">
+    <text x="120" y="14" text-anchor="middle" fill="#cfd5e8" font-size="11" letter-spacing="0.4">
+      4 iterations · 7 lemmas
+    </text>
+
+    <rect x="0" y="26" width="240" height="32" fill="rgba(165,180,252,0.06)" stroke="#a5b4fc" stroke-width="0.6" rx="3"/>
+    <text x="6" y="40" fill="#cfd5e8" font-size="9" font-family="monospace">norm_expOrbit_sub_seq_zero_le</text>
+    <text x="6" y="52" fill="#a5b4fc" font-size="8" font-style="italic">iter-1 · n≥1 tail bound</text>
+
+    <rect x="0" y="62" width="240" height="32" fill="rgba(165,180,252,0.06)" stroke="#a5b4fc" stroke-width="0.6" rx="3"/>
+    <text x="6" y="76" fill="#cfd5e8" font-size="9" font-family="monospace">continuousAt_expOrbit_zero</text>
+    <text x="6" y="88" fill="#a5b4fc" font-size="8" font-style="italic">iter-1 · squeeze ⇒ ContinuousAt 0</text>
+
+    <rect x="0" y="98" width="240" height="32" fill="rgba(165,180,252,0.06)" stroke="#a5b4fc" stroke-width="0.6" rx="3"/>
+    <text x="6" y="112" fill="#cfd5e8" font-size="9" font-family="monospace">continuousOn_expOrbit_closedBall</text>
+    <text x="6" y="124" fill="#a5b4fc" font-size="8" font-style="italic">iter-2 · M-test ⇒ ContinuousOn</text>
+
+    <rect x="0" y="134" width="240" height="32" fill="rgba(125,245,184,0.08)" stroke="#7df5b8" stroke-width="0.7" rx="3"/>
+    <text x="6" y="148" fill="#cfd5e8" font-size="9" font-family="monospace">hasDerivAt_expOrbit_zero</text>
+    <text x="6" y="160" fill="#7df5b8" font-size="8" font-style="italic">iter-4 · little-o ⇒ HasDerivAt 0</text>
+
+    <text x="120" y="186" text-anchor="middle" fill="#fbbf77" font-size="9" font-style="italic">
+      derivative at 0 = T(x) = seq 1
+    </text>
+  </g>
+
+  <!-- FOOTER -->
+  <text x="450" y="252" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    Taylor → tangent · the analytic-vector orbit becomes a C¹ curve through x
+  </text>
+  <text x="20"  y="288" fill="#5a6c92" font-size="9">PhysProof · session 434 · LAND iter · charter Layer 1 (unbounded spectral)</text>
+  <text x="880" y="288" text-anchor="end" fill="#5a6c92" font-size="9">Nelson step 2 ◐ → ◕  ·  +495 LOC · 0 axioms · 0 sorrys</text>
+</svg>
