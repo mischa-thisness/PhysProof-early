@@ -213,28 +213,33 @@ axiom nelson_analytic_vector_ess_self_adjoint_axiom
     (hdense : HasDenseAnalyticVectors T) :
     T.IsEssSelfAdjoint
 
+/-- **The canonical zero orbit.**
+
+    The constant-zero orbit (`seq n = 0` for every `n`): starts at `0`,
+    every iterate is in `T.domain` (zero is in any submodule), the orbit
+    map is closed under `T` (linearity sends `0` to `0`), and the formal
+    power series is identically zero, hence summable at any positive
+    radius. The `radius` field is set to `1` (any positive value works).
+
+    Exposing this as a `def` (rather than only inside an existential)
+    lets downstream lemmas — specifically `expOrbit_zero_orbit` below —
+    talk about the canonical zero-orbit's curve evaluation directly. -/
+def AnalyticOrbit.zero (T : UnboundedOperator H) : AnalyticOrbit T (0 : H) where
+  seq _ := (0 : H)
+  seq_zero := rfl
+  seq_in_domain _ := Submodule.zero_mem _
+  seq_step _ := T.toFun.map_zero
+  radius := 1
+  radius_pos := one_pos
+  series_summable := by simp
+
 /-- **Sanity check: the zero vector is always analytic.**
 
-    The constant-zero orbit (`seq n = 0` for every `n`) starts at `0`,
-    every iterate is in `T.domain` (zero is in any submodule), the orbit
-    map is closed under `T` (linearity gives `T 0 = 0`), and the formal
-    power series is identically zero, hence summable at any positive
-    radius. -/
+    Direct corollary of `AnalyticOrbit.zero` — the canonical zero
+    orbit witnesses the predicate. -/
 lemma zero_isAnalyticVector (T : UnboundedOperator H) :
-    AnalyticVector T (0 : H) := by
-  refine ⟨{
-    seq := fun _ => (0 : H)
-    seq_zero := rfl
-    seq_in_domain := fun _ => Submodule.zero_mem _
-    seq_step := fun n => ?_
-    radius := 1
-    radius_pos := one_pos
-    series_summable := ?_
-  }⟩
-  · -- T.toFun ⟨0, zero_mem⟩ = 0 via linearity of toFun
-    exact T.toFun.map_zero
-  · -- ∑ ‖0‖ * 1^n / n! = ∑ 0, summable
-    simp
+    AnalyticVector T (0 : H) :=
+  ⟨AnalyticOrbit.zero T⟩
 
 /-- **Sanity check: the analytic vector set contains zero.**
 
@@ -669,6 +674,18 @@ lemma AnalyticOrbit.norm_expOrbit_le
         norm_tsum_le_tsum_norm h_summable_norm
     _ = ∑' n : ℕ, ‖o.seq n‖ * ‖t‖ ^ n / (Nat.factorial n : ℝ) := by
         rw [h_norm_eq]
+
+/-- **`expOrbit` of the canonical zero orbit is identically zero.**
+
+    The zero orbit's `seq n = 0` for every `n`, so each term of the
+    Taylor series is `(t^n / n!) • 0 = 0`. Summing zeros gives zero.
+    Direct via `simp` after unfolding `expOrbit` and `AnalyticOrbit.zero.seq`. -/
+@[simp] lemma AnalyticOrbit.expOrbit_zero_orbit
+    (T : UnboundedOperator H) (t : ℂ) :
+    (AnalyticOrbit.zero T).expOrbit t = (0 : H) := by
+  unfold AnalyticOrbit.expOrbit
+  show (∑' _n : ℕ, (t ^ _n / (Nat.factorial _n : ℂ)) • (0 : H)) = 0
+  simp
 
 end UnboundedOperator
 
