@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-07T14:57:30.679282",
+  "generated": "2026-05-07T20:12:42.548493",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14784,6 +14784,24 @@
       "session": 401,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**Reading the diff between literal claims and live source-of-truth",
+      "session": 422,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The supersession-with-rationale pattern at DIRECTIVES.md:80**",
+      "session": 422,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The proposal queue's level-2 mechanism** for the meta-review.py",
+      "session": 422,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -16959,6 +16977,21 @@
       "type": "strategy",
       "context": "session_422",
       "description": "session 422: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_422",
+      "description": "session 422: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "housekeeping",
+      "description": "session 422 HOUSEKEEPING: 0 attackable sorrys / 3 permanent admissions (preserve) \u2014 addressing 1 numeric drift in CLAUDE.md (L4 axioms 67\u219268) plus directive-drift audit cleanup"
+    },
+    {
+      "type": "discovery",
+      "context": "doc-freshness",
+      "description": "fixed 4 numeric drifts: CLAUDE.md L4 67\u219268, axioms 121\u2192122, nodes 222\u2192239, trust-avg 2.03\u21921.86; README.md two 121\u2192122 instances + trust-avg 1.89\u21921.86. Freshness checker only flagged the L4 (regex tolerance gap on '\u224855 files' and 'avg trust level' phrasing)"
     }
   ],
   "effectiveness": [
@@ -21011,10 +21044,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2078,
+    "journal_insights": 2081,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 4,
+    "activity_events": 7,
     "effectiveness_scored": 269
   },
   "by_module": {
