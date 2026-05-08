@@ -58,6 +58,7 @@ import PhysProof.Analysis.UnboundedOperator.Adjoint
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Analysis.Normed.Group.FunctionSeries
+import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
@@ -1054,6 +1055,128 @@ lemma AnalyticOrbit.norm_expOrbit_sub_first_two_le
             ‖o.seq (n + 2)‖ * ‖t‖ ^ (n + 2)
               / (Nat.factorial (n + 2) : ℝ) := by
         rw [h_norm_eq]
+
+/-- **Step 2 (first-derivative at zero): `HasDerivAt o.expOrbit (o.seq 1) 0`.**
+
+    The orbit-evolution has derivative `o.seq 1` at `t = 0`. Note that
+    `o.seq 1 = T (o.seq 0) = T x` by `o.seq_step 0`, so this is the
+    expected derivative formula `(d/dt) e^{tT} x |_{t=0} = T x`.
+
+    **Proof.** Use `hasDerivAt_iff_isLittleO`: it suffices to show
+    `(fun y => o.expOrbit y - x - y • o.seq 1) =o[𝓝 0] (fun y => y)`.
+    From `norm_expOrbit_sub_first_two_le`, the numerator is bounded
+    by an `O(‖y‖²)` series; factoring `‖y‖²` out via `tsum_mul_left`
+    and term-wise comparison with the inner-tsum at `r := o.radius/2`
+    gives `‖f(y)‖ ≤ ‖y‖² · K` for `‖y‖ ≤ r`. The Lipschitz bound
+    `‖y‖² · K ≤ ε · ‖y‖` holds whenever `‖y‖ ≤ ε / (K + 1)`.
+    Squeeze on the intersection-ball of radius `min r (ε/(K+1))`. -/
+lemma AnalyticOrbit.hasDerivAt_expOrbit_zero
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    HasDerivAt o.expOrbit (o.seq 1) 0 := by
+  rw [hasDerivAt_iff_isLittleO]
+  simp only [sub_zero, o.expOrbit_zero]
+  -- Goal: (fun y => o.expOrbit y - x - y • o.seq 1) =o[𝓝 0] (fun y => y)
+  rw [Asymptotics.isLittleO_iff]
+  intro ε hε
+  -- Set up safe radius r and Lipschitz-on-r constant K.
+  set r : ℝ := o.radius / 2 with hr_def
+  have hr_pos : 0 < r := half_pos o.radius_pos
+  have hr_lt_radius : r < o.radius := half_lt_self o.radius_pos
+  have h_K_summable :
+      Summable (fun n : ℕ =>
+        ‖o.seq (n + 2)‖ * r ^ n / (Nat.factorial (n + 2) : ℝ)) := by
+    have h_at_r := o.summable_at_smaller_radius hr_pos.le hr_lt_radius.le
+    have h_shift_2 :
+        Summable (fun n : ℕ =>
+          ‖o.seq (n + 2)‖ * r ^ (n + 2) / (Nat.factorial (n + 2) : ℝ)) :=
+      (summable_nat_add_iff 2).mpr h_at_r
+    have h_eq :
+        (fun n : ℕ =>
+            ‖o.seq (n + 2)‖ * r ^ n / (Nat.factorial (n + 2) : ℝ))
+          = (fun n : ℕ =>
+              (1 / r ^ 2) *
+                (‖o.seq (n + 2)‖ * r ^ (n + 2)
+                  / (Nat.factorial (n + 2) : ℝ))) := by
+      funext n
+      rw [show r ^ (n + 2) = r ^ 2 * r ^ n from by ring]
+      field_simp
+    rw [h_eq]
+    exact h_shift_2.mul_left _
+  set K : ℝ :=
+    ∑' n : ℕ, ‖o.seq (n + 2)‖ * r ^ n / (Nat.factorial (n + 2) : ℝ) with hK_def
+  have hK_nonneg : 0 ≤ K :=
+    tsum_nonneg (fun n => by positivity)
+  have hK_plus_1_pos : 0 < K + 1 := by linarith
+  -- Eventually ‖f y‖ ≤ ε * ‖y‖ on the safe ball.
+  refine Filter.eventually_of_mem
+    (Metric.ball_mem_nhds 0 (lt_min hr_pos (div_pos hε hK_plus_1_pos)))
+    (fun y hy => ?_)
+  rw [Metric.mem_ball, dist_zero_right] at hy
+  have h_y_lt_r : ‖y‖ < r := lt_of_lt_of_le hy (min_le_left _ _)
+  have h_y_le_r : ‖y‖ ≤ r := h_y_lt_r.le
+  have h_y_lt_radius : ‖y‖ < o.radius := lt_trans h_y_lt_r hr_lt_radius
+  have h_y_lt_eps_div : ‖y‖ < ε / (K + 1) :=
+    lt_of_lt_of_le hy (min_le_right _ _)
+  -- n≥2 tail bound from earlier lemma.
+  have h_bound := o.norm_expOrbit_sub_first_two_le y h_y_lt_radius
+  -- Inner-tsum at ‖y‖ ≤ K (term-wise comparison since ‖y‖ ≤ r).
+  have h_inner_summable_at_y :
+      Summable (fun n : ℕ =>
+        ‖o.seq (n + 2)‖ * ‖y‖ ^ n / (Nat.factorial (n + 2) : ℝ)) := by
+    apply Summable.of_nonneg_of_le _ _ h_K_summable
+    · intro n; positivity
+    · intro n
+      have h_pow_le : ‖y‖ ^ n ≤ r ^ n :=
+        pow_le_pow_left₀ (norm_nonneg _) h_y_le_r n
+      have h_fact_pos : 0 < (Nat.factorial (n + 2) : ℝ) := by
+        exact_mod_cast Nat.factorial_pos (n + 2)
+      apply div_le_div_of_nonneg_right _ h_fact_pos.le
+      apply mul_le_mul_of_nonneg_left h_pow_le (norm_nonneg _)
+  have h_inner_le_K :
+      ∑' n : ℕ, ‖o.seq (n + 2)‖ * ‖y‖ ^ n / (Nat.factorial (n + 2) : ℝ)
+        ≤ K := by
+    apply Summable.tsum_le_tsum _ h_inner_summable_at_y h_K_summable
+    intro n
+    have h_pow_le : ‖y‖ ^ n ≤ r ^ n :=
+      pow_le_pow_left₀ (norm_nonneg _) h_y_le_r n
+    have h_fact_pos : 0 < (Nat.factorial (n + 2) : ℝ) := by
+      exact_mod_cast Nat.factorial_pos (n + 2)
+    apply div_le_div_of_nonneg_right _ h_fact_pos.le
+    apply mul_le_mul_of_nonneg_left h_pow_le (norm_nonneg _)
+  -- Factor ‖y‖² out: tsum at ‖y‖ in (n+2) powers = ‖y‖² · tsum at ‖y‖ in n powers.
+  have h_factor :
+      ∑' n : ℕ,
+          ‖o.seq (n + 2)‖ * ‖y‖ ^ (n + 2) / (Nat.factorial (n + 2) : ℝ)
+        = ‖y‖ ^ 2 *
+            ∑' n : ℕ,
+              ‖o.seq (n + 2)‖ * ‖y‖ ^ n / (Nat.factorial (n + 2) : ℝ) := by
+    rw [← tsum_mul_left]
+    apply tsum_congr
+    intro n
+    rw [show ‖y‖ ^ (n + 2) = ‖y‖ ^ 2 * ‖y‖ ^ n from by ring]
+    ring
+  -- Combined upper bound: ‖f y‖ ≤ ‖y‖² · K.
+  have h_norm_le_y2K :
+      ‖o.expOrbit y - x - y • o.seq 1‖ ≤ ‖y‖ ^ 2 * K := by
+    apply le_trans h_bound
+    rw [h_factor]
+    apply mul_le_mul_of_nonneg_left h_inner_le_K (sq_nonneg _)
+  -- And ‖y‖² · K ≤ ε · ‖y‖.
+  have h_y_K1 : ‖y‖ * (K + 1) ≤ ε := by
+    have h_step :=
+      mul_lt_mul_of_pos_right h_y_lt_eps_div hK_plus_1_pos
+    rw [div_mul_cancel₀ _ hK_plus_1_pos.ne'] at h_step
+    exact h_step.le
+  have h_y2K_le : ‖y‖ ^ 2 * K ≤ ε * ‖y‖ := by
+    have h_norm_nn : 0 ≤ ‖y‖ := norm_nonneg _
+    calc ‖y‖ ^ 2 * K
+        ≤ ‖y‖ ^ 2 * (K + 1) := by
+          apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
+          linarith
+      _ = ‖y‖ * (‖y‖ * (K + 1)) := by ring
+      _ ≤ ‖y‖ * ε := mul_le_mul_of_nonneg_left h_y_K1 h_norm_nn
+      _ = ε * ‖y‖ := mul_comm _ _
+  exact le_trans h_norm_le_y2K h_y2K_le
 
 end UnboundedOperator
 
