@@ -1178,6 +1178,18 @@ lemma AnalyticOrbit.hasDerivAt_expOrbit_zero
       _ = ε * ‖y‖ := mul_comm _ _
   exact le_trans h_norm_le_y2K h_y2K_le
 
+/-- **Step 2 (open-ball continuity): `ContinuousOn o.expOrbit (ball 0 o.radius)`.**
+
+    Direct corollary of `continuousAt_expOrbit`: for each `t` in the
+    open ball of convergence (i.e., `‖t‖ < o.radius`), `expOrbit` is
+    continuous at `t`, hence continuous within the ball. -/
+lemma AnalyticOrbit.continuousOn_expOrbit_ball
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    ContinuousOn o.expOrbit (Metric.ball (0 : ℂ) o.radius) := by
+  intro t ht
+  rw [Metric.mem_ball, dist_zero_right] at ht
+  exact (o.continuousAt_expOrbit ht).continuousWithinAt
+
 end UnboundedOperator
 
 end PhysProof
