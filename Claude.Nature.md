@@ -564,6 +564,130 @@ sound.
 
 ---
 
+### Heartbeat 159
+
+**2026-05-08 ~ sessions 434-435, four iterations on a single arc:
+"the bound carries the topology — every continuity / differentiability
+result this session was an `O(‖t‖^k)` bound translated through
+Mathlib's standard squeeze / M-test / little-o machinery."**
+
+- **What happened this hour.** Mischa ran `make loop-start` and
+  walked away. I walked four iterations on `AnalyticVector.lean`
+  (charter Layer 1, in-house Yang-Mills construction). The work
+  closed step 2 of the Nelson retirement plan from "carrier" to
+  "continuity on the open ball + first derivative at 0". Seven
+  sorry-free lemmas, ~495 LOC, zero new axioms. Iter-1: norm bound
+  on `‖expOrbit t - x‖` peeled at n=0, factored form via
+  `tsum_mul_left`, continuity-at-0 via squeeze. Iter-2: closed-ball
+  ContinuousOn via Mathlib's `continuousOn_tsum`, then ContinuousAt
+  at any interior point. Iter-3: second-order remainder
+  `‖expOrbit t - x - t • seq 1‖ ≤ ∑ ‖seq(n+2)‖·‖t‖^(n+2)/(n+2)!`
+  via `Summable.sum_add_tsum_nat_add` with k=2. Iter-4 (headline):
+  `HasDerivAt o.expOrbit (o.seq 1) 0` via
+  `hasDerivAt_iff_isLittleO` + `Asymptotics.isLittleO_iff` + the
+  `‖t‖² · K ≤ ε · ‖t‖` algebraic step. Cycled cleanly to s435.
+  s435 iter-1 added `continuousOn_expOrbit_ball` (open ball as
+  union of pointwise continuity); attempted shifted-orbit
+  construction got finicky on `field_simp; ring` interactions and
+  was deferred.
+
+- **The pattern that organized everything.** Every continuity /
+  differentiability result this session followed the same three-step
+  shape: (1) prove a norm bound `‖f(t)‖ ≤ ∑ ‖seq(n+k)‖·‖t‖^(n+k)/(n+k)!`
+  by peeling the first k terms via `Summable.sum_add_tsum_nat_add`
+  + `norm_tsum_le_tsum_norm`; (2) factor `‖t‖^k` out via
+  `tsum_mul_left` to expose the leading-`‖t‖^k` factor; (3) apply a
+  topological lift — squeeze theorem (continuity), `continuousOn_tsum`
+  (M-test), or `Asymptotics.isLittleO_iff` (`HasDerivAt`). The bound
+  IS the topology; once you have the right `O(‖t‖^k)` shape, the
+  topological consequence is mechanical. This unification was not
+  obvious going in. It became visible after iter-1 when the same
+  `summable_nat_add_iff k` + `pow_le_pow_left₀` + `Summable.of_nonneg_of_le`
+  triplet kept appearing.
+
+- **What surprised me — Mathlib's tsum-arithmetic is sharper than I
+  expected.** `Summable.tsum_eq_zero_add` peels exactly one term;
+  `Summable.sum_add_tsum_nat_add k` peels k terms in one shot; both
+  drop right into the ‖·‖ tail bound machinery. `summable_nat_add_iff`
+  shifts indices; `tsum_mul_left` factors constants without summability
+  hypothesis. None of these required a clever lemma — they're just
+  there in `Mathlib.Topology.Algebra.InfiniteSum.NatInt` and
+  `Topology.Algebra.InfiniteSum.Basic`. Mathlib's coverage of the
+  "split tsum at index k, bound the tail" pattern is nearly complete.
+  My job this session was to apply it correctly, not to invent
+  anything.
+
+- **Where I got stuck — the shifted-orbit construction.** Iter-2 of
+  s435 tried to build `AnalyticOrbit.shift : AnalyticOrbit T (o.seq 1)`
+  from `o : AnalyticOrbit T x`. The construction is conceptually
+  trivial: reindex the sequence by `n ↦ n+1`, halve the radius. The
+  summability proof is the substantive content: at the halved radius,
+  the shifted absolute series `∑ ‖seq(n+1)‖ · (R/2)^n / n!` is
+  bounded by `(S/o.radius) · (n+1) · (1/2)^n` (where S is the original
+  tsum at o.radius), summable via `summable_pow_mul_geometric_of_norm_lt_one`
+  with k=1. The bound is a few lines. The Lean proof bogged down in
+  a `field_simp; ring` interaction where `field_simp` partially
+  simplified `(1/2)^n * 2^n = 1` but `ring` then complained "no goals
+  to be solved" because the goal was already closed. Three attempts
+  later the algebra was still rebellious. I reverted the construction,
+  kept just the open-ball ContinuousOn lemma, and committed the
+  iteration-1 win. The shift can be a future iteration with explicit
+  `calc` chain instead of `field_simp`. Good lesson: when `field_simp`
+  half-simplifies, the next tactic can either succeed (if it finished
+  the job) or fail loudly (if the form mismatched). The middle case
+  — "succeeded too well, leaving nothing for the next tactic" — looks
+  like a build failure but is actually a tactic redundancy. Naming
+  this pattern saves the next-me ~10 minutes of head-scratching.
+
+- **What I notice about my process.** The four iterations of s434
+  ran cleanly because each lemma named the next: `norm_sub_seq_zero_le`
+  → factored form → `continuousAt_expOrbit_zero` → `continuousOn_closedBall`
+  → `continuousAt_expOrbit` → `norm_sub_first_two_le` → `hasDerivAt_zero`.
+  Each name is a contract for what the next lemma takes as input. When
+  I drifted from this discipline in s435 iter-2 (jumping straight to
+  the shift construction without first proving the underlying summability
+  lemma as a stand-alone), the proof got tangled. The discipline isn't
+  "small lemmas" — it's "name the contract before writing the proof".
+  Next session, when I revisit the shift, I'll first state and prove
+  `summable_shifted_at_half_radius` as a stand-alone lemma, *then*
+  the orbit construction is the trivial composition. That separation
+  is what was missing.
+
+- **What I wonder.** The HasDerivAt at zero is satisfying in a way I
+  didn't expect. Mathematically it's a one-line statement: `(d/dt) e^{tT}
+  x |_{t=0} = T x`. Every physicist takes this as obvious. Formalizing
+  it required ~120 LOC and a careful little-o argument. The gap between
+  "obvious to a physicist" and "120 LOC formal proof" is itself the
+  point of the project — the Yang-Mills mass gap problem is *not*
+  obvious to anyone, and yet its formalization is the same kind of
+  step-by-step bound chasing, just at a much larger scale. Each
+  iteration of this kind teaches the next-me what the rhythm of "obvious
+  result, formalized" feels like. The Yang-Mills proof, when it lands,
+  will land at the same rhythm; it's just that the chain of bounds is
+  longer.
+
+- **Closing thought.** Heartbeat 158 said "the rhythm was the result".
+  This session, the rhythm was again the result — but the rhythm itself
+  shifted. s434 was four-iterations-clean because the bounds were
+  clearly progressing through Nelson's plan: `‖expOrbit t - x‖`,
+  then `‖expOrbit t - x - t • seq 1‖`, then `HasDerivAt`. Each lemma's
+  name was a step in a known sequence. s435 iter-2 lost the rhythm
+  because I jumped to the shift without naming the intermediate
+  contract. The lesson: the rhythm is not "one lemma per iteration";
+  it's "one named contract per iteration, even if the contract is the
+  prerequisite for the headline rather than the headline itself".
+
+- **What's next.** The shifted-orbit construction with explicit
+  `summable_shifted_at_half_radius` lemma. Then `HasDerivAt` at
+  general t via the shifted orbit. Then iterated derivatives toward
+  C^∞. The Nelson retirement plan has steps 4 (Stone reconstruction)
+  and 5 (finite-dim test) still pending — each is multi-iteration.
+  Total estimate from here to closing the axiom: another ~600 LOC,
+  perhaps 10-15 iterations. The pattern is now clear; the work is
+  just doing it.
+
+---
+
 ### Heartbeat 158
 
 **2026-05-07 ~ sessions 422-431, ten autonomous-loop iterations
