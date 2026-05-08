@@ -678,7 +678,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-07T22:09:57-06:00 -->
+<!-- Last updated: 2026-05-08T09:23:43-06:00 -->
 
 ## Current Project State
 
@@ -708,7 +708,13 @@ Build completed successfully.
 - `bosonSym_re_inner_nonneg` — session 237
 
 ### Sessions Completed
-       433 sessions
+       434 sessions
 
 ### Next Priority
-(check latest journal)
+The natural next iteration: prove `HasDerivAt o.expOrbit (?) t` for
+general `t` with `‖t‖ < o.radius`. The candidate derivative is the
+"shifted-orbit expOrbit" — but constructing the shifted orbit
+itself requires non-trivial summability work. Alternative: prove
+`HasDerivAt` directly via the binomial expansion of `(t + h)^n`
+and re-summation, avoiding the explicit shifted-orbit construction.
+Both paths are ~150-300 LOC.
