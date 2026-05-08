@@ -1349,6 +1349,19 @@ lemma AnalyticOrbit.seq_one_isAnalyticVector
     AnalyticVector T (o.seq 1) :=
   ⟨o.shift⟩
 
+/-- **Shifted orbit's evolution at `t = 0` is `o.seq 1`.**
+
+    Specialization of `expOrbit_zero` to the shifted orbit. By the
+    general lemma `o.expOrbit_zero : o.expOrbit 0 = x`, applied with
+    `o := o.shift` (where `o.shift`'s defining `x` is `o.seq 1`),
+    we get `(o.shift).expOrbit 0 = o.seq 1`. Tagged `@[simp]` for
+    automatic rewriting in downstream proofs working with the shifted
+    orbit. -/
+@[simp] lemma AnalyticOrbit.shift_expOrbit_zero
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    (o.shift).expOrbit 0 = o.seq 1 :=
+  o.shift.expOrbit_zero
+
 /-- **Derivative-at-0 in shifted-orbit-evaluation form.**
 
     Notational restatement of `hasDerivAt_expOrbit_zero` using
