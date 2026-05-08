@@ -4119,3 +4119,27 @@
   "session_elapsed_min": 95,
   "ts": "2026-05-07T21:09:58"
 }
+[21:11:01] context |  | 486720/1000000
+[21:11:02] pipeline_step | honesty | counts: 697g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[21:11:03] limits |  | 5h:11/100/13137,7d:26/100/164938
+[21:11:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 2750,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    8
+  ],
+  "session_elapsed_min": 96,
+  "ts": "2026-05-07T21:11:03"
+}
+[21:11:03] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-785), 0 ready
