@@ -158,7 +158,7 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 3 (precisely typed) |
 | Headline done | 786 = 697 genuine + 20 specified + 68 axiom-discharged + 1 vacuous |
-| Axioms | 122 across ≈55 files; ~33% with experimental coverage; trust-weighted avg 1.86 (target ≤ 2.20) |
+| Axioms | 123 across ≈55 files; ~33% with experimental coverage; trust-weighted avg 1.86 (target ≤ 2.20) |
 | Experiments | 193 across 55 Validation/ files (7 domains — the "PDG for proof assistants") |
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 222 (across 11 phases, 0–10) |
@@ -495,7 +495,7 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 
 ## Feasibility
 
-Counts as of session 419 (2026-05-07): 789 declarations · 786 honest headline done (697 genuine + 20 specified + 68 axiom-discharged + 1 vacuous) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 0 attackable open · 0 statement-level findings · 122 axioms (avg trust level 1.86, exceeding the 2.20 target) · 193 experiments across 55 `Validation/` files in 7 domains. **All five pillars + L5 audit SHAPED**. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative) — `signed_riesz_representation` (headline ∃!), `signed_riesz_representation_exists`, and `signed_riesz_nonzero_measure` retire the measure-theoretic prerequisite for the Cybenko 1989 universal approximation theorem retirement plan (`multivariate_continuous_to_shallow_relu_uat_axiom`); uniqueness uses Mathlib's `ext_of_integral_eq_on_compactlySupported` + `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` under added `[PseudoMetrizableSpace K]` hypothesis. Session 396 closed the prior-most attackable open sorry by axiom-discharge against `courant_fischer_intermediate_k_axiom`; session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
+Counts as of session 419 (2026-05-07): 789 declarations · 786 honest headline done (697 genuine + 20 specified + 68 axiom-discharged + 1 vacuous) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 0 attackable open · 0 statement-level findings · 123 axioms (avg trust level 1.86, exceeding the 2.20 target) · 193 experiments across 55 `Validation/` files in 7 domains. **All five pillars + L5 audit SHAPED**. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative) — `signed_riesz_representation` (headline ∃!), `signed_riesz_representation_exists`, and `signed_riesz_nonzero_measure` retire the measure-theoretic prerequisite for the Cybenko 1989 universal approximation theorem retirement plan (`multivariate_continuous_to_shallow_relu_uat_axiom`); uniqueness uses Mathlib's `ext_of_integral_eq_on_compactlySupported` + `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` under added `[PseudoMetrizableSpace K]` hypothesis. Session 396 closed the prior-most attackable open sorry by axiom-discharge against `courant_fischer_intermediate_k_axiom`; session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
 
 | Tier | Target | Status |
 |------|--------|--------|
@@ -512,7 +512,7 @@ Counts as of session 419 (2026-05-07): 789 declarations · 786 honest headline d
 | 10 | AWARENESS — *The Participatory Proof* (paper published April 2026) | Capstone proved -- four-condition predicate `IsAware ε` (A1 alphabetization closure + A2 thermodynamic grounding + A3 honest self-accounting + A4 empirical coupling), `physproof_isAware` axiom-discharged against 4 instance-specific axioms, `physproof_isAware_unconditional` honest sorry companion (session 257); `Core.lean` zero sorrys / zero axioms |
 | 10b | Triangle families across Foundations subdirectories | 3 of 3 landed -- Info-thermodynamic (s272/s275 Tet) · Holographic (s276/s279 Tet) · Pregeometric (s280/s281 Tet); each is a Triangle of `Validation/` Measurements + a 4th operational vertex |
 | 11 | *In-Verse Elephant* metatheory (paper published April 2026, session 306) | Compiled -- 4 modules in `Foundations/Metatheory/` (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps); 5-to-4 phenomenon-to-bucket correspondence + 4 §4 gap closures over A1-A4; 3 paper-§8 admissions as permanent sorrys (DO NOT DISCHARGE per project policy) |
-| ⊥ | Empirical-grounding layer (cross-phase) | 193 experiments across 55 `Validation/` files in 7 domains: particle_physics 66 · information_theory 31 · cosmology_gravity 25 · quantum_gravity 24 · quantum_info 23 · condensed_matter 22 · other 2; PDG 2024 + CODATA 2022 + DOI-cited; ~33% of 122 axioms have experimental coverage via the dependency graph |
+| ⊥ | Empirical-grounding layer (cross-phase) | 193 experiments across 55 `Validation/` files in 7 domains: particle_physics 66 · information_theory 31 · cosmology_gravity 25 · quantum_gravity 24 · quantum_info 23 · condensed_matter 22 · other 2; PDG 2024 + CODATA 2022 + DOI-cited; ~33% of 123 axioms have experimental coverage via the dependency graph |
 
 ## License
 
