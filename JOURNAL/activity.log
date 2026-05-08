@@ -2998,3 +2998,78 @@
 }
 [21:46:34] pipeline_step | honesty | counts: 697g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
 [21:46:35] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-785), 0 ready
+[21:46:41] pipeline_step | phase_d | end: pushed 6a31b8df to Forgejo
+[21:46:41] session_end | 431 | Iter-10 of the autonomous loop. Continue Nelson retirement step 2:. 0 open, 0 done
+[21:46:41] context |  | 146404/1000000
+[21:46:43] limits |  | 5h:19/100/10996,7d:29/100/162797
+[21:46:44] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 4890,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    8
+  ],
+  "session_elapsed_min": 50,
+  "ts": "2026-05-07T21:46:44"
+}
+[21:46:53] context |  | 147508/1000000
+[21:46:54] limits |  | 5h:19/100/10985,7d:29/100/162786
+[21:46:54] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 4901,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    8
+  ],
+  "session_elapsed_min": 50,
+  "ts": "2026-05-07T21:46:54"
+}
+[21:47:57] context |  | 147508/1000000
+[21:47:58] limits |  | 5h:19/100/10921,7d:29/100/162722
+[21:47:59] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 4965,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 1,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    8
+  ],
+  "session_elapsed_min": 51,
+  "ts": "2026-05-07T21:47:59"
+}
+[21:49:02] pipeline_step | complete | session 431 complete: +-785 proofs, 0 done, 169s
+[21:49:02] calibration | loop_iter_11 | [auto] iteration 10 closed: 0 proved formally tracked, 1 lemma added: AnalyticOrbit.expOrbit_smul (~25 LOC, sorry-free, 0 axioms) — Nelson retirement step 2 c-homogeneity. expOrbit now ℂ-linear in the orbit (add + smul). ~615 LOC AnalyticVector.lean total.
+[21:49:03] pipeline_step | regime | LAND: no attackable sorrys; 3 permanent, 0 fatigued; no housekeeping signals — per s397 charter, iteration redirects to charter build queue (`make build-queue`)
+[21:49:04] pipeline_step | loop_stop | kind=regime_land_informational | loop continues on charter build queue (s397 policy)
+[21:49:04] pipeline_step | honesty | counts: 697g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[21:49:04] session_start | session_432 | session 432 starting
+[21:49:06] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-785), 0 ready
