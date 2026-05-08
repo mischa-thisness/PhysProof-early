@@ -1190,6 +1190,148 @@ lemma AnalyticOrbit.continuousOn_expOrbit_ball
   rw [Metric.mem_ball, dist_zero_right] at ht
   exact (o.continuousAt_expOrbit ht).continuousWithinAt
 
+/-- **Helper: the shifted absolute series at half-radius is summable.**
+
+    For an analytic orbit `o : AnalyticOrbit T x`,
+
+        Summable (fun n => ‖o.seq (n+1)‖ · (o.radius/2)^n / n!)
+
+    The shift-by-1 reindexes the orbit at `o.seq 1`; the new radius
+    `o.radius/2` is half the original to ensure geometric decay
+    `(R/o.radius)^n = (1/2)^n` dominates the polynomial `(n+1)` factor
+    introduced by `(n+1)! = (n+1) · n!`.
+
+    **Proof.** Bound each term by `(S/o.radius) · (n+1) · (1/2)^n`
+    where `S` is the total mass at radius `o.radius` (the original
+    `series_summable` tsum). The key cross-multiplication identity:
+
+        ‖seq(n+1)‖ · (o.radius/2)^n / n!  ≤  (S/o.radius) · (n+1) · (1/2)^n
+
+    iff (multiplying both sides by `o.radius · 2^n · n!`)
+
+        ‖seq(n+1)‖ · o.radius^(n+1) · 2^n  ≤  S · (n+1)! · 2^n
+
+    iff (cancelling `2^n`)
+
+        ‖seq(n+1)‖ · o.radius^(n+1)  ≤  S · (n+1)!
+
+    which follows from `Summable.le_tsum` at index `n+1` (each nonneg
+    term ≤ total). The summable bound `(n+1) · (1/2)^n` comes from
+    `summable_pow_mul_geometric_of_norm_lt_one` (k=1) plus the geometric
+    series via `Summable.add` and `Summable.congr`. -/
+lemma AnalyticOrbit.summable_shifted_at_half_radius
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    Summable (fun n : ℕ =>
+      ‖o.seq (n + 1)‖ * (o.radius / 2) ^ n / (Nat.factorial n : ℝ)) := by
+  have h_radius_pos := o.radius_pos
+  set S : ℝ := ∑' n : ℕ, ‖o.seq n‖ * o.radius ^ n / (Nat.factorial n : ℝ)
+    with hS_def
+  have hS_nonneg : 0 ≤ S := tsum_nonneg (fun _ => by positivity)
+  have h_term_le_S : ∀ n : ℕ,
+      ‖o.seq n‖ * o.radius ^ n / (Nat.factorial n : ℝ) ≤ S := fun n => by
+    apply o.series_summable.le_tsum n
+    intro _ _; positivity
+  have h_half_norm : ‖(1 / 2 : ℝ)‖ < 1 := by
+    rw [Real.norm_eq_abs]; norm_num
+  have h_pow_one_geom :
+      Summable (fun n : ℕ => (n : ℝ) ^ 1 * (1 / 2 : ℝ) ^ n) :=
+    summable_pow_mul_geometric_of_norm_lt_one 1 h_half_norm
+  have h_n_geom : Summable (fun n : ℕ => (n : ℝ) * (1 / 2 : ℝ) ^ n) := by
+    apply h_pow_one_geom.congr
+    intro n; rw [pow_one]
+  have h_geom : Summable (fun n : ℕ => (1 / 2 : ℝ) ^ n) :=
+    summable_geometric_of_norm_lt_one h_half_norm
+  have h_n1_geom :
+      Summable (fun n : ℕ => ((n : ℝ) + 1) * (1 / 2 : ℝ) ^ n) :=
+    (h_n_geom.add h_geom).congr (fun n => by ring)
+  have h_bound_summable :
+      Summable (fun n : ℕ =>
+        (S / o.radius) * (((n : ℝ) + 1) * (1 / 2 : ℝ) ^ n)) :=
+    h_n1_geom.mul_left _
+  apply Summable.of_nonneg_of_le _ _ h_bound_summable
+  · intro n; positivity
+  · intro n
+    have h_n1 := h_term_le_S (n + 1)
+    have h_factorial_pos : 0 < (Nat.factorial n : ℝ) := by
+      exact_mod_cast Nat.factorial_pos n
+    have h_factorial_succ_pos : 0 < (Nat.factorial (n + 1) : ℝ) := by
+      exact_mod_cast Nat.factorial_pos (n + 1)
+    have h_two_pos : (0 : ℝ) < 2 := by norm_num
+    have h_two_pow_pos : 0 < (2 : ℝ) ^ n := pow_pos h_two_pos n
+    have h_radius_ne : o.radius ≠ 0 := h_radius_pos.ne'
+    have h_two_pow_ne : (2 : ℝ) ^ n ≠ 0 := h_two_pow_pos.ne'
+    have h_factorial_ne : (Nat.factorial n : ℝ) ≠ 0 := h_factorial_pos.ne'
+    have h_factorial_succ_ne : (Nat.factorial (n + 1) : ℝ) ≠ 0 := h_factorial_succ_pos.ne'
+    have h_factorial_eq :
+        (Nat.factorial (n + 1) : ℝ) = ((n : ℝ) + 1) * (Nat.factorial n : ℝ) := by
+      push_cast [Nat.factorial_succ]
+      ring
+    -- Convert h_n1 to non-divided form.
+    rw [div_le_iff₀ h_factorial_succ_pos] at h_n1
+    -- h_n1 : ‖o.seq (n + 1)‖ * o.radius ^ (n + 1) ≤ S * ↑(n + 1)!
+    -- calc chain: rewrite LHS via algebra, apply h_n1 in middle, rewrite RHS via algebra.
+    calc ‖o.seq (n + 1)‖ * (o.radius / 2) ^ n / (Nat.factorial n : ℝ)
+        = ‖o.seq (n + 1)‖ * o.radius ^ (n + 1)
+            / (o.radius * (2 : ℝ) ^ n * (Nat.factorial n : ℝ)) := by
+          rw [div_pow, pow_succ]; field_simp
+      _ ≤ (S * (Nat.factorial (n + 1) : ℝ))
+            / (o.radius * (2 : ℝ) ^ n * (Nat.factorial n : ℝ)) := by
+          apply div_le_div_of_nonneg_right h_n1
+          positivity
+      _ = (S / o.radius) * (((n : ℝ) + 1) * (1 / 2 : ℝ) ^ n) := by
+          rw [h_factorial_eq, div_pow, one_pow]; field_simp
+
+/-- **The shifted orbit at `o.seq 1`.**
+
+    Given an analytic orbit `o : AnalyticOrbit T x`, construct the
+    shifted orbit `o.shift : AnalyticOrbit T (o.seq 1)` by reindexing
+    the sequence: `(o.shift).seq n = o.seq (n + 1)`. The new radius
+    is `o.radius / 2`, just under half of the original.
+
+    The shift's domain inclusion (`seq_in_domain`) and step relation
+    (`seq_step`) follow directly from the original at index `n + 1`.
+    The summability of the shifted absolute series is the substantive
+    content, packaged as `summable_shifted_at_half_radius` above.
+
+    Used downstream by general-`t` derivative lemmas: the formal
+    derivative of `expOrbit` at `t` is `expOrbit (o.shift) t`, since
+    differentiating `∑ (t^n/n!) • seq n` term-wise gives
+    `∑ (t^(n-1)/(n-1)!) • seq n = ∑ (t^n/n!) • seq(n+1)`. -/
+def AnalyticOrbit.shift {T : UnboundedOperator H} {x : H}
+    (o : AnalyticOrbit T x) :
+    AnalyticOrbit T (o.seq 1) where
+  seq n := o.seq (n + 1)
+  seq_zero := rfl
+  seq_in_domain n := o.seq_in_domain (n + 1)
+  seq_step n := by
+    have h := o.seq_step (n + 1)
+    convert h using 2
+  radius := o.radius / 2
+  radius_pos := half_pos o.radius_pos
+  series_summable := o.summable_shifted_at_half_radius
+
+/-- **Shifted orbit's `seq 0` is the original `seq 1`.**
+
+    Sanity check: `(o.shift).seq 0 = o.seq 1` by definition.
+    The shift starts at the first iterate of the original. -/
+@[simp] lemma AnalyticOrbit.shift_seq_zero
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    (o.shift).seq 0 = o.seq 1 := rfl
+
+/-- **Shifted orbit's `seq n` is the original `seq (n+1)`.**
+
+    Sanity check: the shift's nth term is the original's (n+1)st. -/
+@[simp] lemma AnalyticOrbit.shift_seq
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (n : ℕ) :
+    (o.shift).seq n = o.seq (n + 1) := rfl
+
+/-- **Shifted orbit's radius is half the original.**
+
+    By construction `(o.shift).radius = o.radius / 2`. -/
+@[simp] lemma AnalyticOrbit.shift_radius
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    (o.shift).radius = o.radius / 2 := rfl
+
 end UnboundedOperator
 
 end PhysProof
