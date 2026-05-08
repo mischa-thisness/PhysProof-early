@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-07T20:12:42.548493",
+  "generated": "2026-05-07T20:31:14.274428",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14802,6 +14802,24 @@
       "session": 422,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**Reusing the s421 CybenkoLemma1 template structure verbatim.**",
+      "session": 423,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Abstract orbit data instead of recursive iterated-domain",
+      "session": 423,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Updating the docs in the same commit as the axiom addition.**",
+      "session": 423,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -16992,6 +17010,16 @@
       "type": "discovery",
       "context": "doc-freshness",
       "description": "fixed 4 numeric drifts: CLAUDE.md L4 67\u219268, axioms 121\u2192122, nodes 222\u2192239, trust-avg 2.03\u21921.86; README.md two 121\u2192122 instances + trust-avg 1.89\u21921.86. Freshness checker only flagged the L4 (regex tolerance gap on '\u224855 files' and 'avg trust level' phrasing)"
+    },
+    {
+      "type": "discovery",
+      "context": "layer-1",
+      "description": "AnalyticVector.lean (~250 LOC) scaffolds Nelson's analytic-vector criterion for essential self-adjointness \u2014 charter Layer 1 build target. Mirrors s421 CybenkoLemma1.lean pattern: principled named axiom + structural orbit-data carrier + sanity checks + 4-step retirement plan. mathlibDebtItems regist"
+    },
+    {
+      "type": "pattern",
+      "context": "scaffold",
+      "description": "named-axiom + retirement-plan template (CybenkoLemma1 s421 + AnalyticVector s422): file with module docstring, charter context, retirement plan (~80 + 120 + 60 + 80 + 20 LOC pieces), principled axiom, sanity-check lemmas. Reusable for any Layer-N build target where a textbook result lacks Mathlib in"
     }
   ],
   "effectiveness": [
@@ -21044,10 +21072,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2081,
+    "journal_insights": 2084,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 7,
+    "activity_events": 9,
     "effectiveness_scored": 269
   },
   "by_module": {

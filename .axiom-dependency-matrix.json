@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-08T02:12:58.697410+00:00",
+  "generated": "2026-05-08T02:31:30.498297+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -239,6 +239,14 @@
       ]
     },
     {
+      "name": "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 210,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
       "name": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
       "line": 1858,
@@ -276,7 +284,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1270,
+      "line": 1310,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -2503,6 +2511,7 @@
       "z_boson_mass",
       "z_boson_width"
     ],
+    "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom": [],
     "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence": [],
     "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom": [
       "electron_mass",
@@ -3006,13 +3015,13 @@
     ]
   },
   "stats": {
-    "total_axioms": 122,
+    "total_axioms": 123,
     "total_experiments": 55,
     "axioms_with_experiment_coverage": 35,
-    "coverage_pct": 28.7,
+    "coverage_pct": 28.5,
     "axioms_with_any_usage": 62,
-    "reachable_coverage_pct": 50.8,
-    "dead_axioms": 60,
+    "reachable_coverage_pct": 50.4,
+    "dead_axioms": 61,
     "reserved_axioms": 27,
     "by_level": {
       "kernel": {
@@ -3024,7 +3033,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 120,
+        "count": 121,
         "covered": 35
       },
       "placeholder": {

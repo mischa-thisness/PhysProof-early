@@ -678,7 +678,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-07T20:13:03-06:00 -->
+<!-- Last updated: 2026-05-07T20:31:35-06:00 -->
 
 ## Current Project State
 
@@ -708,15 +708,15 @@ Build completed successfully.
 - `bosonSym_re_inner_nonneg` — session 237
 
 ### Sessions Completed
-       422 sessions
+       423 sessions
 
 ### Next Priority
-- Mischa to review `prop-2026-05-08-001`. If approved, the 3-line
-  `meta-review.py` change re-baselines two stale meta-review
-  proposals.
-- Optional: file a separate proposal for `check-doc-freshness.py`
-  pattern enhancements (`≈` tolerance, "nodes" pattern, trust-avg
-  phrasing widening) — not done this iteration to keep scope tight.
-- Optional: file a separate proposal for `directive-audit.py`
-  supersession-aware filtering — currently flags L62 as FAIL even
-  after the s422 supersession ma
+- Iter-3 candidate: another Layer 1 piece. Options listed in
+  `docs/YANG-MILLS-CONSTRUCTION.md` §1: (a) `weighted_stepFun_L2_convergence`
+  retirement (the closure of the unbounded spectral theorem the
+  charter named first), (b) one-parameter unitary group infrastructure
+  (the bounded analogue of the matrix exponential extended to
+  unbounded), or (c) the operator-iterate machinery `iterDomain` /
+  `iterApply` if a future call site needs explicit `T^n x` rather
+  than orbit data.
+- Future-ses
