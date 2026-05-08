@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-08T10:05:15.427951",
+  "generated": "2026-05-08T10:12:06.669312",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -15084,6 +15084,20 @@
       "sorry_refs": [
         "expOrbit_zero"
       ]
+    },
+    {
+      "description": "**`@[simp]` lemmas for derived-orbit identities**: marking",
+      "session": 437,
+      "heading": "What worked",
+      "sorry_refs": [
+        "@[simp]"
+      ]
+    },
+    {
+      "description": "**Simp-tag derived-instance restatements**: when a structural lemma",
+      "session": 437,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -17242,46 +17256,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_432",
-      "description": "session 432: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "iter-1-new",
-      "description": "iter-1 of new run: continue Nelson retirement step 3 (boundedness). Prove \u2016o.expOrbit t\u2016 \u2264 \u2211' n, \u2016seq n\u2016 * \u2016t\u2016^n / n! via norm_tsum_le_tsum_norm + iter-7 norm computation. ~25 LOC, foundation for closability/dense-core boundedness in step 3"
-    },
-    {
-      "type": "strategy",
-      "context": "session_434",
-      "description": "session 434: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "build-queue",
-      "description": "session 434 cold start: regime LAND; 0 attackable sorrys, 3 permanent admissions preserved; redirecting to charter Layer 1 (unbounded spectral theorem closure) per s397"
-    },
-    {
-      "type": "strategy",
-      "context": "AnalyticOrbit.expOrbit_continuousAt_zero",
-      "description": "selected because: AnalyticVector.lean carry-forward names step-2 differentiability as next; continuity at zero is the smallest non-trivial slice (uses \u2016expOrbit(o,t) - x\u2016 tail bound)"
-    },
-    {
-      "type": "discovery",
-      "context": "AnalyticOrbit.continuousAt_expOrbit_zero",
-      "description": "Lipschitz Lipschitz-style sandwich via tsum_mul_left + summable_nat_add_iff: factor \u2016t\u2016^(n+1) = \u2016t\u2016\u00b7\u2016t\u2016^n + 1/r\u00b7r^(n+1) recovers radius-shifted summability. Reusable for any analytic-orbit derivative argument."
-    },
-    {
-      "type": "strategy",
-      "context": "AnalyticOrbit.continuousOn_expOrbit_closedBall",
-      "description": "iter-2: extend continuity to closedBall via continuousOn_tsum (Mathlib M-test). Workhorse for any-point continuity within radius."
-    },
-    {
-      "type": "strategy",
-      "context": "AnalyticOrbit.norm_expOrbit_sub_first_two_le",
-      "description": "iter-3: n\u22652 tail bound. \u2016expOrbit t - x - t\u2022seq 1\u2016 \u2264 \u2211' n, \u2016seq(n+2)\u2016 \u2016t\u2016^(n+2) / (n+2)! via sum_add_tsum_nat_add k=2 + norm_tsum_le_tsum_norm. Sets up HasDerivAt at 0."
-    },
-    {
-      "type": "strategy",
       "context": "session_435",
       "description": "session 435: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -17299,6 +17273,11 @@
       "type": "strategy",
       "context": "session_436",
       "description": "session 436: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_437",
+      "description": "session 437: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -21351,10 +21330,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2119,
+    "journal_insights": 2121,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 12,
+    "activity_events": 5,
     "effectiveness_scored": 269
   },
   "by_module": {

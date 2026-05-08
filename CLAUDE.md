@@ -678,7 +678,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-08T10:05:36-06:00 -->
+<!-- Last updated: 2026-05-08T10:12:28-06:00 -->
 
 ## Current Project State
 
@@ -708,9 +708,9 @@ Build completed successfully.
 - `bosonSym_re_inner_nonneg` — session 237
 
 ### Sessions Completed
-       436 sessions
+       437 sessions
 
 ### Next Priority
-The major remaining target is the general-`t` derivative. With the
-shifted orbit in place, the proof structure is well-defined but
-requires substantial bound-chasing. Estimated 2-3 iterations.
+General-`t` derivative or an iterated-derivative step. The shifted
+orbit + simp lemmas are now in place, so the next big proof can
+focus on the bound argument without notational overhead.
