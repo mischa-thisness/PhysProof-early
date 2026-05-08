@@ -252,6 +252,61 @@ lemma AnalyticOrbit.radius_pos' {T : UnboundedOperator H} {x : H}
     (o : AnalyticOrbit T x) : 0 < o.radius :=
   o.radius_pos
 
+/-- **Closure under scalar multiplication: `AnalyticOrbit` for `c • x`.**
+
+    Given an analytic orbit `o : AnalyticOrbit T x`, the scaled
+    sequence `(fun n => c • o.seq n)` is itself an analytic orbit
+    of the scaled head `c • x`. The radius of convergence is
+    preserved: scalar multiplication only rescales the norms, and
+    the rescaled summable series is still summable
+    (`Summable.mul_left`). -/
+def AnalyticOrbit.smul {T : UnboundedOperator H} {x : H}
+    (o : AnalyticOrbit T x) (c : ℂ) : AnalyticOrbit T (c • x) where
+  seq n := c • o.seq n
+  seq_zero := by rw [o.seq_zero]
+  seq_in_domain n := Submodule.smul_mem _ c (o.seq_in_domain n)
+  seq_step n := by
+    -- The Submodule SMul gives `(c • ⟨y, h⟩ : T.domain) = ⟨c • y, _⟩`
+    -- definitionally; combined with linearity of `T.toFun` and the
+    -- original orbit's step relation, the new step relation follows.
+    have h_subtype :
+        (⟨c • o.seq n, Submodule.smul_mem _ c (o.seq_in_domain n)⟩ : T.domain)
+          = c • (⟨o.seq n, o.seq_in_domain n⟩ : T.domain) := rfl
+    rw [h_subtype, LinearMap.map_smul, o.seq_step]
+  radius := o.radius
+  radius_pos := o.radius_pos
+  series_summable := by
+    -- ‖c • seq n‖ * r^n / n! = ‖c‖ * (‖seq n‖ * r^n / n!)  ↪
+    -- multiplying a summable series by a constant preserves summability
+    have hfn :
+        (fun n : ℕ => ‖c • o.seq n‖ * o.radius ^ n / (Nat.factorial n : ℝ))
+          = (fun n : ℕ => ‖c‖ *
+              (‖o.seq n‖ * o.radius ^ n / (Nat.factorial n : ℝ))) := by
+      funext n
+      rw [norm_smul]
+      ring
+    rw [hfn]
+    exact o.series_summable.mul_left _
+
+/-- **Closure under scalar multiplication: `AnalyticVector` is `SMul`-closed.**
+
+    The set of analytic vectors of `T` is closed under scalar
+    multiplication. This is one of two ingredients to show that the
+    analytic vector set is a complex linear subspace of `H` (the
+    other being closure under addition, deferred). -/
+lemma AnalyticVector.smul {T : UnboundedOperator H} {x : H} (c : ℂ)
+    (h : AnalyticVector T x) : AnalyticVector T (c • x) := by
+  obtain ⟨o⟩ := h
+  exact ⟨o.smul c⟩
+
+/-- **Closure under scalar multiplication for the analytic vector set.**
+
+    Membership-form of `AnalyticVector.smul` for the underlying set,
+    matching the `Submodule`-style API. -/
+lemma analyticVectorSet_smul_mem {T : UnboundedOperator H} {x : H} (c : ℂ)
+    (hx : x ∈ analyticVectorSet T) : c • x ∈ analyticVectorSet T :=
+  AnalyticVector.smul c hx
+
 end UnboundedOperator
 
 end PhysProof

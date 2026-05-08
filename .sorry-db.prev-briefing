@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-07T20:15:33.653202",
+  "generated": "2026-05-07T20:34:12.505470",
   "stats": {
     "total": 3,
     "total_sorry_tokens": 3,
@@ -34126,6 +34126,59 @@
         }
       ],
       "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "body": "# Analytic Vectors and Nelson's Theorem\n\nThis file scaffolds the analytic-vector criterion for essential self-adjointness\nof a symmetric unbounded operator (Nelson 1959, Reed\u2013Simon Vol II Theorem X.39).\n\n## Main definitions\n\n* `PhysProof.UnboundedOperator.AnalyticOrbit T x` \u2014 abstract orbit data\n  realising x as the head of an iterated sequence under T with bounded power\n  series. The structure carries the sequence (seq n), domain witnesses,\n  step relations, and a positive radius of convergence.\n* `PhysProof.UnboundedOperator.AnalyticVector T x` \u2014 `x` admits an\n  `AnalyticOrbit` for `T`.\n* `PhysProof.UnboundedOperator.HasDenseAnalyticVectors T` \u2014 the analytic\n  vectors of T are dense in H.\n\n## Key result\n\n* `nelson_analytic_vector_ess_self_adjoint_axiom` \u2014 every symmetric\n  operator with a dense set of analytic vectors is essentially self-adjoint.\n  Stated as a principled named in-house build target (see retirement plan\n  in this file's header docstring).\n\n## Connection to Yang-Mills\n\nSelf-adjointness of the Yang-Mills Hamiltonian H_YM is the single most\nimportant analytic property needed to define the mass gap. Nelson's theorem\nis the canonical route to discharge essential self-adjointness from a dense\ncore of analytic vectors \u2014 typically the C\u2080^\u221e (smooth compactly-supported)\nstates under the lattice approximation and the Schwartz space S(\u211d\u2074) under the\ncontinuum action. Both routes feed into the Layer-9 Wightman-axiom verification.",
+      "id": "analytic_vector",
+      "label": "Analytic Vectors & Nelson's Theorem",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [
+        "stones_theorem"
+      ],
+      "blockedBy": [
+        "adjoint"
+      ],
+      "desc": "Nelson's analytic-vector criterion for essential self-adjointness; standard route to verify the Wightman positivity-of-energy axiom for symmetric Hamiltonians defined on a dense core",
+      "relevance": "Nelson's theorem is the textbook route to upgrade a symmetric operator on a convenient dense core (e.g. C\u2080^\u221e, smooth compactly-supported states) to an essentially self-adjoint operator. Without this lift, Stone's theorem does not give unitary time evolution and the spectral theorem cannot be invoked to define the mass gap. The Wightman positivity-of-energy axiom is verified by exhibiting a dense set of analytic vectors for the Hamiltonian and applying this theorem.",
+      "diffRationale": "Mathlib has bounded power series (formalAddSeries, HasFPowerSeriesAt) but no notion of an analytic vector for an unbounded operator. The recursion T^n x cannot be expressed without iterated-domain bookkeeping, which Mathlib's LinearPMap does not carry. PhysProof builds the abstract orbit-data version of analytic vectors directly on UnboundedOperator's `domain : Submodule \u2102 H` + `toFun`. Stated as a principled named axiom (this file s422) until ~300-500 LOC of in-house power-series + closability machinery lands.",
+      "ref": "Reed & Simon Vol. II, Thm X.39 (Nelson 1959)",
+      "url": "https://en.wikipedia.org/wiki/Analytic_vector",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-05-07",
+      "links": [
+        {
+          "title": "Analytic vector (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Analytic_vector",
+          "type": "wiki"
+        },
+        {
+          "title": "Stone's theorem on one-parameter unitary groups",
+          "url": "https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups",
+          "type": "wiki"
+        },
+        {
+          "title": "Reed & Simon, *Methods of Modern Mathematical Physics* Vol. II",
+          "url": "https://doi.org/10.1016/B978-0-12-585002-5.X5001-8",
+          "type": "source"
+        },
+        {
+          "title": "Nelson, *Analytic vectors*, Annals of Mathematics 70 (1959), 572-615",
+          "url": "https://doi.org/10.2307/1970331",
+          "type": "source"
+        },
+        {
+          "title": "Schm\u00fcdgen, *Unbounded Self-adjoint Operators on Hilbert Space*",
+          "url": "https://doi.org/10.1007/978-94-007-4753-1",
+          "type": "source"
+        }
+      ],
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },
