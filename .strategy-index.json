@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-08T09:23:23.290278",
+  "generated": "2026-05-08T09:43:10.705348",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -17213,26 +17213,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "layer-1",
-      "description": "AnalyticVector.lean (~250 LOC) scaffolds Nelson's analytic-vector criterion for essential self-adjointness \u2014 charter Layer 1 build target. Mirrors s421 CybenkoLemma1.lean pattern: principled named axiom + structural orbit-data carrier + sanity checks + 4-step retirement plan. mathlibDebtItems regist"
-    },
-    {
-      "type": "pattern",
-      "context": "scaffold",
-      "description": "named-axiom + retirement-plan template (CybenkoLemma1 s421 + AnalyticVector s422): file with module docstring, charter context, retirement plan (~80 + 120 + 60 + 80 + 20 LOC pieces), principled axiom, sanity-check lemmas. Reusable for any Layer-N build target where a textbook result lacks Mathlib in"
-    },
-    {
-      "type": "strategy",
-      "context": "session_424",
-      "description": "session 424: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "iter-3",
-      "description": "iter-3 LAND redirect: extend AnalyticVector.lean with closure-under-scalar-multiplication lemma. Pure proof work (no new axioms), fills out the orbit structure's algebraic properties \u2014 building toward the analytic vectors form a vector subspace. Charter Layer 1 continuation"
-    },
-    {
       "type": "strategy",
       "context": "session_432",
       "description": "session 432: briefing ingested; specific strategy events to follow as work begins"
@@ -17271,6 +17251,16 @@
       "type": "strategy",
       "context": "AnalyticOrbit.norm_expOrbit_sub_first_two_le",
       "description": "iter-3: n\u22652 tail bound. \u2016expOrbit t - x - t\u2022seq 1\u2016 \u2264 \u2211' n, \u2016seq(n+2)\u2016 \u2016t\u2016^(n+2) / (n+2)! via sum_add_tsum_nat_add k=2 + norm_tsum_le_tsum_norm. Sets up HasDerivAt at 0."
+    },
+    {
+      "type": "strategy",
+      "context": "session_435",
+      "description": "session 435: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "AnalyticOrbit.continuousOn_expOrbit_ball",
+      "description": "s435 iter-1: extend continuity to open ball Metric.ball 0 o.radius via continuousAt_expOrbit pointwise. Quick corollary."
     }
   ],
   "effectiveness": [
@@ -21326,7 +21316,7 @@
     "journal_insights": 2115,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 12,
+    "activity_events": 10,
     "effectiveness_scored": 269
   },
   "by_module": {
