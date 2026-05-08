@@ -57,6 +57,7 @@ continuum action. Both routes feed into the Layer-9 Wightman-axiom verification.
 import PhysProof.Analysis.UnboundedOperator.Adjoint
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
@@ -901,6 +902,82 @@ lemma AnalyticOrbit.continuousAt_expOrbit_zero
       exact mul_le_mul_of_nonneg_left h_pow_le (norm_nonneg _)
     exact le_trans h_factor_bound
       (mul_le_mul_of_nonneg_left h_inner_le_K (norm_nonneg _))
+
+/-- **Step 2 (uniform): `expOrbit` is continuous on the closed ball
+    `Metric.closedBall 0 r` for any `r < o.radius`.**
+
+    Direct application of the Weierstrass M-test for series of
+    continuous functions (`continuousOn_tsum`):
+
+    * Each summand `t ↦ (t^n / n!) • seq n` is continuous in `t`
+      (polynomial composed with constant smul).
+    * The dominating series `∑ ‖seq n‖ · r^n / n!` is summable at any
+      `r < o.radius` via `summable_at_smaller_radius`.
+    * The pointwise bound `‖(t^n / n!) • seq n‖ ≤ ‖seq n‖ · r^n / n!`
+      holds on `closedBall 0 r` (by `pow_le_pow_left₀`).
+
+    Together they give uniform convergence on the closed ball, hence
+    continuity of the limit. This is the radius-parameterized workhorse
+    that yields `ContinuousAt o.expOrbit t₀` at any interior point
+    `‖t₀‖ < o.radius` (via `ContinuousOn.continuousAt`). -/
+lemma AnalyticOrbit.continuousOn_expOrbit_closedBall
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    {r : ℝ} (hr_pos : 0 < r) (hr_lt : r < o.radius) :
+    ContinuousOn o.expOrbit (Metric.closedBall (0 : ℂ) r) := by
+  unfold AnalyticOrbit.expOrbit
+  apply continuousOn_tsum
+    (f := fun (n : ℕ) (t : ℂ) => (t ^ n / (Nat.factorial n : ℂ)) • o.seq n)
+    (u := fun n : ℕ => ‖o.seq n‖ * r ^ n / (Nat.factorial n : ℝ))
+  · intro n
+    apply Continuous.continuousOn
+    exact ((continuous_pow n).div_const _).smul continuous_const
+  · exact o.summable_at_smaller_radius hr_pos.le hr_lt.le
+  · intro n t ht
+    rw [Metric.mem_closedBall, dist_zero_right] at ht
+    rw [norm_smul, norm_div, norm_pow, RCLike.norm_natCast]
+    have h_pow_le : ‖t‖ ^ n ≤ r ^ n :=
+      pow_le_pow_left₀ (norm_nonneg _) ht n
+    have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
+      exact_mod_cast Nat.factorial_pos n
+    have h_seq_nonneg : 0 ≤ ‖o.seq n‖ := norm_nonneg _
+    -- Goal form: ‖t‖^n / ↑n! * ‖seq n‖ ≤ ‖seq n‖ * r^n / ↑n!
+    rw [show ‖t‖ ^ n / (Nat.factorial n : ℝ) * ‖o.seq n‖
+          = ‖o.seq n‖ * ‖t‖ ^ n / (Nat.factorial n : ℝ) by ring]
+    apply div_le_div_of_nonneg_right _ h_fact_pos.le
+    exact mul_le_mul_of_nonneg_left h_pow_le h_seq_nonneg
+
+/-- **Step 2 (pointwise): `expOrbit` is continuous at any interior point.**
+
+    For any `t₀ : ℂ` with `‖t₀‖ < o.radius`,
+    `ContinuousAt o.expOrbit t₀`.
+
+    **Proof.** Choose `r` strictly between `‖t₀‖` and `o.radius` via
+    `exists_between`. Then `t₀` lies in the interior of
+    `Metric.closedBall 0 r` (a strict bound: `‖t₀‖ < r`), so the
+    closed ball is a neighborhood of `t₀`. Apply
+    `ContinuousOn.continuousAt` to
+    `continuousOn_expOrbit_closedBall` at radius `r`. -/
+lemma AnalyticOrbit.continuousAt_expOrbit
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    {t₀ : ℂ} (ht₀ : ‖t₀‖ < o.radius) :
+    ContinuousAt o.expOrbit t₀ := by
+  obtain ⟨r, hr_t₀, hr_radius⟩ := exists_between ht₀
+  have hr_pos : 0 < r := lt_of_le_of_lt (norm_nonneg t₀) hr_t₀
+  have h_continuousOn :=
+    o.continuousOn_expOrbit_closedBall hr_pos hr_radius
+  -- closedBall 0 r ∈ nhds t₀ since ‖t₀‖ < r (strict)
+  have h_ball_mem : Metric.closedBall (0 : ℂ) r ∈ nhds t₀ := by
+    apply Filter.mem_of_superset (Metric.ball_mem_nhds t₀ (by linarith : 0 < r - ‖t₀‖))
+    intro s hs
+    rw [Metric.mem_ball, dist_eq_norm] at hs
+    -- hs : ‖s - t₀‖ < r - ‖t₀‖
+    rw [Metric.mem_closedBall, dist_zero_right]
+    -- Goal: ‖s‖ ≤ r
+    rw [show ‖s‖ = ‖s - t₀ + t₀‖ from by congr 1; abel]
+    calc ‖s - t₀ + t₀‖ ≤ ‖s - t₀‖ + ‖t₀‖ := norm_add_le _ _
+      _ ≤ (r - ‖t₀‖) + ‖t₀‖ := by linarith
+      _ = r := by ring
+  exact h_continuousOn.continuousAt h_ball_mem
 
 end UnboundedOperator
 
