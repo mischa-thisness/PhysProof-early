@@ -307,29 +307,31 @@ lemma analyticVectorSet_smul_mem {T : UnboundedOperator H} {x : H} (c : ℂ)
     (hx : x ∈ analyticVectorSet T) : c • x ∈ analyticVectorSet T :=
   AnalyticVector.smul c hx
 
-/-- **Internal helper: an `AnalyticOrbit` survives passage to a smaller
-    radius.**
+/-- **An `AnalyticOrbit` survives passage to a smaller radius.**
 
-    Given `o : AnalyticOrbit T x` and `0 < r ≤ o.radius`, the formal
+    Given `o : AnalyticOrbit T x` and `0 ≤ r ≤ o.radius`, the formal
     power series `∑ ‖o.seq n‖ · r^n / n!` is summable. The proof is a
     term-wise comparison: `r^n ≤ o.radius^n` (since both bases are
     nonneg with `r ≤ o.radius`), so each new term is `≤` the
     corresponding original term. Apply `Summable.of_nonneg_of_le`.
 
-    This helper is the load-bearing step in `AnalyticOrbit.add` because
-    the combined orbit's radius is `min a.radius b.radius`, which is
-    `≤` both individual radii. -/
-private lemma AnalyticOrbit.summable_at_smaller_radius
+    Used by `AnalyticOrbit.add` (combined-orbit radius is
+    `min a.radius b.radius`, ≤ both individual radii) and by
+    `AnalyticOrbit.summable_complex_smul` (Nelson-axiom retirement
+    step 1, where the smaller radius is `‖t‖`). The relaxation to
+    `0 ≤ r` (vs strict `0 < r`) is needed for the `t = 0` edge case
+    of the partial-sum lemma. -/
+lemma AnalyticOrbit.summable_at_smaller_radius
     {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
-    {r : ℝ} (hr_pos : 0 < r) (hr_le : r ≤ o.radius) :
+    {r : ℝ} (hr_nonneg : 0 ≤ r) (hr_le : r ≤ o.radius) :
     Summable (fun n : ℕ => ‖o.seq n‖ * r ^ n / (Nat.factorial n : ℝ)) := by
   apply Summable.of_nonneg_of_le _ _ o.series_summable
   · intro n
-    have : 0 ≤ r ^ n := pow_nonneg hr_pos.le n
+    have : 0 ≤ r ^ n := pow_nonneg hr_nonneg n
     have : 0 ≤ ‖o.seq n‖ := norm_nonneg _
     positivity
   · intro n
-    have h_pow : r ^ n ≤ o.radius ^ n := pow_le_pow_left₀ hr_pos.le hr_le n
+    have h_pow : r ^ n ≤ o.radius ^ n := pow_le_pow_left₀ hr_nonneg hr_le n
     have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
       exact_mod_cast Nat.factorial_pos n
     apply div_le_div_of_nonneg_right _ h_fact_pos.le
@@ -371,10 +373,10 @@ def AnalyticOrbit.add {T : UnboundedOperator H} {x y : H}
     have hr_le_b : r ≤ b.radius := min_le_right _ _
     have ha_at_r : Summable (fun n : ℕ =>
         ‖a.seq n‖ * r ^ n / (Nat.factorial n : ℝ)) :=
-      a.summable_at_smaller_radius hr_pos hr_le_a
+      a.summable_at_smaller_radius hr_pos.le hr_le_a
     have hb_at_r : Summable (fun n : ℕ =>
         ‖b.seq n‖ * r ^ n / (Nat.factorial n : ℝ)) :=
-      b.summable_at_smaller_radius hr_pos hr_le_b
+      b.summable_at_smaller_radius hr_pos.le hr_le_b
     have hab_at_r : Summable (fun n : ℕ =>
         ‖a.seq n‖ * r ^ n / (Nat.factorial n : ℝ)
           + ‖b.seq n‖ * r ^ n / (Nat.factorial n : ℝ)) :=
@@ -462,6 +464,48 @@ lemma mem_analyticSubmodule_iff {T : UnboundedOperator H} {x : H} :
 lemma dense_analyticSubmodule_iff_hasDense (T : UnboundedOperator H) :
     Dense ((analyticSubmodule T : Set H)) ↔ HasDenseAnalyticVectors T :=
   Iff.rfl
+
+/-- **Step 1 of the Nelson-axiom retirement: power-series convergence on
+    the orbit.**
+
+    For an analytic orbit `o : AnalyticOrbit T x` and any complex scalar
+    `t` with `‖t‖ < o.radius`, the formal power series
+    `∑ tⁿ / n! • o.seq n` converges absolutely in the Hilbert space `H`.
+    This is the load-bearing summability fact at the head of the four-
+    step Nelson retirement plan in this file's docstring; subsequent
+    steps build the `e^{itT} x` curve, prove its `C^∞`-differentiability
+    on the analytic-vector core, and feed the result into Stone's
+    theorem.
+
+    **Proof.** By `Summable.of_norm`, it suffices to show absolute
+    summability. The norm computation collapses to the orbit's
+    summability at the smaller radius `‖t‖`:
+
+        ‖tⁿ / (n! : ℂ) • seq n‖ = ‖seq n‖ · ‖t‖ⁿ / (n! : ℝ)
+
+    via `norm_smul`, `norm_div`, `norm_pow`, and the natural-cast norm
+    `‖(n : ℂ)‖ = (n : ℝ)`. The right-hand side is summable by
+    `AnalyticOrbit.summable_at_smaller_radius` applied at `r := ‖t‖`,
+    using `‖t‖ ≥ 0` and `‖t‖ ≤ o.radius` (the strict `<` hypothesis
+    gives the `≤`).
+
+    The `t = 0` edge case is handled by the relaxation of the helper
+    to `0 ≤ r` (so `r = ‖t‖ = 0` is admissible). -/
+lemma AnalyticOrbit.summable_complex_smul
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius) :
+    Summable (fun n : ℕ =>
+      (t ^ n / (Nat.factorial n : ℂ)) • o.seq n) := by
+  apply Summable.of_norm
+  have h_norm_eq :
+      (fun n : ℕ => ‖(t ^ n / (Nat.factorial n : ℂ)) • o.seq n‖)
+        = (fun n : ℕ =>
+            ‖o.seq n‖ * ‖t‖ ^ n / (Nat.factorial n : ℝ)) := by
+    funext n
+    rw [norm_smul, norm_div, norm_pow, RCLike.norm_natCast]
+    ring
+  rw [h_norm_eq]
+  exact o.summable_at_smaller_radius (norm_nonneg _) ht.le
 
 end UnboundedOperator
 
