@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-07T21:48:45.840897",
+  "generated": "2026-05-07T22:01:31.829230",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14987,6 +14987,29 @@
       "sorry_refs": [
         "HasSum.const_smul"
       ]
+    },
+    {
+      "description": "**Reusing iter-7's `h_norm_eq` pattern.** Iter-7 (`summable_complex_smul`)",
+      "session": 432,
+      "heading": "What worked",
+      "sorry_refs": [
+        "h_norm_eq",
+        "summable_complex_smul"
+      ]
+    },
+    {
+      "description": "**`norm_tsum_le_tsum_norm` for the bound.** Mathlib's",
+      "session": 432,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_tsum_le_tsum_norm"
+      ]
+    },
+    {
+      "description": "**Calc-mode for the inequality chain.** Two-step calc:",
+      "session": 432,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -17162,6 +17185,16 @@
       "type": "strategy",
       "context": "iter-3",
       "description": "iter-3 LAND redirect: extend AnalyticVector.lean with closure-under-scalar-multiplication lemma. Pure proof work (no new axioms), fills out the orbit structure's algebraic properties \u2014 building toward the analytic vectors form a vector subspace. Charter Layer 1 continuation"
+    },
+    {
+      "type": "strategy",
+      "context": "session_432",
+      "description": "session 432: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "iter-1-new",
+      "description": "iter-1 of new run: continue Nelson retirement step 3 (boundedness). Prove \u2016o.expOrbit t\u2016 \u2264 \u2211' n, \u2016seq n\u2016 * \u2016t\u2016^n / n! via norm_tsum_le_tsum_norm + iter-7 norm computation. ~25 LOC, foundation for closability/dense-core boundedness in step 3"
     }
   ],
   "effectiveness": [
@@ -21214,10 +21247,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2106,
+    "journal_insights": 2109,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 4,
+    "activity_events": 6,
     "effectiveness_scored": 269
   },
   "by_module": {
