@@ -678,7 +678,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-08T09:57:32-06:00 -->
+<!-- Last updated: 2026-05-08T10:05:36-06:00 -->
 
 ## Current Project State
 
@@ -708,15 +708,9 @@ Build completed successfully.
 - `bosonSym_re_inner_nonneg` — session 237
 
 ### Sessions Completed
-       435 sessions
+       436 sessions
 
 ### Next Priority
-The natural next iteration: prove **`HasDerivAt o.expOrbit (?) t`**
-for general `t` with `‖t‖ < o.radius / 2`. The candidate derivative
-is `expOrbit (o.shift) t`. The proof structure:
-1. Bound `‖expOrbit o (t+h) - expOrbit o t - h • expOrbit (o.shift) t‖`
-   by `O(‖h‖^2)` (second-order Taylor expansion at t).
-2. Apply `hasDerivAt_iff_isLittleO` + the `‖h‖² · K ≤ ε · ‖h‖`
-   pattern from s434 iter-4.
-
-Estimated ~150-200 LOC, possibly multi-iteration.
+The major remaining target is the general-`t` derivative. With the
+shifted orbit in place, the proof structure is well-defined but
+requires substantial bound-chasing. Estimated 2-3 iterations.
