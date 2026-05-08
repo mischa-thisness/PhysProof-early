@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-07T20:40:25.165631",
+  "generated": "2026-05-07T20:50:47.493230",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -14842,6 +14842,40 @@
       "session": 424,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**Extracting `summable_at_smaller_radius` as a private helper.**",
+      "session": 425,
+      "heading": "What worked",
+      "sorry_refs": [
+        "summable_at_smaller_radius"
+      ]
+    },
+    {
+      "description": "**Triangle inequality + `Summable.add` + comparison.** The",
+      "session": 425,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Summable.add"
+      ]
+    },
+    {
+      "description": "**`subtype-add-rfl` analogous to iter-3's `subtype-SMul-rfl`.**",
+      "session": 425,
+      "heading": "What worked",
+      "sorry_refs": [
+        "subtype-add-rfl",
+        "subtype-SMul-rfl"
+      ]
+    },
+    {
+      "description": "**`set r := min a.radius b.radius`.** The `set` tactic introduces",
+      "session": 425,
+      "heading": "What worked",
+      "sorry_refs": [
+        "set r := min a.radius b.radius",
+        "set"
+      ]
     }
   ],
   "successful_strategies": [
@@ -16998,11 +17032,6 @@
     }
   ],
   "activity_strategies": [
-    {
-      "type": "discovery",
-      "context": "signed_riesz_representation",
-      "description": "uniqueness blocker named: Mathlib's ext_of_integral_eq_on_compactlySupported requires Measure.Regular which does not auto-instantiate for arbitrary mu.toJordanDecomposition.posPart on compact T2 Borel K. The classical signed Riesz statement actually quantifies over Regular signed measures; ours quan"
-    },
     {
       "type": "strategy",
       "context": "session_420",
@@ -21104,10 +21133,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2087,
+    "journal_insights": 2091,
     "successful_attempts": 292,
     "failed_attempts": 15,
-    "activity_events": 11,
+    "activity_events": 10,
     "effectiveness_scored": 269
   },
   "by_module": {
