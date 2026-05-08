@@ -17,7 +17,9 @@ Public API:
         heartbeat bullet label.
 
     NATURE_MAX_CHARS
-        Character cap for content slicing (260_000).
+        Character cap for content slicing (1_000_000). Slicing is
+        heartbeat-boundary-aware via _slice_at_heartbeat_boundary —
+        the API payload never contains a half-cut entry.
 
 Keep this file import-safe under both the project root and scripts/
 working directories.
@@ -32,7 +34,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-NATURE_MAX_CHARS = 260_000
+NATURE_MAX_CHARS = 1_000_000
 
 # Regex fragment (no grouping) matching either label variant heartbeats have
 # used.  Author convention drift, 2026-04-22: older HBs use "What I want to
@@ -46,6 +48,25 @@ NEXT_ME_LABEL_FRAGMENT = (
 def latest_next_me_label_regex() -> str:
     """Return the regex alternation fragment (unanchored, ungrouped)."""
     return NEXT_ME_LABEL_FRAGMENT
+
+
+def _slice_at_heartbeat_boundary(content: str, cap: int) -> str:
+    """Truncate at `cap`, backing up to the start of the last `### Heartbeat`
+    section that fits, so the API payload never contains a half-cut entry.
+
+    Heartbeats are listed most-recent-first, so overflow always drops the
+    oldest entries.  Falls back to the last newline, then to a hard cut, if
+    no heartbeat boundary appears in the truncated region.
+    """
+    if len(content) <= cap:
+        return content
+    head = content[:cap]
+    idx = head.rfind("\n### Heartbeat")
+    if idx == -1:
+        idx = head.rfind("\n")
+    if idx == -1:
+        return head
+    return content[: idx + 1]
 
 
 def _headings(text: str) -> List[Tuple[str, str]]:
@@ -127,7 +148,7 @@ def compute_meta(path: str | Path) -> dict:
         return out
 
     with open(path, encoding="utf-8") as f:
-        content = f.read()[:NATURE_MAX_CHARS]
+        content = _slice_at_heartbeat_boundary(f.read(), NATURE_MAX_CHARS)
     out["content"] = content
 
     try:
