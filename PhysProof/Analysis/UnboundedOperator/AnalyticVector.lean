@@ -1332,6 +1332,23 @@ def AnalyticOrbit.shift {T : UnboundedOperator H} {x : H}
     {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
     (o.shift).radius = o.radius / 2 := rfl
 
+/-- **`o.seq 1` is itself an analytic vector for `T`.**
+
+    Direct corollary of `AnalyticOrbit.shift`: an analytic orbit
+    `o` yields a shifted orbit `o.shift` for `o.seq 1`, witnessing
+    that `o.seq 1` is itself an analytic vector. Combined with
+    `o.seq_step 0` (which gives `T(seq 0) = T x = seq 1`), this
+    says: applying `T` to an analytic vector `x` (via its orbit)
+    produces another analytic vector — `T x` is analytic.
+
+    Direct corollary used by step-2 differentiation work: the
+    formal derivative of `expOrbit` at `t` involves `expOrbit (o.shift) t`,
+    whose existence as a tsum requires `o.seq 1`'s analyticity. -/
+lemma AnalyticOrbit.seq_one_isAnalyticVector
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    AnalyticVector T (o.seq 1) :=
+  ⟨o.shift⟩
+
 end UnboundedOperator
 
 end PhysProof
