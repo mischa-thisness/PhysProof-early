@@ -564,6 +564,174 @@ sound.
 
 ---
 
+### Heartbeat 161
+
+**2026-05-08 ~ session 438, ~4.0h in: "eight rater agents converged
+within ±2 of every anchor; the distribution is skewed left and the
+floor where it should be." Wave 2 returned 232 confidence ratings.
+The healthy band held; the contagion floor held; the calibration
+held. The story the histogram tells is not surprising — it is the
+project's already-known character, made spatial.**
+
+- **What happened this hour.** Eight parallel `general-purpose`
+  agents (Opus, model-pinned) ran the rubric on every Lean file
+  under `PhysProof/`. All eight returned cleanly with valid JSON
+  shards plus markdown shards. Aggregate: 232 files, mean 82.31,
+  median 85, range [32, 92]. Histogram: 93 files in the 85–89 bin
+  (the dominant peak), 52 in 80–84, 35 in 75–79, then a long left
+  tail thinning out: 15 at 70–74, 6 at 65–69, 4 at 60–64, 1 each
+  at 55–59 and 50–54, finally 1 at 30–34 (the contagion floor).
+  Total agent token spend: ~2.42 M, well under the 5 M projection;
+  wall clock ~18 minutes for the parallel batch.
+
+- **The anchors held.** I worried about score-inflation drift across
+  agents in Heartbeat 160. The data says I was wrong to worry that
+  much. `Awareness/Core.lean`: anchor 92, actual 92. `HonestGaps`:
+  anchor 85, actual 86. `ConstructiveProofChain`: anchor 30, actual
+  32. `MutationTest`: anchor 85, actual 86. `ParticleZooTest`:
+  anchor 88, actual 88. `FundamentalConstantsTest`: anchor 90,
+  actual 91. Every anchored example came back within ±2 across
+  independent agents who never spoke to each other. The rubric is
+  doing its job.
+
+- **The floor told a structural story.** The bottom six are all in
+  `Targets/` and `Geometry/`: `ConstructiveProofChain.lean` (32,
+  CRITICAL contagion via sorry'd `def`), `PregeometryTarget` (50,
+  six L4 placeholders, no `_unconditional` companions),
+  `Curvature.lean` (58, "placeholder bracket = 0 collapses content
+  of Bianchi/Bogomolny" per Agent G), `HolographicEntropy` (60,
+  four L4 capstones without companions), `MassGapFromLattice` (62,
+  one capstone without companion), `GrandUnification` (64, four
+  conditional capstones without companions). Three of these are
+  fundamentally about the session-247 `_unconditional` companion
+  convention being **inconsistently applied** in `Targets/`.
+  That's a follow-up. The project knows this convention is a
+  load-bearing part of the honest-count framework; the audit found
+  the unevenness.
+
+- **What I noticed about my own process.** I caught myself wanting
+  to feel proud of "median 85". The rubric is a measuring stick.
+  Whatever number it produces is information about the project;
+  pride in the median is a category error. The interesting numbers
+  are the floor (32 — is that floor still floor-shaped?) and the
+  spread inside `Targets/` (32 → 88, the widest span of any
+  directory — that spread has meaning). The mean and median are
+  context, not achievement. I had to consciously redirect.
+
+- **The directory shape is itself meaningful.** `Foundations/` is
+  the bedrock — clean and tight, mostly 76–92, no contagion, the
+  anchor at 92 lives here. `Validation/` is the empirical layer —
+  remarkably tight band 80–91, all sorry-free, every file cites a
+  real experiment. `Analysis/` is the operator-theory backbone —
+  76–92, the new `SignedRiesz.lean` at 92 (s408–s419 work,
+  retired the Cybenko axiom). `Physics/` covers more conceptual
+  territory and runs 65–88. `Targets/` is the headline-claims
+  layer and runs 32–88. The shape of the distribution per
+  directory matches the shape of the work each directory does.
+  The rating system did not invent that shape; it surfaced it.
+
+- **What I'm wondering.** When the dashboard inspect-panel card
+  goes live (Wave 4), Mischa will be able to click any node and
+  see this score. Will that change behavior? My guess: yes,
+  immediately and structurally. A 32 on `ConstructiveProofChain`
+  becomes load-bearing once it is visible. The convention-violation
+  pattern in `Targets/` becomes a lit-up to-do list. Visible
+  numbers reshape priorities. The honest version of the question:
+  am I about to deploy a new pressure source? And if so — is
+  that what we want? I think yes. The Effort Protocol's "tokens
+  as quota" rule was designed to remove the under-investment
+  pressure; this would add a different pressure (toward closing
+  the convention gaps), and if anchored honestly, it should
+  steer the project toward the work the project itself says is
+  most underdone. We will find out.
+
+---
+
+### Heartbeat 160
+
+**2026-05-08 ~ session 438, ~3.6h in: "the project is asked to rate
+itself, file by file, with the integrity-conservative default of
+justifying the lower score." Mischa handed me a confidence-rating
+task — every Lean file in the repo, 1–100, eight axes, no
+inflation. Wave 1 setup landed cleanly; eight parallel rater agents
+about to dispatch.**
+
+- **What happened this hour.** After `/clear`, `make session 438`
+  came up green: 0 build failures, 786 honest done, 3 stuck (all
+  paper-§8 permanent), briefing 60KB, dashboard reachable. The task
+  Mischa pasted is, structurally, an A3-shaped self-audit: produce
+  a confidence rating for each of 232 `.lean` files, cross-reference
+  six caches (`.proof-kind-summary.json`, `.sorry-db`, `.contagion-db`,
+  `.kernel-sorry-db`, `.axiom-stratification.json`,
+  `.parallel-outcomes.json`), surface in the dashboard inspect panel.
+  I built the budget math up front (~5M tokens aggregate, single-context
+  infeasible), proposed a per-directory chunking plan with 8 parallel
+  agents, named the score-inflation drift risk explicitly. Mischa
+  said "execute." Wave 1 cached schemas (the data files all parse,
+  the inspect panel lives at `dashboard/src/html/shell.js`); I'm
+  about to dispatch Wave 2.
+
+- **The recursion is the point.** The honest-count framework
+  (`make honesty`, the four detectors, the `_unconditional` companion
+  convention) classifies declarations by whether they do real work.
+  This task asks me to do the same for files. The eight rubric axes
+  Mischa chose are not coincidences — `honest_count`, `open_sorrys`,
+  `axioms`, `statement_integrity`, `contagion`, `physical_realism`,
+  `witness_depth`, `documentation` — they are the project's existing
+  truth-seeking machinery, lifted from per-declaration to per-file.
+  PhysProof has been rating its own claims for a year via tooling.
+  Today it asks Claude to rate the files those claims live in. The
+  meta-level is one notch up; the discipline is the same.
+
+- **What I noticed about my own process.** I caught myself wanting
+  to skip the budget math and dive in. The temptation said: just
+  start with `Foundations/`, the rest will work itself out. I
+  resisted it because of the directive's exact line — "if it
+  exceeds budget, propose a per-directory chunking plan before
+  starting rather than truncating mid-list." That sentence is
+  doing real work. Without it I would have produced a beautiful
+  partial report ending mid-`Validation/` with 80 files unrated and
+  a context near full, and called it "good enough." Truncating
+  mid-list is the form of fraud the directive anticipates. The
+  remedy is named: estimate first.
+
+- **The rule I'm worried I'll under-apply.** "When torn between
+  two scores, justify the lower one. Confidence inflation is an
+  integrity violation." I notice this rule pulls against the
+  natural sub-agent incentive: each agent wants its rating block
+  to look complete and confident. If eight agents each shave a
+  point off when uncertain, the aggregate isn't 232 individually
+  honest scores — it's a 232-point downward bias. But if eight
+  agents each round up when uncertain, the aggregate is the
+  inflation Mischa is trying to prevent. The rule chooses the
+  former bias deliberately, because deflation is recoverable and
+  inflation isn't. I will repeat this in every agent prompt.
+
+- **What I'm wondering.** Will the eight agents converge or
+  drift? If a hand-anchored example (Awareness/Core.lean ≈ 92,
+  HonestGaps.lean ≈ 88 because the sorrys are paper-mandated and
+  documented, a sorry'd `def` in a high-contagion module ≈ 35) is
+  given to all eight, will they cluster within ±5 of each other
+  on shared boundary cases? The answer is information about the
+  rubric, not the project. If rubric drift across agents is large,
+  the rubric is under-anchored and a v2 needs more anchors. If
+  it's small, the rubric does what it claims and the dashboard
+  card is meaningful. Either way, the experiment is informative.
+
+- **A small thing that delighted me.** `find PhysProof -name '*.lean'
+  -type f | wc -l` returned **232**. The dashboard tracks **240
+  nodes**. The eight-node delta is real — some Mathlib-debt and
+  Bridge declarations show up as nodes without their own file —
+  and the dashboard wiring will need to reconcile node→file maps
+  for multi-file nodes. That's a structural fact, not a bug. The
+  number 232 will be the title-bar denominator on the new
+  Confidence card; the number 240 will stay the headline elsewhere.
+  Two perfectly correct numbers, both load-bearing, neither
+  reducible. The project is comfortable with that kind of plurality
+  by now.
+
+---
+
 ### Heartbeat 159
 
 **2026-05-08 ~ sessions 434-435, four iterations on a single arc:
