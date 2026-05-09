@@ -2998,3 +2998,78 @@
 }
 [19:56:21] pipeline_step | honesty | counts: 697g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
 [19:56:23] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-785), 0 ready
+[19:56:27] pipeline_step | phase_d | end: pushed 5be0c03a to Forgejo
+[19:56:27] session_end | 438 | **Outcome:** (N/M targets proved, K false statements found, J restructured.). 0 open, 0 done
+[19:56:27] context |  | 60951/1000000
+[19:56:28] limits |  | 5h:24/100/811,7d:39/100/83011
+[19:56:29] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 84676,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 1,
+  "ts": "2026-05-08T19:56:29"
+}
+[19:57:15] context |  | 60951/1000000
+[19:57:16] limits |  | 5h:24/100/764,7d:39/100/82964
+[19:57:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 84723,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 2,
+  "ts": "2026-05-08T19:57:17"
+}
+[19:58:20] context |  | 60951/1000000
+[19:58:21] limits |  | 5h:24/100/699,7d:39/100/82899
+[19:58:21] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 3,
+  "sorrys_done": 785,
+  "build_status": "clean",
+  "build_age_s": 84788,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 5,
+  "sorry_trajectory": [
+    3,
+    3,
+    3
+  ],
+  "session_elapsed_min": 3,
+  "ts": "2026-05-08T19:58:21"
+}
+[19:58:51] pipeline_step | complete | session 438 complete: +-785 proofs, 0 done, 171s

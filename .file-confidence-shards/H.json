@@ -1,0 +1,110 @@
+{
+  "agent": "H",
+  "scope": "Bridge + Computable + Interactive + Axioms + Linter",
+  "files": {
+    "PhysProof/Axioms/MathLibDebt.lean": {
+      "confidence": 90,
+      "summary": "Pristine in-house build queue with charter-grade retirement plans on every axiom; 1 in-file axiom + 24 cross-file L2 entries.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a registry file"},
+        "axioms": [
+          {"name": "margolus_levitin_action_lower_bound_axiom", "level": "L2"},
+          {"name": "SymmetricPower_normedAddCommGroup_innerProductSpace", "level": "L2"},
+          {"name": "ExteriorPower_normedAddCommGroup_innerProductSpace", "level": "L2"},
+          {"name": "multivariate_continuous_to_shallow_relu_uat_axiom", "level": "L2"},
+          {"name": "hermitian_eigenvalues_continuous", "level": "L2"},
+          {"name": "stones_theorem_bijection_nontrivial_axiom", "level": "L2"},
+          {"name": "wightman_forward_tube_analyticity_axiom", "level": "L2"},
+          {"name": "wightman_reconstruction_antiunitary_axiom", "level": "L2"},
+          {"name": "borchers_wightman_hk_net", "level": "L2"},
+          {"name": "borchers_wightman_hk_gap_transfer", "level": "L2"},
+          {"name": "os_reconstruction_with_mass_gap_and_nontriviality_axiom", "level": "L2"},
+          {"name": "transferMatrix_spectral_square_root_exists", "level": "L2"},
+          {"name": "cubitt_perez_wolf_encoding", "level": "L2"},
+          {"name": "cubitt_perez_wolf_encoding_computable", "level": "L2"},
+          {"name": "cubitt_perez_wolf_encoding_halting", "level": "L2"},
+          {"name": "constructive_yang_mills_existence_axiom", "level": "L2"},
+          {"name": "berry_keating_operator_existence_axiom", "level": "L2"},
+          {"name": "mathlib_debt_limit_kernel_weak_star", "level": "L2"},
+          {"name": "horizontalLift_ode_existence", "level": "L2"},
+          {"name": "horizontalLift_ode_uniqueness", "level": "L2"},
+          {"name": "pathVelocity_coords", "level": "L2"},
+          {"name": "pathVelocity_const_coords", "level": "L2"},
+          {"name": "LieAlgValued1FormIsSmooth.placeholder", "level": "L2"},
+          {"name": "LieAlgValued2FormIsSmooth.placeholder", "level": "L2"},
+          {"name": "LieGroupRepIsSmooth.placeholder", "level": "L2"},
+          {"name": "clebschGordan_equivariant_iso_inhabited_axiom", "level": "L2"},
+          {"name": "courant_fischer_intermediate_k_axiom", "level": "L2"},
+          {"name": "nelson_analytic_vector_ess_self_adjoint_axiom", "level": "L2"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "n/a",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Meta-load-bearing registry of the project's honest-count framework. Session 397 charter banner reframes Mathlib-debt as in-house build queue per docs/YANG-MILLS-CONSTRUCTION.md. 16 explicit charter retirement plans, 31 PhysProof file references, 23 charter layer references. Three derived theorems (symMap_descent_injective s333, antiExtLift_injective s333, elemMap_injective s333) document multi-session axiom shrinkage where opaque axioms were factored into smaller retirable pieces. The single in-file axiom margolus_levitin_action_lower_bound_axiom (s391) has 50-80 LOC retirement plan citing Margolus-Levitin Sec 2 + Stone's theorem. Two retired-axiom docstrings preserve historical context (stepFun_tendsto_ae_of_finite_borel_measure retired s402 as FALSE; pathVelocity_coords_property retired s398 by trivial witness). Score 90 (vs 92 ceiling) reflects high quality with minor friction: retirement-plan style varies in depth across the 24 mathlibDebtItems entries."
+    },
+    "PhysProof/Bridge/QuantumInfoBridge.lean": {
+      "confidence": 88,
+      "summary": "Clean cross-project bridge with 2 fully-proved correlation-bound theorems and a faithful PVM-to-POVM structure.",
+      "axes": {
+        "honest_count": {"genuine": 2, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Small but high-integrity cross-project bridge. The two proved theorems (correlationBound_pos, correlationBound_decreasing) are genuine work using Mathlib's Real.exp and mul_le_mul_of_nonneg_left. The PVMFiniteOutcome structure mirrors standard QM finite-dim PVM definition with all three projection-axiom fields (idempotency, orthogonality, completeness) carrying real propositional content. The InformationMassGap structure connects Yang-Mills mass gap to entanglement decay via the textbook Hastings 2007 / Brandao-Horodecki 2015 formula; gap_pos and prefactor_nn enforce non-degeneracy. Score capped at 88 because the file is small and structural rather than carrying deep theorems — the second bridge point (Petz recovery map fidelity) is mentioned in narrative but not formalized; uniqueExports is just a List String. No actual interop with QuantumInfo library imports happens at the type level."
+    },
+    "PhysProof/Computable/HydrogenSpectrum.lean": {
+      "confidence": 89,
+      "summary": "Rational-arithmetic computable physics with 9 fully-proved theorems crossing #eval-reducible numerics with the validation framework.",
+      "axes": {
+        "honest_count": {"genuine": 9, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Canonical bridge between PhysProof's noncomputable Hilbert-space machinery and concrete numerics. All 9 theorems carry genuine proofs (positivity, linarith, norm_num, ring, push_cast). The rational approximation 136057/10000 = 13.6057 eV is honestly bounded against CODATA 13.605693 (error 0.00001 eV < 1 ppm). The Measurement.consistentWith_Icc pattern hooks each computed value into the same validation framework used for PDG-encoded experimental data. The CLAUDE.md note about toReal as the noncomputable boundary does not bite here: this file deliberately works in ℚ throughout. No statement-verification concerns — type signatures match the physics. Score 89 reflects very high quality with one minor consideration: the file is intentionally narrow (Bohr model, harmonic oscillator, particle-in-a-box) and does not cover relativistic corrections or first-principles Schrödinger-equation derivation."
+    },
+    "PhysProof/Interactive/Explore.lean": {
+      "confidence": 86,
+      "summary": "Pure-infrastructure REPL guide with #check / #eval examples; 0 new theorems by design.",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "n/a",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Exactly what its dashboard description claims — a guided physics REPL exposing computation, validation, and proof modes via Lean's #check and #eval introspection. The file deliberately contains zero new theorems (the narrative says: the file deliberately has zero new theorems of its own; it is a curated tour over the existing library). All #check calls reference existing PhysProof declarations (z_boson_mass_consistent, alpha_codata_shift_detected, hensen_violates_lhv, noether_conservation, yang_mills_existence_and_mass_gap, fredkinGate_bijective) — these will fail to typecheck if the underlying theorems are removed, providing a passive integrity check. The template example and myExperiment definitions are honest scaffolding. Score 86 reflects that this is infrastructure, not mathematics — physical-realism axis is n/a, and the narrative reference to 34 open sorries as of session 214 is stale (the project is now at 3 open), a documentation drift."
+    },
+    "PhysProof/Linter.lean": {
+      "confidence": 90,
+      "summary": "Three custom build-gated linters enforcing honesty at compile time; meta-load-bearing for the project's honest-count framework.",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "n/a",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Elaborator-level enforcement of the project's honesty discipline. The three linters (vacuousDecl, sorryInDef, barePropField) catch fraud patterns at compile time that the offline token-counting sorry scanner cannot see: vacuousDecl blocks True-typed conclusions and ∃ x, True existentials and True-typed structure fields; sorryInDef blocks the silent-axiom-contagion class (the #1 source of false-done entries per the file's own docstring); barePropField blocks field : Prop instantiable with True. Each check is PhysProof.*-scoped via declName.getRoot and skips auto-decls. The session-253 tightening of barePropField from forallTelescopeReducing to raw whnf is documented with rationale that R : T → T → Prop relations and Set T fields are typeclass-style flex slots, not bare-Prop fraud — this distinction matters and shows careful thought about false positives. The four explicit SORRY STATUS: N/A annotations on diagnostic-message strings confirm awareness of audit-regex limitations. Score 90 reflects the meta-honesty load — this file IS the project's compile-time honesty backbone."
+    }
+  }
+}

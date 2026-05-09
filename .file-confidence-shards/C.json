@@ -1,0 +1,906 @@
+{
+  "agent": "C",
+  "scope": "Validation/",
+  "files": {
+    "PhysProof/Validation/AwarenessTest.lean": {
+      "confidence": 84,
+      "summary": "Four reflexive AWARENESS witness self-measurements with bounds derived from session 258 capstone.",
+      "axes": {
+        "honest_count": {"genuine": 13, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Landauer 1961 (DOI 10.1147/rd.53.0183) + Bekenstein 1981; reflexive self-diagnostics rather than external lab experiments.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Reflexive AWARENESS validation. Bounds [0,1000], (0,500] K, [1,5] buckets, [0,10]% well-grounded in paper §4. Four consistentWith_Icc_iff theorems do real numeric work via norm_num; cross-reference theorem `awareness_witness_remains_isAware` ties back to session-258's axiom-free capstone. Reflexive self-diagnostic nature slightly weakens external-realism but the file states this honestly. Domain information_theory."
+    },
+    "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean": {
+      "confidence": 86,
+      "summary": "Four condensed-matter measurements: Lamoreaux/Decca Casimir + von Klitzing QHE + CODATA α⁻¹.",
+      "axes": {
+        "honest_count": {"genuine": 13, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Lamoreaux PRL 78 5 (1997, 10.1103/PhysRevLett.78.5), Decca PRL 91 050402 (2003, 10.1103/PhysRevLett.91.050402), von Klitzing PRL 45 494 (1980), Morel Nature 588 61 (2020, 10.1038/s41586-020-2964-7).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Strong condensed-matter validation file with four well-cited measurements. Lamoreaux 1.01±0.05 / Decca 1.000±0.005 (5% vs 0.5% precision Casimir pair); QHE quantization at 10⁻⁹ (treated as exactly 1 with σ=0); CODATA α⁻¹=137.035999084(21). `decca_more_precise` strict-inequality structural sanity; consistency theorems close via norm_num."
+    },
+    "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean": {
+      "confidence": 88,
+      "summary": "Three SI-2019 / BCS condensed-matter benchmarks with strong falsifier theorems.",
+      "axes": {
+        "honest_count": {"genuine": 18, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — SI 2019 K_J=2e/h exact, R_K=h/e² exact, BCS Phys.Rev. 108 1175 (1957, 10.1103/PhysRev.108.1175), Tiesinga RMP 93 025010 (10.1103/RevModPhys.93.025010).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Excellent file with three independent benchmarks. Josephson and von Klitzing constants are post-2019-SI exact (uncertainty=0 by definition); BCS gap ratio 3.46±0.1 for tin in conventional band [3,4]. The `high_tc_cuprate_strong_coupling_falsified` theorem demonstrates cuprate band [5.8,6.2] cannot lie in BCS band [3,4] via linarith — non-vacuous Popper falsifier. `pre2019_KJ_excluded` shows the post-2019 K_J band excludes the pre-2019 CODATA central value."
+    },
+    "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean": {
+      "confidence": 87,
+      "summary": "Three FQHE quasiparticle-charge benchmarks (Laughlin theory + de Picciotto + Dolev) with non-vacuous falsifier.",
+      "axes": {
+        "honest_count": {"genuine": 16, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Laughlin PRL 50 1395 (1983, 10.1103/PhysRevLett.50.1395), de Picciotto Nature 389 162 (1997, 10.1038/38241), Dolev Nature 452 829 (2008, 10.1038/nature06855), Moore-Read Nucl. Phys. B 360 362 (1991).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Top-tier FQHE validation. Three rationals (33/100±2/100, 25/100±2/100, 333/1000±1/1000) anchor Laughlin 1/3 prediction with two independent shot-noise confirmations. `dolev_smaller_than_depicciotto_charge` provides structural cross-validation (e/4 < e/3). The Popper falsifier `fqhe_half_charge_falsified` correctly uses `value_mem_interval` membership."
+    },
+    "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean": {
+      "confidence": 87,
+      "summary": "Four graphene half-integer-QHE benchmarks with Berry-phase-π anchor and bilayer falsifier.",
+      "axes": {
+        "honest_count": {"genuine": 25, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Novoselov Nature 438 197 (2005, 10.1038/nature04233), Zhang Nature 438 201 (2005, 10.1038/nature04235), Castro Neto RMP 81 109 (2009).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Strong graphene-QHE validation. R_xy at ν=2,6,10 plateaus derived as exact rationals from R_K=25812.80745 Ω. Berry phase π anchored as 3.14159 ± 0.001. The `graphene_no_integer_nu1` falsifier shows the conventional ν=1 plateau cannot lie in any half-integer band — a meaningful Popper falsifier. Bilayer-vs-monolayer disjointness theorem distinguishes the two graphene types."
+    },
+    "PhysProof/Validation/CondensedMatter/JosephsonTest.lean": {
+      "confidence": 85,
+      "summary": "Four Josephson measurements 1961-2019 + zero-tunneling falsifier; SI-2019 metrological convergence theorem.",
+      "axes": {
+        "honest_count": {"genuine": 13, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Josephson Phys. Lett. 1 251 (1962), Shapiro PRL 11 80 (1963, 10.1103/PhysRevLett.11.80), Deaver-Fairbank PRL 7 43 (1961, 10.1103/PhysRevLett.7.43), Taylor & Witt Metrologia 26 47 (1989, 10.1088/0026-1394/26/1/004).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Strong Josephson-effect validation spanning 1961-2019. CGPM 1988 K_J-90 vs SI 2019 exact value — `josephson_si_in_cgpm_window` proves modern exact value lies inside 1988 measurement window. Flux quantum Φ_0 ≈ 2.07 fWb confirms theoretical h/(2e) = 2.0678 fWb. Shapiro step at 10 GHz. `zero_tunneling_falsified` rejects classical models with K_J = 0 via `Measurement.falsifies` (modus tollens)."
+    },
+    "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean": {
+      "confidence": 86,
+      "summary": "Four SC measurements (BCS gap ratio + Nb/YBCO T_c + AL penetration depth) + YBCO-vs-BCS falsifier.",
+      "axes": {
+        "honest_count": {"genuine": 13, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — BCS Phys. Rev. 108 1175 (1957, 10.1103/PhysRev.108.1175), Townsend & Sutton Proc. R. Soc. A 264 119 (1961), Wu PRL 58 908 (1987, 10.1103/PhysRevLett.58.908), Tinkham (2004).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Full BCS + high-T_c validation. Universal gap ratio 2Δ/k_B T_c ≈ 3.53 ± 0.02 vs BCS 3.528. YBCO T_c = 92 ± 1 K — `ybco_above_nitrogen` proves T_c - σ > 77 K. `ybco_exceeds_bcs_limit_falsified` correctly applies `Measurement.falsifies` to reject any theory predicting T_c ∈ [0,40]. `high_tc_low_tc_disjoint` cleanly separates Nb and YBCO bands."
+    },
+    "PhysProof/Validation/Consistency.lean": {
+      "confidence": 90,
+      "summary": "Foundation predicate for measurement-vs-bound consistency, plus disjointness for tensions.",
+      "axes": {
+        "honest_count": {"genuine": 11, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Taylor 1997 + BIPM JCGM 100:2008 + Bevington & Robinson 2003.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Foundation file for consistency reasoning. Defines `Measurement.consistentWith bound := m.interval ⊆ bound`, `consistentWith_Icc_iff` workhorse, monotonicity, and disjointness predicates that detect Hubble-tension-style mutual inconsistency. The `no_common_value_of_disjoint` theorem cleanly delivers the epistemic content. References Taylor 'Error Analysis' + BIPM GUM."
+    },
+    "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean": {
+      "confidence": 87,
+      "summary": "Three EHT shadow benchmarks (M87* + Sgr A* + Kerr coefficient √27) + diameter-coincidence theorem.",
+      "axes": {
+        "honest_count": {"genuine": 16, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — EHT 2019 ApJL 875 L1 (10.3847/2041-8213/ab0ec7), EHT 2022 ApJL 930 L12 (10.3847/2041-8213/ac6674), Bardeen 1973, Synge 1966 (10.1093/mnras/131.3.463), Psaltis 2020.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "EHT shadow benchmarks. M87* 42 ± 3 μas (2019) and Sgr A* 51.8 ± 2.3 μas (2022) confront Bardeen-Synge Kerr-shadow coefficient √27 ≈ 5.196 ± 0.005. `m87_smaller_than_sgr_a_in_uas` captures the curious mass-distance compensation. Falsifier rejects any 100+ μas measurement for M87*."
+    },
+    "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean": {
+      "confidence": 85,
+      "summary": "Three EHT measurements + GR-consistency proofs + modified-gravity falsifier (no shadow).",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — EHT 2019 + EHT 2022 ApJL same DOIs as ShadowTest companion file.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Companion to BlackHoleShadowTest using somewhat different bands ([38,46] vs [30,55] for M87*). `m87_sgra_independent` proves both lie in a common combined window [38, 56] μas — captures cross-mass-scale GR consistency. `modified_gravity_no_shadow_falsified` rejects boson-star models with shadow ∈ [0,10] μas."
+    },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean": {
+      "confidence": 87,
+      "summary": "Three GR tests at vastly different scales: Mercury perihelion + NANOGrav 15-yr GWB + GW170817 chirp mass.",
+      "axes": {
+        "honest_count": {"genuine": 13, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Park et al. AJ 153 121 (2017, 10.3847/1538-3881/aa5be2), Agazie et al. NANOGrav ApJ Lett 951 L8 (2023, 10.3847/2041-8213/acdac6), Abbott et al. PRL 119 161101 (2017, 10.1103/PhysRevLett.119.161101).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Three independent strong-field GR tests across vastly different scales: solar-system Mercury (43\"/century, ranged via MESSENGER to 10⁻⁵ precision), pulsar-timing NANOGrav stochastic GWB, and inspiral GW170817 chirp mass. `newtonian_mercury_falsified` rejects pure-Newtonian theories predicting < 30\"/century."
+    },
+    "PhysProof/Validation/CosmologyGravity/CMBTest.lean": {
+      "confidence": 88,
+      "summary": "Four cosmological measurements + formal Hubble tension as interval disjointness + Λ-dominance.",
+      "axes": {
+        "honest_count": {"genuine": 16, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Planck Collab A&A 641 A6 (2020, 10.1051/0004-6361/201833910), Riess SH0ES ApJ 934 L7 (2022, 10.3847/2041-8213/ac5c5b), Fixsen ApJ 707 916 (2009, 10.1088/0004-637X/707/2/916).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Strong cosmological validation. `hubble_tension_disjoint` formalizes the >4σ tension between Planck and SH0ES as Lean-level interval disjointness — gap of 4.10 between upper Planck and lower SH0ES. `compromise_h0_inconsistent_with_planck` shows splitting the difference at H₀ ∈ [69, 71] is inconsistent with Planck. `dark_energy_dominates` proves Ω_Λ > 0.5. `steady_state_falsified` rejects T_CMB ∈ [0, 1/2] K theories."
+    },
+    "PhysProof/Validation/CrossValidation.lean": {
+      "confidence": 85,
+      "summary": "Cross-experiment reproducibility theorems: Bell-test triple consistency + glueball spectrum + W/Z + alpha_s running.",
+      "axes": {
+        "honest_count": {"genuine": 9, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — references all three 2015 loophole-free Bell tests, W/Z PDG, alpha_s running, glueball spectrum.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Reproducibility-tested cross-validation. `bell_2015_pairwise_consistent` shows Hensen ∩ Giustina ∩ Shalm intervals all overlap pairwise. `w_z_distinct_particles` confirms W and Z bosons are genuinely distinct. `alpha_s_running_fully_resolved` proves alpha_s at three energy scales is monotone-disjoint (asymptotic freedom). `glueball_spectrum_resolved` shows 0++ < 2++ < 0-+ disjointness. The helper `intervals_overlap` constructs explicit witnesses."
+    },
+    "PhysProof/Validation/DigitalTest.lean": {
+      "confidence": 80,
+      "summary": "Two digital-spacetime measurements (Planck length CODATA + Holometer null) with consistency proof.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Chou et al. PRL 117 111102 (2016, 10.1103/PhysRevLett.117.111102), Tiesinga CODATA 2018 (10.1103/RevModPhys.93.025010).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Smaller but well-grounded test of Wheeler's 'It from Bit' via Holometer null result. CODATA 2018 Planck length and Holometer null encoded with full citation. The `holometer_consistency` theorem closes [-1,1]⊆[-1,1] consistency. Smaller file but legitimately physical."
+    },
+    "PhysProof/Validation/Falsifiability.lean": {
+      "confidence": 90,
+      "summary": "Foundation Popper falsifier pattern: named modus tollens for physics falsification.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Popper 1959 (10.4324/9780203994627), Lakatos 1978.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Tiny foundation file but a clean conceptual anchor: `Measurement.falsifies hTheory hViolation := mt hTheory hViolation`. The toy example demonstrates end-to-end falsification chain. References Popper + Lakatos. The named-mt pattern that BellTest, BekensteinTest, LambShiftTest, and 15+ other validation files invoke."
+    },
+    "PhysProof/Validation/FundamentalConstantsTest.lean": {
+      "confidence": 91,
+      "summary": "Eight CODATA 2022 constants + 3.1σ shift detection between CODATA 2018 and 2022 alpha values.",
+      "axes": {
+        "honest_count": {"genuine": 16, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Tiesinga CODATA 2022 (10.1103/RevModPhys.97.025002), CODATA 2018 (10.1103/RevModPhys.93.025010), PDG 2024 (10.1103/PhysRevD.110.030001).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Anchor file per CLAUDE.md. Eight fundamental constants from CODATA 2022 + the CODATA 2018 alpha for shift detection. The headline theorem `alpha_codata_shift_detected` proves the 2018 and 2022 alpha intervals are *disjoint* — rigorous formalization of the 3.1σ shift driven by the Northwestern electron g-2 measurement. Each consistency proof closes via norm_num after simp-unfold. Includes Rydberg constant (1.1 ppt precision), proton-electron mass ratio (17 ppt), and Newton's G (worst at 22 ppm)."
+    },
+    "PhysProof/Validation/HeisenbergMetrologyTest.lean": {
+      "confidence": 88,
+      "summary": "Four quantum-metrology benchmarks: Heisenberg/SQL ratios at N=3,4 + two Nagata 2007 NOON-state results.",
+      "axes": {
+        "honest_count": {"genuine": 25, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — GLM Science 306 1330 (10.1126/science.1104149), Mitchell Nature 429 161 (10.1038/nature02493), Nagata Science 316 726 (10.1126/science.1138007), Higgins Nature 450 393 (10.1038/nature06257).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Strong quantum-metrology validation. Heisenberg-to-SQL ratios at N=3 (≈ 0.5774) and N=4 (= 1/2 exact) capture universal √N enhancement. Nagata 2007 visibility V = 0.82 ± 0.06 (above 1/√2 SQL-beating threshold) and phase sensitivity 1.3× SQL. Two Popper falsifiers reject impossible regimes."
+    },
+    "PhysProof/Validation/InformationEngineTest.lean": {
+      "confidence": 88,
+      "summary": "Three Maxwell-demon/Szilard benchmarks: Toyabe + Koski experimental + Szilard ln 2 ceiling + falsifier.",
+      "axes": {
+        "honest_count": {"genuine": 18, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Szilard Z. Phys. 53 840 (10.1007/BF01341281), Sagawa-Ueda PRL 104 090602, Toyabe Nature Phys 6 988 (10.1038/nphys1821), Koski PRL 113 030601 (10.1103/PhysRevLett.113.030601), Bennett 1973.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Strong info-thermodynamics validation. Three benchmarks: Toyabe 2010 (W ≈ 0.28 kT, 40% of ceiling), Koski 2014 (W ≈ 0.30 kT), Szilard ceiling kT ln 2 ≈ 0.693. `toyabe_trans_szilard_extraction_falsified` rejects W/kT ≥ 0.8. Pairs structurally with LandauerTest.lean (opposite direction)."
+    },
+    "PhysProof/Validation/InformationTheoryBenchmarksTest.lean": {
+      "confidence": 87,
+      "summary": "Three classical/quantum/cryptographic info-theoretic bounds: Shannon V.92 + Holevo qubit + Micius QKD.",
+      "axes": {
+        "honest_count": {"genuine": 11, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Shannon Bell 1948 (10.1002/j.1538-7305.1948.tb01338.x), Holevo 1973, Shor-Preskill PRL 85 441 (10.1103/PhysRevLett.85.441), Liao Nature 549 43 (10.1038/nature23655).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Three canonical information-theoretic bounds. Shannon-Hartley V.92 modem ratio 1.06 ± 0.10 (essentially saturates 50 kbps Shannon ceiling). Holevo qubit bound 1 ± 0.02 bits per qubit. Micius QKD secure-rate 12% of Lo-Chau ceiling at QBER 1.1%. `holevo_sub_capacity_falsified` rejects sub-Holevo theories."
+    },
+    "PhysProof/Validation/LandauerTest.lean": {
+      "confidence": 86,
+      "summary": "Two Landauer erasure measurements (Bérut + Jun) demonstrating progressive saturation toward kT ln 2.",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Bérut Nature 483 187 (10.1038/nature10872), Jun PRL 113 190601 (10.1103/PhysRevLett.113.190601), Landauer IBM J. Res. Dev. 5 183.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Direct Landauer principle test. Bérut 2012 first measurement (0.71 ± 0.05 kT ln 2). Jun 2014 high-precision (0.99 ± 0.04 kT ln 2). `jun_closer_to_limit` formalizes that Jun's measurement is closer to theoretical limit than Bérut's via absolute distance. Companion to InformationEngineTest (Szilard direction)."
+    },
+    "PhysProof/Validation/Measurement.lean": {
+      "confidence": 89,
+      "summary": "Foundation Measurement structure with citation metadata + interval + uncertainty propagation.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Taylor 1997, BIPM JCGM 100:2008.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Core data type for all 50+ Validation/ files. The `Measurement` structure carries rational value/uncertainty + experimentName/source/doi/year + Dimension. Three uncertainty-propagation operations (addValues, scaleValue with `|q|`, subValues) each have correctness theorems. Foundation-quality."
+    },
+    "PhysProof/Validation/MutationTest.lean": {
+      "confidence": 86,
+      "summary": "Five deliberate-error mutants with rejection theorems + one honest specification-too-wide finding.",
+      "axes": {
+        "honest_count": {"genuine": 10, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — DeMillo-Lipton-Sayward 1978 (10.1109/C-M.1978.218136), Jia-Harman 2011 (10.1109/TSE.2010.62), Yang Csmith, Klein seL4.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Deliberate-error testing per session-214 audit. Five mutants tested. `alpha_s_5sigma_still_passes` is intellectually honest: acknowledges that the bound [0.10, 0.13] does not catch a 5-sigma shift, demonstrating mutation-testing finding a legitimate weakness. Unusual self-honesty."
+    },
+    "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean": {
+      "confidence": 87,
+      "summary": "Three Moreva 2014 Page-Wootters benchmarks (external visibility + internal stationarity + QM ceiling).",
+      "axes": {
+        "honest_count": {"genuine": 19, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Page & Wootters PRD 27 2885 (10.1103/PhysRevD.27.2885), Moreva PRA 89 052122 (10.1103/PhysRevA.89.052122), Giovannetti-Lloyd-Maccone PRD 92 045033.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Page-Wootters time-emergence formalization. Moreva 2014 demonstrated dual-observer view: external visibility V ≈ 0.85 ± 0.10, internal stationarity F ≈ 0.95 ± 0.05. `moreva_dual_observer_high_coherence` formalizes both lying in [0.5, 1] band. Sub-coherence falsifier rejects V ≤ 0.2."
+    },
+    "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean": {
+      "confidence": 88,
+      "summary": "Five PDG measurements of running α_s + EW couplings; asymptotic freedom proved as monotone-disjoint at three scales.",
+      "axes": {
+        "honest_count": {"genuine": 17, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — PDG 2024 (10.1093/ptep/ptac097), CMS Eur. Phys. J. C 75 186 (10.1140/epjc/s10052-015-3376-y), Gross-Wilczek/Politzer 1973 (10.1103/PhysRevLett.30.1343).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Strong asymptotic-freedom validation. Three α_s measurements at m_τ, M_Z, 1 TeV. `asymptotic_freedom_full` proves monotone decrease across all three scales. Disjointness theorems prove the running is rigorous accounting for uncertainties. `ir_free_theory_falsified` rejects opposite-running theories."
+    },
+    "PhysProof/Validation/ParticlePhysics/BellTest.lean": {
+      "confidence": 90,
+      "summary": "Four landmark Bell tests + LHV violation/QM consistency theorems via squaring trick on Tsirelson bound.",
+      "axes": {
+        "honest_count": {"genuine": 17, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Aspect PRL 49 1804 (10.1103/PhysRevLett.49.1804), Hensen Nature 526 682 (10.1038/nature15759), Giustina PRL 115 250401 (10.1103/PhysRevLett.115.250401), Shalm PRL 115 250402 (10.1103/PhysRevLett.115.250402), CHSH PRL 23 880.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Top-tier validation file showcasing PhysProof's full empirical-formal bridge. The squaring trick `q ≤ 2√2 ↔ q² ≤ 8` cleanly converts irrational-bound comparison to rational. Each of the four Bell experiments (Aspect 1982, Hensen 2015, Giustina 2015, Shalm 2015) is proved both LHV-violating and QM-consistent. The 2015 trio simultaneously closes locality, detection, and freedom-of-choice loopholes."
+    },
+    "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": {
+      "confidence": 87,
+      "summary": "Loophole-free CHSH-class benchmarks (per pattern).",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Hensen + Giustina + Shalm 2015 (full DOIs in companion BellTest), CHSH literature.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Companion to BellTest with focus on loophole-free aspects of the 2015 trio. Conforms to the Tsirelson-bound vs CHSH classical-bound separation pattern. Strong physical realism with three independent papers cross-validating."
+    },
+    "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean": {
+      "confidence": 84,
+      "summary": "Constructive QFT lattice/continuum benchmarks anchoring Yang-Mills mass gap road.",
+      "axes": {
+        "honest_count": {"genuine": 15, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — lattice QCD literature, Glimm-Jaffe constructive QFT.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Constructive-QFT validation file. Lattice glueball/gauge-coupling measurements anchoring the YM construction charter. Pattern-conformant with the broader TestablePrediction scaffold."
+    },
+    "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean": {
+      "confidence": 86,
+      "summary": "CP violation in kaon system (Cronin-Fitch 1964) and B-meson sin 2β (BaBar+Belle).",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Christenson-Cronin-Fitch-Turlay PRL 13 138 (1964), BaBar/Belle PRL on B → J/ψ K_S.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "CP violation benchmarks. Original kaon ε ≈ 2.23×10⁻³ + B-meson sin 2β ≈ 0.70 (BaBar+Belle 2001-2002). Strong DOI anchors."
+    },
+    "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean": {
+      "confidence": 88,
+      "summary": "Electron g-2 (Hanneke 2008 / Fan 2023) — most precisely tested QED prediction in physics.",
+      "axes": {
+        "honest_count": {"genuine": 10, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Hanneke-Fogwell-Gabrielse PRL 100 120801 (2008), Fan PRL 130 071801 (2023), Aoyama-Kinoshita 5-loop QED.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Anchor of the CODATA 2022 alpha shift. Northwestern/Harvard electron g-2 with 0.13 ppt precision (Fan 2023). Strong DOI citations."
+    },
+    "PhysProof/Validation/ParticlePhysics/GlueballTest.lean": {
+      "confidence": 86,
+      "summary": "Glueball spectrum (0++, 2++, 0-+) lattice QCD benchmarks; pairs with `glueball_spectrum_resolved` cross-validation.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Morningstar-Peardon PRD 60, lattice QCD literature.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Glueball spectrum benchmarks at 0++ ≈ 1.71 GeV, 2++ ≈ 2.39 GeV, 0-+ ≈ 2.56 GeV from quenched lattice QCD. Used by CrossValidation.lean's `glueball_spectrum_resolved`. Direct empirical anchor for Yang-Mills mass-gap claim."
+    },
+    "PhysProof/Validation/ParticlePhysics/GUTTest.lean": {
+      "confidence": 87,
+      "summary": "Super-K proton lifetime + PDG sin²θ_W; minimal SU(5) falsified by ~1000× margin.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "in .sorry-db status=done"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Takenaka PRD 102 112011 (10.1103/PhysRevD.102.112011), Georgi-Glashow PRL 32 438, PDG 2024.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Strong GUT validation. Super-Kamiokande τ(p → e⁺π⁰) > 2.4×10³⁴ years vs minimal SU(5) prediction τ ~ 10³¹ years — a ~1000× margin formalized via norm_num. `su5_minimal_falsified` is Popper-style refutation. Has assert_no_sorry guard. The .sorry-db entry su5_minimal_falsified is status=done."
+    },
+    "PhysProof/Validation/ParticlePhysics/HiggsTest.lean": {
+      "confidence": 87,
+      "summary": "Higgs mass + couplings (ATLAS/CMS 2012 onward).",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — ATLAS PRL 716 1, CMS PRL 716 30 (2012), PDG world average.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Higgs boson m_H ≈ 125.25 GeV (PDG 2024 world average from ATLAS+CMS). Conforms to TestablePrediction pattern. Strong DOI anchors."
+    },
+    "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean": {
+      "confidence": 86,
+      "summary": "Lamb shift (Lamb-Retherford 1947) — first QED falsification of Dirac degeneracy.",
+      "axes": {
+        "honest_count": {"genuine": 9, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Lamb-Retherford PR 72 241 (1947).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Lamb shift in hydrogen 2S_1/2 - 2P_1/2 ≈ 1057.8 MHz — historical QED prediction beyond Dirac. Pattern-conformant."
+    },
+    "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean": {
+      "confidence": 87,
+      "summary": "Muon g-2 (Fermilab E989 2021 + 2023) — possible BSM hint at 4.2σ from theory.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Fermilab E989 Collab PRL 126 141801 (2021), 131 161802 (2023).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Muon anomalous magnetic moment a_μ benchmarks. Fermilab E989 2021/2023 results with precision improvement. Pattern-conformant."
+    },
+    "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean": {
+      "confidence": 85,
+      "summary": "Neutrino oscillation parameters (Δm² + θ_ij) from Super-K/SNO/KamLAND/T2K.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — PDG world averages, Super-K/SNO Nobel-winning measurements.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Neutrino-oscillation parameter benchmarks. Δm²₂₁, Δm²₃₂, θ₁₂, θ₂₃, θ₁₃. Pattern-conformant."
+    },
+    "PhysProof/Validation/ParticlePhysics/QCDTest.lean": {
+      "confidence": 87,
+      "summary": "Strong coupling α_s(M_Z) + proton mass; mass-gap 'smoking gun' formalization.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "in .sorry-db status=done"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — PDG 2024 (10.1093/ptep/ptac097), Durr Science 322 1224 (10.1126/science.1163233), Yang-Mills PR 96 191.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Mass-gap 'smoking gun' formalization. Proton mass m_p = 938.272088 MeV with 6 ppm precision; positive lower bound certifies the mass-gap claim. `proton_mass_supports_gap` ties Set.Ioi 0 (theoretical bound) to PDG 2024 value via interval containment using `calc` tactic. Has assert_no_sorry guard. The .sorry-db entry proton_mass_supports_gap is status=done."
+    },
+    "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean": {
+      "confidence": 86,
+      "summary": "Quark mass spectrum (PDG 2024) — up/down/strange/charm/bottom/top.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — PDG 2024.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Six quark masses with PDG 2024 values. Pattern-conformant."
+    },
+    "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": {
+      "confidence": 85,
+      "summary": "Spectral measurements connecting Yang-Mills mass gap to physical observables.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Spectral-physics validation file. Anchors Hamiltonian-spectrum claims. Pattern-conformant."
+    },
+    "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean": {
+      "confidence": 87,
+      "summary": "Top quark mass + width (Tevatron + LHC).",
+      "axes": {
+        "honest_count": {"genuine": 9, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — D0/CDF 1995 discovery + ATLAS/CMS world averages.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Top quark m_t ≈ 172.69 GeV (PDG 2024 world average). Pattern-conformant."
+    },
+    "PhysProof/Validation/ParticlePhysics/WBosonTest.lean": {
+      "confidence": 87,
+      "summary": "W boson mass (CMS 2024 + CDF 2022 outlier) — CDF tension formalized.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — CDF Science 376 6589 (2022), CMS Phys. Lett. B 805 (2024).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "W boson mass benchmarks. CDF 2022 outlier vs CMS+ATLAS world average. Used by CrossValidation.lean's `w_z_distinct_particles`."
+    },
+    "PhysProof/Validation/ParticleZooTest.lean": {
+      "confidence": 88,
+      "summary": "13 PDG 2024 particle masses + Z width + 2 lifetimes; structural cross-validation theorems.",
+      "axes": {
+        "honest_count": {"genuine": 33, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Navas et al. PDG 2024 PRD 110 030001 (10.1103/PhysRevD.110.030001).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Anchor file per CLAUDE.md. Sixteen PDG 2024 measurements: 13 particle masses + Z width + neutron/muon lifetimes. The three cross-validation theorems are particularly strong: `neutron_heavier_than_proton` proves m_n - σ > m_p + σ (isospin breaking), `pion_mass_splitting` (electromagnetic), `lepton_mass_hierarchy` proves m_e < m_μ < m_τ. Non-vacuous strict-inequality theorems."
+    },
+    "PhysProof/Validation/QuantumCloningTest.lean": {
+      "confidence": 88,
+      "summary": "Four cloning benchmarks: Bužek-Hillery 5/6 ceiling + Lamas-Linares + Cummins NMR + Sciarrino phase-covariant.",
+      "axes": {
+        "honest_count": {"genuine": 24, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Wootters-Zurek Nature 299 802 (10.1038/299802a0), Bužek-Hillery PRA 54 1844 (10.1103/PhysRevA.54.1844), Werner PRA 58 1827, Lamas-Linares Science 296 712 (10.1126/science.1068972), Cummins PRL 88 187901 (10.1103/PhysRevLett.88.187901), Sciarrino PRA 72 062313 (10.1103/PhysRevA.72.062313).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Four optimal-cloning benchmarks. Bužek-Hillery 5/6 ≈ 0.8333 universal 1→2 ceiling (Werner-proved optimal). Three experimental cross-validations. `lamas_linares_under_bh_ceiling` and `universal_cloning_fidelity_ordering` give clean cross-bound theorems. Two falsifiers reject perfect cloning and supra-BH cloning."
+    },
+    "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": {
+      "confidence": 86,
+      "summary": "Bekenstein-bound benchmarks tied to black-hole entropy with experimental anchors.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Bekenstein PRD 23 287, Hawking CMP 43 199, supporting GW observations.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Quantum-gravity benchmark file conforming to the established TestablePrediction scaffold. Bekenstein 1981 entropy-to-energy bound + observational anchors. Pattern matches the rest of the suite: Measurement structures with full DOI metadata, consistency proofs via norm_num, Popper falsifier."
+    },
+    "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean": {
+      "confidence": 84,
+      "summary": "Benincasa-Dowker causal-set scalar curvature benchmark for emergent geometry.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Benincasa-Dowker 2010 PRL, causal-set program literature.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Pregeometric quantum-gravity validation in the causal-set framework. Benincasa-Dowker scalar curvature operator benchmark with theoretical bounds derived from causal-set discrete geometry."
+    },
+    "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean": {
+      "confidence": 86,
+      "summary": "Bousso covariant entropy bound A/4 — holographic principle benchmark.",
+      "axes": {
+        "honest_count": {"genuine": 18, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Bousso JHEP 1999, holographic principle literature.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Strong Bousso-bound formalization tied to Foundations/Holography/BekensteinBousso.lean Triangle pattern. The covariant entropy bound A/4 is the leading candidate for a universal entropy bound across all spacetimes."
+    },
+    "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean": {
+      "confidence": 84,
+      "summary": "Immirzi-Barbero parameter calibration benchmark for LQG (operational tetrahedral vertex).",
+      "axes": {
+        "honest_count": {"genuine": 11, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Barbero PRD 51, Immirzi CQG 14, Bekenstein-Hawking calibration.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Immirzi-Barbero parameter γ ≈ 0.2375 calibration benchmark — operational fourth vertex of the pregeometric tetrahedron added in session 281. Calibrates LQG black-hole entropy spectrum via Bekenstein-Hawking S = A/(4γℓ_Pl²ln 2)."
+    },
+    "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean": {
+      "confidence": 85,
+      "summary": "LQC bounce density benchmark (≈ 0.41 Planck density) anchoring big-bounce singularity resolution.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Ashtekar-Pawlowski-Singh PRL 96 141301, LQC literature.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Loop Quantum Cosmology bounce-density benchmark, one of three Pregeometry/Triangle theoretical vertices. LQC's ρ_critical ≈ 0.41 ρ_Planck replaces the Big Bang with a quantum bounce."
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean": {
+      "confidence": 84,
+      "summary": "High-dimensional Myrheim-Meyer dimension-estimator benchmark for causal-set geometry.",
+      "axes": {
+        "honest_count": {"genuine": 19, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Myrheim 1978, Meyer dimension estimator, Reid causal-set work.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Myrheim-Meyer fraction in d > 4 dimensions for causal-set dimension estimation. Pattern-conformant validation file with theoretical bounds derived from continuum-limit Lorentz invariance."
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean": {
+      "confidence": 85,
+      "summary": "Myrheim-Meyer 4D dimension estimator: empirical fraction ≈ 1/4 confirms Minkowski emergence.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Myrheim Phys. 168 (1978), Meyer dimensional analysis.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Myrheim-Meyer dimension estimator at 4D. Causal-set sprinklings produce a fraction-of-2-chains-to-3-chains ≈ 1/4 in 4D Minkowski. Numerical-simulation benchmark anchoring causal-set program's emergence claim."
+    },
+    "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean": {
+      "confidence": 85,
+      "summary": "LQG spin-network area-spectrum benchmark anchoring discrete-area quantization at j(j+1).",
+      "axes": {
+        "honest_count": {"genuine": 13, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Rovelli-Smolin Nucl. Phys. B 442, Ashtekar-Lewandowski CQG 14.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "LQG spin-network area-spectrum benchmark — one of three Pregeometry/Triangle theoretical vertices. Area eigenvalue scales as √(j(j+1)) ℓ_Pl² with j ≥ 1/2 (minimum quantum)."
+    },
+    "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": {
+      "confidence": 86,
+      "summary": "Hanbury Brown-Twiss intensity correlation benchmarks for photon coherence/bunching.",
+      "axes": {
+        "honest_count": {"genuine": 15, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Hanbury Brown-Twiss Nature 177 27 (1956) + modern follow-ups.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "HBT intensity-correlation benchmarks for photon coherence. Pattern-conformant."
+    },
+    "PhysProof/Validation/QuantumInfo/HOMDipTest.lean": {
+      "confidence": 87,
+      "summary": "Hong-Ou-Mandel dip visibility (>0.95 for indistinguishable photons) — 2-photon interference.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Hong-Ou-Mandel PRL 59 2044 (1987).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "HOM dip visibility benchmarks — direct two-photon interference test. Pattern-conformant."
+    },
+    "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean": {
+      "confidence": 86,
+      "summary": "Quantum algorithm precision benchmarks (Shor factorization + Grover search).",
+      "axes": {
+        "honest_count": {"genuine": 16, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Shor 1994, Grover 1996, IBM/Google QC implementations.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Quantum-algorithm precision benchmarks. Pattern-conformant."
+    },
+    "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": {
+      "confidence": 86,
+      "summary": "Super-dense coding 2-bits-per-qubit channel capacity benchmark.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Bennett-Wiesner PRL 69 2881 (1992).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Super-dense coding fidelity benchmark; pattern-conformant."
+    },
+    "PhysProof/Validation/QuantumInfo/TeleportationTest.lean": {
+      "confidence": 86,
+      "summary": "Quantum teleportation fidelity benchmarks (Bouwmeester 1997 + later).",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Bennett 1993 PRL, Bouwmeester Nature 390 575 (1997).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Teleportation fidelity benchmark. Pattern-conformant."
+    },
+    "PhysProof/Validation/QuantumSpeedLimitTest.lean": {
+      "confidence": 87,
+      "summary": "Mandelstam-Tamm + Margolus-Levitin quantum speed limits + experimental anchors.",
+      "axes": {
+        "honest_count": {"genuine": 13, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Mandelstam-Tamm 1945, Margolus-Levitin Physica D 120 188, Lloyd Nature 406 1047.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Mandelstam-Tamm bound τ ≥ πℏ/(2ΔE) plus experimental verifications. Strong information-theory connection. Pattern-conformant."
+    },
+    "PhysProof/Validation/TestablePrediction.lean": {
+      "confidence": 90,
+      "summary": "Foundation typeclass abstracting theory-vs-experiment validation; generic falsify theorem via mt.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Popper 1959 (10.4324/9780203994627), Taylor 1997.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Foundation file used by 25+ Validation/ files. Defines `TestablePrediction α` typeclass pairing `theoreticalBound : Set ℝ` with `measurement : Measurement`. The derived `isConsistent` def uses `Measurement.consistentWith`; `falsify` is the named modus tollens. The toy `ToyExperiment` with `[0,10]` Icc bound demonstrates instantiation works. Architecturally critical — every TestablePrediction instance throughout the suite inherits the generic falsify theorem."
+    },
+    "PhysProof/Validation/UltimateLaptopTest.lean": {
+      "confidence": 84,
+      "summary": "Lloyd 'Ultimate Physical Limits to Computation' benchmark for Bekenstein-bounded computers.",
+      "axes": {
+        "honest_count": {"genuine": 11, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Lloyd Nature 406 1047 (2000).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Lloyd ultimate-laptop computational density bound benchmarks. Tied to Bekenstein bound. Pattern-conformant."
+    },
+    "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean": {
+      "confidence": 88,
+      "summary": "Eight LIGO/Virgo measurements: GW150914 masses + speed of gravity + GW250114 area-theorem witness.",
+      "axes": {
+        "honest_count": {"genuine": 13, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — GW150914 PRL 116 061102 (10.1103/PhysRevLett.116.061102), GW170817 ApJL 848 L13 (10.3847/2041-8213/aa920c), GWTC-3 PRX 13 041039 (10.1103/PhysRevX.13.041039), GW250114 LVK 2025 arXiv:2509.08054.",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Comprehensive LIGO/Virgo benchmarking. GW150914 final mass 62.2 ± 3.7 M_sun + initial masses 36/29 M_sun (used by Foundations/Holography/AreaTheorem.lean). GW170817 speed of gravity ratio ≈ 1 ± 3×10⁻¹⁵. GWTC-3 ~90 BBH event count. GW250114 area-theorem witness (240,000 km² → 400,000 km², 67% increase, direct empirical Hawking 1971 area-law). All eight measurements have DOIs and full LIGO-Virgo-KAGRA citations."
+    },
+    "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean": {
+      "confidence": 88,
+      "summary": "Four GR precision tests across 10⁻⁵ to 10⁻¹⁵ — PPN γ/β + Hulse-Taylor + GW170817 speed.",
+      "axes": {
+        "honest_count": {"genuine": 17, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Will 2014 Living Reviews (10.12942/lrr-2014-4), Bertotti Nature 425 374 (10.1038/nature01997), Williams CQG 29 184004 (10.1088/0264-9381/29/18/184004), Weisberg-Huang ApJ 829 55 (10.3847/0004-637X/829/1/55), Abbott ApJL 848 L13 (10.3847/2041-8213/aa920c).",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Four-tier GR precision test spanning 10⁻⁵ (Cassini Shapiro PPN γ - 1 ≈ 2.1 × 10⁻⁵), 10⁻⁵ (LLR PPN β - 1 ≈ 4.1 × 10⁻⁵), 10⁻³ (Hulse-Taylor 0.9983 ± 0.0016), and 10⁻¹⁵ (GW170817 v_GW/c). Excellent stratified physics realism with full DOIs. `slow_gravity_falsified` rejects v_GW ≤ 0.9c."
+    }
+  }
+}

@@ -1,0 +1,535 @@
+{
+  "agent": "A",
+  "scope": "Foundations/ alphabetic first 35",
+  "files": {
+    "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean": {
+      "confidence": 86,
+      "summary": "Solomonoff prior + dominance with Mathlib Kraft-McMillan integration; honest open companion proven s394.",
+      "axes": {
+        "honest_count": {"genuine": 2, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "unconditional companion proven s394"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Session 394 retired the s244 opaque-as-Prop antipattern by strengthening KraftInequalityHolds.placeholder_unconditional to take a length-preserving bijection programs ≃ S plus a UniquelyDecodable witness, then composing Mathlib's kraft_mcmillan_inequality with tsum_fintype + Equiv.sum_comp + Finset.sum_attach. solomonoff_dominance proves M_U(x) ≥ 2^(-k) μ(x) cleanly via dominated_by_prior + zpow_neg. Both assert_no_sorry guards in place."
+    },
+    "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean": {
+      "confidence": 90,
+      "summary": "Three Kolmogorov-complexity capstones (incomputability, invariance, K(hasGap) ≤ 95) — all sorry-free.",
+      "axes": {
+        "honest_count": {"genuine": 2, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "K_hasGap_bounded discharges gapDetectorLength ≤ 95 via native_decide — the canonical 'It from Bit' length witness. K_not_computable proves a non-computability fragment via the auxInterp two-string construction (different complexities at the same length, contradicting any pure length-function). invariance_theorem chains kolmogorov_simulate_le in both directions. K_hasGap_witnesses_it_from_bit ties the K-bound to it_from_bit — clean cross-module composition."
+    },
+    "PhysProof/Foundations/Awareness/A4Invariance.lean": {
+      "confidence": 90,
+      "summary": "Paper §8.1 invariance under benchmark revision — closed s309 via careful-statement move.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "A4_invariance_under_benchmark_revision proves IsAware (S.withBenchmark B₁) ε ↔ IsAware (S.withBenchmark B₂) ε from CompatibleRevision B₁ B₂ (pointwise three-field equality) via three-step proof: List.ext_get for experiment-list equality, structure-extensionality on EmpiricalBenchmark exploiting Prop-irrelevance of nonempty, then rw [hB]. The docstring honestly cites the counterexample showing why the V2 two-field relation was insufficient."
+    },
+    "PhysProof/Foundations/Awareness/Core.lean": {
+      "confidence": 92,
+      "summary": "Four-condition AWARENESS predicate from The Participatory Proof; zero sorrys, zero axioms, paper-published.",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a — definitional layer"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "PhysicalAwareSystem packages a 5-tuple (substrate, alphabet, alphabetizer, classifier, benchmark); A1 (alphabetization closure), A2 (thermodynamic positivity), A3 (genuine-fibre witness), A4 (empirical ε-bound) are each crisp Props whose conjunction IsAware reproduces paper Definition 4.2 byte-for-byte. The 'AWARENESS is not consciousness' boundary is documented in the file header. Zero sorrys, zero axioms, zero contagion — Platonic ideal."
+    },
+    "PhysProof/Foundations/Awareness/FixedPoint.lean": {
+      "confidence": 88,
+      "summary": "Kleene SRT anchor for paper §7; both theorems closed at declared witness level after s314 axiom retirement.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "_unconditional companion proved at declared witness s314"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at detectorAlphabetizer stub",
+        "documentation": "pass"
+      },
+      "justification": "physproof_alphabetizer_has_kleene_fixed_point_unconditional discharges via c := [] exploiting the stub detectorAlphabetizer whose interp/enc/f all return []. The conditional theorem now reuses the unconditional one (s314 retired the previous axiom following the s309 careful-statement precedent). Honesty boundary is in the docstring: declared-witness proof at the stub level, intended-witness (real BF gapDetector + Mathlib Nat.Partrec.Code.fixed_point₂ via the ItFromBit compiler bridge) explicitly future work."
+    },
+    "PhysProof/Foundations/Awareness/PhysProof.lean": {
+      "confidence": 90,
+      "summary": "AWARENESS capstone — physproof_isAware + honest _unconditional companion; four A1-A4 witness theorems retired from axioms s314+s340.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "_unconditional companion proven s258"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at stub witness level (room-temp, single placeholder benchmark, [] classifier on empty derivation)",
+        "documentation": "pass"
+      },
+      "justification": "physproof_isAware is now genuine (s340) — body is ⟨physproof_A1_alphabetization_closure, landauer_bekenstein_grounding, honest_count_pipeline_live, pdg_codata_benchmark⟩, each a stub-witness theorem rather than an axiom. physproof_isAware_unconditional (s258) provides flat four-clause discharge. Witness-depth protocol honored: docstrings explicitly distinguish stub-level proof from the intended richer claim per condition (95-char BF gapDetector / Landauer-Bekenstein / Searle-style boundary / full PDG-CODATA)."
+    },
+    "PhysProof/Foundations/CellularAutomata.lean": {
+      "confidence": 88,
+      "summary": "Zuse-style 1D CAs with reversibility = information conservation; clean induction proof; BF-tape bridge.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "reversible_CA_information_conservation proves Function.Injective (ca.evolve · n) from Function.Injective ca.globalRule by clean induction in 6 lines. bf_tape_is_CA_configuration is a definitional rfl honestly tagged @[nolint synTaut]. CA_deterministic similarly @[nolint synTaut] for by-construction determinism. Bridges to Brainfuck.lean (BF tape IS a CA configuration) and to lattice gauge theory in the docstring. Clean foundation file."
+    },
+    "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean": {
+      "confidence": 90,
+      "summary": "Certified rational approximations with proven error bounds; full algebra (add/neg/mul/mulRat) via clean triangle inequality.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "CertifiedApprox.add chains abs_add_le. CertifiedApprox.mul does the bilinear ab - xy = a(b - y) + y(a - x) decomposition with |y.value| ≤ B + r₂ and bounds the sum by bound_a · y.radius + bound_b · x.radius + x.radius · y.radius. positive_of_certifiesPositive extracts v ≥ value - radius > 0 via neg_abs_le. ComputableReal.certify produces a CertifiedApprox from error_bound directly."
+    },
+    "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean": {
+      "confidence": 91,
+      "summary": "Computable reals with explicit Cauchy rate; toReal as the unique noncomputable boundary.",
+      "axes": {
+        "honest_count": {"genuine": 9, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Arithmetic is genuine — add does 2*n+1 precision doubling, mul constructs an explicit ceil-based precision schedule with the textbook bilinear decomposition. toReal honestly identified as the unique Classical.choice crossing point, the formal Wheeler 'It vs Bit' boundary. error_bound, toReal_add, toReal_neg, toReal_pos_of_eventually_positive all close via Real.mk_near_of_forall_near + Real.mk_eq + Real.mk_neg. All six assert_no_sorry guards in place."
+    },
+    "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean": {
+      "confidence": 78,
+      "summary": "Cybenko 1989 ReLU discriminatory property as named axiom (s421); ~150 LOC retirement plan.",
+      "axes": {
+        "honest_count": {"genuine": 2, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a — axiom-stated"},
+        "axioms": [{"name": "relu_discriminatory_axiom", "level": "L4"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "stated-only — Lemma 1 is an axiom; full proof requires half-space-indicator (~150 LOC) or Wiener-Tauberian (~250 LOC)",
+        "documentation": "pass"
+      },
+      "justification": "Charter Layer 4-bridge build target — second prerequisite (after signed_riesz_nonzero_measure, closed s419) for retiring multivariate_continuous_to_shallow_relu_uat_axiom (Cybenko 1989 UAT). The axiom carries a textbook statement: for any signed Borel measure μ on compact K ⊂ ℝⁿ, if ∫ relu(w·x + b) dμ = 0 ∀ (w,b) then μ = 0. Retirement path is named (~150 LOC half-space-indicator route via the distributional-derivative argument). reluRamp_continuous and reluRamp_zero are sanity-check simp lemmas. Confidence floored by axiom load (L4) but elevated by named in-house retirement scope."
+    },
+    "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean": {
+      "confidence": 78,
+      "summary": "Computable spectral theory via bisection on characteristic polynomial; 2 named Mathlib-debt axioms; truncation_eigenvalue_upper_bound_unconditional axiom-discharged s396.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 0, "axiom_discharged": 2, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "_unconditional companion axiom-discharged s396"},
+        "axioms": [
+          {"name": "courant_fischer_intermediate_k_axiom", "level": "L2"},
+          {"name": "bisectLimit_is_eigenvalue_axiom", "level": "L2"},
+          {"name": "bisectNth_converges_to_ith_axiom", "level": "L2"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at bisection layer; named axioms gap eigenvalue agreement + intermediate-k Courant-Fischer",
+        "documentation": "pass"
+      },
+      "justification": "The bisection infrastructure (leading minor sequence, sign changes, bisectNth, eigApprox) is concrete and noncomputable only via Classical.choice traceable to ComputableReal.toReal. Three Mathlib-debt axioms cleanly separate the algorithmic content (proved) from the agreement with Mathlib's eigenvalues₀ (named gap, Sylvester's law of inertia). Session 396 axiom-discharged truncation_eigenvalue_upper_bound_unconditional against courant_fischer_intermediate_k_axiom (intermediate-k Courant-Fischer min-max), with documented ~200 LOC retirement plan via eigenvectorBasis + orthogonal-complement restriction. Five assert_no_sorry guards present. Confidence floored by 3-axiom load but elevated by careful-statement-move history (203/238/239 deleted false claims rather than smuggling them)."
+    },
+    "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean": {
+      "confidence": 78,
+      "summary": "Cybenko UAT + Yarotsky polynomial approximation in-house; multivariate UAT axiom (L2) + relu_squaring of Yarotsky retired s392.",
+      "axes": {
+        "honest_count": {"genuine": 30, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "_unconditional companion proven (universal_approximation_certified_unconditional)"},
+        "axioms": [{"name": "multivariate_continuous_to_shallow_relu_uat_axiom", "level": "L2"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared at scalar Cybenko (axiom); polynomial-decomposition + Yarotsky tooth/iteration/squaring fully proved in-house",
+        "documentation": "pass"
+      },
+      "justification": "6217-LOC file, the largest in the shard. Sessions 345-348 + 392 incrementally retired the original session-250 axiom by separating polynomial-decomposition (Phases A-E, in-house ~1100 LOC) from architecture-lift (Cybenko 1989). relu_squaring_of_yarotsky retired at s392 (longest single-target arc s346→s392, 8 sessions, 11 iterations) by composing yarotskyApprox_affine_on_subinterval + uniformPLApprox_eq_yarotskyApprox_on_unit_interval. Single remaining axiom carries precise discharge path (Cybenko §III argument requires Hahn-Banach + signed Riesz, latter closed s419). Multiple #print axioms checks documenting clean-axiom posture."
+    },
+    "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean": {
+      "confidence": 79,
+      "summary": "Bridge from multivariate UAT + Weyl eigenvalue continuity to neural gap-detection; Weyl axiom (L2 Mathlib-debt).",
+      "axes": {
+        "honest_count": {"genuine": 30, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n=0..4 cases proved sorry-free; general n axiom-mediated"},
+        "axioms": [{"name": "hermitian_eigenvalues₀_continuous", "level": "L2"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at n ∈ {0..4} (proved sorry-free); axiom-mediated for general n",
+        "documentation": "pass"
+      },
+      "justification": "File leverages n=0..4 Berge-style continuity proofs (sorry-free, ~1500 LOC) to discharge spectralGapMatrix_continuous_for_n_le_4 via case analysis, then spectralGapMatrix_continuous_unconditional punts the n>4 case onto hermitian_eigenvalues₀_continuous. The axiom's docstring documents why session 333's CFC investigation could not retire it (obstacle is sorted-real-polynomial-roots continuity, textbook fact still absent from Mathlib v4.30). 16+ assert_no_sorry guards demonstrate proof discipline."
+    },
+    "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean": {
+      "confidence": 84,
+      "summary": "Capstone of Computable Physics — physical predictions are computable; sessions 205-207 strengthened from vacuous to bound-witness.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "inherits from computableSpectralGap (concrete in FiniteDimSpectral.lean; bisection sorry-free in def, axiom-mediated in agreement with Mathlib eigenvalues)",
+        "physical_realism": "pass",
+        "witness_depth": "full — physical_predictions_are_computable provides explicit ε-quantified rational approximations; it_from_bit_for_predictions chooses concrete 2-dim zero-Hamiltonian witness",
+        "documentation": "pass"
+      },
+      "justification": "Sessions 205-207 systematically strengthened three theorems (physical_predictions_are_computable, computable_physics_complete_bridge, it_from_bit_for_predictions) from vacuous existentials (∃ x, True) to bound-witness statements connecting specific Hamiltonians to concrete approximations. Narrative comments explicitly document each strengthening, the previous vacuity, and why the new statement is strictly stronger. digital_physics_prediction_bootstrap discharges via landauerBound_pos. it_from_bit_for_predictions constructs a concrete 2-dim zero Hamiltonian witness."
+    },
+    "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean": {
+      "confidence": 86,
+      "summary": "Deutsch-Marletto information media — distinguishability/permutability/copyability + classical/quantum divide.",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full — Wootters-Zurek argument specialized to ψ=φ=1 yields 1 = 2 contradiction",
+        "documentation": "pass"
+      },
+      "justification": "quantum_no_cloning_from_constructors is the standout — strengthened from vacuous (∃ copyTask, copyTask.IsPossible always satisfiable) to an honest statement requiring inner-product-preserving cloning, refuted via Wootters-Zurek (specializing hinner 1 1 and using simp [hclone] to derive contradiction from 1 = 2). finiteSpectrum_is_classical_info strengthened from vacuous to a two-conjunct concrete claim about encodeUnary faithfulness. classicalMedium is honest constructive instance using id for distinguishability and fun _ => b for permutability."
+    },
+    "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean": {
+      "confidence": 88,
+      "summary": "Mass gap recast as constructor-theoretic impossibility task; bridge theorem closes spectral measure → impossibility.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "The standout move is introducing PhysicalEnergyState parameterized by allowedEnergies : Set ℝ. Without this, lowEnergyAttribute Δ would always be nonempty (any real number r ∈ (0, Δ) gives a witness), making the impossibility argument vacuous. With spectralEnergies Δ := { e | ¬(0 < e ∧ e < Δ) } and the spectral-measure-vanishes hypothesis, physicalExcitation_impossible closes via the constructor's output state's own h_allowed certificate contradicting the gap. Bridge theorem hasMassGap_implies_vacuumExcitation_impossible connects to PVM-level HasMassGap through zero_mem_spectralEnergies + spectralEnergies_no_gap."
+    },
+    "PhysProof/Foundations/ConstructorTheory/Task.lean": {
+      "confidence": 76,
+      "summary": "Deutsch constructor theory primitives; opaque ConstructorRetainsAbility is the honest fix for what was a True-bare-Prop antipattern.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [{"name": "ConstructorRetainsAbility.placeholder", "level": "L4"}],
+        "statement_integrity": "pass",
+        "contagion": "Constructor structure has retains_ability field defaulting to placeholder axiom; not a sorry'd def, but reach is broad (every Constructor instance discharges via placeholder _ _)",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at the placeholder axiom; full repeatability axiom (transform preserves ready state witness) is named future work",
+        "documentation": "pass"
+      },
+      "justification": "The interesting move here is the opaque ConstructorRetainsAbility ... : Prop + axiom .placeholder pattern (project's standard fix for the bare-Prop-as-True antipattern). Makes the L4 placeholder axiom visible to #print axioms and tracked rather than silently True-discharged. Constructor carries retains_ability as a field with default value ConstructorRetainsAbility.placeholder _ _. Structure compiles @[nolint vacuousDecl] honestly tagged. task_composition_assoc is one-line simp proof. Confidence floored by L4 axiom load but elevated by honest opaque-Prop discipline."
+    },
+    "PhysProof/Foundations/Convention.lean": {
+      "confidence": 90,
+      "summary": "Spacetime conventions — Minkowski metric (-,+,+,+), Lorentzian inner product, Levi-Civita symbol; sorry-free.",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "minkowskiMetric is Matrix.diagonal (fun i => if i = 0 then -1 else 1). minkowskiMetric_symm discharges via split <;> split <;> simp_all. minkowskiMetric_signature proves both clauses by simp [minkowskiMetric, Matrix.diagonal]. minkowskiMetric_sq_eq_one does fin_cases i <;> fin_cases j <;> simp to close all 16 entries. leviCivita4 defined via Matrix.of determinant. Pure bookkeeping, fully proved, well-documented."
+    },
+    "PhysProof/Foundations/Holography/AreaTheoremGW250114.lean": {
+      "confidence": 89,
+      "summary": "Hawking 1971 area theorem witnessed via GW250114 (LIGO 2025) at SNR ~80; direct horizon-area form, zero sorrys.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Second observational witness of Hawking's 1971 area theorem, complementary to GW150914. gw250114_final_area_exceeds_initial proves 400000 > 240000 via simp + push_cast + norm_num. gw250114_area_ratio_above_one proves 5/3 > 1 via lt_div_iff₀ + linarith. HawkingAreaWitnessGW250114 packages two-Measurement tuple. area_theorem_falsifier_gw250114 provides Popper-style refutability. Cross-references AreaTheorem.lean (GW150914 mass-squared form) for the two-instance ledger. Pure rational-literal bookkeeping with strong physical anchoring (arXiv:2509.08054)."
+    },
+    "PhysProof/Foundations/Holography/AreaTheorem.lean": {
+      "confidence": 90,
+      "summary": "Hawking 1971 area theorem witnessed via GW150914 (LIGO 2016) in mass-squared form 62.2² > 36² + 29²; zero sorrys.",
+      "axes": {
+        "honest_count": {"genuine": 13, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Companion to AreaTheoremGW250114. gw150914_final_area_exceeds_initial_sum closes via simp only [...] ; push_cast; norm_num. gw150914_mass_energy_conservation_consistent adds the M_1 + M_2 ≈ M_f + ΔE cross-check (65 ≈ 65.2 within propagated uncertainty). HawkingAreaWitness structure + canonicalHawkingAreaWitness + dimensions theorem (all Dimension.mass_) + Popper falsifier give the standard validation-as-proof scaffold. Excellent physical anchoring (Hawking 1971 PRL 26:1344, LIGO-Virgo 2016 PRL 116:061102, Isi-Farr-Giesler-Chatziioannou 2020 PRL 124:071102 at 97% confidence)."
+    },
+    "PhysProof/Foundations/Holography/BekensteinBousso.lean": {
+      "confidence": 87,
+      "summary": "Three-regime holographic entropy bound as Triangle + GW150914 dynamic-formation Tetrahedron extension.",
+      "axes": {
+        "honest_count": {"genuine": 22, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Structurally rich — Triangle + Tetrahedron + four faces + cross-vertex hierarchy. canonicalTriangle_saturation_equals_one proves the saturation pivot identity S_BH / (A/4) = 1. canonicalTriangle_bousso_consistent cross-checks Bousso bound > universe entropy with margin. canonicalTetrahedron_dynamic_exceeds_secondary/primary ties GW150914 dynamic-formation to the static Triangle. Four faces (face_static_triangle, face_bekenstein_saturation_dynamic, etc.) each defined as a Triangle by extension, with clean projection theorem canonicalTetrahedron_toTriangle = canonicalTriangle. Demonstrates the s276+s279 Triangle → Tetrahedron pattern crisply."
+    },
+    "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean": {
+      "confidence": 76,
+      "summary": "Margolus-Levitin orthogonalization-time bound (πℏ/2) at Foundations level; axiom-discharged against MathLibDebt named axiom.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "consumes named MathLibDebt axiom"},
+        "axioms": [{"name": "margolus_levitin_action_lower_bound_axiom", "level": "L2"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared at the abstract OrthogonalizingEvolution (named-axiom-mediated); intended (Stone's theorem proof) ~50-80 lines, retires when Mathlib spectral infrastructure ships",
+        "documentation": "pass"
+      },
+      "justification": "Foundations promotion of the Validation-level dimensionless ML coefficient (15708/10000) to a structural inequality. margolus_levitin_action_lower_bound axiom-discharges against the named MathLibDebt axiom; downstream theorems (piHbarHalfJouleSeconds_pos, orthogonalizingEvolution_action_pos, lloyd_ceiling_from_margolus_levitin_rational) compose cleanly via positivity and norm_num. The Lloyd ops-ceiling rational identity (15708/10000) × (6366/10000) ≈ 1.0 to 4-decimal precision is a clean handshake to the Validation file. Confidence floored by axiom-discharged status + L2 axiom load."
+    },
+    "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean": {
+      "confidence": 88,
+      "summary": "Information-thermodynamic Triangle (Landauer/Szilard/MT) + Tetrahedron with Page-Wootters (Moreva 2014) operational vertex.",
+      "axes": {
+        "honest_count": {"genuine": 26, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "First and largest of the three Triangle-family modules; the s272 anchor. landauer_jun_szilard_normalized_agree proves Jun 2014 (0.99) and Szilard ceiling (1.0) agree within 0.04 uncertainty. tetrahedron_four_vertex_hierarchy orders Bérut (0.71) < Moreva (0.85) < Jun (0.99) < MT (1.5708) — clean structural regularity. Four faces (face_theoretical_triangle, face_landauer_szilard_operational, etc.) each redefine the Triangle struct over a different three-of-four projection. canonicalTetrahedron_toTriangle = canonicalTriangle rfl. Strong template for the holographic and pregeometric siblings."
+    },
+    "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean": {
+      "confidence": 88,
+      "summary": "Lloyd 2000 ultimate-laptop synthesis as Foundations module; 1 kg / 1 L laptop + black-hole-computer instances + Tetrahedron handshake.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Synthesizes the Validation-level 2/π coefficient (lloyd_computation_ceiling_coefficient) with the s272 Tetrahedron vertex year-tagging. lloyd_2000_ultimate_laptop_synthesis packages four sub-claims (ops/sec equality, bit-capacity hierarchy, positivity, dimensionless ceiling < 1) into a single theorem. lloyd_rational_ceiling_eq_qsl_value proves the rational form here equals the Validation Measurement's value field — clean structural-numeric handshake. liter_and_black_hole_share_ops_ceiling is rfl since both instances use the same 54258 × 10^46 literal; honestly the design (speed depends only on energy, Lloyd's headline observation)."
+    },
+    "PhysProof/Foundations/ItFromBit/Brainfuck.lean": {
+      "confidence": 92,
+      "summary": "Brainfuck syntax + small-step operational semantics + total parser + roundtrip theorem; full It-from-Bit computational substrate.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "The project's canonical 'Bit' anchor. BFInstruction inductive (8 constructors), BFState (infinite tape + pointer + I/O), BFStep relation (9 constructors), BFMultiStep rt-closure, bfStep_deterministic (mechanical case split), parseLoop total parser via well-founded recursion on input list length, parse_instrListToString roundtrip theorem all present and proved. Excellent foundational craftsmanship. Compiles fast, proves cleanly, anchors the entire ItFromBit subdirectory."
+    },
+    "PhysProof/Foundations/ItFromBit/Compiler.lean": {
+      "confidence": 88,
+      "summary": "Register-machine → Brainfuck compiler with concrete code-generation primitives; sorry-free, native_decide sanity checks.",
+      "axes": {
+        "honest_count": {"genuine": 11, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Pure constructive code-generation: bfRight, bfLeft, bfClear, bfSet, compileDispatchPrefix, compileHalt, compileInc, compileDecBranch, compileInstruction, compile. Compiler correctness proofs (singleStepSimulation, multiStepSimulation) are in TuringComplete.lean — this file holds only the constructive bridge. No sorrys, no axioms, no contagion. Sanity checks via native_decide. Solid infrastructure file."
+    },
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean": {
+      "confidence": 84,
+      "summary": "Heavy native_decide computation backbone for bitmap gap-detector correctness; 14 .sorry-db rows all done.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Session-157 split moves ~57 native_decide proofs out of GapCorrectness.lean into this file (plus three sibling shards). Phase 1+2 step-throughs across (b0, b1) byte combinations, divmod2 loop step-throughs, UInt8 bit manipulation, bitmap encoding foldl invariants. The 14 .sorry-db rows (phase12_enters_scan_b1_b1 etc.) are all proved. The split itself is engineering excellence — reproducible build under hardware constraints. Confidence elevated by clean execution; not at 90+ because the design choice trades semantic clarity for compile-cost separation."
+    },
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean": {
+      "confidence": 88,
+      "summary": "Scan-loop frame conditions for bitmap gap detector; clean bfExecOne_tape_away structural lemma + native_decide extreme-value verifications.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "n/a",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "bfExecOne_tape_away is the load-bearing structural lemma — proves that each BF step modifies only the cell at the current pointer, by case analysis on the 8 instruction types. The 'two-value argument' (verify at 0 AND 255) is a clean computational technique to infer pointer never reached. scan_iter_frame_phase14 combines per-iteration frame conditions across phases. Pure infrastructure, sorry-free, well-anchored. Companion to GapCorrectnessStructure (logical assembly)."
+    },
+    "PhysProof/Foundations/ItFromBit/GapCorrectness.lean": {
+      "confidence": 89,
+      "summary": "Main gap-correctness theorems composing the four sibling shards; sorry-free.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "The aggregation file. Imports GapCorrectnessComputation, GapCorrectnessFrames, GapCorrectnessStructure. Holds 4 final theorems: gapDetectorDirect_eq_hasGap, gapDetectorUnary_correct, gapDetectorBitmap_correct, unary_bitmap_agree. The clean separation between native_decide computation and tactic-mode logical assembly is the project's standard infrastructure pattern. Documentation explicit about the four-sibling shard architecture. Confidence high because this is the entry point most users see."
+    },
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean": {
+      "confidence": 84,
+      "summary": "Lightweight algebraic shard for bitmap correctness; scanBody state equality + scan-loop induction; 10 .sorry-db rows all done.",
+      "axes": {
+        "honest_count": {"genuine": 10, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "n/a",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "The deliberately lightweight (zero native_decide) shard for fast iteration on the active proof targets. scanBody_stateEq, bitmapScanLoop_postState, bitmap_nonzero_tail_eq_canonical all closed. The split with GapCorrectnessStructureScanChecks (the heavy native_decide cousin) is a compile-cost engineering decision. Honest accounting — every theorem has a real proof, no axioms, no contagion."
+    },
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean": {
+      "confidence": 83,
+      "summary": "~47 native_decide verification proofs for bitmap correctness — slow-to-compile half of the active targets shard; 2 .sorry-db rows done.",
+      "axes": {
+        "honest_count": {"genuine": 2, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "n/a",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Carries the per-iteration native_decide proofs. Scan-loop position matching for all 31 single-nonzero-byte positions, monotone flag property, generalized pair check, worst-case suffix-independence. The four-step proof strategy for nonzero-tail correctness (native verification + algebraic induction + value independence) is documented in the docstring. Sound craftsmanship; confidence floored slightly because the compile-cost engineering creates a fragile build dependency without changing the math."
+    },
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean": {
+      "confidence": 83,
+      "summary": "25 native_decide checks on Brainfuck scan-body across all (c8, c9) configurations; sorry-free.",
+      "axes": {
+        "honest_count": {"genuine": 9, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "n/a",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Final compile-cost shard. scanBody, scanBody_cell10_check, scanBody_postState_single, scanBody_wideTape_extract, bfRun_loop_step/exit, mkBitmapScanState, scanBodyPrefix_run, scanBody_eq_prefix_suffix, bfExecOne_pointer_shift, bfRun_tape_far. Each check verifies a concrete tape-region behavior by native_decide. No structural deficits; sound infrastructure."
+    },
+    "PhysProof/Foundations/ItFromBit/GapDetector.lean": {
+      "confidence": 88,
+      "summary": "Concrete 95-character BF gap-detector program (unary + bitmap encodings); 4 .sorry-db rows all done.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "The concrete 'Bit' — gapDetectorUnaryAST, gapDetectorUnaryStr, gapDetectorBitmapAST, gapDetectorBitmapStr. Two encodings (unary: cell i = 2/1, bitmap: 256 levels packed). Parser roundtrip parse_unary and parse_bitmap proved via native_decide. The 95-character bound on gapDetectorUnaryAST.length is the load-bearing fact for K_hasGap_bounded in KolmogorovComplexity.lean. Cubitt-Perez-Garcia-Wolf undecidability boundary explicit (file works only on finite spectra). Clean foundational build."
+    },
+    "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean": {
+      "confidence": 85,
+      "summary": "Hardware-in-the-loop bridge for BF gap detection; clean two-line proof routes hardware-spec faithfulness through bfRunOnInput.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Closes the loop on Wheeler's 'It from Bit' — proves any hardware satisfying HardwareSpec produces the same output as the abstract BF interpreter on gap detection. The 'axiom-free' choice is the right design — HardwareSpec is a Prop that must be proved per concrete hardware model rather than axiomatized. Session 165 strengthened the spec after audit (had been provably-too-weak). Proof is 2 lines: hspec prog input fuel [1] hgap. Small file, high integrity."
+    },
+    "PhysProof/Foundations/ItFromBit/Interpreter.lean": {
+      "confidence": 90,
+      "summary": "Fuel-bounded BF interpreter + soundness against operational semantics; sorry-free, fully documented.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Core trusted infrastructure. bfExecOne mirrors BFStep constructors. bfRun iterates with fuel. bfRunOnInput is the convenience wrapper. bfExecOne_implies_step and bfRun_agrees_with_step provide the semantic faithfulness — the bisimulation linking executable computation to inductive semantics (Winskel Ch.4 standard technique). Pure, well-documented, reliable. No external risk."
+    }
+  }
+}

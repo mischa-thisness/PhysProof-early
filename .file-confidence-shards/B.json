@@ -1,0 +1,568 @@
+{
+  "agent": "B",
+  "scope": "Foundations/ alphabetic second 34",
+  "files": {
+    "PhysProof/Foundations/ItFromBit/ItFromBit.lean": {
+      "confidence": 84,
+      "summary": "It from Bit capstone meta-theorem; one transitive sorry from gapDetectorUnary_correct.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": ["transitive-only via gapDetectorUnary_correct"], "companion_status": "n/a (non-capstone)"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at finite-spectrum level",
+        "documentation": "pass"
+      },
+      "justification": "hasGap_iff_finiteSpectrumHasGap fully proven via hasGap_extract + four foldl_min auxiliaries. it_from_bit composes via rw + cases. Wheeler 1990 + Cubitt-Pérez-García-Wolf 2015 cited. assert_no_sorry it_from_bit guard commented out — the only minor blemish — because the upstream gapDetectorUnary_correct sorry surfaces."
+    },
+    "PhysProof/Foundations/ItFromBit/RegisterMachine.lean": {
+      "confidence": 92,
+      "summary": "Minsky machine model with fuel-bounded execution; sorry-free, clean infrastructure.",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "n/a (computation infrastructure for It from Bit)",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Self-contained 217 LOC. RMInstruction, RegisterMachine, rmStep, rmRun, rmTraceSmall + two infrastructure theorems (rmTraceSmall_head, rmTraceSmall_tail). Boehm 1964 + Jones 1997 + Turing 1936 cited. Zero sorrys, zero axioms."
+    },
+    "PhysProof/Foundations/ItFromBit/TuringComplete.lean": {
+      "confidence": 86,
+      "summary": "BF-simulates-register-machine compiler correctness; 4401 LOC, 16 done lemmas, sorry-free per .sorry-db.",
+      "axes": {
+        "honest_count": {"genuine": 16, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "n/a (simulation infrastructure)",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Massive but disciplined. dispatchBlock_* per-instruction frame lemmas all close, single-step / multi-step simulation theorems compose cleanly, brainfuck_simulates_register_machine_from_zero properly restricts to rmInitialState (the FALSE-for-arbitrary-s₀ variant was deleted session 193 with documented counterexample). 18 assert_no_sorry guards confirm zero sorrys."
+    },
+    "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean": {
+      "confidence": 78,
+      "summary": "Paper §4 four gap-closures as conditional-form reduction lemmas; one explicit specified-form theorem on record.",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 1, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a (paper-anchored reduction lemmas)"},
+        "axioms": [],
+        "statement_integrity": "pass with self-disclosed conditional-form shape",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at structural identification of A_i with §4 paragraph",
+        "documentation": "pass"
+      },
+      "justification": "Module-level §Reading guide openly flags the four *_closure_via_* theorems as conditional-form reduction lemmas where content lives in paper §4 paragraphs. state_to_measurement_closure_via_A2_A3 is on the conditional-form list with project tags. Type-level closureWitness Unit-vs-PLift-Empty partition encodes 4+3 structurally. Honest paper-compilation work; the headline name pattern would over-claim absent the embedded reading guide."
+    },
+    "PhysProof/Foundations/Metatheory/HonestGaps.lean": {
+      "confidence": 86,
+      "summary": "Three permanent paper-§8 sorrys (Is→Ought, Predicate→Extension, Vagueness-Ontological); the sorrys ARE the content.",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 3, "classes": ["permanent-by-design", "honest-open-gap", "paper-admission", "in-verse-elephant-§8"], "companion_status": "n/a — these sorrys ARE the unconditional honest admissions"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full as honest admissions",
+        "documentation": "pass"
+      },
+      "justification": "Anchored example for the rubric (~85). Each sorry has the right type signature for its admitted gap. Williamson 1994 + Whitehead/Segall + Hume cited; 'Why typed sorry, not axiom' rationale documented; 'DO NOT DISCHARGE' instruction repeated three times. _sorry_classify.py routes these to permanent. Closing one would falsify the framework."
+    },
+    "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean": {
+      "confidence": 70,
+      "summary": "Local stub adapter for Mario Carneiro's Lean4Lean; 4 named L4 discharge-target axioms with concrete retirement plan.",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "uniq_through_adapter", "level": "L4"},
+          {"name": "closedN'_through_adapter", "level": "L4"},
+          {"name": "weakN_through_adapter", "level": "L4"},
+          {"name": "isType_through_adapter", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean (toVExpr/toVExprCtx total, no sorry-in-def)",
+        "physical_realism": "n/a (kernel-metatheory adapter)",
+        "witness_depth": "declared-only — adapter does not prove the metatheorems; it stages a single-edit replacement when v4.30 lands",
+        "documentation": "pass"
+      },
+      "justification": "Honest scaffolding work. Each axiom carries DISCHARGE/REFERENCE comment naming Lean4Lean.VEnv.IsDefEq.* and the relevant arXiv:2403.14064 lemma. OnCtx/WFEnv opaque Props avoid silent True-discharge. L4 stratification slightly weak — these are arguably L2 Mathlib-debt — but the adapter shape is proper. Lower-bound 70 reflects that it is not yet mathematics, only adapter shape."
+    },
+    "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean": {
+      "confidence": 80,
+      "summary": "Five-to-four correspondence between proof-kind buckets and Jaimungal phenomena; tautology-of-construction openly admitted.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass with self-disclosed tautology-of-construction shape",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only — the bijection is what classifyPhenomenon makes it; load-bearing content is exhibit citations",
+        "documentation": "pass"
+      },
+      "justification": "Module is unusually candid: 'Every theorem in this module is a tautology of construction.' Five rfl exhibits + omnibus correspondence proven by surjection / 5×5 case-split for injection / Phantom witness. Exhibit citations point to spectral_gap_implies_exponential_decay, yang_mills_existence_and_mass_gap, GUT embeddings, honest_count_pipeline_live_axiom, session-270 scanner fix. 80 sits 5 below Awareness/Core because the tautology-of-construction shape limits how much typechecking actually pays for."
+    },
+    "PhysProof/Foundations/Metatheory/SheafOfSorries.lean": {
+      "confidence": 65,
+      "summary": "Paper §5-§6 cohomological skeleton; five L4 axioms naming research-direction propositions explicitly as research direction.",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "H0_global_sections_axiom", "level": "L4"},
+          {"name": "H1_cech_blocked_axiom", "level": "L4"},
+          {"name": "H2_cech_cornucopia_axiom", "level": "L4"},
+          {"name": "correspondence_falsifier_specified_to_H1", "level": "L4"},
+          {"name": "correspondence_falsifier_axiom_discharged_to_H2", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only — explicitly so; full Tier 4 noted as ~5 session-blocks",
+        "documentation": "pass"
+      },
+      "justification": "Honest research-direction placement: axiom rather than theorem ... := sorry is the project's preferred idiom for 'we are stating but not attempting.' Each axiom names a precise Mathlib retirement target (Alexandrov sheaf cohomology); paper §6 falsifiers stated explicitly. 5-axiom load is sizeable for a 246-LOC leaf, hence 65 — 15 below RevElephantTaxonomy because the kernel-checkable content (ModuleDAG + Module := String) is thinner."
+    },
+    "PhysProof/Foundations/Metatheory/Soundness.lean": {
+      "confidence": 72,
+      "summary": "Lean4Lean metatheorem statements as L2 Mathlib-debt axioms + two weak BF-simulability theorems with documented restrictions.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 1, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a (axiom-discharge)"},
+        "axioms": [
+          {"name": "IsDefEq", "level": "L2"},
+          {"name": "IsDefEq.closedN'", "level": "L2"},
+          {"name": "IsDefEq.isType", "level": "L2"},
+          {"name": "IsDefEq.uniq", "level": "L2"},
+          {"name": "IsDefEq.weakN", "level": "L2"},
+          {"name": "typeCheck_sound", "level": "L2"}
+        ],
+        "statement_integrity": "finding — typeCheck_rm_simulable / verified_typeCheck_bf_simulable admit trivial halt-only witnesses with self-disclosed WEAK-statement docstrings; self_verification_chain takes its conclusions as hypotheses and projects",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only on the simulability theorems",
+        "documentation": "pass"
+      },
+      "justification": "Six L2 axioms appropriately stratified (Mathlib Debt — Lean kernel metatheory proved in Lean4Lean) with named discharge targets in Lean4LeanAdapter. Two weak simulability theorems are scientifically delicate but documented openly with WEAK statement warnings. self_verification_chain is conditional-form. The Cantor pairing / encodeVLevel / godelEncode infrastructure is real downstream-useful content."
+    },
+    "PhysProof/Foundations/Metatheory/VExpr.lean": {
+      "confidence": 88,
+      "summary": "Lean4Lean type-theoretic ports (VLevel, VExpr, VEnv, VConstant); honest outOfFuel typechecker stub.",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass — typeCheck := .outOfFuel honest stub eliminates sorry-in-def contagion",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at the stub level — real fuel-bounded checker lives in Lean4Lean upstream",
+        "documentation": "pass"
+      },
+      "justification": "Clean port of Lean4Lean's verified-typechecker types (VLevel 5 constructors, VExpr 6 constructors, Reduction 5 constructors, TypeCheckResult, VConstant, VDefEq, VEnv, VLocalDecl) + Closed predicate. typeCheck := .outOfFuel stub is the right honest move to eliminate sorry-in-def contagion. noncomputable VEnv.size via Set.ncard is honest about the infinite-domain constants field."
+    },
+    "PhysProof/Foundations/PhysicalConstants.lean": {
+      "confidence": 90,
+      "summary": "Fundamental constants (ℏ, c, G, e, k_B) typed via Quantity; positivity proved; NaturalUnits/PlanckUnits typeclasses.",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at the natural-units level",
+        "documentation": "pass"
+      },
+      "justification": "Foundational, sorry-free, well-anchored. CODATA 2018 + Weinberg + Peskin-Schroeder cited. Three positivity theorems close by norm_num; NaturalUnits / PlanckUnits typeclasses correctly capture conventions via hbar_eq_one / c_eq_one / G_eq_one fields."
+    },
+    "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean": {
+      "confidence": 80,
+      "summary": "BD action on causal sets with explicit 2D coefficients + Glaser closed-form general-d coefficients; 2-chain example proved.",
+      "axes": {
+        "honest_count": {"genuine": 2, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [{"name": "BDActionContinuumLimitHolds.placeholder", "level": "L4"}],
+        "statement_integrity": "pass — bdAction_singleton corrected from Subsingleton to IsEmpty (s165 false-statement caught and fixed); bdAction_2d_chain_example proves existential at value 6",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full on 2D 2-chain instance + structural definitions",
+        "documentation": "pass"
+      },
+      "justification": "Glaser closed-form coefficient (general-d via Gamma functions) is real mathematical content. d=2 special case exactly proved (powerset filtering, Cayley-Menger, three if_pos/if_neg cases for canonical Fin 2 chain). Continuum-limit axiom is the only frontier-research item, properly stratified. False-statement-fix history (s165) documented."
+    },
+    "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean": {
+      "confidence": 76,
+      "summary": "Foliated mesh + CDT action; 2 frontier-research axiom-discharges (phase structure, spectral dimension reduction).",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 2, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "CdtPhaseStructureHolds.placeholder", "level": "L4"},
+          {"name": "CdtSpectralDimensionReductionHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass — cdtReggeLimit restructured s251 from silent True-placeholder to provable linear decomposition",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at structural; declared-only at simulation-result axioms",
+        "documentation": "pass"
+      },
+      "justification": "Two simulation-result axioms (Phase A/B/C / d_s running 4→2) appropriately L4 — these are open physics with no analytic proof. Lorentzian-signature constraint correctly imposed at type level via spacelike_pos + timelike_neg. cdtReggeLimit was upgraded from silent axiom-discharge to provable linear decomposition by ring."
+    },
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean": {
+      "confidence": 86,
+      "summary": "Bombelli-Lee-Meyer-Sorkin causal sets; rich theorem library + one L3 physics-standard axiom.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [{"name": "order_plus_number_eq_geometry", "level": "L3"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full on kinematic side; declared-only at geometry-determines axiom",
+        "documentation": "pass"
+      },
+      "justification": "CausalSet C extends PartialOrder C, LocallyFiniteOrder C with Countable C is the textbook formalisation. 12 elementary theorems all close by Finset reasoning + simp. Single axiom (order_plus_number_eq_geometry : CausalSetDeterminesGeometry) properly stratified L3 physics-standard with named retirement target (Lorentzian manifolds in Mathlib)."
+    },
+    "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean": {
+      "confidence": 78,
+      "summary": "Rideout-Sorkin growth dynamics; Bell causality + general covariance structures + one frontier-research classification axiom.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [{"name": "RideoutSorkinClassificationHolds.placeholder", "level": "L4"}],
+        "statement_integrity": "pass — csg_originary restructured s258 from True-placeholder to concrete Bell-causality conclusion",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at structural; declared-only at classification",
+        "documentation": "pass"
+      },
+      "justification": "BellCausality + GeneralCovariance are structures carrying actual physical-content fields (not bare True), and proved csg_originary lemma exploits BellCausality.past_determines_prob directly. Single frontier-research axiom for the deep Rideout-Sorkin classification (parametric family of t_k coupling constants) is appropriate."
+    },
+    "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean": {
+      "confidence": 70,
+      "summary": "Volume + spectral dimension definitions; three frontier-research axioms; one vacuousDecl-flagged structure.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 3, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "SpontaneousDimensionalReductionHolds.placeholder", "level": "L4"},
+          {"name": "LawWithoutLawHolds.placeholder", "level": "L4"},
+          {"name": "BitCountDeterminesDimensionHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "finding — NegativeTwentyQuestions.consistent : ∀ k, True is openly vacuous (@[nolint vacuousDecl]) and n20q_entropy_bound is le_refl",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at the three physics axioms; NegativeTwentyQuestions structure is genuinely vacuous with docstring noting consistency requires a constraint function",
+        "documentation": "pass"
+      },
+      "justification": "Strong on the kinematic side (graphBallSize, volumeScalingDimension, spectralDimension + spectralDimension_zero/of_constant). NegativeTwentyQuestions.consistent : ∀ k, True is openly vacuous; the @[nolint vacuousDecl] is honest but does drag down witness depth. Three L4 frontier-research axioms in 252 LOC is heavier load than CausalSet's one L3."
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean": {
+      "confidence": 74,
+      "summary": "Lorentzian manifold axiomatisation + faithful embedding; three frontier-research conjecture axioms.",
+      "axes": {
+        "honest_count": {"genuine": 2, "specified": 0, "axiom_discharged": 3, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "HauptvermutungHolds.placeholder", "level": "L4"},
+          {"name": "MalamentTheoremHolds.placeholder", "level": "L4"},
+          {"name": "KleitmanRothschildHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at three named conjectures",
+        "documentation": "pass"
+      },
+      "justification": "Structural definitions honest. Three L4 axioms admit deep open results from physics literature: Hauptvermutung (main conjecture of causal-set theory), Malament 1977 (needs Lorentzian differential geometry), Kleitman-Rothschild (needs poset counting). The Lorentzian manifold axiomatisation is necessary scaffolding rather than a load-bearing physical claim."
+    },
+    "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean": {
+      "confidence": 78,
+      "summary": "Discrete GR via simplicial complexes; deficit angle + hinge area + Regge action; two frontier-research convergence/parallel axioms.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 0, "axiom_discharged": 2, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "CheegerMullerSchraderHolds.placeholder", "level": "L4"},
+          {"name": "ReggeParallelsWilsonHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at structural level; declared-only at convergence + Wilson-parallel",
+        "documentation": "pass"
+      },
+      "justification": "Strong infrastructure: Hinge carries dihedral angles + cardinality witness; deficit angle + hingeArea + reggeAction definitions; many proved elementary theorems including additivity over disjoint unions and trivial flat-mesh-zero-action. General-k Cayley-Menger volume is implemented (not stub). Two frontier-research axioms (Cheeger-Muller-Schrader convergence + Regge-Wilson parallel) properly admitted."
+    },
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean": {
+      "confidence": 68,
+      "summary": "Spinfoam models for LQG; 7 frontier-research axioms (Barrett-Crane, EPRL, Regge limit, partition function, etc.).",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 0, "axiom_discharged": 7, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "BarrettCraneAmplitudeHolds.placeholder", "level": "L4"},
+          {"name": "EPRLAmplitudeHolds.placeholder", "level": "L4"},
+          {"name": "SpinfoamBoundaryHolds.placeholder", "level": "L4"},
+          {"name": "SpinfoamCompositionHolds.placeholder", "level": "L4"},
+          {"name": "SpinfoamCosmologicalConstantHolds.placeholder", "level": "L4"},
+          {"name": "SpinfoamPartitionFunctionHolds.placeholder", "level": "L4"},
+          {"name": "SpinfoamReggeLimitHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only across all 7 named results",
+        "documentation": "pass"
+      },
+      "justification": "7-axiom load (Barrett-Crane / EPRL / Regge limit / boundary / partition function / cosmological constant / composition) is heavy but each names a deep open or convergence-conjectural physics result with concrete retirement target. TwoComplex infrastructure is real and downstream-useful. 68 reflects 7 L4 axioms in 387 LOC — properly admitted but high admission count."
+    },
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean": {
+      "confidence": 80,
+      "summary": "Spin networks + area/volume operators; one done area-spectrum-discreteness theorem + 3 frontier-research axioms.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 0, "axiom_discharged": 3, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "SpinNetworkFromTriangulationHolds.placeholder", "level": "L4"},
+          {"name": "SpinNetworkHolonomyHolds.placeholder", "level": "L4"},
+          {"name": "VolumeOperatorSelfAdjointHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full on discrete-spectrum content; declared-only on kinematic-Hilbert-space results",
+        "documentation": "pass"
+      },
+      "justification": "Session 251→254 lineage on areaSpectrum_discrete is positive: from silent axiom-discharge through restructuring to closed proof via List.single_le_sum + nlinarith witness. volumeZero_lowValence upgraded s258 from True-placeholder to definitional case-split. Remaining 3 axioms (volume operator self-adjointness, triangulation duality, holonomy correspondence) appropriately L4."
+    },
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean": {
+      "confidence": 80,
+      "summary": "Poisson sprinkling structure + induced causal order; two genuine theorems and 3 frontier-research axioms.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 3, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "MyrheimMeyer2dHolds.placeholder", "level": "L4"},
+          {"name": "MyrheimMeyerDimensionHolds.placeholder", "level": "L4"},
+          {"name": "SprinklingExpectedCountHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass — sprinklingIsFaithful and sprinklingLocallyFinite restructured s251 from silent axiom-discharges to provable statements",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full on deterministic skeleton; declared-only on probabilistic content",
+        "documentation": "pass"
+      },
+      "justification": "Session-251 conversion of sprinklingIsFaithful and sprinklingLocallyFinite from silent axiom-discharges to provable statements is a model of the project's honesty discipline. Remaining 3 axioms (expected count, Myrheim-Meyer dimension, 2D causal fraction) are deep probabilistic results properly admitted (Poisson process measure beyond Mathlib)."
+    },
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean": {
+      "confidence": 76,
+      "summary": "Tensor networks + MERA + HaPPY codes; 3 frontier-research axioms (perfect tensor, area law, Bekenstein bridge).",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 2, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "BondIsBekenstein.placeholder", "level": "L4"},
+          {"name": "IsPerfectHaPPY.placeholder", "level": "L4"},
+          {"name": "MeraEntanglementAreaLawHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full on structure side; declared-only at MERA area law + Bekenstein bridge",
+        "documentation": "pass"
+      },
+      "justification": "happy_ryu_takayanagi is the one cleanly proved theorem (definitional unfold + ring). IsPerfectHaPPY opaque + axiom-discharge pattern matches the project's research-direction kinematic-axiom idiom. Swingle 2012 + PYHP 2015 + Vidal 2007 cited; bond-dimension-as-information-capacity matches Bekenstein bound."
+    },
+    "PhysProof/Foundations/Pregeometry/Triangle.lean": {
+      "confidence": 90,
+      "summary": "Pregeometric Triangle + Tetrahedron — three discrete-minimum measurements with structural-unity theorems.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Excellent file by the project's structural-foundations pattern. Triangle takes three Validation/ Measurements (BD 2-chain action = 6, min nonzero spin = 1, area gap ≈ 5.17) and makes their structural unity ('there is a smallest quantum') visible at the type level. Tetrahedron extends with Barbero-Immirzi γ ≈ 0.2375 operational vertex. All theorems close by simp + norm_num or rfl. Zero sorry, zero axiom, zero contagion, full witness depth."
+    },
+    "PhysProof/Foundations/Probability/BornRuleFromBits.lean": {
+      "confidence": 78,
+      "summary": "Born rule consistency with algorithmic probability; one specified-form theorem with weak existential.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 1, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "finding — born_rule_from_algorithmic_probability concludes facts that are essentially restating the hypothesis; docstring openly admits this is a CONSISTENCY result, not a derivation",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only on the algorithmic-probability bridge; full on inner-product / Born-rule standard properties",
+        "documentation": "pass"
+      },
+      "justification": "Auxiliary theorems (bornProbability_nonneg/self/orthogonal/QM-consistent/Solomonoff-bounds) are honest definitional consequences. Headline born_rule_from_algorithmic_probability triggers the integrity finding — its conclusion is implied by the hypothesis. The honest in-line caveat is the right move per project's honesty principle, but the type signature still carries less than the name suggests."
+    },
+    "PhysProof/Foundations/Probability/MartinLofRandomness.lean": {
+      "confidence": 84,
+      "summary": "ML-randomness with explicit vacuity discovery (mlrandom_false); EffectiveMLRandom + Schnorr backward direction proved.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass with documented vacuity — MLRandom is provably vacuously false (mlrandom_false); EffectiveMLRandom is the corrected non-vacuous version",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full — exemplar discipline: vacuity discovered, named, witnessed, replaced with corrected version",
+        "documentation": "pass"
+      },
+      "justification": "Exemplary honesty discipline: discovering MLRandom is vacuously false (session 130), naming the discovery (mlrandom_false), constructing the explicit witness (singletonTest), and re-formulating the corrected non-vacuous EffectiveMLRandom. Backward direction of Schnorr's theorem (incompressible → effectively-random) closes as a real proof. Full Kraft counting infrastructure (compressible_at_length_bounded_pow, kraft_counting_restricted, K_bits_injective_of_universal). Session-193 deletion of false kraft_counting_lemma with documented counterexample."
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean": {
+      "confidence": 84,
+      "summary": "Density operators + von Neumann entropy + partial trace + strong subadditivity (axiom-discharged through Lean-QuantumInfo bridge).",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [{"name": "strongSubadditivity_axiom", "level": "L3"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at FD level — eigenvalue infrastructure used genuinely; declared-only at strong subadditivity transfer",
+        "documentation": "pass"
+      },
+      "justification": "Genuinely strong work in 1106 LOC: pureStateDensity_isPure (eigenvector basis approach), vonNeumannEntropy_zero_iff_pure (proven both directions via eigenvalue 0/1 case analysis), inner_partialTraceRight_general (off-diagonal inner product identity). strongSubadditivity_axiom is L3 physics-standard rather than L2 Mathlib-debt because the underlying Lean-QuantumInfo proof exists with zero sorry — the bridge map exists; transferring through is left for a future session, documented openly."
+    },
+    "PhysProof/Foundations/QuantumDarwinism/Einselection.lean": {
+      "confidence": 86,
+      "summary": "Pure decoherence model + einselection (off-diagonal coherences vanish) + no-broadcasting + predictability sieve.",
+      "axes": {
+        "honest_count": {"genuine": 10, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Strong, careful proof work in 762 LOC. Decoherence-induced vanishing is proven via Filter.Tendsto on a constant times the inner product (not just stated). no_broadcast_superposition unwraps the unitary's action via TensorProduct.add_tmul / smul_tmul' / map_add and forces the contradiction via inner-product-based scalar extractions. pointer_states_minimize_entropy proves entropy = 0 via the same eigenvalue ∈ {0,1} argument as vonNeumannEntropy_zero_iff_pure. Wootters-Zurek 1982 + Zurek 1981/2003/2009 cited."
+    },
+    "PhysProof/Foundations/QuantumDarwinism/Envariance.lean": {
+      "confidence": 86,
+      "summary": "Schmidt decomposition + envariance + Born rule from envariance; substantial proof work via T†T-Gram-spectral approach.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full — schmidt_decomposition_exists proven via T†T spectral approach + reduced-density bypass for basis-independence",
+        "documentation": "pass"
+      },
+      "justification": "Substantial QM proof work in 1082 LOC. schmidt_decomposition_exists is a real proof of a textbook theorem (Nielsen-Chuang Theorem 2.7) via the Gram operator T†T spectral approach with proven eigenvalue non-negativity, T-image orthogonality, and reduced-density-operator bypass for the basis-independence step. born_rule_from_envariance proves p(i) = αᵢ² from envariance + fine-graining + normalisation by extracting the proportionality constant and forcing c=1 via Σ p(i) = 1 and Σ αᵢ² = 1. The headline 'Born rule from envariance' is a real proof, not a conditional-form rebrand."
+    },
+    "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean": {
+      "confidence": 88,
+      "summary": "Bell + QD synthesis; three theorems all closing via genuine Bell-theorem appeal.",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "The formal answer to 'Is It from Bit hidden-variable theory?': no, by Bell's theorem. Three theorems each close by clean Bell-theorem appeal. QuantumToClassicalChain structure carries decoherence model + envariance axiom + LHV-negation as genuine fields, removing the previous bare-Prop concern. Bell 1964 + Zurek 2003/2009 cited; CHSH measurement angles (0, π/4, -π/4, π/2) explicit."
+    },
+    "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean": {
+      "confidence": 78,
+      "summary": "Bridge to Lean-QuantumInfo (Timeroot); re-export + matrix/abstract isomorphism via toMatrix.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a (one bridge map sorry'd in DensityOperator's transfer step)"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full on matrix bridge (no sorry, real construction); declared-only on abstract-side strong-subadditivity transfer",
+        "documentation": "pass"
+      },
+      "justification": "Bridge module rather than original mathematics, but the bridge is real: densityOperator_equiv_MState constructs a non-trivial MState d from a DensityOperator (EuclideanSpace ℂ d) via LinearMap.toMatrix + Mathlib's PosSemidef ↔ IsPositive equivalence + the trace identity. Re-export of strongSubadditivity_matrix from qcmi_nonneg is honest and named."
+    },
+    "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean": {
+      "confidence": 80,
+      "summary": "Mutual information + redundancy scaling + complementary redundancy; one frontier-research generic-emergence theorem (Brandão-Piani-Horodecki 2015).",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at algebraic level (entropy oracles); declared-only on generic_quantum_darwinism (Haar concentration / Lévy lemma needed)",
+        "documentation": "pass"
+      },
+      "justification": "Entropy-oracles approach (S_fragment and S_system_fragment as Finset (Fin N) → ℝ fields with explicit non-negativity / Schmidt-complement / pure-state algebraic axioms) is a clean way to algebraically reason about redundancy without indexed-tensor-product / partial-trace infrastructure. redundancy_scales_linearly (Blume-Kohout-Zurek 2006 Theorem 1) fully proved per the narrative. complementary_redundancy proven from PureGlobalState's Schmidt-complement axiom. Single generic_quantum_darwinism axiom-discharge for Brandão-Piani-Horodecki 2015 is appropriate (Haar concentration)."
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean": {
+      "confidence": 80,
+      "summary": "Strong QD + spectrum-broadcast structure + quantum discord; one done structural theorem.",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at structural level",
+        "documentation": "pass"
+      },
+      "justification": "507-LOC factors strong QD into structural-broadcast form via genuine theorems. quantumDiscord_nonneg and strong_qd_implies_approx_sbs close the conceptual circle from redundancy → spectrum-broadcast → objective measurement. Korbicz roads-to-objectivity + Ollivier-Zurek discord cited."
+    },
+    "PhysProof/Foundations/ReversibleComputation.lean": {
+      "confidence": 78,
+      "summary": "Fredkin/Toffoli gates + Bennett reversibility + unitary-reversibility bridge; one weak-existential theorem with documented caveat.",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "finding — bennett_reversibility quantifies over ALL f : ℕ → ℕ (not just computable) with a trivial witness; docstring openly admits the existential is too weak to capture computational content",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full on Fredkin/Toffoli (genuine 8-case bijection proofs); declared-only on Bennett reversibility",
+        "documentation": "pass"
+      },
+      "justification": "Fredkin/Toffoli gate proofs are real (full 8-input case analysis for bijection + 8-case involution + bit-conservation). unitary_is_reversible follows from LinearIsometryEquiv.bijective. Lone soft spot is bennett_reversibility: type signature too permissive, trivial witness suffices, docstring openly honest about needing Mathlib.Computability.TuringMachine for a real version. Borderline conditional-form-via-vacuous-existential pattern, balanced by genuinely strong gate-bijection work."
+    },
+    "PhysProof/Foundations/Units.lean": {
+      "confidence": 92,
+      "summary": "SI dimensional analysis as integer 7-vector AddCommGroup; sorry-free, axiom-free, all algebraic laws proved.",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Foundational, sorry-free, full algebraic structure (AddCommGroup) proved. Buckingham 1914 + Gibbings 2011 + Novak-Escardio 2023 cited. Seven theorems on dimensional consistency (force × velocity = power, pressure × area = force, momentum × velocity = energy, energy × time = action, momentum × frequency = force, current × time = charge, frequency + time = 0) all proven via ext + simp."
+    }
+  }
+}

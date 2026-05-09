@@ -1,0 +1,216 @@
+{
+  "agent": "F",
+  "scope": "Targets/",
+  "files": {
+    "PhysProof/Targets/ConstructiveProofChain.lean": {
+      "confidence": 32,
+      "summary": "DAG architecture file; honest rfl/decide theorems but kernel-poisoned via sorry'd-def imports.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "not applicable - no headline conjectures stated"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "poisoned via constructiveProofChain (CRITICAL, 17 downstream)",
+        "physical_realism": "pass",
+        "witness_depth": "full at architectural-record level, declared-only for underlying physics via imports",
+        "documentation": "pass"
+      },
+      "justification": "All theorems decided by rfl/decide on literal record data; statements are honest. Critical kernel-level contagion: `def constructiveProofChain` at line 246 imports 13 modules whose sorry'd defs (LatticeGaugeTheory, TransferMatrix, ContinuumLimit) flow through, poisoning 17 downstream declarations per .contagion-db. CLAUDE.md anchors this at ~30 because contagion floors confidence regardless of local honesty."
+    },
+    "PhysProof/Targets/DigitalPhysicsBootstrap.lean": {
+      "confidence": 76,
+      "summary": "Self-referential capstone with 1 done sorry; substantive Landauer + capstone proofs, removed two redundant axioms in s269.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 2, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 1, "classes": ["done"], "companion_status": "no companion needed - kernel_simulable_by_bf retired with native_decide proof"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at the explicit type-checker level (KernelComputation := List KernelReduction is a stub symbol list)",
+        "documentation": "pass"
+      },
+      "justification": "Removed two redundant axioms (computation_is_physical, physics_is_computable) in s269 once it_from_bit and landauerBound_pos made them unnecessary. universe_is_typechecker is genuine composition through proved it_from_bit; Landauer bridge uses real real-analysis (positivity + log_pos). digital_physics_bootstrap and verified_digital_physics_bootstrap remain conditional-form without _unconditional companions, and the kernel-as-physical-process claim rides on a stub witness, capping confidence below 80."
+    },
+    "PhysProof/Targets/GrandUnification.lean": {
+      "confidence": 64,
+      "summary": "Real CompactSimpleLieGroup transfer + 4 done sorries; capstones conditional-form taking YM mass gap; missing *_unconditional.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 4, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 4, "classes": ["done"], "companion_status": "missing - no _unconditional companion for grand_unified_proof_su5/spin10/mass_gap_universality/grand_unified_bootstrap"},
+        "axioms": [{"name": "BekensteinVerificationBoundHolds.placeholder", "level": "L4"}],
+        "statement_integrity": "finding - 4 of 5 capstones conditional-form, none has *_unconditional companion",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only - Higgs symmetry breaking via opaque vevStabilizer, anomaly cancellation via opaque term",
+        "documentation": "pass"
+      },
+      "justification": "Real instance-transfer mathematics in instCompactSimpleLieGroupSU_mathlib (six fields including continuous mul/inv, compact, connected, t2, non_abelian, simple, noSmallSubgroups via suEquiv/suHomeomorph). But four headline capstones are conditional-form taking YM mass gap as hypothesis and projecting via tuple. None has _unconditional companion despite session 247 establishing the convention. Rubric-anchored example pins this band at 50-60; the genuine instance-transfer work and L4 (not L5) placeholder lifts it modestly to mid-60s."
+    },
+    "PhysProof/Targets/HolographicEntropy.lean": {
+      "confidence": 60,
+      "summary": "Four headline holography capstones axiom-discharged via L4 placeholders without *_unconditional companions.",
+      "axes": {
+        "honest_count": {"genuine": 2, "specified": 0, "axiom_discharged": 4, "vacuous": 0},
+        "open_sorrys": {"count": 4, "classes": ["done"], "companion_status": "missing - no _unconditional for bousso/casini/holographic_principle/entanglement_is_geometry"},
+        "axioms": [{"name": "BoussoBoundHolds.placeholder", "level": "L4"}, {"name": "CasiniBoundHolds.placeholder", "level": "L4"}, {"name": "HolographicPrincipleHolds.placeholder", "level": "L4"}, {"name": "EntanglementIsGeometryHolds.placeholder", "level": "L4"}],
+        "statement_integrity": "finding - four capstones unfold to opaque Props with no internal structure",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "finding - the four headline statements are opaque Prop wrappers, not the actual physical formulas",
+        "witness_depth": "declared-only - opaque Props throughout",
+        "documentation": "pass"
+      },
+      "justification": "Two RT lemmas (ryuTakayanagi_nonneg, rt_subadditivity) are honest real-analysis. Four headline capstones discharged against L4 opaque-Prop placeholders with no *_unconditional companions. The s243 True->opaque-Prop upgrade was real progress for #print axioms visibility but the kernel-checked statements carry no internal structure. The four core holographic claims (Bousso bound S(L)<=A(B)/(4G), Casini's S(rho||sigma)>=0 derivation, holographic principle dof~Area, ER=EPR) live only in docstrings."
+    },
+    "PhysProof/Targets/ItFromBitBridge.lean": {
+      "confidence": 84,
+      "summary": "Genuine forward + reverse spectral bridges; vacuous-exfalso theorem retired s269; rich session 339 retirement of helper axiom.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 4, "classes": ["done"], "companion_status": "complete - bit_implies_it_unconditional companion proved s258; vacuous bit_implies_it removed s269"},
+        "axioms": [{"name": "mathlib_debt_spectralMeasure_vanishes_off_spectrum", "level": "L3"}],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Calibrated example of how Targets/ should look post-s247. Vacuous-exfalso theorem REMOVED in s269 per CLAUDE.md rule 5. Conditional-form companion bit_implies_it_unconditional (s258) proved via uniform-Delta_0 quantifier swap. Helper axiom mathlib_debt_spectralMeasure_Ici_nonzero_of_excited RETIRED in s339 with rich case-split + sigma-additivity proof. Single remaining L3 axiom (Reed-Simon Vol I Thm VII.2 reverse direction) has named retirement target. it_from_bit_bridge forward direction is genuine ~60-line proof using spectrum_avoids_gap + interval_cases. Highest in-shard rating below the AWARENESS Core anchor; one L3 axiom keeps it from the 90s."
+    },
+    "PhysProof/Targets/ItFromBitUAT.lean": {
+      "confidence": 88,
+      "summary": "Pure repackaging of fully-proved s249 UAT into a continuous-physics digital-encoding kernel; no new obligations.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "not applicable - no conditional-form theorems"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass",
+        "witness_depth": "full - explicit Cybenko parameter matrices via s249",
+        "documentation": "pass"
+      },
+      "justification": "Strongest file in the Targets/ shard. Every theorem reduces to s249's universal_approximation_scalar_unconditional (430 lines, 0 sorry, 0 axiom). No conditional-form, no axiom-discharge, no vacuous patterns. The 'what this does NOT claim' disclaimer in the docstring matches the AWARENESS-paper-§4 negative-propositions discipline. DigitalEncoding is exactly the right finite-parameter MLP shape for Wheeler's thesis. Below the 92 anchor only because the content is derivative of upstream s249 work."
+    },
+    "PhysProof/Targets/MassGapFromLattice.lean": {
+      "confidence": 62,
+      "summary": "Largest file with 23 done sorries; honest mass-gap-from-eigenvalue-gap reduction + sSup helpers + many genuine spectral lemmas + 2 conditional-form capstones with one _unconditional.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 2, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 23, "classes": ["done"], "companion_status": "partial - lattice_to_wightman_unconditional companion exists (s250); lattice_massGap_uniform lacks companion"},
+        "axioms": [],
+        "statement_integrity": "pass - conditional-form annotations explicit",
+        "contagion": "clean at headline per .contagion-db; transitive contagion via transferMatrix_memLp's L^2 sorry",
+        "physical_realism": "pass at formulation; trivial-vacuum acknowledged in unconditional capstone",
+        "witness_depth": "declared-only at trivial-vacuum level for unconditional capstone; substantive content lives in lattice_massGap_pos with Mathlib-blocked spectral facts",
+        "documentation": "pass"
+      },
+      "justification": "1564 LOC with substantial genuine content: Wilson action, transfer matrix as Bochner kernel, sSup helpers, transferMatrix_bounded/contraction/eigenvalue_gap, massGap_pos_of_eigenvalue_gap (full real-analysis reduction). Two headline capstones (lattice_massGap_uniform, lattice_to_wightman) are conditional-form. lattice_to_wightman_unconditional (s250) is honest composition through trivialOSTheory + ym_os_has_mass_gap + os_reconstruction_with_mass_gap_and_nontriviality_axiom, openly admitting present trivial-vacuum placeholder is structural-only. Mid-Targets band: rich infrastructure plus explicit honest acknowledgement of which witness is real and which is stub."
+    },
+    "PhysProof/Targets/MassGapFromOS.lean": {
+      "confidence": 67,
+      "summary": "Sorry-free ymOSTheory (6 OS axioms for trivial vacuum) + honest _unconditional companion via principled Mathlib-debt axiom.",
+      "axes": {
+        "honest_count": {"genuine": 9, "specified": 2, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 12, "classes": ["done"], "companion_status": "complete - os_reconstruction_with_mass_gap_unconditional companion proved s250"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass at structural level; trivial-vacuum acknowledged",
+        "witness_depth": "declared-only at trivial-vacuum level (Schwinger functions identically zero for n>=1; YMEuclideanMeasure is the zero measure)",
+        "documentation": "pass"
+      },
+      "justification": "ymOSTheory has all 6 OS axiom fields proved (OS0-OS4 + temperedness) for the trivial vacuum (S_n=0 for n>=1). Honest companion os_reconstruction_with_mass_gap_unconditional (s250) does real work: have hΔ := hgap.1, construct Nonempty (yangMillsFieldContent G) from lieDim_pos, invoke axiom, repackage. YMEuclideanMeasure is the zero measure with explicit honest placeholder docstring ('the zero measure satisfies none of [the physically correct conditions]'). Rated mid-Targets because the trivial-vacuum strategy is honest as structural closure but admits the substantive YM measure remains the open Clay problem."
+    },
+    "PhysProof/Targets/NeuralVerification.lean": {
+      "confidence": 78,
+      "summary": "Genuinely-proved s249 scalar UAT + IBP soundness + conditional-form neural-gap-detection capstone + honest split for spectral continuity.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 3, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 6, "classes": ["done"], "companion_status": "partial - s251 deleted tautological universal_approximation_scalar; neural_extends_bf_gap_detection_unconditional in NeuralGapDetection.lean"},
+        "axioms": [],
+        "statement_integrity": "pass - s345 split exposes Mathlib-blocked slice honestly",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass",
+        "witness_depth": "full at scalar UAT (explicit Cybenko parameters); declared-only at multi-D / spectral-gap (delegates to upstream Mathlib-debt)",
+        "documentation": "pass"
+      },
+      "justification": "Genuine s249 Cybenko PL-interpolant construction (200+ lines, no axiom dependency) is the load-bearing real proof. s251 deletion of conditional-form universal_approximation_scalar removed a tautology. s345 spectralGapMatrix_continuous_split exposes the n-2 vs n-1 eigenvalue continuity slices separately, honestly cross-referencing s344's sorry-free smallest-eigenvalue work. Three conditional-form capstones (neural_extends_bf_gap_detection, neural_simulation_thesis, neural_yangmills_gap_bound) keep this below 80, but the unconditional s249 UAT delivers a stronger basis than most Targets/ files."
+    },
+    "PhysProof/Targets/PregeometryTarget.lean": {
+      "confidence": 50,
+      "summary": "Six headline pregeometry capstones all axiom-discharged via L4 placeholder Props; no *_unconditional companions; minimal proof content.",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 0, "axiom_discharged": 6, "vacuous": 0},
+        "open_sorrys": {"count": 6, "classes": ["done"], "companion_status": "missing - no _unconditional for any of pregeometry_thesis/bits_to_geometry/geometry_to_gravity/gravity_to_matter/the_bootstrap/universe_bit_count_bound"},
+        "axioms": [{"name": "PregeometryThesisHolds.placeholder", "level": "L4"}, {"name": "BitsToGeometryHolds.placeholder", "level": "L4"}, {"name": "GeometryToGravityHolds.placeholder", "level": "L4"}, {"name": "GravityToMatterHolds.placeholder", "level": "L4"}, {"name": "BootstrapHolds.placeholder", "level": "L4"}, {"name": "UniverseBitCountBoundHolds.placeholder", "level": "L4"}],
+        "statement_integrity": "finding - all six headline theorems are opaque-Prop wrappers with no *_unconditional companions",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "finding - the four bridge theorems reference real physics in docstrings but kernel-checked statements are opaque Prop wrappers",
+        "witness_depth": "stub witness throughout - opaque Props discharged by single axiom",
+        "documentation": "pass"
+      },
+      "justification": "Worst-case rubric example: six axiom-discharged capstones against L4 placeholder Props with no *_unconditional companions. The s243 audit upgraded bodies from True := trivial to <Foo>Holds.placeholder (real progress for #print axioms), but the underlying pattern is six bare-Prop axioms with no internal content. Heavy 11-import surface without correspondingly heavy proof content. Lowest in the Targets/ band aside from ConstructiveProofChain's contagion floor."
+    },
+    "PhysProof/Targets/RiemannHypothesis.lean": {
+      "confidence": 78,
+      "summary": "Berry-Keating axiomatic closure via named structural property; rich Path β projections; honest spectral bridge.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 1, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 6, "classes": ["done"], "companion_status": "complete - berryKeatingConjecture_unconditional companion proved s250; iter-15 named-property pattern s346"},
+        "axioms": [{"name": "berry_keating_operator_existence_axiom", "level": "L2"}, {"name": "MontgomeryPairCorrelationHolds.placeholder", "level": "L4"}, {"name": "ConnesTraceFormulaHolds.placeholder", "level": "L4"}],
+        "statement_integrity": "pass - named-structural-property pattern provides stable Path β surface",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at L2 axiom layer; full witness for property manipulations once axiom granted",
+        "documentation": "pass"
+      },
+      "justification": "Targets/ template for axiom-discharged capstones done well: L2 axiom named with concrete retirement plan (Connes / direct H=xp), unconditional companion exists and is honest (first tactic is obtain, performs genuine destructure-and-weaken on the iter-15 named property). 7 Path β projection theorems (criticalLineDecomposition, zero_decomposition_at, zero_re_eq_half, all_zeros_on_critical_line, nonempty_operator, spectralBridge_apply, toExistential, toNonemptyExistential) do real kernel work. Two L4 placeholder axioms (Montgomery, Connes) lower the rating slightly; central existence claim still rides on L2 axiom encapsulating the entire Hilbert-Polya program."
+    },
+    "PhysProof/Targets/SpectralGapHierarchy.lean": {
+      "confidence": 75,
+      "summary": "Strong narrative file; genuine confinement + s248 weak unconditional + s250 honest hierarchy composition + sorry-free undecidability pairing.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 2, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 4, "classes": ["done"], "companion_status": "complete - atoms_form_crystals_unconditional s248, spectral_gap_hierarchy_unconditional s250"},
+        "axioms": [],
+        "statement_integrity": "pass - s244 hierarchy_meets_undecidability upgraded from partial-True audit finding",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - HasMassGap = HasBandGap by rfl; chain QCD->band-gap honestly framed as not constructively derived",
+        "witness_depth": "full for structural claims; declared-only for physical chain QCD->band-gap",
+        "documentation": "pass"
+      },
+      "justification": "Two _unconditional companions exist (atoms_form_crystals_unconditional s248, spectral_gap_hierarchy_unconditional s250) and both do real work: half-pos witness and silicon-band-gap composition with Δ_qcd as hopping parameter. hierarchy_meets_undecidability (s244) was upgraded from partial-True audit finding to genuine pairing of concrete halting witness with spectral_gap_undecidable. The s250 docstring's 'this is honest in scaling but not a Hastings-Koma physical derivation' disclaimer matches the AWARENESS-paper-§4 honesty pattern. HasMassGap=HasBandGap by rfl is the philosophical payoff."
+    },
+    "PhysProof/Targets/SpectralGapUndecidability.lean": {
+      "confidence": 76,
+      "summary": "Substantial sorry-free infrastructure + honest CPGW reduction via Mathlib-debt axiom triple + s346 iter-14 named-property Path β layer.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 1, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 16, "classes": ["done"], "companion_status": "complete - spectral_gap_halting_reduction_unconditional s250, iter-14 restated s346"},
+        "axioms": [{"name": "cubitt_perez_wolf_encoding", "level": "L2"}, {"name": "cubitt_perez_wolf_encoding_computable", "level": "L2"}, {"name": "cubitt_perez_wolf_encoding_halting", "level": "L2"}, {"name": "finite_lattice_gap_decidable_axiom", "level": "L2"}],
+        "statement_integrity": "pass - spectral_gap_undecidable performs honest reduction (~30 lines), not naked axiom dispatch",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - 2D translation-invariant nearest-neighbour formulation matches CPGW exactly",
+        "witness_depth": "full for the spectral_gap_undecidable reduction; declared-only at L2 axiom triple layer",
+        "documentation": "pass"
+      },
+      "justification": "Strong milestone-class file. Honest payoff is spectral_gap_undecidable, which performs real reduction to Mathlib's Nat.Partrec.Code.halting_problem via ComputablePred.computable_iff (not axiom dispatch). s346 iter-14 named-structural-property layer (CubittPerezWolfEncodingProperty) gives stable Path β surface with 8 honest projection theorems. Three L2 axioms encapsulate exactly what the 146-page CPGW paper proves with concrete retirement plan (Robinson aperiodic tilings + QPE + frustration-free + thermodynamic-limit gap, ~15-30k LOC). Primcodable Q×Q refactoring is non-trivial infrastructure. Headline still rides on 3-axiom triple."
+    },
+    "PhysProof/Targets/YangMillsMassGap.lean": {
+      "confidence": 72,
+      "summary": "Conditional-form Clay-class capstone + honest _unconditional via L2 axiom with named ~50k-LOC retirement plan.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 2, "axiom_discharged": 2, "vacuous": 0},
+        "open_sorrys": {"count": 6, "classes": ["done"], "companion_status": "complete - yang_mills_existence_and_mass_gap_unconditional s250 (Clay-class headline); yang_mills_3d_mass_gap_unconditional s250"},
+        "axioms": [{"name": "constructive_yang_mills_existence_axiom", "level": "L2"}],
+        "statement_integrity": "pass - unconditional companion openly framed as 'NOT a proof of the Clay Millennium Prize... but IS an honest closure at the formal-statement level'",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - yangMillsFieldContent correctly Fin 4 × Fin (lieDim G); requires full Wightman axioms W0-W7, nontriviality, mass gap, classical-limit recovery",
+        "witness_depth": "declared-only at L2 axiom layer; full witness for tuple manipulation; trivial-vacuum acknowledged in 3D companion",
+        "documentation": "pass"
+      },
+      "justification": "Headline Clay-class capstone of the entire project. s250 honest companion yang_mills_existence_and_mass_gap_unconditional does what s247 convention requires: states the claim WITHOUT taking the conclusion as input, discharges through one named L2 axiom with retirement plan naming ~50,000 LOC of constructive QFT (Balaban + cluster expansion + Schwinger-Dyson + mass-gap transfer). yang_mills_3d_mass_gap_unconditional likewise has honest companion via OS reconstruction with explicit 'trivial vacuum, not genuine MRS content' disclaimer. The s208 yang_mills_lattice_mass_gap weak-form witness (Δ=1/(L+1), gap=β+Δ) genuinely binds to L and β. Rated 72: central Clay-class claim is axiom-discharged at structural-statement witness depth rather than constructive QFT."
+    }
+  }
+}

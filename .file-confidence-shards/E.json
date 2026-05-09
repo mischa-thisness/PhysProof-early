@@ -1,0 +1,329 @@
+{
+  "agent": "E",
+  "scope": "Analysis/",
+  "files": {
+    "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean": {
+      "confidence": 80,
+      "summary": "Wightman-style OVD structure with adjoint OVD constructed sorry-free, one principled axiom for adjoint vector existence.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 2, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "axiom-stated principle"},
+        "axioms": [{"name": "adjointFieldMap_exists_axiom", "level": "L3"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at OVD/adjoint-OVD level (real-valued Schwartz inputs)",
+        "documentation": "pass"
+      },
+      "justification": "Common dense invariant domain + separate domain_invariant_adjoint field (s197 audit fix). Adjoint OVD construction proved end-to-end with conjugate-symmetry chain. Single named Wightman-axiom-form axiom for adjoint vector existence with explicit honest disclaimer that weak continuity does not entail it. Streater-Wightman Ch. 3 + Reed-Simon Vol II + Glimm-Jaffe + Bogolubov cited. Two assert_no_sorry skip-comments mark transitive-sorry boundaries (wightmanFunction)."
+    },
+    "PhysProof/Analysis/Distribution/SchwartzSpace.lean": {
+      "confidence": 90,
+      "summary": "Thin type alias over Mathlib SchwartzMap with denseRange Lp result, fully sorry-free.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Real-valued SchwartzSpace n := SchwartzMap (EuclideanSpace ℝ (Fin n)) ℝ + complex SchwartzSpaceC + inferInstance type-class wrappers. Single proper theorem schwartzSpace_denseRange_toLp is a one-line application of Mathlib's SchwartzMap.denseRange_toLpCLM for 1 ≤ p < ∞. Rudin Ch. 7 + Reed-Simon Vol I Ch. V.3 + Hörmander + Schwartz original cited. assert_no_sorry guard."
+    },
+    "PhysProof/Analysis/Distribution/TemperedDistribution.lean": {
+      "confidence": 89,
+      "summary": "Real and complex tempered distributions with Mathlib-bridged Fourier transform; integrability proof full.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "delta uses BoundedContinuousFunction.evalCLM. ofFunction packages a polynomial-growth integrability proof through (1+‖x‖)^N factoring + Mathlib add_pow_le. deriv via Mathlib LineDeriv.lineDerivOpCLM. Fourier transform delegated to Mathlib's complex TemperedDistribution E F via MathTemperedDistributionC; the deleted real-valued fourierTransform is documented as type-incorrect (kernel e^{-2πi⟨x,ξ⟩} is complex). fourier_fourierInv + fourierInv_fourier discharged via Mathlib instFourierTransform/instFourierPair. Reed-Simon Vol I Thm IX.2 + Rudin + Hörmander + Strichartz cited."
+    },
+    "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean": {
+      "confidence": 78,
+      "summary": "Gaussian measure structure with concrete charFun predicate, pullback construction sorry-free, one Mathlib-debt axiom for Cameron-Martin.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "placeholder_unconditional closed s347 iter4"},
+        "axioms": [{"name": "cameron_martin_withDensity_axiom", "level": "L3"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full on finite-dim; infinite-dim Kolmogorov-extension named",
+        "documentation": "pass"
+      },
+      "justification": "Concrete GaussianCharFunctionHolds predicate (s346 iter18 retirement of opaque-as-Prop antipattern) replaces the prior vacuous content. Two Tier-1 honest discharges (dirac_zero_covariance, of_charFun_eq) plus the unconditional placeholder_unconditional closed in s347 iter4 by pulling back Mathlib's multivariateGaussian m S from EuclideanSpace ℝ ι along b.repr.symm. covarianceMatrix_isHermitian + covarianceMatrix_posSemidef + covarianceMatrix_quadratic_eq are the bridge. cameron_martin_withDensity_axiom is honestly cited (Bogachev Thm 2.6.1) with named retirement. Bogachev + Glimm-Jaffe Ch. 3 + Cameron-Martin 1944 + Da Prato-Zabczyk cited."
+    },
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean": {
+      "confidence": 80,
+      "summary": "Concrete OS Hilbert space via SeparationQuotient + Completion, OS form full, OSHamiltonian axiomatized.",
+      "axes": {
+        "honest_count": {"genuine": 11, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [{"name": "OSHamiltonian_axiom", "level": "L3"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared at OS structural level; full Hille-Yosida-on-OSHilbertSpace deferred",
+        "documentation": "pass"
+      },
+      "justification": "Reflection θ : (τ, x) → (-τ, x) proved involutive. ReflectionPositive packages OS1 (symmetry) + OS2 (positivity) as field hypotheses. OS form osForm rp f g := S₂(θf, g) bilinear/symmetric/PSD. PreInnerProductSpace.Core verified. OSHilbertSpace constructed CONCRETELY via UniformSpace.Completion (SeparationQuotient _) rather than opaque type. OSHamiltonian_axiom is honestly Glimm-Jaffe Thm 6.1.2 (full proof needs Hille-Yosida on OS Hilbert space, deferred). Osterwalder-Schrader 1973+1975 + Neeb-Olafsson + Glimm-Jaffe Ch. 6 + Simon Pphi2 cited."
+    },
+    "PhysProof/Analysis/HilbertSchmidt.lean": {
+      "confidence": 80,
+      "summary": "Hilbert-Schmidt structures in finite-dim form, full sqrt + spectral decomp via Mathlib CFC and eigenvectorBasis.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at finite-dim level (DEFERRED gemini-suggest for infinite-dim)",
+        "documentation": "pass"
+      },
+      "justification": "IsHilbertSchmidt uses Fintype-indexed ONB (forces finite-dim) and is honest. hilbertSchmidtNormSq_basis_independent reduces both sums to re(Tr(T†T)) via Mathlib LinearMap.trace_eq_sum_inner + apply_norm_sq_eq_inner_adjoint_right. hilbertSchmidt_isCompact via LocallyCompactSpace.of_finiteDimensional_of_complete. compactSelfAdjoint_spectralDecomp built on Mathlib LinearMap.IsSymmetric.eigenvectorBasis. positiveSelfAdjoint_sqrtExists uses Mathlib CFC.sqrt + CFC.sqrt_mul_sqrt_self. continuousKernel_hilbertSchmidtNorm_finite via Heine-Cantor on compact. Reed-Simon Vol I Thm VI.22/VI.16/VI.23/VI.9 + Simon Trace Ideals + Conway cited. Push-down because of finite-dim restriction."
+    },
+    "PhysProof/Analysis/Measure/SignedRiesz.lean": {
+      "confidence": 92,
+      "summary": "In-house signed Riesz–Markov–Kakutani representation theorem proved, sorry-free via Hahn-Jordan + Mathlib regular-measure machinery.",
+      "axes": {
+        "honest_count": {"genuine": 30, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at compact T2 + pseudo-metrizable level",
+        "documentation": "pass"
+      },
+      "justification": "Major in-house build (s402 iter-2 charter audit named this as the retirement path for multivariate_continuous_to_shallow_relu_uat_axiom Cybenko 1989 UAT). 1298 LOC builds positive-part-of-functional bddPosPartSet → bddPosPart → bddPosPartExtCLM (non-empty + bounded-above set, monotonicity, smul-nonneg, super-/sub-additivity, additivity, cone-additivity into a CLM). phi = phi^+ - phi^- (phi_eq_bddPosPartExtCLM_sub_bddNegPartExtCLM). Existence-and-uniqueness signed_riesz_representation routes via Measure.ext_of_integral_eq_on_compactlySupported + CompactlySupportedContinuousMap.continuousMapEquiv after PseudoMetrizableSpace + compact T2 forces every finite measure Regular automatically. Cybenko corollary signed_riesz_nonzero_measure is consumer interface. 18-session arc closed s419 per CLAUDE.md."
+    },
+    "PhysProof/Analysis/PerronFrobenius.lean": {
+      "confidence": 88,
+      "summary": "Maximizing-sequence + compactness Perron-Frobenius for compact positive self-adjoint operators, sorry-free.",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full for compact positive SA on real Hilbert spaces",
+        "documentation": "pass"
+      },
+      "justification": "Classical Reed-Simon Vol IV Thm XIII.43 maximizing-sequence proof. exists_maximizing_seq via T.norm_eq_iSup_rayleighQuotient + corner case y=0. eigenvector_from_maximizing_seq via IsCompactOperator.isCompact_closure_image_closedBall + key inequality ‖Tx - ‖T‖x‖² ≤ 2‖T‖(‖T‖ - ⟨Tx,x⟩) (norm_sub_smul_sq_le). perronFrobenius_gap decomposes correctly via eigenvalue_le_norm + simplicity hypothesis + orthogonality. The hsimple external hypothesis is the right architectural choice. Reed-Simon Vol IV Thm XIII.43-44 + Glimm-Jaffe Thm 3.4.2-3.4.3 + Krein-Rutman 1948 cited."
+    },
+    "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean": {
+      "confidence": 85,
+      "summary": "Spectral gap ↔ exponential decay theorem (both directions) + log-Sobolev path; both directions sorry-free, with explicit honest disclaimer about SpatialSeparation triviality.",
+      "axes": {
+        "honest_count": {"genuine": 30, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "finding: SpatialSeparation abstraction is currently 0 < d (no lattice metric) — disclosed honestly",
+        "contagion": "clean",
+        "physical_realism": "pass with caveat (ExcitedDecayBound predicate + named Lieb-Robinson dependency)",
+        "witness_depth": "declared-only on the converse (works at trivial-SpatialSeparation level forcing H = ℂ • Ω)",
+        "documentation": "pass"
+      },
+      "justification": "Forward (spectral_gap_implies_exponential_decay) clean: excited-subspace decomposition + Cauchy-Schwarz + ExcitedDecayBound (honest external Lieb-Robinson assumption). Improved bound connectedCorrelation_norm_le_improved (factor 1 not 2) via Pythagorean theorem + excited_component_norm_le. Converse (exponential_decay_implies_spectral_gap) uses rankOne operators to force v = ⟨Ω, v⟩ • Ω once correlations vanish; PVM countable-additivity + classical excluded middle locate the gap. NOTE in source openly states proof exploits the trivial SpatialSeparation. logSobolev_implies_spectral_gap uses LSI → Poincare → DirichletFormLink (Stroock-Zegarlinski 1992). Nachtergaele-Sims 2006 + Hastings-Koma 2006 + Lieb-Robinson 1972 + Stroock-Zegarlinski 1992 cited."
+    },
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean": {
+      "confidence": 82,
+      "summary": "Bounded-transform pipeline (B = T(I+T²)^{-1/2}) constructed in 1800 lines, with one Mathlib-debt axiom for the bounded spectral PVM existence.",
+      "axes": {
+        "honest_count": {"genuine": 55, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "transitive sorry on bounded_spectral_theorem skipped"},
+        "axioms": [{"name": "spectralPVM_exists_axiom", "level": "L2"}],
+        "statement_integrity": "pass",
+        "contagion": "clean (Exists.choose of axiom-backed existential — sorry in Prop-form not in def body)",
+        "physical_realism": "pass",
+        "witness_depth": "full on BoundedSelfAdjoint side; PVM existence axiom-stated with named ~500 LOC retirement",
+        "documentation": "pass"
+      },
+      "justification": "1867-LOC heroic Schmüdgen-pathway construction. BoundedSelfAdjoint structure with cfcApply plugged into Mathlib's CFC. Bounded-transform pipeline exhaustively built: selfAdjoint_imagUnit_in_resolventSet → resolventAtI/resolventAtNegI → gramResolvent (S = R(-i)R(i)) → gramSqrt = CFC.sqrt(S) → gramSqrt_maps_to_domain → boundedTransformClm → boundedTransformClm_isSelfAdjoint (end-to-end density-of-D(T) argument). spectralPVM_exists_axiom honestly named Reed-Simon Vol I Thm VII.2 + Birman-Solomyak alternative. Push-down because the headline (bounded_spectral_theorem) is axiom-discharged. Reed-Simon + Schmüdgen Prop 10.2/10.3 + Conway IX + Kadison-Ringrose + von Neumann 1930 cited."
+    },
+    "PhysProof/Analysis/UnboundedOperator/Adjoint.lean": {
+      "confidence": 87,
+      "summary": "Adjoint, symmetric, self-adjoint, ess-self-adjoint definitions plus Hellinger-Toeplitz and T ⊆ T**, all genuine proofs.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "transitive-sorry skip-comments on adjoint, le_adjoint_adjoint"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at unbounded-adjoint level for closable operators",
+        "documentation": "pass"
+      },
+      "justification": "Symmetric-vs-self-adjoint distinction correctly captured: IsSymmetric T := T.IsExtensionOf T*; IsSelfAdjoint T := IsSymmetric T ∧ T*.IsExtensionOf T. adjoint T hclosable requires closability (Reed-Simon Vol I Thm VIII.1). IsSelfAdjoint.{isSymmetric, isClosable, isClosed} chain proved. hellinger_toeplitz (everywhere-defined symmetric → bounded). le_adjoint_adjoint : T ⊆ T** covers Reed-Simon Vol I Thm VIII.1 reverse. adjoint_isClosed proved. Reed-Simon Vol I + Schmüdgen GTM 265 cited."
+    },
+    "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": {
+      "confidence": 76,
+      "summary": "Nelson analytic-vector theorem stated as principled named axiom; orbit machinery (~1400 LOC) built sorry-free with named retirement plan.",
+      "axes": {
+        "honest_count": {"genuine": 35, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "axiom-stated capstone with named ~360 LOC retirement plan"},
+        "axioms": [{"name": "nelson_analytic_vector_ess_self_adjoint_axiom", "level": "L2"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared at orbit-data level; full Stone-flavoured reconstruction (~360 LOC) deferred",
+        "documentation": "pass"
+      },
+      "justification": "s422 scaffold for the in-house Nelson analytic-vector theorem. Orbit machinery: AnalyticOrbit T x structure (seq, seq_zero, seq_in_domain, seq_step, radius_pos, series_summable). AnalyticOrbit.zero/.smul/.add sorry-free constructors building to analyticSubmodule T : Submodule ℂ H. Formal exponential expOrbit built with norm_expOrbit_le, summable_complex_smul, hasSum_expOrbit, expOrbit_add, expOrbit_smul. Continuity: continuousAt_expOrbit_zero, continuousOn_expOrbit_closedBall, continuousAt_expOrbit. First-derivative-at-zero: hasDerivAt_expOrbit_zero, hasDerivAt_expOrbit_zero_via_shift. Capstone is a named axiom (not sorry'd theorem) per s422 stylistic choice — preserves open-sorry count at zero attackable. Nelson 1959 *Ann. of Math.* + Reed-Simon Vol II Thm X.39 cited; full retirement plan in axiom docstring."
+    },
+    "PhysProof/Analysis/UnboundedOperator/Basic.lean": {
+      "confidence": 90,
+      "summary": "Foundation module: dense-domain unbounded operators, graph, IsClosed, IsClosable, IsCore, IsExtensionOf, restrict — all sorry-free.",
+      "axes": {
+        "honest_count": {"genuine": 9, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at foundation level",
+        "documentation": "pass"
+      },
+      "justification": "UnboundedOperator structure: (domain : Submodule ℂ H, domain_dense, toFun : domain →ₗ[ℂ] H). graph as Submodule ℂ (H × H). IsClosed/IsClosable/IsCore/IsExtensionOf/restrict/ofContinuousLinearMap textbook (Reed-Simon Vol I Ch VIII). IsClosed.isClosable forward direction proved. ext + restrict assert_no_sorry. Reed-Simon Vol I Ch VIII + Schmüdgen Ch 1 + Mathlib LinearPMap cross-ref."
+    },
+    "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean": {
+      "confidence": 87,
+      "summary": "Full Hille-Yosida + Lumer-Phillips theorems, sorry-free, via Yosida approximation.",
+      "axes": {
+        "honest_count": {"genuine": 18, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full on the contraction-semigroup ↔ closed-densely-defined-resolvent characterization",
+        "documentation": "pass"
+      },
+      "justification": "2845-LOC sorry-free Hille-Yosida proof. Yosida approximation A_r = -r²R(r,A) - rI built (yosidaApprox), convergence A_r x → A x for x ∈ D(A) proved (yosida_approx_converges_on_domain), exponentials exp(t·A_r) bounded contractions (yosida_exp_contraction), Cauchy-sequence argument (yosida_exp_cauchy) lifts to limit semigroup. Forward (hille_yosida_forward) extracts closedness + resolvent-set membership. Reverse (hille_yosida_reverse) builds semigroup from resolvent conditions via Yosida exponentials. lumer_phillips builds on dissipative_resolvent_doubling + dissipative_surjective_resolvent. norm_exp_le_exp_norm_clm + exp_diff_bound_of_contraction_commute genuine. Engel-Nagel One-Parameter Semigroups Ch II + Pazy Ch 1 + Yosida Functional Analysis Ch IX cited."
+    },
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean": {
+      "confidence": 76,
+      "summary": "PVM integration infrastructure (3806 LOC); two named Mathlib-debt axioms backing the L²-convergence of step approximations + indicator-bounded tendsto.",
+      "axes": {
+        "honest_count": {"genuine": 80, "specified": 0, "axiom_discharged": 2, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "transitive-sorry skip-comments through stepApprox_convergence/weighted_stepFun_L2_convergence"},
+        "axioms": [
+          {"name": "weighted_stepFun_L2_convergence", "level": "L2"},
+          {"name": "integralBounded_indicatorBdd_tendsto_axiom", "level": "L2"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared on general-bounded-measurable-f side; sorry-free for continuous f via cauchySeq_stepApprox",
+        "documentation": "pass"
+      },
+      "justification": "Largest file in Analysis/. Dyadic step-approximation stepApprox E f n constructed; family-disjoint + sum-of-norms-squared = norm-of-projection-squared invariants proved; cauchySeq_stepApprox_fixed proved for m ≥ n via Heine-Cantor uniform continuity for continuous f. integralBounded defined via pvmIntegralMap wrapped in CLM; integralBounded_comp/integralBounded_adjoint cover algebra. integralUnbounded extends via cauchySeq_truncIntegrals. The s402 retirement note shows the prior stepFun_tendsto_ae_of_finite_borel_measure axiom was FALSE (counterexample: indicator of dyadic rationals), retired. weighted_stepFun_L2_convergence is the L²-aggregate honest replacement with named ~200+ LOC ENNReal-Real bridging retirement. integralBounded_indicatorBdd_tendsto_axiom is private Mathlib-debt PVM-DCT-flavoured. Reed-Simon Vol I Thm VII.2 + Folland §6 + Mathlib upstream analogues cited."
+    },
+    "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean": {
+      "confidence": 88,
+      "summary": "Bridge lemmas connecting PhysProof PVM step-functions to Mathlib's lintegral against the scalar PVM measure, sorry-free.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at base-case bridge level",
+        "documentation": "pass"
+      },
+      "justification": "Clean small bridge file (258 LOC). Two base-case bridges: lintegral_indicator_scalarPVMMeasure (∫⁻ 𝟙_{Ico a b} d(scalarPVMMeasure E x) = scalarPVMMeasure E x (Ico a b)) and lintegral_simpleFun_scalarPVMMeasure (extends to finite sums via lintegral_finset_sum). lintegral_stepFun_eq_sum_scalarPVM is the dyadic-step-function variant. Targeted bridge enabling MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure to land spectral-measure uniqueness downstream in SpectralTheorem.lean. Reed-Simon Vol I §VII.2 + Folland Ch 2-3 + Conway Ch IX cited."
+    },
+    "PhysProof/Analysis/UnboundedOperator/Semigroup.lean": {
+      "confidence": 89,
+      "summary": "C₀-semigroup definitions + generator + integral identity + closedness + density of generator domain, sorry-free.",
+      "axes": {
+        "honest_count": {"genuine": 11, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at C₀-semigroup core",
+        "documentation": "pass"
+      },
+      "justification": "Clean 1125-LOC sorry-free generator theory. C0Semigroup structure subtyped on time as { r : ℝ // 0 ≤ r } with apply_zero = id, apply_comp, strong continuity. generator is the textbook Ax = lim_{t→0+} (T(t)x - x)/t. semigroup_integral_identity proves Pazy Thm 1.2.4 form via fundamental theorem of calculus (orbit_intervalIntegrable). generator_isClosed proves graph closed in H × H via integral identity. approx_ident_in_generator_domain gives Pazy-style approximate identities. TExtend extends to all t ∈ ℝ. Engel-Nagel One-Parameter Semigroups Ch II + Pazy Ch 1.2.4 + Reed-Simon Vol II cited."
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean": {
+      "confidence": 80,
+      "summary": "Projection-valued measure infrastructure built from scratch (995 LOC), with stepApprox + dyadic family + scalarMeasure infrastructure.",
+      "axes": {
+        "honest_count": {"genuine": 38, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "stepApprox_convergence transitive sorry surfaces in PVMIntegration via weighted_stepFun_L2_convergence axiom"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at PVM structural + stepApprox level; L²-convergence depends on upstream axiom in PVMIntegration",
+        "documentation": "pass"
+      },
+      "justification": "Foundational 995-LOC build of PVM infrastructure that Mathlib does not have. OrthogonalProjection structure (toClm, idempotent, self_adjoint) + zero/id/le/apply_apply/norm_apply_le/opNorm_le_one. ProjectionValuedMeasure with proj_empty, proj_univ, proj_inter (multiplicativity), proj_iUnion_disjoint (σ-additivity). Dyadic stepApprox E f n built; ico_dyadic_disjoint, sum_norm_sq_proj_le (Bessel-style upper bound), norm_stepApprox_diff_le (s153 fix replacing false squared bound with correct triangle inequality). dyadicFamily extends naturally to all of ℕ → Set ℝ. hasSum_norm_sq_proj is the σ-additivity-norm-sum form. scalarPVMMeasure E x is a concrete MeasureTheory.Measure. Reed-Simon Vol I Thm VII.2 + Schmüdgen anchor."
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean": {
+      "confidence": 78,
+      "summary": "Spectral theorem for unbounded self-adjoint operators stated and discharged via principled Mathlib-debt axioms; supporting lemma chain (~2900 LOC) is genuine.",
+      "axes": {
+        "honest_count": {"genuine": 100, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "axiom-stated capstone"},
+        "axioms": [
+          {"name": "spectral_theorem_axiom", "level": "L2"},
+          {"name": "proj_inner_diag_of_measurable_agreement", "level": "L2"},
+          {"name": "scalarMeasure_agree_Ico_of_represents", "level": "L2"},
+          {"name": "constructSpectralPVM_domain_scalarMeasure_axiom", "level": "L2"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean (axiom bodies, not sorry bodies)",
+        "physical_realism": "pass",
+        "witness_depth": "declared at Represents level via axioms; full PVM construction (~500 LOC) deferred",
+        "documentation": "pass"
+      },
+      "justification": "Headline file (2958 LOC) of Analysis/UnboundedOperator/. Capstone spectral_theorem axiom-discharged (Reed-Simon Vol I Thm VIII.6) but supporting infrastructure genuine: idℂ measurability, tfc f n truncation, cauchySeq_tfc, tendsto_tfc, integralUnbounded_eq_limUnder, ib_indep, ib_resolvent_left_inverse, OrthogonalProjection.ext_of_diag_inner. 4 axioms honestly named with detailed Mathlib-gap analyses + Reed-Simon Vol I Thm VIII.6 + Schmüdgen Thm 5.8 + Birman-Solomyak Ch 5 citations. proj_inner_diag axiomatizes Borel-regularity of PVMs. scalarMeasure_agree_Ico axiomatizes Stieltjes inversion. The stepApprox_succ tag 'likely-false-statement, session-177-counterexample' is transparent annotation (body still typechecks). Reed-Simon + Schmüdgen + Birman-Solomyak + Hall + von Neumann 1930 cited."
+    },
+    "PhysProof/Analysis/UnboundedOperator/Spectrum.lean": {
+      "confidence": 88,
+      "summary": "Resolvent set / spectrum / point-continuous-residual decomposition with self-adjoint reality, residual-empty, and resolvent-set-open all sorry-free.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at the spectrum/resolvent-decomposition level for closed unbounded operators",
+        "documentation": "pass"
+      },
+      "justification": "Clean 862-LOC spectrum module. shiftByScalar T z := (T - z·I)|_{D(T)}. resolventSet/resolvent/spectrum/pointSpectrum/continuousSpectrum/residualSpectrum textbook. closed_bijective_boundedInverse (closed + bijective → bounded inverse via Mathlib open-mapping) gives resolvent its H →L[ℂ] H typing. spectrum_eq_union proves point/continuous/residual decomposition via case-split. IsSymmetric.inner_apply_self_conj (real ⟨Tx, x⟩) → inner_apply_self_im = 0 → key inequality |Im z| · ‖x‖ ≤ ‖(T - z)x‖. spectrum_real proves σ(T) ⊆ ℝ for self-adjoint T. residualSpectrum_empty_of_isSelfAdjoint + resolvent_identity (R(z) - R(w) = (z-w) R(z) R(w)) close it. resolventSet_isOpen via Neumann series. Reed-Simon Vol I Thm VII.11 + Kato Perturbation Theory cited."
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": {
+      "confidence": 80,
+      "summary": "Stone's theorem with full forward + reverse + bijection capstone, capstone via Mathlib-debt axiom; honest _unconditional companion closed via case-split.",
+      "axes": {
+        "honest_count": {"genuine": 25, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "stones_theorem_unconditional closed s250 via Subsingleton case-split + Mathlib-debt axiom"},
+        "axioms": [{"name": "stones_theorem_bijection_nontrivial_axiom", "level": "L2"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared at structural level on the bijection (axiomatized for nontrivial H); reverse direction fully proved",
+        "documentation": "pass"
+      },
+      "justification": "2649-LOC Stone's-theorem proof with explicit honest sorry-companion convention. Forward (stones_theorem_forward) builds spectralUnitaryGroup via integralBounded of e^{itλ} (depends on spectralGenerator_extends, which has a sorry — flagged in skip-comments). Reverse (stones_theorem_reverse) is fully proved sorry-free via generator_isSymmetric + generator_shiftByScalarI_surjective + generator_shiftByScalarNegI_surjective. stones_theorem capstone (conditional form) is provable from the two directions. stones_theorem_unconditional (s247→s250) does the right architectural move: case-split on Subsingleton H, trivial branch proved honestly + nontrivial branch axiom-discharged via stones_theorem_bijection_nontrivial_axiom. StonesBijectionNontrivialProperty exposes ~10 sorry-free corollaries. Reed-Simon Vol I Thm VIII.7-VIII.8 + Stone 1932 + Hall + Schmüdgen GTM 265 cited."
+    }
+  }
+}

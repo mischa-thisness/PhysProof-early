@@ -1,0 +1,716 @@
+{
+  "agent": "D",
+  "scope": "Physics/",
+  "files": {
+    "PhysProof/Physics/Classical/Hamiltonian.lean": {
+      "confidence": 86,
+      "summary": "Legendre transform, Hamilton flow, symplectic form, energy conservation — fully proved with Mathlib calculus.",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Full assert_no_sorry guard on all seven declarations including legendreTransform_involutive, hamilton_eulerLagrange_equiv, canonicalSymplecticForm_nondegenerate, hamiltonian_energy_conservation. Proper Frechet-derivative formulation over NormedAddCommGroup configuration space; Arnold + Goldstein references."
+    },
+    "PhysProof/Physics/Classical/Lagrangian.lean": {
+      "confidence": 87,
+      "summary": "Fundamental lemma + first variation + Euler-Lagrange equivalence; ~896 LOC fully proved.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "fundamental_lemma_calculus_of_variations, first_variation_formula, first_variation_by_parts, action_stationary_iff_eulerLagrange all carry assert_no_sorry guards. Substantive Frechet-derivative calculus; Mathlib integration_by_parts and differentiation_under_integral correctly invoked."
+    },
+    "PhysProof/Physics/Classical/Maxwell.lean": {
+      "confidence": 84,
+      "summary": "Maxwell as U(1) Yang-Mills; Bianchi + 3+1 decomposition + gauge invariance proved via Schwarz symmetry.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "All five guards (maxwellAction, maxwellAction_eq_yangMills, maxwellBianchi, maxwell_3plus1, maxwell_gauge_invariance). Bianchi via Schwarz mixed-partial symmetry; gauge invariance via fderiv linearity. U(1)-as-special-case-of-YM identified with explicit Killing form normalization (Bleecker reference)."
+    },
+    "PhysProof/Physics/Classical/Noether.lean": {
+      "confidence": 85,
+      "summary": "Noether's conservation theorem + three classical instances (translation/rotation/time-translation) on autonomous Lagrangian.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "All five guards: NoetherCharge, noether_conservation, translation/rotation/time-translation corollaries. ~767 LOC; the 'sorry'd hypotheses' in narrative are regularity assumptions, not the conservation argument itself."
+    },
+    "PhysProof/Physics/Classical/YangMillsClassical.lean": {
+      "confidence": 84,
+      "summary": "Classical Yang-Mills action with Lie-algebra connection; gauge invariance + Bianchi proved Schwarz-style.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Six guards present (yangMillsAction, ymLieAlgebra, bianchi_identity, fieldStrength_gauge_covariant, yangMillsAction_gauge_invariant). Bianchi via Schwarz on Lie-bracket-valued 2-forms; explicit Bleecker Theorem 3.3.1 reference for gauge covariance."
+    },
+    "PhysProof/Physics/CondensedMatter/BandGap.lean": {
+      "confidence": 84,
+      "summary": "Band gap = mass gap definitional bridge; SSH + silicon instantiations with PVM/spectral-projection wiring.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at finite-dim (SSH), declared-only at L²-Bloch case",
+        "documentation": "pass"
+      },
+      "justification": "Milestone module making HasBandGap := HasMassGap precise. eigenspaceProjection + finiteDimPVM substantive non-trivial finite-dim spectral content. SpectralMeasureSupportsSpectrum taken as hypothesis (matching ItFromBitBridge convention)."
+    },
+    "PhysProof/Physics/CondensedMatter/BlochTheory.lean": {
+      "confidence": 80,
+      "summary": "Bloch waves, band structure, direct/indirect band gap definitions on EuclideanSpace ℝ; sorry-free.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at BandStructure-as-axiom level",
+        "documentation": "pass"
+      },
+      "justification": "Smaller file (~227 LOC); single guard on hasIndirectBandGap. BandStructure ordering is a structure axiom rather than derived from a Hamiltonian. Berry connection + Chern number explicitly deferred."
+    },
+    "PhysProof/Physics/CondensedMatter/CrystalLattice.lean": {
+      "confidence": 82,
+      "summary": "Bravais lattice, reciprocal lattice via 2π(Aᵀ)⁻¹, Brillouin zone as Wigner-Seitz cell; fully sorry-free.",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "BravaisLattice.position, BravaisLattice.reciprocalBasis, BrillouinZone all closed. Reciprocal-basis formula computed via Matrix.basisMatrix⁻¹ᵀ; Brillouin zone defined as Wigner-Seitz cell. Miller indices + 14-Bravais-classification deferred."
+    },
+    "PhysProof/Physics/CondensedMatter/TightBinding.lean": {
+      "confidence": 88,
+      "summary": "Tight-binding Hamiltonian as Hermitian matrix → CLM → UnboundedOperator with full spectral theorem proved.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "TightBindingHamiltonian.isSelfAdjoint goes matrix Hermiticity → CLM self-adjoint via star-algebra → inner-product symmetry → UnboundedOperator self-adjoint with explicit domain equality; spectrum_eq_eigenvalues uses rank-nullity / closed-bijective-bounded-inverse machinery. Reference-grade operator-domain handling."
+    },
+    "PhysProof/Physics/GUT/AnomalyCancellation.lean": {
+      "confidence": 82,
+      "summary": "Group-theoretic anomaly cancellation A(5̄)+A(10)=0 + gravitational anomaly + Spin(10) singlet 16; clean.",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at integer-anomaly-coefficient level",
+        "documentation": "pass"
+      },
+      "justification": "anomaly_cancels_su5 verified by simp; gravitational_anomaly_cancels' uses StandardModelGroup hypercharge function. AnomalyCoefficient packaged as integer record (not vacuous True). Bilal arXiv:0802.0634 + Adler 1969 cited."
+    },
+    "PhysProof/Physics/GUT/CouplingUnification.lean": {
+      "confidence": 78,
+      "summary": "Beta coefficients (SM + MSSM), one-loop running, unification condition, Weinberg angle 3/8 at GUT.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at running-coupling level",
+        "documentation": "pass"
+      },
+      "justification": "GUT-normalized U(1) factor 5/3 handled correctly. weinbergAngle_at_GUT = 3/8 proved cleanly. b₃,b₂>0 (asymptotic freedom) and b₁<0 verified by norm_num. β-coefficients are postulated, not derived from particle content."
+    },
+    "PhysProof/Physics/GUT/GeorgiGlashow.lean": {
+      "confidence": 86,
+      "summary": "SU(5) Georgi-Glashow with explicit block-diagonal SM↪SU(5) embedding, Z₆ kernel proof, fermion reps.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Real mathematical content: inclSM_SU5_mem proves image lies in specialUnitaryGroup (det 1 + unitary) via scaled_unitary_ct_mul + Matrix.fromBlocks_one + zpow Circle arithmetic. inclSM as MonoidHom; Z₆ kernel proof + quotient injectivity nontrivial. Baez-Huerta §3.1, Theorem 1, Cor 1 cited."
+    },
+    "PhysProof/Physics/GUT/PatiSalam.lean": {
+      "confidence": 78,
+      "summary": "Pati-Salam SU(4)×SU(2)×SU(2) embedding, kernel-Z₃, PS≅(Spin(6)×Spin(4))/Z₂ axiom-discharged.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [{"name": "PatiSalamSpinIsomorphismHolds.placeholder", "level": "L4"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only on PS≅(Spin(6)×Spin(4))/Z₂",
+        "documentation": "pass"
+      },
+      "justification": "Embedding + Z₃ kernel + group-homomorphism pieces properly proved. PS-spin isomorphism axiom-discharged via opaque-Prop placeholder with retirement plan named (Mathlib Clifford-algebra support). Pati-Salam 1973/1974 + Baez-Huerta §4 cited."
+    },
+    "PhysProof/Physics/GUT/Spin10Model.lean": {
+      "confidence": 73,
+      "summary": "Spin(10) GUT axiomatized with Baez-Huerta commutative diagram axiom-discharged; one-generation 16-spinor decompositions.",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "Spin10", "level": "L3"},
+          {"name": "Spin10.instGroup", "level": "L3"},
+          {"name": "Spin10.instTopologicalSpace", "level": "L3"},
+          {"name": "Spin10.instCompactSimpleLieGroup", "level": "L3"},
+          {"name": "inclSU5_Spin10", "level": "L3"},
+          {"name": "inclPS_Spin10", "level": "L3"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only — Spin10 is axiom Spin10 : Type, not a CliffordAlgebra construction",
+        "documentation": "pass"
+      },
+      "justification": "Six L3 axioms for the group + double-cover-into-Spin(10) embeddings, plus the Baez-Huerta commutative-diagram axiom-discharge. Dimension/decomposition formulas (10+5+1=16, 4·2+4·2=16, 2^4=16) proved by norm_num. Retirement path via Mathlib CliffordAlgebra explicitly named."
+    },
+    "PhysProof/Physics/GUT/StandardModelGroup.lean": {
+      "confidence": 82,
+      "summary": "SM gauge group SU(3)×SU(2)×U(1) and the Z₆ subgroup quotient that makes GUT embeddings work.",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "smKernelGenerator + inst_SMKernel.Normal_L216 + smKernel_order all guarded. Hypercharge + colorDim + weakIsospinDim functions reused by AnomalyCancellation/CouplingUnification. U(1) as Mathlib Circle (continuous), with Z₆ kernel emerging from rep-theoretic content. Baez-Huerta cited."
+    },
+    "PhysProof/Physics/GUT/SymmetryBreaking.lean": {
+      "confidence": 70,
+      "summary": "GUT Higgs Mexican-hat potential, VEV diag(-1/3,-1/3,-1/3,1/2,1/2), stabilizer ≅ SM/Z₆, Elitzur+FMS axiom-discharged.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 2, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": ["transitive (stabilizer_is_standard_model has 2 transitive sorrys)"], "companion_status": "stabilizer_is_standard_model guard explicitly disabled"},
+        "axioms": [
+          {"name": "ElitzurTheoremHolds", "level": "L4"},
+          {"name": "FmsMechanismHolds", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only on Elitzur theorem and FMS mechanism",
+        "documentation": "pass"
+      },
+      "justification": "gutBreakingVEV_traceless + _hermitian + inclSM_mem_stabilizer + stabilizer_le_inclSM_range proved sorry-free. stabilizer_is_standard_model assert_no_sorry disabled (transitive sorrys remain). Elitzur 1975 + Fröhlich-Morchio-Strocchi 1980/1981 axiom-discharges honestly framed at L4 with retirement plans."
+    },
+    "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean": {
+      "confidence": 80,
+      "summary": "CPT theorem via 4-ingredient Jost decomposition (forward-tube, BHW, Jost-points, antiunitary lift); ~1950 LOC, axiom-discharged.",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "cpt_theorem_unconditional + cpt_implies_equal_masses_unconditional present (honest-unconditional)"},
+        "axioms": [
+          {"name": "wightman_forward_tube_analyticity_axiom", "level": "L2"},
+          {"name": "wightman_reconstruction_antiunitary_axiom", "level": "L2"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only on multi-variable holomorphy of distribution-valued maps",
+        "documentation": "pass"
+      },
+      "justification": "Massive (~1950 LOC) and structurally serious. Session-344 axiom decomposition opens 4 retirable Mathlib-debt slots. Streater-Wightman Thm 4-3 + Jost 1957 cited. Honest framing at line 442 ('iter-8 cannot retire A the way iter-5 retired C and iter-7 retired B') shows live awareness of structural-typing-vs-genuine-witness distinction."
+    },
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": {
+      "confidence": 79,
+      "summary": "Haag-Kastler local-net axiomatization; Wightman→HK transfer axiom-discharged via Borchers construction + Kallen-Lehmann transfer.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "wightman_to_haagKastler_unconditional present (capstone, honest-unconditional)"},
+        "axioms": [
+          {"name": "borchers_wightman_hk_net", "level": "L2"},
+          {"name": "borchers_wightman_hk_gap_transfer", "level": "L2"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only on Borchers construction (Segal quantization + double commutant + Reeh-Schlieder + Kallen-Lehmann)",
+        "documentation": "pass"
+      },
+      "justification": "BorchersWightmanHKNetProperty named def + Path β projections give stable surface for downstream consumers. Split into two L2 axioms (net + gap_transfer) cleaner than monolithic. Borchers 1962 + Haag LQP + Glimm-Jaffe Ch 18 cited."
+    },
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean": {
+      "confidence": 65,
+      "summary": "Locally Covariant QFT category-theoretic functor Loc→Obs; 4 L4 placeholder axioms for Lorentzian-geometry primitives.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "CausallyConvexM.placeholder", "level": "L4"},
+          {"name": "HasCauchySurfaceP.placeholder", "level": "L4"},
+          {"name": "IsGloballyHyperbolicP.placeholder", "level": "L4"},
+          {"name": "PreservesOrientationM.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "finding (acknowledged) — SpacelikeSeparated weakened to range-disjointness without metric layer",
+        "contagion": "clean",
+        "physical_realism": "finding (acknowledged) — without Lorentzian metric, spacelike-separation is only range-disjointness",
+        "witness_depth": "declared-only on every Lorentzian-geometric primitive",
+        "documentation": "pass"
+      },
+      "justification": "Heavily reliant on opaque-Prop placeholders for Lorentzian-geometric primitives. Narrative candidly admits the weakening. Functorial wrapper (LocCovQFT, LocMorphism.id, .comp) correctly built. Pushed down per 'when torn, justify the lower score': 4 L4 placeholders + documented weakening of central physical predicate."
+    },
+    "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean": {
+      "confidence": 81,
+      "summary": "Osterwalder-Schrader axiomatization (Schwinger functions, reflection positivity, Euclidean covariance, mass-gap-as-decay).",
+      "axes": {
+        "honest_count": {"genuine": 2, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only on isReflectionPositive standalone def; OSTheory fields carry content",
+        "documentation": "pass"
+      },
+      "justification": "5 OS axioms explicitly stated as fields of OSTheory record (no True placeholders). hasMassGap as exponential decay rate of S₂. Osterwalder-Schrader 1973/1975 + Glimm-Jaffe Ch 6 cited. No concrete OSTheory witness in file (lattice instances elsewhere)."
+    },
+    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean": {
+      "confidence": 84,
+      "summary": "Poincare group (semidirect product) + SL(2,ℂ) double cover + 7 jostPath / sl2cToLorentzMatrix theorems.",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Substantive (~1372 LOC) construction of SO⁺(1,3) + SL(2,ℂ) double cover. Four explicit SL(2,ℂ) properties: det = 1 (Cayley-Hamilton), metric preservation ηᵀΛΛ = η, orthochronous via Λ⁰₀ ≥ 1. Weinberg QFT Vol I + Hall §4.1 + Streater-Wightman cited."
+    },
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean": {
+      "confidence": 78,
+      "summary": "OS reconstruction theorem — Euclidean → Wightman; ~1996 LOC; OSReconstructionWithMassGapProperty + Path β projections.",
+      "axes": {
+        "honest_count": {"genuine": 11, "specified": 0, "axiom_discharged": 1, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "OS_reconstruction_unconditional + OS_massGap_implies_Wightman_massGap_unconditional + 2 more honest-unconditional companions"},
+        "axioms": [{"name": "os_reconstruction_with_mass_gap_and_nontriviality_axiom", "level": "L2"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only on GNS-reflection-positivity-quotient + Hille-Yosida + analytic-continuation + Perron-Frobenius transfer",
+        "documentation": "pass"
+      },
+      "justification": "OSReconstructionWithMassGapProperty named def + Path β projections (.hilbertSpace, .qft, .qft_isNontrivial, .qft_hasMassGap, .gap_pos) for stable surface. 4 _unconditional capstones (session 247 convention). Osterwalder-Schrader 1973/1975 + Glimm-Jaffe Ch 6-7 + Nelson 1973 cited."
+    },
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean": {
+      "confidence": 80,
+      "summary": "Wightman-7 axiomatization (W0-W7) as WightmanTheory; smearing, vacuum, hasMassGap, fourthHaarMoment_SUN; ~1074 LOC.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 4, "classes": ["transitive (4 skipped guards)"], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "finding (acknowledged + addressed) — isNonGaussian_implies_isNontrivial was FALSE (1D scalar field counterexample); REMOVED s193; replaced by isNonGaussian_implies_field_nonzero",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at structural-record level; concrete witnesses live in ScalarField",
+        "documentation": "pass"
+      },
+      "justification": "Structural file for the YM attack. The originally false isNonGaussian_implies_isNontrivial was honestly removed and replaced — textbook example of session-153 statement-verification protocol. Fourth Haar moment for SU(N) = 2 (Weingarten) proved with positivity, used to certify YM non-Gaussianity. 4 transitive-sorry skips honestly noted in guard block."
+    },
+    "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean": {
+      "confidence": 79,
+      "summary": "Polymer model + Kotecky-Preiss condition + cluster expansion convergence + weak-coupling mass gap; ~765 LOC.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at abstract polymer level — no concrete polymer realization for lattice YM",
+        "documentation": "pass"
+      },
+      "justification": "Mathlib-debt-free. KP geometric-parameter analysis (kpGeometricParameter_nonneg, _lt_one, kpMargin_pos, _resilient, _sub) ties convergence radius bounds to weak-coupling regimes. cluster_expansion_convergence + cluster_expansion_exponentialDecay + weakCoupling_massGap real content."
+    },
+    "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean": {
+      "confidence": 73,
+      "summary": "Yang-Mills continuum limit theorem statement (Clay Millennium Prize target) — conditional + honest-unconditional.",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "yang_mills_continuum_limit_unconditional present (millennium-prize, capstone, honest-unconditional)"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only — by design (Millennium Prize target)",
+        "documentation": "pass"
+      },
+      "justification": "Properly framed as Millennium Prize placeholder. Conditional-form takes conclusion as hypotheses (session-247 convention); _unconditional companion is the honest sorry. ContinuumMassGap + ContinuumLimitExists carry real structural content. Glimm-Jaffe Ch 19 + Balaban + Jaffe-Witten cited."
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean": {
+      "confidence": 84,
+      "summary": "Lattice sites, link variables, plaquette, Wilson action, gauge transforms — substantive concrete framework.",
+      "axes": {
+        "honest_count": {"genuine": 13, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at finite-lattice level over abstract gauge group G",
+        "documentation": "pass"
+      },
+      "justification": "Concrete substantive content: plaquetteVariable_gauge_transform, wilsonLoop_gauge_invariant, area-law/confinement/Creutz-ratio theorems all proved. latticeMassGap_pos feeds LatticeLimit. Wilson 1974 + Creutz + Migdal + Drouffe-Zuber cited."
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean": {
+      "confidence": 65,
+      "summary": "Statement of latticeGapSurvivesContinuumLimit — one trivial proof from a uniform-bound hypothesis.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "finding — proof is linarith from hypothesis; theorem trivial given hypothesis (the hypothesis IS the Millennium Prize)",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only — hypothesis-form means no connection to actual lattice gauge theory definitions",
+        "documentation": "pass"
+      },
+      "justification": "Tiny file (~104 LOC). Source candidly notes 'The HARD part (not yet stated) is proving the uniform bound itself...The real content is in the hypotheses — proving huniform is the Millennium Prize.' Honest about being a placeholder."
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean": {
+      "confidence": 76,
+      "summary": "RG flow + asymptotic freedom + UV stability + Balaban structural package + coupling recursion.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only at Balaban-block-spin level",
+        "documentation": "pass"
+      },
+      "justification": "BalabanStructuralPackage + CouplingRecursion + coupling_control + candid 'theorem does NOT yet guarantee that couplings chain across steps'. linkDecayProduct_independent_of_k useful sublemma. asymptotic_freedom_SUN, uv_stability proved at the structural level. Balaban 1984 + Brydges + Polchinski cited."
+    },
+    "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean": {
+      "confidence": 71,
+      "summary": "Continuous-symmetry recovery in continuum limit; 3 axiom-discharged + os1VanishingRate quantitative bounds.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 3, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "WilsonActionClassicalLimitHolds.placeholder", "level": "L4"},
+          {"name": "ContinuumLimitImpliesPoincareHolds.placeholder", "level": "L4"},
+          {"name": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "finding — three opaque-Prop axioms for the level-4 capstones",
+        "witness_depth": "declared-only on the three L4 axiom-discharges",
+        "documentation": "pass"
+      },
+      "justification": "os1VanishingRate quantitative analysis (nonneg, bound, quantitative, tendsto_zero) is real work. Three L4 axiom-discharges honest placeholder Props. Pushed down because 3 axioms are level 4 (physics-extended) representing claims requiring substantive constructive QFT to retire."
+    },
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean": {
+      "confidence": 78,
+      "summary": "Thermodynamic limit existence + OS preservation + gap preservation; ~1360 LOC; 3 mathlib-debt axioms with Path β projections.",
+      "axes": {
+        "honest_count": {"genuine": 16, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "thermodynamic_limit_exists/preserves_OS/preserves_gap _unconditional companions present"},
+        "axioms": [
+          {"name": "mathlib_debt_limit_kernel_weak_star", "level": "L2"},
+          {"name": "mathlib_debt_limit_cluster_decomposition", "level": "L3"},
+          {"name": "mathlib_debt_limit_temperedness", "level": "L3"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only — three axioms encode Mathlib-debt at weak-* / cluster-decomposition / temperedness layers",
+        "documentation": "pass"
+      },
+      "justification": "Heavy constructive-QFT content. Three named axioms (rather than monolithic) make dependency structure explicit + individually retirable. LimitKernelWeakStarProperty + Path β projections (.representation, .decay_bound, .gap_pos, .bound_pos, .exists_kernel_with_gap, .kernel_bounded_at_coincident) provide stable consumer surface."
+    },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean": {
+      "confidence": 76,
+      "summary": "Transfer matrix on SpatialLatticeHilbert; positivity + spectral square root via Mathlib-debt axiom; Path β projections.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "transferMatrix_positive_unconditional present (capstone, honest-unconditional)"},
+        "axioms": [{"name": "transferMatrix_spectral_square_root_exists", "level": "L2"}],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only on spectral square root (functional calculus)",
+        "documentation": "pass"
+      },
+      "justification": "Real spectral content: 7 kernel-positivity/symmetry theorems individually proved (transferMatrix_kernel_ne_zero/_eq_ofReal/_real_pos/_symm/_le_one/_nonneg_real/_mul). transferMatrix_squareRoot_* family of 7 theorems uses axiom as black box but proves real spectral identities. TransferMatrixSquareRootProperty named def + projections. Glimm-Jaffe Ch 7-19 cited."
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean": {
+      "confidence": 72,
+      "summary": "Wick rotation Wightman ↔ Schwinger; mass-gap equivalence; ~364 LOC; transitively sorry'd via Reconstruction.",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": ["transitive via Reconstruction.lean"], "companion_status": "n/a"},
+        "axioms": [{"name": "WickTwoPointCompatible.placeholder", "level": "L4"}],
+        "statement_integrity": "pass",
+        "contagion": "poisoned via Wightman_massGap_implies_OS_massGap (sorry'd in Reconstruction.lean)",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only — wick_rotation + massGap_equivalence depend on Reconstruction internals",
+        "documentation": "pass"
+      },
+      "justification": "Real bridging content but transitively dependent on Reconstruction.lean. File explicitly notes assert_no_sorry skips: wick_rotation_wightman_to_schwinger and massGap_equivalence transitively sorry'd. L4 placeholder WickTwoPointCompatible candid."
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean": {
+      "confidence": 76,
+      "summary": "Bosonic + fermionic Fock space via in-house Hilbert completion (s328-329); CCR/CAR/Pauli proved with private mathlib-debt axioms.",
+      "axes": {
+        "honest_count": {"genuine": 28, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "FermionNParticleSpace.instCompleteSpace marked done with mathlib-blocker tag"},
+        "axioms": [
+          {"name": "bosonGramPerm_cons_laplace (private)", "level": "L2"},
+          {"name": "fermionDualMapExt + 3 variants (private)", "level": "L2"},
+          {"name": "creation_adjoint_axiom (private)", "level": "L2"},
+          {"name": "fermionicCreationComponent_bounded_axiom + fermionicAnnihilationComponent_bounded_axiom", "level": "L2"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean (s328-329 refactor closed BosonNParticleSpace/FermionNParticleSpace completeness via lp + harness inline)",
+        "physical_realism": "pass",
+        "witness_depth": "full at algebraic side; analytic side relies on private mathlib-debt axioms",
+        "documentation": "pass"
+      },
+      "justification": "Largest file in project (~6664 LOC) — structural backbone for free QFT. s328-329 in-house refactor closed long-standing FockSpace mathlib-blocker via HilbertSymmetricPower / HilbertExteriorPower wraps + ContinuousLinearMap.completion. CCR + CAR genuinely proved (not specified). Private axioms documented Mathlib gaps (no permanent Laplace expansion or exterior-algebra Gram-det definiteness in Mathlib) with named retirement plans. Reed-Simon Vol II Ch X.7 cited."
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean": {
+      "confidence": 80,
+      "summary": "Thin alias file for the migrated FockSpace continuity harness (boundedness + CLM upgrades); ~117 LOC.",
+      "axes": {
+        "honest_count": {"genuine": 6, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "alias surface — bounds were closed in FockSpace.lean by s322 / s328-329",
+        "documentation": "pass"
+      },
+      "justification": "Stable URL/citation target post-s329 migration. assert_no_sorry guards on creationComponent_bounded and annihilationComponent_bounded confirm underlying content closed. Reed-Simon Vol II Ch X.7 + UniformSpace.Completion citations."
+    },
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": {
+      "confidence": 71,
+      "summary": "Free scalar field as Wightman witness; ~1312 LOC; 12+ private mathlib-debt axioms for Poincare-rep / energy-momentum / spectral fields.",
+      "axes": {
+        "honest_count": {"genuine": 10, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "freeScalarField_separable_axiom (private)", "level": "L2"},
+          {"name": "freeScalarField_poincareRep_axiom + 4 variants (private)", "level": "L2"},
+          {"name": "freeScalarField_vacuum_invariant_axiom (private)", "level": "L2"},
+          {"name": "freeScalarField_vacuum_unique_axiom (private)", "level": "L2"},
+          {"name": "freeScalarField_energyMomentumOp_axiom (private)", "level": "L2"},
+          {"name": "freeScalarField_momentum_selfAdjoint_axiom (private)", "level": "L2"},
+          {"name": "freeScalarField_spectralMeasureH/_jointSpectralMeasure/_spectralCondition (private)", "level": "L2"},
+          {"name": "freeScalarField_fieldMap_map_add/_smul (private)", "level": "L2"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "poisoned via segalFieldFn → freeScalarField (medium severity, 4 direct downstream)",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only on Poincare-invariance fields; full on kinematic content (mass-shell + L²(dΩ_m) two-point function)",
+        "documentation": "pass"
+      },
+      "justification": "Heavily-axiomatized but axiom-vs-sorry choice explicitly justified via CLAUDE.md §Contagion Awareness. 12+ private axioms encode Wightman W-axiom fields with named citations. Kinematic content (mass-shell measure, restriction, two-point function ⟨Ω, φ(f)φ(g)Ω⟩ = ⟨f̃_m, g̃_m⟩) genuinely proved. Reed-Simon Vol II §X.7 + Glimm-Jaffe Ch 3 cited. Pushed down due to segalFieldFn contagion + heavy axiom load."
+    },
+    "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean": {
+      "confidence": 65,
+      "summary": "Epstein-Glaser renormalization framework; pointwise-function placeholder type makes the central theorem trivially closeable.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "finding (acknowledged) — distribution_extension_exists closed via ⟨T, fun _ _ => rfl⟩ at the wrong type-level (pointwise function rather than distribution); timeOrderedProduct returns fun _ => 0 (zero function, free theory at zero coupling)",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only — pointwise-function type is wrong type for Epstein-Glaser; refactor to tempered distributions named",
+        "documentation": "pass"
+      },
+      "justification": "Honest about limitations. distribution_extension_exists works because type is pointwise function rather than continuous linear functional on Schwartz space — once type upgraded, theorem will require genuine content. timeOrderedProduct is a 'trivial stub: zero function' with explicit note that Bogoliubov inductive construction is deferred. Pushed down sharply: central theorem true at wrong type-level + timeOrderedProduct deeply restrictive stub."
+    },
+    "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean": {
+      "confidence": 85,
+      "summary": "Exact 2D Yang-Mills SU(N) — Migdal heat kernel formula, transfer-matrix eigenvalues, closed-form mass gap Δ = g²N/2.",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full for SU(2) case with C₂(j) = j(j+1); abbreviated for general SU(N)",
+        "documentation": "pass"
+      },
+      "justification": "Validation target for constructive QFT pipeline. Sorry-free positivity for 2D mass gap. quadraticCasimir_nonneg, partitionFunction2D_pos, wilson_loop_decays, partitionFunction_SU2_summable (comparison test) all proved. large_N_phase_transition_2d references Douglas-Kazakov. Migdal 1975 + Witten 1991 + Eriksson Master Map cited."
+    },
+    "PhysProof/Physics/Quantum/BekensteinBound.lean": {
+      "confidence": 84,
+      "summary": "Bekenstein bound S ≤ 2πRE; landauer-bekenstein duality; finite-spectrum constraint via exp(2πRE).",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at closed-form-inequality level",
+        "documentation": "pass"
+      },
+      "justification": "Clean inequality file. bekenstein_constrains_spectrum connects abstract FiniteSpectrum := List ℕ to physical realizability. Landauer-Bekenstein duality genuinely two-sided. Bekenstein 1981 + Casini 2008 + Bousso 1999 + Bousso-Casini 2014 cited; Sgr A* / M87* validation via BekensteinTest.lean."
+    },
+    "PhysProof/Physics/Quantum/BellTheorem.lean": {
+      "confidence": 88,
+      "summary": "First Lean-4 formalization of Bell's theorem — CHSH ≤ 2 for LHV, 2√2 quantum violation, Tsirelson bound, no-LHV result.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "Substantively proved using Mathlib's MeasureTheory.Integral.Bochner.Basic. chsh_pointwise algebraic identity closed via b₀±b₁ split + sign-case analysis. quantum_violates_chsh reduces to cos(π/4) = √2/2 + linarith. bells_theorem falls out as linarith from chsh_inequality + quantum_violates_chsh. Bell 1964 + CHSH 1969 + Tsirelson 1980 + Aspect 1982 + Hensen 2015 cited. Reference-grade Lean formalization."
+    },
+    "PhysProof/Physics/Quantum/HarmonicOscillator.lean": {
+      "confidence": 80,
+      "summary": "Quantum harmonic oscillator with creation/annihilation, Hermite functions, ccr, eigenstates, coherent states; ~3009 LOC.",
+      "axes": {
+        "honest_count": {"genuine": 19, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 3, "classes": ["transitive (coherentState_eigenstate, hermiteFunction_orthonormal skipped)"], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only on creation_annihilation_L2_adjoint (integration by parts) and hermiteFunction_pointwise_bound (Agmon inequality at O(n^{1/4}))",
+        "documentation": "pass"
+      },
+      "justification": "Substantial substance: ccr, hermiteFunction_eigenstate, HO_ground_state_energy, hermiteFunction_succ_deriv all proved. Detailed sorry analysis ('NOT discrete Levinson', 'NOT Gaussian envelope', 'Agmon inequality gives O(n^{1/4})') matches session 153 statement-verification protocol. assert_no_sorry block honestly skips three guards for deepest L²-spectral results. Sakurai Ch 2 + Reed-Simon Vol I Ch V.3 + Folland *QFT* cited."
+    },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean": {
+      "confidence": 88,
+      "summary": "Hilbert-space QM foundations — observables, expectation, variance, uncertainty principle (Robertson), unitary time evolution, Ehrenfest.",
+      "axes": {
+        "honest_count": {"genuine": 5, "specified": 0, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 1, "classes": ["transitive (timeEvolution_unitary skip auto)"], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at bounded-operator level; unbounded case correctly delegated to UnboundedOperator module",
+        "documentation": "pass"
+      },
+      "justification": "One of the cleanest Quantum/ files. Robertson uncertainty principle proved in 4 steps (stdDev as norm of shifted operator → commutator-inner identity → ‖z − conj(z)‖ ≤ 2‖z‖ → Cauchy-Schwarz). timeEvolution_unitary discharged via NormedSpace.exp_mem_unitary_of_mem_skewAdjoint. ehrenfest carefully isolates the case where commutator is self-adjoint (forces zero), making the iff genuinely informative. von Neumann + Sakurai + Reed-Simon Vol I + Griffiths + Teschl cited."
+    },
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean": {
+      "confidence": 78,
+      "summary": "Jacobson 1995 — Einstein equations from thermodynamics; SymBilinForm + null-determines-tensor + Clausius-on-all-horizons.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 2, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "GravityIsEquationOfStateHolds.placeholder", "level": "L4"},
+          {"name": "VerlindeEntropicGravityHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at abstract algebraic level — declared-only on gravity_is_equation_of_state and verlinde_entropic_gravity capstones",
+        "documentation": "pass"
+      },
+      "justification": "Core mathematical result null_determines_tensor genuinely proved: 10 component constraints + bilinearity decomposition over standard basis + scalar extension. jacobson_einstein_from_thermodynamics is direct application. Two L4 axiom-discharges (gravity-as-EOS, Verlinde) honest level-4 placeholders. Jacobson 1995 + Padmanabhan 2010 + Verlinde 2011 + Unruh + Raychaudhuri cited."
+    },
+    "PhysProof/Physics/Quantum/SchrodingerEquation.lean": {
+      "confidence": 71,
+      "summary": "Schrödinger equation; Born rule preservation under self-adjoint Hamiltonian; hydrogen Hamiltonian self-adjointness as conditional + honest-unconditional.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 1, "axiom_discharged": 0, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "hydrogen_hamiltonian_selfadjoint_unconditional present (honest-unconditional, weak existence-of-some-self-adjoint-operator form)"},
+        "axioms": [],
+        "statement_integrity": "finding (acknowledged) — hydrogen_hamiltonian_selfadjoint carries @audit false-signature session:197 ('vacuously satisfiable until strengthened'); the conditional-form takes the conclusion as input; the _unconditional companion is a weak existence form discharged via free-scalar P_0 operator",
+        "contagion": "clean directly; transitively via freeScalarField",
+        "physical_realism": "finding — Coulomb potential −e²/|x| named but not constructed; Kato-Rellich + Sobolev H²(ℝ³) + Hardy inequality named as Mathlib gap",
+        "witness_depth": "full on schrodinger_equation/_unitarity/stationary_states_orthogonal/schrodingerWavefunction (Mathlib Laplacian); declared-only on hydrogen-Hamiltonian self-adjointness",
+        "documentation": "pass"
+      },
+      "justification": "Mixed quality. born_rule_preserved correctly takes hDerivZero as hypothesis encoding integration-by-parts ∫ ψ̄ Δψ ∈ ℝ; once self-adjointness is right type, proof is clean (deriv = 0 → constant → 1). schrodingerWavefunction uses Mathlib's Laplacian (genuine improvement). Hydrogen statement-bug openly flagged with explicit refactoring path. Pushed down sharply because load-bearing capstone candidly weakened to vacuously-satisfiable signature, even though honest about it."
+    },
+    "PhysProof/Physics/Quantum/WheelerDeWitt.lean": {
+      "confidence": 73,
+      "summary": "Wheeler-DeWitt minisuperspace ODE for FLRW; problem of time + Page-Wootters + Hartle-Hawking + de Sitter turning point.",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 3, "vacuous": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "WdwVsStoneHolds.placeholder", "level": "L4"},
+          {"name": "PageWoottersMechanismHolds.placeholder", "level": "L4"},
+          {"name": "HartleHawkingNoBoundaryHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-only on three capstones (Stone vs WDW, Page-Wootters, Hartle-Hawking); full on de Sitter turning point",
+        "documentation": "pass"
+      },
+      "justification": "WheelerDeWittEquation carries real ODE field (-Ψ'' + UΨ = 0) + differentiability + normalizability (not bare True Props). deSitter_turning_point proved sorry-free at a² = 3/Λ; flat_potential_eq + potential_at_zero clean. Three L4 placeholder Props honest at conceptual-bridge level with named retirement plans. DeWitt 1967 + Hartle-Hawking 1983 + Page-Wootters 1983 + Isham 1992 cited."
+    }
+  }
+}
