@@ -85,7 +85,7 @@ scripts/start-session.sh
 
 ## Section ordering (attention economics)
 
-The briefing renders 50 `##` sections in five layers (one section,
+The briefing renders 53 `##` sections in five layers (one section,
 *Statement-level findings*, is conditional and only appears when
 `.statement-findings.json` reports a non-empty list). Numbering matches
 the order produced by `compose()` in `scripts/compose-briefing.py`. When
@@ -110,61 +110,142 @@ Read this before anything else.
 11. **Per-target strategy cards** — for each active sorry: win/loss rates, named blocker, module stats, verdict
 12. **Top proof targets (ranked by impact)** — from `next-target.py`
 13. **Effort audit — under-invested targets** — RED/YELLOW/GREEN verdicts per target (from `effort-check.py --briefing`); permanent-by-design and fatigued-blocker classes routed elsewhere by `_sorry_classify.py`
+14. **Confidence frontier — bottom-5 files (cheapest mechanical wins)** *(s439)* — bottom-5 by `.file-confidence.json` rating + dominant dragging axis (heuristic over summary/justification + axes) + named intervention. Per-row pointer to `yang_mills_existence_and_mass_gap_unconditional` template for companion-convention fixes. Includes a re-rate staleness marker when ≥ 30 sessions have passed since the audit. See § Confidence frontier below for the strategic framing (5 levers).
+15. **Confidence Δ since last briefing (top-3 movers)** *(s439)* — top-3 confidence movers up/down per file, diffed against `.file-confidence.prev-briefing.json`. Empty body the first session after audit (no prior snapshot).
 
 ### Layer 2 — AWARENESS (numeric state)
 
-14. **Build status** — clean / N errors + full build-error excerpt
-15. **Sorry progress** — table: open, done, ready, blocked, stuck, tokens, weak axioms
-16. **Honest proof-kind breakdown** — genuine / specified / axiom-discharged / vacuous / silent (s247+)
-17. **Integrity check (23 dimensions)** — PASS/WARNING/CRITICAL summary from `integrity-summary.py`
-18. **In-house build-queue inventory** *(renamed from Mathlib blocker inventory in s397 charter)* — shared named referents across open sorrys, mapped to PhysProof construction layers per `docs/YANG-MILLS-CONSTRUCTION.md`
-19. **Permanent admissions (preserve as written)** *(s308)* — paper-§8 admissions and `permanent-by-design`-tagged sorrys, surfaced clear of the effort audit
-20. **Statement-level findings (need reformulation, not proof effort)** *(conditional, s311)* — surfaces only if `.statement-findings.json` reports `LIKELY_FALSE` / `LIKELY_BUG` from `validate-statements.py`
-21. **Directive-drift audit (last 10 sessions)** *(s311)* — output of `directive-audit.py --brief`
+16. **Build status** — clean / N errors + full build-error excerpt
+17. **Sorry progress** — table: open, done, ready, blocked, stuck, tokens, weak axioms
+18. **Honest proof-kind breakdown** — genuine / specified / axiom-discharged / vacuous / silent (s247+)
+19. **Confidence histogram (per-file 8-axis rating)** *(s439)* — 10-point histogram of `.file-confidence.json` distribution + mean / median / range / red-amber-green band counts. Numeric companion to the dashboard Confidence card and bottom-right node-card badge.
+20. **Integrity check (23 dimensions)** — PASS/WARNING/CRITICAL summary from `integrity-summary.py`
+21. **In-house build-queue inventory** *(renamed from Mathlib blocker inventory in s397 charter)* — shared named referents across open sorrys, mapped to PhysProof construction layers per `docs/YANG-MILLS-CONSTRUCTION.md`
+22. **Permanent admissions (preserve as written)** *(s308)* — paper-§8 admissions and `permanent-by-design`-tagged sorrys, surfaced clear of the effort audit
+23. **Statement-level findings (need reformulation, not proof effort)** *(conditional, s311)* — surfaces only if `.statement-findings.json` reports `LIKELY_FALSE` / `LIKELY_BUG` from `validate-statements.py`
+24. **Directive-drift audit (last 10 sessions)** *(s311)* — output of `directive-audit.py --brief`
 
 ### Layer 3 — INVESTIGATIVE (deep-dive)
 
-22. **Contagion-aware priority ranking** — from `.priority-ranking.json`
-23. **Statement triage** — `LIKELY_FALSE / POISONED / SUSPICIOUS / LIKELY_TRUE`
-24. **Dead-ends index (sorrys with 2+ failed attempts)** *(s311)* — from `attempt-log.py --deadends`
-25. **Near-complete proof sketches (>70% done)** — from `extract-sketches.py` / `.sketch-db.json`
-26. **Axiom dependency per target** — per-target axioms + validating experiments + trust levels
-27. **Axiom stratification (trust levels)** — trust-level distribution
-28. **Conditional-form tautologies (done-count inflation check)** — `detect-conditional-form.py` output
-29. **Calibration delta (sorry-db changes since last briefing)** *(s310)* — diff of difficulty/status across `.sorry-db` and `.sorry-db.prev-briefing`
-30. **Axiom-experiment dependency matrix** — coverage headline
-31. **Experiment benchmark (empirical grounding)** — count + per-domain breakdown of `Validation/*.lean` benchmarks
-32. **Cross-session digest (last 80 sessions, top 20 per category)** — patterns, discoveries, pivots, stucks, difficulty-revisions, struggles, explanations
-33. **Difficulty calibration errors (last 160 events)** — over-rated / under-rated split from activity.log
-34. **Cheat detectors** — unused-hypothesis, axiom-discharge, exfalso-vacuous scans
-35. **Target knowledge (accumulated, per target)** — from per-target knowledge bundles
-36. **Batch targets (easy/trivial grouped by file)** — for parallel-prove orchestration
-37. **Codebase audit (dynamic, by difficulty + file)** — output of `codebase-audit.py`
+25. **Contagion-aware priority ranking** — from `.priority-ranking.json`
+26. **Statement triage** — `LIKELY_FALSE / POISONED / SUSPICIOUS / LIKELY_TRUE`
+27. **Dead-ends index (sorrys with 2+ failed attempts)** *(s311)* — from `attempt-log.py --deadends`
+28. **Near-complete proof sketches (>70% done)** — from `extract-sketches.py` / `.sketch-db.json`
+29. **Axiom dependency per target** — per-target axioms + validating experiments + trust levels
+30. **Axiom stratification (trust levels)** — trust-level distribution
+31. **Conditional-form tautologies (done-count inflation check)** — `detect-conditional-form.py` output
+32. **Calibration delta (sorry-db changes since last briefing)** *(s310)* — diff of difficulty/status across `.sorry-db` and `.sorry-db.prev-briefing`
+33. **Axiom-experiment dependency matrix** — coverage headline
+34. **Experiment benchmark (empirical grounding)** — count + per-domain breakdown of `Validation/*.lean` benchmarks
+35. **Cross-session digest (last 80 sessions, top 20 per category)** — patterns, discoveries, pivots, stucks, difficulty-revisions, struggles, explanations
+36. **Difficulty calibration errors (last 160 events)** — over-rated / under-rated split from activity.log
+37. **Cheat detectors** — unused-hypothesis, axiom-discharge, exfalso-vacuous scans
+38. **Target knowledge (accumulated, per target)** — from per-target knowledge bundles
+39. **Batch targets (easy/trivial grouped by file)** — for parallel-prove orchestration
+40. **Codebase audit (dynamic, by difficulty + file)** — output of `codebase-audit.py`
 
 ### Layer 4 — REFERENCE (on-demand context)
 
-38. **Open questions carried forward (unresolved koans)** — `Claude.Nature.md` koans + last 48 sessions' open-questions, top 16 carry-overs, ≤ 1600 chars per entry
-39. **Docs excerpts (pitfalls · pillars · effort ladder)** — top-3 from `GOTCHAS.md`, 5 pillars from `STRATEGY.md`, attempt ladder from `EFFORT-PROTOCOL.md`, `FRONTIER-RESEARCH.md` readiness
-40. **Papers index (per-domain summary)** *(s308 trim)* — compact ~1.2 KB per-domain summary; full per-paper listing on demand via `python3 scripts/papers-index.py`
-41. **Intelligence summary (compliance · retro · journal · analytics)** — emission compliance, retrospective, journal quality, analytics
-42. **Emission health (daemons · queue · last activity)** — daemon status, queue depth, last emission timestamp
-43. **Recent session context (last 16, compact)** — compact session table with proved count + goal
-44. **Session history synthesis (last 30, full bodies)** — full bodies of last 30 sessions for long-chain context (always regenerated in-process to avoid `TMPDIR_SESSION` race)
-45. **Changes since last session (git)** — git log + diff stat
-46. **Hypothesis annotations** — tagged `phys-docs` annotations
-47. **Lean file index (filtered: open-sorrys + recent)** — files with open sorrys + modified-this-week
+41. **Open questions carried forward (unresolved koans)** — `Claude.Nature.md` koans + last 48 sessions' open-questions, top 16 carry-overs, ≤ 1600 chars per entry
+42. **Docs excerpts (pitfalls · pillars · effort ladder)** — top-3 from `GOTCHAS.md`, 5 pillars from `STRATEGY.md`, attempt ladder from `EFFORT-PROTOCOL.md`, `FRONTIER-RESEARCH.md` readiness
+43. **Papers index (per-domain summary)** *(s308 trim)* — compact ~1.2 KB per-domain summary; full per-paper listing on demand via `python3 scripts/papers-index.py`
+44. **Intelligence summary (compliance · retro · journal · analytics)** — emission compliance, retrospective, journal quality, analytics
+45. **Emission health (daemons · queue · last activity)** — daemon status, queue depth, last emission timestamp
+46. **Recent session context (last 16, compact)** — compact session table with proved count + goal
+47. **Session history synthesis (last 30, full bodies)** — full bodies of last 30 sessions for long-chain context (always regenerated in-process to avoid `TMPDIR_SESSION` race)
+48. **Changes since last session (git)** — git log + diff stat
+49. **Hypothesis annotations** — tagged `phys-docs` annotations
+50. **Lean file index (filtered: open-sorrys + recent)** — files with open sorrys + modified-this-week
 
 ### Layer 5 — SELF-AUDIT
 
-48. **Known blind spots (what this briefing didn't tell you)** — stale / missing / invalid input sources flagged by `briefing-self-audit.py`, including the s403 doc-drift checks
-49. **Your instructions for session N** — task-relevant 10-step checklist
+51. **Known blind spots (what this briefing didn't tell you)** — stale / missing / invalid input sources flagged by `briefing-self-audit.py`, including the s403 doc-drift checks
+52. **Your instructions for session N** — task-relevant 10-step checklist
 
 Plus two tier-header sections that the composer wraps around the
 `REFERENCE` and `SELF-AUDIT` block lists when emitting them as
 lazy-loaded tiers (`## REFERENCE tier (lazy-loaded)` and
-`## SELF-AUDIT tier (lazy-loaded)`). These count toward the 50 `##`
+`## SELF-AUDIT tier (lazy-loaded)`). These count toward the 53 `##`
 sections rendered in the briefing but do not carry their own helper or
 section function.
+
+## Confidence frontier (session 439)
+
+The session-438 audit produced a per-file 8-axis confidence rating across
+232 `.lean` files (`.file-confidence.json`, `reports/file-confidence-*.md`).
+Session 439 wired the rating into three briefing surfaces (frontier, delta,
+histogram) and one dashboard surface (the bottom-right node-card badge +
+inspect-panel Confidence card). The rating is now a durable measurement
+instrument rather than a one-shot artefact — the briefing protocol below
+exists to keep the loop closed.
+
+### The five strategic levers
+
+The audit's bottom-five files share a small set of root causes. The
+following five levers, applied in order of confidence-leverage-per-LOC,
+systematically lift the floor:
+
+1. **Companion-convention enforcement.** Every conditional-form capstone
+   must carry an honest `*_unconditional` sorry companion per the
+   session-247 convention. The audit found `Targets/` non-compliant on
+   roughly ten capstones across four files. Each fix is ~30 LOC, no proof
+   effort, +10–15 confidence points. Canonical template:
+   `yang_mills_existence_and_mass_gap_unconditional`.
+2. **Defat sorry'd defs.** Replace `def name : T := sorry` with a named
+   `axiom name : T` (registered in `PhysProof/Axioms/MathLibDebt.lean`
+   with a retirement plan). Removes silent `sorryAx` propagation; surfaces
+   the obligation in `#print axioms`. Lifts the `contagion` axis
+   immediately and the `axioms` axis once the named entry has a retirement
+   plan.
+3. **Statement Verification Protocol gate.** Before investing any token
+   budget on a sorry, run the four checks (vacuity, circularity,
+   conditional-form, hidden type constraints) per `CLAUDE.md` § Statement
+   Verification Protocol. Sessions 148–153 found a 12 % false-statement
+   rate; the gate prevents silent statement_integrity drift in new work.
+4. **L4 / L5 axiom retirement.** Each entry in the in-house build queue
+   (per `docs/YANG-MILLS-CONSTRUCTION.md` § 3) carries a named PhysProof
+   file + LOC estimate. Retiring axioms from L5 placeholder → L4 frontier
+   → L3 standard → L2 mathlib-debt → kernel-discharged is the long-term
+   axis lift. Every axiom retirement raises the per-file confidence of the
+   files that previously discharged via the retired axiom.
+5. **Re-rate cadence.** Re-run the 8-agent audit every ~30 sessions, or
+   after any cascade of ≥ 5 commits to a single file. The frontier carries
+   a staleness marker once the rating is ≥ 30 sessions old. The protocol
+   for re-rating is documented in the s438 journal: 8 parallel
+   `general-purpose` Opus agents, the 8-axis rubric, anchor files fixed
+   pre-dispatch with target scores, ±2 tolerance per anchor, integrity-
+   conservative-default-justify-the-lower-score in the prompt.
+
+### How the four briefing surfaces close the loop
+
+- **§ Confidence frontier (BRIEF tier, position 14):** bottom-five files
+  with the dominant dragging axis + named intervention. Read at session
+  start; surfaces the cheapest mechanical wins for HOUSEKEEPING / LAND
+  iterations. Includes the staleness marker.
+- **§ Confidence Δ since last briefing (BRIEF tier, position 15):**
+  top-three confidence movers up/down per file. Catches regressions and
+  rewards completed companion-convention fixes.
+- **§ Confidence histogram (AWARENESS tier, position 19):** numeric
+  distribution + mean / median / range / red-amber-green band counts.
+  The aggregate-state companion to the per-file frontier.
+- **Dashboard Confidence card + node-card badge:** per-node visual
+  surfaces. The bottom-right badge on every rated node card carries the
+  score banded green/amber/red; clicking through opens the inspect-panel
+  Confidence card with the full 8-axis breakdown + justification text.
+
+The briefing surfaces are read by the next-me at session start. The
+dashboard surfaces are read by Mischa during reviews. Both surfaces read
+the same `.file-confidence.json`; the surfaces and the data file together
+constitute the loop. The audit becomes infrastructure when the loop is
+closed; without the surfaces, the rating is a frozen JSON file nobody
+reads.
+
+### When the frontier is empty
+
+If `.file-confidence.json` is missing (e.g. the project has not been
+audited yet), the frontier section emits a one-line pointer to the s438
+journal's audit protocol. Composer behaviour: degrade gracefully, never
+fail-the-build on missing audit data.
 
 ## Helpers
 

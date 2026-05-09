@@ -679,6 +679,238 @@ def s_permanent_admissions() -> str:
     return "\n".join(lines)
 
 
+def _load_file_confidence() -> Optional[dict]:
+    """Load .file-confidence.json. Returns None if missing or unreadable."""
+    p = PROJECT_DIR / ".file-confidence.json"
+    if not p.exists():
+        return None
+    try:
+        with p.open() as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+_COMPANION_PATTERNS = (
+    "without *_unconditional", "without _unconditional", "without unconditional",
+    "no *_unconditional", "no _unconditional", "no unconditional",
+    "missing *_unconditional", "missing _unconditional", "missing unconditional",
+    "without companion", "no companion", "missing companion",
+    "without *_unconditional companions", "no *_unconditional companions",
+    "no `_unconditional`",
+)
+_CONTAGION_PATTERNS = (
+    "sorry'd def", "sorry-d def", "downstream poisoned", "contagion-db floor",
+    "critical contagion",
+)
+_REALISM_PATTERNS = (
+    "placeholder bracket", "bracket = 0", "collapses bianchi",
+    "collapses bogomolny", "non-physical model",
+    "placeholder framework", "loses physical content", "loses content",
+    "framework where bracket", "non-physical content",
+)
+_WITNESS_PATTERNS = (
+    "declared-only", "stub witness", "trivial-vacuum", "opaque prop",
+    "opaque props",
+)
+
+
+def _axis_is_clean(value: str) -> bool:
+    """An axis text-value is `clean`/`pass`/`full` if it starts with one of
+    those words. Avoids false-positive contagion flagging on strings like
+    `clean at headline per .contagion-db`."""
+    if not isinstance(value, str):
+        return True
+    s = value.lower().strip()
+    return s == "" or s.startswith("clean") or s.startswith("pass") or s.startswith("full")
+
+
+def _dominant_drag_axis(file_data: dict) -> Tuple[str, str]:
+    """Heuristic: identify the axis dragging this file's confidence down and the
+    named intervention that lifts it. Returns (axis_name, intervention).
+    Reads summary + justification + axes; falls back to a generic pointer.
+    Companion-convention patterns checked first (highest leverage); contagion
+    next; realism / witness-depth structural; finally a generic pointer."""
+    axes = file_data.get("axes", {}) or {}
+    blob = ((file_data.get("summary") or "") + " "
+            + (file_data.get("justification") or "")).lower()
+    # Pattern 1: companion-convention non-compliance (highest-leverage fix).
+    if any(p in blob for p in _COMPANION_PATTERNS):
+        return ("witness_depth",
+                "add `_unconditional` sorry companions per s247 convention (~30 LOC each, +10–15 confidence)")
+    # Pattern 2: explicit contagion language in the rater's text.
+    if any(p in blob for p in _CONTAGION_PATTERNS):
+        return ("contagion",
+                "replace `def ... := sorry` with named axiom in `MathLibDebt.lean` to make contagion visible")
+    # Pattern 3: placeholder-physics or model-realism issue.
+    if any(p in blob for p in _REALISM_PATTERNS):
+        return ("physical_realism",
+                "replace placeholder structure with real definition (see file justification)")
+    # Pattern 4: declared-only / stub-witness language → witness depth.
+    if any(p in blob for p in _WITNESS_PATTERNS):
+        return ("witness_depth",
+                "strengthen `_unconditional` companion's statement to earn the headline (`docs/WITNESS-DEPTH.md`)")
+    # Structural fallbacks from axes dict — guarded by clean-prefix recognition.
+    if not _axis_is_clean(axes.get("contagion", "")):
+        return ("contagion",
+                "follow `.contagion-db` trace; defat sorry'd `def` or rewrite affected def")
+    if not _axis_is_clean(axes.get("witness_depth", "")):
+        return ("witness_depth",
+                "add `_unconditional` companion or strengthen statement (per `docs/WITNESS-DEPTH.md`)")
+    if not _axis_is_clean(axes.get("statement_integrity", "")):
+        return ("statement_integrity",
+                "run Statement Verification Protocol; reformulate the affected statement")
+    if not _axis_is_clean(axes.get("physical_realism", "")):
+        return ("physical_realism", "tighten formalism to reject non-physical models")
+    if not _axis_is_clean(axes.get("documentation", "")):
+        return ("documentation", "add docstrings for public defs/theorems; document open sorrys")
+    # No specific match — point to the file's own justification.
+    return ("see justification", "see per-file `justification` in `reports/file-confidence-*.md`")
+
+
+def s_confidence_frontier() -> str:
+    """Bottom-N files by confidence with dominant dragging axis + named
+    intervention. Surfaces the cheapest mechanical wins for HOUSEKEEPING /
+    LAND iterations. Added session 439 per s438 audit findings."""
+    fc = _load_file_confidence()
+    if not fc:
+        return ("_No `.file-confidence.json` present. Run the file-confidence "
+                "audit (8-agent rater dispatch — see session 438 journal) to "
+                "populate this section._")
+    files = fc.get("files", {}) or {}
+    if not files:
+        return "_(file-confidence rating empty)_"
+    # Bottom-5 by confidence ascending.
+    items = sorted(files.items(), key=lambda kv: kv[1].get("confidence", 100))[:5]
+    rated_session = fc.get("session", "?")
+    rubric_v = fc.get("rubric_version", "?")
+    # Re-rate staleness marker.
+    staleness = ""
+    try:
+        sess_now = int(SESSION_ID)
+        sess_rated = int(rated_session)
+        delta = sess_now - sess_rated
+        if delta >= 30:
+            staleness = (f" · **{delta} sessions stale — consider re-running "
+                         f"the 8-agent audit; see s438 journal for protocol**")
+        elif delta > 0:
+            staleness = f" · {delta} sessions since rating"
+    except Exception:
+        pass
+    out: List[str] = []
+    out.append(f"_Bottom-5 by confidence (rubric v{rubric_v}, rated s{rated_session}{staleness}). "
+               f"Each row: file (score) · dominant dragging axis · named intervention. "
+               f"Per-file detail in the inspect-panel Confidence card on the dashboard._")
+    out.append("")
+    out.append("| File | Score | Dragging axis | Intervention |")
+    out.append("|------|-------|---------------|--------------|")
+    for path, data in items:
+        score = data.get("confidence", "?")
+        axis, intervention = _dominant_drag_axis(data)
+        short_path = path.replace("PhysProof/", "")
+        out.append(f"| `{short_path}` | **{score}** | {axis} | {intervention} |")
+    out.append("")
+    out.append(
+        "_Companion-convention fixes are the cheapest mechanical wins "
+        "(~30 LOC each, +10–15 confidence per file, no proof effort). "
+        "See `yang_mills_existence_and_mass_gap_unconditional` as the "
+        "canonical s247 template. The five strategic levers — companion "
+        "convention · defat sorry'd defs · Statement Verification gate · "
+        "L4/L5 axiom retirement · re-rate cadence — are documented in "
+        "`docs/BRIEFING-SYSTEM.md` § Confidence frontier._"
+    )
+    return "\n".join(out)
+
+
+def s_confidence_histogram() -> str:
+    """10-point histogram of file confidence + median/mean. Same buckets the
+    dashboard's Confidence card and rubric anchors use, surfaced numerically
+    in the AWARENESS tier."""
+    fc = _load_file_confidence()
+    if not fc:
+        return "_(no `.file-confidence.json` to histogram)_"
+    files = fc.get("files", {}) or {}
+    scores = [v.get("confidence", 0) for v in files.values()
+              if isinstance(v.get("confidence"), (int, float))]
+    if not scores:
+        return "_(no numeric scores)_"
+    scores.sort()
+    n = len(scores)
+    mean = sum(scores) / n
+    median = (scores[n // 2] if n % 2 == 1
+              else (scores[n // 2 - 1] + scores[n // 2]) / 2)
+    buckets: Dict[int, int] = {}
+    for s in scores:
+        b = (int(s) // 10) * 10
+        buckets[b] = buckets.get(b, 0) + 1
+    rated_session = fc.get("session", "?")
+    out: List[str] = []
+    out.append(f"_Per-file confidence distribution across {n} files (rated s{rated_session})._")
+    out.append("")
+    out.append(f"- **Mean** {mean:.1f} · **Median** {median:.0f} · **Range** [{min(scores)}, {max(scores)}]")
+    out.append("")
+    out.append("```")
+    max_count = max(buckets.values()) if buckets else 1
+    for b in sorted(buckets.keys()):
+        count = buckets[b]
+        bar = "█" * max(1, int(40 * count / max_count)) if count else ""
+        out.append(f"  {b:3d}-{b+9:3d}  {count:4d}  {bar}")
+    out.append("```")
+    red = sum(1 for s in scores if s <= 40)
+    amber = sum(1 for s in scores if 41 <= s <= 74)
+    green = sum(1 for s in scores if s >= 75)
+    out.append("")
+    out.append(f"- **Bands**: red ≤ 40 ({red}) · amber 41–74 ({amber}) · green ≥ 75 ({green})")
+    return "\n".join(out)
+
+
+def s_confidence_delta() -> str:
+    """Top-3 confidence movers (up/down) since previous briefing snapshot.
+    Compares `.file-confidence.json` against `.file-confidence.prev-briefing.json`.
+    Empty body when no prior snapshot or no changes."""
+    cur = _load_file_confidence()
+    if not cur:
+        return ""
+    prev_p = PROJECT_DIR / ".file-confidence.prev-briefing.json"
+    if not prev_p.exists():
+        return "_(no previous-briefing confidence snapshot to diff against; first appears next session)_"
+    try:
+        with prev_p.open() as f:
+            prev = json.load(f)
+    except Exception:
+        return ""
+    cur_files = cur.get("files", {}) or {}
+    prev_files = prev.get("files", {}) or {}
+    deltas: List[Tuple[str, float, float, float]] = []
+    for path, data in cur_files.items():
+        c = data.get("confidence")
+        p = prev_files.get(path, {}).get("confidence") if path in prev_files else None
+        if not isinstance(c, (int, float)) or not isinstance(p, (int, float)):
+            continue
+        if c != p:
+            deltas.append((path, p, c, c - p))
+    if not deltas:
+        return "_(no confidence changes since last briefing)_"
+    ups = sorted([d for d in deltas if d[3] > 0], key=lambda d: -d[3])[:3]
+    downs = sorted([d for d in deltas if d[3] < 0], key=lambda d: d[3])[:3]
+    out: List[str] = []
+    out.append("_Top movers (confidence) since previous briefing._")
+    out.append("")
+    if ups:
+        out.append("**Up:**")
+        for path, p_score, c_score, d in ups:
+            short = path.replace("PhysProof/", "")
+            out.append(f"- `{short}` {int(p_score)} → {int(c_score)} (+{int(d)})")
+    if downs:
+        if ups:
+            out.append("")
+        out.append("**Down:**")
+        for path, p_score, c_score, d in downs:
+            short = path.replace("PhysProof/", "")
+            out.append(f"- `{short}` {int(p_score)} → {int(c_score)} ({int(d)})")
+    return "\n".join(out)
+
+
 def s_priority() -> str:
     return strip_ascii_banners(read_section("priority"))
 
@@ -1399,6 +1631,13 @@ def compose() -> str:
     brief_blocks.append(("Per-target strategy cards", s_strategy_cards()))
     brief_blocks.append(("Top proof targets (ranked by impact)", s_top_targets()))
     brief_blocks.append(("Effort audit — under-invested targets", s_effort_audit()))
+    # Confidence frontier (session 439): bottom-N files by 8-axis confidence
+    # rating + dominant dragging axis + named intervention. Surfaces the
+    # cheapest mechanical wins for HOUSEKEEPING / LAND iterations. See
+    # `docs/BRIEFING-SYSTEM.md` § Confidence frontier for the strategic
+    # framing (5 levers).
+    brief_blocks.append(("Confidence frontier — bottom-5 files (cheapest mechanical wins)", s_confidence_frontier()))
+    brief_blocks.append(("Confidence Δ since last briefing (top-3 movers)", s_confidence_delta()))
 
     # ── AWARENESS layer ────────────────────────────────────────────────────
     emit("briefing", target_id, "tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)")
@@ -1406,6 +1645,10 @@ def compose() -> str:
     awareness_blocks.append(("Build status", s_build_status()))
     awareness_blocks.append(("Sorry progress", s_sorry_table()))
     awareness_blocks.append(("Honest proof-kind breakdown", s_honest_breakdown()))
+    # Confidence histogram (session 439): per-file 8-axis honest rating
+    # distribution. Numeric companion to the dashboard Confidence card +
+    # bottom-right node-card badge. Same buckets, same data.
+    awareness_blocks.append(("Confidence histogram (per-file 8-axis rating)", s_confidence_histogram()))
     awareness_blocks.append(("Integrity check (23 dimensions)", s_integrity()))
     awareness_blocks.append(("In-house build-queue inventory (shared across open sorrys)", s_mathlib_blockers()))
     awareness_blocks.append(("Permanent admissions (preserve as written)", s_permanent_admissions()))
@@ -1568,6 +1811,17 @@ def main() -> int:
     if sorry_db.exists():
         try:
             shutil.copy2(sorry_db, prev_sorry)
+        except Exception:
+            pass
+
+    # Snapshot .file-confidence.json → .file-confidence.prev-briefing.json
+    # so the NEXT briefing's `s_confidence_delta()` has a prior state to
+    # diff against. Same AFTER-compose ordering as .sorry-db. Added s439.
+    fc_current = PROJECT_DIR / ".file-confidence.json"
+    fc_prev = PROJECT_DIR / ".file-confidence.prev-briefing.json"
+    if fc_current.exists():
+        try:
+            shutil.copy2(fc_current, fc_prev)
         except Exception:
             pass
 

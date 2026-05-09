@@ -451,6 +451,44 @@ Five analysis tools exposing structural fraud the token-counter cannot see. All 
 
 **Lean modules:** `PhysProof/Axioms/MathLibDebt.lean` (principled axioms for Mathlib gaps), `PhysProof/Bridge/QuantumInfoBridge.lean` (cross-project exchange).
 
+## File Confidence Rating (Session 438, protocol s439)
+
+Honest-count tracks per-declaration verdicts; **file confidence** tracks per-file
+quality across eight axes (`honest_count` · `open_sorrys` · `axioms` ·
+`statement_integrity` · `contagion` · `physical_realism` · `witness_depth` ·
+`documentation`). The session-438 audit rated 232 files with eight parallel
+Opus rater agents; the result lives in `.file-confidence.json` with the
+human-readable companion at `reports/file-confidence-YYYYMMDD.md`. The
+8-agent dispatch protocol with anchor-then-fan-out calibration is documented
+in `JOURNAL/session-438.md`.
+
+**The five strategic levers** (per `docs/BRIEFING-SYSTEM.md` § Confidence
+frontier) — companion-convention enforcement · defat sorry'd defs ·
+Statement Verification gate · L4/L5 axiom retirement · re-rate cadence —
+are the systematic interventions that lift file confidence. The first lever
+is the cheapest mechanical win (~30 LOC, +10–15 confidence per file, no
+proof effort) and is currently the dominant root cause of the audit's
+bottom-five.
+
+**Dashboard surfaces.** Bottom-right node-card badge (color-banded
+green ≥ 75 / amber 41–74 / red ≤ 40) on every rated node. Click-through
+opens the inspect-panel **Confidence card** with full 8-axis breakdown +
+justification text.
+
+**Briefing surfaces** (sessions 439+). Three new sections close the loop
+between audit and reading: § Confidence frontier (BRIEF tier — bottom-5
++ dragging axis + named intervention + staleness marker), § Confidence Δ
+since last briefing (BRIEF tier — top-3 movers per session, diffed against
+`.file-confidence.prev-briefing.json`), and § Confidence histogram
+(AWARENESS tier — 10-point distribution + bands).
+
+**Re-rate cadence.** The audit becomes stale when files churn. The frontier
+section emits a `**N sessions stale — consider re-running**` marker once
+the rating is ≥ 30 sessions old, or after any cascade of ≥ 5 commits to a
+single file. Re-rate by re-running the s438 protocol (8 parallel `general-purpose`
+agents, anchor files fixed pre-dispatch with target scores, ±2 tolerance,
+integrity-conservative-default-justify-the-lower-score).
+
 ## Empirical Grounding (Session 214, expanded through 294)
 
 Benchmark: **193 experiments across 55 `PhysProof/Validation/*.lean` files in 7 domains** (as of session 398). All five physics domains ≥ 20 experiments (condensed_matter 22 · cosmology_gravity 25 · information_theory 31 · quantum_info 23 · quantum_gravity 24 · particle_physics 66).

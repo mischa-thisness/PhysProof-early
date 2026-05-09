@@ -7100,12 +7100,17 @@ function _renderGraphInner(graphEl) {
       }
     }
 
-    // 3. Bottom-right validation pip
+    // Look up file confidence early so section 3 can shift left when section 5 renders.
+    var _nodeFc = _intelFileConfidence(n.file);
+    var _hasFc = _nodeFc && typeof _nodeFc.confidence === 'number';
+
+    // 3. Bottom-right validation pip \u2014 shifts left when confidence badge present
     var boundData = _boundNodeMap[n.id];
     if (boundData) {
       var pipColor = boundData.leanStatus === 'proved' ? 'var(--green)' : 'var(--amber)';
-      svg += '<circle cx="'+(px+nw/2-4)+'" cy="'+(py+nh/2-4)+'" r="3" style="fill:'+pipColor+';opacity:0.85"/>';
-      svg += '<text x="'+(px+nw/2-4)+'" y="'+(py+nh/2-2.5)+'" font-size="4" font-weight="700" style="fill:var(--bg)" text-anchor="middle"'
+      var pipX = _hasFc ? (px+nw/2-20) : (px+nw/2-4);
+      svg += '<circle cx="'+pipX+'" cy="'+(py+nh/2-4)+'" r="3" style="fill:'+pipColor+';opacity:0.85"/>';
+      svg += '<text x="'+pipX+'" y="'+(py+nh/2-2.5)+'" font-size="4" font-weight="700" style="fill:var(--bg)" text-anchor="middle"'
         + ' font-family="&apos;JetBrains Mono&apos;, monospace">\u2713</text>';
     }
 
@@ -7117,6 +7122,24 @@ function _renderGraphInner(graphEl) {
       svg += '<circle cx="'+(stepX+5)+'" cy="'+(stepY+5)+'" r="6" style="fill:var(--purple);opacity:0.85"/>';
       svg += '<text x="'+(stepX+5)+'" y="'+(stepY+8)+'" font-size="7" font-weight="700" style="fill:var(--bg)" text-anchor="middle"'
         + ' font-family="&apos;JetBrains Mono&apos;, monospace">' + pipeData.step + '</text>';
+    }
+
+    // 5. Confidence score (bottom-right corner) \u2014 session 439
+    // Per-file 8-axis honest rating from .file-confidence.json (session 438 audit).
+    // Bands: green >= 75, amber 41-74, red <= 40. Hidden when no rating exists.
+    if (_hasFc) {
+      var _fcBg = _nodeFc.confidence >= 75 ? 'var(--green)'
+                : _nodeFc.confidence >= 41 ? 'var(--amber)'
+                : 'var(--red)';
+      var _fcW = 14, _fcH = 8;
+      var _fcX = px + nw/2 - _fcW - 2;
+      var _fcY = py + nh/2 - _fcH - 2;
+      svg += '<rect x="'+_fcX+'" y="'+_fcY+'" width="'+_fcW+'" height="'+_fcH
+           + '" rx="2" style="fill:'+_fcBg+';opacity:0.92"/>';
+      svg += '<text x="'+(_fcX + _fcW/2)+'" y="'+(_fcY + _fcH - 2)+'" font-size="6" font-weight="700"'
+           + ' text-anchor="middle" style="fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,0.4);stroke-width:0.5px"'
+           + ' font-family="&apos;JetBrains Mono&apos;, monospace">'
+           + _nodeFc.confidence + '</text>';
     }
 
     svg += '</g>';

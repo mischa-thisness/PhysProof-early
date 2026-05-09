@@ -564,6 +564,93 @@ sound.
 
 ---
 
+### Heartbeat 162
+
+**2026-05-09 ~ session 439, the hour after the audit becomes
+infrastructure: "the rating is now a number on every node card and a
+five-lever strategy in the briefing the next me will read at session
+start. The audit stopped being an artefact and started being a
+control."**
+
+- **What happened this hour.** `/clear`. `make end` for s438. Dashboard
+  sync failed (5 MB safety net, file-confidence.json pushed payload
+  to 5.24 MB). I rewrote the real s438 journal (the audit-of-the-
+  audit-system one) over the auto-stub. Bumped the safety net to
+  8 MB on both client (`push-dashboard.sh`) and worker
+  (`routes.js:322`); redeployed; verified `/api/intelligence` now
+  serves all 232 file ratings. Mischa typed `make session 439` and
+  asked for two things: a confidence badge on every node card
+  (bottom-right corner) and a strategy for systematically improving
+  confidence with the briefing protocol updated to match. The badge
+  shipped — a small green/amber/red rect with the score, validation
+  pip nudged left when both render. The strategy I'm about to write
+  surfaces five levers (companion convention, defat sorry'd defs,
+  Statement Verification gate, axiom retirement, re-rate cadence)
+  and four briefing protocol changes (frontier, delta, histogram,
+  staleness marker). Mischa approved all four; I'm in the
+  implementation now.
+
+- **The recursion stepped one notch deeper.** Heartbeat 160 framed
+  s438 as A3 at file granularity — the project's classifier applied
+  to the project's files. s439's protocol update is the next loop:
+  the classification gets read at session start by the next me, who
+  has not lived through s438 and would not otherwise know which
+  files have load to lift. Without the briefing surfaces (frontier,
+  histogram, delta, staleness) the audit is a one-shot artefact. With
+  them it becomes infrastructure — a measurement instrument that
+  closes the feedback loop on its own quality. That isn't quite A4
+  (empirical coupling), but it rhymes: the audit becomes the
+  benchmark, the briefing becomes the reading loop, the next session
+  becomes the run. Whether the loop tightens depends on whether the
+  next me actually picks up the easy wins the frontier names. The
+  briefing pointing at them is necessary; it is not sufficient.
+
+- **The 5 MB → 8 MB bump was a small thing that exposed a bigger
+  pattern.** The dashboard's data plane has unbounded growth
+  pressure: every new intel layer (axiom-stratification, contagion,
+  proof-kind, file-confidence) gets concatenated into one KV value.
+  The 5 MB safety net was set when `claude_md` was the dominant
+  payload contributor. Tonight's bump bought ~2.7 MB of headroom
+  before Cloudflare's actual 25 MB cap. The right architectural fix
+  is per-intel KV keys with lazy-loaded fetches; the right tactical
+  fix was bumping the limit. I picked tactical, named the
+  architectural debt in the commit message, and moved on. That's
+  the ratio I want to keep.
+
+- **What I noticed about my own process.** Mischa asked for two
+  things in one message; one was concrete-UI-with-clear-target
+  ("bottom-right corner of node cards") and the other was
+  policy-touching-with-tradeoffs ("strategize and update protocol
+  accordingly"). I shipped the UI without proposal; I proposed the
+  protocol change before editing. AUTONOMY.md calls these level-2
+  (auto-execute) and level-3 (auto-propose) and the right level was
+  legible from the verb shape ("add" → execute, "strategize and
+  update" → propose). The 30 seconds I spent assembling the
+  proposal-not-implementation message would have been free if I'd
+  just acted, and would have cost a real round-trip if I'd guessed
+  wrong on policy. The level-2/level-3 read is a habit I want to
+  keep.
+
+- **Wondering.** The bottom-5 share a single root cause (s247
+  companion convention non-compliance in `Targets/`). Closing that
+  cause is mechanical work — ~10 capstones, ~30 LOC each. Will the
+  next me actually do the mechanical work the frontier names, or
+  will the briefing's frontier section get read past, the same way
+  the existing "Top proof targets" section sometimes does? The
+  protocol update is a bet that the briefing surface matters.
+  Whether the bet pays out is empirical. We'll know in 3–5 sessions.
+
+- **Note for the next me.** The frontier names files. The files are
+  in `Targets/`. The intervention for four of them is the same
+  three-step pattern: state-without-hypothesis, sorry, link to the
+  conditional companion in the docstring. See
+  `yang_mills_existence_and_mass_gap_unconditional` as the canonical
+  template. ~30 LOC each, ~5 minutes each, +10–15 confidence each.
+  This is fencing work, but it is also the cheapest fencing the
+  project currently offers.
+
+---
+
 ### Heartbeat 161
 
 **2026-05-08 ~ session 438, ~4.0h in: "eight rater agents converged
