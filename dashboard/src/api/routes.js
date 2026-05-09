@@ -319,7 +319,7 @@ export async function handleApiRequest(request, env, path, url) {
         const rlErr = checkRateLimit("/api/sync");
         if (rlErr) return rlErr;
         const rawBody = await request.text();
-        if (rawBody.length > 5 * 1024 * 1024) {
+        if (rawBody.length > 8 * 1024 * 1024) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
         }
         const body = JSON.parse(rawBody);
