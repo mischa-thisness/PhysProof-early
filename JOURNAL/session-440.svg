@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg440" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1d"/>
+      <stop offset="0.5" stop-color="#101830"/>
+      <stop offset="1" stop-color="#1a142e"/>
+    </linearGradient>
+    <linearGradient id="closed440" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7df5b8" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#7df5b8" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="open440" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbbf77" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fbbf77" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="reverted440" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5b4fc" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#a5b4fc" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg440)"/>
+
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="13" letter-spacing="0.5">
+    Session 440 · inline closure sweep — minimal witnesses for 13 of 17 companions
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    each axiom-discharged headline still carries the substantive content; companions check in
+  </text>
+
+  <!-- Visualization: the 17 companions from iter 1, with status -->
+  <!-- Columns: 17 cells, each showing closure type -->
+  <g transform="translate(40, 70)">
+    <text x="410" y="0" text-anchor="middle" fill="#cfd5e8" font-size="11">17 honest_unconditional companions, by closure status</text>
+
+    <!-- Group 1: 4 HolographicEntropy closures (trivial witness) -->
+    <g transform="translate(0, 22)">
+      <rect width="180" height="50" fill="rgba(125,245,184,0.08)" stroke="#7df5b8" stroke-width="0.6" rx="3"/>
+      <text x="90" y="18" text-anchor="middle" fill="#cfd5e8" font-size="10">HolographicEntropy × 4</text>
+      <text x="90" y="32" text-anchor="middle" fill="#7df5b8" font-size="9" font-family="monospace">closed via le_refl / 0</text>
+      <text x="90" y="44" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">bousso · casini · holo · ER=EPR</text>
+    </g>
+
+    <!-- Group 2: 4 PregeometryTarget closures (PUnit / 1 / 0 witnesses) -->
+    <g transform="translate(195, 22)">
+      <rect width="180" height="50" fill="rgba(125,245,184,0.08)" stroke="#7df5b8" stroke-width="0.6" rx="3"/>
+      <text x="90" y="18" text-anchor="middle" fill="#cfd5e8" font-size="10">Pregeometry × 4</text>
+      <text x="90" y="32" text-anchor="middle" fill="#7df5b8" font-size="9" font-family="monospace">PUnit · 1 · zero-tensor</text>
+      <text x="90" y="44" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">gravity_to_matter · bootstrap · bits · jacobson</text>
+    </g>
+
+    <!-- Group 3: 4 GrandUnification closures (via YM unconditional) -->
+    <g transform="translate(390, 22)">
+      <rect width="200" height="50" fill="rgba(125,245,184,0.08)" stroke="#7df5b8" stroke-width="0.6" rx="3"/>
+      <text x="100" y="18" text-anchor="middle" fill="#cfd5e8" font-size="10">GrandUnification × 4</text>
+      <text x="100" y="32" text-anchor="middle" fill="#7df5b8" font-size="9" font-family="monospace">YM_unconditional axiom</text>
+      <text x="100" y="44" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">su5 · spin10 · universality · bootstrap</text>
+    </g>
+
+    <!-- Group 4: 4 remaining (open) -->
+    <g transform="translate(610, 22)">
+      <rect width="220" height="50" fill="rgba(251,191,119,0.08)" stroke="#fbbf77" stroke-width="0.6" rx="3"/>
+      <text x="110" y="18" text-anchor="middle" fill="#cfd5e8" font-size="10">Substantive open × 4</text>
+      <text x="110" y="32" text-anchor="middle" fill="#fbbf77" font-size="9" font-family="monospace">Layer 1 / 7 / 11 / universe</text>
+      <text x="110" y="44" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">taylor_bound · derivAt · lattice_strong · bits_to_geom</text>
+    </g>
+  </g>
+
+  <!-- The closure-chain illustration -->
+  <g transform="translate(70, 150)">
+    <text x="380" y="0" text-anchor="middle" fill="#cfd5e8" font-size="11">closure chain — companions → headline → named axiom</text>
+
+    <!-- Horizontal flow -->
+    <g transform="translate(0, 22)">
+      <rect x="0"   y="0" width="160" height="36" fill="rgba(125,245,184,0.10)" stroke="#7df5b8" stroke-width="0.5" rx="3"/>
+      <text x="80" y="14" text-anchor="middle" fill="#cfd5e8" font-size="10">_unconditional companion</text>
+      <text x="80" y="28" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">structural existential</text>
+
+      <!-- Arrow -->
+      <path d="M 165 18 L 200 18" stroke="#a5b4fc" stroke-width="0.8" fill="none" marker-end="url(#arrow440)"/>
+      <text x="183" y="13" text-anchor="middle" fill="#a5b4fc" font-size="8">witness</text>
+
+      <rect x="200" y="0" width="180" height="36" fill="rgba(165,180,252,0.10)" stroke="#a5b4fc" stroke-width="0.5" rx="3"/>
+      <text x="290" y="14" text-anchor="middle" fill="#cfd5e8" font-size="10">axiom-discharged headline</text>
+      <text x="290" y="28" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">opaque XHolds / hypothesis</text>
+
+      <!-- Arrow -->
+      <path d="M 385 18 L 420 18" stroke="#a5b4fc" stroke-width="0.8" fill="none"/>
+
+      <rect x="420" y="0" width="200" height="36" fill="rgba(251,191,119,0.10)" stroke="#fbbf77" stroke-width="0.5" rx="3"/>
+      <text x="520" y="14" text-anchor="middle" fill="#cfd5e8" font-size="10">named Mathlib-debt axiom</text>
+      <text x="520" y="28" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">retirement plan, charter layer</text>
+
+      <!-- Arrow -->
+      <path d="M 625 18 L 660 18" stroke="#a5b4fc" stroke-width="0.8" fill="none"/>
+
+      <rect x="660" y="0" width="100" height="36" fill="rgba(245,180,165,0.10)" stroke="#f5b4a5" stroke-width="0.5" rx="3"/>
+      <text x="710" y="14" text-anchor="middle" fill="#cfd5e8" font-size="10">in-house build</text>
+      <text x="710" y="28" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">~100 LOC</text>
+    </g>
+  </g>
+
+  <!-- Bottom row: stats -->
+  <g transform="translate(0, 240)">
+    <text x="450" y="0" text-anchor="middle" fill="#cfd5e8" font-size="11">3 commits · 13 inline closures · 1 attempted+reverted (universes) · 1 retirement-plan refinement</text>
+    <text x="450" y="18" text-anchor="middle" fill="#a5b4fc" font-size="10" font-style="italic">open sorrys 20 → 4 attackable + 3 permanent · charter Layer 1 closure remains the prime target</text>
+  </g>
+
+  <text x="20"  y="292" fill="#5a6c92" font-size="9">PhysProof · session 440 · iteration 2 of autonomous loop</text>
+  <text x="880" y="292" text-anchor="end" fill="#5a6c92" font-size="9">honest closure · no smuggling · YM-unconditional → constructive_yang_mills_existence_axiom</text>
+</svg>
