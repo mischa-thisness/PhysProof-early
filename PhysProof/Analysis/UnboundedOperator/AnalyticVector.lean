@@ -1559,8 +1559,28 @@ lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
       ‖o.expOrbit (t + h) - o.expOrbit t - h • (o.shift).expOrbit t‖ ≤
         C * ‖h‖ ^ 2 := by
   sorry
-  -- NOTE: s445 — Helper 1 (`cpow_taylor_remainder_pointwise`) landed first.
-  -- Helper 2 (summability) and main assembly to follow in the next iteration.
+  -- NOTE: s445 closure roadmap (Helper 1 landed; Helper 2 + assembly pending).
+  -- ---------------------------------------------------------------------------
+  -- Helper 1 (LANDED s445 iter 1): `cpow_taylor_remainder_pointwise`
+  --   gives `‖(t+h)^n - t^n - n h t^(n-1)‖ ≤ ‖h‖² · n(n-1)/2 · (‖t‖+‖h‖)^(n-2)`
+  --   via induction on n with recurrence
+  --     R_{n+1} = (t+h) · R_n + n · h² · t^(n-1).
+  -- Helper 2 (PENDING): Summability of the weighted shifted series at radius
+  --   `R := ‖t‖+‖h‖ < o.radius`. Specifically need
+  --     Summable (fun m => ‖o.seq (m+2)‖ * R^m / m!)
+  --   which DOES NOT follow directly from `(o.shift.shift).summable_at_smaller_radius`
+  --   (structural radius is o.radius/4, but here R can be up to 3·radius/4).
+  --   Closure path: pick r0 ∈ (R, o.radius), let q := R/r0 ∈ [0, 1). Then
+  --     ‖seq(m+2)‖ · R^m / m! = ((m+1)(m+2)/r0²) · q^m · (‖seq(m+2)‖ · r0^(m+2) / (m+2)!)
+  --   The right factor is summable in m (shifted r0 series via summable_nat_add_iff 2
+  --   applied to o.summable_at_smaller_radius at r0). The left factor is
+  --   polynomial × geometric with |q| < 1, so bounded by some constant K via
+  --   summable_pow_mul_geometric_of_norm_lt_one. Apply Summable.of_norm_bounded.
+  -- Main assembly (PENDING): expand the LHS expOrbit difference as a tsum,
+  --   apply norm_tsum_le_tsum_norm + per-term Helper 1 bound, factor ‖h‖²,
+  --   define C := (1/2) · tsum from Helper 2.
+  -- Estimated ~120-150 LOC for Helper 2 + assembly.
+  -- See `norm_expOrbit_sub_first_two_le` (line 1004) for the t=0 case as template.
 
 /-- **Step 2 (general-`t` derivative): `HasDerivAt o.expOrbit ((o.shift).expOrbit t) t`.**
 
