@@ -60,6 +60,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Util.AssertNoSorry
 
@@ -1382,6 +1383,23 @@ lemma AnalyticOrbit.hasDerivAt_expOrbit_zero_via_shift
   exact o.hasDerivAt_expOrbit_zero
 
 /-! ### Step 2 — general-`t` derivative scaffolding (s439) -/
+
+/-- **Per-term derivative of the orbit power-series** (s442).
+
+    The `n`-th term of the `expOrbit` series, `(z^n / n!) • seq n`, has
+    derivative `((n : ℂ) * z^(n-1) / n!) • seq n`. Composes Mathlib's
+    `hasDerivAt_pow` with `HasDerivAt.div_const` (for the factorial)
+    and `HasDerivAt.smul_const` (for the vector-valued multiplication).
+
+    Used as the per-term differentiability hypothesis when applying
+    `hasDerivAt_tsum_of_isPreconnected` to derive
+    `hasDerivAt_expOrbit_general`. -/
+lemma AnalyticOrbit.expOrbit_term_hasDerivAt
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (n : ℕ) (z : ℂ) :
+    HasDerivAt (fun w : ℂ => (w ^ n / (Nat.factorial n : ℂ)) • o.seq n)
+      (((n : ℂ) * z ^ (n - 1) / (Nat.factorial n : ℂ)) • o.seq n) z :=
+  ((hasDerivAt_pow n z).div_const _).smul_const (o.seq n)
 
 /-- **Taylor-2 bound at general `t`** (s439 scaffold).
 
