@@ -6572,6 +6572,11 @@ function _renderGraphInner(graphEl) {
     if (ns.isValidation) {
       nrx = 20;
     }
+    // Look up file confidence once, here at the top of the node callback,
+    // so downstream sections (dep-info text band, evidence dots, validation
+    // pip, confidence badge) can all dodge the badge zone consistently. s439.
+    var _nodeFc = _intelFileConfidence(n.file);
+    var _hasFc = _nodeFc && typeof _nodeFc.confidence === 'number';
 
     // COLOR-mode drop-shadow glow: entire node group gets a halo in the
     // mode color (e.g. cyan for kind, red for heat). Composes with any
@@ -6987,7 +6992,9 @@ function _renderGraphInner(graphEl) {
     }
 
     // Key dependency info + last session (bottom area of card)
-    var depInfoY = py + nh/2 - 16;
+    // Shifted up by 8px when the confidence badge is present (session 439)
+    // so the right-anchored "S<n> <m>a" text doesn't crowd the badge band.
+    var depInfoY = _hasFc ? (py + nh/2 - 24) : (py + nh/2 - 16);
     var depBlocks = n.blocks || [];
     var depBlockedBy = n.blockedBy || [];
     // Show dependency summary
@@ -7088,10 +7095,13 @@ function _renderGraphInner(graphEl) {
       svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="3" height="'+nh+'" rx="1" style="fill:'+claimColor+';opacity:0.9"/>';
     }
 
-    // 2. Bottom edge evidence dots
+    // (file-confidence lookup is hoisted to the top of the callback;
+    // sections 2/3/5 + the dep-info text band all dodge the badge zone via _hasFc.)
+
+    // 2. Bottom edge evidence dots \u2014 lift above badge zone when badge present
     var nodeEvidence = claimData ? (claimData.evidence || []) : [];
     if (nodeEvidence.length > 0) {
-      var dotY = py + nh/2 - 2;
+      var dotY = _hasFc ? (py + nh/2 - 11) : (py + nh/2 - 2);
       var dotStartX = px - (nodeEvidence.length * 5) / 2;
       for (var evi = 0; evi < nodeEvidence.length && evi < 8; evi++) {
         var ev = nodeEvidence[evi];
@@ -7100,15 +7110,11 @@ function _renderGraphInner(graphEl) {
       }
     }
 
-    // Look up file confidence early so section 3 can shift left when section 5 renders.
-    var _nodeFc = _intelFileConfidence(n.file);
-    var _hasFc = _nodeFc && typeof _nodeFc.confidence === 'number';
-
     // 3. Bottom-right validation pip \u2014 shifts left when confidence badge present
     var boundData = _boundNodeMap[n.id];
     if (boundData) {
       var pipColor = boundData.leanStatus === 'proved' ? 'var(--green)' : 'var(--amber)';
-      var pipX = _hasFc ? (px+nw/2-20) : (px+nw/2-4);
+      var pipX = _hasFc ? (px+nw/2-18) : (px+nw/2-4);
       svg += '<circle cx="'+pipX+'" cy="'+(py+nh/2-4)+'" r="3" style="fill:'+pipColor+';opacity:0.85"/>';
       svg += '<text x="'+pipX+'" y="'+(py+nh/2-2.5)+'" font-size="4" font-weight="700" style="fill:var(--bg)" text-anchor="middle"'
         + ' font-family="&apos;JetBrains Mono&apos;, monospace">\u2713</text>';
@@ -7127,16 +7133,18 @@ function _renderGraphInner(graphEl) {
     // 5. Confidence score (bottom-right corner) \u2014 session 439
     // Per-file 8-axis honest rating from .file-confidence.json (session 438 audit).
     // Bands: green >= 75, amber 41-74, red <= 40. Hidden when no rating exists.
+    // 12\u00d76 sized to fit beneath the dep-info text row (which dodges via the
+    // _hasFc shift on depInfoY below) without overlapping the bottom-edge dots.
     if (_hasFc) {
       var _fcBg = _nodeFc.confidence >= 75 ? 'var(--green)'
                 : _nodeFc.confidence >= 41 ? 'var(--amber)'
                 : 'var(--red)';
-      var _fcW = 14, _fcH = 8;
+      var _fcW = 13, _fcH = 7;
       var _fcX = px + nw/2 - _fcW - 2;
       var _fcY = py + nh/2 - _fcH - 2;
       svg += '<rect x="'+_fcX+'" y="'+_fcY+'" width="'+_fcW+'" height="'+_fcH
            + '" rx="2" style="fill:'+_fcBg+';opacity:0.92"/>';
-      svg += '<text x="'+(_fcX + _fcW/2)+'" y="'+(_fcY + _fcH - 2)+'" font-size="6" font-weight="700"'
+      svg += '<text x="'+(_fcX + _fcW/2)+'" y="'+(_fcY + _fcH - 1.5)+'" font-size="5.5" font-weight="700"'
            + ' text-anchor="middle" style="fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,0.4);stroke-width:0.5px"'
            + ' font-family="&apos;JetBrains Mono&apos;, monospace">'
            + _nodeFc.confidence + '</text>';
