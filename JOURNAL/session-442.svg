@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg442" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1d"/>
+      <stop offset="0.5" stop-color="#101830"/>
+      <stop offset="1" stop-color="#1a142e"/>
+    </linearGradient>
+    <radialGradient id="halo442" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7df5b8" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#7df5b8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg442)"/>
+
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="13" letter-spacing="0.5">
+    Session 442 · Nelson Step-2 closes — `hasDerivAt_expOrbit_general` is sorry-free
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    charter Layer 1 build-queue priority #1, named in s438 carry-forward, refined across s439–s442
+  </text>
+
+  <!-- The closure decomposition -->
+  <g transform="translate(40, 70)">
+    <text x="410" y="0" text-anchor="middle" fill="#cfd5e8" font-size="11">six commits walking from scaffold to closed proof</text>
+
+    <!-- Iter 1: imports -->
+    <g transform="translate(0, 22)">
+      <rect width="140" height="30" fill="rgba(125,245,184,0.10)" stroke="#7df5b8" stroke-width="0.5" rx="3"/>
+      <text x="70" y="20" text-anchor="middle" fill="#cfd5e8" font-size="9">iter 1: imports +SmoothSeries +Pow</text>
+    </g>
+
+    <!-- Iter 2: term derivative -->
+    <g transform="translate(150, 22)">
+      <rect width="140" height="30" fill="rgba(125,245,184,0.10)" stroke="#7df5b8" stroke-width="0.5" rx="3"/>
+      <text x="70" y="20" text-anchor="middle" fill="#cfd5e8" font-size="9">iter 2: pow.div.smul</text>
+    </g>
+
+    <!-- Iter 3: term bound -->
+    <g transform="translate(300, 22)">
+      <rect width="140" height="30" fill="rgba(125,245,184,0.10)" stroke="#7df5b8" stroke-width="0.5" rx="3"/>
+      <text x="70" y="20" text-anchor="middle" fill="#cfd5e8" font-size="9">iter 3: term bound</text>
+    </g>
+
+    <!-- Iter 4: structure -->
+    <g transform="translate(450, 22)">
+      <rect width="140" height="30" fill="rgba(125,245,184,0.10)" stroke="#7df5b8" stroke-width="0.5" rx="3"/>
+      <text x="70" y="20" text-anchor="middle" fill="#cfd5e8" font-size="9">iter 4: structure</text>
+    </g>
+
+    <!-- Iter 5: u + g·0 -->
+    <g transform="translate(0, 60)">
+      <rect width="140" height="32" fill="rgba(125,245,184,0.10)" stroke="#7df5b8" stroke-width="0.5" rx="3"/>
+      <text x="70" y="20" text-anchor="middle" fill="#cfd5e8" font-size="9">iter 5: summability</text>
+    </g>
+
+    <!-- Iter 6: closure (the win) -->
+    <g transform="translate(150, 60)">
+      <rect width="440" height="32" fill="url(#halo442)" stroke="#7df5b8" stroke-width="0.8" rx="3"/>
+      <text x="220" y="20" text-anchor="middle" fill="#7df5b8" font-size="10" font-weight="bold">iter 6: hasDerivAt_expOrbit_general closes ✓</text>
+    </g>
+  </g>
+
+  <!-- The proof statement -->
+  <g transform="translate(60, 175)">
+    <text x="380" y="0" text-anchor="middle" fill="#cfd5e8" font-size="11">the closed claim</text>
+
+    <text x="380" y="20" text-anchor="middle" fill="#7df5b8" font-size="11" font-family="monospace">
+      HasDerivAt o.expOrbit ((o.shift).expOrbit t) t   for ‖t‖ &lt; o.radius / 2
+    </text>
+  </g>
+
+  <text x="20"  y="292" fill="#5a6c92" font-size="9">PhysProof · session 442 · iter 1-6 · charter Layer 1 closure</text>
+  <text x="880" y="292" text-anchor="end" fill="#5a6c92" font-size="9">honest proof · zero smuggling · power-series ↔ shifted-power-series</text>
+</svg>
