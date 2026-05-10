@@ -1379,6 +1379,87 @@ lemma AnalyticOrbit.hasDerivAt_expOrbit_zero_via_shift
   rw [o.shift.expOrbit_zero]
   exact o.hasDerivAt_expOrbit_zero
 
+/-! ### Step 2 — general-`t` derivative scaffolding (s439) -/
+
+/-- **Taylor-2 bound at general `t`** (s439 scaffold).
+
+    The general-`t` analog of `norm_expOrbit_sub_first_two_le`. Bounds the
+    second-order Taylor remainder of `expOrbit` at `t`:
+
+      ‖expOrbit (t+h) - expOrbit t - h • (expOrbit o.shift) t‖
+        ≤ C(t) · ‖h‖²
+
+    where `C(t)` packages the inner-tsum over n of
+    `‖seq n‖ · ‖t‖^(n-2) / (n-2)!` (a series convergent for ‖t‖ < radius).
+
+    **Proof sketch.** Binomial expansion of `(t+h)^n`:
+      (t+h)^n = t^n + n·t^(n-1)·h + ∑_{k≥2} C(n,k) t^(n-k) h^k.
+    The first term sums to `expOrbit t`. The second term sums to
+    `h • (expOrbit o.shift) t` (using `∑_n n·t^(n-1)/n! • seq n
+      = ∑_m t^m/m! • seq(m+1)`). The third (k≥2) term is the remainder;
+    factoring `‖h‖²` out and bounding `‖h‖^(k-2) ≤ r^(k-2)` on a small
+    safe ball gives the `C(t) · ‖h‖²` bound.
+
+    **Status:** scaffolded sorry. The bound is a direct Taylor-remainder
+    estimate; the main work is bookkeeping the double-tsum and switching
+    order of summation. Charter Layer 1 build target. -/
+lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t h : ℂ) (ht : ‖t‖ < o.radius / 2) (hh : ‖h‖ < o.radius / 4) :
+    ∃ (C : ℝ), 0 ≤ C ∧
+      ‖o.expOrbit (t + h) - o.expOrbit t - h • (o.shift).expOrbit t‖ ≤
+        C * ‖h‖ ^ 2 := by
+  sorry
+  -- NOTE: scaffold added s439. Closure path:
+  --   Step A. Expand (t+h)^n via binomial: ∑_k C(n,k) t^(n-k) h^k.
+  --   Step B. Show ∑_n (1/n!) ∑_{k=0,1} C(n,k) t^(n-k) h^k • seq n
+  --     = expOrbit t + h • (expOrbit o.shift) t (algebraic identity).
+  --   Step C. Bound the k≥2 remainder by ‖h‖² · K(t) where
+  --     K(t) := ∑_n (‖seq n‖ / (n-2)!) · ‖t‖^(n-2), summable for
+  --     ‖t‖ < radius via shifted summability (`summable_nat_add_iff 2`).
+  --   Step D. Take C := max 1 K(t); the bound gives the claim.
+  --   Charter Layer 1 build target; ~80–120 LOC when closed.
+
+/-- **Step 2 (general-`t` derivative): `HasDerivAt o.expOrbit ((o.shift).expOrbit t) t`.**
+
+    For every `t` in the open ball of radius `o.radius / 2`, the orbit
+    evolution `o.expOrbit` has derivative `(o.shift).expOrbit t` at `t`.
+    This is the term-wise differentiation of the power series:
+      (d/dt) ∑ (t^n/n!) • seq n = ∑ (t^(n-1)/(n-1)!) • seq n
+                                 = ∑ (t^m/m!) • seq(m+1)
+                                 = (o.shift).expOrbit t.
+
+    **Proof.** Use `hasDerivAt_iff_isLittleO`: it suffices to show
+    `(fun h => o.expOrbit (t + h) - o.expOrbit t - h • (o.shift).expOrbit t)
+      =o[𝓝 0] (fun h => h)`.
+    From `norm_expOrbit_taylor_bound_at_t`, the numerator is bounded by
+    `C · ‖h‖²`. Then `C · ‖h‖² ≤ ε · ‖h‖` whenever `‖h‖ ≤ ε / (C + 1)`.
+    Squeeze on the safe ball.
+
+    **Status:** scaffolded sorry, dependent on
+    `norm_expOrbit_taylor_bound_at_t` (also sorry). Closing both
+    completes Nelson Step-2 from continuity → first derivative on the
+    open ball. -/
+lemma AnalyticOrbit.hasDerivAt_expOrbit_general
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius / 2) :
+    HasDerivAt o.expOrbit ((o.shift).expOrbit t) t := by
+  sorry
+  -- NOTE: scaffold added s439. Closure path:
+  --   Step A. rw [hasDerivAt_iff_isLittleO]; rw
+  --     [Asymptotics.isLittleO_iff]; intro ε hε.
+  --   Step B. Apply `norm_expOrbit_taylor_bound_at_t` to obtain
+  --     ⟨C, hC_nonneg, h_bound⟩.
+  --   Step C. Choose safe radius δ := min (o.radius / 4) (ε / (C + 1)).
+  --   Step D. On the ball of radius δ, show ‖h‖² · C ≤ ε · ‖h‖ via
+  --     the `‖h‖ · (C + 1) ≤ ε` step (mirror of `hasDerivAt_expOrbit_zero`).
+  --   Step E. Combine via `Filter.eventually_of_mem` + `le_trans`.
+  --   ~50 LOC when `norm_expOrbit_taylor_bound_at_t` closes; the
+  --   structure mirrors `hasDerivAt_expOrbit_zero` exactly (lines
+  --   1075–1179), with `t` substituted for `0` and the `O(‖h‖²)`
+  --   bound coming from the Taylor lemma above instead of the
+  --   `norm_expOrbit_sub_first_two_le` t=0 specialization.
+
 end UnboundedOperator
 
 end PhysProof
