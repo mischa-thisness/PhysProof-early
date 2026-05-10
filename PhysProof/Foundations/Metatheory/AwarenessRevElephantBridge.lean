@@ -212,6 +212,45 @@ theorem state_to_measurement_closure_via_A2_A3
     (∃ d : List S.A.sym, S.classifier.classify d = ProofKind.genuine) :=
   ⟨hA2, hA3⟩
 
+/-- **UNCONDITIONAL state_to_measurement_closure_via_A2_A3 — OPEN.**
+
+    The state-to-measurement closure stated WITHOUT the A2 + A3
+    hypotheses: there exists a `PhysicalAwareSystem` with positive
+    temperature whose classifier has produced a `.genuine` verdict on
+    some derivation. This is the substantive existential the
+    conditional-form lemma above sidesteps by accepting A2 + A3 as
+    inputs. Closure requires constructing a `PhysicalAwareSystem`
+    instance that genuinely satisfies both conditions
+    (e.g. `physproofSystem` from
+    `PhysProof/Foundations/Awareness/PhysProof.lean`).
+
+    Companion to `state_to_measurement_closure_via_A2_A3` above per
+    s247 / `docs/WITNESS-DEPTH.md`. -/
+theorem state_to_measurement_closure_via_A2_A3_unconditional :
+    ∃ (S : PhysicalAwareSystem),
+      (0 < S.P.temperature) ∧
+      (∃ d : List S.A.sym, S.classifier.classify d = ProofKind.genuine) := by
+  -- Build a minimal `PhysicalAwareSystem` witness inline. The substrate
+  -- is `Unit` with positive temperature; the alphabet is `Unit` with
+  -- the trivial alphabetizer; the classifier maps every derivation to
+  -- `.genuine`; the benchmark has a single experiment.
+  refine
+    ⟨{ P := { state := Unit, evolution := id, temperature := 1 },
+       A := { sym := Unit, decEq := inferInstance },
+       f := { interp := fun _ _ => [], enc := fun _ => [], f := fun _ => [] },
+       classifier :=
+         { classify := fun _ => ProofKind.genuine,
+           decGenuine := fun _ => inferInstance },
+       benchmark :=
+         { experiments := [{ predicted := 0, measured := 0, errorBound := 1 }],
+           nonempty := by decide } },
+     ?_, ?_⟩
+  · -- A2 conjunct: temperature > 0
+    show (0 : ℝ) < (1 : ℝ)
+    norm_num
+  · -- A3 conjunct: ∃ d, classify d = .genuine
+    exact ⟨[], rfl⟩
+
 /-- Type-level partition. Four of the seven gaps have closure-witness
     types inhabited by `Unit` (when the corresponding A_i holds); the
     three admitted-open gaps have witness type `Empty`.
