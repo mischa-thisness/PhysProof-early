@@ -86,18 +86,40 @@ def find_sorry_definitions(lean_dir):
             if body_start == -1:
                 continue
 
-            # Find the end of this declaration (next top-level def/theorem/etc.)
+            # Find the end of this declaration (next top-level def/theorem/etc.).
+            # Search a docstring-blanked copy of the content so that text like
+            # `\ntheorem proof is honest` inside a `/-- ... -/` doc comment
+            # cannot terminate the body prematurely. Position-preserving via
+            # space substitution so body_start indexing stays valid.
+            content_blanked = re.sub(
+                r'/-.*?-/',
+                lambda m: ' ' * len(m.group(0)),
+                content,
+                flags=re.DOTALL,
+            )
             next_decl = re.search(
-                r'\n(?:(?:private|protected)\s+)?(?:theorem|lemma|def|noncomputable (?:def|instance)|structure|class|instance|section|namespace|end)\s',
-                content[body_start + 2:]
+                r'\n(?:@\[[^\]]*\]\s*)*'
+                r'(?:(?:private|protected|public|noncomputable|partial|unsafe)\s+)*'
+                r'(?:theorem|lemma|def|abbrev|structure|class|instance|axiom|opaque|section|namespace|end)\s',
+                content_blanked[body_start + 2:]
             )
             body_end = body_start + 2 + next_decl.start() if next_decl else len(content)
             body = content[body_start:body_end]
 
-            # Check if body contains sorry (outside comments)
-            body_no_comments = re.sub(r'/-.*?-/', '', body, flags=re.DOTALL)
-            body_no_comments = re.sub(r'--.*$', '', body_no_comments, flags=re.MULTILINE)
-            if 'sorry' in body_no_comments:
+            # Check if body contains sorry (outside comments AND outside string literals).
+            # Strip block comments, line comments, and string literals — `sorry` inside
+            # strings (e.g. `m!"... \`sorry\`. ..."` error messages in Linter.lean) is
+            # error-message text, not a sorry term. Word-boundary match prevents
+            # false-positives on identifiers like `sorryStepCount` or enum values like
+            # `.sorryD` whose names contain the substring `sorry`.
+            body_clean = re.sub(r'/-.*?-/', '', body, flags=re.DOTALL)
+            body_clean = re.sub(r'--.*$', '', body_clean, flags=re.MULTILINE)
+            # Strip string literals (covers "...", m!"...", s!"...", r"...").
+            # Use DOTALL so backslash-newline continuations and embedded \n
+            # inside the string are matched (Lean error messages routinely span
+            # multiple source lines via "\" continuation).
+            body_clean = re.sub(r'[a-zA-Z]?!?"(?:[^"\\]|\\.)*"', '', body_clean, flags=re.DOTALL)
+            if re.search(r'\bsorry\b', body_clean):
                 # Extract the type signature
                 sig_end = body_start
                 sig = content[start_pos:sig_end].strip()

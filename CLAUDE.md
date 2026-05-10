@@ -218,12 +218,13 @@ Claude under-invests in proofs by default (concision bias + first-strategy ancho
 
 ## Contagion Awareness
 
-**A sorry in a definition body is far more dangerous than a sorry in a theorem proof.** A sorry'd `def` silently poisons every downstream declaration that uses its value — no `sorry` token visible at use sites. Currently: 13 sorry'd defs, 33 source-level downstream, 139 kernel-level transitive dependencies on `sorryAx`.
+**A sorry in a definition body is far more dangerous than a sorry in a theorem proof.** A sorry'd `def` silently poisons every downstream declaration that uses its value — no `sorry` token visible at use sites. Currently (s439, after detector fix): **0 sorry'd defs source-level**, 0 downstream, 3 kernel-level dependencies on `sorryAx` (the 3 paper-§8 permanent-admission theorems in `HonestGaps.lean`).
 
 - Check `.contagion-db` before working on a sorry — it may be transitively poisoned
-- `.contagion-db` tracks source-level chains (13 defs, 33 near users); `.kernel-sorry-db` tracks full `collectAxioms` transitive closure (139 declarations). `make contagion` reports both.
+- `.contagion-db` tracks source-level chains; `.kernel-sorry-db` tracks full `collectAxioms` transitive closure. `make contagion` reports both.
 - Use `opaque` or `axiom` instead of `def ... := sorry` when the value matters downstream
 - The 3 custom build-gated linters (`vacuousDecl`, `sorryInDef`, `barePropField`) catch the most dangerous patterns at compile time
+- **Detector hygiene (s439).** `scripts/axiom-contagion.py` uses word-boundary `\bsorry\b` matching with comment + string-literal stripping AND docstring-blanked next-decl boundary search. Substring matches on identifiers (`sorryStepCount`), enum values (`.sorryD`), error-message strings (`m!"... \`sorry\`. ..."`), and docstring text containing keywords like `\ntheorem ` no longer trigger false positives.
 
 ## Physical Realism Principle
 
