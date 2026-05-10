@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg439" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1d"/>
+      <stop offset="0.5" stop-color="#101830"/>
+      <stop offset="1" stop-color="#1a142e"/>
+    </linearGradient>
+    <linearGradient id="genuine439" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7df5b8" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#7df5b8" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="honest439" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbbf77" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#fbbf77" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg439)"/>
+
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="13" letter-spacing="0.5">
+    Session 439 · companion convention closure + detector hygiene
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    every axiom-discharged headline gets an honest unconditional shadow
+  </text>
+
+  <!-- Left panel: detector hygiene (the sieve filtering false-positive 'sorry' substrings) -->
+  <g transform="translate(20, 60)">
+    <text x="120" y="0" text-anchor="middle" fill="#cfd5e8" font-size="11">contagion detector — false-positive sieve</text>
+
+    <!-- The sieve: a horizontal line with vertical bars, sorting strings -->
+    <line x1="0" y1="60" x2="240" y2="60" stroke="#9fa9c5" stroke-width="0.6" stroke-dasharray="2,2"/>
+    <text x="120" y="55" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">word-boundary \bsorry\b · strip strings · blank docstrings</text>
+
+    <!-- Above the sieve: rejected strings (false positives) -->
+    <text x="20"  y="22" fill="#9fa9c5" font-size="10" font-family="monospace" opacity="0.5">.sorryD</text>
+    <text x="80"  y="22" fill="#9fa9c5" font-size="10" font-family="monospace" opacity="0.5">sorryStepCount</text>
+    <text x="180" y="22" fill="#9fa9c5" font-size="10" font-family="monospace" opacity="0.5">m!"…sorry…"</text>
+    <text x="60"  y="38" fill="#9fa9c5" font-size="10" font-family="monospace" opacity="0.5">/-- …sorry … -/</text>
+    <text x="180" y="38" fill="#9fa9c5" font-size="10" font-family="monospace" opacity="0.5">"…sorry"</text>
+
+    <!-- Below the sieve: only genuine sorry passes (none today; count is 0) -->
+    <text x="80"  y="78" fill="#7df5b8" font-size="10" font-family="monospace">sorry</text>
+    <text x="120" y="92" fill="#7df5b8" font-size="9" font-style="italic">→ 0 hits</text>
+
+    <!-- The drop -->
+    <text x="120" y="118" text-anchor="middle" fill="#fbbf77" font-size="10">5 false positives → 0</text>
+    <text x="120" y="132" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">contagion stats now honest</text>
+  </g>
+
+  <!-- Center panel: companion pairs (11 honest unconditional + 1 genuine = 12 added) -->
+  <g transform="translate(290, 60)">
+    <text x="160" y="0" text-anchor="middle" fill="#cfd5e8" font-size="11">11 honest companions paired with axiom-discharged headlines</text>
+
+    <!-- Each pair: tall green bar (conditional headline, full proof) + shorter amber bar (unconditional, sorry) -->
+    <!-- Bar pair height: 60px max -->
+    <!-- Files: PregeometryTarget(6), HolographicEntropy(4), MassGap(1), GrandUnification(4), Bridge(1) — 16 total ; we added 12 net (one was inline-genuine-proved) -->
+    <!-- Show 12 pairs (one row of 12), each ~25px wide, total 300px -->
+    <g transform="translate(0, 22)">
+      <!-- 6 pairs for PregeometryTarget -->
+      <g>
+        <rect x="0"   y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="7"   y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <rect x="20"  y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="27"  y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <rect x="40"  y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="47"  y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <rect x="60"  y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="67"  y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <rect x="80"  y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="87"  y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <rect x="100" y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="107" y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <text x="60" y="76" text-anchor="middle" fill="#a5b4fc" font-size="8" font-family="monospace">Pregeometry × 6</text>
+      </g>
+
+      <!-- 4 pairs for HolographicEntropy -->
+      <g transform="translate(135, 0)">
+        <rect x="0"  y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="7"  y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <rect x="20" y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="27" y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <rect x="40" y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="47" y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <rect x="60" y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="67" y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <text x="40" y="76" text-anchor="middle" fill="#a5b4fc" font-size="8" font-family="monospace">Holo × 4</text>
+      </g>
+
+      <!-- 4 pairs for GrandUnification, 1 strengthened MassGap, 1 inline-closed bridge -->
+      <g transform="translate(230, 0)">
+        <rect x="0"  y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="7"  y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <rect x="20" y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="27" y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <rect x="40" y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="47" y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <rect x="60" y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="67" y="20" width="6" height="40" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+        <text x="40" y="76" text-anchor="middle" fill="#a5b4fc" font-size="8" font-family="monospace">GUT × 4</text>
+
+        <!-- MassGap strengthened (taller honest companion) -->
+        <rect x="92" y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="99" y="14" width="6" height="46" fill="url(#honest439)" stroke="#fbbf77" stroke-width="0.4"/>
+
+        <!-- Bridge: inline-closed (full-height green for unconditional too — it's a real proof) -->
+        <rect x="130" y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+        <rect x="137" y="0" width="6" height="60" fill="url(#genuine439)" stroke="#7df5b8" stroke-width="0.4"/>
+
+        <text x="105" y="76" text-anchor="middle" fill="#a5b4fc" font-size="8" font-family="monospace">+ MassGap, Bridge ✓</text>
+      </g>
+    </g>
+
+    <text x="160" y="124" text-anchor="middle" fill="#cfd5e8" font-size="10">conditional headlines paired with `_unconditional` honest shadows</text>
+  </g>
+
+  <!-- Right panel: charter Layer 1 scaffold (Taylor expansion ladder) -->
+  <g transform="translate(640, 60)">
+    <text x="120" y="0" text-anchor="middle" fill="#cfd5e8" font-size="11">charter Layer 1 — Nelson Step-2 scaffold</text>
+
+    <!-- The Taylor expansion ladder -->
+    <text x="0" y="22" fill="#9fa9c5" font-size="10" font-family="monospace">expOrbit (t+h)</text>
+    <text x="0" y="38" fill="#7df5b8" font-size="10" font-family="monospace">  = expOrbit t</text>
+    <text x="0" y="54" fill="#7df5b8" font-size="10" font-family="monospace">  + h · (shift).expOrbit t</text>
+    <text x="0" y="70" fill="#fbbf77" font-size="10" font-family="monospace">  + O(‖h‖²)</text>
+
+    <!-- Decorative arc showing the binomial expansion -->
+    <path d="M 5 80 Q 60 105 110 92" stroke="#a5b4fc" stroke-width="0.6" fill="none" stroke-dasharray="3,2"/>
+    <text x="60" y="120" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">(t+h)ⁿ binomial</text>
+    <text x="60" y="132" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">→ k≥2 tail bound</text>
+  </g>
+
+  <!-- Bottom row: stats -->
+  <g transform="translate(0, 240)">
+    <text x="450" y="0" text-anchor="middle" fill="#cfd5e8" font-size="11">7 commits · 11 honest companions · 1 genuine inline closure · 2 charter scaffolds · 1 detector fix</text>
+    <text x="450" y="18" text-anchor="middle" fill="#a5b4fc" font-size="10" font-style="italic">all 21 conditional-form capstones now have `_unconditional` companions</text>
+  </g>
+  <text x="20"  y="292" fill="#5a6c92" font-size="9">PhysProof · session 439 · iteration 1 of autonomous loop</text>
+  <text x="880" y="292" text-anchor="end" fill="#5a6c92" font-size="9">3 → 20 honest open · 0 silent contagion · LAND informational regime</text>
+</svg>
