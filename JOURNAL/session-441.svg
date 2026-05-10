@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg441" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1d"/>
+      <stop offset="0.5" stop-color="#101830"/>
+      <stop offset="1" stop-color="#1a142e"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg441)"/>
+
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="13" letter-spacing="0.5">
+    Session 441 · the import is half the proof
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    `hasDerivAt_tsum_of_isPreconnected` was Unknown identifier — until SmoothSeries.lean made it into scope
+  </text>
+
+  <!-- Discovery: import dependency path -->
+  <g transform="translate(60, 80)">
+    <text x="380" y="0" text-anchor="middle" fill="#cfd5e8" font-size="11">the import dependency that was hiding</text>
+
+    <!-- Old import set -->
+    <g transform="translate(0, 22)">
+      <rect x="0" y="0" width="220" height="60" fill="rgba(165,180,252,0.06)" stroke="#a5b4fc" stroke-width="0.6" rx="3"/>
+      <text x="110" y="16" text-anchor="middle" fill="#cfd5e8" font-size="10">before s441</text>
+      <text x="110" y="30" text-anchor="middle" fill="#9fa9c5" font-size="9" font-family="monospace">FunctionSeries · Deriv.Basic</text>
+      <text x="110" y="44" text-anchor="middle" fill="#fbbf77" font-size="9" font-family="monospace">no SmoothSeries · no Pow</text>
+      <text x="110" y="56" text-anchor="middle" fill="#9fa9c5" font-size="8" font-style="italic">tsum derivative API hidden</text>
+    </g>
+
+    <!-- Arrow showing fix -->
+    <path d="M 230 52 L 285 52" stroke="#a5b4fc" stroke-width="0.8" fill="none"/>
+    <text x="257" y="46" text-anchor="middle" fill="#a5b4fc" font-size="9">+2 imports</text>
+
+    <!-- New import set -->
+    <g transform="translate(295, 22)">
+      <rect x="0" y="0" width="260" height="60" fill="rgba(125,245,184,0.06)" stroke="#7df5b8" stroke-width="0.6" rx="3"/>
+      <text x="130" y="16" text-anchor="middle" fill="#cfd5e8" font-size="10">after s441</text>
+      <text x="130" y="30" text-anchor="middle" fill="#9fa9c5" font-size="9" font-family="monospace">+ Calculus.SmoothSeries</text>
+      <text x="130" y="44" text-anchor="middle" fill="#9fa9c5" font-size="9" font-family="monospace">+ Calculus.Deriv.Pow</text>
+      <text x="130" y="56" text-anchor="middle" fill="#7df5b8" font-size="9" font-style="italic">hasDerivAt_tsum_of_isPreconnected ✓</text>
+    </g>
+  </g>
+
+  <!-- Insight panel: lessons from the iteration -->
+  <g transform="translate(60, 175)">
+    <text x="380" y="0" text-anchor="middle" fill="#cfd5e8" font-size="11">what happened in the closure attempt</text>
+
+    <text x="0" y="18" fill="#9fa9c5" font-size="9" font-family="monospace">step 1.</text>
+    <text x="60" y="18" fill="#cfd5e8" font-size="9">structure proof using Mathlib API expectations</text>
+
+    <text x="0" y="32" fill="#9fa9c5" font-size="9" font-family="monospace">step 2.</text>
+    <text x="60" y="32" fill="#cfd5e8" font-size="9">build → "Unknown identifier `hasDerivAt_tsum_of_isPreconnected`"</text>
+
+    <text x="0" y="46" fill="#9fa9c5" font-size="9" font-family="monospace">step 3.</text>
+    <text x="60" y="46" fill="#fbbf77" font-size="9">cascade of errors masked the real cause (missing import)</text>
+
+    <text x="0" y="60" fill="#9fa9c5" font-size="9" font-family="monospace">step 4.</text>
+    <text x="60" y="60" fill="#cfd5e8" font-size="9">revert proof attempt; identify the import gap; commit just the import</text>
+
+    <text x="0" y="74" fill="#9fa9c5" font-size="9" font-family="monospace">step 5.</text>
+    <text x="60" y="74" fill="#7df5b8" font-size="9">the import is half the proof — next iteration writes the proof body</text>
+  </g>
+
+  <text x="450" y="288" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    1 commit · imports unblock the closure path · proof body deferred to next iteration
+  </text>
+</svg>
