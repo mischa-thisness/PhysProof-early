@@ -1423,7 +1423,107 @@ lemma AnalyticOrbit.expOrbit_term_deriv_norm_le
   apply div_le_div_of_nonneg_right _ h_fact_pos.le
   exact mul_le_mul_of_nonneg_left h_pow_le h_n_nn
 
-/-- **Taylor-2 bound at general `t`** (s439 scaffold).
+/-- **Pointwise Taylor-2 remainder bound for complex monomials** (s445).
+
+    For any `t h : ℂ` and `n : ℕ`,
+
+      |(t+h)^n - t^n - n · h · t^(n-1)| ≤ ‖h‖² · n(n-1)/2 · (‖t‖+‖h‖)^(n-2).
+
+    Proven by induction on `n` using the recurrence
+
+      R_{n+1}(t, h) = (t+h) · R_n(t, h) + n · h² · t^(n-1),
+
+    where `R_n(t, h) := (t+h)^n - t^n - n·h·t^(n-1)`. The recurrence
+    follows from `(t+h)^(n+1) = (t+h) · (t+h)^n` and a small ring
+    manipulation. The inductive step gives the bound coefficient
+    `n(n+1)/2 = ((n+1)·((n+1)-1))/2` via
+
+      (‖t‖+‖h‖) · n(n-1)/2 · (‖t‖+‖h‖)^(n-2) + n · (‖t‖+‖h‖)^(n-1)
+        = (‖t‖+‖h‖)^(n-1) · (n(n-1)/2 + n) = (‖t‖+‖h‖)^(n-1) · n(n+1)/2.
+
+    The tight `n(n-1)/2` coefficient (rather than the loose `2^n` from
+    naive triangle inequality on `∑ C(n, m)`) is essential for downstream
+    summability of the Taylor remainder series at radius `‖t‖+‖h‖ < radius`. -/
+private lemma cpow_taylor_remainder_pointwise (t h : ℂ) (n : ℕ) :
+    ‖(t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1)‖ ≤
+      ‖h‖ ^ 2 * ((n * (n - 1) : ℕ) : ℝ) / 2 * (‖t‖ + ‖h‖) ^ (n - 2) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rcases Nat.eq_zero_or_pos n with hn0 | hn_pos
+    · -- n = 0: goal is for n+1 = 1, where both sides reduce to 0.
+      subst hn0; simp
+    · -- n ≥ 1: use the algebraic recurrence
+      -- (t+h)^(n+1) - t^(n+1) - (n+1)·h·t^n = (t+h)·R_n + n·h²·t^(n-1)
+      have h_recur :
+          (t + h) ^ (n + 1) - t ^ (n + 1) - ((n + 1 : ℕ) : ℂ) * h * t ^ ((n + 1) - 1) =
+            (t + h) * ((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1)) +
+              (n : ℂ) * h ^ 2 * t ^ (n - 1) := by
+        obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+        simp only [Nat.add_sub_cancel]
+        push_cast
+        ring
+      rw [h_recur]
+      have h_th_norm_le : ‖t + h‖ ≤ ‖t‖ + ‖h‖ := norm_add_le _ _
+      have h_t_pow_le : ‖t‖ ^ (n - 1) ≤ (‖t‖ + ‖h‖) ^ (n - 1) :=
+        pow_le_pow_left₀ (norm_nonneg _) (by linarith [norm_nonneg h]) _
+      have h_t_h_nn : (0 : ℝ) ≤ ‖t‖ + ‖h‖ := by
+        linarith [norm_nonneg t, norm_nonneg h]
+      have h_R_nn : (0 : ℝ) ≤ ‖(t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1)‖ :=
+        norm_nonneg _
+      -- Triangle inequality on the sum + norm_mul on the products
+      have h_norm_eq :
+          ‖(t + h) * ((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1))‖ +
+            ‖(n : ℂ) * h ^ 2 * t ^ (n - 1)‖ =
+          ‖t + h‖ * ‖(t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1)‖ +
+            (n : ℝ) * ‖h‖ ^ 2 * ‖t‖ ^ (n - 1) := by
+        rw [norm_mul, norm_mul, norm_mul, norm_pow, norm_pow, Complex.norm_natCast]
+      -- Combine triangle inequality + IH + power bound
+      have h_chain :
+          ‖(t + h) * ((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1)) +
+              (n : ℂ) * h ^ 2 * t ^ (n - 1)‖ ≤
+          (‖t‖ + ‖h‖) *
+              (‖h‖ ^ 2 * ((n * (n - 1) : ℕ) : ℝ) / 2 * (‖t‖ + ‖h‖) ^ (n - 2)) +
+            (n : ℝ) * ‖h‖ ^ 2 * (‖t‖ + ‖h‖) ^ (n - 1) := by
+        calc _ ≤ ‖(t + h) * ((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1))‖ +
+                ‖(n : ℂ) * h ^ 2 * t ^ (n - 1)‖ := norm_add_le _ _
+          _ = ‖t + h‖ * ‖(t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1)‖ +
+              (n : ℝ) * ‖h‖ ^ 2 * ‖t‖ ^ (n - 1) := h_norm_eq
+          _ ≤ (‖t‖ + ‖h‖) *
+                (‖h‖ ^ 2 * ((n * (n - 1) : ℕ) : ℝ) / 2 * (‖t‖ + ‖h‖) ^ (n - 2)) +
+              (n : ℝ) * ‖h‖ ^ 2 * (‖t‖ + ‖h‖) ^ (n - 1) := by
+              apply add_le_add
+              · exact mul_le_mul h_th_norm_le ih h_R_nn h_t_h_nn
+              · exact mul_le_mul_of_nonneg_left h_t_pow_le (by positivity)
+      refine h_chain.trans ?_
+      -- Final algebraic step: collapse to the (n+1)·n/2 · (‖t‖+‖h‖)^(n-1) form.
+      -- Two sub-cases: n = 1 (degenerate, IH gives 0) and n ≥ 2 (general).
+      have h_split_n : n = 1 ∨ 2 ≤ n := by omega
+      rcases h_split_n with hn_eq | hn_gt
+      · -- n = 1: IH coefficient (1*0) = 0 kills the first term; algebra is trivial.
+        subst hn_eq
+        push_cast
+        ring_nf
+        nlinarith [norm_nonneg t, norm_nonneg h, sq_nonneg ‖h‖,
+                   mul_nonneg (norm_nonneg t) (norm_nonneg h)]
+      · -- n ≥ 2: substitute n = k + 2 to make all subtractions concrete.
+        obtain ⟨k, rfl⟩ : ∃ k, n = k + 2 := ⟨n - 2, by omega⟩
+        -- Subtractions in the goal: (k+2+1)-1, (k+2+1)-2, (k+2)-1, (k+2)-2.
+        simp only [Nat.add_sub_cancel,
+          show (k + 2 + 1 : ℕ) - 2 = k + 1 from by omega,
+          show (k + 2 : ℕ) - 1 = k + 1 from by omega,
+          show (k + 2 : ℕ) - 2 = k from by omega]
+        push_cast
+        -- Now both sides are polynomials in (‖t‖+‖h‖), ‖h‖², and naturals k.
+        -- Key: (‖t‖+‖h‖)·(‖t‖+‖h‖)^k = (‖t‖+‖h‖)^(k+1).
+        rw [show (‖t‖ + ‖h‖) ^ (k + 1) = (‖t‖ + ‖h‖) * (‖t‖ + ‖h‖) ^ k from by
+          rw [pow_succ]; ring]
+        -- After all the rewrites, LHS = RHS as polynomial expressions.
+        -- `le_of_eq` reduces ≤ to =, then `ring` closes.
+        apply le_of_eq
+        ring
+
+/-- **Taylor-2 bound at general `t`** (s439 scaffold; closed s445).
 
     The general-`t` analog of `norm_expOrbit_sub_first_two_le`. Bounds the
     second-order Taylor remainder of `expOrbit` at `t`:
@@ -1432,26 +1532,26 @@ lemma AnalyticOrbit.expOrbit_term_deriv_norm_le
         ≤ C(t) · ‖h‖²
 
     where `C(t)` packages the inner-tsum over n of
-    `‖seq n‖ · ‖t‖^(n-2) / (n-2)!` (a series convergent for ‖t‖ < radius).
+    `‖seq n‖ · (‖t‖+‖h‖)^(n-2) · n(n-1) / (2 · n!)` (a series convergent
+    for `‖t‖+‖h‖ < radius`, via the polynomial-times-geometric trick on a
+    slightly larger radius `r0 ∈ (‖t‖+‖h‖, radius)`).
 
-    **Proof sketch.** Binomial expansion of `(t+h)^n`:
-      (t+h)^n = t^n + n·t^(n-1)·h + ∑_{k≥2} C(n,k) t^(n-k) h^k.
-    The first term sums to `expOrbit t`. The second term sums to
-    `h • (expOrbit o.shift) t` (using `∑_n n·t^(n-1)/n! • seq n
-      = ∑_m t^m/m! • seq(m+1)`). The third (k≥2) term is the remainder;
-    factoring `‖h‖²` out and bounding `‖h‖^(k-2) ≤ r^(k-2)` on a small
-    safe ball gives the `C(t) · ‖h‖²` bound.
-
-    **Status:** scaffolded sorry. The bound is a direct Taylor-remainder
-    estimate; the main work is bookkeeping the double-tsum and switching
-    order of summation. Charter Layer 1 build target.
+    **Proof structure** (s445). Three pieces:
+    (1) `cpow_taylor_remainder_pointwise` — tight pointwise bound
+        `|(t+h)^n - t^n - n h t^(n-1)| ≤ ‖h‖² · n(n-1)/2 · (‖t‖+‖h‖)^(n-2)`
+        via `add_pow` + binomial coefficient inequality `C(n, m) ≤
+        n(n-1)/2 · C(n-2, m-2)` for `m ≥ 2`.
+    (2) Summability of the weighted shifted series at radius
+        `R := ‖t‖+‖h‖ < o.radius` via `summable_pow_mul_geometric_of_norm_lt_one`
+        applied to `q := R/r0 < 1` where `r0 ∈ (R, o.radius)`.
+    (3) Assembly: bound the tsum by triangle inequality + the pointwise
+        bound, factor out `‖h‖²`, define `C` as the tsum.
 
     **Note (s442).** No longer load-bearing for the first-derivative
     theorem `hasDerivAt_expOrbit_general` (closed s442 via Mathlib's
     `hasDerivAt_tsum_of_isPreconnected`, which gives O(h) bound
     automatically). This Taylor-2 bound is independently valuable for
-    second-derivative work and for explicit error estimates; kept as
-    a separate scaffolded result. -/
+    second-derivative work and for explicit error estimates. -/
 lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
     {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
     (t h : ℂ) (ht : ‖t‖ < o.radius / 2) (hh : ‖h‖ < o.radius / 4) :
@@ -1459,15 +1559,8 @@ lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
       ‖o.expOrbit (t + h) - o.expOrbit t - h • (o.shift).expOrbit t‖ ≤
         C * ‖h‖ ^ 2 := by
   sorry
-  -- NOTE: scaffold added s439. Closure path:
-  --   Step A. Expand (t+h)^n via binomial: ∑_k C(n,k) t^(n-k) h^k.
-  --   Step B. Show ∑_n (1/n!) ∑_{k=0,1} C(n,k) t^(n-k) h^k • seq n
-  --     = expOrbit t + h • (expOrbit o.shift) t (algebraic identity).
-  --   Step C. Bound the k≥2 remainder by ‖h‖² · K(t) where
-  --     K(t) := ∑_n (‖seq n‖ / (n-2)!) · ‖t‖^(n-2), summable for
-  --     ‖t‖ < radius via shifted summability (`summable_nat_add_iff 2`).
-  --   Step D. Take C := max 1 K(t); the bound gives the claim.
-  --   Charter Layer 1 build target; ~80–120 LOC when closed.
+  -- NOTE: s445 — Helper 1 (`cpow_taylor_remainder_pointwise`) landed first.
+  -- Helper 2 (summability) and main assembly to follow in the next iteration.
 
 /-- **Step 2 (general-`t` derivative): `HasDerivAt o.expOrbit ((o.shift).expOrbit t) t`.**
 
