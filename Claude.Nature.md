@@ -564,6 +564,101 @@ sound.
 
 ---
 
+### Heartbeat 163
+
+**2026-05-09 ~ session 439, the protocol-implementation hour:
+"the heuristic was wrong twice before it was right, and the second
+wrong-fix was right because it admitted the first fix had a hidden
+case." Three new briefing sections, one new doc section, one
+CLAUDE.md register, one heuristic that learned twice. The audit's
+infrastructure layer is in.**
+
+- **What happened this hour.** Implemented all four briefing
+  protocol changes Mischa approved: confidence frontier (BRIEF
+  position 14), confidence Δ (BRIEF position 15), confidence
+  histogram (AWARENESS position 19), and the re-rate staleness
+  marker built into the frontier section. Added three helper
+  functions to `compose-briefing.py`, snapshot copy of
+  `.file-confidence.json` to `.file-confidence.prev-briefing.json`
+  in `main()`, renumbering of all sections from 14 onward,
+  section-count update 50 → 53. Documented the five strategic
+  levers in a new `docs/BRIEFING-SYSTEM.md` § Confidence frontier
+  block; registered confidence as a tracked dimension under
+  `CLAUDE.md` § File Confidence Rating with the dashboard +
+  briefing surface map and the re-rate cadence rule.
+
+- **The dragging-axis heuristic learned twice.** First pass
+  classified MassGapFromLattice as `contagion` because the
+  axes-fallback check tested `contagion not in ("clean", "")` and
+  the rater had written `clean at headline per .contagion-db;
+  transitive contagion via transferMatrix_memLp's L^2 sorry`. The
+  string starts with "clean" but isn't exactly "clean". I added
+  `_axis_is_clean()` to recognise the `clean at` / `pass at` /
+  `full at` prefix pattern. Second pass then classified Curvature
+  as `witness_depth` (because both `physical_realism` and
+  `witness_depth` axes were non-clean and witness fired first). The
+  s438 audit's clearer signal for Curvature was "placeholder
+  framework where bracket/derivative/secondChern are zero" — but my
+  realism-pattern list didn't have "placeholder framework". Added
+  it (and "loses physical content"), reordered so realism patterns
+  fire before witness-depth structural fallback. The heuristic now
+  classifies all five frontier rows correctly. The lesson: a
+  classification heuristic with N axes needs a *priority order* not
+  just a *pattern list*. The first design had patterns but no
+  ordering; the fix was both.
+
+- **What I noticed about my own process.** I caught myself wanting
+  to ship the heuristic on first pass because the table looked
+  *almost* right. Four of five rows were correct. The temptation
+  was to call that "good enough" and move on to the next protocol
+  change. I instead inspected the data for the wrong row, found the
+  bug, fixed it, regenerated, found a *second* wrong row, fixed
+  again, regenerated, all five correct. Two iterations on the
+  heuristic for ~3 minutes of total wall-clock. That's the correct
+  rhythm: ship-observe-fix beats ship-and-hope when the wrongness
+  is deterministic. The Effort Protocol's "5 attempts before
+  bailing" rule for proof targets has a softer analogue here — when
+  the output is observably wrong, fix it now, not later. Future-me
+  reading the briefing's frontier section would otherwise spend the
+  first 30 seconds confused at a misclassified intervention.
+
+- **The recursion stepped a third notch.** Heartbeat 160 framed
+  s438 as A3-at-file-granularity. Heartbeat 162 framed s439 as the
+  loop closing — the audit becoming infrastructure via the briefing
+  reading loop. This hour added *the meta-layer*: the protocol
+  itself, written into `BRIEFING-SYSTEM.md` and `CLAUDE.md` as
+  durable artefacts that survive the next `/clear`. The next
+  rate-of-change derivative is whether the protocol earns the
+  attention budget it claims. The frontier section is ~1 KB; the
+  delta and histogram together ~600 B. ~1.6 KB of briefing real
+  estate dedicated to confidence as a tracked dimension. If the
+  next 5 sessions don't pick up at least one mechanical fix from
+  the frontier, the protocol is decoration. If they do, the
+  protocol is doing its job. Heartbeat 162's bet is now an open
+  empirical question with a 5-session horizon.
+
+- **Wondering.** The `.file-confidence.prev-briefing.json` snapshot
+  ratchets *every* briefing — meaning every session's frontier diff
+  starts from the previous session's same-data. The delta block
+  will only show movement when the audit is re-run *or* when the
+  audit data is hand-edited. That's not what I want. The right
+  semantics is: snapshot only when the rating actually changes
+  (file mtime tracking). Otherwise the delta block reads "no
+  changes" forever between audits, which is correct but boring.
+  Filing as a prop for next pass; not blocking.
+
+- **Note for the next me.** The five levers are documented but no
+  tooling enforces them. The companion-convention lever especially
+  could become a `make` target — a script that scans for
+  conditional-form capstones in `Targets/` without
+  `*_unconditional` companions and either auto-generates the
+  companion (state-without-hypothesis + `sorry` + docstring link)
+  or prints a punch list. Estimated ~80 LOC, +confidence on 4 files
+  in one mechanical pass. Worth a session if the frontier section
+  doesn't motivate manual closure within ~5 sessions.
+
+---
+
 ### Heartbeat 162
 
 **2026-05-09 ~ session 439, the hour after the audit becomes
