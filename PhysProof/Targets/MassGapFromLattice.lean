@@ -1511,6 +1511,62 @@ theorem lattice_to_wightman_unconditional {G : Type*}
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms lattice_to_wightman
 
+/-- **STRENGTHENED UNCONDITIONAL lattice_to_wightman — OPEN (s439).**
+
+    The witness-depth strengthening of `lattice_to_wightman_unconditional`
+    above. The original companion is genuine-proved via the principled
+    Mathlib-debt axiom `os_reconstruction_with_mass_gap_and_nontriviality_axiom`,
+    but its proof goes through the *trivial vacuum placeholder* `ymOSTheory`
+    (Schwinger functions identically zero), which trivially satisfies the
+    `isNontrivial ∧ hasMassGap` conjuncts at the declared witness level.
+
+    This strengthening adds the substantive content the trivial vacuum
+    cannot satisfy: the existence of a *non-zero* 2-point function via
+    a positive ⟨Ω, φ_α(f) Ω⟩ inner-product witness for some field index
+    and Schwartz test function. A trivial-vacuum Wightman theory cannot
+    discharge this conjunct because its 2-point function is identically
+    zero. The full Clay-Millennium content lives in this strengthened
+    statement; the original companion captures only the structural shape.
+
+    Companion to the genuine `lattice_to_wightman_unconditional` and the
+    conditional-form `lattice_to_wightman` above. Tagged
+    `honest-unconditional` in `.sorry-db`.
+
+    Closure path: replace the trivial-vacuum `ymOSTheory` with a
+    substantive Yang-Mills Euclidean measure (the Clay Millennium
+    Problem itself); the OS reconstruction then produces a Wightman
+    theory whose 2-point function carries the spectral data
+    (Källén-Lehmann representation) and the inner product
+    `⟨Ω, φ_α(f)·φ_α(f) Ω⟩` is strictly positive for any nonzero
+    Schwartz f. Charter Layer 11 + Layer 14. -/
+theorem lattice_to_wightman_unconditional_strong {G : Type*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    ∃ (H_space : Type)
+      (_ : NormedAddCommGroup H_space)
+      (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space)
+      (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧
+      (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
+      -- The 2-point function is strictly positive for some test data,
+      -- excluding the trivial-vacuum placeholder.
+      (∃ (alpha : yangMillsFieldContent G) (f : SchwartzSpace4),
+        let vac : qft.commonDomain :=
+          ⟨qft.vacuum, qft.vacuum_in_domain⟩
+        let φf : H_space := qft.fieldMap alpha f vac
+        0 < (@inner ℂ H_space _ φf φf).re) := by
+  sorry
+  -- NOTE: honest companion added s439. The existing
+  --   `lattice_to_wightman_unconditional` discharges via
+  --   `os_reconstruction_with_mass_gap_and_nontriviality_axiom`
+  --   composed with `ymOSTheory` (trivial vacuum). The third conjunct
+  --   here — strict positivity of `⟨φ_α(f) Ω, φ_α(f) Ω⟩` — is the
+  --   Klein-Gordon-positivity / OS positivity content that the trivial
+  --   vacuum cannot witness. Closure requires the genuine YM Euclidean
+  --   measure and positivity of the resulting Wightman 2-point
+  --   function. Charter Layer 11 (OS reconstruction) + Layer 14
+  --   (block-spin / Balaban UV stability).
+
 end PhysProof
 
 -- ============================================================
