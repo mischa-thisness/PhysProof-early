@@ -1550,7 +1550,61 @@ lemma AnalyticOrbit.hasDerivAt_expOrbit_general
   have h_shift_eq :
       ∑' n : ℕ, ((n : ℂ) * t ^ (n - 1) / (Nat.factorial n : ℂ)) • o.seq n =
         (o.shift).expOrbit t := by
-    sorry
+    -- Summability of the LHS series (bounded by u, which is summable).
+    have h_t_le : ‖t‖ ≤ r0 := h_t_lt_r0.le
+    have h_u_summable :
+        Summable (fun n : ℕ =>
+          (n : ℝ) * r0 ^ (n - 1) / (Nat.factorial n : ℝ) * ‖o.seq n‖) := by
+      have h_shift_summable :
+          Summable (fun m : ℕ =>
+            ‖o.seq (m + 1)‖ * r0 ^ m / (Nat.factorial m : ℝ)) :=
+        (o.shift).summable_at_smaller_radius hr0_pos.le h_r0_lt_half.le
+      have h_shifted_eq :
+          (fun m : ℕ =>
+            (((m + 1 : ℕ) : ℝ) * r0 ^ ((m + 1) - 1)
+              / (Nat.factorial (m + 1) : ℝ) * ‖o.seq (m + 1)‖)) =
+          (fun m : ℕ =>
+            ‖o.seq (m + 1)‖ * r0 ^ m / (Nat.factorial m : ℝ)) := by
+        funext m
+        have h_fact_succ : (Nat.factorial (m + 1) : ℝ) =
+            ((m + 1 : ℕ) : ℝ) * (Nat.factorial m : ℝ) := by
+          rw [Nat.factorial_succ]; push_cast; ring
+        have h_succ_ne : ((m + 1 : ℕ) : ℝ) ≠ 0 := by
+          exact_mod_cast Nat.succ_ne_zero m
+        simp only [Nat.add_sub_cancel]
+        rw [h_fact_succ]
+        field_simp
+      have h_shifted_u_summable :
+          Summable (fun m : ℕ =>
+            (((m + 1 : ℕ) : ℝ) * r0 ^ ((m + 1) - 1)
+              / (Nat.factorial (m + 1) : ℝ) * ‖o.seq (m + 1)‖)) := by
+        rw [h_shifted_eq]; exact h_shift_summable
+      exact (summable_nat_add_iff 1).mp h_shifted_u_summable
+    have h_lhs_summable :
+        Summable (fun n : ℕ =>
+          ((n : ℂ) * t ^ (n - 1) / (Nat.factorial n : ℂ)) • o.seq n) := by
+      apply Summable.of_norm_bounded h_u_summable
+      intro n
+      exact o.expOrbit_term_deriv_norm_le n t r0 hr0_pos.le h_t_le
+    -- Peel off the n=0 term, which evaluates to 0.
+    rw [h_lhs_summable.tsum_eq_zero_add]
+    -- The n=0 term is (0 * t^(-1) / 0!) • seq 0 = 0; simp handles this.
+    simp only [Nat.cast_zero, zero_mul, zero_div, zero_smul, zero_add]
+    -- Now goal: ∑' n, ((n+1) * t^n / (n+1)!) • seq (n+1) = (o.shift).expOrbit t
+    -- where (o.shift).expOrbit t = ∑' m, (t^m / m!) • o.seq (m+1).
+    apply tsum_congr
+    intro m
+    have h_fact_succ_c : (Nat.factorial (m + 1) : ℂ) =
+        ((m + 1 : ℕ) : ℂ) * (Nat.factorial m : ℂ) := by
+      rw [Nat.factorial_succ]; push_cast; ring
+    have h_succ_ne_c : ((m + 1 : ℕ) : ℂ) ≠ 0 := by
+      exact_mod_cast Nat.succ_ne_zero m
+    have h_fact_ne_c : (Nat.factorial m : ℂ) ≠ 0 := by
+      exact_mod_cast Nat.factorial_ne_zero m
+    simp only [Nat.add_sub_cancel]
+    rw [h_fact_succ_c]
+    congr 1
+    field_simp
   rw [← h_shift_eq]
   exact h_main
   -- NOTE: closure path via `hasDerivAt_tsum_of_isPreconnected` (s442).
