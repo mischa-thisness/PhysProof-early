@@ -1614,17 +1614,24 @@ lemma AnalyticOrbit.hasDerivAt_expOrbit_general
     field_simp
   rw [← h_shift_eq]
   exact h_main
-  -- NOTE: closure path via `hasDerivAt_tsum_of_isPreconnected` (s442).
-  --   Outstanding sorrys: (1) summability of u via shifted-radius
-  --   reduction, (2) summability of g·0 via finite-support, (3) RHS
-  --   tsum identification via `tsum_eq_zero_add'` and `(m+1)/(m+1)! = 1/m!`.
-  --   ~50 LOC each remaining.
-  --        `pow_le_pow_left₀`.
-  --     d. Initial summability at y₀=0: only n=0 term nonzero, so
-  --        the series is essentially constant — summable trivially.
-  --     e. Verify `∑' n, g' n t = (o.shift).expOrbit t` by shifting
-  --        the index (n+1 ↔ m).
-  --   Total estimated ~120 LOC. Charter Layer 1 build target.
+
+/-- **Second derivative of `expOrbit`** (s443). Free composition: the
+    s442 first-derivative theorem applied to `o.shift` gives the
+    second derivative of `o.expOrbit` on the ball
+    `‖t‖ < o.radius / 4 = (o.shift).radius / 2`.
+
+    The derivative of `(o.shift).expOrbit` is `(o.shift.shift).expOrbit t`.
+    Composed with the first-derivative chain, the second derivative of
+    `o.expOrbit` is `(o.shift.shift).expOrbit t`. -/
+lemma AnalyticOrbit.hasDerivAt_shift_expOrbit_general
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius / 4) :
+    HasDerivAt (o.shift).expOrbit (((o.shift).shift).expOrbit t) t := by
+  apply (o.shift).hasDerivAt_expOrbit_general
+  show ‖t‖ < (o.shift).radius / 2
+  have h_shift_radius : (o.shift).radius = o.radius / 2 := rfl
+  rw [h_shift_radius]
+  linarith
 
 end UnboundedOperator
 
