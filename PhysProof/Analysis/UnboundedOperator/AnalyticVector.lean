@@ -1444,7 +1444,14 @@ lemma AnalyticOrbit.expOrbit_term_deriv_norm_le
 
     **Status:** scaffolded sorry. The bound is a direct Taylor-remainder
     estimate; the main work is bookkeeping the double-tsum and switching
-    order of summation. Charter Layer 1 build target. -/
+    order of summation. Charter Layer 1 build target.
+
+    **Note (s442).** No longer load-bearing for the first-derivative
+    theorem `hasDerivAt_expOrbit_general` (closed s442 via Mathlib's
+    `hasDerivAt_tsum_of_isPreconnected`, which gives O(h) bound
+    automatically). This Taylor-2 bound is independently valuable for
+    second-derivative work and for explicit error estimates; kept as
+    a separate scaffolded result. -/
 lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
     {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
     (t h : ℂ) (ht : ‖t‖ < o.radius / 2) (hh : ‖h‖ < o.radius / 4) :
