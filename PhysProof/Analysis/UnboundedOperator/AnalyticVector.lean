@@ -1486,22 +1486,46 @@ lemma AnalyticOrbit.hasDerivAt_expOrbit_general
     {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
     (t : ℂ) (ht : ‖t‖ < o.radius / 2) :
     HasDerivAt o.expOrbit ((o.shift).expOrbit t) t := by
-  sorry
-  -- NOTE: scaffold added s439; s440 iter explored a closure via
-  --   Mathlib's `hasDerivAt_tsum_of_isPreconnected` (file
-  --   `Mathlib/Analysis/Calculus/SmoothSeries.lean` line 90). The
-  --   setup writes cleanly:
-  --     g n z := (z^n / n!) • seq n
-  --     g' n z := ((n : ℂ) * z^(n-1) / n!) • seq n
-  --     u n := (n : ℝ) * r0^(n-1) / n! * ‖seq n‖
-  --     t_set := Metric.ball (0 : ℂ) r0
-  --   with `r0 := (‖t‖ + o.radius/2) / 2` ∈ (‖t‖, o.radius/2).
-  --   Outstanding bookkeeping when the closure resumes:
-  --     a. Summable u: shifted-by-1 reduction to
-  --        `(o.shift).summable_at_smaller_radius`.
-  --     b. Per-term HasDerivAt: `hasDerivAt_pow` + `HasDerivAt.div_const`
-  --        + `HasDerivAt.smul_const`.
-  --     c. Per-term bound: `‖y‖ < r0` ⇒ `‖y‖^(n-1) ≤ r0^(n-1)` via
+  -- Pick a safe radius `r0` strictly between `‖t‖` and `o.radius / 2`.
+  set r0 : ℝ := (‖t‖ + o.radius / 2) / 2 with hr0_def
+  have h_radius_half_pos : 0 < o.radius / 2 := half_pos o.radius_pos
+  have hr0_pos : 0 < r0 := by
+    rw [hr0_def]; have : 0 ≤ ‖t‖ := norm_nonneg _; linarith
+  have h_t_lt_r0 : ‖t‖ < r0 := by rw [hr0_def]; linarith
+  have h_r0_lt_half : r0 < o.radius / 2 := by
+    rw [hr0_def]; have : 0 ≤ ‖t‖ := norm_nonneg _; linarith
+  -- The main application: hasDerivAt_tsum_of_isPreconnected with the
+  -- per-term helpers above.
+  have h_main : HasDerivAt
+      (fun z : ℂ => ∑' n : ℕ, (z ^ n / (Nat.factorial n : ℂ)) • o.seq n)
+      (∑' n : ℕ,
+        ((n : ℂ) * t ^ (n - 1) / (Nat.factorial n : ℂ)) • o.seq n) t := by
+    refine hasDerivAt_tsum_of_isPreconnected (u :=
+        fun n : ℕ =>
+          (n : ℝ) * r0 ^ (n - 1) / (Nat.factorial n : ℝ) * ‖o.seq n‖)
+      ?_ Metric.isOpen_ball (convex_ball _ _).isPreconnected
+      (fun n y _ => o.expOrbit_term_hasDerivAt n y)
+      (fun n y hy => o.expOrbit_term_deriv_norm_le n y r0 hr0_pos.le
+        (by rw [Metric.mem_ball, dist_zero_right] at hy; exact hy.le))
+      (Metric.mem_ball_self hr0_pos) ?_
+      (by rw [Metric.mem_ball, dist_zero_right]; exact h_t_lt_r0)
+    · -- Summable u: drop n=0 term (which is 0), reindex by m = n-1.
+      sorry
+    · -- Summable (g · 0): only n=0 term is nonzero, the rest are 0.
+      sorry
+  -- Identify the RHS sum with `(o.shift).expOrbit t`. The LHS function
+  -- is definitionally equal to `o.expOrbit`.
+  have h_shift_eq :
+      ∑' n : ℕ, ((n : ℂ) * t ^ (n - 1) / (Nat.factorial n : ℂ)) • o.seq n =
+        (o.shift).expOrbit t := by
+    sorry
+  rw [← h_shift_eq]
+  exact h_main
+  -- NOTE: closure path via `hasDerivAt_tsum_of_isPreconnected` (s442).
+  --   Outstanding sorrys: (1) summability of u via shifted-radius
+  --   reduction, (2) summability of g·0 via finite-support, (3) RHS
+  --   tsum identification via `tsum_eq_zero_add'` and `(m+1)/(m+1)! = 1/m!`.
+  --   ~50 LOC each remaining.
   --        `pow_le_pow_left₀`.
   --     d. Initial summability at y₀=0: only n=0 term nonzero, so
   --        the series is essentially constant — summable trivially.
