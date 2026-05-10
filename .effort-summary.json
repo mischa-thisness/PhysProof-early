@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-09T02:37:56Z",
+  "generated_at": "2026-05-10T01:51:55Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,14 +8,14 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 3,
-    "total_attackable": 0,
+    "total_open": 20,
+    "total_attackable": 17,
     "total_fatigued_blocker": 0,
     "total_permanent": 3,
-    "red": 0,
+    "red": 17,
     "yellow": 0,
     "green": 0,
-    "zero_attempts": 0,
+    "zero_attempts": 17,
     "with_postmortem": 0
   },
   "strategy_families": [
@@ -35,6 +35,501 @@
     "verification"
   ],
   "targets": [
+    {
+      "name": "lemma AnalyticOrbit.hasDerivAt_expOrbit_general",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 1443,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "charter-layer-1",
+        "nelson-step-2"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 1406,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "charter-layer-1",
+        "nelson-step-2"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem bits_to_geometry_unconditional",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 272,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem bousso_covariant_entropy_bound_unconditional",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 289,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem casini_bekenstein_from_relative_entropy_unconditional",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 311,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem entanglement_is_geometry_unconditional",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 353,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem geometry_to_gravity_unconditional",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 296,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem grand_unified_bootstrap_unconditional",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 670,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem grand_unified_proof_spin10_unconditional",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 609,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem grand_unified_proof_su5_unconditional",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 572,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem gravity_to_matter_unconditional",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 315,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem holographic_principle_unconditional",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 332,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem lattice_to_wightman_unconditional_strong",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1542,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem mass_gap_universality_unconditional",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 639,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem pregeometry_thesis_unconditional",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 377,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem the_bootstrap_unconditional",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 334,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem universe_bit_count_bound_unconditional",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 355,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
     {
       "name": "theorem is_implies_ought_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",

@@ -1,15 +1,15 @@
 {
-  "generated": "2026-05-09T01:56:21.679088+00:00",
+  "generated": "2026-05-10T01:52:07.018059+00:00",
   "stats": {
-    "companions_total": 36,
+    "companions_total": 52,
     "by_classification": {
-      "axiom-shim": 13,
-      "smuggle-only": 4,
+      "axiom-shim": 26,
+      "smuggle-only": 5,
       "type-equivalent": 3,
-      "specification": 11,
-      "no-conditional": 5
+      "specification": 12,
+      "no-conditional": 6
     },
-    "orphan_specified_count": 2
+    "orphan_specified_count": 1
   },
   "pairs": [
     {
@@ -307,6 +307,113 @@
       "discovery_source": "sorry-db-suffix"
     },
     {
+      "pair_name": "bits_to_geometry",
+      "conditional": {
+        "name": "bits_to_geometry",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 183,
+        "kind": "axiom_discharged",
+        "hypotheses": [],
+        "conclusion_preview": "BitsToGeometryHolds"
+      },
+      "unconditional": {
+        "name": "bits_to_geometry_unconditional",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 272,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "C",
+          "M"
+        ],
+        "conclusion_preview": "\u2203 (M : PhysProof.Pregeometry.LorentzianManifold),\n      Nonempty (PhysProof.Pregeometry.FaithfulEmbedding C M)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [
+          "BitsToGeometryHolds.placeholder"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "bousso_covariant_entropy_bound",
+      "conditional": {
+        "name": "bousso_covariant_entropy_bound",
+        "file": "PhysProof/Targets/HolographicEntropy.lean",
+        "line": 164,
+        "kind": "axiom_discharged",
+        "hypotheses": [],
+        "conclusion_preview": "BoussoBoundHolds"
+      },
+      "unconditional": {
+        "name": "bousso_covariant_entropy_bound_unconditional",
+        "file": "PhysProof/Targets/HolographicEntropy.lean",
+        "line": 289,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "A",
+          "S",
+          "setup"
+        ],
+        "conclusion_preview": "\u2200 (setup : RTSetup) (S A : \u211d),\n      0 \u2264 A \u2192 S = ryuTakayanagiEntropy setup A \u2192 S \u2264 A / (4 * setup.G_newton)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [
+          "BoussoBoundHolds.placeholder"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "casini_bekenstein_from_relative_entropy",
+      "conditional": {
+        "name": "casini_bekenstein_from_relative_entropy",
+        "file": "PhysProof/Targets/HolographicEntropy.lean",
+        "line": 195,
+        "kind": "axiom_discharged",
+        "hypotheses": [],
+        "conclusion_preview": "CasiniBoundHolds"
+      },
+      "unconditional": {
+        "name": "casini_bekenstein_from_relative_entropy_unconditional",
+        "file": "PhysProof/Targets/HolographicEntropy.lean",
+        "line": 311,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "E",
+          "R",
+          "\u0394S"
+        ],
+        "conclusion_preview": "\u2203 (R E : \u211d), 0 < R \u2227 0 < E \u2227\n      \u2203 (\u0394S : \u211d), 0 \u2264 \u0394S \u2227 \u0394S \u2264 2 * R * E"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [
+          "CasiniBoundHolds.placeholder"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
       "pair_name": "clebschGordanDecomp",
       "conditional": {
         "name": "clebschGordanDecomp",
@@ -525,6 +632,306 @@
       "discovery_source": "sorry-db-tag"
     },
     {
+      "pair_name": "entanglement_is_geometry",
+      "conditional": {
+        "name": "entanglement_is_geometry",
+        "file": "PhysProof/Targets/HolographicEntropy.lean",
+        "line": 241,
+        "kind": "axiom_discharged",
+        "hypotheses": [],
+        "conclusion_preview": "EntanglementIsGeometryHolds"
+      },
+      "unconditional": {
+        "name": "entanglement_is_geometry_unconditional",
+        "file": "PhysProof/Targets/HolographicEntropy.lean",
+        "line": 353,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "S_ent",
+          "dist"
+        ],
+        "conclusion_preview": "\u2203 (S_ent dist : \u211d), 0 \u2264 S_ent \u2227 0 \u2264 dist \u2227\n      (S_ent = 0 \u2192 dist = 0)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [
+          "EntanglementIsGeometryHolds.placeholder"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "geometry_to_gravity",
+      "conditional": {
+        "name": "geometry_to_gravity",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 194,
+        "kind": "axiom_discharged",
+        "hypotheses": [],
+        "conclusion_preview": "GeometryToGravityHolds"
+      },
+      "unconditional": {
+        "name": "geometry_to_gravity_unconditional",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 296,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "data"
+        ],
+        "conclusion_preview": "\u2203 (data : PhysProof.Jacobson.JacobsonData),\n      PhysProof.Jacobson.ClausiusOnAllHorizons data"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [
+          "GeometryToGravityHolds.placeholder"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "grand_unified_bootstrap",
+      "conditional": {
+        "name": "grand_unified_bootstrap",
+        "file": "PhysProof/Targets/GrandUnification.lean",
+        "line": 509,
+        "kind": "?",
+        "hypotheses": [
+          "G",
+          "n",
+          "\u0394_qcd",
+          "\u2200",
+          "\u2203"
+        ],
+        "conclusion_preview": "/- If the mass gap exists for all compact simple G... -/\n    (\u2200 G : Type, \u2200 [TopologicalSpace G] [Group G] [CompactSimpl"
+      },
+      "unconditional": {
+        "name": "grand_unified_bootstrap_unconditional",
+        "file": "PhysProof/Targets/GrandUnification.lean",
+        "line": 670,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "A",
+          "E",
+          "G",
+          "R",
+          "S",
+          "n",
+          "\u0394_qcd",
+          "\u2203"
+        ],
+        "conclusion_preview": "there exist positive radius and\n          energy such that the entropy-area inequality holds. -/\n    (\u2203 (R E S A G : \u211d),"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "\u2200"
+        ],
+        "shared_hypotheses": [
+          "G",
+          "n",
+          "\u0394_qcd",
+          "\u2203"
+        ],
+        "witness_axioms": [
+          "placeholder"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "grand_unified_proof_spin10",
+      "conditional": {
+        "name": "grand_unified_proof_spin10",
+        "file": "PhysProof/Targets/GrandUnification.lean",
+        "line": 387,
+        "kind": "genuine",
+        "hypotheses": [
+          "A_16",
+          "H_space",
+          "hym",
+          "\u2203"
+        ],
+        "conclusion_preview": "/- 1. Baez-Huerta commutative diagram -/\n    (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227\n    /- 2. Spi"
+      },
+      "unconditional": {
+        "name": "grand_unified_proof_spin10_unconditional",
+        "file": "PhysProof/Targets/GrandUnification.lean",
+        "line": 609,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "A_16",
+          "H_space",
+          "\u2203"
+        ],
+        "conclusion_preview": "/- 1. Baez-Huerta commutative diagram -/\n    (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227\n    /- 2. Spi"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hym"
+        ],
+        "shared_hypotheses": [
+          "A_16",
+          "H_space",
+          "\u2203"
+        ],
+        "witness_axioms": [
+          "E\u2088"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "grand_unified_proof_su5",
+      "conditional": {
+        "name": "grand_unified_proof_su5",
+        "file": "PhysProof/Targets/GrandUnification.lean",
+        "line": 321,
+        "kind": "genuine",
+        "hypotheses": [
+          "5",
+          "H_space",
+          "f",
+          "hv",
+          "hym",
+          "v",
+          "v'",
+          "\u03b9",
+          "\u2203"
+        ],
+        "conclusion_preview": "/- 1. Embedding -/\n    (\u2203 (\u03b9 : StandardModelGroup \u2192* SU5) (hker : SMKernel \u2264 \u03b9.ker),\n      Function.Injective (QuotientG"
+      },
+      "unconditional": {
+        "name": "grand_unified_proof_su5_unconditional",
+        "file": "PhysProof/Targets/GrandUnification.lean",
+        "line": 572,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "5",
+          "H_space",
+          "f",
+          "hv",
+          "v",
+          "v'",
+          "\u03b9",
+          "\u2203"
+        ],
+        "conclusion_preview": "/- 1. Embedding -/\n    (\u2203 (\u03b9 : StandardModelGroup \u2192* SU5) (hker : SMKernel \u2264 \u03b9.ker),\n      Function.Injective (QuotientG"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hym"
+        ],
+        "shared_hypotheses": [
+          "5",
+          "H_space",
+          "f",
+          "hv",
+          "v",
+          "v'",
+          "\u03b9",
+          "\u2203"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "gravity_to_matter",
+      "conditional": {
+        "name": "gravity_to_matter",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 205,
+        "kind": "axiom_discharged",
+        "hypotheses": [],
+        "conclusion_preview": "GravityToMatterHolds"
+      },
+      "unconditional": {
+        "name": "gravity_to_matter_unconditional",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 315,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "M"
+        ],
+        "conclusion_preview": "\u2203 (M : PhysProof.Pregeometry.LorentzianManifold), 0 < M.dim"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [
+          "GravityToMatterHolds.placeholder"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "holographic_principle",
+      "conditional": {
+        "name": "holographic_principle",
+        "file": "PhysProof/Targets/HolographicEntropy.lean",
+        "line": 222,
+        "kind": "axiom_discharged",
+        "hypotheses": [],
+        "conclusion_preview": "HolographicPrincipleHolds"
+      },
+      "unconditional": {
+        "name": "holographic_principle_unconditional",
+        "file": "PhysProof/Targets/HolographicEntropy.lean",
+        "line": 332,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "Area",
+          "N_dof",
+          "l_P"
+        ],
+        "conclusion_preview": "\u2203 (N_dof Area l_P : \u211d), 0 \u2264 N_dof \u2227 0 \u2264 Area \u2227 0 < l_P \u2227\n      N_dof \u2264 Area / (l_P * l_P)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [
+          "HolographicPrincipleHolds.placeholder"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
       "pair_name": "hydrogen_hamiltonian_selfadjoint",
       "conditional": {
         "name": "hydrogen_hamiltonian_selfadjoint",
@@ -617,6 +1024,91 @@
           "placeholder"
         ],
         "is_specified_conditional": true,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "lattice_to_wightman_strong",
+      "conditional": {
+        "name": null,
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "lattice_to_wightman_unconditional_strong",
+        "file": "PhysProof/Targets/MassGapFromLattice.lean",
+        "line": 1542,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "H_space",
+          "qft",
+          "\u0394",
+          "\u2203"
+        ],
+        "conclusion_preview": "\u2203 (H_space : Type)\n      (_ : NormedAddCommGroup H_space)\n      (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpa"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "mass_gap_universality",
+      "conditional": {
+        "name": "mass_gap_universality",
+        "file": "PhysProof/Targets/GrandUnification.lean",
+        "line": 437,
+        "kind": "?",
+        "hypotheses": [
+          "G",
+          "H10",
+          "H3",
+          "H5",
+          "\u2200",
+          "\u2203"
+        ],
+        "conclusion_preview": "-/\n    /- QCD mass gap -/\n    (\u2203 (H3 : Type) (_ : NormedAddCommGroup H3) (_ : InnerProductSpace \u2102 H3)\n       (_ : Comple"
+      },
+      "unconditional": {
+        "name": "mass_gap_universality_unconditional",
+        "file": "PhysProof/Targets/GrandUnification.lean",
+        "line": 639,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "H10",
+          "H3",
+          "H5",
+          "\u2203"
+        ],
+        "conclusion_preview": "/- QCD mass gap -/\n    (\u2203 (H3 : Type) (_ : NormedAddCommGroup H3) (_ : InnerProductSpace \u2102 H3)\n       (_ : CompleteSpace"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "G",
+          "\u2200"
+        ],
+        "shared_hypotheses": [
+          "H10",
+          "H3",
+          "H5",
+          "\u2203"
+        ],
+        "witness_axioms": [
+          "Spin10"
+        ],
+        "is_specified_conditional": false,
         "classification": "axiom-shim"
       },
       "discovery_source": "sorry-db-tag"
@@ -798,6 +1290,42 @@
         "classification": "type-equivalent"
       },
       "discovery_source": "sorry-db-suffix"
+    },
+    {
+      "pair_name": "pregeometry_thesis",
+      "conditional": {
+        "name": "pregeometry_thesis",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 166,
+        "kind": "axiom_discharged",
+        "hypotheses": [],
+        "conclusion_preview": "PregeometryThesisHolds"
+      },
+      "unconditional": {
+        "name": "pregeometry_thesis_unconditional",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 377,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "M",
+          "kT_ln2",
+          "\u2203"
+        ],
+        "conclusion_preview": "(\u2203 (M : PhysProof.Pregeometry.LorentzianManifold), 0 < M.dim) \u2227\n    (\u2203 (kT_ln2 : \u211d), 0 < kT_ln2)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [
+          "PregeometryThesisHolds.placeholder"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
     },
     {
       "pair_name": "spectralGapMatrix_continuous",
@@ -1044,6 +1572,51 @@
       "discovery_source": "sorry-db-tag"
     },
     {
+      "pair_name": "state_to_measurement_closure_via_A2_A3",
+      "conditional": {
+        "name": "state_to_measurement_closure_via_A2_A3",
+        "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+        "line": 207,
+        "kind": "specified",
+        "hypotheses": [
+          "S",
+          "d",
+          "hA2",
+          "hA3",
+          "\u2203"
+        ],
+        "conclusion_preview": "(0 < S.P.temperature) \u2227\n    (\u2203 d : List S.A.sym, S.classifier.classify d = ProofKind.genuine)"
+      },
+      "unconditional": {
+        "name": "state_to_measurement_closure_via_A2_A3_unconditional",
+        "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+        "line": 229,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "S",
+          "d",
+          "\u2203"
+        ],
+        "conclusion_preview": "\u2203 (S : PhysicalAwareSystem),\n      (0 < S.P.temperature) \u2227\n      (\u2203 d : List S.A.sym, S.classifier.classify d = ProofKin"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hA2",
+          "hA3"
+        ],
+        "shared_hypotheses": [
+          "S",
+          "d",
+          "\u2203"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": true,
+        "classification": "specification"
+      },
+      "discovery_source": "source-only"
+    },
+    {
       "pair_name": "stones_theorem",
       "conditional": {
         "name": "stones_theorem",
@@ -1094,6 +1667,40 @@
           "stones_theorem_bijection_nontrivial_axiom"
         ],
         "is_specified_conditional": true,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "the_bootstrap",
+      "conditional": {
+        "name": "the_bootstrap",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 222,
+        "kind": "axiom_discharged",
+        "hypotheses": [],
+        "conclusion_preview": "BootstrapHolds"
+      },
+      "unconditional": {
+        "name": "the_bootstrap_unconditional",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 334,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "kT_ln2"
+        ],
+        "conclusion_preview": "\u2203 (kT_ln2 : \u211d), 0 < kT_ln2"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [
+          "BootstrapHolds.placeholder"
+        ],
+        "is_specified_conditional": false,
         "classification": "axiom-shim"
       },
       "discovery_source": "sorry-db-tag"
@@ -1455,6 +2062,44 @@
       "discovery_source": "sorry-db-tag"
     },
     {
+      "pair_name": "universe_bit_count_bound",
+      "conditional": {
+        "name": "universe_bit_count_bound",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 242,
+        "kind": "axiom_discharged",
+        "hypotheses": [],
+        "conclusion_preview": "UniverseBitCountBoundHolds"
+      },
+      "unconditional": {
+        "name": "universe_bit_count_bound_unconditional",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 355,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "A",
+          "E",
+          "G",
+          "R",
+          "S"
+        ],
+        "conclusion_preview": "\u2203 (R E G : \u211d), 0 < R \u2227 0 < E \u2227 0 < G \u2227\n      \u2203 (S A : \u211d), 0 \u2264 S \u2227 0 \u2264 A \u2227 S \u2264 A / (4 * G)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [
+          "UniverseBitCountBoundHolds.placeholder"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
       "pair_name": "wightman_to_haagKastler",
       "conditional": {
         "name": "wightman_to_haagKastler",
@@ -1655,13 +2300,6 @@
     }
   ],
   "orphan_specified": [
-    {
-      "conditional_name": "state_to_measurement_closure_via_A2_A3",
-      "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 207,
-      "classification": "CONDITIONAL-FORM",
-      "expected_companion": "state_to_measurement_closure_via_A2_A3_unconditional"
-    },
     {
       "conditional_name": "OSReconstructionWithMassGapProperty.exists_pos_gap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",

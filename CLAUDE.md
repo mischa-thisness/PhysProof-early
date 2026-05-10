@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-08T19:56:24-06:00 -->
+<!-- Last updated: 2026-05-09T19:52:09-06:00 -->
 
 ## Current Project State
 
@@ -725,10 +725,10 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 3
+- Open: 20
 - Done: 785 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 0
+- Ready: 17
 - Blocked: 0
 - Stuck: 3
 
@@ -747,9 +747,10 @@ Build completed successfully.
 - `bosonSym_re_inner_nonneg` — session 237
 
 ### Sessions Completed
-       437 sessions
+       439 sessions
 
 ### Next Priority
-General-`t` derivative or an iterated-derivative step. The shifted
-orbit + simp lemmas are now in place, so the next big proof can
-focus on the bound argument without notational overhead.
+Three concrete plays:
+
+1. **Try `hasDerivAt_tsum_of_isPreconnected` on `expOrbit`.** Mathlib's localized term-wise differentiation for power series is the right tool. ~80 LOC if it composes cleanly; the existing manual proof of `hasDerivAt_expOrbit_zero` (lines 1075-1179 of AnalyticVector.lean) gives the structural template.
+2. **Sweep `_unconditional` companions for inline-closable cases.** Apply the s439 Bridge pattern: attempt minimal-instance construction on each open companion. Estimate: 10

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-09T02:37:47.726640+00:00",
+  "generated": "2026-05-10T01:52:05.692670+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -39,6 +39,18 @@
       "total_hypotheses": 5,
       "confidence": "high",
       "proof_preview": "by         exact huniform 1 one_pos"
+    },
+    {
+      "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 1406,
+      "unused": [
+        "ht",
+        "hh"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "high",
+      "proof_preview": "by   sorry"
     },
     {
       "name": "bekenstein_bounds_finiteSpectrum",
@@ -99,6 +111,17 @@
       "total_hypotheses": 2,
       "confidence": "high",
       "proof_preview": "bells_theorem h"
+    },
+    {
+      "name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 1443,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "high",
+      "proof_preview": "by   sorry"
     },
     {
       "name": "born_probability_consistent_with_QM",
@@ -1145,9 +1168,9 @@
     }
   ],
   "stats": {
-    "total_findings": 101,
+    "total_findings": 103,
     "findings_with_3plus": 7,
-    "high_confidence": 20,
+    "high_confidence": 22,
     "low_confidence": 81,
     "high_confidence_3plus": 3
   }

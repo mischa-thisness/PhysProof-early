@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-08T20:37:46.487065",
+  "generated": "2026-05-09T19:51:47.825342",
   "stats": {
-    "total": 3,
-    "total_sorry_tokens": 3,
+    "total": 20,
+    "total_sorry_tokens": 20,
     "done": 785,
     "vacuous": 1,
-    "ready": 0,
+    "ready": 17,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -17,9 +17,9 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 0,
+        "open": 2,
         "done": 160,
-        "open_tokens": 0,
+        "open_tokens": 2,
         "done_tokens": 160
       },
       "2": {
@@ -35,9 +35,9 @@
         "done_tokens": 120
       },
       "4": {
-        "open": 0,
+        "open": 1,
         "done": 92,
-        "open_tokens": 0,
+        "open_tokens": 1,
         "done_tokens": 92
       },
       "5": {
@@ -47,9 +47,9 @@
         "done_tokens": 10
       },
       "6": {
-        "open": 0,
+        "open": 10,
         "done": 63,
-        "open_tokens": 0,
+        "open_tokens": 10,
         "done_tokens": 63
       },
       "7": {
@@ -59,9 +59,9 @@
         "done_tokens": 35
       },
       "8": {
-        "open": 0,
+        "open": 4,
         "done": 26,
-        "open_tokens": 0,
+        "open_tokens": 4,
         "done_tokens": 26
       },
       "9": {
@@ -4910,6 +4910,80 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 1406,
+      "name": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
+      "kind": "lemma",
+      "decl_name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "adjoint"
+      ],
+      "blocks": [
+        "stones_theorem"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "charter-layer-1",
+        "nelson-step-2"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 1443,
+      "name": "lemma AnalyticOrbit.hasDerivAt_expOrbit_general",
+      "kind": "lemma",
+      "decl_name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "adjoint"
+      ],
+      "blocks": [
+        "stones_theorem"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "charter-layer-1",
+        "nelson-step-2"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -29410,6 +29484,166 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 572,
+      "name": "theorem grand_unified_proof_su5_unconditional",
+      "kind": "theorem",
+      "decl_name": "grand_unified_proof_su5_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL grand_unified_proof_su5 \u2014 OPEN.**  The SU(5) grand unified theorem stated WITHOUT the mass-gap hypothesis. Asserts the SU(5) capstone conjuncts unconditionally. The mass-gap conjunct i",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "gut_anomaly",
+        "gut_coupling",
+        "gut_georgi_glashow",
+        "gut_spin10",
+        "gut_symmetry_breaking",
+        "sm_gauge_group",
+        "ym_mass_gap"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 609,
+      "name": "theorem grand_unified_proof_spin10_unconditional",
+      "kind": "theorem",
+      "decl_name": "grand_unified_proof_spin10_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL grand_unified_proof_spin10 \u2014 OPEN.**  The Spin(10) grand unified theorem stated WITHOUT the mass-gap hypothesis. Asserts the Spin(10) capstone conjuncts unconditionally.  Companion to ",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "gut_anomaly",
+        "gut_coupling",
+        "gut_georgi_glashow",
+        "gut_spin10",
+        "gut_symmetry_breaking",
+        "sm_gauge_group",
+        "ym_mass_gap"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 639,
+      "name": "theorem mass_gap_universality_unconditional",
+      "kind": "theorem",
+      "decl_name": "mass_gap_universality_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL mass_gap_universality \u2014 OPEN.**  The mass-gap universality conclusion (gap for QCD, SU(5), Spin(10)) stated WITHOUT the universal `\u2200G` mass-gap hypothesis. Each conjunct is an instance",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "gut_anomaly",
+        "gut_coupling",
+        "gut_georgi_glashow",
+        "gut_spin10",
+        "gut_symmetry_breaking",
+        "sm_gauge_group",
+        "ym_mass_gap"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 670,
+      "name": "theorem grand_unified_bootstrap_unconditional",
+      "kind": "theorem",
+      "decl_name": "grand_unified_bootstrap_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL grand_unified_bootstrap \u2014 OPEN.**  The grand unified bootstrap stated WITHOUT the universal mass-gap hypothesis AND WITHOUT the `BekensteinVerificationBoundHolds` axiom. Asserts the fo",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "gut_anomaly",
+        "gut_coupling",
+        "gut_georgi_glashow",
+        "gut_spin10",
+        "gut_symmetry_breaking",
+        "sm_gauge_group",
+        "ym_mass_gap"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
       "line": 164,
       "name": "theorem bousso_covariant_entropy_bound",
@@ -29564,6 +29798,158 @@
       "statement_typechecks": true,
       "attempt_history": [],
       "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 289,
+      "name": "theorem bousso_covariant_entropy_bound_unconditional",
+      "kind": "theorem",
+      "decl_name": "bousso_covariant_entropy_bound_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL bousso_covariant_entropy_bound \u2014 OPEN.**  Bousso's covariant bound stated WITHOUT the opaque `BoussoBoundHolds` wrapper: for every RT setup (positive Newton constant), the Ryu-Takayana",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bekenstein_bound",
+        "qd_density_operator",
+        "tensor_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 311,
+      "name": "theorem casini_bekenstein_from_relative_entropy_unconditional",
+      "kind": "theorem",
+      "decl_name": "casini_bekenstein_from_relative_entropy_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bekenstein_bound",
+        "qd_density_operator",
+        "tensor_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 332,
+      "name": "theorem holographic_principle_unconditional",
+      "kind": "theorem",
+      "decl_name": "holographic_principle_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL holographic_principle \u2014 OPEN.**  The holographic principle stated WITHOUT the opaque `HolographicPrincipleHolds` wrapper: there exists a finite-DOF region whose degree-of-freedom count",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bekenstein_bound",
+        "qd_density_operator",
+        "tensor_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 353,
+      "name": "theorem entanglement_is_geometry_unconditional",
+      "kind": "theorem",
+      "decl_name": "entanglement_is_geometry_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL entanglement_is_geometry \u2014 OPEN.**  The Van Raamsdonk / ER=EPR claim stated WITHOUT the opaque `EntanglementIsGeometryHolds` wrapper: there exist positive entanglement-entropy and geom",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bekenstein_bound",
+        "qd_density_operator",
+        "tensor_network"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -30661,6 +31047,41 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1542,
+      "name": "theorem lattice_to_wightman_unconditional_strong",
+      "kind": "theorem",
+      "decl_name": "lattice_to_wightman_unconditional_strong",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempts": 0,
       "blocked_by": [],
       "blocks": [
@@ -31706,6 +32127,306 @@
       "statement_typechecks": true,
       "attempt_history": [],
       "proof_kind": "axiom_discharged"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 272,
+      "name": "theorem bits_to_geometry_unconditional",
+      "kind": "theorem",
+      "decl_name": "bits_to_geometry_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL bits_to_geometry \u2014 OPEN.**  The bits-to-geometry bridge stated WITHOUT the opaque `BitsToGeometryHolds` wrapper: every locally finite causal set admits a Lorentzian-manifold target car",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bell_theorem",
+        "benincasa_dowker",
+        "causal_embedding",
+        "causal_set",
+        "cdt",
+        "classical_sequential_growth",
+        "digital_physics",
+        "dimensional_emergence",
+        "holographic_entropy",
+        "jacobson_derivation",
+        "lcqft",
+        "regge_calculus",
+        "spin_network",
+        "spinfoam_model",
+        "sprinkling",
+        "tensor_network",
+        "wheeler_dewitt"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 296,
+      "name": "theorem geometry_to_gravity_unconditional",
+      "kind": "theorem",
+      "decl_name": "geometry_to_gravity_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL geometry_to_gravity \u2014 OPEN.**  The geometry-to-gravity bridge stated WITHOUT the opaque `GeometryToGravityHolds` wrapper: there exists a `JacobsonData` instance whose Clausius relation",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bell_theorem",
+        "benincasa_dowker",
+        "causal_embedding",
+        "causal_set",
+        "cdt",
+        "classical_sequential_growth",
+        "digital_physics",
+        "dimensional_emergence",
+        "holographic_entropy",
+        "jacobson_derivation",
+        "lcqft",
+        "regge_calculus",
+        "spin_network",
+        "spinfoam_model",
+        "sprinkling",
+        "tensor_network",
+        "wheeler_dewitt"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 315,
+      "name": "theorem gravity_to_matter_unconditional",
+      "kind": "theorem",
+      "decl_name": "gravity_to_matter_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL gravity_to_matter \u2014 OPEN.**  The gravity-to-matter bridge stated WITHOUT the opaque `GravityToMatterHolds` wrapper: there exists data witnessing the LCQFT functor evaluated on a global",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bell_theorem",
+        "benincasa_dowker",
+        "causal_embedding",
+        "causal_set",
+        "cdt",
+        "classical_sequential_growth",
+        "digital_physics",
+        "dimensional_emergence",
+        "holographic_entropy",
+        "jacobson_derivation",
+        "lcqft",
+        "regge_calculus",
+        "spin_network",
+        "spinfoam_model",
+        "sprinkling",
+        "tensor_network",
+        "wheeler_dewitt"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 334,
+      "name": "theorem the_bootstrap_unconditional",
+      "kind": "theorem",
+      "decl_name": "the_bootstrap_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL the_bootstrap \u2014 OPEN.**  The participatory-universe bootstrap stated WITHOUT the opaque `BootstrapHolds` wrapper: the Lean kernel checking this proof realizes a computation whose Landa",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bell_theorem",
+        "benincasa_dowker",
+        "causal_embedding",
+        "causal_set",
+        "cdt",
+        "classical_sequential_growth",
+        "digital_physics",
+        "dimensional_emergence",
+        "holographic_entropy",
+        "jacobson_derivation",
+        "lcqft",
+        "regge_calculus",
+        "spin_network",
+        "spinfoam_model",
+        "sprinkling",
+        "tensor_network",
+        "wheeler_dewitt"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 355,
+      "name": "theorem universe_bit_count_bound_unconditional",
+      "kind": "theorem",
+      "decl_name": "universe_bit_count_bound_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL universe_bit_count_bound \u2014 OPEN.**  The universe bit-count bound stated WITHOUT the opaque `UniverseBitCountBoundHolds` wrapper: there exist positive radius, energy, and Newton constan",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bell_theorem",
+        "benincasa_dowker",
+        "causal_embedding",
+        "causal_set",
+        "cdt",
+        "classical_sequential_growth",
+        "digital_physics",
+        "dimensional_emergence",
+        "holographic_entropy",
+        "jacobson_derivation",
+        "lcqft",
+        "regge_calculus",
+        "spin_network",
+        "spinfoam_model",
+        "sprinkling",
+        "tensor_network",
+        "wheeler_dewitt"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 377,
+      "name": "theorem pregeometry_thesis_unconditional",
+      "kind": "theorem",
+      "decl_name": "pregeometry_thesis_unconditional",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "**UNCONDITIONAL pregeometry_thesis \u2014 OPEN.**  Wheeler's pregeometry thesis stated WITHOUT the opaque `PregeometryThesisHolds` wrapper: there exist witnessing data for each of the four bridges (causal ",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bell_theorem",
+        "benincasa_dowker",
+        "causal_embedding",
+        "causal_set",
+        "cdt",
+        "classical_sequential_growth",
+        "digital_physics",
+        "dimensional_emergence",
+        "holographic_entropy",
+        "jacobson_derivation",
+        "lcqft",
+        "regge_calculus",
+        "spin_network",
+        "spinfoam_model",
+        "sprinkling",
+        "tensor_network",
+        "wheeler_dewitt"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
@@ -34179,8 +34900,8 @@
         }
       ],
       "axiom_count": 1,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
@@ -41936,8 +42657,8 @@
         }
       ],
       "axiom_count": 1,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -41986,8 +42707,8 @@
         }
       ],
       "axiom_count": 4,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
@@ -42183,8 +42904,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
@@ -42379,8 +43100,8 @@
         }
       ],
       "axiom_count": 6,
-      "status": "done",
-      "sorry_count": 0
+      "status": "blocked",
+      "sorry_count": 6
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
@@ -44303,5 +45024,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }
