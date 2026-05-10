@@ -1445,20 +1445,27 @@ lemma AnalyticOrbit.hasDerivAt_expOrbit_general
     (t : ℂ) (ht : ‖t‖ < o.radius / 2) :
     HasDerivAt o.expOrbit ((o.shift).expOrbit t) t := by
   sorry
-  -- NOTE: scaffold added s439. Closure path:
-  --   Step A. rw [hasDerivAt_iff_isLittleO]; rw
-  --     [Asymptotics.isLittleO_iff]; intro ε hε.
-  --   Step B. Apply `norm_expOrbit_taylor_bound_at_t` to obtain
-  --     ⟨C, hC_nonneg, h_bound⟩.
-  --   Step C. Choose safe radius δ := min (o.radius / 4) (ε / (C + 1)).
-  --   Step D. On the ball of radius δ, show ‖h‖² · C ≤ ε · ‖h‖ via
-  --     the `‖h‖ · (C + 1) ≤ ε` step (mirror of `hasDerivAt_expOrbit_zero`).
-  --   Step E. Combine via `Filter.eventually_of_mem` + `le_trans`.
-  --   ~50 LOC when `norm_expOrbit_taylor_bound_at_t` closes; the
-  --   structure mirrors `hasDerivAt_expOrbit_zero` exactly (lines
-  --   1075–1179), with `t` substituted for `0` and the `O(‖h‖²)`
-  --   bound coming from the Taylor lemma above instead of the
-  --   `norm_expOrbit_sub_first_two_le` t=0 specialization.
+  -- NOTE: scaffold added s439; s440 iter explored a closure via
+  --   Mathlib's `hasDerivAt_tsum_of_isPreconnected` (file
+  --   `Mathlib/Analysis/Calculus/SmoothSeries.lean` line 90). The
+  --   setup writes cleanly:
+  --     g n z := (z^n / n!) • seq n
+  --     g' n z := ((n : ℂ) * z^(n-1) / n!) • seq n
+  --     u n := (n : ℝ) * r0^(n-1) / n! * ‖seq n‖
+  --     t_set := Metric.ball (0 : ℂ) r0
+  --   with `r0 := (‖t‖ + o.radius/2) / 2` ∈ (‖t‖, o.radius/2).
+  --   Outstanding bookkeeping when the closure resumes:
+  --     a. Summable u: shifted-by-1 reduction to
+  --        `(o.shift).summable_at_smaller_radius`.
+  --     b. Per-term HasDerivAt: `hasDerivAt_pow` + `HasDerivAt.div_const`
+  --        + `HasDerivAt.smul_const`.
+  --     c. Per-term bound: `‖y‖ < r0` ⇒ `‖y‖^(n-1) ≤ r0^(n-1)` via
+  --        `pow_le_pow_left₀`.
+  --     d. Initial summability at y₀=0: only n=0 term nonzero, so
+  --        the series is essentially constant — summable trivially.
+  --     e. Verify `∑' n, g' n t = (o.shift).expOrbit t` by shifting
+  --        the index (n+1 ↔ m).
+  --   Total estimated ~120 LOC. Charter Layer 1 build target.
 
 end UnboundedOperator
 
