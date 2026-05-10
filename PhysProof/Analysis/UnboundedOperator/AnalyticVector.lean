@@ -1401,6 +1401,28 @@ lemma AnalyticOrbit.expOrbit_term_hasDerivAt
       (((n : ℂ) * z ^ (n - 1) / (Nat.factorial n : ℂ)) • o.seq n) z :=
   ((hasDerivAt_pow n z).div_const _).smul_const (o.seq n)
 
+/-- **Per-term derivative norm bound on a ball** (s442).
+
+    For `z` in the closed ball of radius `r ≥ 0`, the norm of the
+    `n`-th derivative term is bounded by
+    `(n / n!) · r^(n-1) · ‖seq n‖`. This is the uniform-in-z bound
+    needed to feed `hasDerivAt_tsum_of_isPreconnected`. -/
+lemma AnalyticOrbit.expOrbit_term_deriv_norm_le
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (n : ℕ) (z : ℂ) (r : ℝ) (hr_nn : 0 ≤ r) (hz : ‖z‖ ≤ r) :
+    ‖((n : ℂ) * z ^ (n - 1) / (Nat.factorial n : ℂ)) • o.seq n‖ ≤
+      (n : ℝ) * r ^ (n - 1) / (Nat.factorial n : ℝ) * ‖o.seq n‖ := by
+  rw [norm_smul, norm_div, norm_mul, norm_pow, RCLike.norm_natCast,
+      RCLike.norm_natCast]
+  have h_pow_le : ‖z‖ ^ (n - 1) ≤ r ^ (n - 1) :=
+    pow_le_pow_left₀ (norm_nonneg _) hz (n - 1)
+  have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
+    exact_mod_cast Nat.factorial_pos n
+  have h_n_nn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+  apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+  apply div_le_div_of_nonneg_right _ h_fact_pos.le
+  exact mul_le_mul_of_nonneg_left h_pow_le h_n_nn
+
 /-- **Taylor-2 bound at general `t`** (s439 scaffold).
 
     The general-`t` analog of `norm_expOrbit_sub_first_two_le`. Bounds the
