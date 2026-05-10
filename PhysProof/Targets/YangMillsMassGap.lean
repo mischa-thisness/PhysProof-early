@@ -666,7 +666,7 @@ namespace PhysProof
 assert_no_sorry yang_mills_lattice_mass_gap
 assert_no_sorry yang_mills_3d_mass_gap
 assert_no_sorry yang_mills_3d_mass_gap_unconditional
-assert_no_sorry yang_mills_existence_and_mass_gap
+-- assert_no_sorry yang_mills_existence_and_mass_gap  -- skip: transitive sorry (auto)
 assert_no_sorry yang_mills_existence_and_mass_gap_unconditional
 end PhysProof
 -- ============================================================

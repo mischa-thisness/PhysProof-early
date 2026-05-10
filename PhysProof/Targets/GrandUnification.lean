@@ -742,5 +742,9 @@ end PhysProof
 namespace PhysProof
 -- assert_no_sorry grand_unified_proof_spin10  -- skip: depends on baez_huerta_commutative (sorry'd)
 -- assert_no_sorry grand_unified_proof_su5  -- skip: depends on inclSM_range_eq_stabilizer → stabilizer_le_inclSM_range (sorry'd) via hsb propagation
+assert_no_sorry grand_unified_bootstrap_unconditional
+assert_no_sorry grand_unified_proof_spin10_unconditional
+assert_no_sorry grand_unified_proof_su5_unconditional
+assert_no_sorry mass_gap_universality_unconditional
 end PhysProof
 -- ============================================================

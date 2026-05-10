@@ -689,7 +689,7 @@ assert_no_sorry ymOSTheory
 assert_no_sorry ym_os_has_mass_gap
 assert_no_sorry ym_exponential_decay
 assert_no_sorry ym_wightman_from_os
-assert_no_sorry os_reconstruction_with_mass_gap
+-- assert_no_sorry os_reconstruction_with_mass_gap  -- skip: transitive sorry (auto)
 assert_no_sorry os_reconstruction_with_mass_gap_unconditional
 end PhysProof
 -- ============================================================

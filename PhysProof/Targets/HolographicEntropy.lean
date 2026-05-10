@@ -379,5 +379,9 @@ assert_no_sorry bousso_covariant_entropy_bound
 assert_no_sorry casini_bekenstein_from_relative_entropy
 assert_no_sorry entanglement_is_geometry
 assert_no_sorry holographic_principle
+assert_no_sorry bousso_covariant_entropy_bound_unconditional
+assert_no_sorry casini_bekenstein_from_relative_entropy_unconditional
+assert_no_sorry entanglement_is_geometry_unconditional
+assert_no_sorry holographic_principle_unconditional
 end PhysProof.HolographicEntropy
 -- ============================================================

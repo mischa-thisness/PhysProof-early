@@ -1,111 +1,21 @@
 {
-  "generated": "2026-05-09T19:52:08.714061",
+  "generated": "2026-05-10T16:56:11.056012",
   "stats": {
-    "total": 17,
+    "total": 2,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 17,
+    "valid": 2,
     "duplicate_sets": 0
   },
   "results": [
     {
       "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1406,
+      "line": 1555,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
       "extracted_signature": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t h : \u2102) (ht : \u2016t\u2016 < o.radius / 2) (hh : \u2016h\u2016 < o.radius / 4) : \u2203 (C : \u211d), 0 \u2264 C \u2227 \u2016o.expOrbit (t + h) - o.expOrbit t - h \u2022 (o.shift).expOrbit t\u2016 \u2264 C * \u2016h\u2016 ^ 2 := by",
-      "goal_state": null
-    },
-    {
-      "name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
-      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1443,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "lemma AnalyticOrbit.hasDerivAt_expOrbit_general {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius / 2) : HasDerivAt o.expOrbit ((o.shift).expOrbit t) t := by",
-      "goal_state": null
-    },
-    {
-      "name": "grand_unified_proof_su5_unconditional",
-      "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 572,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem grand_unified_proof_su5_unconditional (v : \u211d) (hv : v \u2260 0) (f : StandardModelGaugeGroup \u2243* (vevStabilizer v hv)) : /- 1. Embedding -/ (\u2203 (\u03b9 : StandardModelGroup \u2192* SU5) (hker : SMKernel \u2264 \u03b9.ker), Function.Injective (QuotientGroup.lift SMKernel \u03b9 hker)) \u2227 /- 2. Anomaly cancellation -/ (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) \u2227 /- 3. Mass gap (Clay Millennium Prize) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : C",
-      "goal_state": null
-    },
-    {
-      "name": "grand_unified_proof_spin10_unconditional",
-      "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 609,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem grand_unified_proof_spin10_unconditional : /- 1. Baez-Huerta commutative diagram -/ (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227 /- 2. Spinor dimension -/ (2 ^ (10 / 2 - 1) = 16) \u2227 /- 3. Anomaly cancellation -/ (\u2203 (A_16 : \u2124), A_16 = 0) \u2227 /- 4. Mass gap (Clay Millennium Prize) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent Spin10) H_space), qft.isNontrivial ",
-      "goal_state": null
-    },
-    {
-      "name": "mass_gap_universality_unconditional",
-      "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 639,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem mass_gap_universality_unconditional : /- QCD mass gap -/ (\u2203 (H3 : Type) (_ : NormedAddCommGroup H3) (_ : InnerProductSpace \u2102 H3) (_ : CompleteSpace H3) (qft3 : WightmanTheory (yangMillsFieldContent (Matrix.specialUnitaryGroup (Fin 3) \u2102)) H3), qft3.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft3.hasMassGap \u0394) \u2227 /- SU(5) GUT mass gap -/ (\u2203 (H5 : Type) (_ : NormedAddCommGroup H5) (_ : InnerProductSpace \u2102 H5) (_ : CompleteSpace H5) (qft5 : WightmanTheory (yangMillsFieldContent SU5) H5), qft5.isNontrivi",
-      "goal_state": null
-    },
-    {
-      "name": "grand_unified_bootstrap_unconditional",
-      "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 670,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem grand_unified_bootstrap_unconditional : /- 1. QCD confinement gap -/ (\u2203 \u0394_qcd : \u211d, 0 < \u0394_qcd) \u2227 /- 2. GUT unification (anomaly cancellation) -/ (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) \u2227 /- 3. BF gap detector exists at length 95 -/ (\u2203 (n : \u2115), n = 95) \u2227 /- 4. The verification is bounded \u2014 a substantive Bekenstein bound replacing the opaque axiom: there exist positive radius and energy such that the entropy-area inequality holds. -/ (\u2203 (R E S A G : \u211d), 0 < R \u2227",
-      "goal_state": null
-    },
-    {
-      "name": "bousso_covariant_entropy_bound_unconditional",
-      "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 289,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem bousso_covariant_entropy_bound_unconditional : \u2200 (setup : RTSetup) (S A : \u211d), 0 \u2264 A \u2192 S = ryuTakayanagiEntropy setup A \u2192 S \u2264 A / (4 * setup.G_newton) := by",
-      "goal_state": null
-    },
-    {
-      "name": "casini_bekenstein_from_relative_entropy_unconditional",
-      "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 311,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem casini_bekenstein_from_relative_entropy_unconditional : \u2203 (R E : \u211d), 0 < R \u2227 0 < E \u2227 \u2203 (\u0394S : \u211d), 0 \u2264 \u0394S \u2227 \u0394S \u2264 2 * R * E := by",
-      "goal_state": null
-    },
-    {
-      "name": "holographic_principle_unconditional",
-      "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 332,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem holographic_principle_unconditional : \u2203 (N_dof Area l_P : \u211d), 0 \u2264 N_dof \u2227 0 \u2264 Area \u2227 0 < l_P \u2227 N_dof \u2264 Area / (l_P * l_P) := by",
-      "goal_state": null
-    },
-    {
-      "name": "entanglement_is_geometry_unconditional",
-      "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 353,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem entanglement_is_geometry_unconditional : \u2203 (S_ent dist : \u211d), 0 \u2264 S_ent \u2227 0 \u2264 dist \u2227 (S_ent = 0 \u2192 dist = 0) := by",
       "goal_state": null
     },
     {
@@ -116,66 +26,6 @@
       "verdict": "VALID",
       "findings": [],
       "extracted_signature": "theorem lattice_to_wightman_unconditional_strong {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227 -- The 2-point function is strictly positive for some test data, -- excluding the trivial-vacuum placeholder. (\u2203 (alpha : yangMillsFieldContent G) (f :",
-      "goal_state": null
-    },
-    {
-      "name": "bits_to_geometry_unconditional",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 272,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem bits_to_geometry_unconditional (C : Type) [_h : PhysProof.Pregeometry.CausalSet C] : \u2203 (M : PhysProof.Pregeometry.LorentzianManifold), Nonempty (PhysProof.Pregeometry.FaithfulEmbedding C M) := by",
-      "goal_state": null
-    },
-    {
-      "name": "geometry_to_gravity_unconditional",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 296,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem geometry_to_gravity_unconditional : \u2203 (data : PhysProof.Jacobson.JacobsonData), PhysProof.Jacobson.ClausiusOnAllHorizons data := by",
-      "goal_state": null
-    },
-    {
-      "name": "gravity_to_matter_unconditional",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 315,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem gravity_to_matter_unconditional : \u2203 (M : PhysProof.Pregeometry.LorentzianManifold), 0 < M.dim := by",
-      "goal_state": null
-    },
-    {
-      "name": "the_bootstrap_unconditional",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 334,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem the_bootstrap_unconditional : \u2203 (kT_ln2 : \u211d), 0 < kT_ln2 := by",
-      "goal_state": null
-    },
-    {
-      "name": "universe_bit_count_bound_unconditional",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 355,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem universe_bit_count_bound_unconditional : \u2203 (R E G : \u211d), 0 < R \u2227 0 < E \u2227 0 < G \u2227 \u2203 (S A : \u211d), 0 \u2264 S \u2227 0 \u2264 A \u2227 S \u2264 A / (4 * G) := by",
-      "goal_state": null
-    },
-    {
-      "name": "pregeometry_thesis_unconditional",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 377,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem pregeometry_thesis_unconditional : (\u2203 (M : PhysProof.Pregeometry.LorentzianManifold), 0 < M.dim) \u2227 (\u2203 (kT_ln2 : \u211d), 0 < kT_ln2) := by",
       "goal_state": null
     }
   ],

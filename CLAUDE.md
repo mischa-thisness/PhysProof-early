@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-09T20:30:23-06:00 -->
+<!-- Last updated: 2026-05-10T16:56:11-06:00 -->
 
 ## Current Project State
 
@@ -725,10 +725,10 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 7
-- Done: 798 (genuine proofs)
+- Open: 5
+- Done: 800 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 4
+- Ready: 2
 - Blocked: 0
 - Stuck: 3
 
@@ -747,14 +747,12 @@ Build completed successfully.
 - `bosonSym_re_inner_nonneg` — session 237
 
 ### Sessions Completed
-       441 sessions
+       445 sessions
 
 ### Next Priority
-1. **Close `hasDerivAt_expOrbit_general` via the now-imported Mathlib API.**
-  The s440 NOTE comment lists 5 outstanding pieces (a-e); each maps to
-  a Mathlib lemma now accessible.
-2. **Try `bits_to_geometry_unconditional`** with ULift-based
-  CausalSet → LorentzianManifold construction.
-3. **Consider strengthening `lattice_to_wightman_unconditional_strong`**
-  by re-running the witness-depth audit — does the trivial-vacuum
-  placeholder genuinely fail to satisfy the strong companion?
+1. **Land Helper 2 (`shifted_taylor_summable`)** — `~50-70 LOC`. Use polynomial-times-geometric trick.
+   Key Mathlib lemma: `summable_pow_mul_geometric_of_norm_lt_one`. Inequality `le_tsum'`
+   (or `Summable.tsum_le_tsum` variant) for bounding individual terms by tsum.
+2. **Land main assembly for `norm_expOrbit_taylor_bound_at_t`** — `~50-70 LOC` once Helper 2 is in.
+   Expand LHS via `tsum_congr` + Helper 1 per-term + `norm_tsum_le_tsum_norm` + factor ‖h‖² out.
+3. **Step 3 of Nelson plan**: `(

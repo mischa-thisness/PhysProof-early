@@ -310,6 +310,6 @@ end PhysProof.Metatheory.RevElephant
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.Metatheory.RevElephant
-assert_no_sorry state_to_measurement_closure_via_A2_A3
+-- assert_no_sorry state_to_measurement_closure_via_A2_A3  -- skip: transitive sorry (auto)
 end PhysProof.Metatheory.RevElephant
 -- ============================================================

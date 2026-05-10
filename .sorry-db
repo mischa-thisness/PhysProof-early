@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-09T19:51:47.825342",
+  "generated": "2026-05-10T16:55:50.042108",
   "stats": {
-    "total": 20,
-    "total_sorry_tokens": 20,
-    "done": 785,
+    "total": 5,
+    "total_sorry_tokens": 5,
+    "done": 800,
     "vacuous": 1,
-    "ready": 17,
+    "ready": 2,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 2,
-        "done": 160,
-        "open_tokens": 2,
-        "done_tokens": 160
+        "open": 1,
+        "done": 161,
+        "open_tokens": 1,
+        "done_tokens": 161
       },
       "2": {
         "open": 0,
@@ -47,10 +47,10 @@
         "done_tokens": 10
       },
       "6": {
-        "open": 10,
-        "done": 63,
-        "open_tokens": 10,
-        "done_tokens": 63
+        "open": 0,
+        "done": 73,
+        "open_tokens": 0,
+        "done_tokens": 73
       },
       "7": {
         "open": 0,
@@ -59,10 +59,10 @@
         "done_tokens": 35
       },
       "8": {
-        "open": 4,
-        "done": 26,
-        "open_tokens": 4,
-        "done_tokens": 26
+        "open": 0,
+        "done": 30,
+        "open_tokens": 0,
+        "done_tokens": 30
       },
       "9": {
         "open": 0,
@@ -4913,7 +4913,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1406,
+      "line": 1555,
       "name": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
@@ -4930,9 +4930,9 @@
       "blocks": [
         "stones_theorem"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-05-10T14:34:47.610525",
+      "last_attempt_notes": "[success] decomposition:helper-pointwise-taylor-remainder: Helper A (cpow_taylor_remainder_pointwise) landed sorry-free, ~75 LOC. Pointwise binomial Taylor remainder bound |(t+h)^n - t^n - n h t^(n-1)| \u2264 \u2016h\u2016\u00b2 \u00b7 n(n-1)/2 \u00b7 (\u2016t\u2016+\u2016h\u2016)^(n-2). Proof by induction on n using recurrence R_{n+1} = (t+h)\u00b7R_n + n\u00b7h\u00b2\u00b7t^(n-1). Tight n(n-1)/2 coefficient (not loose 2^n) needed for downstream summability at radius \u2016t\u2016+\u2016h\u2016 < o.radius. Main theorem still sorry \u2014 needs Helper B (summability) + assembly.",
       "tags": [
         "charter-layer-1",
         "nelson-step-2"
@@ -4946,17 +4946,33 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 445,
+          "strategy": "verification:statement-honest-check",
+          "result": "success",
+          "reason": "Pre-attempt checklist passed: vacuity \u2713 (t=h=0 inhabits, LHS=0); circularity \u2713 (binomial expansion \u2260 conclusion); conditional-form \u2713 (conclusion \u2203C does not appear in hypotheses); type \u2713 (\u2203C : \u211d, 0 \u2264 C); counterexample search \u2713 (trivial cases satisfied by C=0).",
+          "timestamp": "2026-05-10T14:11:54.391679"
+        },
+        {
+          "session": 445,
+          "strategy": "decomposition:helper-pointwise-taylor-remainder",
+          "result": "success",
+          "reason": "Helper A (cpow_taylor_remainder_pointwise) landed sorry-free, ~75 LOC. Pointwise binomial Taylor remainder bound |(t+h)^n - t^n - n h t^(n-1)| \u2264 \u2016h\u2016\u00b2 \u00b7 n(n-1)/2 \u00b7 (\u2016t\u2016+\u2016h\u2016)^(n-2). Proof by induction on n using recurrence R_{n+1} = (t+h)\u00b7R_n + n\u00b7h\u00b2\u00b7t^(n-1). Tight n(n-1)/2 coefficient (not loose 2^n) needed for downstream summability at radius \u2016t\u2016+\u2016h\u2016 < o.radius. Main theorem still sorry \u2014 needs Helper B (summability) + assembly.",
+          "timestamp": "2026-05-10T14:34:47.610525"
+        }
+      ],
       "proof_kind": "open"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1443,
+      "line": 1605,
       "name": "lemma AnalyticOrbit.hasDerivAt_expOrbit_general",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -4968,7 +4984,7 @@
         "stones_theorem"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:44:16.443172",
       "last_attempt_notes": "",
       "tags": [
         "charter-layer-1",
@@ -4983,7 +4999,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -29489,9 +29505,9 @@
       "name": "theorem grand_unified_proof_su5_unconditional",
       "kind": "theorem",
       "decl_name": "grand_unified_proof_su5_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL grand_unified_proof_su5 \u2014 OPEN.**  The SU(5) grand unified theorem stated WITHOUT the mass-gap hypothesis. Asserts the SU(5) capstone conjuncts unconditionally. The mass-gap conjunct i",
       "strategy": "",
       "reference": "",
@@ -29507,7 +29523,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:05:32.533422",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -29521,17 +29537,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 609,
+      "line": 616,
       "name": "theorem grand_unified_proof_spin10_unconditional",
       "kind": "theorem",
       "decl_name": "grand_unified_proof_spin10_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL grand_unified_proof_spin10 \u2014 OPEN.**  The Spin(10) grand unified theorem stated WITHOUT the mass-gap hypothesis. Asserts the Spin(10) capstone conjuncts unconditionally.  Companion to ",
       "strategy": "",
       "reference": "",
@@ -29547,7 +29563,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:05:32.533445",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -29561,17 +29577,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 639,
+      "line": 654,
       "name": "theorem mass_gap_universality_unconditional",
       "kind": "theorem",
       "decl_name": "mass_gap_universality_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL mass_gap_universality \u2014 OPEN.**  The mass-gap universality conclusion (gap for QCD, SU(5), Spin(10)) stated WITHOUT the universal `\u2200G` mass-gap hypothesis. Each conjunct is an instance",
       "strategy": "",
       "reference": "",
@@ -29587,7 +29603,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:05:32.533459",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -29601,17 +29617,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 670,
+      "line": 707,
       "name": "theorem grand_unified_bootstrap_unconditional",
       "kind": "theorem",
       "decl_name": "grand_unified_bootstrap_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL grand_unified_bootstrap \u2014 OPEN.**  The grand unified bootstrap stated WITHOUT the universal mass-gap hypothesis AND WITHOUT the `BekensteinVerificationBoundHolds` axiom. Asserts the fo",
       "strategy": "",
       "reference": "",
@@ -29627,7 +29643,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:05:32.533472",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -29641,7 +29657,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -29805,9 +29821,9 @@
       "name": "theorem bousso_covariant_entropy_bound_unconditional",
       "kind": "theorem",
       "decl_name": "bousso_covariant_entropy_bound_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL bousso_covariant_entropy_bound \u2014 OPEN.**  Bousso's covariant bound stated WITHOUT the opaque `BoussoBoundHolds` wrapper: for every RT setup (positive Newton constant), the Ryu-Takayana",
       "strategy": "",
       "reference": "",
@@ -29821,7 +29837,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:00:57.938700",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -29835,17 +29851,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 311,
+      "line": 318,
       "name": "theorem casini_bekenstein_from_relative_entropy_unconditional",
       "kind": "theorem",
       "decl_name": "casini_bekenstein_from_relative_entropy_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -29859,7 +29875,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:00:57.938723",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -29873,17 +29889,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 332,
+      "line": 339,
       "name": "theorem holographic_principle_unconditional",
       "kind": "theorem",
       "decl_name": "holographic_principle_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL holographic_principle \u2014 OPEN.**  The holographic principle stated WITHOUT the opaque `HolographicPrincipleHolds` wrapper: there exists a finite-DOF region whose degree-of-freedom count",
       "strategy": "",
       "reference": "",
@@ -29897,7 +29913,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:00:57.938738",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -29911,17 +29927,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 353,
+      "line": 361,
       "name": "theorem entanglement_is_geometry_unconditional",
       "kind": "theorem",
       "decl_name": "entanglement_is_geometry_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL entanglement_is_geometry \u2014 OPEN.**  The Van Raamsdonk / ER=EPR claim stated WITHOUT the opaque `EntanglementIsGeometryHolds` wrapper: there exist positive entanglement-entropy and geom",
       "strategy": "",
       "reference": "",
@@ -29935,7 +29951,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:00:57.938752",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -29949,7 +29965,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempt_history": [
@@ -32134,9 +32150,9 @@
       "name": "theorem bits_to_geometry_unconditional",
       "kind": "theorem",
       "decl_name": "bits_to_geometry_unconditional",
-      "status": "open",
-      "difficulty": "very-hard",
-      "sorry_count": 1,
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL bits_to_geometry \u2014 OPEN.**  The bits-to-geometry bridge stated WITHOUT the opaque `BitsToGeometryHolds` wrapper: every locally finite causal set admits a Lorentzian-manifold target car",
       "strategy": "",
       "reference": "",
@@ -32161,9 +32177,9 @@
         "wheeler_dewitt"
       ],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-05-10T13:36:27.450428",
+      "last_attempt_notes": "[success] direct:inline-witness-with-universe-annotation: Explicit .{0} universe annotation on LorentzianManifold resolved the s440 universe-mismatch; used C itself as M.carrier with CausalSet partial order as causal order, identity as embedding",
       "tags": [
         "honest-unconditional"
       ],
@@ -32176,17 +32192,27 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine",
+      "attempt_history": [
+        {
+          "session": 443,
+          "strategy": "direct:inline-witness-with-universe-annotation",
+          "result": "success",
+          "reason": "Explicit .{0} universe annotation on LorentzianManifold resolved the s440 universe-mismatch; used C itself as M.carrier with CausalSet partial order as causal order, identity as embedding",
+          "timestamp": "2026-05-10T13:36:27.450428"
+        }
+      ],
+      "calibration_source": "auto-calibrate (de-escalation)"
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 296,
+      "line": 318,
       "name": "theorem geometry_to_gravity_unconditional",
       "kind": "theorem",
       "decl_name": "geometry_to_gravity_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL geometry_to_gravity \u2014 OPEN.**  The geometry-to-gravity bridge stated WITHOUT the opaque `GeometryToGravityHolds` wrapper: there exists a `JacobsonData` instance whose Clausius relation",
       "strategy": "",
       "reference": "",
@@ -32212,7 +32238,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:10:25.857343",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -32226,17 +32252,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 315,
+      "line": 355,
       "name": "theorem gravity_to_matter_unconditional",
       "kind": "theorem",
       "decl_name": "gravity_to_matter_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL gravity_to_matter \u2014 OPEN.**  The gravity-to-matter bridge stated WITHOUT the opaque `GravityToMatterHolds` wrapper: there exists data witnessing the LCQFT functor evaluated on a global",
       "strategy": "",
       "reference": "",
@@ -32262,7 +32288,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:00:57.939531",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -32276,17 +32302,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 334,
+      "line": 389,
       "name": "theorem the_bootstrap_unconditional",
       "kind": "theorem",
       "decl_name": "the_bootstrap_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL the_bootstrap \u2014 OPEN.**  The participatory-universe bootstrap stated WITHOUT the opaque `BootstrapHolds` wrapper: the Lean kernel checking this proof realizes a computation whose Landa",
       "strategy": "",
       "reference": "",
@@ -32312,7 +32338,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:00:57.939545",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -32326,17 +32352,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 355,
+      "line": 410,
       "name": "theorem universe_bit_count_bound_unconditional",
       "kind": "theorem",
       "decl_name": "universe_bit_count_bound_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL universe_bit_count_bound \u2014 OPEN.**  The universe bit-count bound stated WITHOUT the opaque `UniverseBitCountBoundHolds` wrapper: there exist positive radius, energy, and Newton constan",
       "strategy": "",
       "reference": "",
@@ -32362,7 +32388,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:00:57.939560",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -32376,17 +32402,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 377,
+      "line": 433,
       "name": "theorem pregeometry_thesis_unconditional",
       "kind": "theorem",
       "decl_name": "pregeometry_thesis_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**UNCONDITIONAL pregeometry_thesis \u2014 OPEN.**  Wheeler's pregeometry thesis stated WITHOUT the opaque `PregeometryThesisHolds` wrapper: there exist witnessing data for each of the four bridges (causal ",
       "strategy": "",
       "reference": "",
@@ -32412,7 +32438,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-09T20:00:57.939574",
       "last_attempt_notes": "",
       "tags": [
         "honest-unconditional"
@@ -32426,7 +32452,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
@@ -34901,7 +34927,7 @@
       ],
       "axiom_count": 1,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
@@ -42657,8 +42683,8 @@
         }
       ],
       "axiom_count": 1,
-      "status": "ready",
-      "sorry_count": 4
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -42707,8 +42733,8 @@
         }
       ],
       "axiom_count": 4,
-      "status": "ready",
-      "sorry_count": 4
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
@@ -43100,8 +43126,8 @@
         }
       ],
       "axiom_count": 6,
-      "status": "blocked",
-      "sorry_count": 6
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",

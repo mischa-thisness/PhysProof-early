@@ -458,5 +458,6 @@ assert_no_sorry gravity_to_matter_unconditional
 assert_no_sorry pregeometry_thesis_unconditional
 assert_no_sorry the_bootstrap_unconditional
 assert_no_sorry universe_bit_count_bound_unconditional
+assert_no_sorry bits_to_geometry_unconditional
 end PhysProof.PregeometryTarget
 -- ============================================================

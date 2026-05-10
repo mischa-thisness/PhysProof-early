@@ -1751,3 +1751,10 @@ end UnboundedOperator
 end PhysProof
 
 end
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry UnboundedOperator.AnalyticOrbit.hasDerivAt_expOrbit_general
+end PhysProof
+-- ============================================================

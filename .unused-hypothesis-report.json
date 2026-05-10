@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-10T01:52:05.692670+00:00",
+  "generated": "2026-05-10T22:56:07.825102+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -43,7 +43,7 @@
     {
       "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1406,
+      "line": 1555,
       "unused": [
         "ht",
         "hh"
@@ -111,17 +111,6 @@
       "total_hypotheses": 2,
       "confidence": "high",
       "proof_preview": "bells_theorem h"
-    },
-    {
-      "name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
-      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1443,
-      "unused": [
-        "ht"
-      ],
-      "total_hypotheses": 3,
-      "confidence": "high",
-      "proof_preview": "by   sorry"
     },
     {
       "name": "born_probability_consistent_with_QM",
@@ -439,6 +428,39 @@
       "total_hypotheses": 4,
       "confidence": "low",
       "proof_preview": "by      have hcpt : IsCompact (Set.Icc a b) := isCompact_Icc   have hunif : UniformContinuousOn f (Set.Icc a b) :=     hcpt.uniformContinuousOn_of_continuous hf"
+    },
+    {
+      "name": "AnalyticOrbit.expOrbit_term_deriv_norm_le",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 1410,
+      "unused": [
+        "hr_nn"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "proof_preview": "by   rw [norm_smul, norm_div, norm_mul, norm_pow, RCLike.norm_natCast,       RCLike.norm_natCast]   have h_pow_le : \u2016z\u2016 ^ (n - 1) \u2264 r ^ (n - 1) :=     pow_le_po"
+    },
+    {
+      "name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 1605,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by      set r0 : \u211d := (\u2016t\u2016 + o.radius / 2) / 2 with hr0_def   have h_radius_half_pos : 0 < o.radius / 2 := half_pos o.radius_pos   have hr0_pos : 0 < r0 := by  "
+    },
+    {
+      "name": "AnalyticOrbit.hasDerivAt_shift_expOrbit_general",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 1739,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by   apply (o.shift).hasDerivAt_expOrbit_general   show \u2016t\u2016 < (o.shift).radius / 2   have h_shift_radius : (o.shift).radius = o.radius / 2 := rfl   rw [h_shift_"
     },
     {
       "name": "InformationMassGap.correlationBound_decreasing",
@@ -1168,10 +1190,10 @@
     }
   ],
   "stats": {
-    "total_findings": 103,
+    "total_findings": 105,
     "findings_with_3plus": 7,
-    "high_confidence": 22,
-    "low_confidence": 81,
+    "high_confidence": 21,
+    "low_confidence": 84,
     "high_confidence_3plus": 3
   }
 }

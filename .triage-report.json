@@ -1,18 +1,18 @@
 {
-  "generated": "2026-05-09T19:51:48.483765",
-  "total_triaged": 20,
+  "generated": "2026-05-10T16:55:50.583522",
+  "total_triaged": 5,
   "verdicts": {
-    "SUSPICIOUS": 2,
-    "UNKNOWN": 18
+    "SUSPICIOUS": 1,
+    "UNKNOWN": 4
   },
   "results": [
     {
       "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1406,
+      "line": 1555,
       "status": "open",
       "difficulty": "hard",
-      "attempts": 0,
+      "attempts": 2,
       "verdict": "SUSPICIOUS",
       "findings": [
         {
@@ -23,27 +23,6 @@
       ],
       "good_patterns": [
         "has boundedness condition"
-      ],
-      "blocks_count": 1
-    },
-    {
-      "name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
-      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1443,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 0,
-      "verdict": "SUSPICIOUS",
-      "findings": [
-        {
-          "check": "type_constraint",
-          "verdict": "SUSPICIOUS",
-          "reason": "Unbounded operator theorem without explicit domain condition"
-        }
-      ],
-      "good_patterns": [
-        "has boundedness condition",
-        "has completeness condition"
       ],
       "blocks_count": 1
     },
@@ -60,58 +39,6 @@
         "has completeness condition"
       ],
       "blocks_count": 2
-    },
-    {
-      "name": "bousso_covariant_entropy_bound_unconditional",
-      "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 289,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
-      "name": "casini_bekenstein_from_relative_entropy_unconditional",
-      "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 311,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 1
-    },
-    {
-      "name": "holographic_principle_unconditional",
-      "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 332,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 1
-    },
-    {
-      "name": "entanglement_is_geometry_unconditional",
-      "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 353,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 1
     },
     {
       "name": "is_implies_ought_gap",
@@ -143,138 +70,6 @@
       "line": 150,
       "status": "stuck",
       "difficulty": "permanent",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 0
-    },
-    {
-      "name": "grand_unified_proof_su5_unconditional",
-      "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 572,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has completeness condition"
-      ],
-      "blocks_count": 0
-    },
-    {
-      "name": "grand_unified_proof_spin10_unconditional",
-      "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 609,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has completeness condition"
-      ],
-      "blocks_count": 0
-    },
-    {
-      "name": "mass_gap_universality_unconditional",
-      "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 639,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has completeness condition"
-      ],
-      "blocks_count": 0
-    },
-    {
-      "name": "grand_unified_bootstrap_unconditional",
-      "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 670,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 0
-    },
-    {
-      "name": "bits_to_geometry_unconditional",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 272,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 0
-    },
-    {
-      "name": "geometry_to_gravity_unconditional",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 296,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 0
-    },
-    {
-      "name": "gravity_to_matter_unconditional",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 315,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 0
-    },
-    {
-      "name": "the_bootstrap_unconditional",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 334,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 0
-    },
-    {
-      "name": "universe_bit_count_bound_unconditional",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 355,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 0
-    },
-    {
-      "name": "pregeometry_thesis_unconditional",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 377,
-      "status": "open",
-      "difficulty": "very-hard",
       "attempts": 0,
       "verdict": "UNKNOWN",
       "findings": [],
