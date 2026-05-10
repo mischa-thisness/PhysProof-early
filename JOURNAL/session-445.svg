@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg445" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1d"/>
+      <stop offset="0.5" stop-color="#101830"/>
+      <stop offset="1" stop-color="#1c1735"/>
+    </linearGradient>
+    <filter id="glow445" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg445)"/>
+
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="13" letter-spacing="0.5">
+    Session 445 · Helper A lands: pointwise binomial Taylor remainder
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    Nelson Step-2 arc · charter Layer 1 · proof structure by induction on n via algebraic recurrence
+  </text>
+
+  <g transform="translate(80, 72)">
+    <text x="370" y="0" text-anchor="middle" fill="#cfd5e8" font-size="11">cpow_taylor_remainder_pointwise</text>
+    <text x="370" y="16" text-anchor="middle" fill="#a5b4fc" font-size="9" font-family="monospace">|(t+h)^n − t^n − n·h·t^(n−1)|  ≤  ‖h‖² · n(n−1)/2 · (‖t‖+‖h‖)^(n−2)</text>
+
+    <g transform="translate(0, 28)">
+      <rect width="340" height="74" fill="rgba(125,245,184,0.10)" stroke="#7df5b8" stroke-width="0.7" rx="3" filter="url(#glow445)"/>
+      <text x="170" y="18" text-anchor="middle" fill="#cfd5e8" font-size="10">Helper A — LANDED sorry-free</text>
+      <text x="170" y="35" text-anchor="middle" fill="#7df5b8" font-size="9" font-family="monospace">induction · recurrence R_{n+1} = (t+h)·R_n + n·h²·t^(n−1)</text>
+      <text x="170" y="50" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">tight n(n−1)/2 not loose 2^n</text>
+      <text x="170" y="65" text-anchor="middle" fill="#9fa9c5" font-size="9">~75 LOC · 4 iterations to fix surface bugs</text>
+    </g>
+
+    <g transform="translate(390, 28)">
+      <rect width="340" height="74" fill="rgba(165,180,252,0.06)" stroke="#a5b4fc" stroke-width="0.5" rx="3" stroke-dasharray="3,2"/>
+      <text x="170" y="18" text-anchor="middle" fill="#cfd5e8" font-size="10">Helper B + main assembly — pending</text>
+      <text x="170" y="35" text-anchor="middle" fill="#a5b4fc" font-size="9" font-family="monospace">poly × geometric trick at r0 ∈ (R, o.radius)</text>
+      <text x="170" y="50" text-anchor="middle" fill="#9fa9c5" font-size="9" font-style="italic">summable_pow_mul_geometric_of_norm_lt_one</text>
+      <text x="170" y="65" text-anchor="middle" fill="#9fa9c5" font-size="9">~100–150 LOC · roadmap in NOTE</text>
+    </g>
+  </g>
+
+  <g transform="translate(80, 180)" fill="#cfd5e8" font-size="9.5" font-family="monospace">
+    <text x="0"   y="0">    n = 0      →   simp</text>
+    <text x="0"   y="14">   n = 1      →   degenerate, IH gives 0</text>
+    <text x="0"   y="28">   n = k+2    →   pow_succ; le_of_eq; ring</text>
+
+    <text x="460" y="0">    rejected:  translation orbit (seq not in T.domain)</text>
+    <text x="460" y="14">   rejected:  loose 2^n bound (needs ‖t‖+‖h‖ &lt; radius/2)</text>
+    <text x="460" y="28">   rejected:  Mathlib Taylor.lean (ℝ only, line restriction)</text>
+  </g>
+
+  <text x="450" y="246" text-anchor="middle" fill="#cfd5e8" font-size="11">2 attackable sorrys remain · 800 done · iter 1 atomic landing</text>
+  <text x="450" y="262" text-anchor="middle" fill="#a5b4fc" font-size="10" font-style="italic">closure roadmap committed to NOTE — next iteration takes Helper B + assembly</text>
+
+  <text x="20"  y="292" fill="#5a6c92" font-size="9">PhysProof · session 445 · iter 1 of N · charter Layer 1 · Nelson Step-2</text>
+</svg>
