@@ -6865,7 +6865,12 @@ function _renderGraphInner(graphEl) {
       svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'" fill="url(#'+axPatId+')"/>';
       svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'" fill="none" stroke="var(--node-stroke-axiom)" stroke-width="1.4" opacity="0.5" stroke-dasharray="3 1.5"/>';
     }
-    svg += '<text x="'+(px+nw/2-6)+'" y="'+(py+nh/2-5)+'" font-size="7" style="fill:'+bottomColor+'" text-anchor="end"'
+    // End-anchor shifts left of the s439 confidence badge zone (x in
+    // [px+nw/2-15, px+nw/2-2]) when the badge is present, so the
+    // "proven"/"axiomatized"/"N sorry" label clears it instead of being
+    // cut off underneath.
+    var brX = _hasFc ? (px+nw/2-19) : (px+nw/2-6);
+    svg += '<text x="'+brX+'" y="'+(py+nh/2-5)+'" font-size="7" style="fill:'+bottomColor+'" text-anchor="end"'
       + ' font-weight="'+(isProven || isAxiomatized ? '700' : '400')+'"'
       + ' font-family="&apos;JetBrains Mono&apos;, monospace">'+bottomRight+'</text>';
 
