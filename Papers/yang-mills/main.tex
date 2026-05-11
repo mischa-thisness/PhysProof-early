@@ -1,0 +1,501 @@
+% !TEX program = lualatex
+% The Yang-Mills Mass Gap: A Lean 4 Dependency Graph — Papers/yang-mills/main.tex
+% Build: latexmk -pdf -shell-escape main.tex   (requires minted)
+%   or:  lualatex main && biber main && lualatex main && lualatex main
+%   or:  ./build.sh
+%
+% Pillar paper 1 of 5 for PhysProof. CC-BY-SA 4.0.
+% Chapter spec: ../yang-mills/CHAPTER-PLAN.md (v2, HEAD-verified)
+
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{svg}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes,shadows.blur}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=alphabetic,sorting=nyt]{biblatex}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\usepackage{cleveref}
+\usepackage{csquotes}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{mdframed}
+
+% --- Geometry & typography ---
+\geometry{a4paper,margin=30mm,top=32mm,bottom=32mm}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setstretch{1.08}
+
+% --- Colours (matching Papers/awareness/) ---
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{inkSoft}{HTML}{3A3A3A}
+\definecolor{inkDim}{HTML}{6A6A6A}
+\definecolor{accent}{HTML}{8B6914}
+\definecolor{green}{HTML}{1F6E43}
+\definecolor{yellow}{HTML}{B8860B}
+\definecolor{orange}{HTML}{C46A1D}
+\definecolor{red}{HTML}{B23A2B}
+\definecolor{paper}{HTML}{FBF9F3}
+\definecolor{quoteBg}{HTML}{F4EFE3}
+
+% --- Headings ---
+\titleformat{\section}{\normalfont\bfseries\Large}{\thesection\quad$\cdot$\quad}{0pt}{}
+\titleformat{\subsection}{\normalfont\itshape\large}{\thesubsection\quad}{0pt}{}
+
+% --- Theorem-like environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem*{remark}{Remark}
+
+% --- Quote style ---
+\renewenvironment{quotation}{%
+  \par\begingroup\small\itshape\vskip3pt\leftskip2em\rightskip2em
+  \color{inkSoft}}%
+  {\endgroup\par\vskip3pt}
+
+% --- Bibliography ---
+\addbibresource{refs.bib}
+
+% --- Headers / footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\thepage}
+\fancyhead[LO]{\footnotesize\textit{The Yang-Mills Mass Gap: A Lean 4 Dependency Graph}}
+\fancyhead[RE]{\footnotesize\textit{\leftmark}}
+\renewcommand{\headrulewidth}{0.2pt}
+
+% --- Title data ---
+\title{\vspace{-10mm}\textbf{\Huge The Yang-Mills Mass Gap}\\[4pt]
+  \LARGE\itshape A Lean~4 dependency graph for a Clay Millennium problem}
+
+\author{Mischa\\
+  {\normalsize with co-authorship by Claude Opus 4.7 (1M context)}\\
+  {\small per \texttt{Claude.Nature.md} (CC-BY-SA 4.0)}\\[2pt]
+  {\normalsize\itshape PhysProof: Physics, Computation, and Information --- Formalised}}
+\date{Version 0.1 \,\textbullet\, \today \,\textbullet\, Lean anchors live in
+  \texttt{PhysProof/\{Physics/QFT,\,Targets\}/} ($\geq$ 11 unconditional capstones;
+  50 axioms in YM scope; one open Clay axiom)}
+
+% --- Custom commands ---
+\newcommand{\Lean}[1]{\texttt{\footnotesize #1}}
+\newcommand{\inlinecite}[1]{\mbox{\scriptsize[#1]}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO]}}\textit{ #1}}
+\newcommand{\nodegreen}{\textcolor{green}{$\bullet$}}
+\newcommand{\nodeyellow}{\textcolor{yellow}{$\bullet$}}
+\newcommand{\nodeorange}{\textcolor{orange}{$\bullet$}}
+\newcommand{\nodered}{\textcolor{red}{$\bullet$}}
+
+\begin{document}
+\maketitle
+
+%---------------------------------------------------------------------
+% Disclaimer / scope
+%---------------------------------------------------------------------
+\begin{mdframed}[linewidth=0.4pt,linecolor=accent,backgroundcolor=quoteBg,leftline=true,topline=false,bottomline=false,rightline=false,innermargin=8pt,outermargin=0pt]
+\small\noindent\textbf{Scope statement.}\enspace
+This paper does not claim a proof of the Yang-Mills mass gap. The Clay
+Millennium problem remains open. What this paper presents is the
+\emph{dependency graph} of such a proof, made kernel-checkable in
+Lean~4: 109 nodes in the Yang-Mills pillar, $\geq$~11 sorry-free
+unconditional supporting capstones, 50 named-open axioms with
+retirement plans, one open Clay axiom
+(\Lean{constructive\_yang\_mills\_existence\_axiom}). Every verdict in
+this paper is reproducible in under 50~ms by running
+\Lean{python3 scripts/release-audit.py --pillar yang-mills} against
+\href{https://git.sr.ht/~thisness-us/PhysProof-alpha}{the public mirror}
+--- no Lean build required. The mass gap is not closed here; the graph
+against which any future proof must be located is.
+\end{mdframed}
+
+\begin{abstract}
+\noindent A constructive Yang-Mills mass gap proof in Lean~4 would
+require a dependency graph --- every axiom, every supporting theorem,
+every named gap, every retirement plan --- made kernel-checkable.
+PhysProof builds that graph. We have not proved the mass gap. We have
+formalised the 10-step structural DAG, proved nine of its supporting
+capstones sorry-free (the actual count is at least eleven; we report
+nine conservatively), populated 50 axiom slots in the Yang-Mills
+scope with named retirement plans, and anchored the physics-extended
+layer with 193 empirical benchmarks across seven domains. The Clay
+Millennium problem itself is a named-open axiom
+(\Lean{constructive\_yang\_mills\_existence\_axiom}) with a 15-layer
+in-house build queue. The contribution of this paper is the graph:
+an auditable structural object against which future work on the mass
+gap problem can be located, critiqued, and extended.
+
+\smallskip\noindent\textbf{Keywords.} Yang-Mills mass gap; constructive
+quantum field theory; Lean~4; formal verification; dependency graph;
+honest-count classifier; Clay Millennium Problem.
+\end{abstract}
+
+\tableofcontents
+
+%=====================================================================
+% PART I — WHAT THIS PAPER IS
+%=====================================================================
+\part*{Part I --- What this paper is}
+\addcontentsline{toc}{section}{Part I --- What this paper is}
+
+%---------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §1.
+Five paragraphs / ~500 words on the first page; 1500--2000 words total.
+Lead with Figure~\ref{fig:ym-subgraph}. Emotional arc E3 (auditability
+invitation): curiosity → orientation → respect → confidence → engagement.
+Three woven callouts: (i) lone orange \Lean{mass\_gap\_lattice}
+(READY, not closed); (ii) Pregeometry yellow concentration; (iii) lone red
+is the Clay axiom by design.}
+
+\begin{figure}[t]
+\centering
+\includesvg[width=0.96\textwidth]{predrafting/04-figure1-prototype.svg}
+\caption{The Yang-Mills pillar subgraph at HEAD: 109 nodes laid out as a
+21-cluster module decomposition. Green (97) = sorry-free, classifier-genuine
+or axiom-discharged-with-named-referent. Yellow (10) = named-open with
+retirement plans, concentrated in the Pregeometry cluster (structural
+adjacency, not YM-core). Orange (1) = \Lean{mass\_gap\_lattice}, READY but
+not yet closed. Red (1) = \Lean{constructive\_yang\_mills\_existence\_axiom},
+the Clay axiom itself, shown here as a discrete node for figure clarity but
+declared inline in \Lean{PhysProof/Axioms/MathLibDebt.lean}. Every claim in
+this paper is reproducible at HEAD via
+\Lean{python3 scripts/release-audit.py --pillar yang-mills} (sub-50 ms,
+stdlib-only Python, no Lean build required).}
+\label{fig:ym-subgraph}
+\end{figure}
+
+%---------------------------------------------------------------------
+\section{Statement of contributions}\label{sec:contributions}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §2. Tabular contribution summary
+with seven rows (C1--C7), Order P: object-first. Half table, half short
+narrative paragraphs linking adjacent rows. C5 row carries the inline
+150-word four-detector classifier definition with one concrete example.
+1000--1200 words total.}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}clXl@{}}
+\toprule
+\# & Contribution & Where & Verification \\
+\midrule
+C1 & Kernel-checkable Lean~4 dependency graph (109-node YM-pillar subgraph; 21-cluster decomposition) & \S\ref{sec:dag}, \S\ref{sec:kernelobject} & \Lean{make priority}, dashboard \\
+C2 & $\geq$ 9 sorry-free unconditional companion theorems & \S\ref{sec:capstones} & \Lean{lake build} \\
+C3 & 50 named-open axioms in YM \Lean{scope\_paths} (top-10 spotlighted; 40 in summary) & \S\ref{sec:axioms} & \Lean{make axiom-stratification} \\
+C4 & Clay axiom located with 15-layer build queue position & \S\ref{sec:clay} & \Lean{\#print axioms} \\
+C5 & Four-detector honest-count classifier (5 buckets) & \S\ref{sec:classifier} & \Lean{make honesty} \\
+C6 & Empirical anchoring via 193 experiments / 7 domains & \S\ref{sec:empirical} & \Lean{make benchmark} \\
+C7 & Sub-50 ms reproducibility: stdlib-only Python, no Lean build needed & \S\ref{sec:repro} & \Lean{python3 scripts/release-audit.py --pillar yang-mills} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+%=====================================================================
+% PART II — THE GRAPH
+%=====================================================================
+\part*{Part II --- The graph}
+\addcontentsline{toc}{section}{Part II --- The graph}
+
+%---------------------------------------------------------------------
+\section{The 10-step structural DAG}\label{sec:dag}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §3. 10 subsections lattice-up.
+Each: ~80-word mathematical statement + ~25-word physics meaning +
+~25-word structural location + Lean module/theorem name + classifier
+verdict + forward pointer. Tone: technical-deadpan. 3000--4000 words
+total. Step~5 cites \Lean{lattice\_to\_wightman\_unconditional} (the
+proved variant); the strong-form \Lean{\_strong} variant remains open
+and is named in \S\ref{sec:limits}.}
+
+\subsection{Step 1 --- Lattice Yang-Mills (Wilson action, gauge invariance)}\label{sec:dag-1}
+\TODO{Lattice gauge theory setup; Wilson plaquette action; gauge invariance proof reference.}
+
+\subsection{Step 2 --- Lattice existence (finite-dimensional integrals)}\label{sec:dag-2}
+\TODO{Well-definedness of the lattice measure for compact gauge groups.}
+
+\subsection{Step 3 --- Reflection positivity (\Lean{ym\_reflection\_positive} already universal)}\label{sec:dag-3}
+\TODO{The OS reflection positivity axiom on the lattice. Note: this is the headline theorem, not a companion — see §6.0 framing.}
+
+\subsection{Step 4 --- Continuum limit (a → 0, scaling)}\label{sec:dag-4}
+\TODO{Renormalisation group flow; scaling limits; status (yellow — partially formalised).}
+
+\subsection{Step 5 --- OS reconstruction (cite \Lean{lattice\_to\_wightman\_unconditional})}\label{sec:dag-5}
+\TODO{Osterwalder--Schrader reconstruction from Schwinger functions to Wightman distributions. Cite the proved variant; the \Lean{\_strong} version is open (§11).}
+
+\subsection{Step 6 --- Wightman / Haag-Kastler axioms}\label{sec:dag-6}
+\TODO{The relativistic QFT axioms satisfied by the reconstructed theory.}
+
+\subsection{Step 7 --- Stone's theorem (one-parameter unitary → Hamiltonian)}\label{sec:dag-7}
+\TODO{The reconstruction of the Hamiltonian as the generator of time translations.}
+
+\subsection{Step 8 --- Mass-gap definition (\Lean{hasMassGap} spans 3 files)}\label{sec:dag-8}
+\TODO{The spectral gap above the vacuum, defined operationally. Consolidate the three definitions here.}
+
+\subsection{Step 9 --- Finite mass / spectral-gap hierarchy}\label{sec:dag-9}
+\TODO{Existence of strictly positive mass gap; reference to the spectral gap hierarchy in §6.9.}
+
+\subsection{Step 10 --- Yang-Mills existence + mass gap (the Clay statement)}\label{sec:dag-10}
+\TODO{The Clay statement itself, sitting as the open red axiom. Forward to §8.}
+
+%---------------------------------------------------------------------
+\section{Node taxonomy: the four-detector honest-count classifier}\label{sec:classifier}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §4. 5 sub-parts. σ in body
+(s247 audit narrative: 60 silent findings, ~20 conditional-form, 5
+axiom-discharge, 1 vacuous; sessions 248--265 conversion to zero), τ
+at close (token-metric sorry-counting is insufficient; the detector
+framework is a contribution to formal methods broadly). 2000--2500
+words. Real PhysProof theorem names; short Lean snippets up to 5
+lines per example.}
+
+\subsection{The five buckets}\label{sec:classifier-buckets}
+\TODO{genuine / specified / axiom-discharged / vacuous / open.}
+
+\subsection{The four detectors}\label{sec:classifier-detectors}
+\TODO{\Lean{detect-conditional-form.py} / \Lean{detect-axiom-discharge.py} / \Lean{detect-vacuous.py} + \Lean{detect-exfalso-vacuous.py} / \Lean{detect-unused-hyp.py}. One subsection per detector with a real PhysProof example.}
+
+\subsection{The aggregate classifier}\label{sec:classifier-aggregate}
+\TODO{\Lean{classify-proof-kind.py} combines detectors. Priority rules. Output schema (\Lean{.proof-kind-summary.json}).}
+
+\subsection{What this catches (s247 audit)}\label{sec:classifier-catches}
+\TODO{σ-framing. Two concrete cases from PhysProof history.}
+
+\subsection{Honest limits + the fifth dimension (witness depth)}\label{sec:classifier-limits}
+\TODO{τ-paragraph close. Witness depth as the fifth dimension (\Lean{docs/WITNESS-DEPTH.md}).}
+
+%---------------------------------------------------------------------
+\section{The dependency graph as a kernel-checkable object}\label{sec:kernelobject}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §5. 4 subsections.
+Construction (imports → edges); Rendering
+(\Lean{scripts/render-figure1-yang-mills.py}); Querying
+(\Lean{release-audit.py}, dashboard UI); Guarantees (verdicts reproducible,
+commit-pinned). 1500--2000 words.}
+
+\subsection{Construction}\label{sec:kernel-construction}
+\subsection{Rendering}\label{sec:kernel-rendering}
+\subsection{Querying}\label{sec:kernel-querying}
+\subsection{Guarantees}\label{sec:kernel-guarantees}
+
+%=====================================================================
+% PART III — SUPPORTING THEOREMS (SUBSTANCE)
+%=====================================================================
+\part*{Part III --- Supporting theorems (substance)}
+\addcontentsline{toc}{section}{Part III --- Supporting theorems}
+
+%---------------------------------------------------------------------
+\section{The 9 sorry-free unconditional companions}\label{sec:capstones}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §6. 9 subsections lattice-up matching
+§3. ~800--1100 words each; ~8000--10000 words total. Module paths
+verified against HEAD (\Lean{predrafting/02-module-paths.md}). Headline
+count is 9 conservative; actual count $\geq$ 11.}
+
+\subsection{Companion vs headline framing}\label{sec:capstones-framing}
+\TODO{(§6.0) Two entries are not companions: §6.2 is the headline itself (already universal); §6.4 picks YM-specialised as canonical from the 2--3 OS-reconstruction theorems. ~150 words.}
+
+\subsection{Lattice Yang-Mills existence}\label{sec:cap-1}
+\Lean{PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean}
+\TODO{Lean theorem statement + prose + mathematical content + proof sketch + in-house deps + verification command.}
+
+\subsection{Reflection positivity (\Lean{ym\_reflection\_positive} --- headline, not companion)}\label{sec:cap-2}
+\Lean{PhysProof/Physics/QFT/Axioms/ReflectionPositivity.lean}
+\TODO{Already universal; no \Lean{\_unconditional} companion needed.}
+
+\subsection{Continuum limit}\label{sec:cap-3}
+\Lean{PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean}
+\TODO{}
+
+\subsection{OS reconstruction (canonical: \Lean{os\_reconstruction\_with\_mass\_gap\_unconditional})}\label{sec:cap-4}
+\Lean{PhysProof/Physics/QFT/Axioms/Reconstruction.lean}
+\TODO{Three distinct OS theorems exist; this section picks the YM-specialised one as canonical and mentions the other two in passing.}
+
+\subsection{Wightman / Haag-Kastler axioms}\label{sec:cap-5}
+\Lean{PhysProof/Physics/QFT/Axioms/HaagKastler.lean} (and \Lean{Wightman.lean})
+\TODO{}
+
+\subsection{Stone's theorem (specialized)}\label{sec:cap-6}
+\Lean{PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean}
+\TODO{}
+
+\subsection{Transfer matrix}\label{sec:cap-7}
+\Lean{PhysProof/Physics/QFT/Constructive/TransferMatrix.lean}
+\TODO{}
+
+\subsection{CPT theorem}\label{sec:cap-8}
+\Lean{PhysProof/Physics/QFT/Axioms/CPTTheorem.lean}
+\TODO{}
+
+\subsection{Spectral-gap hierarchy (renamed; definitions live in §3 step 8)}\label{sec:cap-9}
+\Lean{PhysProof/Targets/SpectralGapHierarchy.lean}
+\TODO{}
+
+%=====================================================================
+% PART IV — NAMED-OPEN WORK
+%=====================================================================
+\part*{Part IV --- Named-open work}
+\addcontentsline{toc}{section}{Part IV --- Named-open work}
+
+%---------------------------------------------------------------------
+\section{The 50 axioms in YM scope}\label{sec:axioms}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §7. Scope methodology paragraph at top
+(why 50 not 31; what ``use'' means; \Lean{yang-mills.scope\_paths} vs
+\Lean{mathlibDebtItems}). Top-10 spotlight ordered by YM-use count;
+remaining 40 in a single dense table. Lead with
+\Lean{os\_reconstruction\_with\_mass\_gap\_and\_nontriviality\_axiom (×17)}.
+3000--4000 words.}
+
+\subsection{Scope methodology}\label{sec:axioms-methodology}
+\TODO{~150-word paragraph. Two filters (scope-paths vs registry).
+``Use'' means call-site in a \Lean{.lean} file, not docstring or comment.
+Audit produced by \Lean{predrafting/03-axiom-use-counts.md}.}
+
+\subsection{Spotlight 10}\label{sec:axioms-spotlight}
+\TODO{Top-10 each ~250 words. Lead: \Lean{os\_reconstruction\_with\_mass\_gap\_and\_nontriviality\_axiom (×17 YM-uses)}.}
+
+\subsection{Remaining 40 (summary table)}\label{sec:axioms-remaining}
+\TODO{Dense table, one row each.}
+
+%---------------------------------------------------------------------
+\section{The Clay axiom}\label{sec:clay}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §8. Single axiom (\Lean{constructive\_yang\_mills\_existence\_axiom}), full treatment, 1500--2000 words.
+Explicit scope-out per s397 charter: PhysProof has chosen NOT to attempt the
+Clay step. The 15-layer in-house build queue from
+\Lean{docs/YANG-MILLS-CONSTRUCTION.md} feeds this axiom from below.}
+
+%=====================================================================
+% PART V — EMPIRICAL ANCHORING
+%=====================================================================
+\part*{Part V --- Empirical anchoring}
+\addcontentsline{toc}{section}{Part V --- Empirical anchoring}
+
+%---------------------------------------------------------------------
+\section{The 193-experiment benchmark}\label{sec:empirical}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §9. 5 sub-parts. ~2000--2500 words.
+Empirical anchoring as constraint, not proof. Yang-Mills-specific anchors:
+lattice QCD glueball gap; PDG~2024; QCD running coupling; electroweak precision.}
+
+\subsection{Why empirical anchoring matters for a physical theorem}\label{sec:empirical-why}
+\subsection{The 193-experiment benchmark structure (7 domains, \Lean{TestablePrediction} scaffold)}\label{sec:empirical-benchmark}
+\subsection{Yang-Mills-specific anchors}\label{sec:empirical-ym}
+\subsection{The falsifier coupling}\label{sec:empirical-falsifier}
+\subsection{Anchoring as constraint, not proof}\label{sec:empirical-honesty}
+
+%=====================================================================
+% PART VI — REPRODUCIBILITY
+%=====================================================================
+\part*{Part VI --- Reproducibility}
+\addcontentsline{toc}{section}{Part VI --- Reproducibility}
+
+%---------------------------------------------------------------------
+\section{\Lean{release-audit.py --pillar yang-mills}}\label{sec:repro}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §10. 6 sub-parts. ~800--1000 words.
+Sub-50 ms, stdlib-only Python, no Lean build required.}
+
+\subsection{The one command}\label{sec:repro-command}
+\subsection{Clone path}\label{sec:repro-clone}
+\subsection{Vocabulary glossary (script-vocab ↔ paper-vocab)}\label{sec:repro-glossary}
+\TODO{SHAPED / BLOCKED ↔ green / yellow / orange / red / open.}
+\subsection{Data file inventory}\label{sec:repro-data}
+\TODO{The four source-of-truth JSON files all tracked in HEAD.}
+\subsection{Dashboard live URL}\label{sec:repro-dashboard}
+\subsection{Caveats}\label{sec:repro-caveats}
+
+%---------------------------------------------------------------------
+\section{Eriksson cross-walk (with caveats)}\label{sec:eriksson}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §10.5. ~800--1200 words.
+INCLUDE-WITH-CAVEATS. Mandatory non-endorsement framing.}
+
+\subsection{The reference}\label{sec:eriksson-ref}
+\TODO{Lluis Eriksson, viXra:2602.0117v2 (Feb 2026).}
+
+\begin{mdframed}[linewidth=0.4pt,linecolor=red,backgroundcolor=quoteBg,leftline=true,topline=false,bottomline=false,rightline=false,innermargin=8pt,outermargin=0pt]
+\small\noindent\textbf{Caveats (load-bearing).}\enspace
+The Master Map is on viXra, which is \emph{not} peer-reviewed. Mirroring is
+not endorsement. The audit tests are mechanical numerical consistency
+checks, not analytical certification. The 39-row cross-walk below is
+PhysProof's session-339 reconstruction; Eriksson's preprint states 29
+tests, and the original list is not in our local copy. See
+\Lean{.planning/ym-eriksson-gap-report.md} for the internal audit and
+\href{https://github.com/lluiseriksson/ym-audit}{Eriksson's public repo}
+for the framework.
+\end{mdframed}
+
+\subsection{39-row reconstruction}\label{sec:eriksson-table}
+\TODO{Cross-walk table: 8 addressed (genuine) / 17 partial / 6 stub / 2 not-addressed.}
+
+\subsection{What the cross-walk shows}\label{sec:eriksson-interpretation}
+\TODO{Honest reading: ``here is where we sit against one external framing,'' not ``we pass the audit.''}
+
+%=====================================================================
+% PART VII — DISCUSSION
+%=====================================================================
+\part*{Part VII --- Discussion}
+\addcontentsline{toc}{section}{Part VII --- Discussion}
+
+%---------------------------------------------------------------------
+\section{Limitations and witness depth}\label{sec:limits}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §11. 8 sub-parts. ~2500--3000 words.
+The mass gap is not proved. 50 axioms have plans, not proofs.
+\Lean{lattice\_to\_wightman\_unconditional\_strong} is open. Witness
+depth per capstone. Empirical anchoring as constraint, not proof.
+No permanent-by-design admissions in the YM pillar. Eriksson is one
+external lens, not canonical. Future work.}
+
+\subsection{The mass gap is not proved}\label{sec:limits-massgap}
+\subsection{The 50 axioms have plans, not proofs}\label{sec:limits-axioms}
+\subsection{The strong OS-reconstruction form is open}\label{sec:limits-os}
+\subsection{Witness depth (declared vs intended)}\label{sec:limits-witness}
+\subsection{Empirical anchoring is constraint, not proof}\label{sec:limits-empirical}
+\subsection{No permanent-by-design admissions in the YM pillar}\label{sec:limits-permanent}
+\subsection{Eriksson is one external lens, not canonical}\label{sec:limits-eriksson}
+\subsection{Future work}\label{sec:limits-future}
+
+%---------------------------------------------------------------------
+\section{Conclusion}\label{sec:conclusion}
+
+\TODO{Draft per CHAPTER-PLAN.md v2 §12. ~800--1000 words.}
+
+% --- Acknowledgments ---
+\section*{Acknowledgments}
+
+\textbf{Generated with assistance from Academic Research Skills} by
+Cheng-I Wu (\url{https://github.com/Imbad0202/academic-research-skills},
+CC-BY-NC~4.0). The structural decisions captured in this paper's
+chapter plan were produced via the \texttt{ars-plan} skill (Socratic
+mode); the five pre-drafting audits were dispatched as background
+agents in session~447.
+
+We acknowledge the Mathlib upstream community, the Lean theorem-prover
+project, and the lattice~QCD and constructive~QFT communities for the
+mathematical substrate this paper sits on. We acknowledge Lluis Eriksson
+for the Master Map framework (see §\ref{sec:eriksson} for citation and
+caveats).
+
+% --- Bibliography ---
+\printbibliography
+
+\end{document}

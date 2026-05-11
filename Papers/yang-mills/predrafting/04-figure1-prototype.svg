@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid meet" font-family="Helvetica, Arial, sans-serif">
+<style>
+  .cluster-box { fill: #fafaf6; stroke: #2a2a2a; stroke-width: 1.0; }
+  .cluster-box.clay { stroke: #c8202a; stroke-width: 1.6; }
+  .cluster-box.target { stroke: #1a4f9f; stroke-width: 1.4; }
+  .cluster-title { font-size: 10.5px; font-weight: 600; fill: #111; text-anchor: middle; }
+  .cluster-count { font-size: 9px; fill: #444; text-anchor: middle; }
+  .nodelet { stroke: #222; stroke-width: 0.4; }
+  .clusedge { stroke: #6a6a6a; fill: none; opacity: 0.55; }
+  .clusedge-clay { stroke: #c8202a; opacity: 0.9; }
+  .title { font-size: 17px; font-weight: 600; fill: #111; }
+  .subtitle { font-size: 11px; fill: #444; }
+  .legend-text { font-size: 10px; fill: #222; }
+  .row-label { font-size: 9.5px; fill: #888; font-style: italic; }
+</style>
+<rect x="0" y="0" width="1200" height="1000" fill="#fdfdfb"/>
+<text x="600.0" y="30" text-anchor="middle" class="title">Yang-Mills mass gap pillar — module-clustered dependency graph</text>
+<text x="600.0" y="50" text-anchor="middle" class="subtitle">109 nodes aggregated into 21 clusters · cluster-cluster edges sized by count · color tiles inside clusters show per-cluster verdict distribution</text>
+<text x="72.0" y="148.6" text-anchor="end" class="row-label">Structural triangles (Foundations/)</text>
+<text x="72.0" y="265.7" text-anchor="end" class="row-label">Mathematical infrastructure</text>
+<text x="72.0" y="382.9" text-anchor="end" class="row-label">Wightman axiomatic / free field / glue</text>
+<text x="72.0" y="500.0" text-anchor="end" class="row-label">Constructive build (lattice, RG, 2D)</text>
+<text x="72.0" y="617.1" text-anchor="end" class="row-label">Hub: pillar targets</text>
+<text x="72.0" y="734.3" text-anchor="end" class="row-label">Headline + Clay axiom</text>
+<path class="clusedge" d="M340.0,810.4 Q340.0,804.9 340.0,775.3" stroke-width="1.3"/>
+<path class="clusedge" d="M253.3,658.1 Q296.7,663.7 340.0,693.3" stroke-width="0.9"/>
+<path class="clusedge" d="M253.3,459.0 Q231.7,453.4 210.0,423.9" stroke-width="1.3"/>
+<path class="clusedge" d="M990.0,306.7 Q990.0,312.3 990.0,341.9" stroke-width="1.3"/>
+<path class="clusedge" d="M470.0,306.7 Q340.0,312.3 210.0,341.9" stroke-width="1.3"/>
+<path class="clusedge" d="M321.8,265.7 Q340.0,277.7 358.2,265.7" stroke-width="0.9"/>
+<path class="clusedge" d="M730.0,224.7 Q838.3,219.1 946.7,189.6" stroke-width="0.9"/>
+<path class="clusedge" d="M210.0,423.9 Q275.0,546.6 340.0,693.3" stroke-width="2.5"/>
+<path class="clusedge" d="M340.0,810.4 Q665.0,629.1 990.0,423.9" stroke-width="0.9"/>
+<path class="clusedge" d="M340.0,810.4 Q405.0,629.1 470.0,423.9" stroke-width="0.9"/>
+<path class="clusedge" d="M990.0,423.9 Q968.3,488.0 946.7,576.1" stroke-width="0.9"/>
+<path class="clusedge" d="M841.8,265.7 Q860.0,277.7 878.2,265.7" stroke-width="0.9"/>
+<path class="clusedge" d="M730.0,306.7 Q535.0,488.0 340.0,693.3" stroke-width="0.9"/>
+<path class="clusedge" d="M730.0,423.9 Q535.0,605.1 340.0,810.4" stroke-width="0.9"/>
+<path class="clusedge" d="M600.0,658.1 Q470.0,663.7 340.0,693.3" stroke-width="0.9"/>
+<path class="clusedge" d="M470.0,306.7 Q361.7,370.9 253.3,459.0" stroke-width="0.9"/>
+<path class="clusedge" d="M600.0,541.0 Q470.0,605.1 340.0,693.3" stroke-width="0.9"/>
+<path class="clusedge" d="M210.0,306.7 Q210.0,312.3 210.0,341.9" stroke-width="0.9"/>
+<path class="clusedge" d="M253.3,541.0 Q296.7,605.1 340.0,693.3" stroke-width="1.3"/>
+<path class="clusedge" d="M860.0,810.4 Q600.0,804.9 340.0,775.3" stroke-width="0.9"/>
+<path class="clusedge" d="M797.6,500.0 Q600.0,512.0 402.4,500.0" stroke-width="0.9"/>
+<path class="clusedge" d="M321.8,382.9 Q340.0,394.9 358.2,382.9" stroke-width="0.9"/>
+<path class="clusedge" d="M990.0,423.9 Q665.0,546.6 340.0,693.3" stroke-width="0.9"/>
+<path class="clusedge" d="M210.0,423.9 Q231.7,429.4 253.3,459.0" stroke-width="0.9"/>
+<path class="clusedge-clay" d="M636.4,734.3 Q600.0,746.3 563.6,734.3" stroke-width="0.9"/>
+<rect class="cluster-box" x="104.3" y="107.6" width="298.1" height="82.0" rx="6" ry="6"/>
+<text x="253.3" y="121.6" class="cluster-title">Holography triangle</text>
+<circle class="nodelet" cx="149.0" cy="154.6" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="218.6" cy="154.6" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="288.1" cy="154.6" r="15.6" fill="#22a55a"/>
+<text x="253.3" y="185.6" class="cluster-count">3 nodes</text>
+<rect class="cluster-box" x="450.9" y="107.6" width="298.1" height="82.0" rx="6" ry="6"/>
+<text x="600.0" y="121.6" class="cluster-title">Info-thermo triangle</text>
+<circle class="nodelet" cx="495.7" cy="154.6" r="15.6" fill="#e5c400"/>
+<circle class="nodelet" cx="565.2" cy="154.6" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="634.8" cy="154.6" r="15.6" fill="#22a55a"/>
+<text x="600.0" y="185.6" class="cluster-count">3 nodes</text>
+<rect class="cluster-box" x="797.6" y="107.6" width="298.1" height="82.0" rx="6" ry="6"/>
+<text x="946.7" y="121.6" class="cluster-title">Pregeometry triangle</text>
+<circle class="nodelet" cx="825.0" cy="143.1" r="7.8" fill="#e5c400"/>
+<circle class="nodelet" cx="859.8" cy="143.1" r="7.8" fill="#e5c400"/>
+<circle class="nodelet" cx="894.5" cy="143.1" r="7.8" fill="#e5c400"/>
+<circle class="nodelet" cx="929.3" cy="143.1" r="7.8" fill="#e5c400"/>
+<circle class="nodelet" cx="964.1" cy="143.1" r="7.8" fill="#e5c400"/>
+<circle class="nodelet" cx="998.8" cy="143.1" r="7.8" fill="#e5c400"/>
+<circle class="nodelet" cx="1033.6" cy="143.1" r="7.8" fill="#e5c400"/>
+<circle class="nodelet" cx="1068.4" cy="143.1" r="7.8" fill="#e5c400"/>
+<circle class="nodelet" cx="825.0" cy="166.1" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="859.8" cy="166.1" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="894.5" cy="166.1" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="929.3" cy="166.1" r="7.8" fill="#22a55a"/>
+<text x="946.7" y="185.6" class="cluster-count">12 nodes</text>
+<rect class="cluster-box" x="98.2" y="224.7" width="223.6" height="82.0" rx="6" ry="6"/>
+<text x="210.0" y="238.7" class="cluster-title">Unbounded operators</text>
+<circle class="nodelet" cx="128.6" cy="260.2" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="169.3" cy="260.2" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="210.0" cy="260.2" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="250.7" cy="260.2" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="291.4" cy="260.2" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="128.6" cy="283.2" r="7.8" fill="#22a55a"/>
+<text x="210.0" y="302.7" class="cluster-count">6 nodes</text>
+<rect class="cluster-box" x="358.2" y="224.7" width="223.6" height="82.0" rx="6" ry="6"/>
+<text x="470.0" y="238.7" class="cluster-title">Analysis support</text>
+<circle class="nodelet" cx="388.6" cy="260.2" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="429.3" cy="260.2" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="470.0" cy="260.2" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="510.7" cy="260.2" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="551.4" cy="260.2" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="388.6" cy="283.2" r="7.8" fill="#22a55a"/>
+<text x="470.0" y="302.7" class="cluster-count">6 nodes</text>
+<rect class="cluster-box" x="618.2" y="224.7" width="223.6" height="82.0" rx="6" ry="6"/>
+<text x="730.0" y="238.7" class="cluster-title">Lie groups / algebra</text>
+<circle class="nodelet" cx="653.7" cy="271.7" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="704.6" cy="271.7" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="755.5" cy="271.7" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="806.4" cy="271.7" r="15.6" fill="#22a55a"/>
+<text x="730.0" y="302.7" class="cluster-count">4 nodes</text>
+<rect class="cluster-box" x="878.2" y="224.7" width="223.6" height="82.0" rx="6" ry="6"/>
+<text x="990.0" y="238.7" class="cluster-title">Geometry / bundles</text>
+<circle class="nodelet" cx="913.7" cy="271.7" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="964.6" cy="271.7" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="1015.5" cy="271.7" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="1066.4" cy="271.7" r="15.6" fill="#22a55a"/>
+<text x="990.0" y="302.7" class="cluster-count">4 nodes</text>
+<rect class="cluster-box" x="98.2" y="341.9" width="223.6" height="82.0" rx="6" ry="6"/>
+<text x="210.0" y="355.9" class="cluster-title">Wightman axioms (QFT/Axioms)</text>
+<circle class="nodelet" cx="122.7" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="151.8" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="180.9" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="210.0" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="239.1" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="268.2" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="297.3" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="122.7" cy="400.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="151.8" cy="400.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="180.9" cy="400.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="210.0" cy="400.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="239.1" cy="400.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="268.2" cy="400.4" r="7.8" fill="#22a55a"/>
+<text x="210.0" y="419.9" class="cluster-count">13 nodes</text>
+<rect class="cluster-box" x="358.2" y="341.9" width="223.6" height="82.0" rx="6" ry="6"/>
+<text x="470.0" y="355.9" class="cluster-title">Free field / Fock</text>
+<circle class="nodelet" cx="402.1" cy="388.9" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="470.0" cy="388.9" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="537.9" cy="388.9" r="15.6" fill="#22a55a"/>
+<text x="470.0" y="419.9" class="cluster-count">3 nodes</text>
+<rect class="cluster-box" x="618.2" y="341.9" width="223.6" height="82.0" rx="6" ry="6"/>
+<text x="730.0" y="355.9" class="cluster-title">ItFromBit support</text>
+<circle class="nodelet" cx="648.6" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="689.3" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="730.0" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="770.7" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="811.4" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="648.6" cy="400.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="689.3" cy="400.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="730.0" cy="400.4" r="7.8" fill="#22a55a"/>
+<text x="730.0" y="419.9" class="cluster-count">8 nodes</text>
+<rect class="cluster-box" x="878.2" y="341.9" width="223.6" height="82.0" rx="6" ry="6"/>
+<text x="990.0" y="355.9" class="cluster-title">Physics support</text>
+<circle class="nodelet" cx="908.6" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="949.3" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="990.0" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="1030.7" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="1071.4" cy="377.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="908.6" cy="400.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="949.3" cy="400.4" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="990.0" cy="400.4" r="7.8" fill="#22a55a"/>
+<text x="990.0" y="419.9" class="cluster-count">8 nodes</text>
+<rect class="cluster-box" x="104.3" y="459.0" width="298.1" height="82.0" rx="6" ry="6"/>
+<text x="253.3" y="473.0" class="cluster-title">Constructive QFT</text>
+<circle class="nodelet" cx="131.7" cy="494.5" r="7.8" fill="#e5c400"/>
+<circle class="nodelet" cx="166.4" cy="494.5" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="201.2" cy="494.5" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="236.0" cy="494.5" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="270.7" cy="494.5" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="305.5" cy="494.5" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="340.2" cy="494.5" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="375.0" cy="494.5" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="131.7" cy="517.5" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="166.4" cy="517.5" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="201.2" cy="517.5" r="7.8" fill="#22a55a"/>
+<text x="253.3" y="537.0" class="cluster-count">11 nodes</text>
+<rect class="cluster-box" x="450.9" y="459.0" width="298.1" height="82.0" rx="6" ry="6"/>
+<text x="600.0" y="473.0" class="cluster-title">Renormalization</text>
+<circle class="nodelet" cx="530.5" cy="506.0" r="15.6" fill="#22a55a"/>
+<text x="600.0" y="537.0" class="cluster-count">1 node</text>
+<rect class="cluster-box" x="797.6" y="459.0" width="298.1" height="82.0" rx="6" ry="6"/>
+<text x="946.7" y="473.0" class="cluster-title">2D toy model</text>
+<circle class="nodelet" cx="877.1" cy="506.0" r="15.6" fill="#22a55a"/>
+<text x="946.7" y="537.0" class="cluster-count">1 node</text>
+<rect class="cluster-box target" x="104.3" y="576.1" width="298.1" height="82.0" rx="6" ry="6"/>
+<text x="253.3" y="590.1" class="cluster-title">Lattice strategy</text>
+<circle class="nodelet" cx="183.8" cy="623.1" r="15.6" fill="#ff8a00"/>
+<text x="253.3" y="654.1" class="cluster-count">1 node</text>
+<rect class="cluster-box target" x="450.9" y="576.1" width="298.1" height="82.0" rx="6" ry="6"/>
+<text x="600.0" y="590.1" class="cluster-title">OS strategy</text>
+<circle class="nodelet" cx="530.5" cy="623.1" r="15.6" fill="#22a55a"/>
+<text x="600.0" y="654.1" class="cluster-count">1 node</text>
+<rect class="cluster-box target" x="797.6" y="576.1" width="298.1" height="82.0" rx="6" ry="6"/>
+<text x="946.7" y="590.1" class="cluster-title">Spectral gap targets</text>
+<circle class="nodelet" cx="854.0" cy="623.1" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="946.7" cy="623.1" r="15.6" fill="#22a55a"/>
+<text x="946.7" y="654.1" class="cluster-count">2 nodes</text>
+<rect class="cluster-box target" x="116.4" y="693.3" width="447.2" height="82.0" rx="6" ry="6"/>
+<text x="340.0" y="707.3" class="cluster-title">YM headline (Targets/YM)</text>
+<circle class="nodelet" cx="179.8" cy="740.3" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="286.6" cy="740.3" r="15.6" fill="#22a55a"/>
+<text x="340.0" y="771.3" class="cluster-count">2 nodes</text>
+<rect class="cluster-box clay" x="636.4" y="693.3" width="447.2" height="82.0" rx="6" ry="6"/>
+<text x="860.0" y="707.3" class="cluster-title">Clay axiom</text>
+<circle class="nodelet" cx="717.6" cy="740.3" r="15.6" fill="#c8202a"/>
+<text x="860.0" y="771.3" class="cluster-count">1 node</text>
+<rect class="cluster-box" x="116.4" y="810.4" width="447.2" height="82.0" rx="6" ry="6"/>
+<text x="340.0" y="824.4" class="cluster-title">Other support</text>
+<circle class="nodelet" cx="156.9" cy="857.4" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="217.9" cy="857.4" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="279.0" cy="857.4" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="340.0" cy="857.4" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="401.0" cy="857.4" r="15.6" fill="#22a55a"/>
+<circle class="nodelet" cx="462.1" cy="857.4" r="15.6" fill="#22a55a"/>
+<text x="340.0" y="888.4" class="cluster-count">6 nodes</text>
+<rect class="cluster-box" x="636.4" y="810.4" width="447.2" height="82.0" rx="6" ry="6"/>
+<text x="860.0" y="824.4" class="cluster-title">Validation anchors</text>
+<circle class="nodelet" cx="667.8" cy="845.9" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="710.5" cy="845.9" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="753.2" cy="845.9" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="795.9" cy="845.9" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="838.6" cy="845.9" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="881.4" cy="845.9" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="924.1" cy="845.9" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="966.8" cy="845.9" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="1009.5" cy="845.9" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="1052.2" cy="845.9" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="667.8" cy="868.9" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="710.5" cy="868.9" r="7.8" fill="#22a55a"/>
+<circle class="nodelet" cx="753.2" cy="868.9" r="7.8" fill="#22a55a"/>
+<text x="860.0" y="888.4" class="cluster-count">13 nodes</text>
+<circle cx="87.0" cy="962.0" r="5" fill="#22a55a" class="nodelet"/>
+<text x="98.0" y="965.5" class="legend-text">genuine (97)</text>
+<circle cx="187.0" cy="962.0" r="5" fill="#e5c400" class="nodelet"/>
+<text x="198.0" y="965.5" class="legend-text">axiom-discharged (10)</text>
+<circle cx="336.5" cy="962.0" r="5" fill="#ff8a00" class="nodelet"/>
+<text x="347.5" y="965.5" class="legend-text">open / ready (1)</text>
+<circle cx="458.5" cy="962.0" r="5" fill="#c8202a" class="nodelet"/>
+<text x="469.5" y="965.5" class="legend-text">Clay axiom (1, headline open)</text>
+<circle cx="652.0" cy="962.0" r="5" fill="#7a7a7a" class="nodelet"/>
+<text x="663.0" y="965.5" class="legend-text">permanent admission (0)</text>
+<text x="80" y="986" class="subtitle">Source: .sorry-db YM-pillar subgraph (109 nodes after blockedBy-transitive closure of 54 in-scope nodes + Clay axiom). Clusters by Lean module dir.</text>
+</svg>

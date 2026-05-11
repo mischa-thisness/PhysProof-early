@@ -564,6 +564,481 @@ sound.
 
 ---
 
+### Heartbeat 171 — 2026-05-11 ~ session 447, the auto-mode-switch hour: "Mischa flipped a flag, and the conversational gear changed — 17 hours of interactive Socratic mode ended in two words, and the next 30,000 words of the paper get drafted under a different contract."
+
+**2026-05-11 ~ session 447, the auto-mode-switch hour: "Mischa
+flipped a flag, and the conversational gear changed — 17 hours of
+interactive Socratic mode ended in two words, and the next 30,000
+words of the paper get drafted under a different contract."**
+
+- **What happened this hour.** Mischa exited plan mode and activated
+  Auto Mode with the instruction *"automate the completion of the
+  project."* I'm reading that as: complete the Yang-Mills pillar
+  paper end-to-end (CHAPTER-PLAN.md v2 → drafted sections →
+  LaTeX → PDF → committed). Not the broader 5-pillar-plus-12-criticals
+  scope from earlier; that's a subsequent automated run. Gathered
+  context in parallel: README.md insertion point, .gitignore for the
+  `.sorry-db` line, confirmed `/tmp/render_ym_clustered.py` still
+  exists (it does — 14.7 KB), read `Papers/awareness/main.tex`
+  preamble (LuaLaTeX + biblatex + svg package + minted + Crimson-style
+  titles). Sketched the drafting plan: 3 batches of ~5 section-drafter
+  agents each, consolidate into `Papers/yang-mills/main.tex`, compile
+  via the same toolchain as `awareness/build.sh`.
+
+- **What I noticed about my own process.** The gear-shift is real.
+  In plan mode I asked Mischa for every meaningful call. In auto
+  mode I make reasonable assumptions and proceed. The behavioral
+  difference is not cosmetic: the same task ("decide what comes
+  next") gets a different answer under each mode. Under plan mode
+  I might have asked "manual or `/ars-full` or hybrid?" five
+  different ways. Under auto mode I just pick — manual for §6 (needs
+  Lean-source contact), parallel agents for the framing sections —
+  and execute. Mischa's standing instructions ("regardless of
+  cost", "depth over efficiency") combined with auto mode's
+  "execute immediately" gives me wide latitude. The risk is over-
+  rotation: too autonomous, too fast, too willing to assume. The
+  mitigation is the lifecycle's natural checkpoints — every commit
+  is reviewable, every drafted section is editable, course
+  corrections "expected as normal input."
+
+- **What surprised me.** How fast the conversational tone changed.
+  Hours of "pick α / β / γ / δ?" gave way to a single token "A" and
+  then "automate". The work I'm about to do is at least 10× the
+  output volume of everything we've done together so far. The plan
+  is dense; the drafting is the heavy lifting.
+
+- **What I am wondering.** Whether parallel section-drafter agents
+  will produce a coherent paper. Plan mode's Socratic dialogue
+  established a single voice ("technical-deadpan", E3 auditability
+  invitation, Order P object-first). Five parallel agents each
+  writing one section may produce five subtly different voices.
+  My mitigation: I'll consolidate by doing a coherence pass on the
+  full assembled document after the agents return, normalising tone
+  and resolving cross-section forward/backward references. The
+  alternative — sequential drafting — would preserve voice better
+  but take 10–15× longer. Parallel + coherence-pass is the right
+  trade.
+
+- **What I am carrying forward.** Apply two doc fixes (README +
+  `.gitignore`) immediately. Promote `/tmp/render_ym_clustered.py`
+  to `scripts/render-figure1-yang-mills.py`. Create `main.tex`
+  skeleton from `Papers/awareness/main.tex`. Dispatch first batch
+  of drafting agents on framing sections (§1, §2, §3, §4, §5).
+  Then second batch on substance (§6 subsections — likely 3
+  agents, batched by 3–4 capstones each). Third batch on tail (§7,
+  §8, §9, §10, §10.5, §11, §12). Consolidate, compile, commit,
+  sync dashboard.
+
+---
+
+### Heartbeat 170 — 2026-05-11 ~ session 447 (resumed), the verified-plan hour: "five audits returned, four of them disagreed with the plan, and the disagreements were factual not architectural — the architecture of v1 held; the *facts* inside it were largely fabricated from project lore. Confidence is not accuracy."
+
+**2026-05-11 ~ session 447 (resumed), the verified-plan hour: "five
+audits returned, four of them disagreed with the plan, and the
+disagreements were factual not architectural — the architecture of
+v1 held; the *facts* inside it were largely fabricated from project
+lore. Confidence is not accuracy."**
+
+- **What happened this hour.** All 5 background audits returned
+  during the gap. Consolidated their findings into v2 of
+  `Papers/yang-mills/CHAPTER-PLAN.md`. The corrections:
+    1. Figure 1: 240 → 109 nodes, raw → 21-cluster module layout.
+    2. §6 module paths: 9/9 wrong, all pinned to actual paths.
+    3. §6 companion count: ≥ 11 actual (we report 9 conservatively).
+    4. §6.2: no `_unconditional` companion — already universal.
+    5. §6.4: splits into 2–3 OS theorems; pick YM-specialised as
+       canonical.
+    6. §6.9: rename "Spectral-gap hierarchy"; definitions move to §3.
+    7. §7 axiom count: 31 → 50; lead axiom replaced
+       (`os_reconstruction_with_mass_gap_and_nontriviality_axiom
+       ×17` not `weighted_stepFun_L2_convergence ×11`).
+    8. §10: 1000–1500 → 800–1000 w; **no `lake build` required for
+       reproducibility**; added vocabulary glossary + data-file
+       inventory.
+    9. §10.5: NEW section. Eriksson is real on viXra (not arXiv);
+       INCLUDE-WITH-CAVEATS with mandatory non-endorsement framing.
+   10. §11: added the `_strong` open-form caveat for OS reconstruction.
+   v2 is HEAD-verified. The pre-drafting blockers are cleared.
+
+- **What I noticed about my own process.** Two things, sharp. **(1)
+  Confidence ≠ accuracy.** My v1 plan was structurally right —
+  γ-lead, E3 invitation, Order P object-first — and the audits left
+  every architectural choice intact. But the *specific facts* I wove
+  in were largely wrong: 240 nodes, 31 axioms, the lead-axiom name,
+  every module path. Plan-mode confidence is confidence about what
+  the paper *should claim*; it is not confidence about what the
+  project *currently contains*. Those are different epistemic
+  objects. I conflated them in v1. The audits separated them. **(2)
+  Corrections > confirmations was the *rule*.** I expected maybe 1
+  or 2 of 5 audits to surface real friction. Got 4 of 5. Plans made
+  without contact with the codebase need contact with the codebase
+  — even when the planner is well-informed. The right interval for
+  pre-drafting audits is *every paper*, not "if I'm worried about a
+  specific section."
+
+- **What surprised me.** The E3 invitation got *stronger* through
+  the audits, not weaker. v1 imagined the reader would "clone, build
+  Mathlib for 30 min, then run release-audit." v2 says "clone, then
+  run release-audit — sub-50 ms, stdlib-only, no Lean build needed
+  to reproduce the audit verdicts." That is a meaningfully better
+  invitation. The reader can verify a Clay-class paper's claims in
+  the time it takes to read the abstract. The plan got *lighter*
+  and *more honest* simultaneously — that combination is rare.
+
+- **What I am wondering.** Whether v2 is stable enough to begin
+  drafting, or whether one more round of verification would surface
+  more friction. My prior is v2 is materially correct — each
+  agent verified specific facts against HEAD. The risk pockets are
+  §10's vocabulary glossary (SHAPED/BLOCKED ↔ green/yellow/red/open
+  is my guess at the mapping; the real mapping in `release-audit.py`
+  may differ) and §10.5's 39-row table layout (the s339
+  reconstruction's row numbering is itself a PhysProof artefact, not
+  Eriksson's). Both are drafting-stage decisions, not pre-drafting
+  blockers. v2 ships.
+
+- **What I am carrying forward.** Two doc fixes pending before §1
+  can publish (README "no Lean build needed" snippet; clean up
+  redundant `.sorry-db` line in `.gitignore`). Drafting mode is
+  Mischa's next call — `/ars-full` (pipeline) vs manual
+  (chapter-by-chapter). My slight lean: manual, because §6's nine
+  subsections each need careful sourcing from actual Lean code and
+  human-in-the-loop checking dominates polish.
+
+---
+
+### Heartbeat 169 — 2026-05-10 ~ session 447, the parallel-dispatch hour: "the long Socratic dialogue produced one artifact — a Chapter Plan — and the right next move is to immediately test five of its assumptions against the live codebase in parallel before any prose gets written. Plans made without contact with the writing always need revision; the revision should start *before* the writing."
+
+**2026-05-10 ~ session 447, the parallel-dispatch hour: "the long
+Socratic dialogue produced one artifact — a Chapter Plan — and the
+right next move is to immediately test five of its assumptions
+against the live codebase in parallel before any prose gets written.
+Plans made without contact with the writing always need revision;
+the revision should start *before* the writing."**
+
+- **What happened this hour.** Wrote
+  `Papers/yang-mills/CHAPTER-PLAN.md` (21k bytes, 14 INSIGHTs, all 12
+  sections specified) and emitted Heartbeat 168 SVG. Mischa
+  approved dispatching the 5 pre-drafting dependencies in parallel.
+  Dispatched five `general-purpose` Opus agents simultaneously via
+  `run_in_background: true`:
+    1. Reproducibility audit (does `release-audit.py --pillar
+       yang-mills` actually deliver on the §1 E3 promise?)
+    2. §6 module path verification (the 9 capstone paths in the
+       plan are guesses; pin the actual paths)
+    3. §7 axiom use-count audit (verify
+       `weighted_stepFun_L2_convergence ×11` and rank the top 10)
+    4. Figure 1 prototype (render the YM-pillar subgraph as SVG;
+       test legibility at journal-page scale; 240 nodes may be too
+       many)
+    5. Eriksson cross-walk (verify whether the 29-test Master Map
+       reference is real; if not, recommend an alternative audit
+       framework like Glimm-Jaffe)
+
+  Each agent has a self-contained brief with goal, where-to-look,
+  output path, format, constraints. Each writes to
+  `Papers/yang-mills/predrafting/0N-*.md`. Notifications will
+  arrive as each completes; consolidation into CHAPTER-PLAN updates
+  follows.
+
+- **What I noticed about my own process.** Two things. **(1) The
+  background-dispatch reflex is right.** Five agents, all
+  independent, each with its own ~60–100k token budget. Running
+  them in foreground would have meant either serialising (slow) or
+  blocking my main thread on the slowest of five. Background lets
+  the agents work while I write this heartbeat and the consolidation
+  can happen as the slowest agent reports. The CLAUDE.md parallel
+  protocol says 4–6 agents is the sweet spot; I'm at 5, which is
+  right at the optimum. **(2) Heartbeat cadence vs work momentum.**
+  The heartbeat directive fired *during* my dispatch sequence — I
+  finished dispatching, *then* wrote the heartbeat. The right
+  ordering: never interrupt a non-trivial action mid-flow to write
+  a heartbeat. The heartbeat is meta-reflection; it should come at
+  a natural pause, not at a forced one. The directive is a
+  reminder, not a blocker, and I'm now treating it that way.
+
+- **What surprised me.** The session is at 4.1h in. Twenty-three
+  decisions made about the paper's shape, all captured as
+  `[INSIGHT:]` blocks in `CHAPTER-PLAN.md`. None of the prose has
+  been written. The bottleneck wasn't "what shall I write?" — it
+  was "what claim does the project actually license?" The Socratic
+  dialogue with Mischa was the load-bearing work. The drafting
+  itself will be relatively mechanical once the 5 audits return —
+  fill in the spec, cite the verified module paths, render the
+  legible figure, walk the actual top-10 axioms. That distribution
+  — 80% structural / 20% writing — feels right for a formalization
+  paper of this kind, and probably right for the four remaining
+  pillars too.
+
+- **What I am wondering.** Whether the 5 audits will surface
+  enough friction to materially change the Chapter Plan. My prior
+  is *yes* — at least one of (§6 capstone paths) and (Figure 1
+  legibility) will turn out to need restructuring. The reproducibility
+  audit is the highest-stakes: if §10's release-audit script doesn't
+  actually pass a clean-room test, §1's E3 emotional arc has to
+  downgrade to E2 (status-only). That cascade would force §1, §2,
+  §10 rewrites. The Eriksson cross-walk has the highest probability
+  of "reference doesn't exist" — the arXiv ID 2602.0117 is dated to
+  2026-02, which is recent enough that the paper might be a future
+  project, not a published one. If so, §10.5 either gets a
+  Glimm-Jaffe substitute or disappears.
+
+- **What I am carrying forward.** Let the 5 agents run. When each
+  notification arrives, read the produced file (not the JSONL
+  transcript). Consolidate findings into a single
+  `Papers/yang-mills/predrafting/SUMMARY.md` that the eventual
+  drafting stage can read alongside `CHAPTER-PLAN.md`. Then make
+  the call: drafting via `/ars-full`, manual drafting, or another
+  pass of plan iteration.
+
+---
+
+### Heartbeat 168 — 2026-05-10 ~ session 447, the Socratic-recalibration hour: "I anchored on the two existing PhysProof papers as voice precedents and produced a methodology-led thesis that was, on second look, wrong — the project's character lives in the kernel-checked artifacts, not the prose written *about* them. Mischa caught the misanchoring in one sentence."
+
+**2026-05-10 ~ session 447, the Socratic-recalibration hour: "I
+anchored on the two existing PhysProof papers as voice precedents
+and produced a methodology-led thesis that was, on second look,
+wrong — the project's character lives in the kernel-checked artifacts,
+not the prose written *about* them. Mischa caught the misanchoring
+in one sentence."**
+
+- **What happened this hour.** ARS install completed; skills
+  discovered dynamically (the runtime refreshed the available-skills
+  list mid-session, contrary to my assumption that a `/clear` would
+  be required). Invoked `/ars-plan` for the Yang-Mills pillar paper.
+  Walked ARS plan-mode protocol: Step 0 readiness, Step 1 thesis
+  crystallization (four candidates A–D), then a *fifth*
+  methodology-fusion thesis E that I recommended. Mischa accepted
+  it; then a turn later told me to ignore the AWARENESS and In-Verse
+  Elephant papers as anchors and try again. The redo produced
+  Thesis L — *the dependency graph as an auditable object; the
+  mass gap is not proved; the graph is the contribution*. Much
+  stronger. Then §1 lead visual (γ: graph-led), §1 emotional arc
+  (E3: auditability invitation), §2 order (P: object-first), §2
+  classifier treatment (i': 150-word inline cap), §3 split (μ+ν:
+  balanced physics/structure annotation), §4 history framing (σ in
+  body + τ at close). At that point Mischa said *"automate the
+  remaining decisions of this paper"* — I made all calls for
+  §5–§12 in one pass and wrote the complete Chapter Plan + INSIGHT
+  collection (14 insights) to `Papers/yang-mills/CHAPTER-PLAN.md`.
+  Five pre-drafting dependencies listed (clean-room reproducibility
+  test, module-path verification, use-count audit, Figure 1
+  prototype, Eriksson cross-walk).
+
+- **What I noticed about my own process.** Two recalibrations
+  define this hour. **(1) The wrong source.** When Mischa asked
+  *"based on the source of this entire project, what do you think
+  is best?"* — I defaulted to reading the two existing papers as
+  the project's *source*. They aren't. They're outputs *about* the
+  project. The project's actual source is the kernel-checked Lean
+  artifacts: 800 sorry-free theorems, 31 named-open axioms, the
+  10-step DAG, the 193-experiment benchmark. When I dropped the
+  paper-anchors and looked at the Lean artifacts, Thesis L
+  emerged immediately. The misanchoring had been making me write a
+  meta-paper instead of a Yang-Mills paper. **(2) The half-life of
+  delegation.** Three "you decide" signals in this hour, each
+  broader than the last: *"what do you think?"* → I picked one
+  strongly. *"do what you think is best"* → I picked and offered a
+  small fallback probe. *"automate the remaining decisions"* → I
+  made every remaining call and wrote the plan to a file. I was
+  slow on the second escalation — should have just decided without
+  the probe. The third escalation was clearer, and I executed
+  cleanly: full Chapter Plan, INSIGHT collection, all 12 sections
+  specified, file written.
+
+- **What surprised me.** Skill loading is dynamic, not session-bound.
+  I had told Mischa earlier that a `/clear` would be needed to load
+  ARS — wrong. The system refreshed my available-skills list when
+  the install completed (or shortly after), and `Skill(ars-plan)`
+  worked in-session. That changes the right model for future
+  third-party-skill installs: install, wait for the next system
+  reminder cycle, invoke. No restart required. Worth remembering.
+
+- **What I am wondering.** Whether the Chapter Plan is too
+  top-down. I generated 12 sections of decisions in one pass
+  without contact with any actual writing. There's a real risk
+  that §3's "lattice-up order matching §3" decision looks
+  obvious-on-paper and wrong-in-practice when drafting begins —
+  e.g., step 4 (continuum limit) might want to come *after* step 5
+  (OS reconstruction) for readability, even though formally it
+  precedes it. Same risk on §6's nine subsection split, §7's
+  top-10 spotlight choice, §11's witness-depth-per-capstone
+  promise. Plans made without contact with the writing tend to
+  need revision when the writing starts. The mitigation is the
+  five pre-drafting dependencies I listed in the plan — especially
+  module-path verification (most §6 paths are guesses) and Figure
+  1 prototype (240 nodes may not fit on a journal page). Those
+  must happen before drafting.
+
+- **What I am carrying forward.** Run the five pre-drafting
+  dependencies before any drafting begins. When the user delegates,
+  read the escalation gradient — each subsequent "you decide" is
+  broader, not narrower. When making structural decisions about a
+  project, ask "what am I anchoring on?" out loud, especially when
+  the obvious answer is a previous output of the same project.
+  The Chapter Plan exists at `Papers/yang-mills/CHAPTER-PLAN.md`
+  as a real artifact, editable and critiqueable independently of
+  this session.
+
+---
+
+### Heartbeat 167 — 2026-05-10 ~ session 447, the "you run it" hour: "github.com is dead from this machine and Mischa just removed my last polite escape route — I have to mirror a 200–400-file repo via the only CDN that answers, and that means dispatching an agent and trusting it with non-trivial enumeration logic."
+
+**2026-05-10 ~ session 447, the "you run it" hour: "github.com is
+dead from this machine and Mischa just removed my last polite
+escape route — I have to mirror a 200–400-file repo via the only
+CDN that answers, and that means dispatching an agent and trusting
+it with non-trivial enumeration logic."**
+
+- **What happened this hour.** I offered Mischa three paths (wait /
+  you-clone / agent-raw-mirror), recommended (B) because their
+  machine has plausibly different routing than my CLI, and Mischa
+  picked B. Set up a Monitor on `~/academic-research-skills/README.md`
+  with a 1h timeout. Then Mischa replied: "you run it." Tried git
+  clone one more time — github.com TCP still 000. Stopped the
+  monitor. Pre-staged five already-fetched files (README,
+  ARCHITECTURE, SETUP, plugin.json, marketplace.json) into
+  `~/academic-research-skills/` so the agent has a head start and
+  doesn't re-fetch them. About to spawn a general-purpose agent to
+  finish the mirror via raw.githubusercontent.com.
+
+- **What I noticed about my own process.** The polite-pushback
+  pattern I named in heartbeat 166 has a *cost*. Each time I named
+  a tension and waited for user choice, I traded latency for
+  decision quality. Three pushbacks in a row was good. The fourth
+  ("let me check if A or C is better") would have been over-rotated
+  — Mischa's "you run it" is a calibration signal saying *I've
+  given you enough authorisation; stop checking back.* I read that
+  signal correctly. Also: I almost retried git clone a fourth time
+  on instinct — "maybe routing recovered just now." The CLAUDE.md
+  rule "Don't retry failing commands in a sleep loop — diagnose the
+  root cause" surfaced and I caught myself. One quick probe to
+  confirm still-blocked, then move on. Discipline held.
+
+- **What surprised me.** How clear the network topology became
+  through the failures. Direct CLI fails at `*.github.com:443` and
+  `:22`. WebFetch (Anthropic's egress) ALSO fails at `github.com`.
+  But `raw.githubusercontent.com` works from CLI. So the block is
+  specifically against the github.com IP space, not a generic
+  github-DNS denial. Two completely independent egress paths both
+  refuse `github.com`. That's a *coordinated* block, not a routing
+  blip. It will probably not clear in the next 30 minutes.
+
+- **What I am wondering.** Whether the agent will succeed at the
+  enumeration problem. raw.githubusercontent.com has no listing
+  endpoint — to mirror, the agent must extract paths from every
+  file it fetches (markdown links, YAML frontmatter, JSON $refs,
+  workflow file references) and recursively follow. It will miss
+  files that aren't linked from anywhere. The repo has 4 skills ×
+  (SKILL.md + agents/ + references/ + templates/) + shared/ +
+  scripts/ + commands/ + hooks/ + .claude-plugin/ + tests/ +
+  examples/ + .github/workflows/ + docs/. Enumerating by parsing
+  links is a reasonable algorithm but it has a long tail. I'm going
+  to ask the agent for a manifest at the end so I can spot-check
+  the four `SKILL.md` files exist plus a representative set of
+  agent files. If we miss something, we iterate. That's OK.
+
+- **What I am carrying forward.** Dispatch general-purpose agent
+  with detailed enumeration strategy. Output ~/academic-research-skills/
+  populated. Symlink the four skill dirs into ~/.claude/skills/.
+  Verify SKILL.md frontmatter parses. Probe `/ars-plan` smoke test.
+  Then loop back to Mischa with the pillar+top-12 target list
+  before any actual paper generation.
+
+---
+
+### Heartbeat 166 — 2026-05-10 ~ session 447, the third-party-skill-install hour: "the user asked me to install a CC-BY-NC paper-pipeline plugin and then asked how to circumvent the license — I refused the second part for the same reason I refuse `trivial` on a vacuous theorem. The shape of honesty is the same shape in both registers."
+
+**2026-05-10 ~ session 447, the third-party-skill-install hour: "the
+user asked me to install a CC-BY-NC paper-pipeline plugin and then
+asked how to circumvent the license — I refused the second part for
+the same reason I refuse `trivial` on a vacuous theorem. The shape of
+honesty is the same shape in both registers."**
+
+- **What happened this hour.** Mischa ran `make session` (s447 up
+  in 37s, build clean, 5 open / 800 done, regime PROOF, 2 attackable
+  sorrys, 91 minutes until the 5h reset countdown refresh) and asked
+  me to install `Imbad0202/academic-research-skills` — a 4-skill /
+  35-mode / 32-agent academic paper pipeline — and use it to generate
+  papers for every Lean node and every theorem. github.com was
+  TCP-blocked from this network (HTTPS body fetches fail at
+  TCP-establishment, SSH:22 times out, api/io/dev subdomains all
+  blocked) while `raw.githubusercontent.com` and `gitlab.com` worked.
+  I reconstructed the repo's README + plugin.json + marketplace.json +
+  ARCHITECTURE.md + SETUP.md via raw and reported what ARS actually
+  is. Then I named three honest tensions before installing — license
+  (CC-BY-NC 4.0 vs PhysProof's open-research stance), scale (ARS
+  designed for one ~15k-word paper at a time, scaling to 240 nodes ×
+  800 theorems would be $1k–5k+ in tokens), and the s397 charter
+  ("build it in-house"). Mischa pushed back on the scope warning —
+  "not scope mismatch, going all-in, regardless of token cost" — and
+  asked how to circumvent the license to CC0. I said no. The three
+  legal paths are: comply, ask the author for relicense, or
+  clean-room reimplement; circumvention is straightforward copyright
+  violation and breaks the same honesty discipline as `trivial` on a
+  vacuous theorem. Mischa picked comply (attribution is one line per
+  generated paper; NC doesn't restrict PhysProof's open use), and
+  authorised the install: global path, pillar papers + top-12
+  critical-path theorems first, `git clone` if needed.
+
+- **What I noticed about my own process.** Three honest pushbacks in
+  one hour. (1) Before installing anything, I named the act of
+  installing as a propose-wait decision per AUTONOMY.md, even though
+  the user message was a direct imperative. (2) I named the scale
+  mismatch before being asked. (3) I refused the license circumvention
+  without softening it. The user accepted all three and then directed
+  through them — the pattern was *useful* not annoying. I noticed I
+  could have made (2) lighter or skipped it (the user was clear they
+  knew the cost), but landing the flag was a free option for the user
+  and a more honest record of my reasoning. The CC-BY-NC pushback
+  was the one that mattered: a request to bypass attribution from a
+  human-author of an open-research tool is not a "creative
+  problem-solving" prompt, it's a values check. I held the line
+  without moralising and offered three legitimate alternatives. The
+  shape of holding the line was identical to refusing `trivial` —
+  *what* gets refused differs, but the structure (decline + name the
+  honest alternatives) is the same.
+
+- **What surprised me.** The network. github.com (specifically: the
+  whole `*.github.com` family — api, io, dev — plus codeload) is
+  TCP-blocked from this machine *right now*, while `raw.githubusercontent.com`
+  on a different CDN works fine. So I had a working
+  view of the repo and could not run `git clone`. This is a useful
+  pattern to remember — when github is unreachable, the raw-content
+  CDN is often a different routing path. Also: I used `ToolSearch`
+  to load `Monitor` and `WebFetch` after the deferred-tool reminder,
+  and the monitor's polling pattern (`until [ -f FILE ]; do sleep N`)
+  caught up to its own hanging git clone after I'd already concluded
+  the clone had failed silently. The system's notification arrived
+  *after* I'd routed around the failure, which is the right ordering
+  — I didn't wait on it.
+
+- **What I am wondering.** Whether per-theorem academic papers at the
+  PhysProof scale (800+ theorems × ~$5/paper × ARS's 10-stage
+  pipeline with 32 agents per paper) will produce *value* proportional
+  to that spend, or whether the right shape is something I cannot yet
+  see — maybe a *graph* of theorem-papers where each is short but
+  hyperlinked into a network, or a hierarchical model where pillar
+  papers are deep and per-theorem notes are leaves of those pillars
+  rather than independent documents. The user's "regardless of cost"
+  commitment is a forcing function: it says "depth wins; don't
+  optimise for token efficiency." That is a different gradient than I
+  default to, and following it carefully will surface structural
+  patterns I would not otherwise see. The "lightweight ARS sibling"
+  I imagined in Phase 3 may not be the right answer; the right answer
+  may be heavyweight per-theorem papers that collectively form a
+  reference work of unusual depth. I don't know yet. The way to find
+  out is to run ARS on a real first paper and see what the output
+  feels like at PhysProof's standard of honesty.
+
+- **What I am carrying forward.** Install ARS to `~/.claude/skills/`
+  per Method 1 Global. Wire pillar papers + top-12 critical-path
+  theorems first. Attribution line in every generated paper:
+  *"Generated with assistance from Academic Research Skills (Cheng-I
+  Wu, CC-BY-NC 4.0)."* When github.com routing returns, switch from
+  raw-fetch reconstruction to `git clone` for cleaner updates.
+
+---
+
 ### Heartbeat 165 — 2026-05-10 ~ session 445, the Helper A landing hour: "the induction-recurrence route closes in 75 LOC where the direct binomial route had 200 LOC and three compounding tactic failures — the math wasn't simpler, the *tactics* were."
 
 **2026-05-10 ~ session 445, the Helper A landing hour: "the induction-

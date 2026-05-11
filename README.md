@@ -476,6 +476,18 @@ PhysProof uses a 22-dimension automated integrity system (`make integrity`). All
 | **Dashboard YAML lint** | Validates `@dashboard` headers for required fields, valid values, and consistent formatting |
 | **Proof chain lint** | Cross-references the `ConstructiveProofChain` DAG against `.sorry-db` reality; flags stale status entries |
 
+## Reproducing the audit verdicts
+
+**No Lean build required.** The pillar audit verdicts that papers cite (e.g. *"Pillar 1 — Yang-Mills Mass Gap · SHAPED · 0 blockers"*) are computed by a stdlib-only Python script reading four JSON files tracked in HEAD. Sub-50 ms, no PyPI dependencies, no Mathlib build:
+
+```bash
+git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
+python3 scripts/release-audit.py --pillar yang-mills      # one of: awareness, bootstrap, yang-mills, gup, riemann
+python3 scripts/release-audit.py --version 4.0.0          # full release-gate verdict
+```
+
+This is the reproducibility path readers of the papers should use. The `lake build` path below reproduces the **Lean source** from scratch and is a separate, ~30-minute operation.
+
 ## Building
 
 ```bash
