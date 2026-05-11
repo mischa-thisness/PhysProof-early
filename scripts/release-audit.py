@@ -198,17 +198,31 @@ def _eval_pillar(pillar_key: str, criteria: dict) -> Dict[str, Any]:
                 pass  # already handled above
         elif kind in ("mathlib_pr", "mathlib_pr_series", "infrastructure"):
             # These are tracked by mathlib-contribution-tracker; treat as named-blocker
-            # if they appear in the ledger as in-flight, they don't gate the pillar
+            # cleared only if they appear in the ledger AND status is in-flight.
+            # Same filter the v4.0.0 release-gate uses at _eval_mathlib_upstream.
             ledger = _load_json(MATHLIB_CONTRIB_PATH) or {}
             entries = ledger.get("entries") or []
-            ledger_match = any(name in (e.get("linked_axioms") or [])
-                              or name == e.get("name")
-                              for e in entries)
+            in_flight_statuses = ("filed", "in-review", "merged")
+            ledger_match = any(
+                (name in (e.get("linked_axioms") or []) or name == e.get("name"))
+                and e.get("status") in in_flight_statuses
+                for e in entries
+            )
             if not ledger_match:
+                # Look up the entry's current status (if drafted-but-not-filed) for a clearer message
+                drafted = any(
+                    (name in (e.get("linked_axioms") or []) or name == e.get("name"))
+                    and e.get("status") not in in_flight_statuses
+                    for e in entries
+                )
+                reason = (
+                    "drafted in ledger but not yet filed (need status in {filed,in-review,merged})"
+                    if drafted else "not in mathlib-contributions ledger"
+                )
                 blockers.append({
                     "kind": kind,
                     "name": name,
-                    "reason": "not in mathlib-contributions ledger",
+                    "reason": reason,
                     "action": b.get("action"),
                     "estimated_sessions": b.get("estimated_sessions"),
                 })
