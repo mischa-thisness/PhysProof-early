@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-10T14:04:45.103166",
+  "generated": "2026-05-11T14:28:58.577728",
   "stats": {
     "total": 5,
     "total_sorry_tokens": 5,
@@ -4913,7 +4913,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1455,
+      "line": 1555,
       "name": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
@@ -4930,9 +4930,9 @@
       "blocks": [
         "stones_theorem"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-05-10T14:34:47.610525",
+      "last_attempt_notes": "[success] decomposition:helper-pointwise-taylor-remainder: Helper A (cpow_taylor_remainder_pointwise) landed sorry-free, ~75 LOC. Pointwise binomial Taylor remainder bound |(t+h)^n - t^n - n h t^(n-1)| \u2264 \u2016h\u2016\u00b2 \u00b7 n(n-1)/2 \u00b7 (\u2016t\u2016+\u2016h\u2016)^(n-2). Proof by induction on n using recurrence R_{n+1} = (t+h)\u00b7R_n + n\u00b7h\u00b2\u00b7t^(n-1). Tight n(n-1)/2 coefficient (not loose 2^n) needed for downstream summability at radius \u2016t\u2016+\u2016h\u2016 < o.radius. Main theorem still sorry \u2014 needs Helper B (summability) + assembly.",
       "tags": [
         "charter-layer-1",
         "nelson-step-2"
@@ -4946,11 +4946,27 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 445,
+          "strategy": "verification:statement-honest-check",
+          "result": "success",
+          "reason": "Pre-attempt checklist passed: vacuity \u2713 (t=h=0 inhabits, LHS=0); circularity \u2713 (binomial expansion \u2260 conclusion); conditional-form \u2713 (conclusion \u2203C does not appear in hypotheses); type \u2713 (\u2203C : \u211d, 0 \u2264 C); counterexample search \u2713 (trivial cases satisfied by C=0).",
+          "timestamp": "2026-05-10T14:11:54.391679"
+        },
+        {
+          "session": 445,
+          "strategy": "decomposition:helper-pointwise-taylor-remainder",
+          "result": "success",
+          "reason": "Helper A (cpow_taylor_remainder_pointwise) landed sorry-free, ~75 LOC. Pointwise binomial Taylor remainder bound |(t+h)^n - t^n - n h t^(n-1)| \u2264 \u2016h\u2016\u00b2 \u00b7 n(n-1)/2 \u00b7 (\u2016t\u2016+\u2016h\u2016)^(n-2). Proof by induction on n using recurrence R_{n+1} = (t+h)\u00b7R_n + n\u00b7h\u00b2\u00b7t^(n-1). Tight n(n-1)/2 coefficient (not loose 2^n) needed for downstream summability at radius \u2016t\u2016+\u2016h\u2016 < o.radius. Main theorem still sorry \u2014 needs Helper B (summability) + assembly.",
+          "timestamp": "2026-05-10T14:34:47.610525"
+        }
+      ],
       "proof_kind": "open"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1492,
+      "line": 1605,
       "name": "lemma AnalyticOrbit.hasDerivAt_expOrbit_general",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
@@ -32135,7 +32151,7 @@
       "kind": "theorem",
       "decl_name": "bits_to_geometry_unconditional",
       "status": "done",
-      "difficulty": "very-hard",
+      "difficulty": "hard",
       "sorry_count": 0,
       "description": "**UNCONDITIONAL bits_to_geometry \u2014 OPEN.**  The bits-to-geometry bridge stated WITHOUT the opaque `BitsToGeometryHolds` wrapper: every locally finite causal set admits a Lorentzian-manifold target car",
       "strategy": "",
@@ -32185,7 +32201,8 @@
           "reason": "Explicit .{0} universe annotation on LorentzianManifold resolved the s440 universe-mismatch; used C itself as M.carrier with CausalSet partial order as causal order, identity as embedding",
           "timestamp": "2026-05-10T13:36:27.450428"
         }
-      ]
+      ],
+      "calibration_source": "auto-calibrate (de-escalation)"
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",

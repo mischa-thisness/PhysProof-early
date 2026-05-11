@@ -1,9 +1,9 @@
 {
-  "generated": "2026-05-10T16:55:50.583522",
-  "total_triaged": 5,
+  "generated": "2026-05-11T17:32:11.535450",
+  "total_triaged": 6,
   "verdicts": {
     "SUSPICIOUS": 1,
-    "UNKNOWN": 4
+    "UNKNOWN": 5
   },
   "results": [
     {
@@ -25,6 +25,18 @@
         "has boundedness condition"
       ],
       "blocks_count": 1
+    },
+    {
+      "name": "it_from_bit_not_LHV_unconditional",
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 764,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 2
     },
     {
       "name": "lattice_to_wightman_unconditional_strong",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-11T16:26:00.981361",
+  "generated": "2026-05-11T17:32:10.934135",
   "stats": {
     "total": 6,
     "total_sorry_tokens": 6,
@@ -4961,7 +4961,8 @@
           "reason": "Helper A (cpow_taylor_remainder_pointwise) landed sorry-free, ~75 LOC. Pointwise binomial Taylor remainder bound |(t+h)^n - t^n - n h t^(n-1)| \u2264 \u2016h\u2016\u00b2 \u00b7 n(n-1)/2 \u00b7 (\u2016t\u2016+\u2016h\u2016)^(n-2). Proof by induction on n using recurrence R_{n+1} = (t+h)\u00b7R_n + n\u00b7h\u00b2\u00b7t^(n-1). Tight n(n-1)/2 coefficient (not loose 2^n) needed for downstream summability at radius \u2016t\u2016+\u2016h\u2016 < o.radius. Main theorem still sorry \u2014 needs Helper B (summability) + assembly.",
           "timestamp": "2026-05-10T14:34:47.610525"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
@@ -13364,7 +13365,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13400,7 +13402,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13436,7 +13439,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "attempt_history": [
@@ -29425,7 +29429,8 @@
           "reason": "Stub-only: honest _unconditional companion to it_from_bit_not_LHV (s242 conditional-form) per s247 convention. Surfaced by Bootstrap \u00a78 drafter during s448 pillar paper drafting. Retirement path documented in NOTE: ~40-80 LOC bridge composing gapDetectorUnary_correct (BF) + bells_theorem (LHV exclusion).",
           "timestamp": "2026-05-11T16:26:27.560855"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -31197,7 +31202,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -45152,5 +45158,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

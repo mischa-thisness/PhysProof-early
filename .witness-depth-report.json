@@ -1,9 +1,9 @@
 {
-  "generated": "2026-05-10T22:56:09.185227+00:00",
+  "generated": "2026-05-11T23:32:30.434450+00:00",
   "stats": {
-    "companions_total": 52,
+    "companions_total": 53,
     "by_classification": {
-      "axiom-shim": 26,
+      "axiom-shim": 27,
       "smuggle-only": 5,
       "type-equivalent": 3,
       "specification": 12,
@@ -974,6 +974,56 @@
         "classification": "specification"
       },
       "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "it_from_bit_not_LHV",
+      "conditional": {
+        "name": "it_from_bit_not_LHV",
+        "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+        "line": 699,
+        "kind": "?",
+        "hypotheses": [
+          "h_bell",
+          "h_bf",
+          "model",
+          "spec",
+          "\u00ac",
+          "\u2203"
+        ],
+        "conclusion_preview": "BF gap detection operates on classical measurement outcomes\n       (`h_bf`), and no LHV reproduces quantum correlations "
+      },
+      "unconditional": {
+        "name": "it_from_bit_not_LHV_unconditional",
+        "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+        "line": 764,
+        "status": "open",
+        "tags": [],
+        "hypotheses": [
+          "model",
+          "spec",
+          "\u00ac",
+          "\u2203"
+        ],
+        "conclusion_preview": "(\u2203 spec : FiniteSpectrum, \u2203 prog fuel,\n        bfRunOnInput prog (encodeUnary spec) fuel =\n          some [if hasGap spe"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_bell",
+          "h_bf"
+        ],
+        "shared_hypotheses": [
+          "model",
+          "spec",
+          "\u00ac",
+          "\u2203"
+        ],
+        "witness_axioms": [
+          "placeholder"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "sorry-db-suffix"
     },
     {
       "pair_name": "lattice_to_wightman",

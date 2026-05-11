@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-11T14:11:23-06:00 -->
+<!-- Last updated: 2026-05-11T17:32:32-06:00 -->
 
 ## Current Project State
 
@@ -725,10 +725,10 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 5
+- Open: 6
 - Done: 800 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 2
+- Ready: 3
 - Blocked: 0
 - Stuck: 3
 
@@ -747,7 +747,7 @@ Build completed successfully.
 - `bosonSym_re_inner_nonneg` — session 237
 
 ### Sessions Completed
-       446 sessions
+       447 sessions
 
 ### Next Priority
 Top 2 proof targets
@@ -756,9 +756,9 @@ Top 2 proof targets
       PhysProof/Targets/MassGapFromLattice.lean:1542
       Difficulty: very-hard  |  Unblocks: 2  |  Attempts: 0
    2. lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
+      PhysProof/Analysis/AnalyticOrbit.lean
+      Difficulty: hard       |  Unblocks: 1  |  Attempts: 2
 
 ### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
-
-### Predictions for next session
-(Format: `target` (file): DIFFICULTY — approach, lines, key r
+Session 446 stub did not record explicit predictions. The implicit
+prediction "ARS inst

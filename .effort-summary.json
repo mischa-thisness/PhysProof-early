@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-10T22:55:57Z",
+  "generated_at": "2026-05-11T23:32:18Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,11 +8,11 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 5,
-    "total_attackable": 2,
+    "total_open": 6,
+    "total_attackable": 3,
     "total_fatigued_blocker": 0,
     "total_permanent": 3,
-    "red": 2,
+    "red": 3,
     "yellow": 0,
     "green": 0,
     "zero_attempts": 1,
@@ -58,6 +58,37 @@
       "sessions_touched": [],
       "unmet": [
         "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem it_from_bit_not_LHV_unconditional",
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 764,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [
+        448
+      ],
+      "unmet": [
+        "attempts 1/5",
         "strategy families 0/3",
         "probes 0/3",
         "mathlib searches 0/1",
