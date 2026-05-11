@@ -13,6 +13,8 @@ import { AWARENESS_PAPER_HTML, AWARENESS_FIGURES } from './assets/awareness-pape
 import { IN_VERSE_PAPER_HTML, IN_VERSE_FIGURES } from './assets/in-verse-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
 import { BOOTSTRAP_PAPER_HTML, BOOTSTRAP_FIGURES } from './assets/bootstrap-paper.js';
+import { GUP_PAPER_HTML, GUP_FIGURES } from './assets/gup-paper.js';
+import { RIEMANN_PAPER_HTML, RIEMANN_FIGURES } from './assets/riemann-paper.js';
 
 function escapeHtml(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -300,6 +302,54 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
         var btFigSvg = BOOTSTRAP_FIGURES[btFigName];
         if (!btFigSvg) return new Response("Figure not found", { status: 404 });
         return new Response(btFigSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // GUP pillar paper — "Grand Unified Proof: the Dependency Graph" (Papers/gup/)
+      if (path === "/gup" || path === "/gup/") {
+        return new Response(GUP_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/gup/figures/") && path.endsWith(".svg")) {
+        var gupFigName = path.slice("/gup/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(gupFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var gupFigSvg = GUP_FIGURES[gupFigName];
+        if (!gupFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(gupFigSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // Riemann pillar paper — "Riemann Hypothesis: The Berry-Keating Spectral Bridge as a Lean 4 Dependency Object" (Papers/riemann/)
+      if (path === "/riemann" || path === "/riemann/") {
+        return new Response(RIEMANN_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/riemann/figures/") && path.endsWith(".svg")) {
+        var rhFigName = path.slice("/riemann/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(rhFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var rhFigSvg = RIEMANN_FIGURES[rhFigName];
+        if (!rhFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(rhFigSvg, {
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"

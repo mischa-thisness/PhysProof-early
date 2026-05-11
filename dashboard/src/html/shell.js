@@ -7716,9 +7716,22 @@ function renderDetail() {
     'Targets/NeuralVerification',
     'Physics/Quantum/BellTheorem'
   ];
+  var _gupScopePrefixes = [
+    'Physics/GUT/',
+    'Targets/GrandUnification',
+    'Algebra/LieGroup/SOConnectivity'
+  ];
+  var _riemannScopePrefixes = [
+    'Analysis/UnboundedOperator/',
+    'Analysis/PVMIntegration',
+    'Targets/RiemannHypothesis',
+    'Axioms/MathLibDebt' // Berry-Keating retirement plan lives here; shared with YM scope
+  ];
   var _nf = String(n.file || '');
   var _isYMScope = _ymScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
   var _isBootstrapScope = _bootstrapScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
+  var _isGUPScope = _gupScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
+  var _isRiemannScope = _riemannScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
   if (_isYMScope) {
     html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
          +    '\u{1F4C4} '
@@ -7739,6 +7752,28 @@ function renderDetail() {
          +    'Bootstrap Pillar Paper'
          +    '</a>'
          +    ' <span style="color:var(--text3);font-size:10px">— It from Bit, Compiled (30/31 green)</span>'
+         +  '</div>';
+  }
+  if (_isGUPScope) {
+    html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
+         +    '\u{1F4C4} '
+         +    '<a href="/gup" target="_blank" rel="noopener" '
+         +       'style="color:var(--amber,#d29922);border-bottom:1px dotted var(--amber,#d29922);text-decoration:none" '
+         +       'title="Open the GUP pillar paper (Grand Unified Proof: the Dependency Graph — HTML, MathJax-rendered)">'
+         +    'GUP Pillar Paper'
+         +    '</a>'
+         +    ' <span style="color:var(--text3);font-size:10px">— Grand Unified Proof, graph-and-capstone</span>'
+         +  '</div>';
+  }
+  if (_isRiemannScope) {
+    html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
+         +    '\u{1F4C4} '
+         +    '<a href="/riemann" target="_blank" rel="noopener" '
+         +       'style="color:var(--red,#ff7b72);border-bottom:1px dotted var(--red,#ff7b72);text-decoration:none" '
+         +       'title="Open the Riemann pillar paper (Berry-Keating spectral bridge as a Lean 4 dependency object — HTML, MathJax-rendered)">'
+         +    'Riemann Pillar Paper'
+         +    '</a>'
+         +    ' <span style="color:var(--text3);font-size:10px">— Berry-Keating spectral bridge, 167 years on</span>'
          +  '</div>';
   }
 
