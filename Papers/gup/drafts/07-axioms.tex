@@ -1,0 +1,654 @@
+% §7 The 11 axioms in GUP scope + 3 infrastructure blockers
+% Grand Unified Proof pillar paper.
+% Drafted per Papers/gup/CHAPTER-PLAN.md v2 §7 spec (lines 516--605).
+% 3500--4500 words total. Two-part structure:
+%   Part A — 11 GUP-scope axioms (scope methodology + axiom catalog) ~2300 w
+%   Part B — 3 named-open infrastructure blockers ~1500 w
+% Voice template: Papers/yang-mills/drafts/07-axioms.tex (encyclopedia
+% tone for the axiom catalog; mechanical tone for the blocker rows).
+% Cross-references to predrafting/03-axiom-inventory.md for HEAD verification.
+
+\label{sec:axioms}
+
+%---------------------------------------------------------------------
+% Scope methodology
+%---------------------------------------------------------------------
+\label{sec:axioms-methodology}
+
+The Grand Unified Proof pillar declares \emph{eleven} named-open
+axioms within its \Lean{scope\_paths}, all of which receive full
+treatment in Part~A below. The figure ``eleven'' is the strict
+pillar count obtained by enumerating every \Lean{axiom} (including
+\Lean{private axiom}) whose declaration site is a \Lean{.lean} file
+listed in \Lean{pillars["gup"]["scope\_paths"]} of
+\Lean{docs/pillar-criteria.json}~\cite{physproof_pillar_criteria},
+the canonical project source-of-truth that
+\Lean{scripts/release-audit.py} consumes. The canonical GUP scope is
+exactly two paths: \Lean{PhysProof/Physics/GUT/} and the single file
+\Lean{PhysProof/Targets/GrandUnification.lean}. A HEAD enumeration
+via \Lean{grep -rnE "^(private |noncomputable )?axiom "} over these
+two paths returns eleven hits, distributed as seven L3
+\Lean{mathlib-debt} entries and four L4
+\Lean{physics-extended} frontier-research entries. The
+\Lean{mathlibDebtItems} registry in
+\Lean{PhysProof/Axioms/MathLibDebt.lean} carries the four L4
+placeholders as official build-queue line items
+(lines~868--883); the seven L3 entries do not need separate
+registry tracking because each carries its named bibliographic
+referent inline at the declaration site.
+
+A pre-drafting audit recorded in
+\Lean{Papers/gup/predrafting/03-axiom-inventory.md} produced the
+eleven-row inventory against the same HEAD commit this paper cites.
+The audit corrects an earlier estimate (``ten axioms: six L3 plus
+four L4'') by surfacing one axiom the earlier table had missed:
+the \Lean{private axiom baez\_huerta\_commutative\_axiom} at
+\Lean{PhysProof/Physics/GUT/Spin10Model.lean:255}. The private
+declaration discharges the equation
+\Lean{inclSU5\_Spin10.comp inclSM = inclPS\_Spin10.comp inclSM\_PS}
+and is consumed exactly once, by the public theorem
+\Lean{baez\_huerta\_commutative} at line~273 of the same file. Its
+private-and-local pattern mirrors the Bootstrap pillar's
+\Lean{finite\_lattice\_gap\_decidable\_axiom}: a structural
+auxiliary that closes a single named identity inside a file rather
+than a generally-reusable result. Including it in the eleven-axiom
+total is the honest move; excluding it would mean drawing the
+pillar's open-axiom boundary at \Lean{public} declarations, which is
+not the policy \Lean{release-audit.py} applies elsewhere.
+
+Across the eleven, the distribution is structurally compact. Seven
+axioms (the entire L3 column) live in a single file,
+\Lean{Spin10Model.lean}, and constitute a coherent
+representation-theoretic cluster: the \Lean{Spin10} type itself,
+three Lean type-class instances making the type a topological group
+and a compact simple Lie group, two embeddings into \Lean{Spin10}
+from the candidate subgroups \Lean{SU5} and \Lean{PatiSalamGroup},
+and the private commutativity auxiliary tying the two embedding
+paths together. The remaining four axioms (the entire L4 column)
+are \Lean{*Holds.placeholder} declarations spread across three
+files: \Lean{Targets/GrandUnification.lean}, \Lean{PatiSalam.lean},
+and \Lean{SymmetryBreaking.lean}. Each L4 placeholder names a
+constructive-QFT-frontier result for which the physics literature
+carries the theorem but no Lean witness yet exists.
+
+%---------------------------------------------------------------------
+% Part A — 11 axiom catalog
+%---------------------------------------------------------------------
+\label{sec:axioms-catalog}
+
+The eleven axioms are ordered below by GUP-use count, the same
+ordering criterion the YM \S\ref{sec:axioms} spotlight applies. The
+``use'' count records call-sites within GUP-scope \Lean{.lean} files,
+not docstring mentions, computed by word-bounded \Lean{grep -rwn}
+followed by file-prefix filtering against
+\Lean{scope\_paths}~\cite{physproof_pillar_criteria}. Two of the
+eleven (\Lean{Spin10}, the two embeddings) carry pillar-wide
+multi-use; the remaining nine carry between two and four uses
+each, almost all of them inside the same file as the axiom itself.
+This is the inverse of the YM pillar's wide-use spread: in YM
+several axioms are consumed across more than ten files, in GUP no
+single axiom is consumed in more than one Lean module outside its
+declaration file.
+
+%---------------------------
+% A.1 — Spin10
+%---------------------------
+
+\subsubsection*{\#1 \quad \Lean{Spin10} \,---\, 21 GUP-uses}\label{ax:spin10}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/GUT/Spin10Model.lean:123} (1~LOC; multi-line docstring).
+\textbf{Level.} L3 (\Lean{mathlib-debt}; named-referent Killing-Cartan classification).
+\textbf{Bibliographic referent.} Killing-Cartan classification of compact simple Lie groups (Bourbaki, \emph{Groupes et alg\`{e}bres de Lie}); Lawson \& Michelsohn, \emph{Spin Geometry}, Ch.\ I; Baez \& Huerta, ``The Algebra of Grand Unified Theories,'' \emph{Bull.\ AMS} 47 (2010) 483--552, \S5.1 \cite{baez_huerta_2010}.
+
+\begin{verbatim}
+axiom Spin10 : Type
+\end{verbatim}
+
+\noindent The type \Lean{Spin10} is the simply-connected double cover
+of $SO(10)$, obtained as the intersection of $\text{Pin}(10)$ with
+the even Clifford-algebra subalgebra of $\mathrm{Cl}(10,0)$. The
+construction has dimension $10\cdot 9/2 = 45$ as a real Lie group,
+and is the largest of the three GUT-candidate gauge groups in the
+Spin(10) / Pati-Salam / SU(5) family. Inside PhysProof, the axiom
+abstracts the entire Clifford-algebra construction by exposing only
+\Lean{Spin10 : Type} with type-class instances supplied separately
+(see \#4--\#6 below). The twenty-one GUP-uses count every applied
+occurrence inside the GUP scope: instance declarations, embedding
+codomains, lemma statements (including the two embedding axioms
+\Lean{inclSU5\_Spin10} and \Lean{inclPS\_Spin10} that target it),
+and downstream capstone applications (\Lean{grand\_unified\_proof\_spin10},
+\Lean{instCompactSimpleSpin10}). \textbf{Retirement plan.} New file
+\Lean{PhysProof/Algebra/CliffordAlgebra/Spin10.lean}, approximately
+~1{,}200 LOC inside a co-retiring Spin(n) cluster (~3{,}500 LOC
+aggregate). The full construction requires real Clifford algebras
+$\mathrm{Cl}(p,q)$, the orthogonal group $O(p,q)$ as a
+\Lean{TopologicalGroup}, the \Lean{Pin(p,q)} group as a subgroup
+of the Clifford units, and \Lean{Spin(p,q)} as the
+even-subalgebra intersection, with the simply-connected covering
+established via $\pi_1(SO(n)) = \mathbb{Z}/2$ for $n \geq 3$. None
+of this currently exists in Mathlib, and the eight Spin10-cluster
+axioms in this section (counting embeddings) co-retire together as
+one Layer-6 build piece (compact simple Lie groups, in the s397
+charter's nomenclature \cite{physproof_charter_s397}).
+
+%---------------------------
+% A.2--3 — inclSU5_Spin10, inclPS_Spin10
+%---------------------------
+
+\subsubsection*{\#2 \quad \Lean{inclSU5\_Spin10} \,---\, 9 GUP-uses}\label{ax:inclSU5}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/GUT/Spin10Model.lean:201} (1~LOC; docstring ~10~LOC).
+\textbf{Level.} L3 (\Lean{mathlib-debt}; named-referent Baez-Huerta 2010 \S5.1).
+\textbf{Bibliographic referent.} Baez \& Huerta, op.\ cit.\ \cite{baez_huerta_2010}, \S5.1 Thm.\ 1: the embedding $SU(5) \hookrightarrow Spin(10)$ lifts the standard $SU(5) \to SO(10)$ action on $\mathbb{C}^5 \cong \mathbb{R}^{10}$ because $SU(5)$ is simply connected.
+
+\begin{verbatim}
+axiom inclSU5_Spin10 : SU5 →* Spin10
+\end{verbatim}
+
+\noindent The axiom records a Lie-group monoid homomorphism that
+encodes the Georgi-Glashow $\to$ Fritzsch-Minkowski compatibility:
+the $SU(5)$ unification is a sub-structure of the $Spin(10)$
+unification. The nine GUP-uses are all internal to
+\Lean{Spin10Model.lean} and \Lean{GrandUnification.lean}: the
+commutative-diagram theorem, the \Lean{grand\_unified\_proof\_spin10}
+capstone's hypothesis chain, the unconditional companion's tuple
+projections, and the four \Lean{instCompactSimpleSU5} /
+\Lean{instCompactSimpleSpin10} bridge instances. \textbf{Retirement
+plan.} Co-retires with \#1 inside
+\Lean{Algebra/CliffordAlgebra/Spin10.lean} (~200 additional LOC).
+The construction packages the matrix-level $SU(5) \to SO(10)$
+embedding (which is elementary linear algebra) with the lift to
+the double cover, which requires the universal-covering-space
+machinery available in Mathlib's
+\Lean{Topology.Algebra.OpenSubgroup} or via the
+\Lean{ContinuousMap.toCovering} idiom. The technical engine is
+$\pi_1(SU(5)) = 0$, established in Mathlib's
+\Lean{AlgebraicTopology.FundamentalGroupoid} infrastructure.
+
+\subsubsection*{\#3 \quad \Lean{inclPS\_Spin10} \,---\, 9 GUP-uses}\label{ax:inclPS}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/GUT/Spin10Model.lean:213} (1~LOC).
+\textbf{Level.} L3 (\Lean{mathlib-debt}; named-referent Baez-Huerta 2010 \S5.2).
+\textbf{Bibliographic referent.} Baez \& Huerta, op.\ cit.\ \cite{baez_huerta_2010}, \S5.2: the Pati-Salam group $PS \cong (\text{Spin}(6) \times \text{Spin}(4)) / \mathbb{Z}_2$ embeds into Spin(10) via the block embedding of Clifford algebras $\mathrm{Cl}(6,0) \otimes \mathrm{Cl}(4,0) \hookrightarrow \mathrm{Cl}(10,0)$.
+
+\begin{verbatim}
+axiom inclPS_Spin10 : PatiSalamGroup →* Spin10
+\end{verbatim}
+
+\noindent Companion to \#2: the same monoid-homomorphism shape, the
+same retirement co-location, the same nine internal use-sites
+(except the \Lean{grand\_unified\_proof\_spin10} capstone uses
+\Lean{inclSU5\_Spin10} preferentially, with this axiom carrying the
+Pati-Salam $\to$ Spin(10) path through the commutative diagram).
+\textbf{Retirement plan.} Co-retires with \#1 and \#2 inside
+\Lean{Algebra/CliffordAlgebra/Spin10.lean} (~250 additional LOC).
+The block-embedding construction requires Clifford-algebra tensor
+products, the Pati-Salam group as \Lean{(Spin(6) \times Spin(4)) /
+\mathbb{Z}_2} (i.e.\ as a topological-group quotient), and the
+$\mathbb{Z}_2$ kernel's relation to the diagonal center. Together,
+\#1, \#2, and \#3 form a tight algebraic triangle: every embedding
+between the three GUT-candidate groups goes through Spin(10) as
+the apex.
+
+%---------------------------
+% A.4 — Bekenstein
+%---------------------------
+
+\subsubsection*{\#4 \quad \Lean{BekensteinVerificationBoundHolds.placeholder} \,---\, 3 GUP-uses}\label{ax:bekenstein}
+
+\noindent\textbf{Declaration site.} \Lean{Targets/GrandUnification.lean:506} (2~LOC; opaque \Lean{Prop} declared line~505).
+\textbf{Level.} L4 (\Lean{physics-extended}; \Lean{frontier-research} tag in stratification).
+\textbf{Bibliographic referent.} Bekenstein, ``Universal upper bound on the entropy-to-energy ratio for bounded systems,'' \emph{Phys.\ Rev.\ D} 23 (1981) 287--298 \cite{bekenstein1981}; Wheeler, ``Information, Physics, Quantum,'' Proc.\ 3rd Int.\ Symp.\ Foundations of Quantum Mechanics (1989).
+
+\begin{verbatim}
+opaque BekensteinVerificationBoundHolds : Prop
+axiom BekensteinVerificationBoundHolds.placeholder :
+    BekensteinVerificationBoundHolds
+\end{verbatim}
+
+\noindent The axiom discharges one of four conjuncts in the
+\Lean{grand\_unified\_bootstrap} capstone of \S\ref{sec:capstones}:
+the verification-side claim that the Lean kernel running on
+physical silicon (a finite-volume bounded system) respects the
+Bekenstein entropy-to-energy bound, with the bound's content
+factoring through QCD confinement of quarks in the chip's
+silicon lattice. The \Lean{opaque} \Lean{Prop} pattern (introduced
+session~244 across the GUP pillar) replaces a previous \Lean{True}
+field, making the axiom-discharge visible to
+\Lean{detect-axiom-discharge.py}~\cite{physproof_charter_s397}. The
+three GUP-uses are: the bootstrap capstone's conditional form, the
+bootstrap unconditional companion, and the placeholder's
+\Lean{theorem} witness (line~509). \textbf{Retirement plan.}
+\Lean{frontier-research}: this entry does \emph{not} retire when
+Mathlib gains a missing piece of mathematical infrastructure; it
+waits on the underlying physics being formalised, specifically the
+finite-volume Bekenstein verification framework as a
+\Lean{ScreeningBound} predicate over \Lean{IsBoundedRegion}
+spacetime configurations. New file
+\Lean{PhysProof/Foundations/Bekenstein/VerificationBound.lean},
+estimated ~600--900 LOC, depending on how much of the spacetime
+infrastructure can be re-used from
+\Lean{Foundations/Holography/BekensteinBousso.lean} (where the
+Triangle pattern of sessions~276--279 already supplies the
+information-thermodynamic anchoring).
+
+%---------------------------
+% A.5 — baez_huerta_commutative_axiom
+%---------------------------
+
+\subsubsection*{\#5 \quad \Lean{baez\_huerta\_commutative\_axiom} (private) \,---\, 3 GUP-uses}\label{ax:baez-huerta}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/GUT/Spin10Model.lean:255} (2~LOC; docstring ~6~LOC).
+\textbf{Level.} L3 (\Lean{mathlib-debt}; named-referent Baez-Huerta 2010 Theorem 3).
+\textbf{Bibliographic referent.} Baez \& Huerta, op.\ cit.\ \cite{baez_huerta_2010}, Theorem~3 (Levi L.\ Conant Prize 2013): the commutative diagram tying $SU(5) \hookrightarrow \text{Spin}(10)$ and $PS \hookrightarrow \text{Spin}(10)$ together through the Standard Model.
+
+\begin{verbatim}
+private axiom baez_huerta_commutative_axiom :
+    inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS
+\end{verbatim}
+
+\noindent The unique private axiom in the GUP scope. It records
+the algebraic content of the Baez-Huerta result: every path from
+the Standard Model gauge group $G_{\text{SM}}$ to Spin(10) is the
+same embedding, irrespective of whether the path routes through
+SU(5) or through Pati-Salam. The three GUP-uses are: the private
+declaration itself, the consuming public theorem
+\Lean{baez\_huerta\_commutative} at line~273, and a single
+downstream reference inside the \Lean{grand\_unified\_proof\_spin10}
+capstone's hypothesis-discharge chain. Structurally it is a
+``thin'' axiom: a single homomorphism equation between two
+compositions of named L3 morphisms, with no analytic content
+beyond what the two embedding axioms already encode.
+\textbf{Retirement plan.} Co-retires with \#1--\#3 inside
+\Lean{Algebra/CliffordAlgebra/Spin10.lean} (~80 additional LOC).
+The proof, once the underlying embeddings are constructed
+concretely, is a direct Clifford-algebra calculation: both
+compositions take a Standard Model element $g \in G_{\text{SM}}$
+to the same Clifford-algebra unit, by routing through the same
+$SO(10)$ matrix representation and lifting along the same
+double-cover bundle. The retirement is short relative to its
+parents because all the construction is already done at retirement
+time; this axiom merely asserts the equation that follows.
+
+%---------------------------
+% A.6--8 — Spin10 instances
+%---------------------------
+
+\subsubsection*{\#6 \quad \Lean{Spin10.instGroup} \,---\, 2 GUP-uses}\label{ax:spin10-group}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/GUT/Spin10Model.lean:125} (1~LOC).
+\textbf{Level.} L3 (\Lean{mathlib-debt}; same retirement basket as \#1).
+\textbf{Bibliographic referent.} Killing-Cartan classification, same anchor as \#1.
+
+\begin{verbatim}
+axiom Spin10.instGroup : Group Spin10
+\end{verbatim}
+
+\noindent A type-class bookkeeping axiom: the Lean elaborator needs
+to know that \Lean{Spin10}, opaque as a \Lean{Type}, carries the
+\Lean{Group} type-class structure, with the abstract group
+multiplication and inverse operations inherited from the Clifford-
+algebra structure that the axiom hides. The two GUP-uses are the
+axiom declaration line and the immediately-following
+\Lean{instance : Group Spin10 := Spin10.instGroup} that lifts it
+into the type-class graph. \textbf{Retirement plan.} Co-retires
+with \#1: when \Lean{Spin10} becomes a defined type, the group
+structure on it is constructed alongside (Clifford units close
+under multiplication; the involution \emph{anti}homomorphism gives
+inversion). No separate LOC beyond what \#1 already commits.
+
+\subsubsection*{\#7 \quad \Lean{Spin10.instTopologicalSpace} \,---\, 2 GUP-uses}\label{ax:spin10-top}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/GUT/Spin10Model.lean:126} (1~LOC).
+\textbf{Level.} L3.
+
+\begin{verbatim}
+axiom Spin10.instTopologicalSpace : TopologicalSpace Spin10
+\end{verbatim}
+
+\noindent Companion bookkeeping to \#6: the Clifford-algebra-derived
+norm topology, expressed as a Lean type-class. Two GUP-uses match
+the same declaration / \Lean{instance ... := ...} pattern.
+\textbf{Retirement plan.} Co-retires with \#1 (~0 additional LOC).
+
+\subsubsection*{\#8 \quad \Lean{Spin10.instCompactSimpleLieGroup} \,---\, 2 GUP-uses}\label{ax:spin10-csg}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/GUT/Spin10Model.lean:131} (1~LOC).
+\textbf{Level.} L3.
+
+\begin{verbatim}
+axiom Spin10.instCompactSimpleLieGroup :
+    CompactSimpleLieGroup Spin10
+\end{verbatim}
+
+\noindent The third type-class bookkeeping axiom: \Lean{Spin10}
+satisfies the PhysProof predicate \Lean{CompactSimpleLieGroup},
+which the \Lean{constructive\_yang\_mills\_existence\_axiom}
+consumes as a hypothesis (\S\ref{sec:no-clay-axiom}). This is the
+load-bearing axiom for the inheritance chain that allows
+\Lean{grand\_unified\_proof\_spin10\_unconditional} to discharge
+against the YM unconditional capstone with $G := \text{Spin}(10)$.
+\textbf{Retirement plan.} The most substantial of the three Spin10
+instance axioms. Co-retires with \#1 inside the same file, but
+requires the full \Lean{CompactSimpleLieGroup} field structure:
+\Lean{topGroup}, \Lean{noSmallSubgroups}, simplicity of the Lie
+algebra $\mathfrak{spin}(10)$, and compactness as a topological
+space. The \Lean{noSmallSubgroups} field is the field that Part~B
+blocker \#3 addresses (see below); its retirement depends on the
+\Lean{noSmallSubgroups} chain closing. Estimated ~150 LOC inside
+\Lean{Algebra/CliffordAlgebra/Spin10.lean}.
+
+%---------------------------
+% A.9--11 — Three L4 placeholders
+%---------------------------
+
+\subsubsection*{\#9 \quad \Lean{PatiSalamSpinIsomorphismHolds.placeholder} \,---\, 2 GUP-uses}\label{ax:pati-salam-iso}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/GUT/PatiSalam.lean:620} (2~LOC; opaque \Lean{Prop} at line~619).
+\textbf{Level.} L4 (\Lean{physics-extended}; \Lean{frontier-research}).
+\textbf{Bibliographic referent.} Pati \& Salam, ``Lepton number as the fourth color,'' \emph{Phys.\ Rev.\ D} 10 (1974) 275 \cite{pati_salam_1974}; Baez \& Huerta, op.\ cit., \S4.2.
+
+\begin{verbatim}
+opaque PatiSalamSpinIsomorphismHolds : Prop
+axiom PatiSalamSpinIsomorphismHolds.placeholder :
+    PatiSalamSpinIsomorphismHolds
+\end{verbatim}
+
+\noindent The structural-isomorphism content of the Pati-Salam
+result: $PS \cong (\text{Spin}(6) \times \text{Spin}(4)) / \mathbb{Z}_2$.
+A theorem in the physics literature (modern presentations
+factor it through the Clifford-algebra tensor product), not yet a
+theorem in Lean. The two GUP-uses are the placeholder declaration
+and a single consumer \Lean{theorem patiSalam\_spin\_isomorphism}
+at line~622 that records the equivalence as a hypothesis-free
+result inside the Pati-Salam file. \textbf{Retirement plan.}
+\Lean{frontier-research}: depends on the Clifford-algebra
+infrastructure of \#1, plus a $\mathbb{Z}_2$-quotient construction
+on topological groups, plus the explicit identification of the
+center element. Estimated ~400--600 LOC inside
+\Lean{Algebra/CliffordAlgebra/Spin10.lean} once the parent
+infrastructure lands.
+
+\subsubsection*{\#10 \quad \Lean{ElitzurTheoremHolds.placeholder} \,---\, 2 GUP-uses}\label{ax:elitzur}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/GUT/SymmetryBreaking.lean:656} (2~LOC; opaque \Lean{Prop} at line~655).
+\textbf{Level.} L4 (\Lean{physics-extended}; \Lean{frontier-research}).
+\textbf{Bibliographic referent.} Elitzur, ``Impossibility of spontaneously breaking local gauge symmetries,'' \emph{Phys.\ Rev.\ D} 12 (1975) 3978 \cite{elitzur_1975}; Osterwalder \& Seiler, ``Gauge field theories on a lattice,'' \emph{Ann.\ Phys.} 110 (1978) 440 \cite{osterwalder_seiler_1978}.
+
+\begin{verbatim}
+opaque ElitzurTheoremHolds : Prop
+axiom ElitzurTheoremHolds.placeholder : ElitzurTheoremHolds
+\end{verbatim}
+
+\noindent Elitzur's 1975 theorem: in a lattice gauge theory with
+compact gauge group, the expectation value of any gauge-non-invariant
+local operator is exactly zero; the ``Higgs condensate'' as a
+gauge-symmetry-breaking VEV is a gauge artifact. Together with \#11
+this axiom encodes the canonical physics-side reformulation of the
+Higgs mechanism for the GUP pillar: gauge symmetry is not broken,
+only the spectrum of gauge-invariant composite operators changes.
+\textbf{Retirement plan.} \Lean{frontier-research}: depends on the
+full constructive lattice gauge theory measure on a compact group
+\cite{osterwalder_seiler_1978} plus an absolute-continuity argument
+on gauge orbits. This is constructive QFT proper; estimated
+~1{,}500--2{,}000 LOC inside a new file
+\Lean{PhysProof/Physics/QFT/Lattice/ElitzurTheorem.lean} that
+co-builds the lattice-gauge measure infrastructure together with
+Layer~12 of the s397 charter
+\cite{physproof_charter_s397}. The retirement does
+\emph{not} thread through Mathlib's analytic infrastructure
+directly; it requires PhysProof's own measure-theoretic
+construction.
+
+\subsubsection*{\#11 \quad \Lean{FmsMechanismHolds.placeholder} \,---\, 2 GUP-uses}\label{ax:fms}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/GUT/SymmetryBreaking.lean:681} (2~LOC; opaque \Lean{Prop} at line~680).
+\textbf{Level.} L4 (\Lean{physics-extended}; \Lean{frontier-research}).
+\textbf{Bibliographic referent.} Fröhlich, Morchio, \& Strocchi, ``Higgs phenomenon without symmetry breaking order parameter,'' \emph{Nucl.\ Phys.\ B} 190 (1981) 553--582; \emph{Phys.\ Lett.\ B} 97 (1980) 249 \cite{frohlich_morchio_strocchi_1981}.
+
+\begin{verbatim}
+opaque FmsMechanismHolds : Prop
+axiom FmsMechanismHolds.placeholder : FmsMechanismHolds
+\end{verbatim}
+
+\noindent The Fröhlich-Morchio-Strocchi reformulation of the Higgs
+mechanism, in dialogue with \#10: the physical content of
+electroweak symmetry breaking is fully captured by gauge-invariant
+composite operators $\Phi^\dagger\Phi$, $\Phi^\dagger D_\mu\Phi$,
+and the radial mode of $\Phi^\dagger\Phi$, with no need to invoke
+a non-zero VEV of $\Phi$ itself. The two GUP-uses are the
+declaration and the single consuming \Lean{theorem
+fms\_mechanism\_statement} at line~683. \textbf{Retirement plan.}
+\Lean{frontier-research}: tightly coupled to \#10, retires together
+in the same lattice-gauge-theory construction. Specifically it
+requires bound-state spectrum analysis of the gauge-invariant
+composite-operator algebra, a non-trivial step beyond what Elitzur's
+theorem alone provides. Estimated ~800--1{,}200 additional LOC on
+top of \#10's retirement, inside \Lean{PhysProof/Physics/QFT/Lattice/FMSMechanism.lean}.
+
+%---------------------------------------------------------------------
+% Closing observations (Part A)
+%---------------------------------------------------------------------
+
+The eleven entries divide cleanly along the L3/L4 boundary. The
+seven L3 axioms form a single representation-theoretic build piece
+(``the Spin(10) cluster'') with a credible retirement plan in
+~3{,}500 LOC of new \Lean{Algebra/CliffordAlgebra/} infrastructure,
+co-retiring all seven together. The four L4 placeholders each carry
+a named bibliographic referent but a less determinate retirement
+plan: each waits on a piece of constructive QFT infrastructure that
+PhysProof commits to building in-house per the s397 charter
+\cite{physproof_charter_s397}, but for which no specific layer of
+the YM construction stack \cite{physproof_ym_pillar} already supplies
+the framework. Among the four, the two
+\Lean{SymmetryBreaking.lean} placeholders (\#10, \#11) are the
+tightest pair: they retire together inside the same lattice-gauge-
+theory build. The Bekenstein placeholder (\#4) sits structurally
+adjacent to the Holography Triangle of
+\Lean{Foundations/Holography/BekensteinBousso.lean} and may co-retire
+with that infrastructure. The Pati-Salam isomorphism (\#9) is
+tightly coupled to the Spin(10) cluster's retirement: once
+Clifford algebras are built, the $PS \cong (\text{Spin}(6) \times
+\text{Spin}(4)) / \mathbb{Z}_2$ isomorphism follows by direct
+computation.
+
+A caveat on \Lean{frontier-research}: the project's
+\Lean{frontierResearchItems} mechanism (introduced sessions 341--342)
+distinguishes deliberately-deferred research-frontier physics from
+removable L5 placeholders. The four L4 placeholders carry this tag
+to make their retirement plans honestly conditional on physics being
+formalised, not on Mathlib catching up. If the underlying physics
+result is contested or unsettled, the placeholder accurately
+records ``this is what the physics literature says, awaiting Lean
+witness.'' For all four GUP placeholders the underlying physics is
+\emph{not} contested in the literature: Elitzur's theorem and the
+FMS mechanism are textbook constructive QFT results, the Pati-Salam
+isomorphism is an algebraic identity, and the Bekenstein
+verification-bound framing is the form Wheeler's ``Information,
+Physics, Quantum'' takes when applied to a finite-volume kernel.
+The placeholders are honest about what is open in Lean, not about
+what is open in physics.
+
+%---------------------------------------------------------------------
+% Part B — Three named-open infrastructure blockers
+%---------------------------------------------------------------------
+\label{sec:axioms-blockers}
+
+The eleven axioms above are open work distributed across the
+representation-theoretic and constructive-QFT levels of the pillar.
+A second category of open work sits at the \emph{infrastructure}
+level: pieces of the dependency graph that are gating downstream
+capstones but do not appear as axiom declarations. The pillar's
+\Lean{release-audit.py --pillar gup} verdict reports \emph{three}
+such infrastructure blockers~\cite{physproof_pillar_criteria}, each
+HEAD-verified in
+\Lean{Papers/gup/predrafting/03-axiom-inventory.md}, each carrying
+a named target file, a current-state description, and a rough
+retirement estimate. The verdict at the HEAD this paper cites is
+\emph{BLOCKED} with three named blockers, exit code zero; the
+\Lean{mathlib-contribution-tracker.py} ledger records each blocker
+as \Lean{drafted} status (the retirement plans exist as project
+issues; the in-house construction has not yet started).
+
+\subsubsection*{Blocker \#1 \quad \Lean{higgs\_mechanism}}\label{blocker:higgs}
+
+\noindent\textbf{Target file.} \Lean{PhysProof/Physics/GUT/SymmetryBreaking.lean}.
+\textbf{Kind.} \Lean{infrastructure} (in-house build target per the s397 charter).
+\textbf{Estimated retirement effort.} ~8 sessions.
+
+The Higgs mechanism in the GUP scope is the structural claim that
+the unifying gauge group $G$ (whether $SU(5)$, $\text{Spin}(10)$, or
+Pati-Salam) breaks to the Standard Model gauge group
+$G_{\text{SM}}$ via a VEV in an adjoint-or-spinor representation
+whose stabiliser is exactly $G_{\text{SM}}$. The file
+\Lean{SymmetryBreaking.lean} exists at HEAD (~32~KB, last touched
+2026-04-22) and partially builds the construction: the
+\Lean{stabilizer\_is\_standard\_model} declaration is sorry-laden
+(eight sorrys distributed across the orbit-analysis cascade), the
+\Lean{assert\_no\_sorry} guards at lines~725 and~743 are commented
+out with notes pointing to the two transitive sorrys, and the
+companion theorems \Lean{gutBreakingVEV\_hermitian} and
+\Lean{gutBreakingVEV\_traceless} close cleanly while
+\Lean{stabilizer\_is\_standard\_model} itself does not. The blocker
+gates the strong-form of the SU(5) capstone (where the SM embedding
+factors through the explicit stabiliser construction rather than
+through abstract subgroup membership), and the explicit
+\Lean{stabilizer\_le\_inclSM\_range} bridge that
+\Lean{grand\_unified\_proof\_su5} currently routes through.
+
+\textbf{Retirement plan.} In-house build, no upstream Mathlib
+dependency. The mathematics is the orbit-stabiliser analysis of
+the adjoint action of $SU(5)$ on the $24$-dimensional Hermitian
+traceless complex matrix space, with the standard VEV
+$\langle\Phi\rangle = v \cdot \text{diag}(2,2,2,-3,-3)$ exhibiting
+the $SU(3) \times SU(2) \times U(1)$ stabiliser. The eight open
+sorrys factor into matrix-algebra identities (traceless and
+Hermitian constraints survive under adjoint action; commutator
+checks fixing the precise stabiliser components), with no piece
+of analytic infrastructure missing. Estimated ~8 sessions of
+proof work, ~600 LOC of new theorem content inside the existing
+file (the architectural scaffolding is already present). The
+\Lean{mathlib-contribution-tracker} entry is
+\Lean{drafted} status; the in-house construction is
+the named retirement target~\cite{physproof_charter_s397}.
+
+\subsubsection*{Blocker \#2 \quad \Lean{beta\_function\_coupling\_unification}}\label{blocker:beta}
+
+\noindent\textbf{Target file.} \Lean{PhysProof/Physics/GUT/CouplingUnification.lean}.
+\textbf{Kind.} \Lean{infrastructure} (in-house build target).
+\textbf{Estimated retirement effort.} ~8 sessions.
+
+A subtle blocker. The file \Lean{CouplingUnification.lean} exists
+at HEAD (~12~KB, last touched 2026-04-08) and carries
+\emph{zero sorrys}, but the unification capstone itself is
+\emph{not yet declared} as a theorem. The four asymptotic-freedom
+results that the file does prove (\Lean{su3\_asymptotically\_free},
+\Lean{su2\_asymptotically\_free}, \Lean{u1\_not\_asymptotically\_free}
+at lines~154--165 of the file, plus the matching MSSM-variant
+\Lean{betaCoeff\_MSSM} infrastructure at line~185) close
+definitionally via \Lean{betaCoeff\_SM} unfolding, and the
+\Lean{weinbergAngle\_at\_GUT} structural lemma at line~259 records
+the predicted $\sin^2\theta_W(M_{\text{GUT}}) = 3/8$ value as a
+theorem. What is missing is the capstone composition: a single
+theorem stating that the three running couplings $\alpha_1^{-1}$,
+$\alpha_2^{-1}$, $\alpha_3^{-1}$ meet at one scale $M_{\text{GUT}}$
+under the MSSM beta-coefficient set, with $\Delta\alpha^{-1}(M_{\text{GUT}}) = 0$
+treated as a precise quantitative claim. The blocker's verdict-row
+in \Lean{release-audit.py} reads ``no unification capstone declared
+yet,'' which is the honest framing: it is not a sorry-laden file,
+it is a file that does not yet declare the final composition.
+
+\textbf{Retirement plan.} In-house build. The mathematics is a
+single-variable ODE analysis on the three RG equations
+$d\alpha_i^{-1}/d\ln\mu = -b_i/(2\pi)$, with the unification
+condition expressing simultaneous solution. The proof is short
+(~100 LOC) once the requisite \Lean{Real.exp}-and-\Lean{Real.log}
+arithmetic lemmas are routed through Mathlib. The eight-session
+estimate reflects not the size of the proof but the cascade of
+infrastructure decisions: which RGE formulation to formalise
+(the file currently uses one-loop; matching the SM-versus-MSSM
+beta coefficient sets to the PDG~2024 measured values
+\cite{pdg_2024} requires care), how to expose the
+\Lean{measuredCouplings} record as PDG-derivable, and where to
+land the proton-decay-lifetime corollary
+(\Lean{protonLifetime\_from\_gut} at line~295 of the file already
+exposes the predicted lifetime as a definition; the consistency
+proof with Super-K's lower bound \cite{superk_proton_2020}
+landing inside the same file is the natural composition). The
+\Lean{mathlib-contribution-tracker} entry is \Lean{drafted}
+status, marked as a PhysProof issue rather than a Mathlib PR.
+
+\subsubsection*{Blocker \#3 \quad \Lean{noSmallSubgroups\_gleason\_yamabe}}\label{blocker:nss}
+
+\noindent\textbf{Target files.} \Lean{Algebra/LieGroup/CompactSimple.lean:253} (field) + \Lean{Targets/GrandUnification.lean:168} (bridge, sorry-equivalent).
+\textbf{Kind.} \Lean{mathlib\_pr} (optionally upstream-or-in-house).
+\textbf{Estimated retirement effort.} ~5 sessions.
+
+The \Lean{noSmallSubgroups} field on the
+\Lean{CompactSimpleLieGroup} structure encodes a topological
+property: there exists an open neighbourhood $U \ni e$ of the
+identity such that no non-trivial subgroup of $G$ is contained in
+$U$. This is the conclusion of the Gleason-Yamabe
+theorem~\cite{gleason_1952, yamabe_1953} for locally
+Euclidean topological groups, of which compact simple Lie groups
+are a special case. The field is fully \emph{defined} at line~253
+of \Lean{CompactSimple.lean}, and is partially \emph{proved} at
+HEAD: the file \Lean{SOConnectivity.lean} closes it for the
+$SO(n,\mathbb{R})$ and $SO(n,\mathbb{C})$ families
+(lines~3108 and~3196, theorems
+\Lean{matrix\_noSmallSubgroups\_real} and
+\Lean{matrix\_noSmallSubgroups\_complex}). The remaining open piece
+is narrower than the original ``Gleason-Yamabe'' framing: it is
+the $SU(n)$ case, specifically the bridge instance
+\Lean{instCompactSimpleLieGroupSU\_mathlib} at line~171 of
+\Lean{Targets/GrandUnification.lean}, whose docstring at
+lines~164--169 records the precise blocker: \emph{``All fields
+except \Lean{noSmallSubgroups} are fully proved in
+CompactSimple.lean. The \Lean{noSmallSubgroups} field remains
+sorry'd there (topology mismatch blocker), so it propagates here
+as 1 sorry per instance (vs.\ the previous 6 per instance).''}
+
+\textbf{Retirement plan.} The \Lean{mathlib\_pr} kind annotation
+in \Lean{pillar-criteria.json} signals optional-upstream: the
+fragment of Gleason-Yamabe that closes this could land as a
+Mathlib PR, or in-house, depending on which path closes first.
+In either case the path is the same: an explicit
+\Lean{noSmallSubgroups} construction for $SU(n)$ acting on the
+\Lean{Matrix.specialUnitaryGroup (Fin n) \mathbb{C}} type. The
+mathematics is direct: the spectral norm on $\mathbb{C}^{n\times
+n}$ restricted to unitary matrices gives a metric in which the
+identity has an open ball containing no non-trivial subgroup, with
+the radius chosen below the smallest separation between $\mathbb{1}$
+and any non-trivial finite-order element of $SU(n)$. Five sessions
+is the honest estimate for closing the remaining SU(n) bridge;
+the full Gleason-Yamabe theorem would be significantly larger
+(several thousand LOC, depending on how much of the locally-Euclidean-
+group infrastructure is reused). The \Lean{mathlib-contribution-tracker}
+entry is \Lean{drafted}, with the optionally-upstream classification
+preserved.
+
+%---------------------------------------------------------------------
+% Closing observations (Part B)
+%---------------------------------------------------------------------
+
+The three blockers are heterogeneous in shape. Blocker \#1 is
+sorry-laden; blocker \#2 is sorry-free but capstone-absent;
+blocker \#3 is partially closed (with two of three Lie-group
+families discharged). All three are honestly named, with target
+files, current state descriptions, and rough retirement estimates;
+all three are tracked in the \Lean{mathlib-contribution-tracker}
+ledger as \Lean{drafted} status; none is gated on a Mathlib piece
+that PhysProof is unwilling to construct in-house. Per the s397
+construction charter \cite{physproof_charter_s397}, the
+\Lean{mathlib\_pr} kind label on blocker \#3 records optionality
+rather than dependency: the project will build the SU(n) bridge
+in-house if Mathlib has not landed the Gleason-Yamabe fragment by
+the time the bridge is needed. Together, the three blockers and
+the eleven axioms of Part~A constitute the full inventory of open
+work on the GUP pillar at HEAD. The remainder of the paper
+(\S\ref{sec:no-clay-axiom}, \S\ref{sec:reproducibility}) explains
+why this open work does not factor as a single Clay-level axiom
+and how the \Lean{release-audit.py} verdict reproduces the BLOCKED
+state from the four JSON data files this paper cites.
+
+% End of §7

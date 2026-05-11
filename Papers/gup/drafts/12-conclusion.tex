@@ -1,0 +1,136 @@
+% §12 Conclusion + acknowledgments --- Grand Unified Proof pillar paper
+% Drafted per Papers/gup/CHAPTER-PLAN.md v2 §12 spec (lines around 871-end).
+% 800--1000 words. Five paragraphs.
+% INSIGHT §12_acknowledgments: ARS attribution per CC-BY-NC;
+%                              PhysLean and Tooby-Smith named.
+% Tone: warm, brief, points forward.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Grand unification remains open as a family of empirical conjectures.
+Nothing in this paper has narrowed the distance between what the
+particle-physics community knows in 2026 and what a complete proof
+of grand unification would require: the three orange nodes of
+Figure~\ref{fig:gup-subgraph} remain orange; the one red node remains
+red; the five green capstones rest on a Yang-Mills inheritance whose
+upstream axiom sits, at HEAD, atop a fifteen-layer in-house
+construction queue. What this paper has done is build the dependency
+graph against which any future proof of grand unification would have
+to locate itself. Every node in the graph is a Lean module. Every
+edge is a kernel-checked import or named dependency. Every verdict
+is a function of five data files tracked in \Lean{HEAD}, reproducible
+in 0.04~seconds via the one command of \S\ref{sec:reproducibility}.
+The graph is what we have, and it is enough to be a useful object
+even while the empirical conjectures it organises remain open.
+
+The next mathematical breakthrough that would close the three orange
+nodes will not come from the formal-verification side. It will come
+from mathematics. The Higgs orbit analysis of
+\Lean{PhysProof/Physics/GUT/SymmetryBreaking.lean} requires a
+representation-theoretic argument identifying the stabiliser of the
+$Spin(10)$ adjoint Higgs action and matching it against the Standard
+Model gauge group; eight specific sorrys name the steps. The
+$\beta$-function machinery and a coupling-unification capstone
+declaration in \Lean{PhysProof/Physics/GUT/CouplingUnification.lean}
+require one-loop and two-loop renormalisation-group equations for the
+Standard Model field content with superpartner threshold corrections.
+The $\Lean{noSmallSubgroups}$ closure for $SU(n)$ requires the
+topology-mismatch bridge to Mathlib's
+$\Lean{Matrix.specialUnitaryGroup}$. Each is a credible target with a
+named address in the codebase; each is, in scope, roughly five to
+eight sessions of disciplined work. None of them discharges the
+empirical conjecture that nature realises a unifying simple group ---
+that conjecture is a question for experiment, not for the
+formal-verification layer.
+
+What the paper enables in the meantime is three concrete things. It
+is a referee toolkit: a theoretical physicist with a candidate
+GUT-proof can locate its claims against named nodes in
+Figure~\ref{fig:gup-subgraph}, inspect the axioms in \S\ref{sec:axioms},
+run \Lean{python3 scripts/release-audit.py --pillar gup}, and form an
+opinion about whether the candidate's structural moves land where the
+author thinks they do. It is a contribution scaffold: each of the
+three blockers has a target file, a bibliographic referent, and a
+rough LOC estimate. The Higgs-mechanism plan is the most concrete
+(eight sorrys gating one capstone); the $\beta$-function plan is the
+most subtle (new capstone declarations lifting four asymptotic-freedom
+theorems into a unification statement); the $\Lean{noSmallSubgroups}$
+closure is the smallest in scope. And it is a critique target: a
+reader who believes a verdict in Figure~\ref{fig:gup-subgraph} is
+wrong can file an issue against the underlying \Lean{.sorry-db}
+entry. The honest-count framework of \S\ref{sec:classifier} is the
+surface against which the project invites being audited; a wrong
+verdict is the most useful kind of finding it can absorb.
+
+The invitation that follows is plural. The reader can
+\textbf{contribute} by submitting a pull request to the SourceHut
+mirror at \url{https://git.sr.ht/~thisness-us/PhysProof-alpha}: a
+proof discharging one of the named-open infrastructure blockers; an
+upstream of the relevant PhysLean
+\cite{tooby_smith_2024}~$\Lean{SU(5)}$ or Pati-Salam infrastructure
+into the GUP pillar's representation-theory layer; a new
+\Lean{Validation/} module anchoring a fourth empirical prediction
+(electroweak baryogenesis, neutrinoless double-$\beta$ decay,
+right-handed neutrino mass spectrum) to the
+\Lean{TestablePrediction} scaffold; or a strengthening of one of the
+four $L_{4}$ placeholder axioms into a theorem with named lemma
+content. The reader can \textbf{critique} by filing an issue against
+any node verdict in Figure~\ref{fig:gup-subgraph} that they believe
+is classifier-wrong. Or the reader can \textbf{fork}: clone the
+mirror, walk the project graph at their own pace, re-derive the
+audit verdict on their own hardware, and decide whether the verdict
+their copy reports matches the verdict the paper cites at the commit
+hash on the title page. The graph is not the proof, but it is the
+form the proof's eventual auditability would take, and it is
+available to inspect today.
+
+The paper's substantive close lands here. The acknowledgments that
+follow are not the conclusion; they are the receipts.
+
+\section*{Acknowledgments}
+\label{sec:acknowledgments}
+
+The Grand Unified Proof pillar paper sits on substantial intellectual
+substrate. The $SU(5)$ embedding the paper formalises is due to
+Howard Georgi and Sheldon Glashow~\cite{georgi_glashow_1974}; the
+Pati-Salam $SU(4) \times SU(2) \times SU(2)$ branch is due to Jogesh
+Pati and Abdus Salam~\cite{pati_salam_1974}; the $Spin(10)$
+embedding chain is due to Harald Fritzsch and Peter Minkowski
+\cite{fritzsch_minkowski_1975}; and the algebraic reframing showing
+that all three candidates fit a single representation-theoretic
+story is due to John Baez and John Huerta~\cite{baez_huerta_2010}.
+The gravitational-anomaly insight that constrains $Spin(10)$ at the
+level of higher-rank invariants is due to Edward Witten across his
+work on anomalies in chiral gauge theories. The model-building
+community on whose substrate this paper sits is, at this scale,
+fifty years deep; the references in \S\ref{sec:introduction}
+through \S\ref{sec:no-clay} are a small sampling. PhysProof's
+contribution depends on each of these foundational results.
+
+PhysLean (formerly HepLean), led by Joseph Tooby-Smith and the
+HEPLean team~\cite{tooby_smith_2024}, is the parallel Lean library
+whose GUT-adjacent coverage substantially predates PhysProof's
+GUP pillar. The acknowledgment is explicit:
+the $SU(5)$ gauge group and the Pati-Salam group were first
+formalised in Lean by PhysLean. PhysProof's contribution is the
+graph-and-capstone structure plus the YM-dependency wiring, not the
+first formalisation of these groups. We are grateful to the PhysLean
+team for the work that this paper's \S\ref{sec:limits-physlean}
+discusses, and we look forward to the upstream cross-pollination
+that future collaboration between the two libraries enables.
+
+We thank the Lean and Mathlib communities for the type theory and
+the library on which every theorem in this paper rests; the
+formal-methods community for the proof-assistant tradition without
+which PhysProof would not exist; the PhysProof project author Mischa
+ for the structural decisions, the session protocol, and the
+parallel-agent orchestration that produced the present pillar paper
+across sessions 426 through 447. The chapter plan was produced
+through plan-mode collaboration; the drafting protocol that
+synthesised the present paper from the plan ran across seven parallel
+Opus agents.
+
+\emph{Generated with assistance from Academic Research Skills by
+Cheng-I Wu (\url{https://github.com/Imbad0202/academic-research-skills},
+CC-BY-NC 4.0).}

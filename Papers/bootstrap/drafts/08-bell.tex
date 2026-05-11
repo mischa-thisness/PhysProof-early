@@ -5,6 +5,9 @@
 % defensiveness. The section deflects the LHV reading of digital physics
 % by importing PhysProof's own formalisation of Bell.
 
+\label{sec:bell}
+\label{sec:exclusion}
+
 The standard objection to any digital-physics reading of Wheeler's
 thesis is short: \emph{is this not just hidden-variable physics with a
 different vocabulary?} The objection lands against the deterministic
@@ -42,7 +45,7 @@ processing'' --- recapitulates Zuse's mistake.
 The response has two parts, both kernel-checked in the same library.
 
 \emph{First}, the \Lean{bit} of \Lean{it\_from\_bit} is the
-\emph{measurement outcome}, not a pre-existing ontic value. The 95-character
+\emph{measurement outcome}, not a pre-existing ontic value. The 102-instruction
 Brainfuck program of \S\ref{sec:capstone} operates on the classical
 binary output of the gap-detection process: \texttt{1} if a spectral gap
 is present, \texttt{0} otherwise. It does not operate on, and the

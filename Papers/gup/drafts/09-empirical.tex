@@ -1,0 +1,314 @@
+% §9 Empirical anchoring --- Grand Unified Proof pillar paper
+% Drafted per Papers/gup/CHAPTER-PLAN.md v2 §9 spec (lines around 700-750).
+% 1800--2300 words. Four sub-parts.
+% INSIGHT §9_framing: empirical anchoring as constraint, not proof.
+% INSIGHT §9_gup_anchors: three anchors --- proton lifetime, weak mixing, asymptotic freedom.
+% Tone: empirical-rigorous; cite measurement papers + theoretical sources.
+
+\section{Empirical anchoring: proton decay, weak mixing, coupling running}
+\label{sec:empirical}
+
+Grand unification, unlike a purely mathematical theorem, is a claim
+about the world. The dependency graph of the preceding sections is the
+structural artefact; the empirical anchoring triple of this section is
+the coupling between that artefact and the experimental record. The
+mathematics specifies what a grand unified theory \emph{is}; the
+measurements specify which mathematical objects are admissible as
+descriptions of nature, and which have already been ruled out.
+\S\ref{sec:limits} restates the resulting discipline with greater
+force: empirical anchoring constrains, it does not certify. The
+present section is the constraint.
+
+\subsection*{Why empirical anchoring matters for a grand unified theorem}
+\label{sec:empirical-why}
+
+A purely group-theoretic theorem about $SU(5)$ or $Spin(10)$ is true
+or false in its formal system. The Georgi-Glashow embedding
+\cite{georgi_glashow_1974} or the Baez-Huerta algebraic reframing
+\cite{baez_huerta_2010} can be proved as a fact about Lie groups and
+their representations without any reference to laboratory data. The
+empirical conjecture that grand unification asks of the world,
+however, is not group-theoretic. It is a family of compatibility
+claims (\S\ref{sec:no-clay}): does nature realise some unifying simple
+group; do the running couplings actually meet at one scale; does the
+proton decay; is there a right-handed neutrino. The mathematics is
+silent on whether any of these conjectures is true of the actual
+universe. Empirical anchoring is the layer at which the silence is
+addressed.
+
+The anchoring layer plays the role of model selection. It does not
+prove that grand unification holds. It records the measurements
+against which any specific GUT candidate must be checked, and proves
+in Lean that the measurements are consistent with --- or strictly
+inconsistent with --- particular theoretical bounds. A theoretical
+prediction that conflicts with an experimentally established bound is
+falsified outright (the minimal $SU(5)$ falsification by Super-K is
+the canonical case); a prediction that lies within experimental
+tolerance is admissible, though not thereby confirmed. The same
+distinction that \cite{glimm_jaffe_1987} maintains between Wightman
+axioms (mathematical structure) and physical interpretation
+(empirical content) governs PhysProof's anchoring discipline. Empirical
+anchoring tells you what the formal claim must look like to be true
+\emph{of the world}; it does not tell you whether the formal claim is
+true.
+
+PhysProof's GUP-pillar anchoring rests on a triple of measurements
+that have direct theoretical bearing on candidate unifying groups: the
+proton lifetime lower bound (Super-Kamiokande), the weak mixing angle
+at the $Z$-pole (PDG), and the running of the strong coupling across
+three orders of magnitude in energy (PDG / CMS / ATLAS). Each is
+encoded in a \Lean{TestablePrediction} instance under
+\Lean{PhysProof/Validation/ParticlePhysics/}, with measurement,
+theoretical bound, consistency proof, and Popper falsifier. The
+anchoring triple is the GUP pillar's contact surface with experiment.
+
+\subsection*{Proton decay --- the Super-Kamiokande bound}
+\label{sec:empirical-proton}
+
+The most decisive empirical constraint on grand unified theories is
+the proton lifetime. The Super-Kamiokande experiment measures the
+non-decay of a 22.5-kiloton fiducial volume of ultrapure water at the
+Kamioka mine. The 2020 update \cite{superk_proton_2020} reports for
+the channel $p \to e^{+}\pi^{0}$ a 90\%-confidence-level lower bound
+of $\tau > 2.4 \times 10^{34}\,\text{years}$. The bound has tightened
+by roughly an order of magnitude since the original Kamiokande-I
+measurements of the 1980s.
+
+The PhysProof anchor is
+\Lean{PhysProof/Validation/ParticlePhysics/GUTTest.lean}. The
+measurement is declared as
+\begin{verbatim}
+def proton_lifetime_limit : Measurement where
+  value       := 24 * 10^33   -- 2.4 x 10^34
+  source      := "Takenaka et al., Phys. Rev. D 102, 112011 (2020)"
+  doi         := "10.1103/PhysRevD.102.112011"
+\end{verbatim}
+with the theoretical bound declared as a \Lean{TestablePrediction}
+instance carrying the half-open interval
+$[\,2.4 \times 10^{34}, \infty)$ years (the admissible region for any
+GUT consistent with Super-K). The consistency proof is one line;
+\Lean{norm\_num} reduces the half-open membership claim against the
+measured lower bound to a decidable arithmetic fact.
+
+The more interesting Lean content is the falsification theorem.
+Minimal $SU(5)$ (Georgi-Glashow 1974 \cite{georgi_glashow_1974})
+predicts $\tau_{p}(p \to e^{+}\pi^{0}) \sim 10^{31}\,\text{years}$
+from the unified gauge coupling at $\sim 10^{15}\,\text{GeV}$ and the
+dimensionful operator analysis at the proton scale. The PhysProof
+file declares
+\begin{verbatim}
+theorem su5_minimal_falsified :
+  not ((10 : R)^31 \ge proton_lifetime_limit.value
+                       - proton_lifetime_limit.uncertainty) := by
+  simp [proton_lifetime_limit]; norm_num
+\end{verbatim}
+The theorem states, formally, that the minimal-$SU(5)$ prediction of
+$10^{31}\,\text{years}$ is incompatible with the Super-K lower bound
+of $2.4 \times 10^{34}\,\text{years}$ by a factor of roughly $10^{3}$.
+The proof is a numerical decision; the content is empirical, and it
+is one of the cleanest falsifications in particle physics. The bound
+does \emph{not} falsify $Spin(10)$, supersymmetric $SU(5)$, or
+flipped-$SU(5)$ variants, all of which predict longer proton
+lifetimes through suppressed proton-decay operators. The empirical
+constraint narrows the GUT-candidate space without selecting a unique
+winner. The theorem and its falsifier are the GUP pillar's recorded
+empirical state on this anchor: minimal $SU(5)$ is out; the surviving
+candidates remain admissible.
+
+\subsection*{The weak mixing angle at the $Z$ pole}
+\label{sec:empirical-weakmix}
+
+The weak mixing angle $\sin^{2}\theta_{W}$ is a structural parameter
+of electroweak unification. It encodes the rotation between the
+$SU(2)_{L}$ and $U(1)_{Y}$ couplings that produces the physical
+photon and $Z$ boson. PDG~2024 \cite{pdg_2024} reports the world
+average in the $\overline{\mathrm{MS}}$ scheme as
+$\sin^{2}\theta_{W}(M_{Z}) = 0.23121 \pm 0.00004$, dominated by
+$Z$-pole asymmetries at LEP and SLD and by atomic-parity-violation
+measurements at lower energy. The uncertainty is at the per-mille
+level; the measurement is among the most precise in the Standard
+Model.
+
+The PhysProof anchor declares the measurement in the same file as the
+proton-lifetime bound:
+\begin{verbatim}
+def weak_mixing_angle_pdg : Measurement where
+  value       := 23121 / 100000   -- 0.23121
+  uncertainty := 4 / 100000       -- +- 0.00004
+  source      := "PDG 2024 MS-bar scheme"
+\end{verbatim}
+The theoretical bound is the interval $[0.22, 0.24]$, representing
+the admissible $\overline{\mathrm{MS}}$ range across competing GUT
+candidates with reasonable threshold corrections. The
+\Lean{TestablePrediction} instance proves the measurement-and-bound
+consistency by \Lean{Measurement.consistentWith\_Icc}; the per-mille
+uncertainty fits comfortably inside the per-percent admissible window.
+
+The theoretical content the anchor surfaces is the predicted
+$\sin^{2}\theta_{W}$ at the GUT scale and its renormalisation-group
+running to $M_{Z}$. Minimal $SU(5)$ predicts $\sin^{2}\theta_{W}(M_{Z})
+\approx 0.21$ from a one-loop running with the Standard Model field
+content alone, in tension (though not falsifying tension) with the
+measured value. Supersymmetric $SU(5)$ shifts the prediction toward
+$\approx 0.23$ once the running includes superpartner thresholds at
+the TeV scale, matching observation within tolerance. $Spin(10)$
+predictions span $\approx 0.21$ to $\approx 0.23$ depending on the
+symmetry-breaking chain (direct breaking to the Standard Model versus
+breaking through the Pati-Salam intermediate group). The weak mixing
+angle, like the proton lifetime, constrains rather than selects: it
+disfavours minimal $SU(5)$, accommodates supersymmetric variants and
+$Spin(10)$ chains, and provides one of the structural inputs to the
+$\beta$-function unification machinery formalised in
+\Lean{PhysProof/Physics/GUT/CouplingUnification.lean}.
+
+\subsection*{Asymptotic freedom and coupling running}
+\label{sec:empirical-running}
+
+The third empirical anchor is the running of the gauge couplings
+across energy scales. Asymptotic freedom for $SU(3)$ was discovered
+by Gross-Wilczek \cite{gross_wilczek_1973} and Politzer
+\cite{politzer_1973}: the negative one-loop $\beta$-function
+coefficient $\beta_{0} < 0$ for non-abelian gauge theories implies
+that the running coupling $\alpha_{s}(Q^{2})$ decreases with energy.
+This is the structural property that makes lattice QCD tractable at
+high energy and, in the GUT-pillar context, the property that opens
+the possibility of all three Standard-Model gauge couplings
+converging at a single high scale.
+
+The PhysProof anchor is
+\Lean{PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean}.
+The file declares five measurements --- the strong coupling at three
+energy scales spanning three orders of magnitude, plus the inverse
+electroweak couplings at $M_{Z}$ that feed the GUT-unification
+computation:
+\begin{verbatim}
+def alpha_s_tau   : Measurement := { value := 330 / 1000,
+                                     uncertainty := 14 / 1000, ... }
+def alpha_s_mz    : Measurement := { value := 1180 / 10000,
+                                     uncertainty := 9 / 10000, ... }
+def alpha_s_1tev  : Measurement := { value := 876 / 10000,
+                                     uncertainty := 47 / 10000, ... }
+def alpha1_inv_mz : Measurement := { value := 5900 / 100,
+                                     uncertainty := 2 / 100, ... }
+def alpha2_inv_mz : Measurement := { value := 2957 / 100,
+                                     uncertainty := 2 / 100, ... }
+\end{verbatim}
+The measurements span $\alpha_{s}(m_{\tau}) = 0.330 \pm 0.014$
+(hadronic $\tau$ decays, PDG 2024),
+$\alpha_{s}(M_{Z}) = 0.1180 \pm 0.0009$ (PDG 2024 world average), and
+$\alpha_{s}(1\,\text{TeV}) = 0.0876 \pm 0.0047$ (CMS jet cross
+sections, \cite{pdg_2024} citing the CMS 2015 inclusive jet
+analysis). The inverse electroweak couplings at $M_{Z}$ are
+$\alpha_{1}^{-1}(M_{Z}) = 59.00 \pm 0.02$ (GUT normalisation) and
+$\alpha_{2}^{-1}(M_{Z}) = 29.57 \pm 0.02$, both from the LEP
+Electroweak Working Group as compiled by PDG 2024.
+
+The file proves three Lean theorems with empirical content. The
+first is the pairwise monotonicity:
+\begin{verbatim}
+theorem asymptotic_freedom_tau_to_z :
+  (alpha_s_mz.value : R) < alpha_s_tau.value := ...
+theorem asymptotic_freedom_z_to_tev :
+  (alpha_s_1tev.value : R) < alpha_s_mz.value := ...
+\end{verbatim}
+The second is interval disjointness with uncertainties:
+\Lean{alpha\_s\_mz\_tev\_disjoint} proves the measurement intervals
+at $M_{Z}$ and 1~TeV are strictly disjoint (the $M_{Z}$ upper edge of
+$0.1189$ sits below the 1~TeV lower edge of $0.0829$), which
+establishes asymptotic freedom rigorously rather than to within
+nominal central values. The third is a falsification class:
+\Lean{ir\_free\_theory\_falsified} states that any theory predicting
+$\alpha_{s}$ to \emph{increase} with energy (the wrong sign for
+$\beta_{0}$) is falsified by the measured ordering. The proof is a
+modus tollens on the disjointness theorem.
+
+These running-coupling measurements are the input data to the
+GUT-unification machinery. The one-loop running formulae of
+\Lean{Physics/GUT/CouplingUnification.lean} take the inverse couplings
+at $M_{Z}$ as input and predict their values at higher scales; the
+question of whether they meet at one scale is the
+$\beta$-function unification question, which is one of GUP's three
+named-open infrastructure blockers (\S\ref{sec:axioms}). The
+empirical anchors do not answer that question --- they supply the
+input data and the consistency constraint that any answer must
+respect.
+
+The cross-Validation linkage to the rest of the GUP pillar runs
+through nearby anchors. The $Z$-boson mass
+($M_{Z} = 91.1876 \pm 0.0021\,\text{GeV}$ from
+\Lean{Validation/ParticlePhysics/WBosonTest.lean}) and the
+$W$-boson mass set the electroweak scale on which the inverse
+couplings are quoted. The top-quark mass (PDG 2024,
+\Lean{Validation/ParticlePhysics/TopQuarkTest.lean}) feeds the
+$\beta$-function evolution through the top-Yukawa contribution to the
+hypercharge running. The neutrino sector
+(\Lean{Validation/ParticlePhysics/NeutrinoTest.lean}) anchors the
+right-handed neutrino conjecture that distinguishes $Spin(10)$ from
+$SU(5)$ \cite{baez_huerta_2010}: observed neutrino oscillations
+imply nonzero neutrino masses, and the see-saw mechanism that
+generates them in $Spin(10)$ scenarios produces specific neutrinoless-
+double-$\beta$-decay signatures that are themselves PDG-tracked.
+
+\subsection*{The anchoring framing: constraint, not proof}
+\label{sec:empirical-honesty}
+
+The three anchors of this section --- proton lifetime, weak mixing
+angle, asymptotic freedom --- are constraints on the GUT-candidate
+space, not proofs that any specific candidate is correct. Super-K's
+$2.4 \times 10^{34}\,\text{years}$ rules out minimal $SU(5)$ but
+admits supersymmetric $SU(5)$, $Spin(10)$, and flipped-$SU(5)$. PDG
+2024's $\sin^{2}\theta_{W}(M_{Z}) = 0.23121$ disfavours minimal
+$SU(5)$ but accommodates the supersymmetric and $Spin(10)$ branches.
+The running of $\alpha_{s}$ across three decades of energy confirms
+$\beta_{0} < 0$ but does not establish coupling unification at any
+specific scale. A reader who concludes from this section that ``grand
+unification is consistent with experiment'' has read the section
+correctly; a reader who concludes that ``grand unification is
+empirically confirmed'' has read it incorrectly.
+
+The two-direction discipline that the Yang-Mills pillar paper applies
+to its empirical anchors applies here as well. \emph{Outward}: any
+GUT capstone in \S\ref{sec:capstones} that makes a numerical claim
+must remain consistent with the anchoring triple; a future
+strengthening of the Super-K bound, or a precision improvement to
+$\sin^{2}\theta_{W}$, or a deviation from monotone $\alpha_{s}$
+running, would propagate through the falsification theorems into a
+named refutation of the offending capstone instance. \emph{Inward}:
+the anchoring triple constrains the parameter space of the
+$\beta$-function machinery, the symmetry-breaking patterns, and the
+proton-decay amplitudes that the named-open infrastructure blockers
+of \S\ref{sec:axioms} will need to discharge. A future closure of
+the Higgs-mechanism blocker or the $\beta$-function unification
+blocker must produce a numerical prediction compatible with the
+anchors, or the closure must come with an explanation of where the
+incompatibility is absorbed.
+
+The empirical evidence narrows. It does not select. The proton has not
+been observed to decay; this is the most consequential of the three
+constraints, and the most likely to tighten in the coming decade as
+Hyper-Kamiokande and DUNE come online. The weak mixing angle has been
+measured at the per-mille level; further improvement would require a
+linear collider running at the $Z$-pole and is on a multi-decade
+horizon. The strong coupling has been measured at the percent level
+across three orders of magnitude in energy; the precision frontier is
+the precision of the lattice-QCD reduction. Each anchor is a moving
+target, and the PhysProof anchoring layer is designed to absorb
+tightening bounds without changing the structural framing: the
+measurements are updated, the consistency proofs re-evaluate, and the
+falsification theorems re-fire on any candidate whose prediction is
+now ruled out. The empirical contingency is real and the anchoring is
+structural; the formal claim of grand unification is, in this paper,
+neither proved nor disproved.
+
+\S\ref{sec:limits} restates the constraint-not-proof framing as a
+limitation of the GUP pillar's scope: empirical anchoring is what
+makes the formal claim \emph{about the world}, not what makes it
+\emph{true}. The 33\% axiom-experiment coverage figure that
+\S\ref{sec:contributions} cites (\Lean{scripts/axiom-dependency-matrix.py})
+is the honest reading of the coupling, post the session-270 scanner
+fix that eliminated 51 phantom edges. For the GUP pillar specifically,
+the three anchors of this section are the most consequential edges in
+the coverage graph: they bear directly on the empirical viability of
+each named-open infrastructure piece and they propagate into the
+falsification structure of every numerical capstone the future
+sessions will declare.

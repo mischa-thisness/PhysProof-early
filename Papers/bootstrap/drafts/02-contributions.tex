@@ -4,6 +4,8 @@
 % -> C4 classifier -> C5 reproducibility). Half table, half narrative; two short
 % narrative bridges (C1 -> C2 and C3 -> C5). C4 brief (~80 words inline).
 
+\label{sec:contributions}
+
 The contributions of the paper are five, summarised in the table below
 and developed across \S\S\ref{sec:chain}--\ref{sec:repro}. Order is
 proof-first: the capstone leads because the capstone \emph{is} the
@@ -15,7 +17,7 @@ named verification command.
 
 \textbf{C1 --- the capstone.} \Lean{theorem it\_from\_bit} at
 \Lean{PhysProof/Foundations/ItFromBit/ItFromBit.lean:328} proves that a
-finite spectrum has a spectral gap if and only if a 95-character
+finite spectrum has a spectral gap if and only if a 102-instruction
 Brainfuck program, fed the spectrum's unary encoding, outputs the bit
 \texttt{1}. The proof body is sorry-free and zero physics axioms enter
 the proof path. The capstone is the formal statement of Wheeler's
@@ -43,15 +45,15 @@ Brainfuck interpreter
 (\Lean{Foundations/ItFromBit/Interpreter.lean}, 447~LOC), a register-machine
 compiler (\Lean{RegisterMachine.lean} 217~LOC and \Lean{Compiler.lean}
 392~LOC), the Turing-completeness proof
-(\Lean{TuringComplete.lean}, 4{,}401~LOC), and the 95-instruction gap
+(\Lean{TuringComplete.lean}, 4{,}401~LOC), and the 102-instruction gap
 detector with its correctness pipeline (\Lean{GapDetector.lean} 632~LOC
-plus five \Lean{GapCorrectness*.lean} files at $\approx$~4{,}200~LOC
+plus six \Lean{GapCorrectness*.lean} files at $\approx$~5{,}100~LOC
 aggregate). Every module in the chain is sorry-free in its proof bodies.
-The 95-instruction artefact \Lean{gapDetectorUnaryStr} is reproduced in
+The 102-instruction artefact \Lean{gapDetectorUnaryStr} is reproduced in
 \S\ref{sec:chain} as a printable Brainfuck program; its parse theorem
 \Lean{parse\_unary} at \Lean{GapDetector.lean:571} establishes that the
 printed string yields the AST consumed by the capstone. To our knowledge,
-95 instructions is the smallest known formally verified spectral-gap
+102 instructions is the smallest known formally verified spectral-gap
 detector.
 
 \smallskip
@@ -130,8 +132,8 @@ output by configuration; \S\ref{sec:repro} surfaces it explicitly so the
 \toprule
 \# & Contribution & Section & Verification \\
 \midrule
-C1 & The capstone: \Lean{it\_from\_bit} at \Lean{ItFromBit.lean:328} (finite spectrum has a gap iff 95-character Brainfuck program outputs \texttt{[1]}). Zero sorrys on the proof path. Zero physics axioms. & \S\ref{sec:capstone} & \Lean{lake build}; \Lean{assert\_no\_sorry it\_from\_bit} \\[0.5em]
-C2 & The computational chain: verified Brainfuck interpreter, register-machine compiler, 95-instruction gap detector. Sorry-free across $\approx$~15{,}000 LOC. & \S\ref{sec:chain}, \S\ref{sec:capstone} & \Lean{lake build}; \Lean{assert\_no\_sorry} \\[0.5em]
+C1 & The capstone: \Lean{it\_from\_bit} at \Lean{ItFromBit.lean:328} (finite spectrum has a gap iff 102-instruction Brainfuck program outputs \texttt{[1]}). Zero sorrys on the proof path. Zero physics axioms. & \S\ref{sec:capstone} & \Lean{lake build}; \Lean{assert\_no\_sorry it\_from\_bit} \\[0.5em]
+C2 & The computational chain: verified Brainfuck interpreter, register-machine compiler, 102-instruction gap detector. Sorry-free across $\approx$~15{,}000 LOC. & \S\ref{sec:chain}, \S\ref{sec:capstone} & \Lean{lake build}; \Lean{assert\_no\_sorry} \\[0.5em]
 C3 & The boundary: \Lean{spectral\_gap\_undecidable} formalising Cubitt-Perez-Garc\'{i}a-Wolf 2015. Three named L4 axioms with single-file retirement plan. & \S\ref{sec:boundary} & \Lean{lake build}; \Lean{\#print axioms} \\[0.5em]
 C4 & Four-detector honest-count classifier (cross-pillar contribution; framework introduced in the Yang-Mills paper). & \S\ref{sec:classifier} & \Lean{make honesty} \\[0.5em]
 C5 & Sub-50~ms reproducibility: stdlib-only Python audit, no Lean build required, public SourceHut mirror. & \S\ref{sec:repro} & \Lean{python3 scripts/release-audit.py --pillar bootstrap} \\

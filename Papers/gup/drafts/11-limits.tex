@@ -1,0 +1,352 @@
+% §11 Limitations, external audit, witness depth --- GUP pillar paper
+% Drafted per Papers/gup/CHAPTER-PLAN.md v2 §11 spec (lines around 801-870).
+% 2200--2800 words. Three sub-parts:
+%   1) Limitations (~700 w)
+%   2) External audit --- PhysLean short-note (~600 w)
+%   3) Witness depth (~900 w)
+% INSIGHT §11_physlean_short_note (v2): replaces YM's §10.5 Eriksson cross-walk
+%                                         with a 200-300 word note absorbed into ~600 w
+%                                         here via historical / methodological framing.
+% INSIGHT §11_witness_depth: explicit declared-vs-intended per capstone.
+% Tone: honest about limitations; the PhysLean short-note must NOT sound defensive.
+
+\section{Limitations, external audit, and witness depth}
+\label{sec:limits}
+
+This section catalogues what the paper does \emph{not} establish. The
+catalogue is structural rather than apologetic: each item names a
+specific claim the paper refrains from making and points to where in
+the graph the corresponding open work sits. Three sub-parts organise
+the catalogue. The first restates the formal limits of what the GUP
+pillar has done (\S\ref{sec:limits-formal}). The second is the
+GUP-specific external-audit note: an honest acknowledgement of
+PhysLean, the parallel Lean digitalization library that pre-dates
+PhysProof on a substantial overlap (\S\ref{sec:limits-physlean}). The
+third walks the witness-depth ledger for the five sorry-free
+capstones (\S\ref{sec:limits-witness}). Reading
+\S\ref{sec:limits} as the negative complement of
+\S\ref{sec:contributions} is the intended discipline.
+
+\subsection{Limitations}
+\label{sec:limits-formal}
+
+\paragraph*{Grand unification is not proved.} The empirical conjecture
+that grand unification asks of the world remains, in 2026, open as a
+family of plural sub-conjectures (\S\ref{sec:no-clay}). PhysProof does
+not provide a closure of any of them. The five sorry-free capstones
+of \S\ref{sec:capstones} cover anomaly cancellation, the
+$\Lean{suEquiv}$ algebraic bridge, mass-gap universality across
+compact simple gauge groups, the $SU(5)$ Georgi-Glashow capstone, and
+the grand unified bootstrap. Each is a non-trivial structural result;
+none is a proof that $SU(5)$, $Spin(10)$, or any other unifying
+simple group describes nature. The closest the pillar comes to a
+Clay-axiom analogue is the inheritance from the Yang-Mills pillar:
+the GUP $\Lean{\_unconditional}$ companions discharge their mass-gap
+conjuncts through $\Lean{yang\_mills\_existence\_and\_mass\_gap\_unconditional}$,
+which itself sits at the top of the Yang-Mills pillar's in-house
+construction queue and remains an axiom rather than a theorem.
+
+\paragraph*{The three infrastructure blockers have plans, not proofs.}
+\S\ref{sec:axioms} catalogues three named-open infrastructure
+blockers, each with a retirement plan naming a target file in
+PhysProof, a rough line-of-code estimate, and a bibliographic
+referent. Blocker~1 (the Higgs mechanism, target
+\Lean{PhysProof/Physics/GUT/SymmetryBreaking.lean}) is real and
+sorry-laden: the file exists at HEAD as a 32~KB module with eight
+open sorrys gating $\Lean{stabilizer\_is\_standard\_model}$ and
+\Lean{assert\_no\_sorry} guards locally disabled at lines 725 and
+743. Blocker~2 ($\beta$-functions and coupling unification, target
+\Lean{PhysProof/Physics/GUT/CouplingUnification.lean}) is more
+delicate: the file exists at HEAD as a 12~KB module with \emph{zero}
+sorrys, but no unification capstone has been declared. The blocker is
+in the capstone-stating, not the capstone-proving --- a structurally
+different shape from blocker~1, and the §3.4 row notes the
+distinction so that a reader does not mis-read ``yellow with zero
+sorrys'' as contradictory. Blocker~3 ($\Lean{noSmallSubgroups}$ /
+Gleason-Yamabe) is partially closed: the $SO(n,\mathbb{R})$ and
+$SO(n,\mathbb{C})$ instances are discharged in
+\Lean{Algebra/LieGroup/SOConnectivity.lean} (theorems
+$\Lean{matrix\_noSmallSubgroups\_real}$ at line 3108 and
+$\Lean{matrix\_noSmallSubgroups\_complex}$ at line 3196); the
+remaining gap is the $SU(n)$ bridge to Mathlib's
+\Lean{Matrix.specialUnitaryGroup} topology, narrower than the
+original Gleason-Yamabe framing. Each blocker is a credible commitment
+with a named address in the codebase; none is yet a proof.
+
+\paragraph*{The eleven axioms have named retirement plans, not closures.}
+\S\ref{sec:axioms} Part~A enumerates eleven axioms in GUP scope: seven
+at level $L_{3}$ (physics-standard, including the $Spin(10)$ type
+axiom, its three group/topology/compact-simple-Lie-group instances,
+the two embedding axioms, and the private $\Lean{baez\_huerta\_commutative\_axiom}$)
+and four at level $L_{4}$ (physics-extended, frontier-research:
+Elitzur, Fröhlich-Morchio-Strocchi, Pati-Salam spin isomorphism,
+Bekenstein verification). Each carries a named bibliographic referent
+and a retirement plan, but the plans are not proofs, and most of the
+axioms remain open at HEAD. The four $L_{4}$ entries are the
+weakest: each is a placeholder for a theorem that exists in the
+physics literature but has not yet been formalised in PhysProof or
+in any upstream library. The Bekenstein verification placeholder is
+load-bearing for \S6.6 specifically --- it is the axiom against which
+$\Lean{grand\_unified\_bootstrap\_unconditional}$ is discharged.
+
+\paragraph*{The empirical anchors are limits and ratios, not single
+shots.} The triple of \S\ref{sec:empirical} --- proton lifetime, weak
+mixing angle, asymptotic-freedom running --- delivers strong
+\emph{negative} information (minimal $SU(5)$ is falsified by Super-K)
+and useful \emph{compatibility} information (PDG~2024 measurements
+admit supersymmetric $SU(5)$, $Spin(10)$, and flipped-$SU(5)$
+variants). What the anchors do not deliver is a single-shot
+confirmation. The proton has not been observed to decay; the absence
+of an event is consistent with infinitely many GUT candidates. The
+weak mixing angle has been measured at the per-mille level; the
+admissible band of GUT predictions covers most of that precision. The
+strong-coupling running confirms $\beta_{0} < 0$; it does not
+demonstrate three-coupling convergence at any specific scale. The
+honest reading is that the empirical anchors narrow the GUT-candidate
+space without selecting a unique winner, and the structural reading
+is that any narrowing comes from the conjunction of multiple anchors,
+not from a single experiment.
+
+\paragraph*{Proton decay is unobserved.} The most consequential of the
+three anchors is the one whose constraint is a non-observation. As of
+this writing, no proton-decay event has been recorded at
+Super-Kamiokande or anywhere else. The 2.4~$\times$~$10^{34}$~years
+lower bound rises with continued running, and Hyper-Kamiokande and
+DUNE will tighten it by roughly an order of magnitude over the next
+decade. A first observation would be transformative; the absence of
+an observation tightens the constraint. The PhysProof anchoring layer
+is designed to absorb either outcome --- a new measurement updates
+the \Lean{Measurement.value} and the falsification theorems re-fire
+on whichever GUT candidates the new bound rules out. The
+\Lean{TestablePrediction} scaffold is built to track this kind of
+moving evidence; the formal statement of grand unification is not
+itself updated by the experiment.
+
+\subsection{External audit: the PhysLean short-note}
+\label{sec:limits-physlean}
+
+The Yang-Mills sibling paper's \S10.5 walks Eriksson's \emph{Master
+Map} \cite{eriksson_master_map_2026} as an external mechanical-audit
+framework against which the YM pillar can be located. The Eriksson
+preprint is non-peer-reviewed (viXra) and YM-specific; no analogue
+exists for grand unified proofs at this writing. Mohapatra, Ross, and
+Langacker each provide textbook treatments of the GUT programme, but
+none enumerates a list of testable structural claims at the
+resolution at which PhysProof's classifier operates. Future work
+would benefit from a Master-Map-style external GUT audit; this paper
+does not construct one. What this paper does instead is locate the
+GUP pillar honestly against the only parallel Lean library that
+overlaps its content.
+
+\paragraph*{PhysLean is named first.} PhysLean (formerly HepLean,
+Tooby-Smith et al.\ 2024 \cite{tooby_smith_2024}, GitHub
+\Lean{HEPLean/PhysLean}, website \Lean{physlean.com}; published in
+\emph{Computer Physics Communications} vol.~308, 2025) is a Lean~4
+library that digitalises high-energy physics results across a broad
+domain. Its GUP-overlapping coverage at HEAD includes: the Standard
+Model gauge group as $SU(3) \times SU(2) \times U(1)$ at
+\Lean{PhysLean/Particles/StandardModel/Basic.lean}; the Pati-Salam
+group $SU(4) \times SU(2) \times SU(2)$ at
+\Lean{PhysLean/Particles/BeyondTheStandardModel/PatiSalam/Basic.lean};
+the Georgi-Glashow $SU(5)$ gauge group; local anomaly cancellation
+encoded as a polynomial-equation system referencing the charge-equation-
+solving programme of arXiv:1912.10022; the Two-Higgs-Doublet stability
+proof (which famously found a non-trivial error in
+Maniatis-von~Manteuffel-Nachtmann-Nagel~2006, the first
+physics-paper-error discovered via Lean formalisation); and the CKM
+matrix structure in the flavour-physics module. PhysLean is an active
+project with peer-published methodology and several published
+follow-up notes.
+
+\paragraph*{PhysProof is not first.} PhysProof's GUP pillar is
+\emph{not} the first Lean formalisation of GUT-adjacent material. The
+phrase ``first formalisation of GUTs in Lean'' does not appear in
+this paper, and it would be wrong if it did. PhysLean's coverage of
+$SU(5)$, Pati-Salam, and local anomaly cancellation predates
+PhysProof's GUP pillar by approximately eighteen months on those
+specific results. A reader who comes to grand-unification-in-Lean
+through search engines would, in 2026, encounter PhysLean first, and
+correctly so. PhysProof's contribution is structural rather than
+chronological. PhysLean is a \emph{digitalisation library} --- broad
+across the high-energy-physics literature, with depth concentrated at
+the level of definitions, examples, and selected verification
+theorems. PhysProof's GUP pillar is \emph{capstone-and-graph
+oriented} --- narrow and deep on the four-capstone GUT DAG with the
+$\Lean{\_unconditional}$ companion convention, the honest-count
+classifier, and the YM mass-gap inheritance, none of which PhysLean
+has adopted as of HEAD. The two libraries cover different work at
+different resolutions, and the future framing is collaborative rather
+than competitive.
+
+\paragraph*{Specific complementarities.} The PhysLean
+\Lean{ProjectIdeas} page (\Lean{physlean.com/ProjectIdeas}) lists
+``group-theoretic properties of $SU(5)$, $Spin(10)$, and Pati-Salam''
+as a proposed but not-yet-undertaken project. This is independent
+confirmation that $Spin(10)$ is currently absent from PhysLean. The
+GUP pillar's $Spin(10)$ capstone structure (\S\ref{sec:capstones}.4,
+$\Lean{grand\_unified\_proof\_spin10\_unconditional}$) is therefore
+new content relative to PhysLean's published state. Mass-gap
+universality (the discharge through the YM unconditional axiom) is
+also unique to PhysProof, because PhysLean does not carry a Yang-Mills
+mass-gap pillar at all. The four-detector honest-count classifier of
+\S\ref{sec:classifier} and the \Lean{\_unconditional} companion
+convention are PhysProof methodology not yet adopted in PhysLean.
+Conversely, PhysLean's gauge-group infrastructure (the
+$SU(N)$ representation theory, the Higgs orbit calculations, the
+flavour-physics CKM machinery) is more developed and could feed
+upstream into the PhysProof Higgs-mechanism retirement plan with
+substantial savings on duplicated work. The natural future
+arrangement is that PhysLean serves as upstream for the
+digitalisation-layer infrastructure and PhysProof serves as the
+classifier-and-capstone superstructure, with named cross-references
+in each direction.
+
+\paragraph*{Honest framing.} The paper's contribution is the
+\emph{graph-and-capstone} structure plus the YM-dependency wiring,
+not pioneering-status. A reader who wants to attribute the first Lean
+formalisation of $SU(5)$ as a gauge group should attribute it to
+Tooby-Smith and the PhysLean team. A reader who wants to attribute
+the first kernel-checked DAG locating GUT capstones against an
+inherited mass-gap pillar with honest-count classifier verdicts and
+named-open infrastructure blockers should attribute that to the
+PhysProof project, and read this paper as the record of that work.
+The two attributions are compatible. The PhysLean priority is not a
+limitation of the paper's contribution; it is a clarification of what
+the contribution is.
+
+\subsection{Witness depth: declared versus intended}
+\label{sec:limits-witness}
+
+The five sorry-free capstones of \S\ref{sec:capstones} admit, as
+every Lean capstone does, a \emph{declared} witness level (the level
+at which the Lean declaration typechecks) and an \emph{intended}
+witness level (the level at which the claim carries its
+physically-meaningful content). \Lean{docs/WITNESS-DEPTH.md}
+introduced this distinction as the fifth honest-count dimension the
+four detectors of \S\ref{sec:classifier} cannot see; the AWARENESS
+paper \cite{mischa_awareness_2026} deploys it canonically. For the
+GUP capstones the distinction is instructive in five distinct ways,
+each with a specific declared-vs-intended gap.
+
+\paragraph*{Anomaly cancellation ($SU(5)$, fully discharged
+algebraic).} The capstone $\Lean{anomaly\_cancels\_su5}$ at
+\Lean{PhysProof/Physics/GUT/AnomalyCancellation.lean:199} is a fully
+discharged algebraic theorem: the declared witness is the closed-form
+identity $A(\overline{5}) + A(10) = 0$ at the level of trace formulae
+in the $SU(5)$ fundamental and antisymmetric representations. The
+intended witness is the same identity in the physical sense ---
+$SU(5)$ anomaly cancellation as a consistency requirement of the
+gauge theory. The gap is essentially nil: the algebraic statement
+\emph{is} the physical claim. This is the canonical case where
+witness depth is not a concern.
+
+\paragraph*{The $\Lean{suEquiv}$ algebraic bridge.}
+$\Lean{def\,suEquiv}$ at
+\Lean{PhysProof/Targets/GrandUnification.lean:127} is a definitional
+bridge, not a theorem. The declared witness is a $\Lean{def}$-level
+identification of the abstract compact-simple-Lie-group $SU$ structure
+with the corresponding Mathlib instance, enabling the
+$\Lean{instCompactSimpleLieGroupSU\_mathlib}$ instance transfer. The
+intended witness is a theorem-level identification walking the
+equivalence morphisms, with explicit fidelity to the group structure,
+the topology, and the smooth-manifold layer. The gap is real: a
+theorem-level companion would prove that the abstract-to-Mathlib
+identification preserves products, identities, inverses, and the
+compact-Lie-group topology. The companion has not been declared. The
+$\Lean{def}$ suffices for the four downstream capstone instances of
+the universality theorem and the bootstrap closure, because Lean's
+elaborator unfolds the definition uniformly; a theorem-level witness
+would carry the same content as proof rather than as definitional
+unfolding.
+
+\paragraph*{$SU(5)$ Georgi-Glashow capstone.}
+$\Lean{grand\_unified\_proof\_su5\_unconditional}$ at
+\Lean{PhysProof/Targets/GrandUnification.lean:572} is one of the
+four $\Lean{\_unconditional}$ companions from session~440. The
+declared witness is the conjunction (a) the Standard-Model gauge
+group embeds into $SU(5)$, (b) the embedding's image satisfies the
+anomaly-cancellation identity, and (c) the embedded theory inherits a
+mass gap through the YM universality theorem. The intended witness
+is the same conjunction with the Yang-Mills pillar's
+$\Lean{constructive\_yang\_mills\_existence\_axiom}$ replaced by a
+theorem-level construction --- that is, with the mass-gap conjunct
+discharged unconditionally rather than through the named axiom. The
+gap is the gap that the entire Yang-Mills pillar names: at the
+intended witness level, the $SU(5)$ Georgi-Glashow capstone is
+contingent on the Clay-Prize-class construction the YM pillar does
+not yet provide. The companion is sorry-free; the contingency is
+named.
+
+\paragraph*{$Spin(10)$ Baez-Huerta capstone.}
+$\Lean{grand\_unified\_proof\_spin10\_unconditional}$ at
+\Lean{PhysProof/Targets/GrandUnification.lean:616} is the thinnest of
+the five capstones at the intended witness level. The declared
+witness is the existence of the $Spin(10)$ embedding chain
+$\mathrm{SM} \hookrightarrow SU(5) \hookrightarrow Spin(10)$ with
+local anomaly cancellation inherited from the $SU(5)$ subgroup and a
+mass gap inherited from the universality theorem. The intended
+witness includes the full fermion-content closure of $Spin(10)$: the
+proof that the $\overline{16}$-dimensional spinor representation
+decomposes correctly under the $SU(5) \times U(1)$ subgroup,
+accounting for all sixteen Standard Model fermions plus the
+right-handed neutrino. The closure is out of scope per
+\Lean{docs/PILLAR-COMPLETION-CRITERIA.md} \S\,2 and remains a
+frontier-research item. The declared witness routes through the
+private $\Lean{baez\_huerta\_commutative\_axiom}$
+(\S\ref{sec:axioms} Part~A row 5); the named axiom is what makes
+the commutativity of the embedding chain available at the declared
+level, and a theorem-level closure of that axiom would constitute
+substantial new representation-theoretic content.
+
+\paragraph*{Mass-gap universality.}
+$\Lean{mass\_gap\_universality\_unconditional}$ at
+\Lean{PhysProof/Targets/GrandUnification.lean:654} states that the
+Yang-Mills mass gap, when it exists, persists across compact simple
+gauge groups. The declared witness is the abstract statement
+parameterised over a hypothetical $\Lean{CompactSimpleLieGroup}$
+instance; the intended witness is the same statement applied to the
+specific $SU(3)$, $SU(5)$, and $Spin(10)$ instances. The declared
+witness is sorry-free; the intended witness depends on whether the
+parameterised compact-simple-Lie-group instance is actually realised
+in Mathlib or PhysProof at the gauge group of interest. The
+$\Lean{instCompactSimpleLieGroupSU\_mathlib}$ instance transfer
+(\S\ref{sec:capstones}.2) provides this realisation for $SU(N)$
+contingent on the $\Lean{noSmallSubgroups}$ blocker (\S\ref{sec:axioms}
+Part~B blocker~3). The full chain --- universality theorem,
+instance transfer, $\Lean{noSmallSubgroups}$ closure, Mathlib SU(N)
+bridge --- would discharge the intended witness; the chain is
+partially closed at HEAD.
+
+\paragraph*{The grand unified bootstrap.}
+$\Lean{grand\_unified\_bootstrap\_unconditional}$ at
+\Lean{PhysProof/Targets/GrandUnification.lean:707} is the
+philosophical closure capstone. The declared witness is sorry-free
+but is axiom-discharged against the L4 placeholder
+$\Lean{BekensteinVerificationBoundHolds.placeholder}$ at
+\Lean{Targets/GrandUnification.lean:506}. The body of the capstone
+appears sorry-free because the file carries no \Lean{sorry} token at
+that declaration, but the classifier verdict per
+\S\ref{sec:classifier} is \emph{axiom-discharged}, with the
+load-bearing work concentrated in the placeholder. The intended
+witness would discharge the Bekenstein verification bound through the
+information-theoretic infrastructure of the AWARENESS paper
+\cite{mischa_awareness_2026} or through an upstream Mathlib closure
+of the entropy-bound theorem. The gap is structurally analogous to
+the AWARENESS paper's own
+$\Lean{physproof\_isAware\_unconditional}$ honest companion: the
+declared witness carries the axiom-discharge; the intended witness
+awaits the upstream construction.
+
+The general pattern is that the GUP-pillar capstones are typically
+proved at a level of abstraction one or two steps above the intended
+physical referent. The $SU(5)$ algebraic anomaly identity is at the
+intended level; the four $\Lean{\_unconditional}$ companions are at
+the abstract level one step removed. This is not a defect: a Lean~4
+capstone proved at the abstract level is exactly the kind of capstone
+an in-house construction (or the upstream PhysLean digitalization
+layer) will be able to instantiate at the physical referent. The
+witness-depth audit makes the distinction explicit so that a reader
+does not mistake an abstract-level capstone for a discharge of the
+physical claim it sets up. \S\ref{sec:conclusion} closes by naming
+which of these gaps the next 20-25 sessions of GUP work would close,
+and which would remain after.

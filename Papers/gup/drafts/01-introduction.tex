@@ -1,0 +1,271 @@
+% §1 Introduction --- Grand Unified Proof pillar paper
+% Drafted per Papers/gup/CHAPTER-PLAN.md v2 §1 spec (lines 184--276).
+% 1500--2000 words. First-page 5-paragraph arc carries the heavy lifting.
+% Three woven callouts: upstream YM dependency, Spin(10) yellow caveat,
+% three infrastructure blockers as in-house build-queue items.
+%
+% GUP-specific framing (per CHAPTER-PLAN [INSIGHT: graph_and_capstone_framing]):
+% NO "first formalization" wording; PhysLean (Tooby-Smith 2024) overlaps
+% materially. Contribution is graph-and-capstone, not breadth.
+
+\section{Introduction}
+\label{sec:introduction}
+
+Grand unification is a fifty-year programme. Georgi and Glashow
+embedded the Standard Model gauge group $SU(3) \times SU(2) \times
+U(1)$ into $SU(5)$ in 1974 \cite{georgi_glashow_1974}; Pati and Salam
+proposed the partially-unifying $SU(4) \times SU(2) \times SU(2)$ in
+the same year \cite{pati_salam_1974}; Fritzsch and Minkowski's
+$Spin(10)$ embedding followed in 1975 \cite{fritzsch_minkowski_1975};
+and Baez and Huerta's algebraic reframing showed in 2010 that all
+three candidates fit a single representation-theoretic story
+\cite{baez_huerta_2010}. The empirical content of the programme is
+substantial and unresolved. The gauge couplings of the Standard Model
+appear to be near unification at $\sim 10^{16}\,\text{GeV}$ but do not
+quite meet at one scale in the minimal $SU(5)$ scenario; proton decay
+predicted by minimal $SU(5)$ is constrained by Super-Kamiokande's
+lower bound on the $p \to e^{+}\pi^{0}$ lifetime
+($\tau > 2.4 \times 10^{34}\,\text{years}$, Super-K~2020
+\cite{superk_proton_2020}); and the weak mixing angle, the
+hypercharge normalisation, and the absence of evidence for
+right-handed neutrinos all constrain the candidate-group space
+without selecting a unique winner. None of the three candidate
+unifying groups has been ruled out; none has been confirmed. The
+programme has remained open in that form for half a century.
+
+This paper is not a solution. It is a structural object: the
+dependency graph that a Lean~4 formalisation of grand unification
+would have to populate.
+
+Figure~\ref{fig:gup-subgraph} renders the object. The 19 nodes are
+the modules of the PhysProof grand-unification pillar at the present
+commit, of which 8 are scope-resident \texttt{.sorry-db} nodes and 11
+are synthetic: the upstream Yang-Mills Clay axiom inherited via
+mass-gap universality, three named-open infrastructure blockers
+(Higgs mechanism, $\beta$-function coupling unification, the
+\Lean{noSmallSubgroups} fragment of the Gleason-Yamabe theorem), four
+$L_{4}$ placeholder axioms (Elitzur, Fr\"ohlich-Morchio-Strocchi,
+Pati-Salam spin isomorphism, Bekenstein verification bound), and
+three empirical-anchor nodes (proton lifetime, weak mixing angle,
+asymptotic freedom). The 16 clusters are the 5-column horizontal
+lateral fan that organises the lateral GUT branching: the
+Standard-Model gauge-group root on the left, the three GUT branches
+($SU(5)$ Georgi-Glashow, Pati-Salam, $Spin(10)$ Baez-Huerta) stacked
+laterally in the middle columns, the per-branch closures (anomaly
+cancellation, symmetry breaking, coupling unification) in the next
+column, the right rail of named-open infrastructure blockers and
+$L_{4}$ placeholder axioms, and the unified \Lean{grand\_unification}
+capstone on the right. The four colours are classifier verdicts.
+Green nodes (10) are \emph{sorry-free}: each typechecks without
+appeal to \texttt{sorry} and the four-detector honest-count classifier
+of \S\ref{sec:classifier} assigns it a \Lean{genuine} or named
+axiom-discharged status. Yellow nodes (5) are \emph{named-open
+admissions}: four are $L_{4}$ placeholder axioms with named
+bibliographic referents and retirement plans, one is the $Spin(10)$
+capstone (yellow not because the capstone is broken but because its
+discharging proof goes through a private auxiliary axiom). Orange
+nodes (3) are \emph{named-open infrastructure blockers}: each carries
+a target file and a rough line-of-code estimate. Red nodes (1) are
+the inherited Yang-Mills Clay axiom: the
+\Lean{constructive\_yang\_mills\_existence\_axiom} surfaced as the
+upstream dependency that GUP's
+\Lean{mass\_gap\_universality\_unconditional} discharges against
+(\S\ref{sec:capstones}).
+
+\textbf{Half the figure is non-green, and that is the thesis.} We
+have not proved grand unification. We have built the graph against
+which any future proof must be located. Of the 19 nodes, 10 are
+green, 5 yellow, 3 orange, 1 red. The three orange nodes are the
+load-bearing open work: the Higgs orbit analysis required to discharge
+the symmetry-breaking step, the $\beta$-function machinery required
+to discharge gauge-coupling unification at a single scale, and the
+SU(n) fragment of the Gleason-Yamabe theorem required to discharge
+the \Lean{noSmallSubgroups} field on the
+\Lean{CompactSimpleLieGroup} typeclass. The Yang-Mills Clay axiom is
+the red node. The five yellow nodes are admissions of $L_{4}$
+placeholder content (Elitzur, FMS, Pati-Salam spin isomorphism,
+Bekenstein verification) plus the $Spin(10)$ tile whose capstone
+proof discharges through the private
+\Lean{baez\_huerta\_commutative\_axiom}. None of these structural
+admissions is a failure to prove a thing we attempted to prove; each
+is a deliberately-named open commitment with a retirement plan
+specified in \S\ref{sec:open}.
+
+\smallskip
+
+PhysProof is not the first Lean formalisation of grand-unification-
+adjacent material. PhysLean (Tooby-Smith~2024, \cite{tooby_smith_2024};
+\emph{Computer Physics Communications} vol.~308, 2025; GitHub
+\texttt{HEPLean/PhysLean}; previously HepLean) already formalises the
+Standard-Model gauge group, the $SU(5)$ Georgi-Glashow group, the
+Pati-Salam $SU(4) \times SU(2) \times SU(2)$ embedding, local anomaly
+cancellation as a polynomial-equation system, the Two-Higgs-Doublet
+potential stability proof (the first physics-paper-error found via
+formalisation, in Maniatis-von~Manteuffel-Nachtmann-Nagel~2006), and
+the CKM-matrix structure. We name PhysLean here, on the first page,
+because the question \emph{``what does PhysProof add that PhysLean
+does not''} should be answerable before the reader spends time on
+the substantive sections. The answer is structural. PhysLean is a
+\emph{digitalisation library}: broad and shallow across high-energy
+physics, prioritising definitional infrastructure and selected
+theorems across many topics. PhysProof's grand-unification pillar is
+\emph{capstone-and-graph}: narrow and deep on the four-capstone GUT
+DAG, with capstone-level theorems wired through Yang-Mills
+mass-gap inheritance, honest-count classifier verdicts assigned
+node-by-node, and the \Lean{\_unconditional}-companion convention
+distinguishing conditional-form reductions from honest open claims.
+The two libraries are complementary, not competing.
+\S\ref{sec:limits} carries a short note developing this contrast.
+
+\smallskip
+
+Every verdict in the preceding paragraphs is reproducible. From a
+clean clone of the public mirror at
+\url{https://git.sr.ht/~thisness-us/PhysProof-alpha}, the command
+\Lean{python3 scripts/release-audit.py --pillar gup} returns the
+verdict map underlying Figure~\ref{fig:gup-subgraph} in
+under~50\,ms. The script is stdlib-only Python~3, reads four JSON
+files tracked in \texttt{HEAD}, and requires no Lean build to
+reproduce the audit verdicts the paper makes. At \texttt{HEAD} the
+verdict is
+
+\begin{quote}
+\Lean{Verdict: BLOCKED (3 blocker(s))}
+\end{quote}
+
+\noindent with the three named blockers --- \Lean{higgs\_mechanism},
+\Lean{beta\_function\_coupling\_unification},
+\Lean{noSmallSubgroups\_gleason\_yamabe} --- each labelled
+\emph{``drafted in ledger but not yet filed''}, exit~0. This is the
+correct verdict for a partially-blocked pillar, and the paper is
+honest about it. Reproducing the underlying Lean source itself from
+scratch is a separate path (the Mathlib download is on the order of
+5\,GB, the full \texttt{lake build} is on the order of half an hour);
+the audit verdicts do not depend on that path. The interactive
+dashboard at \url{https://physproof.thisness.us} renders the same
+graph live from the same data files.
+
+Reader: locate yourself. The three named blockers each have
+retirement plans in \S\ref{sec:open}; each plan names a PhysProof
+target file and a rough line-of-code estimate per the session-397
+in-house construction charter \cite{physproof_charter_s397}. If you
+believe a green node is not green, you can produce the
+counter-evidence in the time it takes to read the corresponding
+\texttt{.lean} file. If you believe a yellow admission's retirement
+plan is implausible, the plan is a paragraph in \S\ref{sec:open}
+with a named referent and a target file; counterargue at that grain.
+If you believe one of the three orange blockers should be classified
+differently --- attacked first, deferred, decomposed --- that is the
+kind of disagreement the paper invites. We do not claim correctness
+against external critique; we claim auditability.
+
+\smallskip
+
+The remainder of this introduction names three structural features
+of the graph that a first reading should not miss. Each is a callout
+for the reader's eye, not a substantive contribution; the
+substantive contributions are summarised in
+\S\ref{sec:contributions}.
+
+\textbf{The Yang-Mills Clay axiom is GUP's upstream dependency, not a
+hidden detail.} The single red node in
+Figure~\ref{fig:gup-subgraph} is the inherited Clay axiom
+\Lean{constructive\_yang\_mills\_existence\_axiom}, declared in
+\Lean{PhysProof/Axioms/MathLibDebt.lean} and discharged inside the
+Yang-Mills pillar (\cite{physproof_ym_pillar} treats it in full).
+Four of GUP's five sorry-free capstones --- the $SU(5)$, $Spin(10)$,
+mass-gap-universality, and bootstrap \Lean{\_unconditional}
+companions of \S\ref{sec:capstones} --- discharge their Yang-Mills
+mass-gap conjuncts via
+\Lean{yang\_mills\_existence\_and\_mass\_gap\_unconditional} from
+the Yang-Mills pillar paper. The dependency is visible in
+Figure~\ref{fig:gup-subgraph} as the dashed-red edge running from
+the lower-left Clay-axiom node into the right-side capstone tile. We
+make this chain explicit in every relevant subsection of
+\S\ref{sec:capstones}: ``GUP \Lean{\_unconditional} sorry-free'' is
+\emph{contingent on} ``YM \Lean{\_unconditional} sorry-free via the
+Clay axiom.''
+
+\textbf{The $Spin(10)$ tile is yellow by a single private
+auxiliary.} The lateral $Spin(10)$ branch in
+Figure~\ref{fig:gup-subgraph} reads yellow because its capstone
+proof discharges through one private auxiliary axiom,
+\Lean{baez\_huerta\_commutative\_axiom} at
+\Lean{PhysProof/Physics/GUT/Spin10Model.lean:255}. The private
+auxiliary closes the commutative-diagram equation
+\Lean{inclSU5\_Spin10.comp inclSM = inclPS\_Spin10.comp inclSM\_PS}
+required by Baez-Huerta's 2010 algebraic reframing
+\cite{baez_huerta_2010}, and is consumed by
+\Lean{baez\_huerta\_commutative\_diagram} at line~273 of the same
+file. The full $Spin(10)$ fermion-content closure --- the
+representation-theoretic discharge of the auxiliary at the level of
+$\mathbf{16}$ of $Spin(10)$ branching to $\mathbf{10} \oplus
+\bar{\mathbf{5}} \oplus \mathbf{1}$ of $SU(5)$ --- is out of scope
+per the project's pillar-completion criteria
+\cite{physproof_pillar_criteria}. The yellow tile records this
+deferral honestly; it does not encode a defect in $Spin(10)$
+unification.
+
+\textbf{The three orange blockers are in-house build-queue items,
+not Mathlib-blocked work.} Per the session-397 construction charter
+\cite{physproof_charter_s397}, PhysProof commits to building each
+layer of constructive 4-D QFT mathematics in this repository, rather
+than waiting on upstream Mathlib infrastructure. The three GUP
+infrastructure blockers fit this pattern. The Higgs blocker lives in
+\Lean{PhysProof/Physics/GUT/SymmetryBreaking.lean}: a real file
+(32~kB) with 8 open sorrys gating \Lean{stabilizer\_is\_standard\_model};
+the retirement plan is an in-house orbit analysis of the
+adjoint-action stabiliser, $\sim 8$ sessions. The $\beta$-function
+blocker lives in \Lean{PhysProof/Physics/GUT/CouplingUnification.lean}:
+a real file (12~kB) with zero sorrys at HEAD --- four
+asymptotic-freedom theorems land via definitional unfolding of
+\Lean{betaCoeff\_SM} --- but no unification capstone $\Delta
+\alpha^{-1}(M_{\rm GUT}) = 0$ at one scale has been declared yet. The
+blocker is in capstone-stating, not in capstone-proving, and the
+retirement plan is $\sim 8$ sessions to state and prove the
+unification capstone via Mathlib's RGE-flow infrastructure plus the
+in-house $\beta$-function machinery. The
+\Lean{noSmallSubgroups\_gleason\_yamabe} blocker is partially closed:
+\Lean{PhysProof/Algebra/LieGroup/SOConnectivity.lean} closes
+\Lean{matrix\_noSmallSubgroups\_real} (line~3108) and
+\Lean{matrix\_noSmallSubgroups\_complex} (line~3196) for the
+$SO(n,\mathbb{R})$ and $SO(n,\mathbb{C})$ families; only the $SU(n)$
+$\to$ Mathlib's \Lean{Matrix.specialUnitaryGroup} topology-transfer
+bridge remains, narrower than the full Gleason-Yamabe theorem, $\sim
+5$ sessions.
+
+\smallskip
+
+The graph is the contribution. The five sorry-free capstones of
+\S\ref{sec:capstones} are the substance; the eleven named axioms of
+\S\ref{sec:open} are the credible scaffolding; the three orange
+blockers are the named-open work the paper invites contributions
+against. None of these are independent of the others. The paper's
+claim is that the \emph{interconnection} --- the kernel-checkable
+directed acyclic structure linking the 8 in-scope sorry-db nodes,
+the 11 synthetic graph participants, and the upstream Yang-Mills
+mass-gap dependency --- is itself a research object. A theoretical
+physicist working on $Spin(10)$ phenomenology can use the graph to
+locate which PhysProof modules carry the $Spin(10)$
+representation-theory content and which $L_{4}$ placeholders the
+representation-theory closure would discharge. A constructive-QFT
+researcher working on the Higgs mechanism can read the
+\Lean{stabilizer\_is\_standard\_model} subtree of
+\Lean{SymmetryBreaking.lean} and identify the eight sorrys whose
+closure would graduate the orange Higgs node to green. A
+formal-methods researcher can read the honest-count classifier of
+\S\ref{sec:classifier} as a contribution to verification
+infrastructure broadly, separable from any commitment to PhysProof's
+specific grand-unification programme.
+
+The graph does not promise to be complete. It promises to be honest
+about its incompleteness. Where the graph says ``green'' a reader
+can verify a sorry-free typechecking proof. Where it says ``yellow''
+a reader can read a paragraph-long admission with a named referent
+and a retirement plan. Where it says ``orange'' a reader can find a
+typechecking module skeleton with named sorrys gating a named
+capstone. Where it says ``red'' a reader can find the inherited
+Yang-Mills Clay axiom, declared as a single open commitment and
+treated in full in the Yang-Mills pillar paper.
+
+The rest of this paper walks the graph.

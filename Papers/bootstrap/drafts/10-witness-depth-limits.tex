@@ -6,6 +6,9 @@
 % the section where the paper is deliberately uncomfortable about what is
 % NOT established.
 
+\label{sec:limits}
+\label{sec:limitations}
+
 This section catalogues what the paper does \emph{not} establish. The
 v2 plan renamed the section from \emph{Limitations + Discussion} to
 \emph{Witness depth + Limitations} because the witness-depth gap is the
@@ -20,6 +23,7 @@ scope limitations of the formalisation.
 
 \subsection*{Witness depth: the fifth honest-count dimension}
 \label{sec:limits-witness}
+\label{sec:witness}
 
 The four-detector classifier of \S\ref{sec:classifier} reads
 proof-term structure. \emph{Witness depth}, by contrast, is a
@@ -81,7 +85,8 @@ named-open horizon, and \Lean{kernel\_simulable\_by\_bf} is the
 canonical Bootstrap-pillar case where the gap is visible and the
 retirement path is named.
 
-The pattern generalises. \Lean{bit\_implies\_it\_unconditional} at
+The pattern generalises.\label{sec:reverse-bridge}
+\Lean{bit\_implies\_it\_unconditional} at
 \Lean{Targets/ItFromBitBridge.lean:570} (session 258) is the
 reverse-direction bridge from BF output to spectral gap; at the
 \emph{declared} witness it composes the unary encoding's well-definedness
@@ -123,7 +128,7 @@ multiple machines without divergence --- but because
 on the specific terms it reduces, and the kernel does not natively
 trust that chain.
 
-This is a verification gap, not a proof gap. The 95-instruction BF
+This is a verification gap, not a proof gap. The 102-instruction BF
 program produces the right output bit on every spectrum the kernel
 can reduce, and the kernel can reduce every spectrum the type-checker
 admits as input; the question is whether the kernel's trust in
@@ -162,7 +167,7 @@ finite lists of rationals --- the \Lean{FiniteSpectrum} structure of
 underlying Hermitian operator acts on a finite-dimensional complex
 inner-product space. The infinite-dimensional case sits on the other
 side of the boundary: \S\ref{sec:boundary}'s
-Cubitt-Perez-Garcia-Wolf~\cite{cubitt_perez_wolf_2015} undecidability
+Cubitt-Perez-Garcia-Wolf~\cite{cpgw_2015} undecidability
 result formalises precisely why no uniform algorithm can extend the
 finite bridge to the infinite case, and the boundary is sharp. The
 paper's positive claim sits squarely on the finite side; the negative

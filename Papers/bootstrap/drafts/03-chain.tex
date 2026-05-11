@@ -11,6 +11,8 @@
 % pinned against `Papers/bootstrap/predrafting/02-module-paths.md` and
 % verified against HEAD on 2026-05-11.
 
+\label{sec:chain}
+
 The capstone of \S\ref{sec:capstone} is a seventeen-line theorem. The
 chain it composes spans seven Lean modules and roughly fifteen thousand
 lines of source. This section walks that chain at the pace of a reader
@@ -238,10 +240,10 @@ program the reduction is asked to deliver.
 % 3.5 — The compact gap detector
 %---------------------------------------------------------------------
 
-\subsection{The compact gap detector}\label{subsec:gap-detector}
+\subsection{The 102-instruction gap detector}\label{subsec:gap-detector}
 
 The chain produces a single concrete Brainfuck program: a string of
-roughly one hundred characters that, given an encoded
+102 instructions that, given an encoded
 finite-dimensional Hermitian operator's spectrum, outputs the byte
 \texttt{1} if the spectrum has a gap above its ground state and
 \texttt{0} otherwise. The program text is the value of
@@ -259,7 +261,7 @@ correctness-versus-compactness iteration: earlier drafts were shorter
 redundant tape moves); the present form is what the iteration settled
 on, with the four phases the source comments mark off as the
 load-bearing structure. By contrast, the
-Cubitt--Perez-Garcia--Wolf construction \cite{cubitt_perez_wolf_2015}
+Cubitt--Perez-Garcia--Wolf construction \cite{cpgw_2015}
 that establishes undecidability of the spectral gap for arbitrary
 infinite-lattice Hamiltonians encodes a universal Turing machine as a
 two-dimensional tile set: an entirely different scale of object,
@@ -353,7 +355,7 @@ cycles. \Lean{gapDetectorUnary\_correct} reduces a finite case
 distinction on encoded spectra to a fixed sequence of
 $\beta$/$\delta$/$\iota$/$\zeta$/$\eta$ reductions on closed terms
 within a fuel-bounded interpreter run. The five rules
-\cite{carneiro_2019,carneiro_2024} are exactly the kernel-reduction set
+\cite{carneiro_lean4lean_2024} are exactly the kernel-reduction set
 listed by \Lean{PhysProof/Targets/DigitalPhysicsBootstrap.lean:250}'s
 \Lean{KernelReduction} inductive: function-application
 ($\beta$), constant-unfolding ($\delta$), recursor-on-constructor

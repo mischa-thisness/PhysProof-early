@@ -1,0 +1,168 @@
+% §10 Reproducibility --- Grand Unified Proof pillar paper
+% Drafted per Papers/gup/CHAPTER-PLAN.md v2 §10 spec (lines around 751-800).
+% 800--1000 words. Five sub-parts.
+% INSIGHT §10_command: release-audit.py --pillar gup;
+%                       BLOCKED verdict at HEAD post-Phase-A fix.
+% Tone: practical, invitational.
+
+\section{Reproducibility: \texttt{release-audit.py --pillar gup}}
+\label{sec:reproducibility}
+
+The discipline the paper has tried to keep is the discipline the
+Yang-Mills sibling keeps. Every claim it makes about the state of the
+dependency graph is reproducible by an outsider in well under a
+minute, on a clean machine, with no Lean toolchain installed. This
+section names the one command that delivers on that claim for the GUP
+pillar, walks the Phase-A audit-gate correction that made the BLOCKED
+verdict cited throughout this paper truthful at HEAD, and inventories
+the five data files the audit reads from.
+
+\subsection*{The one command}\label{sec:repro-command}
+
+Every per-node verdict cited in the paper is reproducible by
+\begin{verbatim}
+$ python3 scripts/release-audit.py --pillar gup
+=== Pillar 2 -- Grand Unified Proof ===
+Verdict: BLOCKED (3 blocker(s))
+Exit criterion: every scope axiom is L2-L4 with named referent;
+Higgs + beta-functions + noSmallSubgroups present (proved or named-blocked)
+
+Blockers:
+  [infrastructure] higgs_mechanism --- drafted in ledger but not yet
+    filed (need status in {filed,in-review,merged}) (~8 sessions)
+  [infrastructure] beta_function_coupling_unification --- drafted in
+    ledger but not yet filed (~8 sessions)
+  [mathlib_pr] noSmallSubgroups_gleason_yamabe --- drafted in ledger
+    but not yet filed (~5 sessions)
+\end{verbatim}
+The invocation completes in 0.04~s on commodity hardware. The output
+prints a one-line verdict, restates the pillar's exit criterion from
+\Lean{docs/pillar-criteria.json}, and enumerates each of the three
+named infrastructure blockers with its target file count and rough
+session estimate from \Lean{docs/PILLAR-COMPLETION-CRITERIA.md}~\S\,2.
+Exit code is \Lean{0} when the pillar is shaped and \Lean{1}
+otherwise; the BLOCKED verdict is informational at the per-pillar
+level and does not cause a non-zero exit. Pass \Lean{--json} for a
+machine-readable variant; pass \Lean{--what-blocks gup} to print only
+the unresolved items; pass \Lean{--list} to enumerate the five
+pillars.
+
+\subsection*{Clone path}\label{sec:repro-clone}
+
+A clean reproduction looks like this:
+\begin{verbatim}
+$ git clone https://git.sr.ht/~thisness-us/PhysProof-alpha
+$ cd PhysProof-alpha
+$ python3 scripts/release-audit.py --pillar gup
+\end{verbatim}
+Prerequisites are Python~3.10 or later in \Lean{PATH}; no PyPI
+dependencies, no virtual environment, no \Lean{pip install}. The
+script imports only standard library modules (\Lean{argparse},
+\Lean{json}, \Lean{pathlib}, \Lean{sys}). Resolution of the project
+root is done via \Lean{Path(\_\_file\_\_).resolve().parent.parent}, so
+the script runs correctly from any working directory.
+
+\textbf{No \Lean{lake build} is required to reproduce the audit
+verdicts.} This is the load-bearing distinction. The script reads
+five JSON data files tracked in \Lean{HEAD} and consults no Lean
+source. Verifying that the verdicts themselves are reproducible takes
+under a minute including the clone. Verifying that the underlying
+Lean sources actually typecheck --- the separate question of whether
+the sorry-free capstones cited in \S\ref{sec:capstones} really are
+sorry-free at the kernel level --- requires a Lean~4 toolchain,
+roughly five gigabytes of cached Mathlib oleans, and approximately
+thirty minutes of \Lean{lake build} time. The two paths are
+independent: the audit verdicts are the lighter, faster claim; full
+kernel reverification is the heavier one.
+
+\subsection*{The Phase-A audit-gate correction}\label{sec:repro-phasea}
+
+The release of this paper required correcting a real bug in the audit
+script. Until session 447, the per-pillar audit at line~207 of
+\Lean{release-audit.py} treated any infrastructure or mathlib-PR
+blocker as cleared whenever the blocker's name appeared in
+\Lean{.mathlib-contributions.json}, regardless of the entry's
+\Lean{status} field. All three GUP blockers --- Higgs, $\beta$-functions,
+and \Lean{noSmallSubgroups} --- were present in the ledger as
+\Lean{drafted} entries (created session 420, target session 425 for
+the first filings). The audit therefore returned \Lean{SHAPED (0
+blockers)} at HEAD, directly contradicting the partially-blocked
+thesis of \S\ref{sec:introduction}, \S\ref{sec:axioms},
+\S\ref{sec:no-clay}, and the present section.
+
+The pre-drafting reproducibility audit
+(\Lean{Papers/gup/predrafting/01-reproducibility-audit.md},
+session~447) surfaced the mismatch as a BLOCKER. The fix tightened
+the per-pillar ledger gate to require \Lean{status in
+\{filed, in-review, merged\}}, matching the v4.0.0 release-gate
+logic. The change is five lines. At HEAD post-fix the script returns
+\Lean{BLOCKED (3 blocker(s))} in 0.04~s, exit~0 --- the verdict the
+paper cites throughout.
+
+The asymmetric audit gate had been a real audit bug, not a paper bug.
+The post-fix script now aligns with the chapter plan; the chapter
+plan v2, unmodified in substance, is empirically correct against HEAD.
+A reader cloning at the paper's commit hash reproduces the BLOCKED
+verdict without further intervention.
+
+\subsection*{Vocabulary glossary}\label{sec:repro-glossary}
+
+The script's verdict vocabulary and the paper's figure vocabulary
+were developed independently and do not coincide character-for-character.
+The mapping is:
+
+\begin{center}
+\begin{tabularx}{0.85\textwidth}{@{}llX@{}}
+\toprule
+Script & Paper / Figure & Meaning \\
+\midrule
+\Lean{SHAPED} & green / yellow & all blockers cleared at the pillar level \\
+\Lean{BLOCKED} & orange / red / open & at least one unresolved blocker remains \\
+--- & yellow & named-open: status non-\Lean{done} but tagged with named referent and retirement plan \\
+--- & orange & named-open infrastructure: target file + LOC + bibliographic referent \\
+--- & red & open by design: the inherited Clay axiom from the YM pillar \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+At HEAD the GUP pillar reports \Lean{BLOCKED} because three
+infrastructure entries in the ledger sit at \Lean{drafted} rather
+than \Lean{filed}. This is the correct verdict for a partially-blocked
+pillar, and the paper is honest about it. A reader who wants the
+per-node colour decomposition should consult the dashboard modal
+(\url{https://physproof.thisness.us/}) or the per-theorem
+\Lean{status} and \Lean{tags} fields in \Lean{.sorry-db}.
+
+\subsection*{Data file inventory}\label{sec:repro-data}
+
+The audit reads five source-of-truth files, all tracked in \Lean{HEAD}:
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \Lean{.sorry-db} --- per-theorem status, tags, classifier
+    verdict, attempt history. Regenerated by \Lean{make scan}.
+  \item \Lean{.axiom-stratification.json} --- per-axiom epistemic
+    level (L2 mathlib-debt, L3 physics-standard, L4 physics-extended,
+    L5 placeholder), retirement plan, named bibliographic referent.
+    Regenerated by \Lean{make stratification}.
+  \item \Lean{.proof-kind-summary.json} --- five-bucket honest-count
+    classifier output per declaration. Regenerated by
+    \Lean{make proof-kind}.
+  \item \Lean{.mathlib-contributions.json} --- ledger of in-flight or
+    merged contributions to upstream Mathlib and named infrastructure
+    blockers. The Phase-A gate evaluates against this file.
+  \item \Lean{docs/pillar-criteria.json} --- per-pillar exit criteria,
+    scope paths, headline theorems, blocker definitions. Read but not
+    regenerated.
+\end{itemize}
+
+The dashboard at \url{https://physproof.thisness.us/} renders the
+same data with click-through per-node modals and tracks \Lean{HEAD}
+continuously. A reader who wants the canonical state at the moment
+the paper went to press should use the commit hash cited in the
+SourceHut mirror, not the live dashboard.
+
+The invitation that follows is the one the paper opened with. The
+audit verdict is reproducible; a reader who sees something different
+at the paper's commit hash lands the finding on a named file and a
+named verdict, and the dispute resolves to specific evidence. The
+framework is built to be contradicted.

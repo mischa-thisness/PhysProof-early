@@ -1,0 +1,234 @@
+% §4 Node taxonomy: the four-detector honest-count classifier
+% Drafted per Papers/gup/CHAPTER-PLAN.md v2 §4 spec (lines 366--402).
+% Brief cross-reference to YM §4; ~1200-1500 words.
+% Structure: (i) ~300w bucket recap, (ii) ~600w GUP-specific verdicts,
+% (iii) ~300w forward to YM §4.
+
+\section{Node taxonomy: the honest-count classifier}
+\label{sec:classifier}
+
+The four-detector honest-count classifier is shared with the
+Yang-Mills pillar paper, where its construction, motivation, and
+audit-narrative are treated in full
+(\cite{mischa_yangmills_2026}, §4). This section recaps the five
+buckets in compressed form, lists the per-capstone classifier
+verdicts for the grand-unification scope, and forwards to the YM
+treatment for the four detectors' implementation details.
+
+%---------------------------------------------------------------------
+% Sub-part 1: Bucket recap (~300 words)
+%---------------------------------------------------------------------
+
+\subsection*{Five buckets}
+
+Every declaration in the grand-unification pillar lands in one of
+five honest-count buckets. The Lean kernel does not distinguish them
+--- to the kernel, a declaration either typechecks or does not. The
+classifier is the layer that does distinguish.
+
+\textbf{Genuine.} The proof does real mathematical work: tactics
+reduce a non-trivial goal to named lemmas, computations, or rewrites
+that collectively cover the gap between hypotheses and conclusion.
+The PhysProof project carries 712 declarations in this bucket at HEAD
+across all five pillars; the grand-unification subset of those 712 is
+identified per-capstone below.
+
+\textbf{Specified} (conditional-form). The proof is structurally a
+tuple of hypothesis names: the theorem takes its conclusion as a
+hypothesis (often hidden inside an existential binder), and the proof
+body is anonymous-constructor projection. The conclusion is
+technically derived but the derivation is hypothesis projection. The
+honest companion convention pairs every \texttt{specified} capstone
+with a sorry-bearing \Lean{*\_unconditional} variant that drops the
+hypothesis.
+
+\textbf{Axiom-discharged.} The body is a direct invocation of a
+project axiom whose statement is the theorem's conclusion. The proof
+is \Lean{some\_axiom args}; the kernel accepts it; \Lean{\#print
+axioms} honestly reports the dependency. The axiom carries the
+unproved work; the theorem exposes it under a callable name.
+
+\textbf{Vacuous.} The proof closes by \Lean{exfalso} on an
+unsatisfiable hypothesis (the False-implies-anything pattern), or
+the conclusion itself reduces to \Lean{True}, or a structure field
+is typed \Lean{True := trivial}.
+
+\textbf{Open.} The body is \Lean{sorry}. The declaration typechecks
+under the kernel's sorry-axiom but the project records it as
+acknowledged debt with status, tags, difficulty, and attempt history
+in \Lean{.sorry-db}.
+
+The four detectors that populate buckets~2--5 are
+\Lean{scripts/detect-conditional-form.py},
+\Lean{scripts/detect-axiom-discharge.py},
+\Lean{scripts/detect-vacuous.py} +
+\Lean{scripts/detect-exfalso-vacuous.py}, and
+\Lean{scripts/detect-unused-hypothesis.py}; their syntactic-pattern
+mechanics are documented in \cite{mischa_yangmills_2026} §4.
+\Lean{scripts/classify-proof-kind.py} joins the four reports with
+\Lean{.sorry-db} statuses and writes one verdict per declaration to
+\Lean{.proof-kind-summary.json}.
+
+%---------------------------------------------------------------------
+% Sub-part 2: GUP-specific verdicts (~600 words)
+%---------------------------------------------------------------------
+
+\subsection*{Grand-unification verdicts}
+
+The grand-unification pillar's scope is two paths in
+\Lean{docs/pillar-criteria.json}: \Lean{PhysProof/Physics/GUT/} and
+\Lean{PhysProof/Targets/GrandUnification.lean}. The four-detector
+classifier's verdicts on the in-scope declarations partition cleanly
+across the five buckets. Table~\ref{tab:gup-classifier} maps each
+capstone to its (status, classifier verdict, tag-set) triple at HEAD.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{0.40\textwidth} l l p{0.27\textwidth}}
+\toprule
+Declaration & Status & Verdict & Tags \\
+\midrule
+\Lean{anomaly\_cancels\_su5} & done & \texttt{genuine} & (algebraic capstone, no \texttt{\_unc} convention applies) \\
+\Lean{gravitational\_anomaly\_cancels} & done & \texttt{genuine} & --- \\
+\Lean{anomaly\_cancels\_spin10\_spinor} & done & \texttt{genuine} & --- \\
+\Lean{three\_gen\_fermion\_count} & done & \texttt{genuine} & --- \\
+\Lean{suEquiv} ($+$ 4 supporting lemmas) & done & \texttt{genuine} & (bridge infrastructure) \\
+\Lean{grand\_unified\_proof\_su5} & done & \texttt{genuine}\textsuperscript{*} & phase9, gut, milestone, capstone \\
+\Lean{grand\_unified\_proof\_su5\_unconditional} & done & \texttt{genuine} & honest-unconditional \\
+\Lean{grand\_unified\_proof\_spin10} & done & \texttt{genuine}\textsuperscript{*} & phase9, gut, milestone, capstone \\
+\Lean{grand\_unified\_proof\_spin10\_unconditional} & done & \texttt{genuine} & honest-unconditional \\
+\Lean{mass\_gap\_universality} & done & \texttt{genuine}\textsuperscript{*} & --- \\
+\Lean{mass\_gap\_universality\_unconditional} & done & \texttt{genuine} & honest-unconditional \\
+\Lean{grand\_unified\_bootstrap} & done & axiom-discharged\textsuperscript{$\dagger$} & --- \\
+\Lean{grand\_unified\_bootstrap\_unconditional} & done & \texttt{genuine} & honest-unconditional \\
+\midrule
+\Lean{higgs\_mechanism} & open-blocker & --- & infrastructure, named-open \\
+\Lean{beta\_function\_coupling\_unification} & open-blocker & --- & infrastructure, named-open \\
+\Lean{noSmallSubgroups\_gleason\_yamabe} & open-blocker & --- & infrastructure, mathlib\_pr \\
+\bottomrule
+\end{tabular}
+\caption{Honest-count classifier verdicts on the grand-unification
+scope at HEAD (commit pinned at PDF compile time, see \S\ref{sec:repro}).
+\textsuperscript{*}: see ``Reclassification audit'' below.
+\textsuperscript{$\dagger$}: discharges against
+\Lean{BekensteinVerificationBoundHolds.placeholder}; companion is
+sorry-free.}
+\label{tab:gup-classifier}
+\end{table}
+
+\paragraph{Genuine.} Six declarations are genuinely proved in the
+sense of the four-detector classifier:
+\Lean{anomaly\_cancels\_su5} (the $A(\bar 5) + A(10) = 0$ closure via
+\Lean{simp [anomaly\_antifundamental, anomaly\_antisymmetric]}),
+\Lean{gravitational\_anomaly\_cancels} (the $\sum_{f} Y_{f} = 0$
+closure on one SM generation), and the four
+\Lean{*\_unconditional} companions, each discharging its mass-gap
+conjunct(s) through
+\Lean{yang\_mills\_existence\_and\_mass\_gap\_unconditional} at the
+matching gauge group. Plus the \Lean{suEquiv} bridge and its four
+supporting lemmas, counted as bridge infrastructure rather than as
+named-physics theorems but contributing to the genuine tally.
+
+\paragraph{Specified} (conditional-form, with reclassification
+audit). The detector's textbook trigger is a theorem whose proof body
+is structurally a tuple of hypothesis names with at least 50\,\%
+angle-bracket coverage. The four conditional-form variants in the GUP
+scope (\Lean{grand\_unified\_proof\_su5},
+\Lean{grand\_unified\_proof\_spin10}, \Lean{mass\_gap\_universality},
+and \Lean{grand\_unified\_bootstrap}) match this pattern
+structurally: each takes the mass-gap hypothesis (or, in the
+universality case, the universal-quantification over compact simple
+$G$) as a binder and projects out an existential over the same data.
+However, \Lean{.proof-kind-summary.json} at HEAD reports all four as
+\texttt{proof\_kind = genuine}. The audit conclusion is that the
+\emph{additional algebraic content} carried in the non-mass-gap
+conjuncts (anomaly cancellation, embedding injectivity, gauge-boson
+count, the Baez-Huerta commutative diagram for $Spin(10)$, the
+Bekenstein-shape inequality for the bootstrap) lifts the body past
+the detector's tuple-projection threshold. The honest framing is:
+these theorems are conditional in their \emph{mass-gap conjunct} (the
+mass-gap component of the conclusion is hypothesis projection) and
+genuine in their \emph{remaining conjuncts} (each non-mass-gap
+conjunct is closed by an independent proof move). The
+\Lean{*\_unconditional} companions discharge \emph{all} conjuncts
+including the mass-gap one against
+\Lean{yang\_mills\_existence\_and\_mass\_gap\_unconditional}, making
+the dependency syntactically visible.
+
+\paragraph{Axiom-discharged.} The conditional-form
+\Lean{grand\_unified\_bootstrap} discharges its Bekenstein conjunct
+against the $L_{4}$ placeholder axiom
+\Lean{BekensteinVerificationBoundHolds.placeholder} (declared at
+\Lean{Targets/GrandUnification.lean:506}). This is the only
+axiom-discharged pattern in the grand-unification scope. The
+companion \Lean{grand\_unified\_bootstrap\_unconditional} replaces
+the placeholder with a structural Bekenstein-shape inequality at the
+floor witness. The 11 GUP-scope axioms listed in
+\S\ref{sec:open-axioms} are each axiom-discharge targets for distinct
+downstream theorems (the
+\Lean{Spin10} type axiom + 3 instance axioms + 2 embedding axioms +
+the private \Lean{baez\_huerta\_commutative\_axiom} form the dominant
+$L_{3}$ surface; the four $L_{4}$ placeholders carry distinct
+bibliographic referents).
+
+\paragraph{Vacuous.} Zero declarations in the grand-unification scope
+are flagged \texttt{vacuous}. The session-265 cleanup that removed
+the single project-wide vacuous declaration left no GUP residue; the
+GUP pillar has been vacuous-free since session 269.
+
+\paragraph{Open.} Three open declarations live in the GUP scope, all
+named-open infrastructure blockers per \S\ref{sec:open-blockers}:
+\Lean{higgs\_mechanism} (\Lean{Physics/GUT/SymmetryBreaking.lean},
+8 sorrys gating \Lean{stabilizer\_is\_standard\_model});
+\Lean{beta\_function\_coupling\_unification}
+(\Lean{Physics/GUT/CouplingUnification.lean}, zero sorrys but no
+unification capstone declared yet); and the SU($n$) bridge of
+\Lean{noSmallSubgroups\_gleason\_yamabe}
+(\Lean{Targets/GrandUnification.lean:168} plus
+\Lean{Algebra/LieGroup/CompactSimple.lean:253}, SO families closed,
+SU($n$) bridge remaining).
+
+%---------------------------------------------------------------------
+% Sub-part 3: Forward to YM §4 (~300 words)
+%---------------------------------------------------------------------
+
+\subsection*{The honest-count discipline carried forward}
+
+The four detectors, the aggregate classifier, and the
+\Lean{*\_unconditional} companion convention are not GUP innovations;
+they are PhysProof project conventions established in the session-247
+audit and treated in full in \cite{mischa_yangmills_2026} §4. The
+GUP scope's contribution to the honest-count machinery is only the
+specific reclassification audit reported above
+(\texttt{grand\_unified\_proof\_*} reading \texttt{genuine} rather
+than \texttt{specified} because of the non-mass-gap algebraic
+content) and the four \Lean{*\_unconditional} companions added in
+session~440. Each companion follows the template prescribed in
+\cite{mischa_yangmills_2026}: the honest companion states the same
+conclusion \emph{without} taking the conclusion as a hypothesis,
+discharges what it can via named axioms with explicit retirement
+plans, and surfaces what remains as syntactically visible Clay-axiom
+inheritance. All four GUP-scope companions are sorry-free at HEAD,
+each protected by an active \Lean{assert\_no\_sorry} guard at
+\Lean{Targets/GrandUnification.lean:745--748}.
+
+Two tag-set observations that distinguish the GUP scope from the YM
+scope. First, the four GUP \Lean{*\_unconditional} companions carry
+the single tag \Lean{honest-unconditional}, leaner than the YM
+companions' typical \texttt{capstone, honest-unconditional,
+millennium-prize} triples; a tag-backfill of \texttt{gut, capstone}
+onto the four GUP companions is recommended for cross-pillar
+consistency. Second, the GUP scope has no \texttt{paper-admission}
+or \texttt{permanent-by-design} tags --- the three open blockers are
+named-open infrastructure with retirement plans, not permanent
+admissions of the kind that live in the AWARENESS or In-Verse Elephant
+papers (\cite{mischa_awareness_2026,mischa_inverseelephant_2026}).
+
+A reader who wants the full token-vs-trust framing, the
+session-247 audit narrative, and the
+witness-depth (\Lean{docs/WITNESS-DEPTH.md}) discussion that names
+the fifth dimension the token detectors miss is forwarded to
+\cite{mischa_yangmills_2026} §4. This section's contribution is only
+the GUP-specific verdict table and the reclassification audit on
+the four \texttt{grand\_unified\_*} conditional-form variants.

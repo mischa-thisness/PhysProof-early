@@ -1,0 +1,233 @@
+% §5 The dependency graph as a kernel-checkable object
+% Drafted per Papers/gup/CHAPTER-PLAN.md v2 §5 spec (lines 403--424).
+% Brief cross-reference to YM §5; ~1000-1500 words.
+% Three sub-parts: (i) GUP construction, (ii) rendering at HEAD,
+% (iii) GUP-specific querying.
+
+\section{The dependency graph as a kernel-checkable object}
+\label{sec:kernel-object}
+
+The construction of the PhysProof dependency graph as a
+kernel-checkable JSON object --- the edge layer from Lean-module
+import directives, the node-metadata layer from \Lean{.sorry-db}, the
+colour layer from the per-declaration classifier verdict, the live
+dashboard rendering, the static figure rendering, and the schema as
+source-of-truth --- is treated in full in
+\cite{mischa_yangmills_2026} §5. This section reports only the
+grand-unification-specific facts: which scope paths produce the
+in-pillar subgraph, how the lateral-fan layout is rendered, how the
+upstream Yang-Mills dependency is visualised, and what
+\Lean{release-audit.py --pillar gup} reports at HEAD.
+
+%---------------------------------------------------------------------
+% Sub-part 1: Construction --- the GUP subgraph (~400 words)
+%---------------------------------------------------------------------
+
+\subsection*{Construction of the GUP subgraph}
+
+The grand-unification pillar's subgraph is the restriction of the
+PhysProof project-wide graph to the scope paths declared in
+\Lean{docs/pillar-criteria.json} under \Lean{pillars.gup.scope\_paths}:
+two paths exactly, \Lean{PhysProof/Physics/GUT/} and the single file
+\Lean{PhysProof/Targets/GrandUnification.lean}. Restriction proceeds
+by filtering the project graph's node set to declarations whose
+\Lean{.sorry-db} \Lean{file} field has either of these two prefixes,
+then closing the result under the \Lean{blockedBy} edge relation up
+to a depth sufficient to surface the upstream Yang-Mills mass-gap
+dependency. At HEAD the restriction produces \textbf{eight in-scope
+sorry-db nodes}: \Lean{sm\_gauge\_group}, \Lean{gut\_anomaly},
+\Lean{gut\_georgi\_glashow}, \Lean{gut\_pati\_salam},
+\Lean{gut\_spin10}, \Lean{gut\_symmetry\_breaking},
+\Lean{gut\_coupling}, and the convergent capstone
+\Lean{grand\_unification} (all status=\texttt{done}).
+
+The figure's full 19-node count is the eight in-scope sorry-db nodes
+plus \textbf{eleven synthetic nodes} added by the renderer to make
+the partially-blocked story legible: one synthetic upstream
+Yang-Mills Clay-axiom node (the
+\Lean{constructive\_yang\_mills\_existence\_axiom}, rendered as a
+single dashed-red tile in the lower-left to make the inherited
+dependency visible without inflating the in-scope sorry-db count),
+three synthetic named-open infrastructure blocker nodes per
+\S\ref{sec:open-blockers} (\Lean{higgs\_mechanism},
+\Lean{beta\_function\_coupling\_unification},
+\Lean{noSmallSubgroups\_gleason\_yamabe} --- not yet sorry-db nodes
+because their corresponding files are skeletal or capstone-pending),
+four synthetic $L_{4}$ placeholder-axiom nodes per
+\Lean{.axiom-stratification.json} (Elitzur, Fr\"ohlich-Morchio-Strocchi,
+Pati-Salam spin isomorphism, Bekenstein verification), and three
+synthetic empirical-anchor nodes per
+\S\ref{sec:empirical-coupling}--\ref{sec:empirical-running} (proton
+lifetime, weak mixing angle, asymptotic freedom).
+
+The synthetic nodes are honest about their non-sorry-db status. The
+figure caption distinguishes them, the §1 prose distinguishes them,
+and the
+\Lean{scripts/render-figure1-gup.py} renderer source comments
+distinguish them. They appear in Figure~\ref{fig:gup-subgraph}
+because the graph the paper makes claims about is the
+\emph{structural} object (the lateral fan of GUT branches plus the
+upstream Yang-Mills dependency plus the named-open boundary), not
+only the \emph{token-counted} object that
+\Lean{.sorry-db} alone reports. The honest framing is the framing
+under which the figure was drawn; the eight-vs-eleven split is named
+explicitly so that a reviewer who asks ``why are these three
+named-open blockers not sorry-db nodes'' finds the answer in the
+caption rather than in a footnote.
+
+The 19 nodes group into 16 clusters by file-path prefix and by
+synthetic-node category. The five columns of the lateral fan are: the
+SM gauge-group root column (column~A, with the inherited Clay axiom
+beneath it as a separate cluster); the three-branch column (column~B,
+$SU(5)$ / Pati-Salam / $Spin(10)$ stacked laterally); the per-branch
+closure column (column~C, anomaly / symmetry-breaking /
+coupling-unification); the right-rail blocker-and-placeholder column
+(column~D, three orange infrastructure blockers stacked above four
+yellow $L_{4}$ placeholders); and the capstone column (column~E, the
+\Lean{grand\_unification} blue-outlined wide box above the three
+empirical anchors).
+
+%---------------------------------------------------------------------
+% Sub-part 2: Rendering at HEAD --- the lateral fan + Clay-axiom edge (~400 words)
+%---------------------------------------------------------------------
+
+\subsection*{Rendering: the lateral fan and the dashed-red Clay edge}
+
+Two renderings of the GUP subgraph exist. The first is the live
+dashboard at \href{https://physproof.thisness.us/gup}{physproof.thisness.us/gup},
+which polls the same source-of-truth JSON files
+(\Lean{.sorry-db}, \Lean{.axiom-stratification.json},
+\Lean{.proof-kind-summary.json}, \Lean{.module-import-graph.json}) the
+project-wide dashboard polls, applies the scope-path filter, and
+renders the result as a force-directed network with the same
+per-node click-through machinery the YM pillar dashboard exposes.
+
+The second rendering is the static Figure~\ref{fig:gup-subgraph} of
+the paper. It is produced by \Lean{scripts/render-figure1-gup.py},
+adapted from the sibling
+\Lean{scripts/render-figure1-yang-mills.py} and
+\Lean{scripts/render-figure1-bootstrap.py} renderers and committed
+during session 446. The script is single-file Python (stdlib + zero
+external dependencies); it reads the three source-of-truth JSON files
+plus \Lean{docs/pillar-criteria.json}'s scope paths, filters to the
+8 in-scope sorry-db nodes, synthesises the 11 additional nodes per
+the construction recipe above, lays them out in the five-column
+horizontal lateral fan, applies the colour map from the
+(sorry-token, classifier-verdict, tag-set) triple of
+\cite{mischa_yangmills_2026} §5, and emits an SVG to
+\Lean{Papers/gup/predrafting/04-figure1-prototype.svg}. The
+\Lean{layout\_horizontal()} entry point produces the main figure; an
+alternate \Lean{layout\_vertical()} entry point produces a 4-row
+top-down variant kept for comparison
+(\Lean{04-figure1-alt-vertical.svg}) but not selected as the
+production layout.
+
+Two GUP-specific rendering decisions distinguish
+Figure~\ref{fig:gup-subgraph} from the YM and Bootstrap figures.
+
+\textbf{The lateral fan over the vertical stack.} YM and Bootstrap
+are vertically stacked builds (lattice $\to$ spectral $\to$ Wightman
+$\to$ headline for YM; bootstrap-substrate $\to$ closure for
+Bootstrap), and their renderers use a 6-row hierarchical layout. GUP
+is structurally a lateral fan: one SM root, three parallel candidate
+branches, one converging capstone. The five-column horizontal layout
+visualises this shape directly; the alternate 4-row vertical layout
+visualises the partial-blocker story more prominently but loses the
+fan structure. The lateral fan was selected because §3's
+six-subsection decomposition reads left-to-right exactly as the
+figure does, and the visual mnemonic ``half the figure is non-green''
+(the orange/yellow right-rail) lands without obscuring the main path.
+
+\textbf{The dashed-red Clay-axiom edge.} The
+\Lean{constructive\_yang\_mills\_existence\_axiom} is the upstream
+Yang-Mills dependency that every GUP \Lean{*\_unconditional}
+companion routes through. It is rendered as a single dashed-red
+tile lower-left of the SM root, with arcs into the universality
+bridge (\S\ref{sec:dag-5}) and from there into the two
+symmetry-breaking capstones and the bootstrap. The dashed-red
+treatment makes the Clay-axiom inheritance \emph{visible at first
+glance} rather than hidden in a §6 docstring footnote. A reader who
+finishes the §1 introduction and looks at the figure sees the
+dashed-red edge and the dashed-red tile; the prose then names the
+edge as the \Lean{yang\_mills\_existence\_and\_mass\_gap\_unconditional}
+discharge.
+
+The static figure is pinned to the paper's compile-time commit hash
+(metadata-stamped into the SVG by the build script
+\Lean{Papers/gup/build.sh}, mirroring the YM convention). A reader
+who clones the public mirror at
+\href{https://git.sr.ht/~thisness-us/PhysProof-alpha}{git.sr.ht/$\sim$thisness-us/PhysProof-alpha}
+and checks out that commit can regenerate Figure~\ref{fig:gup-subgraph}
+byte-for-byte by running \Lean{python3 scripts/render-figure1-gup.py}.
+
+%---------------------------------------------------------------------
+% Sub-part 3: Querying --- release-audit at HEAD (~400 words)
+%---------------------------------------------------------------------
+
+\subsection*{Querying: \texttt{release-audit.py {-}{-}pillar gup}}
+
+The query mechanism is shared with the YM pillar: the same
+\Lean{scripts/release-audit.py} tool, the same four source-of-truth
+JSON files, the same sub-50\,ms stdlib-only runtime, the same
+machine-readable verdict, the same exit-code convention (0 on
+\texttt{SHAPED}, 1 on \texttt{BLOCKED}). The GUP-specific exit
+criterion (\Lean{docs/pillar-criteria.json} under \Lean{pillars.gup})
+declares that every scope axiom must be classified at stratification
+level $\leq 4$ with a named bibliographic referent, that the three
+named infrastructure blockers (Higgs / $\beta$-functions /
+\Lean{noSmallSubgroups}) must each appear in the
+Mathlib-contribution ledger with status in \{\texttt{filed},
+\texttt{in-review}, \texttt{merged}\}, and that the GUP scope's
+headline-theorem list must each be \texttt{status = done} or carry a
+named-blocker tag.
+
+\textbf{At HEAD post-Phase-A audit fix} (session 447), the verdict is:
+
+\begin{verbatim}
+$ python3 scripts/release-audit.py --pillar gup
+=== Pillar 2 --- Grand Unified Proof ===
+Verdict: BLOCKED (3 blocker(s))
+Exit criterion: every scope axiom is L2-L4 with named referent;
+  Higgs + beta-functions + noSmallSubgroups present
+  (proved or named-blocked)
+
+Blockers:
+  [infrastructure] higgs_mechanism
+    drafted in ledger but not yet filed (~8 sessions)
+  [infrastructure] beta_function_coupling_unification
+    drafted in ledger but not yet filed (~8 sessions)
+  [mathlib_pr] noSmallSubgroups_gleason_yamabe
+    drafted in ledger but not yet filed (~5 sessions)
+\end{verbatim}
+
+The \texttt{BLOCKED} verdict is the correct verdict at HEAD. The
+three named infrastructure blockers each have a target file declared,
+a rough line-of-code estimate, and a bibliographic referent in
+\S\ref{sec:open-blockers}, but none of the three has yet been filed
+to the Mathlib-contribution ledger as \texttt{filed},
+\texttt{in-review}, or \texttt{merged}. The Phase-A audit fix of
+session~447 tightened the per-pillar status filter to require one of
+these three statuses (previously \texttt{drafted} entries were
+treated as cleared); the §1 introduction's \emph{E3 auditability
+invitation} requires this honesty.
+
+The audit completes in 0.04\,s on a cold Python interpreter. No
+\Lean{lake build} is required; the verdict is reproducible from a
+clean clone of the public mirror in a single shell invocation. The
+companion modes are \Lean{--what-blocks gup} (emits the blocker list
+without re-stating the criterion) and \Lean{--json} (machine-readable
+output). The full reproducibility recipe and the vocabulary glossary
+(\texttt{SHAPED} / \texttt{BLOCKED} $\leftrightarrow$ green / yellow /
+orange / red / open in Figure~\ref{fig:gup-subgraph} and the paper
+text) live in \S\ref{sec:repro}.
+
+The four guarantees that follow from this layout
+(\cite{mischa_yangmills_2026} §5) carry over to GUP unchanged: every
+verdict in this paper is reproducible from a clean clone in under a
+minute; the dashboard reflects \Lean{HEAD} continuously but the
+paper cites a commit hash; the \Lean{.sorry-db} schema is the source
+of truth; and the entire mechanism is auditable end-to-end by a
+reader with no Lean expertise. The graph is the kernel-checkable
+object against which any future grand-unification proof can be
+located, and against which any reader's critique of this paper can
+be located.

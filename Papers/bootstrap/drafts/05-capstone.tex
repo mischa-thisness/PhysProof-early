@@ -80,7 +80,7 @@ absent. The unary convention (rather than $0$/$1$) is deliberate: a
 zero byte means end-of-input to the Brainfuck interpreter and is
 reserved for the terminator. \Lean{gapDetectorUnaryAST}, at
 \Lean{GapDetector.lean:283}, is the abstract syntax tree of the
-ninety-five-instruction Brainfuck program that scans the encoded tape
+102-instruction Brainfuck program that scans the encoded tape
 and emits one byte of output. \Lean{bfRunOnInput}, at
 \Lean{Interpreter.lean:163}, is the verified BF interpreter that
 takes a program AST, an input byte stream, and a fuel bound, and
@@ -181,7 +181,7 @@ machinery in the BF chain
 (\Lean{Brainfuck.lean}, \Lean{Interpreter.lean},
 \Lean{RegisterMachine.lean}, \Lean{Compiler.lean},
 \Lean{TuringComplete.lean}, \Lean{GapDetector.lean}, plus the
-four-file \Lean{GapCorrectness*.lean} family). The reduction case-splits
+six-file \Lean{GapCorrectness*.lean} family). The reduction case-splits
 on the encoding length: an empty spectrum yields an empty encoding and
 the program outputs zero; a single byte yields a one-byte encoding and
 the program outputs zero by direct simulation; two or more bytes
@@ -227,13 +227,13 @@ predicate \Lean{hasGap} is defined extensionally on the spectrum;
 its semantics are denotational. The correctness lemma states that
 the two computations agree on every input. Its proof in
 \Lean{GapCorrectness.lean} is a roughly six-hundred-line case
-analysis decomposed across four auxiliary files
+analysis decomposed across five auxiliary files
 (\Lean{GapCorrectnessStructure.lean},
 \Lean{GapCorrectnessStructureNative.lean},
 \Lean{GapCorrectnessStructureScanChecks.lean},
 \Lean{GapCorrectnessComputation.lean}, \Lean{GapCorrectnessFrames.lean})
-plus the main file's body, totalling roughly four thousand lines of
-supporting Lean. The four files are themselves split for a practical
+plus the main file's body, totalling roughly five thousand lines of
+supporting Lean. The five files are themselves split for a practical
 reason: the bitmap-correctness sub-proofs use \Lean{native_decide}
 at extreme cell values $(0, 255)$ and across thirty-one
 single-nonzero-byte positions, and Lean's compiled-code path runs

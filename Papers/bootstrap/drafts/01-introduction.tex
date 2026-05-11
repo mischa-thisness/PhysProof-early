@@ -6,6 +6,8 @@
 % boundary is also formalised). Lead-visual gamma (graph-led with green centre);
 % emotional arc E3 strengthened.
 
+\label{sec:intro}
+
 John Archibald Wheeler's 1990 thesis ``It from Bit''~\cite{wheeler_1990}
 asserted that every physical entity, every \emph{it}, derives its function,
 its meaning, its very existence entirely --- even if in some contexts
@@ -48,7 +50,7 @@ proved theorem, not an open conjecture. This is the visual departure from
 every philosophy-of-physics figure that came before.
 
 The headline claim is short. \emph{A finite spectrum has a spectral gap if
-and only if a 95-instruction Brainfuck program, fed the spectrum's unary
+and only if a 102-instruction Brainfuck program, fed the spectrum's unary
 encoding, outputs the bit~\texttt{1}.} This is
 \Lean{theorem it\_from\_bit} at
 \Lean{PhysProof/Foundations/ItFromBit/ItFromBit.lean:328}. The proof body
@@ -56,7 +58,7 @@ is sorry-free. \Lean{\#print axioms it\_from\_bit} returns Lean~4's
 standard trio --- \Lean{propext}, \Lean{Quot.sound},
 \Lean{Classical.choice} --- plus one transitive \Lean{sorryAx} that
 \S\ref{sec:capstone} discloses honestly (the \Lean{native\_decide} bitmap
-chain that verifies the 95-instruction gap detector's correctness against
+chain that verifies the 102-instruction gap detector's correctness against
 $\geq$~2~million symbolic execution cases); no physics axiom enters the
 proof path. The capstone is 17~lines of Lean. The chain it composes spans
 seven modules and roughly 15{,}000 lines of formally verified code:
@@ -67,8 +69,8 @@ provides the lower-level register-machine semantics,
 \Lean{Foundations/ItFromBit/Compiler.lean} establishes the
 register-machine-to-Brainfuck compilation, \Lean{Foundations/ItFromBit/TuringComplete.lean}
 proves Turing-completeness of the language, and the
-\Lean{Foundations/ItFromBit/GapCorrectness*.lean} pipeline (five files,
-$\approx$ 4{,}200~LOC) verifies the 95-instruction gap detector itself.
+\Lean{Foundations/ItFromBit/GapCorrectness*.lean} pipeline (six files,
+$\approx$ 5{,}100~LOC) verifies the 102-instruction gap detector itself.
 
 On the other side of the figure sits the boundary. The same predicate ---
 \emph{does the spectrum have a gap?} --- asked of an arbitrary infinite
@@ -180,7 +182,7 @@ which a future proof must be located; its claim is auditability of a
 research programme, not closure of a theorem. The Bootstrap paper presents
 the proof itself --- and the carefully named boundary where the proof
 stops being possible, and the carefully named witness-depth gap where the
-\emph{declared} theorem (a 95-instruction Brainfuck program exists with
+\emph{declared} theorem (a 102-instruction Brainfuck program exists with
 the stated property) is weaker than the \emph{intended} theorem (a
 Brainfuck program exists that semantically simulates the Lean kernel,
 which is what the universe-is-typechecker framing of \S\ref{sec:extensions}

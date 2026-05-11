@@ -1,0 +1,228 @@
+% §2 Statement of contributions --- Grand Unified Proof pillar paper
+% Drafted per Papers/gup/CHAPTER-PLAN.md v2 §2 spec (lines 278--318).
+% 1000--1200 words total. Order T: theory-graph first (C1), capstones
+% second (C2), open work third (C3 + C4); classifier cross-reference
+% (C5); empirical (C6); reproducibility (C7). Half-table half-narrative
+% mirroring YM §2. Two short narrative paragraphs link adjacent rows
+% (C2 -> C3 and C5 -> C6). The graph-and-capstone framing vs PhysLean
+% is named in one sentence between C2 and C3 per
+% [INSIGHT: §2_graph_and_capstone_contribution].
+
+\section{Statement of contributions}
+\label{sec:contributions}
+
+The contributions of the paper are seven, summarised in
+Table~\ref{tab:gup-contributions} and developed across
+\S\S\ref{sec:dag}--\ref{sec:repro}. Order is structural: the graph
+first because the rest of the paper is its annotation; the capstones
+second because they populate its substantive vertices; the named-open
+work third because the paper holds open and closed claims to symmetric
+standards. Each row carries a named verification command; the prose
+below each row deepens it just enough to enable the reader to
+evaluate the claim before \S\ref{sec:dag} opens the substantive
+treatment.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{0.04\linewidth}p{0.50\linewidth}p{0.18\linewidth}p{0.20\linewidth}@{}}
+\toprule
+\# & Contribution & Section & Verification \\
+\midrule
+C1 & Kernel-checkable Lean~4 dependency graph: 19-node GUP subgraph (8 in-scope \Lean{.sorry-db} nodes + 11 synthetic: upstream YM, 3 blockers, 4 $L_{4}$ placeholders, 3 anchors) rendered as a 16-cluster 5-column horizontal lateral fan & \S\ref{sec:dag}, \S\ref{sec:kernelobject} & \texttt{make priority}, dashboard \\
+C2 & Five sorry-free capstones: \Lean{anomaly\_cancels\_su5} (algebraic) plus four \Lean{\_unconditional} companions covering $SU(5)$, $Spin(10)$, mass-gap universality, and the grand unified bootstrap & \S\ref{sec:capstones} & \texttt{lake build}, \Lean{assert\_no\_sorry} \\
+C3 & Eleven axioms in GUP scope (7 $L_{3}$ + 4 $L_{4}$) with named referents and retirement plans naming target PhysProof files & \S\ref{sec:open} Part~A & \texttt{make axiom-stratification} \\
+C4 & Three named-open infrastructure blockers (Higgs, $\beta$-functions, \Lean{noSmallSubgroups} / Gleason-Yamabe) with retirement plans and rough LOC estimates & \S\ref{sec:open} Part~B, \S\ref{sec:clay} & \texttt{release-audit.py --pillar gup} \\
+C5 & Four-detector honest-count classifier --- cross-reference to the Yang-Mills pillar paper \cite{physproof_ym_pillar} \S4 & \S\ref{sec:classifier} & \texttt{make honesty} \\
+C6 & Empirical anchoring: proton lifetime (Super-K~2020), weak mixing angle (PDG~2024), asymptotic freedom (CMS / ATLAS) & \S\ref{sec:empirical} & \texttt{make benchmark} \\
+C7 & Sub-50\,ms reproducibility, no Lean build required; \Lean{BLOCKED (3 blocker(s))} verdict at HEAD post the s447 Phase-A fix & \S\ref{sec:repro} & \texttt{release-audit.py --pillar gup} \\
+\bottomrule
+\end{tabular}
+\caption{The seven contributions of the GUP pillar paper.}
+\label{tab:gup-contributions}
+\end{table}
+
+\textbf{C1 --- the dependency graph as object.} The grand-unification
+pillar subgraph at the present commit comprises 19 nodes laid out as
+a 16-cluster five-column horizontal lateral fan
+(Figure~\ref{fig:gup-subgraph}). Vertices are Lean~4 modules; edges
+are kernel-checked import statements or named axiom-discharge
+dependencies; vertex colours are honest-count classifier verdicts.
+The 240-node total-project graph rendered on the live dashboard
+(\url{https://physproof.thisness.us}) is a strict superset; the
+19-node subgraph here is the filter against
+\Lean{gup.scope\_paths} per \Lean{docs/pillar-criteria.json}
+(\Lean{PhysProof/Physics/GUT/} plus
+\Lean{PhysProof/Targets/GrandUnification.lean}), augmented with the
+synthetic upstream-Yang-Mills and named-open-blocker participants
+that surface the pillar's actual dependency structure.
+
+\smallskip
+
+\textbf{C2 --- five sorry-free capstones.} Five capstone theorems in
+the grand-unification pillar typecheck without \texttt{sorry}: the
+fully-discharged algebraic capstone \Lean{anomaly\_cancels\_su5} at
+\Lean{PhysProof/Physics/GUT/AnomalyCancellation.lean:199} (the
+$A(\bar{\mathbf{5}}) + A(\mathbf{10}) = 0$ closure), and four
+\Lean{\_unconditional} companions in
+\Lean{PhysProof/Targets/GrandUnification.lean}:
+\Lean{grand\_unified\_proof\_su5\_unconditional} at line~572
+(Georgi-Glashow), \Lean{grand\_unified\_proof\_spin10\_unconditional}
+at line~616 (Baez-Huerta),
+\Lean{mass\_gap\_universality\_unconditional} at line~654 (universality
+of the Yang-Mills mass gap across compact simple gauge groups), and
+\Lean{grand\_unified\_bootstrap\_unconditional} at line~707
+(philosophical closure). The \Lean{\_unconditional} companions follow
+the session-247 honest-count convention introduced in the
+\emph{AWARENESS} paper \cite{physproof_awareness_2026}; we adopt the
+convention without re-derivation. A sixth tile in
+Figure~\ref{fig:gup-subgraph} --- the \Lean{suEquiv} bridge at
+\Lean{Targets/GrandUnification.lean:127} --- is counted as
+scaffolding, not as a capstone: a \texttt{def} plus four supporting
+lemmas underwriting the \Lean{instCompactSimpleLieGroupSU\_mathlib}
+instance transfer.
+
+\smallskip
+
+\textit{C1 and C2 should be read jointly as the graph-and-capstone
+contribution. PhysLean \cite{tooby_smith_2024} covers more
+gauge-group and anomaly-cancellation material at the digitalisation
+layer; PhysProof's grand-unification pillar contributes the
+kernel-checked DAG plus the capstone-level theorems on top of the
+Yang-Mills mass-gap dependency. \S\ref{sec:limits} carries a short
+note developing the contrast.}
+
+\smallskip
+
+\textit{What is open is named with the same care as what is closed.}
+The five sorry-free capstones above are the substantive proofs the
+paper offers; the eleven named axioms and three named-open
+infrastructure blockers below are the substantive \emph{gaps} the
+paper names. We hold both to the same standard.
+
+\smallskip
+
+\textbf{C3 --- eleven named-open axioms in GUP scope.} Eleven axioms
+declared in files under \Lean{gup.scope\_paths} carry retirement
+plans naming a target PhysProof file. The distribution is seven
+$L_{3}$ (named-referent infrastructure: the seven-axiom $Spin(10)$
+cluster around \Lean{Spin10} at
+\Lean{Physics/GUT/Spin10Model.lean:123} plus the private auxiliary
+\Lean{baez\_huerta\_commutative\_axiom} at line~255 of the same file)
+and four $L_{4}$ frontier-research placeholders
+(\Lean{ElitzurTheoremHolds.placeholder},
+\Lean{FmsMechanismHolds.placeholder},
+\Lean{PatiSalamSpinIsomorphismHolds.placeholder},
+\Lean{BekensteinVerificationBoundHolds.placeholder}).
+\S\ref{sec:open} Part~A spotlights the top three by GUP use-count,
+led by \Lean{Spin10} at twenty-one use-sites. Every retirement plan
+names a PhysProof file: per the session-397 in-house construction
+charter \cite{physproof_charter_s397}, plans of the form ``retires
+when Mathlib gains $X$'' are not accepted; the plan must name the
+file \emph{we} will build $X$ in.
+
+\smallskip
+
+\textbf{C4 --- three named-open infrastructure blockers.} Unlike the
+Yang-Mills pillar, where the entire structure rests on a single
+\Lean{constructive\_yang\_mills\_existence\_axiom}, the
+grand-unification pillar's open structure is plural by construction:
+three distinct infrastructure pieces are named-open, each with a
+retirement plan, each targeting a real PhysProof file. The Higgs
+mechanism blocker (\Lean{higgs\_mechanism},
+\Lean{PhysProof/Physics/GUT/SymmetryBreaking.lean}, $\sim 8$
+sessions) requires the orbit analysis of the adjoint-action
+stabiliser closing the eight sorrys gating
+\Lean{stabilizer\_is\_standard\_model}. The $\beta$-function
+coupling-unification blocker
+(\Lean{beta\_function\_coupling\_unification},
+\Lean{PhysProof/Physics/GUT/CouplingUnification.lean}, $\sim 8$
+sessions) is zero-sorry at HEAD; the blocker is the absence of a
+declared unification capstone $\Delta \alpha^{-1}(M_{\rm GUT}) = 0$,
+not a sorry-count problem. The \Lean{noSmallSubgroups} /
+Gleason-Yamabe blocker (\Lean{noSmallSubgroups\_gleason\_yamabe},
+$\sim 5$ sessions) is partially closed: the $SO(n,\mathbb{R})$ and
+$SO(n,\mathbb{C})$ families are discharged in
+\Lean{Algebra/LieGroup/SOConnectivity.lean}; only the $SU(n)$
+topology-transfer bridge to Mathlib's
+\Lean{Matrix.specialUnitaryGroup} remains. \S\ref{sec:clay} treats
+why grand unification structurally admits no single Clay-axiom
+analogue.
+
+\smallskip
+
+\textbf{C5 --- four-detector honest-count classifier
+(cross-reference).} PhysProof's session-247 audit established that
+a token-counting sorry scanner is insufficient for distinguishing
+genuine mathematical work from theorems whose body discharges no
+real content. The four detectors are \Lean{detect-conditional-form.py},
+\Lean{detect-axiom-discharge.py}, \Lean{detect-vacuous.py} (with
+\Lean{detect-exfalso-vacuous.py}), and \Lean{detect-unused-hyp.py};
+the aggregate \Lean{classify-proof-kind.py} routes each declaration
+into one of five buckets: \Lean{genuine}, \Lean{specified},
+\Lean{axiom\_discharged}, \Lean{vacuous}, \Lean{open}. The classifier
+is shared infrastructure across all five PhysProof pillars and is
+developed in full in the Yang-Mills pillar paper
+\cite{physproof_ym_pillar} \S4. \S\ref{sec:classifier} of the present
+paper reports GUP-specific verdicts including one reclassification
+risk flagged in pre-drafting:
+\Lean{grand\_unified\_proof\_su5} and
+\Lean{grand\_unified\_proof\_spin10} are reported as \Lean{genuine}
+in \Lean{.sorry-db} despite being structurally conditional-form, and
+may reclassify to \Lean{specified} upon a fresh
+\Lean{make conditional-form} run.
+
+\smallskip
+
+\textit{Auditability is structural; empirical anchoring is its
+physical correlate.} The classifier asks whether a proof body does
+mathematical work; the benchmark below asks whether the proved
+statements agree with the world. Either alone is insufficient.
+
+\smallskip
+
+\textbf{C6 --- empirical anchoring via three GUT-specific
+experiments.} The grand-unification pillar inherits the broader
+PhysProof benchmark (193 experiments across seven physics domains,
+declared in 55 \Lean{Validation/*.lean} files following the
+\Lean{TestablePrediction} scaffold) and adds three GUT-specific
+anchors: the proton lifetime lower bound from Super-Kamiokande~2020
+\cite{superk_proton_2020} ($p \to e^{+}\pi^{0}$, $\tau > 2.4 \times
+10^{34}\,\text{years}$), the weak mixing angle from PDG~2024
+\cite{pdg_2024} ($\sin^{2}\theta_{W}(M_{Z}) = 0.23121 \pm 0.00004$
+in $\overline{\rm MS}$), and the running of the strong coupling
+$\alpha_{s}$ from CMS / ATLAS as the asymptotic-freedom anchor
+\cite{cms_alphas_2015}. \S\ref{sec:empirical} develops the
+\emph{anchoring-is-constraint, not proof} framing: Super-K's lower
+bound rules out minimal $SU(5)$ but admits flipped $SU(5)$,
+$Spin(10)$, and supersymmetric extensions.
+
+\smallskip
+
+\textbf{C7 --- sub-50\,ms reproducibility, no Lean build required.}
+The single command
+\Lean{python3 scripts/release-audit.py --pillar gup}, run against a
+clean clone of the public mirror at
+\url{https://git.sr.ht/~thisness-us/PhysProof-alpha}, reproduces
+every audit-line verdict the paper makes in under~50\,ms. The script
+is stdlib-only Python~3 with no PyPI dependencies; it reads five
+JSON files tracked in \texttt{HEAD}. At \texttt{HEAD} post the
+session-447 Phase-A fix to the per-pillar status filter, the verdict
+is \Lean{BLOCKED (3 blocker(s))} in 0.04\,s with exit~0 --- this is
+the correct verdict for a partially-blocked pillar.
+\S\ref{sec:repro} distinguishes this audit path from the separate
+Lean-build path (Mathlib download $\sim 5$~GB, full \texttt{lake
+build} $\sim 30$ minutes).
+
+\bigskip
+
+The contributions are intentionally graded. C1 is the structural
+object the paper exists to present. C2 and C3 are the substantive
+proofs and substantive gaps respectively, held to symmetric
+standards. C4 is the named-open infrastructure work the paper
+invites contributions against. C5 is the methodological discipline
+that makes the substantive claims auditable. C6 is the empirical
+layer that constrains the mathematical claims against the world.
+C7 is the operational guarantee that the previous six can be
+verified by a reader without a Lean build. The rest of the paper is
+the long-form expansion of this table.

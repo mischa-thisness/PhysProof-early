@@ -1,0 +1,191 @@
+% §8 Why GUP has no single Clay axiom
+% Grand Unified Proof pillar paper.
+% Drafted per Papers/gup/CHAPTER-PLAN.md v2 §8 spec (lines 606--641).
+% 1200--1500 words. Single section, four conceptual movements:
+%   1) The YM single-axiom pattern ........... ~300 w
+%   2) The GUP distributed-axiom pattern ..... ~400 w
+%   3) What this means for the DAG ........... ~500 w
+%   4) The empirical contingency ............. ~200 w
+% Voice template: Papers/yang-mills/drafts/08-clay.tex (named-axiom-with-
+% retirement-plan voice, but inverted: GUP has plurality where YM has unity).
+% Tone: reflective, philosophical-without-being-mystical; honest about
+% GUT being empirically open.
+
+\label{sec:no-clay-axiom}
+
+The Yang-Mills pillar paper closes with a section about one axiom.
+\Lean{constructive\_yang\_mills\_existence\_axiom} is the project's
+single named-open commitment on that pillar; it is the kernel witness
+of the Clay statement, the axiom against which the unconditional
+capstone discharges, and the structural endpoint of the
+fifteen-layer in-house construction stack
+\cite{physproof_ym_pillar, physproof_charter_s397}. One axiom, one
+red node, one named retirement direction.
+
+The Grand Unified Proof pillar paper closes with a section about
+\emph{not} having one. There is no single axiom at the top of the
+GUP dependency graph that plays the same role. The open work is
+distributed across the eleven axioms of \S\ref{sec:axioms} and the
+three infrastructure blockers of \S\ref{sec:axioms-blockers}, with
+each piece carrying its own named retirement plan, and none of them
+serving as the unifying commitment that retiring would collapse the
+whole pillar into a sorry-free unconditional theorem. This section
+explains why, what it means for the dependency graph, and why the
+distributed shape is the correct shape for the question grand
+unification asks.
+
+%---------------------------------------------------------------------
+% 1. The YM single-axiom pattern
+%---------------------------------------------------------------------
+
+The Yang-Mills mass gap is a Clay Millennium Prize problem
+\cite{jaffe_witten_2006}. The statement is precise: for every
+compact simple Lie group $G$, construct a nontrivial Wightman
+quantum field theory whose Hamiltonian has a strictly positive
+mass gap. The statement is one piece of mathematics. Its
+\Lean{constructive\_yang\_mills\_existence\_axiom} witness encodes
+that one piece in one signature: the existential closure over a
+Hilbert space, a Wightman theory, and a positive real $\Delta$,
+universally quantified over compact simple Lie group $G$ and
+classical-action data. The fifteen-layer construction stack
+\cite{physproof_charter_s397} feeds this axiom from below: Layer~1
+(functional analysis) supplies the Hilbert-space vocabulary, Layer~9
+(Wightman axioms) supplies the field-theory frame, Layer~12 (lattice
+gauge theory) supplies the regularisation, Layer~14 (block-spin RG)
+supplies the continuum limit, and Layer~15 composes everything into
+the axiom's signature. Other YM-pillar axioms (Borchers
+construction, OS reconstruction, Wightman-to-Haag-Kastler transfer)
+feed structurally into this top-level commitment; retire them and
+the top-level axiom still stands until Layer~15 itself closes. Two
+properties together produce the single-axiom pattern: a precise
+mathematical conjecture, plus a structurally linear construction
+that all open work flows toward. YM has both.
+
+%---------------------------------------------------------------------
+% 2. The GUP distributed-axiom pattern
+%---------------------------------------------------------------------
+
+Grand unification has neither. ``The GUT problem'' is not a single
+Millennium Prize problem; it is a collection of physically-motivated
+structural questions, each of which has its own mathematical content
+and its own empirical status, and none of which plays the role of
+a single capstone the other questions reduce to. The questions are
+familiar: does the Standard Model gauge group $G_{\text{SM}} =
+SU(3) \times SU(2) \times U(1)$ embed into a single simple Lie group
+$G$ that the gauge couplings actually unify under? At what scale
+$M_{\text{GUT}}$ do the running couplings meet, and do they meet
+\emph{exactly} or only approximately? Does the proton decay, and
+if so at what rate? Is the right-handed neutrino part of a unifying
+multiplet (Spin(10)) or absent (minimal SU(5))? Is supersymmetry
+needed for unification, or do non-supersymmetric extensions
+suffice? Each question is open in a distinct mathematical and
+empirical sense.
+
+Inside the pillar, the questions factor into distinct named
+constructs. Anomaly cancellation is a theorem (closed
+unconditionally in \Lean{anomaly\_cancels\_su5}; see
+\S\ref{sec:capstones}); the embedding into $\text{Spin}(10)$ is a
+group homomorphism (open as the axiom \Lean{inclSU5\_Spin10}, with
+in-house Clifford-algebra retirement plan); the symmetry-breaking
+chain $G \to G_{\text{SM}}$ is a stabiliser analysis (open as the
+infrastructure blocker \Lean{higgs\_mechanism}, with eight-session
+retirement estimate); coupling unification is an ODE statement
+(open as the infrastructure blocker
+\Lean{beta\_function\_coupling\_unification}); the Bekenstein
+verification-side bound is a finite-volume thermodynamic
+consistency claim (open as the L4 axiom
+\Lean{BekensteinVerificationBoundHolds.placeholder}, the only one
+of the eleven that ties the kernel-checked layer to a bulk-physics
+information bound). No closure of any one of these reduces to
+closure of another. They are independent open commitments.
+
+This is what \emph{distributed-axiom pattern} names. A single axiom
+can fail to exist for two reasons: because the conjecture is
+ill-formed (which is not the case here; each question is precise)
+or because the conjecture is plural (which is the case here; the
+``GUT'' question is a family). GUP exhibits the second. The
+eleven axioms of \S\ref{sec:axioms} and the three blockers of
+\S\ref{sec:axioms-blockers} are not the decomposition of a hidden
+single axiom; they are the full enumeration of independent open
+work, and no further refactoring would gather them under a single
+name without imposing a single mathematical or empirical conjecture
+that the underlying physics has not committed to.
+
+%---------------------------------------------------------------------
+% 3. What this means for the dependency graph
+%---------------------------------------------------------------------
+
+The GUP dependency graph in Figure~\ref{fig:gup-subgraph} shows
+the consequence. Where the Yang-Mills subgraph has one red node
+(\Lean{constructive\_yang\_mills\_existence\_axiom}) at the top,
+the GUP subgraph has fourteen open elements distributed across
+the graph: eleven yellow nodes for the named-open axioms and
+three orange-or-yellow nodes for the infrastructure blockers,
+with the four \Lean{*\_unconditional} companions sitting as
+green nodes that discharge through the YM axiom \emph{plus} the
+relevant GUP-side axioms simultaneously. The graph is wider and
+shallower in its open-work region than the YM graph is, and
+that width is the structural content.
+
+The width is also what makes the retirement plans collectively
+constitute the path to a ``real'' formal GUT. Each named axiom
+has a target file in PhysProof, a rough LOC estimate, and a
+bibliographic referent. Retiring all eleven plus closing all
+three infrastructure blockers would leave the GUP pillar
+sorry-free conditional on the YM unconditional capstone (which
+remains open as \Lean{constructive\_yang\_mills\_existence\_axiom};
+see \S\ref{sec:capstones} for the upstream inheritance). The
+collective retirement is large (~5{,}500--8{,}500 LOC inside the
+Spin(10) cluster plus the lattice-gauge-theory construction plus
+the Higgs-mechanism orbit analysis plus the coupling-unification
+ODE proof plus the SU(n) Gleason-Yamabe bridge), but the
+direction is named, every component file is named, and the s397
+charter commits the project to building each piece in-house
+rather than waiting on Mathlib.
+
+This is the structurally \emph{more honest} reading of the GUP
+state, at the cost of being structurally less tidy. A single
+named axiom is a kind of structural reassurance: it tells the
+reader ``here is the one thing to do.'' A distributed family of
+fourteen named open items tells the reader ``here are the
+fourteen things to do, each of which is real and named, none of
+which alone resolves the pillar.'' The former is the YM
+narrative shape. The latter is what GUP actually is. A pillar
+whose open structure is plural is not a deficit of formalisation;
+it is the correct kernel-checkable rendering of an empirical
+question that has remained pluralised for fifty years.
+
+%---------------------------------------------------------------------
+% 4. The empirical contingency
+%---------------------------------------------------------------------
+
+A final layer of openness sits below the formalisation entirely.
+Even if all eleven axioms were retired tomorrow and all three
+infrastructure blockers closed, the GUP structure would still
+depend on whether the physical world \emph{is} grand-unified.
+Proton decay has not been observed. The Super-Kamiokande lower
+bound $\tau(p \to e^+\pi^0) > 2.4 \times 10^{34}\,\text{years}$
+\cite{superk_proton_2020} rules out minimal $SU(5)$ as
+empirically realised but leaves Spin(10), flipped $SU(5)$, and
+supersymmetric extensions on the table. The weak mixing angle's
+PDG~2024 value $\sin^2\theta_W(M_Z) = 0.23121$
+\cite{pdg_2024} is consistent with unification at $M_{\text{GUT}}
+\sim 10^{16}\,\text{GeV}$ in the MSSM but does not select among
+the candidate unifying groups. No experimental signature has
+selected a unique GUT. The kernel-checkable formalisation tracks
+which candidates \emph{could} be the right answer; it does not
+track which one \emph{is}. This is the deepest sense in which
+GUP has no single Clay axiom: empirical reality has not chosen a
+GUT for the formalisation to anchor itself against. A future
+proton-decay observation, a future precision-coupling measurement
+showing exact (rather than approximate) unification, or a future
+discovery of right-handed neutrinos in a Spin(10)-compatible
+multiplet would each narrow the candidate space and, eventually,
+\emph{select} the GUT whose retirement plan becomes the canonical
+one. Until then the pillar honestly carries the candidate
+plurality, with eleven axioms and three blockers naming the
+distinct open commitments. The dependency graph and the empirical
+contingency are co-pluralised; that co-pluralisation is the
+section's last word.
+
+% End of §8

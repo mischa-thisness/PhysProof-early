@@ -10,6 +10,7 @@
 % stays anchored in the type-level vs witness-depth distinction.
 
 \label{sec:extensions}
+\label{sec:self-ref}
 
 The bridge of \S\ref{sec:capstone} reads ``physics emerges from
 computation.'' The natural follow-up asks whether the bridge can be
@@ -146,7 +147,7 @@ substance half is \Lean{it\_from\_bit} from below.
 
 The third sub-part is the empirical anchor. Every reduction step on a
 physical computer dissipates energy. Landauer's principle
-\cite{landauer1961} bounds the minimum dissipation per irreversible bit
+\cite{landauer_1961} bounds the minimum dissipation per irreversible bit
 erasure at $kT \ln 2$, where $T$ is the temperature of the heat bath.
 Bennett's reversibility analysis \cite{bennett_1973} shows that
 \emph{reversible} computation can in principle escape this bound, so the
@@ -198,6 +199,7 @@ free.
 %---------------------------------------------------------------------
 
 \subsection*{§6.4 \Lean{universe\_is\_typechecker} and the witness-depth gap}\label{sec:extensions-capstone}
+\label{sec:capstone-capstone}
 
 The fourth sub-part is the capstone-capstone. At
 \Lean{DigitalPhysicsBootstrap.lean:620}, PhysProof composes the
