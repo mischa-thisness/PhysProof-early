@@ -1,0 +1,515 @@
+% §3 The Berry-Keating dependency DAG — Riemann Hypothesis pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §3 spec.
+% 10 foundation-up subsections. Per subsection: ~80-word mathematical
+% statement + ~25-word Berry-Keating-programme interpretation + ~25-word
+% structural location + Lean module/theorem + classifier verdict + forward
+% pointer. Tone: technical-deadpan, matching YM §3. Step~9 is orange by
+% design (Track A drafted, 0 filed); Step~8 carries the lone red node
+% (the Berry-Keating axiom). Two-track decomposition introduced
+% explicitly: Track B (in-house RH stack) = §3.1--§3.8, Track A
+% (Mathlib upstream campaign) = §3.9, plus the conditional bridge in §3.10.
+% Target 2500--3500 words.
+
+\label{sec:dag}
+
+The Berry-Keating spectral interpretation of the Riemann Hypothesis
+factors into ten structural steps. The factorisation is not unique;
+analytic number theorists writing in the line of Hardy-Littlewood, the
+Selberg / Bombieri / Conrey ``zeros on the critical line'' programme,
+and the Hilbert-Polya spectral programme each traverse the same logical
+content in different orders. The decomposition below is the one
+PhysProof's module graph commits to: a foundation-up walk that begins
+with unbounded operator infrastructure and ends, ten steps later, at the
+conditional RH theorem that closes against the named open
+Berry-Keating axiom \cite{berry_keating_1999}. Each subsection treats
+one step: an $\sim 80$-word mathematical statement, an $\sim 25$-word
+note on what the step says about the Berry-Keating programme, an
+$\sim 25$-word note on the step's structural location, the Lean
+module(s) that carry the step, the classifier verdict, and a forward
+pointer to the section that supplies further detail.
+
+\subsubsection*{Two tracks}
+\label{sec:dag-tracks}
+The Riemann pillar's dependency graph divides into two structurally
+distinct tracks. \textbf{Track B} is the in-house RH stack:
+unbounded operator infrastructure, PVM integration, the spectral and
+Stone capstones, Hurwitz-$\zeta$ consumption, the Berry-Keating operator
+structure, the Path~$\beta$ surface, and the conditional spectral
+bridge. Steps 1--8 and step 10 are Track B. \textbf{Track A} is the
+Mathlib upstream residue-theorem campaign: Cauchy integral formula,
+singularities classification, residue formula, argument principle,
+Rouch\'e's theorem. Step 9 is Track A. The two tracks differ in kind:
+Track B is mathematics PhysProof has built; Track A is engineering
+PhysProof has committed to and visibly drafted, with zero pull
+requests yet filed.
+
+\subsubsection*{Reading the verdicts}
+\nodegreen\ \emph{green}: every supporting capstone in the step
+typechecks sorry-free and the four-detector honest-count classifier
+(\S\ref{sec:classifier}) assigns \texttt{genuine}, \texttt{specified},
+or \texttt{axiom-discharged} status with a named referent.
+\nodeyellow\ \emph{yellow}: the step carries an open companion sorry or
+an L4 frontier-research placeholder with a named bibliographic referent
+and a retirement plan naming a target PhysProof file.
+\nodeorange\ \emph{orange}: the step lives on Track A as a drafted
+Mathlib upstream PR or in-house infrastructure target \emph{not yet
+filed}; the work is committed, named, and tracked in
+\texttt{.mathlib-contributions.json}.
+\nodered\ \emph{red}: the step is a posited open axiom rather than a
+discharged claim. Exactly one step (the eighth, the Berry-Keating
+axiom) is red.
+
+%---------------------------------------------------------------------
+% Step 1 — Finite-dimensional spectral theory / unbounded operator core
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 1 --- Unbounded operator infrastructure.}\label{sec:dag-1}\quad
+\nodegreen\quad
+A separable complex Hilbert space $\mathcal{H}$ carries an unbounded
+operator $T$ specified by its domain $\mathcal{D}(T) \subset \mathcal{H}$,
+a linear action $T : \mathcal{D}(T) \to \mathcal{H}$, and the
+self-adjointness predicate $T = T^*$ on a dense domain. PhysProof's
+in-house construction tracks the domain explicitly through the
+\Lean{UnboundedOperator} structure, exposes the spectrum
+$\sigma(T) \subset \mathbb{C}$ as a definitional projection, and proves
+the load-bearing fact $\sigma(T) \subset \mathbb{R}$ for any
+self-adjoint $T$ (the \Lean{spectrum\_real} theorem, the one fact
+Step~10 cannot proceed without). Finite-dimensional spectral theory
+sits inside Mathlib; the unbounded extension is built in-house.
+
+\emph{Programme meaning.} Berry-Keating asks for a self-adjoint
+\emph{unbounded} operator; bounded operators (compact resolvent or
+otherwise) cannot encode an infinite eigenvalue sequence growing like
+$t_n \sim 2\pi n / \log n$.
+
+\emph{Structural location.} Foundational. Step~1 is depended upon by
+Steps~2, 3, 4, 7, 8, 10 directly; Track A's drafted
+\Lean{spectral\_theorem\_bounded\_self\_adjoint} (Step~9 column) is
+the Mathlib-upstream peer for the bounded case.
+
+Lean anchor: \Lean{PhysProof/Analysis/UnboundedOperator/Basic.lean}
+(\Lean{UnboundedOperator} structure, 294~LOC) and
+\Lean{PhysProof/Analysis/UnboundedOperator/Spectrum.lean}
+(862~LOC, \Lean{spectrum\_real} at line~483). Dashboard nodes
+\Lean{unbounded\_basic} and \Lean{spectrum}. Classifier verdict:
+\texttt{genuine} --- the file's headlines are \texttt{def}s and
+\texttt{theorem}s with no sorry tokens. Forward pointer:
+\S\ref{sec:capstones-cap-1} expands the structural definitions and the
+\Lean{spectrum\_real} proof.
+
+%---------------------------------------------------------------------
+% Step 2 — PVM integration
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 2 --- PVM integration.}\quad
+\nodegreen\quad
+A projection-valued measure (PVM) on a measurable space
+$(\Omega, \mathcal{B})$ valued in $B(\mathcal{H})$ is a map
+$P : \mathcal{B} \to B(\mathcal{H})$ assigning to each Borel set a
+self-adjoint idempotent, satisfying $P(\Omega) = I$ and countable
+additivity in the strong operator topology. Given a bounded measurable
+$f : \mathbb{R} \to \mathbb{C}$ one defines the bounded integral
+$\int f\, dP \in B(\mathcal{H})$; for unbounded $f$ one constructs the
+densely defined operator $\int f\, dP$ via the standard truncation
+$f_n = f \cdot \mathbf{1}_{|f| \leq n}$. PhysProof's
+\Lean{PVMIntegration.lean} engine (3806~LOC) carries both forms.
+
+\emph{Programme meaning.} The PVM is the structural object the spectral
+theorem produces: the Berry-Keating operator is recovered from its
+spectrum by integration against a PVM, not by series expansion.
+
+\emph{Structural location.} A definitional layer. Depends on Step~1
+(the operator and its spectrum); underpins Steps~4 and 7 (the spectral
+theorem and the Berry-Keating operator structure both consume
+\Lean{SpectralMeasure} typed against the PVM machinery).
+
+Lean anchor:
+\Lean{PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean}
+(\Lean{integralBounded}, \Lean{integralUnbounded}). Classifier
+verdict: \texttt{genuine} (the module is a definitional layer with
+proved supporting lemmas; no theorem of \S\ref{sec:dag-2} carries an
+open sorry). Forward pointer: \S\ref{sec:capstones-cap-2}.
+
+%---------------------------------------------------------------------
+% Step 3 — Spectral theorem (bounded SA case) — twin capstone, shared with YM
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 3 --- Spectral theorem (bounded self-adjoint case).}\label{sec:dag-3}\quad
+\nodegreen\quad
+Every bounded self-adjoint operator $T \in B(\mathcal{H})$ on a
+separable complex Hilbert space admits a unique PVM
+$E_T : \mathcal{B}(\mathbb{R}) \to B(\mathcal{H})$ supported on
+$\sigma(T) \subset \mathbb{R}$ such that
+$T = \int_{\sigma(T)} \lambda\, dE_T(\lambda)$ and, more generally, for
+every bounded Borel $f$,
+$f(T) = \int_{\sigma(T)} f(\lambda)\, dE_T(\lambda)$
+\cite[Ch.~VII]{reed_simon_1972}. The unbounded extension --- where $T$
+is a possibly unbounded self-adjoint operator with dense domain --- is
+the form Berry-Keating actually requires; PhysProof's
+\Lean{spectral\_theorem} carries it.
+
+\emph{Programme meaning.} The spectral theorem is the formal content of
+the slogan ``self-adjoint operators have real eigenvalues.'' It is the
+mathematical machinery the Berry-Keating conjecture pivots on.
+
+\emph{Structural location.} Twin capstone (shared with the
+Yang-Mills pillar). Depends on Steps~1--2; feeds Steps~6, 7, 8, 10.
+The bounded form is the natural Mathlib-upstream PR target and lives
+on Track A as drafted (Step~9 column,
+\Lean{spectral\_theorem\_bounded\_self\_adjoint}); the unbounded form
+is built in-house.
+
+Lean anchor:
+\Lean{PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean}:2626
+(\Lean{spectral\_theorem}), discharged against the private
+\Lean{spectral\_theorem\_axiom} at line~2607. Classifier verdict:
+\texttt{axiom-discharged} for the headline theorem; the
+unconditional companion is the target of the Track~A drafted
+upstream PR. Forward pointer: \S\ref{sec:capstones-cap-3} for the
+proof sketch; \S\ref{sec:dag-9} for the Track~A campaign treatment.
+
+%---------------------------------------------------------------------
+% Step 4 — Spectral theorem (bounded SA) and Stone's theorem (twin capstones, shared with YM)
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 4 --- Stone's theorem.}\label{sec:dag-4}\quad
+\nodegreen\quad
+A strongly continuous one-parameter unitary group $\{U(t)\}_{t \in \mathbb{R}}$
+on a separable complex Hilbert space is realised as
+$U(t) = e^{itH}$ for a unique self-adjoint $H$, densely defined on
+$\mathcal{D}(H) \subset \mathcal{H}$; conversely every densely-defined
+self-adjoint operator generates such a group via the functional-calculus
+exponential \cite{stone_1932,reed_simon_1975}. PhysProof's
+\Lean{stones\_theorem} carries the bijection between strongly
+continuous one-parameter unitary groups and self-adjoint generators;
+the forward and reverse halves are separately proved as
+\Lean{stones\_theorem\_forward} and \Lean{stones\_theorem\_reverse}.
+
+\emph{Programme meaning.} The Berry-Keating operator is, in the
+classical limit, $H = xp$, the generator of the dilation flow
+$x \mapsto e^t x$ on the positive half-line. Stone's theorem is the
+bridge between this classical generator and the quantum self-adjoint
+operator whose spectrum the conjecture is about.
+
+\emph{Structural location.} Twin capstone (shared with the Yang-Mills
+pillar's Step~7). Depends on Steps~1 (unbounded operator domain
+machinery) and 3 (spectral theorem for the converse direction); feeds
+Steps~7 (the Berry-Keating operator structure inherits self-adjointness
+through Stone) and 10 (the conditional spectral bridge uses
+\Lean{spectrum\_real}, downstream of the spectral theorem and Stone).
+
+Lean anchor:
+\Lean{PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean}:2018
+(\Lean{stones\_theorem}), with honest \Lean{stones\_theorem\_unconditional}
+companion at line~2587 axiom-discharged against
+\Lean{stones\_theorem\_bijection\_nontrivial\_axiom}. Classifier
+verdict: \texttt{specified} (conditional form) /
+\texttt{axiom-discharged} (the unconditional companion). The
+Berry-Keating axiom retirement plan in \Lean{MathLibDebt.lean:424}
+explicitly names this axiom as the self-adjointness construction
+dependency. Forward pointer: \S\ref{sec:capstones-cap-4} for the
+proof architecture; \S\ref{sec:axioms} for the named axiom inventory.
+
+%---------------------------------------------------------------------
+% Step 5 — Prime Number Theorem (external)
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 5 --- Prime Number Theorem.}\quad
+\nodegreen\quad
+The Prime Number Theorem (PNT) states that the prime-counting function
+$\pi(x)$ satisfies $\pi(x) \sim x / \log x$ as $x \to \infty$, and
+its analytic form is the non-vanishing of $\zeta(s)$ on the line
+$\mathrm{Re}(s) = 1$ \cite{hadamard_1896,vallee_poussin_1896}. PNT is
+the floor of analytic number theory and the immediate prerequisite for
+any quantitative work with $\zeta$; PhysProof references --- but does
+not re-formalise --- the two existing Lean formalisations of PNT, the
+\Lean{PNT+} project led by Alex Kontorovich and the
+\Lean{strongpnt} project led by math-inc. Both are external to
+PhysProof; both compile against Mathlib at HEAD.
+
+\emph{Programme meaning.} Berry-Keating is a statement about the
+distribution of $\zeta$'s nontrivial zeros; PNT is the statement that
+$\zeta$ has \emph{no} zeros on $\mathrm{Re}(s) = 1$, the
+adjacent-line floor. The Hilbert-Polya programme conjecturally
+deepens PNT to a spectral statement.
+
+\emph{Structural location.} External reference. Sits adjacent to
+Step~6 (Hurwitz-$\zeta$ consumption) and is cited but not depended
+upon by any PhysProof Lean theorem in the Riemann pillar scope.
+
+Lean anchor: external. \Lean{PNT+}
+(\url{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd}) and
+\Lean{strongpnt} (\url{https://github.com/math-inc/strongpnt}).
+Classifier verdict: external; not in PhysProof's
+\Lean{.proof-kind-summary.json}. Forward pointer:
+\S\ref{sec:capstones-cap-5} treats the external-formalisation citation
+practice.
+
+%---------------------------------------------------------------------
+% Step 6 — Hurwitz-zeta consumption (Mathlib)
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 6 --- Hurwitz-$\zeta$ consumption.}\label{sec:dag-6}\quad
+\nodegreen\quad
+The Hurwitz zeta function $\zeta(s, a) = \sum_{n=0}^{\infty} (n+a)^{-s}$
+for $\mathrm{Re}(s) > 1$, $a \in (0, 1]$, analytically continues to
+all $s \in \mathbb{C} \setminus \{1\}$ and specialises to the Riemann
+zeta function $\zeta(s) = \zeta(s, 1)$. The functional equation
+$\zeta(s) = 2^s \pi^{s-1} \sin(\pi s / 2)\, \Gamma(1 - s)\, \zeta(1 - s)$
+and the non-vanishing on $\mathrm{Re}(s) = 1$ are formalised in Mathlib
+via the Loeffler-Stoll programme \cite{loeffler_stoll_2025} and live at
+\Lean{Mathlib.NumberTheory.LSeries.\{HurwitzZeta,RiemannZeta,ZetaEquiv,Nonvanishing,Convergence\}}.
+PhysProof \emph{consumes} this surface --- a single field reference
+\Lean{isZero : riemannZeta val = 0} in the
+\Lean{NontrivialZetaZero} structure at
+\Lean{PhysProof/Targets/RiemannHypothesis.lean:144} --- and does
+\emph{not} extend it.
+
+\emph{Programme meaning.} Berry-Keating's conjecture is about the
+nontrivial zeros of $\zeta$. The conjecture's statement requires
+$\zeta$ to be defined; the project takes the Mathlib definition as
+input and builds the spectral superstructure on top.
+
+\emph{Structural location.} The thinnest layer in the Riemann pillar.
+Depends on Mathlib (and transitively on the Loeffler-Stoll formalisation
+of the analytic continuation); fed into by no PhysProof file; feeds
+Step~7 (the \Lean{NontrivialZetaZero} structure consumed by
+\Lean{BerryKeatingOperator}) and Step~10 (the conditional bridge
+references nontrivial zeros).
+
+Lean anchor: external --- Mathlib's
+\Lean{Mathlib.NumberTheory.LSeries.\{HurwitzZeta,RiemannZeta,ZetaEquiv\}};
+the single PhysProof reference is the
+\Lean{NontrivialZetaZero.isZero} field at line~144 of
+\Lean{Targets/RiemannHypothesis.lean}. Classifier verdict:
+external Mathlib; PhysProof's reference site is structural
+(\texttt{genuine} as a field declaration). Forward pointer: \S\ref{sec:capstones-cap-6}
+spells the ``consume, do not extend'' commitment in full and explains
+why an in-house \Lean{Targets/RiemannZeta.lean} is not on the
+build queue.
+
+%---------------------------------------------------------------------
+% Step 7 — Berry-Keating operator structure
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 7 --- Berry-Keating operator structure.}\label{sec:dag-7}\quad
+\nodeyellow\quad
+The \Lean{BerryKeatingOperator} structure binds together the
+ingredients of the Hilbert-Polya conjecture at the Lean type level.
+Six fields: \Lean{op : UnboundedOperator H}; \Lean{isSelfAdjoint :
+op.IsSelfAdjoint}; \Lean{spectralMeasure : SpectralMeasure op
+isSelfAdjoint}; \Lean{represents : spectralMeasure.Represents op
+isSelfAdjoint}; and \Lean{zerosAreEigenvalues}, the universal claim
+that for every nontrivial $\zeta$-zero $z$, the imaginary part
+$z.\mathrm{val}.\mathrm{im}$ (coerced into $\mathbb{C}$) lies in the
+operator's point spectrum. The structure has no constructor sorrys
+--- it is the \emph{type} of what Berry-Keating asks for, not a witness
+to its existence.
+
+\emph{Programme meaning.} The classical Hamiltonian is $H = xp$; the
+quantum operator is formally $-i(x\, d/dx + 1/2)$ on
+$L^2(\mathbb{R}_{>0})$; the difficulty is finding boundary conditions
+making the operator self-adjoint and producing the zeta zeros as
+eigenvalues. The structure is the data the conjecture would supply if
+true.
+
+\emph{Structural location.} The Berry-Keating heart of the pillar.
+Depends on Steps~1 (unbounded operator), 3 (spectral theorem
+producing \Lean{SpectralMeasure}), and 6 (the
+\Lean{NontrivialZetaZero} structure consumed in
+\Lean{zerosAreEigenvalues}); feeds Step~8 (the typed property
+abstracting over the structure) and Step~10 (the conditional bridge
+consumes a \Lean{BerryKeatingOperator}).
+
+Lean anchor:
+\Lean{PhysProof/Targets/RiemannHypothesis.lean}:171 (the
+\Lean{BerryKeatingOperator} structure declaration). Classifier
+verdict: \texttt{genuine} (the structure itself is a typechecking
+\Lean{structure} declaration; no theorem of the structure is open).
+The \texttt{yellow} verdict on this step refers to its consumer ---
+Step~8 axiomatises the existence of a witness for this structure
+--- not the structure declaration. Forward pointer: \S\ref{sec:capstones-cap-6.6}
+and \S\ref{sec:capstones-cap-6.7}.
+
+%---------------------------------------------------------------------
+% Step 8 — Path β surface (1 witness + 8 projections = 9 names)
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 8 --- Path~$\beta$ surface (and the Berry-Keating axiom).}\label{sec:dag-8}\quad
+\nodered\quad
+The Path~$\beta$ surface is the iter-15 structural-typing upgrade
+(session~346) of the Berry-Keating axiom. The named property
+\Lean{BerryKeatingOperatorExistenceProperty} (defined at
+\Lean{RiemannHypothesis.lean:299}) is a six-binder existential: a
+complete complex Hilbert space $H$ with three instance slots, a
+\Lean{BerryKeatingOperator H} witness, and the universal critical-line
+decomposition $\forall z : \mathrm{NontrivialZetaZero},\, z.\mathrm{val}
+= 1/2 + i \cdot z.\mathrm{val}.\mathrm{im}$. The axiom
+\Lean{berry\_keating\_operator\_existence\_axiom} at line~365 concludes
+this property; the witness theorem
+\Lean{berryKeatingOperatorExistenceProperty} at line~387 is the
+axiom under the property name. Eight projection theorems at
+lines~489--574
+(\Lean{criticalLineDecomposition}, \Lean{zero\_decomposition\_at},
+\Lean{zero\_re\_eq\_half}, \Lean{all\_zeros\_on\_critical\_line},
+\Lean{nonempty\_operator}, \Lean{spectralBridge\_apply},
+\Lean{toExistential}, \Lean{toNonemptyExistential}) project the
+property through \Lean{obtain $\langle\dots\rangle := h$} into eight
+specialised consumer-facing forms. Together: one axiom, one witness
+alias, eight kernel-checked projections; the witness plus the
+projections form nine sorry-free names.
+
+\emph{Programme meaning.} The Berry-Keating axiom is the formal carrier
+of the Hilbert-Polya conjecture: it asserts that the operator
+Berry-Keating's heuristic argument constructs in fact exists with the
+predicted spectrum. The Path~$\beta$ projection surface lets
+downstream code reason about the consequences of the conjecture without
+re-destructuring the axiom each time.
+
+\emph{Structural location.} The capstone of the in-house RH stack.
+Depends on Steps~1--7 plus the typed property
+\Lean{BerryKeatingOperatorExistenceProperty}; feeds Step~10 (the
+conditional bridge axiom-discharges through one of the eight
+projections) and \S\ref{sec:axioms} (the axiom is the single
+Riemann-pillar L4-frontier name in the project's axiom ledger).
+
+Lean anchor: the axiom at
+\Lean{Targets/RiemannHypothesis.lean:365}; the witness alias at
+line~387; the eight projections at lines~489--574; the
+unconditional companion \Lean{berryKeatingConjecture\_unconditional}
+at line~427, axiom-discharged via destructure-and-weaken. Classifier
+verdict for the axiom itself: \texttt{red} (the single red node in
+the Riemann pillar's dependency graph); for the eight projections:
+\texttt{genuine}; for the witness theorem and the unconditional
+companion: \texttt{axiom-discharged} with named referent. Forward
+pointer: \S\ref{sec:capstones-cap-7} walks the iter-15 upgrade in
+detail; \S\ref{sec:clay} treats the axiom as the §8 set-piece.
+
+%---------------------------------------------------------------------
+% Step 9 — Residue theorem campaign (Track A)
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 9 --- Residue-theorem campaign (Track~A).}\label{sec:dag-9}\quad
+\nodeorange\quad
+Five named results in complex analysis form the residue-theorem suite:
+the Cauchy integral formula on bounded domains
+(already in Mathlib via PR~\#10000); the classification of
+singularities into removable, pole, and essential (partial in Mathlib;
+removable present, pole/essential incomplete); the residue formula for
+meromorphic functions (\emph{missing} from Mathlib); the argument
+principle counting zeros minus poles in a contour (\emph{missing}); and
+Rouch\'e's theorem on perturbative zero counting (\emph{missing}). The
+PhysProof ledger entry \Lean{residue\_theorem} in
+\Lean{.mathlib-contributions.json} is the project's drafted commitment
+to file the missing four as a coordinated Mathlib PR series; the
+ledger URL is the sentinel string
+\texttt{pull/PENDING-DRAFT-SERIES}; no GitHub PR has been opened as
+of the cited commit.
+
+\emph{Programme meaning.} Analytic number theory uses the residue
+theorem and its corollaries pervasively. The Hilbert-Polya programme,
+specialised to a constructive proof of the Berry-Keating axiom, would
+need the residue formula and the argument principle to reason about
+$\zeta$-zero counts; the Mathlib upstream campaign would supply this
+substrate.
+
+\emph{Structural location.} Track~A. Depends only on existing Mathlib
+complex-analysis infrastructure; would feed Step~6 (the in-house
+Hurwitz-$\zeta$ specialisation could re-use the campaign output if and
+when it lands) and, hypothetically, an in-house attempt at the
+Berry-Keating axiom.
+
+Lean anchor: external --- the ledger entry
+\Lean{residue\_theorem} in \Lean{.mathlib-contributions.json}; no
+in-PhysProof Lean file is affected. Two adjacent Riemann-pillar ledger
+entries (\Lean{riemann\_zeta\_specialization},
+\Lean{berry\_keating\_spectral\_bridge}) carry
+\Lean{PhysProof/issues/PENDING-INFRA} URLs and are in-house
+infrastructure targets per the s397 charter, not Mathlib upstream
+candidates; only \Lean{residue\_theorem} is a true upstream entry.
+Classifier verdict: \texttt{drafted} (the ledger entry exists; the PR
+does not). Forward pointer: \S\ref{sec:eriksson} (which in the Riemann
+pillar is the §10.5 Mathlib-upstream-campaign treatment) walks the
+ledger contents in full and states the gap to the v4.0.0 release
+audit's $\geq 3$-PR-filed exit criterion (currently 3).
+
+%---------------------------------------------------------------------
+% Step 10 — Spectral bridge (conditional RH theorem)
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 10 --- Spectral bridge.}\label{sec:dag-10}\quad
+\nodeyellow\quad
+The conditional RH theorem: given a \Lean{BerryKeatingOperator} witness
+plus the critical-line reconstruction hypothesis, every nontrivial
+$\zeta$-zero has real part $1/2$. PhysProof carries three closely-related
+theorems on this conclusion. \Lean{spectralBridge} at
+\Lean{RiemannHypothesis.lean:598} is the inner step --- given an
+operator, a single zero, and the reconstruction
+$z.\mathrm{val} = 1/2 + i \cdot z.\mathrm{val}.\mathrm{im}$, return
+$z.\mathrm{val}.\mathrm{re} = 1/2$ by arithmetic on the decomposition.
+\Lean{riemannHypothesis\_conditional} at line~625 composes
+\Lean{spectralBridge} over all zeros with universally quantified
+reconstruction. \Lean{berryKeatingConjecture\_unconditional} at
+line~427 is the headline: it discharges both the operator hypothesis
+and the reconstruction against the Path~$\beta$ surface from Step~8,
+\emph{but weakens the conclusion} --- it concludes existence of a
+Hilbert space carrying a \Lean{BerryKeatingOperator}, dropping the
+critical-line conjunct. The Hypothesis itself is not asserted by any
+sorry-free PhysProof theorem.
+
+\emph{Programme meaning.} The spectral bridge is the formal content of
+the Hilbert-Polya intuition: self-adjointness of the conjectured
+operator forces all nontrivial $\zeta$-zeros to lie on the critical
+line. The conditional form is a kernel-checked statement of that
+implication; the gap to RH is the Berry-Keating axiom (Step~8) plus
+the witness-depth distinction between the property-level conclusion
+and the bare-existential weakening (\S\ref{sec:limits}).
+
+\emph{Structural location.} The conditional pinnacle. Depends on
+Steps~1, 3, 4, 6, 7, and 8 directly (and Steps~2 and 5 transitively).
+Depended upon by no other PhysProof file --- it is the leaf of the
+Riemann pillar's in-house dependency tree.
+
+Lean anchor:
+\Lean{PhysProof/Targets/RiemannHypothesis.lean}:598
+(\Lean{spectralBridge}), line~625
+(\Lean{riemannHypothesis\_conditional}), and line~427
+(\Lean{berryKeatingConjecture\_unconditional} --- the §8 set-piece).
+Plus \Lean{BerryKeatingOperatorExistenceProperty.spectralBridge\_apply}
+at line~542, the property-level analogue. Classifier verdict:
+\texttt{genuine} for \Lean{spectralBridge} (the proof is an honest
+arithmetic step on the reconstruction hypothesis: \Lean{rw [hrec]; simp});
+\texttt{genuine} for \Lean{riemannHypothesis\_conditional} (the proof is
+\Lean{fun z => spectralBridge bk z (hrec z)}, a definitional
+$\forall$-form composition); \texttt{axiom-discharged} for
+\Lean{berryKeatingConjecture\_unconditional} (the proof destructures
+the property witness via \Lean{obtain} and weakens the existential,
+classifier-verdict-genuine under the s247 discipline because the first
+tactic is \Lean{obtain}, not \Lean{exact some\_axiom}). Forward
+pointer: \S\ref{sec:capstones-cap-8} for the proof architecture in
+full; \S\ref{sec:limits} for the witness-depth caveat between the
+conditional and the unconditional companion.
+
+%---------------------------------------------------------------------
+% Closing
+%---------------------------------------------------------------------
+
+\medskip\noindent
+The ten steps form a directed acyclic graph: Step~1 has no in-edges;
+Step~10 has no out-edges; the remaining eight intermediates carry the
+dependency structure detailed above. The reader's takeaway should be
+the shape of the building, not its furnishings: nine of the ten walls
+are standing in the in-house Track~B (seven green, two yellow) and the
+tenth, the Berry-Keating axiom, is by deliberate choice marked red ---
+the open Hilbert-Polya conjecture, named and located, but not
+discharged. Track~A's residue-theorem campaign is the engineering
+orange beside the mathematics red: drafted, ledgered, and structurally
+visible, but with zero pull requests filed. Step~8 is the named open
+the in-house build queue would prioritise if a discharge plan
+existed; Step~10 is the conditional RH that closes against it. The
+supporting theorems that make Steps~1--7 and 10 green-or-yellow are
+the subject of \S\ref{sec:capstones}; the named axioms that anchor
+Steps~3, 4, and 8 in their conditional-form variants are the subject of
+\S\ref{sec:axioms} and \S\ref{sec:clay}; the empirical anchors of
+Step~10 are the subject of \S\ref{sec:empirical}; and the Mathlib
+upstream campaign of Step~9 is the subject of \S\ref{sec:eriksson}.

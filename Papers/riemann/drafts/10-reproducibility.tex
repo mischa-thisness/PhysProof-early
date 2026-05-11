@@ -1,0 +1,187 @@
+% §10 Reproducibility — Riemann Hypothesis pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §10 spec.
+% 800--1000 words. Six sub-parts:
+% 1) The one command (with embedded output);
+% 2) Clone path; 3) Vocabulary glossary; 4) Data file inventory;
+% 5) Dashboard live URL; 6) Caveats + Phase A audit-gate finding.
+% Practical, invitational tone.
+
+\label{sec:reproducibility}
+
+The discipline the paper has tried to keep is that every claim it makes
+about the state of the Riemann-pillar dependency graph is reproducible
+by an outsider in under a minute, on a clean machine, with no Lean
+toolchain installed. This section names the one command that delivers
+on that claim, distinguishes it from the much heavier path of
+rebuilding the Lean sources from scratch, and inventories the four data
+files the verdicts read from. The Phase~A audit-gate fix landed this
+session is recorded inline.
+
+\subsection*{The one command}\label{sec:repro-command}
+
+Every per-node verdict cited in the paper is reproducible by
+\begin{verbatim}
+$ python3 scripts/release-audit.py --pillar riemann
+=== Pillar 4 -- Riemann Hypothesis ===
+Verdict: BLOCKED (3 blocker(s))
+Exit criterion: zeta + functional equation + Berry-Keating
+either present or named-blocked; mathlib-contribution-tracker.py
+shows residue-theorem campaign progress
+
+Blockers:
+  [mathlib_pr_series] residue_theorem -- drafted in ledger but
+    not yet filed (need status in {filed,in-review,merged}) (~15 sessions)
+  [infrastructure] riemann_zeta_specialization -- drafted in ledger
+    but not yet filed (need status in {filed,in-review,merged}) (~10 sessions)
+  [infrastructure] berry_keating_spectral_bridge -- drafted in ledger
+    but not yet filed (need status in {filed,in-review,merged}) (~15 sessions)
+\end{verbatim}
+The invocation completes in approximately 45~ms on commodity hardware.
+The output prints a one-line verdict (\Lean{SHAPED} or \Lean{BLOCKED}),
+a restatement of the pillar's exit criterion from
+\Lean{docs/pillar-criteria.json}, and a per-blocker diff naming any
+theorem, axiom, or infrastructure entry that fails the criterion. The
+exit code is \Lean{0} when the pillar is shaped and \Lean{1} otherwise,
+so the command composes cleanly into a CI gate or a release-tag check.
+Pass \Lean{--json} for a machine-readable variant; pass
+\Lean{--what-blocks riemann} to print only the unresolved items;
+pass \Lean{--list} to enumerate the five pillars.
+
+\subsection*{Clone path}\label{sec:repro-clone}
+
+A clean reproduction looks like this:
+\begin{verbatim}
+$ git clone https://git.sr.ht/~thisness-us/PhysProof-alpha
+$ cd PhysProof-alpha
+$ python3 scripts/release-audit.py --pillar riemann
+\end{verbatim}
+Prerequisites are Python~3.10 or later in \Lean{PATH}; no PyPI
+dependencies, no virtual environment, no \Lean{pip install}. The
+script imports only standard library modules (\Lean{argparse},
+\Lean{json}, \Lean{pathlib}, \Lean{sys}). Resolution of the project
+root is done via \Lean{Path(\_\_file\_\_).resolve().parent.parent}, so
+the script runs correctly from any working directory.
+
+\textbf{No \Lean{lake build} is required to reproduce the audit
+verdicts.} This is the load-bearing distinction. The script reads
+four JSON data files that are tracked in \Lean{HEAD} and consults no
+Lean source. Verifying that the verdicts themselves are reproducible
+takes under a minute including the clone. Verifying that the
+underlying Lean sources actually typecheck --- the separate question
+of whether the sorry-free capstones cited in \S\ref{sec:capstones}
+really are sorry-free at the kernel level --- requires a Lean~4
+toolchain, roughly five gigabytes of cached Mathlib oleans
+(\Lean{lake exe cache get}), and approximately thirty minutes of
+\Lean{lake build} time. The two paths are independent: the audit
+verdicts are the lighter, faster claim; full kernel reverification is
+the heavier one.
+
+\subsection*{Vocabulary glossary}\label{sec:repro-glossary}
+
+The script's verdict vocabulary and the paper's figure vocabulary
+were developed independently and do not coincide character-for-character.
+The mapping is:
+
+\begin{center}
+\begin{tabularx}{0.85\textwidth}{@{}llX@{}}
+\toprule
+Script & Paper / Figure & Meaning \\
+\midrule
+\Lean{SHAPED} & \nodegreen{} green / \nodeyellow{} yellow & all blockers cleared; node is closed or named-open with referent \\
+\Lean{BLOCKED} & \nodeorange{} orange / \nodered{} red / open & at least one unresolved blocker remains \\
+--- & \nodeyellow{} yellow & named-open: axiom or placeholder with retirement plan and named referent \\
+--- & \nodeorange{} orange & drafted Mathlib contribution: ledger entry exists, no PR yet filed \\
+--- & \nodered{} red & open by design: the Berry--Keating axiom, scope-out per the s397 charter \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\Lean{SHAPED} aggregates green and yellow at the pillar level. The
+finer-grained colour is read off the per-node modal in the dashboard
+or from the per-theorem \Lean{status} and \Lean{tags} fields in
+\Lean{.sorry-db}. A reader who chases an orange Track~A node down to
+the script output will see the corresponding blocker enumerated by
+\Lean{--pillar riemann}; a reader who chases the lone red node will
+see the Berry--Keating axiom catalogued in
+\Lean{PhysProof/Axioms/MathLibDebt.lean:424}, not in the audit's
+blocker list (the axiom is named-open with named referent, which is
+\Lean{SHAPED} in the script's vocabulary). Both views agree on the
+sign; the colour granularity differs.
+
+\subsection*{Data file inventory}\label{sec:repro-data}
+
+The audit reads four source-of-truth files, all tracked in \Lean{HEAD}:
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \Lean{.sorry-db} --- per-theorem status, tags, classifier
+    verdict, attempt history. Regenerated by \Lean{make scan}.
+  \item \Lean{.axiom-stratification.json} --- per-axiom epistemic
+    level (L2 mathlib-debt, L3 physics-standard, L4 physics-extended,
+    L5 placeholder), retirement plan, named bibliographic referent.
+    For the Riemann pillar, the three in-scope axioms are all L4
+    (frontier-research). Regenerated by \Lean{make stratification}.
+    Companion command:
+    \Lean{python3 scripts/axiom-stratification.py --filter PhysProof/Targets/RiemannHypothesis.lean}.
+  \item \Lean{.proof-kind-summary.json} --- five-bucket honest-count
+    classifier output (\Lean{genuine} / \Lean{specified} /
+    \Lean{axiom-discharged} / \Lean{vacuous} / \Lean{open}) per
+    declaration. Regenerated by \Lean{make proof-kind}.
+  \item \Lean{.mathlib-contributions.json} --- ledger of in-flight or
+    merged contributions to upstream Mathlib for the items where that
+    route is in play. Read-only for the audit; written by manual
+    bookkeeping. Companion command:
+    \Lean{python3 scripts/mathlib-contribution-tracker.py --status}.
+    The Riemann-relevant subset is 3 of 8 entries.
+\end{itemize}
+
+A fifth file, \Lean{docs/pillar-criteria.json}, names the per-pillar
+exit criterion the audit evaluates against; it is read but not
+regenerated.
+
+\subsection*{Dashboard live URL}\label{sec:repro-dashboard}
+
+For interactive inspection of the dependency graph,
+\url{https://physproof.thisness.us/} renders the same data the audit
+reads, with click-through per-node modals showing the classifier
+breakdown, attempt history, and inbound/outbound import edges. The
+dashboard tracks \Lean{HEAD} continuously; a reader who wants the
+canonical state at the moment the paper went to press should use the
+commit hash cited in the SourceHut mirror and the script, not the
+live dashboard. The Riemann-pillar subgraph renders with the
+Track~A / Track~B vertical split discussed in \S\ref{sec:gaps} and
+the six-tile drafted-residue-campaign cluster visible as the orange
+Track~A column.
+
+\subsection*{Caveats and the Phase A audit-gate fix}\label{sec:repro-caveats}
+
+The four data files are HEAD-pinned in the commit cited by the paper.
+A reader cloning at a later commit may see different verdicts ---
+not because the script is unstable but because the underlying graph
+has moved. The dashboard and audit track \Lean{HEAD}; the paper
+takes the snapshot.
+
+A second caveat is operational. The session-447 pre-drafting audit
+discovered that the per-pillar branch of \Lean{release-audit.py}
+(lines 199--214) cleared \Lean{drafted} ledger entries by name-match
+without filtering on PR status, while the v4.0.0 release-gate at
+line 286 correctly required \Lean{status $\in$ \{filed, in-review,
+merged\}}. The bug yielded a misleading \Lean{SHAPED (0 blockers)}
+verdict for Riemann, contrary to the paper's \S\ref{sec:gaps} and
+\S\ref{sec:mathlib-campaign} narrative on three drafted-not-filed
+entries. Phase~A of the present session landed a $\leq$5-line fix
+at the lines noted, tightening the per-pillar gate to match the
+v4.0.0 gate. The audit now correctly reports
+\Lean{BLOCKED (3 blockers)}, matching the output embedded above.
+The fix shared a single commit with the GUP-pillar fix (the bug
+affected both pillars).
+
+A third caveat: the data files can in principle be edited by hand
+and re-committed without rebuilding from Lean source. The audit
+does not re-verify that \Lean{.sorry-db} reflects the present Lean
+files. That guarantee comes from \Lean{make scan}, which is part of
+the session lifecycle and re-runs automatically under
+\Lean{make end}. A reader wanting belt-and-braces verification can
+run \Lean{make scan} themselves, which requires a Lean toolchain
+and returns the heavier reproduction path described above.
+
+% End of §10

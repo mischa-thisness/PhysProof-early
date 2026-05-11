@@ -1,0 +1,289 @@
+% !TEX program = lualatex
+% Grand Unified Proof: the Dependency Graph — Papers/gup/main.tex
+% Build: latexmk -pdf -shell-escape main.tex
+%   or:  lualatex main && biber main && lualatex main && lualatex main
+%   or:  ./build.sh
+%
+% Pillar paper 2 of 5 for PhysProof. CC-BY-SA 4.0.
+% Chapter spec: ./CHAPTER-PLAN.md (v2, HEAD-verified)
+%
+% Body content lives in drafts/*.tex, slotted in via \input. This keeps
+% main.tex a thin shell of preamble + structure; drafts are editable
+% independently. Macro definitions, geometry, and colours inherit from
+% Papers/yang-mills/main.tex (the sibling YM pillar paper).
+
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{svg}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes,shadows.blur}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=alphabetic,sorting=nyt]{biblatex}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\usepackage{cleveref}
+\usepackage{csquotes}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{mdframed}
+
+% --- Geometry & typography ---
+\geometry{a4paper,margin=30mm,top=32mm,bottom=32mm}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setstretch{1.08}
+
+% --- Colours (matching Papers/yang-mills/) ---
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{inkSoft}{HTML}{3A3A3A}
+\definecolor{inkDim}{HTML}{6A6A6A}
+\definecolor{accent}{HTML}{8B6914}
+\definecolor{green}{HTML}{1F6E43}
+\definecolor{yellow}{HTML}{B8860B}
+\definecolor{orange}{HTML}{C46A1D}
+\definecolor{red}{HTML}{B23A2B}
+\definecolor{paper}{HTML}{FBF9F3}
+\definecolor{quoteBg}{HTML}{F4EFE3}
+
+% --- Headings ---
+\titleformat{\section}{\normalfont\bfseries\Large}{\thesection\quad$\cdot$\quad}{0pt}{}
+\titleformat{\subsection}{\normalfont\itshape\large}{\thesubsection\quad}{0pt}{}
+
+% --- Theorem-like environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem*{remark}{Remark}
+
+% --- Quote style ---
+\renewenvironment{quotation}{%
+  \par\begingroup\small\itshape\vskip3pt\leftskip2em\rightskip2em
+  \color{inkSoft}}%
+  {\endgroup\par\vskip3pt}
+
+% --- Bibliography ---
+\addbibresource{refs.bib}
+
+% --- Headers / footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\thepage}
+\fancyhead[LO]{\footnotesize\textit{Grand Unified Proof: the Dependency Graph}}
+\fancyhead[RE]{\footnotesize\textit{\leftmark}}
+\renewcommand{\headrulewidth}{0.2pt}
+
+% --- Title data ---
+\title{\vspace{-10mm}\textbf{\Huge Grand Unified Proof}\\[4pt]
+  \LARGE\itshape The dependency graph of a fifty-year programme,
+  rendered in Lean~4}
+
+\author{Mischa\\
+  {\normalsize with co-authorship by Claude Opus 4.7 (1M context)}\\
+  {\small per \texttt{Claude.Nature.md} (CC-BY-SA 4.0)}\\[2pt]
+  {\normalsize\itshape PhysProof: Physics, Computation, and Information --- Formalised}}
+\date{Version 0.1 \,\textbullet\, \today \,\textbullet\, Lean anchors live in
+  \texttt{PhysProof/\{Physics/GUT,\,Targets/GrandUnification\}.lean};
+  5 sorry-free capstones, 11 axioms, 3 named-open infrastructure blockers,
+  pillar verdict \texttt{BLOCKED (3 blocker(s))} at HEAD}
+
+% --- Custom commands ---
+\newcommand{\Lean}[1]{\texttt{\footnotesize #1}}
+\newcommand{\inlinecite}[1]{\mbox{\scriptsize[#1]}}
+\newcommand{\nodegreen}{\textcolor{green}{$\bullet$}}
+\newcommand{\nodeyellow}{\textcolor{yellow}{$\bullet$}}
+\newcommand{\nodeorange}{\textcolor{orange}{$\bullet$}}
+\newcommand{\nodered}{\textcolor{red}{$\bullet$}}
+
+\begin{document}
+\maketitle
+
+%---------------------------------------------------------------------
+% Disclaimer / scope
+%---------------------------------------------------------------------
+\begin{mdframed}[linewidth=0.4pt,linecolor=accent,backgroundcolor=quoteBg,leftline=true,topline=false,bottomline=false,rightline=false,innermargin=8pt,outermargin=0pt]
+\small\noindent\textbf{Scope statement.}\enspace
+This paper does not claim a proof of grand unification. Grand unification
+remains, in 2026, an open family of empirical conjectures. What this
+paper presents is the \emph{dependency graph} of a Lean~4 formalisation
+of grand unification: 19 nodes in the grand-unification pillar subgraph,
+5 sorry-free supporting capstones, 11 named-open axioms with retirement
+plans, 3 named-open infrastructure blockers, and one inherited
+Yang-Mills Clay axiom (\Lean{constructive\_yang\_mills\_existence\_axiom},
+treated in full in the Yang-Mills pillar paper). Every verdict in this
+paper is reproducible in 0.04~seconds by running
+\Lean{python3 scripts/release-audit.py --pillar gup} against
+\href{https://git.sr.ht/~thisness-us/PhysProof-alpha}{the public mirror}
+--- no Lean build required. The pillar verdict at HEAD is
+\texttt{BLOCKED (3 blocker(s))}; this is the correct verdict for a
+partially-blocked pillar and the paper is honest about it.
+\end{mdframed}
+
+\begin{abstract}
+\noindent The grand-unification programme is fifty years old. Georgi
+and Glashow's $SU(5)$ embedding (1974), Pati and Salam's
+$SU(4) \times SU(2) \times SU(2)$ (1974), Fritzsch and Minkowski's
+$\mathrm{Spin}(10)$ (1975), and Baez and Huerta's algebraic reframing
+(2010) sit in the same representation-theoretic family, and none of
+the candidate unifying groups has been ruled out by experiment. This
+paper does not advance any of the four candidates. It builds the
+dependency graph that a Lean~4 formalisation of grand unification
+would have to populate: 19 nodes in the GUP-pillar subgraph
+(8 in-scope \texttt{.sorry-db} nodes + 11 synthetic: upstream
+Yang-Mills, 3 infrastructure blockers, 4 $L_{4}$ placeholders, 3
+empirical anchors), 5 sorry-free supporting capstones
+(\Lean{anomaly\_cancels\_su5} fully discharged + four
+\Lean{*\_unconditional} companions covering $SU(5)$, $\mathrm{Spin}(10)$,
+mass-gap universality, and the grand unified bootstrap), 11 named-open
+axioms in scope (7 at $L_{3}$ mathlib-debt, 4 at $L_{4}$
+physics-extended), 3 named-open infrastructure blockers (Higgs
+mechanism, $\beta$-function coupling unification, the
+\Lean{noSmallSubgroups} fragment of Gleason-Yamabe), and three
+empirical anchors (proton lifetime, weak mixing angle, asymptotic
+freedom). The four \Lean{*\_unconditional} companions discharge their
+mass-gap conjuncts against
+\Lean{yang\_mills\_existence\_and\_mass\_gap\_unconditional} from the
+sibling Yang-Mills pillar; that dependency is rendered as a
+dashed-red Clay-axiom edge in Figure~\ref{fig:gup-subgraph}. We
+acknowledge PhysLean (Tooby-Smith~2024) as the parallel Lean library
+whose GUT-adjacent coverage substantially predates the GUP pillar on
+the specific groups; PhysProof's contribution is the
+graph-and-capstone structure plus the Yang-Mills mass-gap inheritance
+wiring, not chronological priority. The pillar verdict at HEAD is
+\texttt{BLOCKED (3 blocker(s))}, exit~0, reproducible in 0.04~s via
+stdlib-only Python.
+
+\smallskip\noindent\textbf{Keywords.} Grand unification; $SU(5)$;
+$\mathrm{Spin}(10)$; Pati-Salam; anomaly cancellation; Yang-Mills
+mass-gap universality; honest-count classifier; PhysLean;
+proton decay; weak mixing angle; Lean~4; formal verification;
+dependency graph.
+\end{abstract}
+
+\tableofcontents
+
+%=====================================================================
+% PART I — WHAT THIS PAPER IS
+%=====================================================================
+\part*{Part I --- What this paper is}
+\addcontentsline{toc}{section}{Part I --- What this paper is}
+
+%---------------------------------------------------------------------
+\input{drafts/01-introduction}
+
+\begin{figure}[t]
+\centering
+\includesvg[width=0.96\textwidth]{predrafting/04-figure1-prototype.svg}
+\caption{The Grand Unified Proof pillar subgraph at HEAD: 19 nodes
+laid out as a 16-cluster horizontal five-column lateral fan. Green
+(10) = sorry-free, classifier-genuine or axiom-discharged with named
+referent. Yellow (5) = $L_{4}$ placeholder axioms (Elitzur,
+Fr\"ohlich-Morchio-Strocchi, Pati-Salam spin isomorphism, Bekenstein
+verification) plus the $\mathrm{Spin}(10)$ capstone whose discharge
+routes through the private \Lean{baez\_huerta\_commutative\_axiom}.
+Orange (3) = named-open infrastructure blockers (\Lean{higgs\_mechanism},
+\Lean{beta\_function\_coupling\_unification},
+\Lean{noSmallSubgroups\_gleason\_yamabe}). Red (1, dashed) = the
+inherited Yang-Mills Clay axiom
+\Lean{constructive\_yang\_mills\_existence\_axiom}, declared in
+\Lean{PhysProof/Axioms/MathLibDebt.lean} and surfaced here as the
+upstream dependency the four \Lean{*\_unconditional} companions
+discharge against. The eight in-scope \texttt{.sorry-db} nodes are the
+substantive Lean modules; the eleven synthetic participants (upstream
+YM, three infrastructure blockers, four $L_{4}$ placeholders, three
+empirical anchors) are renderer-added to make the partially-blocked
+story legible. Every claim in this paper is reproducible at HEAD via
+\Lean{python3 scripts/release-audit.py --pillar gup} (0.04~s,
+stdlib-only Python, no Lean build required).}
+\label{fig:gup-subgraph}
+\end{figure}
+
+%---------------------------------------------------------------------
+\input{drafts/02-contributions}
+
+%=====================================================================
+% PART II — THE GRAPH
+%=====================================================================
+\part*{Part II --- The graph}
+\addcontentsline{toc}{section}{Part II --- The graph}
+
+%---------------------------------------------------------------------
+\input{drafts/03-dag}
+
+%---------------------------------------------------------------------
+\input{drafts/04-classifier}
+
+%---------------------------------------------------------------------
+\input{drafts/05-kernel-object}
+
+%=====================================================================
+% PART III — SUPPORTING THEOREMS (SUBSTANCE)
+%=====================================================================
+\part*{Part III --- The 5 sorry-free capstones}
+\addcontentsline{toc}{section}{Part III --- The 5 sorry-free capstones}
+
+%---------------------------------------------------------------------
+\input{drafts/06-capstones}
+
+%=====================================================================
+% PART IV — NAMED-OPEN WORK
+%=====================================================================
+\part*{Part IV --- Named-open work}
+\addcontentsline{toc}{section}{Part IV --- Named-open work}
+
+%---------------------------------------------------------------------
+\section{The 11 axioms in GUP scope and the 3 named-open infrastructure blockers}
+\input{drafts/07-axioms}
+
+%---------------------------------------------------------------------
+\section{Why GUP has no single Clay axiom}
+\input{drafts/08-no-clay-axiom}
+
+%=====================================================================
+% PART V — EMPIRICAL ANCHORING
+%=====================================================================
+\part*{Part V --- Empirical anchoring}
+\addcontentsline{toc}{section}{Part V --- Empirical anchoring}
+
+%---------------------------------------------------------------------
+\input{drafts/09-empirical}
+
+%=====================================================================
+% PART VI — REPRODUCIBILITY
+%=====================================================================
+\part*{Part VI --- Reproducibility}
+\addcontentsline{toc}{section}{Part VI --- Reproducibility}
+
+%---------------------------------------------------------------------
+\input{drafts/10-reproducibility}
+
+%=====================================================================
+% PART VII — LIMITATIONS, EXTERNAL AUDIT, WITNESS DEPTH
+%=====================================================================
+\part*{Part VII --- Limitations and conclusion}
+\addcontentsline{toc}{section}{Part VII --- Limitations and conclusion}
+
+%---------------------------------------------------------------------
+\input{drafts/11-limits}
+
+%---------------------------------------------------------------------
+\input{drafts/12-conclusion}
+
+% --- Bibliography ---
+\printbibliography
+
+\end{document}

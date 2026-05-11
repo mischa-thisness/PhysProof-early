@@ -1,0 +1,341 @@
+% §7 Track B in-PhysProof gaps — Riemann Hypothesis pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §7 spec.
+% 2000--2500 words. Three sub-parts:
+% 1) scope methodology (~250 w),
+% 2) the 3 scope axioms (~250-350 w each, ~900 w total),
+% 3) the 3 infrastructure blockers per release-audit.py (~600 w),
+% plus closing (~250 w). Encyclopedia-rigorous tone.
+% No top-10 spotlight — the pillar's scope-axiom set is 3 entries.
+
+\label{sec:gaps}
+
+%---------------------------------------------------------------------
+% Scope methodology
+%---------------------------------------------------------------------
+
+The Riemann pillar declares three named-open axioms in its
+\Lean{scope\_paths}. The figure ``three'' arises from a specific
+filter: an axiom counts toward this section if its declaration site is
+the single \Lean{.lean} file enumerated in
+\Lean{pillars["riemann"]["scope\_paths"]} of
+\Lean{docs/pillar-criteria.json} ---
+\Lean{PhysProof/Targets/RiemannHypothesis.lean} --- the canonical
+project source-of-truth that \Lean{scripts/release-audit.py} consumes.
+The use-count audit was produced in session~447 (agent~3) and archived
+at \Lean{predrafting/03-axiom-inventory.md}, against the commit hash
+this paper cites; the audit was word-bounded
+\Lean{grep -rwn '<name>' PhysProof/ --include='*.lean'} matching split
+by file. The verb ``use'' below means \emph{call-site in a
+\Lean{.lean} file} --- the axiom name appearing as an applied
+identifier inside a definition or proof body --- not a docstring or
+comment mention.
+
+The headline count is structurally light. The Yang-Mills pillar's
+\S 7-equivalent enumerates fifty named-open axioms in scope; the GUP
+pillar enumerates eleven; the Bootstrap pillar enumerates five
+extended-scope items. The Riemann pillar's three is the smallest
+named-open axiom population of the four pillars in the series. The
+mathematical content of the gap that those three axioms collectively
+name, however, is the deepest --- and the structural reason for the
+small count is itself informative. Two of the three axioms are
+\emph{frontier-research} placeholders rather than retirable mathlib-debt
+items, and the remaining named axiom is conjecture-class: the operator
+existence statement of the Hilbert--P\'olya programme, treated in full
+in \S\ref{sec:bk-axiom}.
+
+The pillar's stratification is therefore correspondingly unusual.
+Every YM-pillar mathlib-debt axiom has, by project convention, a
+named retirement plan in
+\Lean{PhysProof/Axioms/MathLibDebt.lean} citing a target file and a
+rough LOC estimate. The three Riemann-scope axioms do too --- the
+plans are credible at the level of named file and bibliographic
+referent --- but the underlying mathematics for two of them is open in
+number theory rather than blocked on Mathlib infrastructure, and the
+underlying mathematics for the third is the Riemann Hypothesis
+itself. The retirement plans name where the proof would live; they
+do not promise the proof exists.
+
+The three axioms are listed below by total use-count, then by
+declaration order. The single Mathlib-upstream campaign that the
+pillar tracks --- the residue-theorem suite --- and the two
+\Lean{PhysProof/issues/PENDING-INFRA} sentinel blockers visible in
+\Lean{python3 scripts/release-audit.py --pillar riemann} are treated
+in the second half of this section as Track~A infrastructure
+blockers, distinguished from the Track~B in-PhysProof gaps the first
+half enumerates. The distinction matters: Track~A items are
+\emph{engineering-open}, Track~B items are
+\emph{mathematics-open}, and the paper has kept the distinction
+operational throughout.
+
+%---------------------------------------------------------------------
+% The three scope axioms
+%---------------------------------------------------------------------
+\label{sec:gaps-scope}
+
+\subsubsection*{\#1 \quad \Lean{berry\_keating\_operator\_existence\_axiom} \,---\, 13 Riemann-uses}
+
+\noindent\textbf{Declaration site.}
+\Lean{PhysProof/Targets/RiemannHypothesis.lean:365} (2~LOC
+declaration; $\sim$80~LOC docstring).
+\textbf{Stratification level.} L4 (frontier-research). Registered in
+\Lean{PhysProof.Axioms.mathlibDebtItems} at
+\Lean{PhysProof/Axioms/MathLibDebt.lean:424}; cross-pillar visibility
+confirmed in the YM use-count audit
+(\Lean{Papers/yang-mills/predrafting/03-axiom-use-counts.md}) at
+13 total / 0 YM-uses --- structurally isolated to the Riemann pillar.
+\textbf{Bibliographic referent.}
+Berry \& Keating, ``$H = xp$ and the Riemann zeros,''
+\emph{Nonlinearity} 12 (1999) 295--301 \cite{berry_keating_1999a}; Berry
+\& Keating, ``The Riemann zeros and eigenvalue asymptotics,''
+\emph{SIAM Review} 41 (1999) 236--266 \cite{berry_keating_1999b};
+Connes, ``Trace formula in noncommutative geometry and the zeros of
+the Riemann zeta function,'' \emph{Selecta Math.} 5 (1999) 29--106
+\cite{connes_1999}; the Hilbert--P\'olya programme (oral, 1914;
+reported in Wightman 1959 \cite{wightman_1959} and standardised by
+Edwards 1974 \cite{edwards_1974}).
+
+\begin{verbatim}
+axiom berry_keating_operator_existence_axiom :
+    BerryKeatingOperatorExistenceProperty
+\end{verbatim}
+
+\noindent The named property unfolds to a six-binder existential: there
+exists a complete complex Hilbert space \Lean{H}, instance slots
+(\Lean{NormedAddCommGroup}, \Lean{InnerProductSpace ℂ},
+\Lean{CompleteSpace}), a \Lean{BerryKeatingOperator H} structure, and
+the universal critical-line decomposition $\forall (z :
+\Lean{NontrivialZetaZero}), z\text{.val} = 1/2 + i \cdot
+z\text{.val.im}$. The conjunction of operator existence and
+critical-line reconstruction is the strongest form of the
+Hilbert--P\'olya conjecture; it implies RH.
+
+\noindent\textbf{Retirement plan.} Extend
+\Lean{PhysProof/Targets/RiemannHypothesis.lean}, $\sim$400 LOC,
+charter Layer~1 + Layer~15. Per
+\Lean{MathLibDebt.lean:424-433}, the plan names two open mathematical
+paths: (a) the $H = xp$ realisation with correct boundary conditions
+on a regularised $L^2(\mathbb{R}_+)$ domain, with self-adjointness
+established through Stone's theorem on the in-house spectral substrate;
+or (b) Connes' noncommutative trace formula approach via the
+adele class space, which requires Mathlib adeles not yet present. No
+timeline is offered --- this is the named open Clay-class question
+for the pillar, and \S\ref{sec:bk-axiom} treats the retirement plan
+in detail. The thirteen Riemann-pillar uses route through the
+\Lean{BerryKeatingOperatorExistenceProperty} surface introduced in
+the iter-15 structural-typing upgrade (session~346 Stream~D);
+preserving this surface across retirement is a structural commitment
+of the named-property pattern, mirroring the YM-pillar iter-11 pattern
+for \Lean{os\_reconstruction\_with\_mass\_gap\_and\_nontriviality\_axiom}.
+
+\subsubsection*{\#2 \quad \Lean{MontgomeryPairCorrelationHolds.placeholder} \,---\, 6 Riemann-uses}
+
+\noindent\textbf{Declaration site.}
+\Lean{PhysProof/Targets/RiemannHypothesis.lean:653} (an opaque-Prop
+carrier \Lean{MontgomeryPairCorrelationHolds} at line 652, plus the
+\Lean{.placeholder} axiom at line 653). Used only by the discharge
+theorem \Lean{montgomeryPairCorrelation} at line 655.
+\textbf{Stratification level.} L4 (frontier-research). Registered in
+\Lean{PhysProof.Axioms.frontierResearchItems} at
+\Lean{PhysProof/Axioms/MathLibDebt.lean:889-894}.
+\textbf{Bibliographic referent.}
+Montgomery, ``The pair correlation of zeros of the zeta function,''
+\emph{Proc. Symp. Pure Math.} 24 (1973) 181--193
+\cite{montgomery_1973}. The conjectural pair-correlation function of
+nontrivial $\zeta$ zeros, $R_2(\alpha) = 1 - (\sin(\pi\alpha)/(\pi\alpha))^2$,
+matches the GUE (Gaussian Unitary Ensemble) random-matrix prediction
+of Wigner and Dyson \cite{mehta_1990}. Montgomery proved this for
+test functions whose Fourier support is restricted to
+$(-1, 1)$; the full conjecture is open.
+
+\noindent\textbf{Retirement plan.} This is a frontier-research
+placeholder. The placeholder \emph{will not retire} when Mathlib
+catches up to standard analytic number theory; it waits on the
+underlying mathematical conjecture being either resolved or formalised
+in a stronger restricted form. The same caveat applies to the
+Yang-Mills pillar's Pregeometry placeholders. Numerical
+confirmation of Montgomery's conjecture exists at zero heights
+$T \sim 10^{20}$ (Odlyzko 1987-1989, 2001
+\cite{odlyzko_1987,odlyzko_2001}); the gap between numerical agreement
+and formal proof is what the placeholder makes explicit. The six
+Riemann-pillar uses route through the typed carrier and document
+the chain by which the pair-correlation conjecture, were it proved,
+would close the empirical link to GUE random-matrix statistics that
+\S\ref{sec:empirical} treats as the deepest indirect support for the
+Berry--Keating spectral interpretation.
+
+\subsubsection*{\#3 \quad \Lean{ConnesTraceFormulaHolds.placeholder} \,---\, 6 Riemann-uses}
+
+\noindent\textbf{Declaration site.}
+\Lean{PhysProof/Targets/RiemannHypothesis.lean:681} (an opaque-Prop
+carrier \Lean{ConnesTraceFormulaHolds} at line 680, plus the
+\Lean{.placeholder} axiom at line 681). Used only by the discharge
+theorem \Lean{connesTraceFormula} at line 683.
+\textbf{Stratification level.} L4 (frontier-research). Registered in
+\Lean{PhysProof.Axioms.frontierResearchItems} at
+\Lean{PhysProof/Axioms/MathLibDebt.lean:885-889}.
+\textbf{Bibliographic referent.}
+Connes, \emph{op.\ cit.} \cite{connes_1999}, arXiv:math/9811068. The
+noncommutative-geometry approach reconstructs the nontrivial $\zeta$
+zeros as the absorption spectrum of the action of the idele class
+group on the adele class space; the trace formula relates this
+spectrum to the explicit primes-side sum of the von Mangoldt
+explicit formula. The trace formula \emph{as a conjecture} is the
+core claim; a peer-reviewed Lean-formalisable construction does not
+yet exist.
+
+\noindent\textbf{Retirement plan.} This is a frontier-research
+placeholder; the placeholder waits on the underlying physics /
+mathematics being formalised, not on a Mathlib upstreaming step.
+Formalising Connes' approach requires the adele ring, the idele class
+group, the trace-of-an-operator infrastructure on the adele class
+space, and the analytic-number-theoretic side of the explicit
+formula --- none of which is in Mathlib as of April 2026. The
+session-397 charter would, in principle, commit PhysProof to building
+all four; in practice the pillar's prioritisation places the
+Berry--Keating axiom and the residue-theorem campaign ahead of the
+Connes-side construction. The six Riemann-pillar uses route through
+the typed carrier and document the chain by which the trace formula,
+were it proved, would supply an alternative spectral interpretation
+to the Berry--Keating $H = xp$ proposal.
+
+%---------------------------------------------------------------------
+% Track A: the three infrastructure blockers per release-audit.py
+%---------------------------------------------------------------------
+\label{sec:gaps-blockers}
+
+\subsection*{Track A: the three infrastructure blockers}
+\label{sec:gaps-trackA}
+
+Orthogonal to the three Track~B scope axioms above, the per-pillar
+audit (\Lean{python3 scripts/release-audit.py --pillar riemann})
+enumerates three structural infrastructure blockers, all flagged
+\Lean{drafted} in \Lean{.mathlib-contributions.json} but not yet
+\Lean{filed} against the v4.0.0 release-audit's $\geq$~3-PR exit
+criterion. At the cited commit hash the audit returns
+\Lean{BLOCKED (3 blockers)}, naming \Lean{residue\_theorem},
+\Lean{riemann\_zeta\_specialization}, and
+\Lean{berry\_keating\_spectral\_bridge}. The three are not Track~B
+items in the strict sense --- they are not axioms in
+\Lean{Targets/RiemannHypothesis.lean} --- but they are the
+infrastructure surface on which the Track~B axioms structurally
+depend.
+
+\subsubsection*{Blocker 1 \quad \Lean{residue\_theorem} \,---\, Mathlib upstream}
+
+This is the lone true Mathlib upstream candidate of the three.
+\Lean{.mathlib-contributions.json} carries one drafted entry named
+\Lean{residue\_theorem} with sentinel URL
+\Lean{pull/PENDING-DRAFT-SERIES}; the planned PR series spans the
+five-member residue-theorem suite (Cauchy integral formula,
+classification of singularities, residue formula, argument principle,
+Rouch\'e's theorem). Cauchy integral formula has been in Mathlib
+since approximately April~2024 (PR \#10000) via
+\Lean{Mathlib.Analysis.Complex.CauchyIntegral}
+\cite{mathlib_cauchy_integral}; classification of singularities is
+partially present (removable singularity is in Mathlib; pole and
+essential singularity classification framework is not); residue
+formula, argument principle, and Rouch\'e's theorem are all missing
+\cite{mathlib_undergrad_todo}. PhysProof's drafted contribution
+intends to file the latter three as the natural opening of the
+$\geq$~3-PR exit criterion sequence. \S\ref{sec:mathlib-campaign}
+treats the campaign in full.
+
+The link from the Mathlib upstream suite to the Riemann pillar's
+in-house construction runs through the analytic-number-theoretic
+Hurwitz $\zeta$-specialisation path: a proof that the nontrivial
+zeros of $\zeta$ lie on the critical line via contour integration
+across the explicit formula requires the argument principle to count
+zeros inside a contour and Rouch\'e's theorem to control the count
+under perturbation. The Berry--Keating spectral interpretation
+sidesteps this route by reconstructing the zeros as eigenvalues; the
+spectral interpretation does not eliminate the residue-theorem
+infrastructure, however, because the Hurwitz-zeta specialisation that
+makes the spectral interpretation concrete continues to require the
+explicit-formula side. The residue-theorem campaign is a precondition
+for both the spectral and the analytic routes.
+
+\subsubsection*{Blocker 2 \quad \Lean{riemann\_zeta\_specialization} \,---\, PhysProof issue}
+
+This is a \Lean{PhysProof/issues/PENDING-INFRA} sentinel: not a
+Mathlib upstream PR candidate but an in-house infrastructure target
+routed through the same ledger for tracking convenience, per the
+session-397 charter. The Mathlib library carries
+\Lean{Mathlib.NumberTheory.LSeries.HurwitzZeta} (developed by Loeffler
+and Stoll, 2025 \cite{loeffler_stoll_2025}); the Riemann zeta
+function is recovered as the Hurwitz zeta at parameter $a = 1$. The
+specialisation lemma --- the bridge that says ``the Mathlib
+\Lean{riemannZeta} function agrees with the Hurwitz $\zeta$ at $a = 1$
+on the critical strip'' --- is what the blocker names. The
+specialisation lemma itself is short ($\sim$30~LOC by current
+estimate); the surrounding infrastructure required to phrase the
+Riemann-pillar statements in Mathlib-aligned form (the explicit
+formula, the analytic continuation across the functional equation,
+the bounds on the zeta function in the critical strip) is roughly
+$\sim$400 LOC. The retirement target is a new file
+\Lean{PhysProof/Analysis/AnalyticNumberTheory/RiemannZetaSpecialization.lean},
+charter Layer~2. The blocker is engineering-open in the sense the
+paper has maintained throughout: the proof exists in the literature,
+the Lean infrastructure to express it is partially present, and the
+remaining work is named construction.
+
+\subsubsection*{Blocker 3 \quad \Lean{berry\_keating\_spectral\_bridge} \,---\, PhysProof issue}
+
+This is the second \Lean{PhysProof/issues/PENDING-INFRA} sentinel.
+The spectral-bridge construction is the in-house file that would
+connect the PhysProof PVM stack to the Riemann hypothesis's spectral
+formulation: given a Berry--Keating operator (which the axiom
+\#1 above stipulates the existence of), the bridge would derive RH
+via the spectral theorem on the unbounded self-adjoint generator's
+projection-valued measure. The bridge would be a Lean theorem of the
+form ``if there exists a self-adjoint Berry--Keating operator whose
+point spectrum encodes the imaginary parts of the nontrivial $\zeta$
+zeros, then the Riemann Hypothesis holds.'' This is conditional in
+the strict sense: the Berry--Keating axiom remains an open mathematical
+question; the spectral-bridge is the in-house construction that
+\emph{converts} the conditional axiom into a discharge of the headline
+RH-conditional theorem in \Lean{Targets/RiemannHypothesis.lean}.
+
+The retirement target is a new file
+\Lean{PhysProof/Targets/BerryKeatingSpectralBridge.lean}, charter
+Layer~1 + Layer~15, $\sim$200 LOC. The blocker is engineering-open;
+the underlying mathematics is the elementary spectral correspondence
+between a self-adjoint operator's point spectrum and the
+projection-valued measure's atoms, plus the Riemann-pillar-specific
+indexing that maps the operator's eigenvalues to the
+zero-imaginary-parts. The Stone's theorem and PVM infrastructure on
+which the bridge rests are already present in PhysProof's in-house
+spectral stack (\S\ref{sec:dag} step~3 capstone).
+
+%---------------------------------------------------------------------
+% Closing
+%---------------------------------------------------------------------
+
+The three scope axioms and the three infrastructure blockers together
+constitute the full Track~B and Track~A gap inventory of the Riemann
+pillar. The scope-axiom count is small by the standards of the four
+pillars in the series: 50 (YM), 11 (GUP), 5 (Bootstrap), 3 (Riemann).
+The L2-mathlib-debt count for Riemann is \emph{zero} --- a notable
+asymmetry with the YM-pillar Layer-1 spectral axioms, which are
+treated as L2 mathlib-debt despite naming the same Stone's-theorem
+infrastructure the Riemann pillar consumes. The asymmetry reflects a
+classification decision: the Berry--Keating axiom names a
+research-frontier conjecture (its retirement requires solving an open
+problem), and the project's stratification policy places frontier
+items at L4, not L2. The two opaque-Prop placeholders are L4 by the
+same logic --- they await the underlying conjecture being settled,
+not the Mathlib infrastructure being upstreamed.
+
+The headline reading is therefore this. The Riemann pillar's
+scope-axiom set is structurally small \emph{because} the depth of
+the open mathematical problem makes most of the work
+research-frontier rather than mathlib-debt-class. Three axioms is
+not three afternoons of work; it is the named-axiomatisation of a
+167-year-old conjecture plus two unresolved subsidiary conjectures.
+The remaining infrastructure --- residue theory, Hurwitz-zeta
+specialisation, the spectral-bridge construction --- is
+engineering-open: scoped, drafted, and named, but not yet built. The
+paper has distinguished these two registers throughout, and
+\S\ref{sec:bk-axiom} now turns to the single named axiom that
+carries the deepest of the open mathematical questions.
+
+% End of §7

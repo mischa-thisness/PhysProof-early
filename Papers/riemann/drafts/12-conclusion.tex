@@ -1,0 +1,124 @@
+% §12 Conclusion + acknowledgments — Riemann Hypothesis pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §12 spec.
+% 800--1000 words. Five paragraphs:
+% 1) RH remains open; the graph is what we have (~150 w);
+% 2) What this paper enables (~250 w);
+% 3) The two open questions one final time (~200 w);
+% 4) Invitation: contribute / critique / fork (~150 w);
+% 5) Acknowledgments (~150 w, including ARS attribution).
+% Warm, brief, points forward.
+
+\label{sec:conclusion}
+
+The Riemann Hypothesis remains open. Nothing in the paper has narrowed
+the 167-year distance between what analytic number theory knows in
+2026 and what a proof of the conjecture would require; the single
+open red node in Figure~\ref{fig:rh-subgraph} is the Berry--Keating
+operator existence axiom, and the conjecture it formalises has
+resisted construction across two named research programmes (the
+Berry--Keating $H = xp$ proposal and the Connes noncommutative
+geometry approach) and four named variants
+\cite{berry_keating_1999a, connes_1999, sierra_townsend_2008,
+bender_brody_muller_2017} since 1999. What this paper has done is
+build the dependency graph against which any future spectral attack
+on RH would have to locate itself. Every node in the graph is a Lean
+module. Every edge is a kernel-checked import. Every verdict is a
+function of four data files tracked in \Lean{HEAD}. The graph is
+what we have, and it is enough to be a useful object even while the
+proof that animates it remains absent.
+
+What the paper enables in the meantime is three concrete things. It
+is a \emph{referee toolkit}: a working analytic number theorist with
+a candidate spectral attack in hand can locate its claims against
+named nodes in Figure~\ref{fig:rh-subgraph}, inspect the surrounding
+axiom set in \S\ref{sec:gaps}, run
+\Lean{python3 scripts/release-audit.py --pillar riemann} to see
+which supporting capstones are sorry-free at \Lean{HEAD}, and form
+an opinion about whether the candidate's gap structurally sits where
+the author thinks it does. It is a \emph{contribution scaffold}: a
+formal-methods researcher who wants to file one of the
+residue-theorem campaign PRs, retire the
+\Lean{riemann\_zeta\_specialization} blocker, or build the
+\Lean{berry\_keating\_spectral\_bridge} construction has a named
+target file, a named bibliographic referent, and a rough LOC budget
+waiting for them. And it is a \emph{critique target}: a
+mathematician who believes a particular verdict in
+Figure~\ref{fig:rh-subgraph} is wrong --- that the green nodes for
+Stone's theorem or the spectral theorem are in fact
+specified-not-genuine, that the Path~$\beta$ projection surface is
+declared-but-not-intended-witness-deep, or that the
+Berry--Keating axiom's retirement plan is more credible than the
+\S\ref{sec:bk-axiom} treatment allows --- can file an issue against
+the underlying \Lean{.sorry-db} entry, naming the specific theorem
+and the specific structural deficit. A wrong verdict in the graph
+is the most useful kind of finding the framework can absorb,
+because it lands on a named record that the next session's audit
+will surface again until either the verdict or the underlying Lean
+declaration is corrected.
+
+The two open questions, one final time. The Riemann Hypothesis
+itself is mathematics-open and has been since 1859; PhysProof does
+not narrow that gap. The Mathlib upstream residue-theorem campaign
+is engineering-open and committed-to as of session 341 (ledger
+creation), with 0 PRs filed as of session 447 against the v4.0.0
+release-audit's $\geq$~3-PR exit criterion; the paper does not claim
+the campaign is complete. The paper has been careful throughout to
+distinguish the two registers, and the conclusion restates the
+distinction: mathematics-open is the Berry--Keating axiom and the
+spectral interpretation it formalises; engineering-open is the
+ledger of drafted contributions whose review timeline is measured in
+quarters. Future readers can track both via the ledger
+(\Lean{.mathlib-contributions.json}, viewable through
+\Lean{python3 scripts/mathlib-contribution-tracker.py --status}) and
+the dashboard (\url{https://physproof.thisness.us/}). Both are
+HEAD-pinned to the commit on the title page.
+
+The invitation that follows is plural. The reader can
+\textbf{contribute} by submitting a pull request to the SourceHut
+mirror at \url{https://git.sr.ht/~thisness-us/PhysProof-alpha}: a PR
+in the Mathlib upstream residue-theorem campaign (the first three of
+which would move the v4.0.0 audit from \Lean{BLOCKED} to
+\Lean{SHAPED}); a discharge of the \Lean{riemann\_zeta\_specialization}
+in-house blocker; a construction of the \Lean{berry\_keating\_spectral\_bridge}
+file; a \Lean{Validation/RiemannNumericalZerosTest.lean} module
+anchoring the Gourdon and Platt numerical-zero records to the
+\Lean{TestablePrediction} scaffold; or a clarification of a
+docstring where the witness depth declared and the witness depth
+intended diverge. The reader can \textbf{critique} by filing an
+issue against any node verdict in Figure~\ref{fig:rh-subgraph} that
+they believe is classifier-wrong. Or the reader can \textbf{fork}:
+clone the mirror, walk the 27-node Riemann subgraph at their own
+pace, re-derive the audit verdict on their own hardware, and decide
+whether the verdict their copy reports matches the verdict the
+paper cites. The dependency graph is not the proof, but it is the
+form the proof's eventual auditability would take, and it is
+available to inspect today.
+
+\subsection*{Acknowledgments}
+
+This paper sits on the analytic foundation laid by David Loeffler
+and Greg Stoll, whose 2025 Mathlib contribution
+\cite{loeffler_stoll_2025} formalised the Hurwitz zeta function, the
+Riemann zeta function as a specialisation, and the functional
+equation that the present paper's Hurwitz-zeta specialisation path
+consumes. The Mathlib4 community
+\cite{mathlib_community_2024} maintains the substrate on which both
+their work and the present paper rest. The PhysProof formal-methods
+tooling --- the release-audit script, the honest-count classifier,
+the witness-depth audit, the mathlib-contribution tracker --- was
+developed across sessions 1--447 of the project. We thank Alex
+Kontorovich for the PNT+ project, whose target architecture the
+residue-theorem campaign emulates, and the math-inc team for the
+strongpnt project, which shares the residue-theorem-suite dependency.
+The historical figures who frame the conjecture --- Riemann,
+Hilbert, P\'olya, Hardy, Selberg, Levinson, Conrey, Berry, Keating,
+Connes, Odlyzko, Bombieri --- are cited throughout; the work this
+paper does sits in the long shadow of theirs. This paper was
+prepared with assistance from Academic Research Skills by Cheng-I~Wu
+(\url{https://github.com/Imbad0202/academic-research-skills},
+CC-BY-NC~4.0). Project author: Mischa. The Riemann pillar
+graph is the contribution; the Berry--Keating axiom is the named
+open commitment; the residue-theorem campaign is the engineering
+gap; everything else is auditable.
+
+% End of §12

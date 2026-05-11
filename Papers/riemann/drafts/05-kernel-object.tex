@@ -1,0 +1,269 @@
+% §5 The dependency graph as a kernel-checkable object — Riemann pillar
+% Drafted per CHAPTER-PLAN.md v2 §5 spec.
+% 1500--2000 words. Four sub-parts: Construction, Rendering, Querying,
+% Guarantees. Structurally identical to YM §5 but with Riemann-specific
+% specialisation: 27 nodes / 16 clusters / two-column-two-track layout;
+% 6 orange tiles are the Riemann signature; release-audit returns
+% BLOCKED (3 blockers); Mathlib riemannZeta consumed at one line.
+
+\label{sec:kernel-object}
+
+%---------------------------------------------------------------------
+% Sub-part 1: Construction
+%---------------------------------------------------------------------
+
+The graph of Figure~\ref{fig:riemann-subgraph} is not an illustration
+drawn after the fact. It is the direct rendering of a JSON file that
+the project regenerates on every commit and that the Lean kernel itself
+references through file paths and module imports. The construction
+proceeds in three layers --- edges from Lean source, node metadata from
+\Lean{.sorry-db}, and node colour from the per-declaration classifier
+verdict --- plus a fourth Riemann-specific layer: the
+\Lean{.mathlib-contributions.json} ledger feeds the Track~A column.
+
+The edge layer is produced by
+\Lean{scripts/export-module-import-graph.py}, which walks every
+\Lean{PhysProof/**/*.lean} file, parses leading \Lean{import X.Y.Z}
+directives, and emits one edge per import where both endpoints are
+PhysProof modules. Imports of Mathlib, Lean core, and Std are collected
+in a separate \Lean{externals} list. Riemann's
+\Lean{Targets/RiemannHypothesis.lean} imports only one PhysProof file
+in the dependency direction relevant to the pillar
+(\Lean{Analysis/UnboundedOperator/SpectralTheorem.lean}, which
+transitively pulls in \Lean{StonesTheorem.lean},
+\Lean{SpectralMeasure.lean}, \Lean{Spectrum.lean},
+\Lean{Adjoint.lean}, \Lean{Basic.lean}); every other Riemann edge is
+either a Mathlib edge or a Track~A pseudo-edge. The output lives at
+\Lean{.module-import-graph.json}.
+
+The node metadata layer is \Lean{.sorry-db}, the project's
+source-of-truth catalogue of every declaration the project considers
+significant. Each entry carries: \Lean{name}, \Lean{file} and
+\Lean{line}, \Lean{status} (\Lean{done} / \Lean{open} / \Lean{ready} /
+\Lean{blocked} / \Lean{stuck}), \Lean{difficulty}, \Lean{tags} (a
+free-form list including \Lean{honest-unconditional},
+\Lean{millennium-prize}, \Lean{capstone}, and the Riemann-specific
+\Lean{permanent-by-design} discriminator), \Lean{attempt\_history},
+\Lean{sorry\_count}, and the \Lean{proof\_kind} field written by the
+classifier of \S\ref{sec:classifier}.
+
+The colour layer is the join. Each node's colour is computed from its
+\Lean{(sorry-token, classifier-verdict, tag-set)} triple. A Riemann
+node is green if the file's declarations are sorry-free and the
+classifier verdicts are predominantly \texttt{genuine} with named
+referents on the discharged subset. A node is yellow when more than
+half of the file's done verdicts are \texttt{axiom-discharged} (the
+Berry-Keating witness theorem and the unconditional companion both
+tag the \Lean{riemann\_hypothesis} dashboard node yellow in the
+file-level aggregation; the eight Path~$\beta$ projections push it
+back toward green). A node is orange when the file's headline carries
+the \Lean{drafted} ledger state in \Lean{.mathlib-contributions.json}.
+A node is red when the file declares a posited L4-frontier axiom
+rather than a discharged one and the axiom carries the Clay-class tag
+\Lean{millennium-prize}. The Berry-Keating axiom is the Riemann
+pillar's single red node.
+
+The Riemann-specific fourth layer is the Track~A campaign overlay.
+\Lean{scripts/mathlib-contribution-tracker.py} reads
+\Lean{.mathlib-contributions.json} and reports per-entry state
+(\Lean{drafted}, \Lean{filed}, \Lean{in-review}, \Lean{merged},
+\Lean{closed}, \Lean{rejected}); the Riemann-pillar subset of this
+ledger (three of nine entries: \Lean{residue\_theorem},
+\Lean{riemann\_zeta\_specialization}, \Lean{berry\_keating\_spectral\_bridge})
+is surfaced into the Figure~\ref{fig:riemann-subgraph} renderer as six
+synthetic Track~A tiles --- five for the residue-theorem suite
+(Cauchy / singularities / residues / argument principle / Rouch\'e)
+plus one for \Lean{spectral\_theorem\_bounded\_self\_adjoint}. All six
+are dashed-orange by convention (drafted but not filed); the
+ledger sentinel URLs \Lean{pull/PENDING-DRAFT-SERIES} (for the
+upstream candidate \Lean{residue\_theorem}) and
+\Lean{PhysProof/issues/PENDING-INFRA} (for the two in-house
+infrastructure entries) are visible in the node-detail pane of the
+live dashboard.
+
+%---------------------------------------------------------------------
+% Sub-part 2: Rendering
+%---------------------------------------------------------------------
+
+The graph is rendered twice. The first rendering is the dashboard's
+live page at \href{https://physproof.thisness.us}{physproof.thisness.us}.
+The dashboard polls the JSON files maintained by the previous sub-part,
+lays out the 240-node total-project graph as a force-directed network,
+and exposes per-node click-through to a modal carrying the
+declaration's \Lean{.sorry-db} entry, classifier verdict, attempt
+history, and source-file location. The Riemann subgraph is visible
+either by filtering on \Lean{phase = 10} or by clicking the pillar tag
+\Lean{riemann} in the navigation.
+
+The second rendering is the static Figure~\ref{fig:riemann-subgraph}
+of the paper. It is produced by
+\Lean{scripts/render-figure1-riemann.py}, a single Python script
+(stdlib + zero external dependencies) that reads \Lean{.sorry-db},
+\Lean{.axiom-stratification.json}, and
+\Lean{.mathlib-contributions.json} directly. The renderer filters
+\Lean{.sorry-db} nodes to the Riemann-pillar scope
+(\Lean{docs/pillar-criteria.json} \Lean{scope\_paths} for Pillar~4:
+the single file \Lean{Targets/RiemannHypothesis.lean}, which by itself
+contributes one in-scope dashboard node \Lean{riemann\_hypothesis});
+takes the transitive closure via \Lean{blockedBy} edges into the
+in-house spectral stack (the seven-node closure
+\Lean{riemann\_hypothesis} $\to$ \Lean{spectral\_thm}, \Lean{stones\_thm},
+\Lean{unbounded\_basic}, \Lean{spectral\_measure}, \Lean{spectrum},
+\Lean{adjoint}); and adds twenty synthetic nodes to surface the
+Berry-Keating internal structure, the Mathlib upstream campaign, the
+two L4 placeholders, and the empirical anchors as a single legible
+image. The total is 27~nodes across 16~module clusters. The renderer
+groups them into a two-column two-track layout: Track~B occupies the
+leftmost 72\% of the canvas as a 6-row grid running foundation-up;
+Track~A occupies the rightmost 22\% as a two-cluster vertical
+mini-stack with dashed-orange outlines; a dashed grey vertical divider
+separates the two tracks. The lone red box is the Berry-Keating axiom
+at row~3 of Track~B, below the Path~$\beta$ surface and above the
+axiom-discharged unconditional and the conditional spectral bridge.
+
+The static figure is pinned to a single commit. The build script for
+the paper (\Lean{Papers/riemann/build.sh}) records the
+\Lean{git rev-parse HEAD} at PDF-compile time and embeds it as a
+metadata stamp in the SVG. A reader who clones the public mirror at
+\Lean{git.sr.ht/\~{}thisness-us/PhysProof-alpha} can check out that
+commit and re-run \Lean{render-figure1-riemann.py} to regenerate the
+same SVG byte-for-byte. The dashboard tracks \Lean{HEAD} continuously;
+the figure pins a specific point in the project's history; the two
+views agree at that point. The radial-layout alternative
+(\Lean{predrafting/04-figure1-alt-radial.svg}) was rejected for the
+LaTeX figure on legibility grounds; the two-column two-track layout is
+the only rendering that reads at journal-page scale as the §3 narrative
+expects.
+
+%---------------------------------------------------------------------
+% Sub-part 3: Querying
+%---------------------------------------------------------------------
+
+The graph is not only renderable; it is queryable. Three query
+mechanisms exist, sorted by audience.
+
+\textit{Programmatic.} \Lean{scripts/release-audit.py} is the
+machine-readable verdict tool.
+\Lean{python3 scripts/release-audit.py --pillar riemann} reads the four
+source-of-truth JSON files (\Lean{.sorry-db},
+\Lean{.axiom-stratification.json}, \Lean{.proof-kind-summary.json},
+\Lean{.mathlib-contributions.json}) and evaluates the Riemann pillar's
+exit criterion from \Lean{docs/pillar-criteria.json}: $\zeta$ +
+functional equation + Berry-Keating either present or named-blocked;
+\Lean{mathlib-contribution-tracker.py} shows residue-theorem campaign
+progress. The script emits a structured report --- either
+\Lean{SHAPED} (no blockers) or \Lean{BLOCKED} (with a per-criterion
+list of the failures) --- and an exit code of 0 or 1. At the cited
+commit, the audit returns:
+
+\begin{verbatim}
+=== Pillar 4 — Riemann Hypothesis ===
+Verdict: BLOCKED (3 blocker(s))
+Exit criterion: zeta + functional equation +
+  Berry-Keating either present or named-blocked;
+  mathlib-contribution-tracker.py shows residue-theorem campaign progress
+
+Blockers:
+  [mathlib_pr_series] residue_theorem — drafted in ledger but not yet
+    filed (need status in {filed,in-review,merged}) (~15 sessions)
+  [infrastructure] riemann_zeta_specialization — drafted in ledger but
+    not yet filed (need status in {filed,in-review,merged}) (~10 sessions)
+  [infrastructure] berry_keating_spectral_bridge — drafted in ledger
+    but not yet filed (need status in {filed,in-review,merged})
+    (~15 sessions)
+\end{verbatim}
+
+The \Lean{--what-blocks riemann} mode emits the blocker list directly
+without re-stating the criterion. The \Lean{--json} flag makes the
+output machine-readable. The runtime is sub-50~ms on a cold Python
+interpreter and stdlib-only --- no PyPI dependencies, no Lean build
+required. The verdict is reproducible from a clean clone in a single
+shell invocation. The session-447 Phase~A fix to lines~199--214 of
+\Lean{release-audit.py} restored the per-pillar audit's status filter
+(\Lean{status $\in$ \{filed, in-review, merged\}}) so the per-pillar
+verdict now agrees with the v4.0.0 release gate at line~286; the
+\Lean{BLOCKED (3 blockers)} verdict above is post-fix.
+
+\textit{Interactive.} The live dashboard exposes the same data with a
+human-facing UI. The headline pills (``honest proved'', ``open
+sorrys'', ``axioms'') are click-targets; the proof-kind pill opens the
+five-bucket modal of \S\ref{sec:classifier}; each node opens an
+inspect panel carrying the \Lean{.sorry-db} entry, the classifier
+verdict, the per-axis file-confidence breakdown, the priority ranking,
+the triage assessment, and the strategy journal. The Riemann
+pillar's six Track~A nodes are rendered with dashed orange borders and
+expose the ledger entry plus the sentinel URL on click; the
+Berry-Keating axiom node is red with a thicker double-border and
+exposes the iter-15 retirement plan from
+\Lean{MathLibDebt.lean:424--433}.
+
+\textit{Source-of-truth.} \Lean{.sorry-db} and
+\Lean{.mathlib-contributions.json} are the authoritative schemas. The
+dashboard is derived from them; the \Lean{release-audit.py} verdict is
+derived from them; the classifier-verdict field is written into
+\Lean{.sorry-db}. If a new tag becomes load-bearing (the
+\Lean{paper-admission} tag added session~306 for the In-Verse Elephant
+permanent admissions, distinct from anything the Riemann pillar
+carries), the schema is the place it appears first.
+
+%---------------------------------------------------------------------
+% Sub-part 4: Guarantees
+%---------------------------------------------------------------------
+
+Four guarantees follow from this layout. First, every verdict in this
+paper is reproducible from a clean clone of the public mirror in under
+a minute. The clone is one shell command; the verdict is one Python
+invocation
+(\Lean{python3 scripts/release-audit.py --pillar riemann}) that
+completes in sub-50~ms; the dependency surface is Python~3.10+
+standard library and four JSON files tracked in the working tree. No
+\Lean{lake build} is required for the audit verdict. A reader who
+wants to also regenerate the \Lean{.sorry-db} from source (rather than
+trusting the tracked file) runs \Lean{make scan} and waits roughly
+thirty minutes for the Lean compilation.
+
+Second, the dashboard reflects \Lean{HEAD} continuously, but the paper
+cites a specific commit hash. The figure caption, the abstract's
+``27~nodes'' / ``16~clusters'' / ``3~axioms (1~L4-named, 2~L4-frontier
+placeholders)'' counts, and the \S\ref{sec:axioms} per-axiom use-counts
+are all verdicts at the paper's submission commit. The dashboard will
+continue to evolve --- the Track~A campaign may file PRs, the
+Berry-Keating axiom may eventually retire if and when the Hilbert-Polya
+programme produces a constructive proof --- but the paper's claims are
+pinned to one point in that evolution.
+
+Third, the schema is the source of truth. Adding a new node to the
+project is adding a Lean declaration plus a \Lean{.sorry-db} entry;
+neither half ships without the other. Filing a Mathlib PR for the
+residue-theorem campaign is updating
+\Lean{.mathlib-contributions.json} and pushing; the dashboard and the
+release-audit verdict pick up the change on the next commit.
+
+Fourth, the entire mechanism is auditable end-to-end by a reader with
+no Lean expertise. The reader does not need to inspect proof terms.
+The reader runs the four detectors, reads
+\Lean{.proof-kind-summary.json}, runs \Lean{release-audit.py}, runs
+\Lean{mathlib-contribution-tracker.py --status}, and arrives at the
+verdict the paper makes. If the reader disagrees with how a particular
+node is classified --- for instance, contends that the
+\Lean{spectral\_theorem\_bounded\_self\_adjoint} ledger entry should
+not count toward the residue-theorem campaign --- the disagreement is
+locatable exactly: the entry appears in
+\Lean{.mathlib-contributions.json}, the reader files an issue against
+the public mirror naming the entry, and the project either revises the
+classification or defends it in the issue thread. The graph is the
+kernel-checkable object against which any future spectral-theoretic
+attack on RH must be located. It is also the kernel-checkable object
+against which any reader's critique of \emph{the paper} can be
+located.
+
+The two-track structure is the Riemann pillar's signature contribution
+to the dependency-graph object. No other PhysProof pillar's Figure~1
+carries a Track~A column; the residue-theorem campaign is the only
+pillar-scope Mathlib upstream commitment the project currently
+maintains. The honest reading of the figure is therefore: Track~B is
+mathematics PhysProof has built, and Track~A is engineering PhysProof
+has \emph{committed to} and visibly drafted, with zero pull requests
+filed. The §10.5 treatment walks the campaign in full; this section's
+contribution is to record that the campaign's state is itself a
+queryable, reproducible, kernel-checkable object --- not a footnote.

@@ -1,0 +1,173 @@
+% §2 Statement of contributions — Riemann Hypothesis pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §2 spec, condensed to a 5-contribution
+% table per the C1..C5 ordering specified by the drafter's contract.
+% 1000--1200 words. Order T: theory-graph first (C1 -> C2 -> C3 -> C4 -> C5).
+% Two short narrative paragraphs link adjacent rows (C2 -> C3 and C4 -> C5).
+% C3 carries the named-open inventory (axioms + infrastructure blockers);
+% C4 carries the Mathlib campaign as committed-not-completed.
+
+\label{sec:contributions}
+
+The contributions of the paper are five, summarised in the table on
+the following page and developed across
+\S\S\ref{sec:dag}--\ref{sec:empirical}. Order is structural: the
+graph comes first because the rest of the paper is its annotation.
+Each row is a claim with a named verification command; the prose
+below each row deepens it just enough to let the reader evaluate the
+claim before \S\ref{sec:dag} opens the substantive treatment.
+
+\smallskip
+
+\textbf{C1 --- the Berry--Keating dependency graph as object.} The
+Riemann-pillar subgraph at the present commit comprises 27~nodes
+across 16~module clusters, laid out as a two-column two-track
+decomposition (Figure~\ref{fig:rh-subgraph}). The graph is a directed
+acyclic structure whose vertices are Lean~4 modules (or, in six
+Track~A cases, Mathlib upstream contribution-ledger entries treated
+as synthetic vertices), whose edges are kernel-checked import
+statements or named cross-track dependencies, and whose vertex
+colours are honest-count classifier verdicts. The 240-node
+total-project graph rendered on the live dashboard
+(\url{https://physproof.thisness.us}) is a strict superset.
+\S\ref{sec:dag} treats the ten-step DAG, split into Track~B
+(steps~1--8 and 10) and Track~A (step~9). \S\ref{sec:kernelobject}
+treats the graph as a kernel-checkable object whose construction,
+rendering, and reproducibility guarantees are specified. The 6
+orange Track~A tiles are the Riemann-pillar signature: no prior
+pillar paper has carried Track~A representation in its Figure~1.
+
+\smallskip
+
+\textbf{C2 --- the Track~B in-house RH stack.} Eight sub-sections of
+\S\ref{sec:stack} develop the in-house Riemann stack: unbounded
+operator spectral theory (\S6.1), projection-valued measures (\S6.2),
+the spectral theorem and Stone's theorem as twin capstones shared
+with the Yang--Mills pillar (\S6.3), the Prime Number Theorem with
+dual external formalisations referenced (\S6.4), the Hurwitz-zeta
+specialisation path consuming Mathlib's \Lean{riemannZeta} \emph{without}
+an in-house bridging file (\S6.5), the Berry--Keating operator
+structure and its iter-15 structurally-typed property witness (\S6.6),
+the Path~$\beta$ surface (one witness theorem
+\Lean{berryKeatingOperatorExistenceProperty} at
+\Lean{RiemannHypothesis.lean:387} plus eight projection theorems at
+lines~489--580, nine kernel-checked names total) (\S6.7), and the
+conditional spectral bridge yielding a conditional RH theorem against
+a Berry--Keating witness (\S6.8). The single sorry-free unconditional
+companion in Riemann scope (\Lean{berryKeatingConjecture\_unconditional}
+at \Lean{RiemannHypothesis.lean:427}) is the substantive proof the
+paper offers; it discharges against the Berry--Keating axiom of C3,
+and the discharge is structurally visible because the iter-15 typing
+upgrade pinned the property as a named \Lean{Prop} rather than as
+an anonymous existential.
+
+\smallskip
+
+\textit{What is proved is the consumer surface; what is open is the
+producer.} The Path~$\beta$ projections are proved unconditionally
+over any \Lean{BerryKeatingOperatorExistenceProperty} witness. What
+remains open is the witness itself. The open inventory below is held
+to symmetric standards with the substance above, because a graph
+honest about its open vertices is more informative than one whose
+green nodes outnumber its acknowledged sorrys.
+
+\smallskip
+
+\textbf{C3 --- three named-open axioms plus three infrastructure
+blockers.} Three axioms in Riemann scope carry named retirement plans:
+\Lean{berry\_keating\_operator\_existence\_axiom} (L2 mathlib-debt,
+declared inline at \Lean{RiemannHypothesis.lean:365} and catalogued
+at \Lean{MathLibDebt.lean:424}; charter-Layer~1 + Layer~15, $\sim$400
+LOC plan), and the L4 frontier-research placeholders
+\Lean{MontgomeryPairCorrelationHolds} and
+\Lean{ConnesTraceFormulaHolds} (literature handles to Montgomery 1973
+and Connes 1999). Three additional named blockers live on the
+engineering side as \emph{infrastructure} obligations:
+\Lean{residue\_theorem}, \Lean{riemann\_zeta\_specialization}, and
+\Lean{berry\_keating\_spectral\_bridge}, surfaced by
+\Lean{release-audit.py --pillar riemann} as the three underlying the
+\Lean{BLOCKED (3 blockers)} verdict at HEAD. \S\ref{sec:gaps} treats
+the axioms; \S\ref{sec:bkaxiom} walks the Berry--Keating axiom in
+full; \S\ref{sec:campaign} treats the infrastructure blockers.
+
+\smallskip
+
+\textbf{C4 --- the Mathlib upstream campaign as a tracked engineering
+object.} PhysProof maintains a Mathlib contribution ledger at
+\Lean{.mathlib-contributions.json}, queryable through
+\Lean{scripts/mathlib-contribution-tracker.py --status}. At the
+cited commit the ledger records 8~entries: 8~drafted, 0~filed,
+0~in-review, 0~merged. Of the 3 Riemann-pillar ledger entries
+(\Lean{residue\_theorem}, \Lean{riemann\_zeta\_specialization},
+\Lean{berry\_keating\_spectral\_bridge}), exactly 1 is a true
+Mathlib upstream candidate (\Lean{residue\_theorem}, intended as a
+multi-PR series covering Cauchy's integral formula's generalisations,
+classification of singularities, the residue formula, the argument
+principle, and Rouch\'e's theorem); the other 2 carry
+\Lean{PhysProof/issues/PENDING-INFRA} sentinels and are in-house
+charter-Layer construction targets routed through the same ledger
+for tracking convenience. The v4.0.0 release-audit's exit criterion
+($\geq 3$~PRs filed) is not met. \S\ref{sec:campaign} treats the
+campaign as a research contribution in the
+\emph{committed-not-completed} sense: PhysProof has both the
+motivation and the in-house infrastructure to lead the residue-theorem
+campaign, but no PR has been filed at HEAD, and the paper says so
+plainly. The campaign is offered as an engineering object the
+formalisation community is invited to scrutinise and, optionally,
+to push forward.
+
+\smallskip
+
+\textit{What is mathematically open in C3 is engineering-open in
+C4.} The Berry--Keating axiom is mathematics-open: it has been
+open since Hilbert and P\'olya's 1914 oral conjecture, made
+explicit by Berry and Keating in 1999, and no operator construction
+has been proposed in the literature that would discharge it
+\cite{berry_keating_1999a,connes_1999}. The Mathlib residue-theorem
+campaign is engineering-open: it has been drafted-but-not-filed
+since session~341 of the project, and a single PR filing would
+move the v4.0.0 audit's exit criterion gap from 3 to 2. The
+distinction is load-bearing for the paper's framing: the
+\emph{commitment-not-completion} discipline applies in both cases,
+but the timelines are categorically different. RH waits for a
+mathematical breakthrough; the campaign waits for its first PR
+filing.
+
+\smallskip
+
+\textbf{C5 --- empirical anchoring via numerical zeros and GUE
+statistics.} The PhysProof benchmark comprises 193~experiments
+across seven physics domains, declared in 55~\Lean{Validation/}
+files following the \Lean{TestablePrediction} scaffold
+(measurement + theoretical bound + consistency proof + Popper
+falsifier). The Riemann-pillar-specific anchors include the
+numerical verification by Gourdon 2004 \cite{gourdon_2004} and
+Platt 2010 \cite{platt_2010} that the first $10^{13}$ nontrivial
+zeros lie on the critical line, the Odlyzko 1987 pair-correlation
+data \cite{odlyzko_1987} supporting Montgomery's 1973 pair-correlation
+conjecture, and the Gaussian Unitary Ensemble (GUE) statistics
+predicted by the Hilbert--P\'olya programme and observed in zero
+spacings to high empirical precision \cite{odlyzko_2001}.
+\S\ref{sec:empirical} develops the benchmark structure, the
+Riemann-specific anchors, and the
+\emph{anchoring-is-constraint, not proof} framing that distinguishes
+the empirical layer from the analytical mathematics. A statement of
+the form ``$10^{13}$ zeros lie on the critical line'' is a
+constraint on any conjectural counterexample; it is not a proof of
+RH, and the paper does not present it as one.
+
+\bigskip
+
+The contributions are intentionally graded. C1 is the structural
+object the paper exists to present. C2 is the substance the paper
+proves. C3 is the named-open inventory the paper acknowledges. C4 is
+the engineering object the paper commits to without claiming
+completion. C5 is the empirical layer that constrains the conjectural
+content of C3 against the world. Each is independently useful; each
+is treated in detail in its own section; the rest of the paper is
+the long-form expansion of this table. The dependency chain
+C1~\textrightarrow~C2~\textrightarrow~C3~\textrightarrow~C4~\textrightarrow~C5
+is also the reading order: the graph orients the reader, the stack
+substantiates it, the inventory names the gaps, the campaign tracks
+the engineering, and the empirical anchor closes the loop against
+the world. The Riemann Hypothesis remains open; we do not narrow
+that gap. We give it a kernel-checked address.

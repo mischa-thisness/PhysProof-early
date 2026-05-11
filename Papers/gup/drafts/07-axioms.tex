@@ -9,6 +9,7 @@
 % Cross-references to predrafting/03-axiom-inventory.md for HEAD verification.
 
 \label{sec:axioms}
+\label{sec:open}
 
 %---------------------------------------------------------------------
 % Scope methodology
@@ -75,6 +76,7 @@ carries the theorem but no Lean witness yet exists.
 % Part A — 11 axiom catalog
 %---------------------------------------------------------------------
 \label{sec:axioms-catalog}
+\label{sec:open-axioms}
 
 The eleven axioms are ordered below by GUP-use count, the same
 ordering criterion the YM \S\ref{sec:axioms} spotlight applies. The
@@ -194,11 +196,11 @@ the apex.
 % A.4 — Bekenstein
 %---------------------------
 
-\subsubsection*{\#4 \quad \Lean{BekensteinVerificationBoundHolds.placeholder} \,---\, 3 GUP-uses}\label{ax:bekenstein}
+\subsubsection*{\#4 \quad \Lean{BekensteinVerificationBoundHolds.placeholder} \,---\, 3 GUP-uses}\label{ax:bekenstein}\label{sec:open-l4}
 
 \noindent\textbf{Declaration site.} \Lean{Targets/GrandUnification.lean:506} (2~LOC; opaque \Lean{Prop} declared line~505).
 \textbf{Level.} L4 (\Lean{physics-extended}; \Lean{frontier-research} tag in stratification).
-\textbf{Bibliographic referent.} Bekenstein, ``Universal upper bound on the entropy-to-energy ratio for bounded systems,'' \emph{Phys.\ Rev.\ D} 23 (1981) 287--298 \cite{bekenstein1981}; Wheeler, ``Information, Physics, Quantum,'' Proc.\ 3rd Int.\ Symp.\ Foundations of Quantum Mechanics (1989).
+\textbf{Bibliographic referent.} Bekenstein, ``Universal upper bound on the entropy-to-energy ratio for bounded systems,'' \emph{Phys.\ Rev.\ D} 23 (1981) 287--298 \cite{bekenstein_1981}; Wheeler, ``Information, Physics, Quantum,'' Proc.\ 3rd Int.\ Symp.\ Foundations of Quantum Mechanics (1989).
 
 \begin{verbatim}
 opaque BekensteinVerificationBoundHolds : Prop
@@ -473,6 +475,8 @@ what is open in physics.
 % Part B — Three named-open infrastructure blockers
 %---------------------------------------------------------------------
 \label{sec:axioms-blockers}
+\label{sec:open-blockers}
+\label{sec:blockers}
 
 The eleven axioms above are open work distributed across the
 representation-theoretic and constructive-QFT levels of the pillar.
@@ -490,7 +494,7 @@ retirement estimate. The verdict at the HEAD this paper cites is
 as \Lean{drafted} status (the retirement plans exist as project
 issues; the in-house construction has not yet started).
 
-\subsubsection*{Blocker \#1 \quad \Lean{higgs\_mechanism}}\label{blocker:higgs}
+\subsubsection*{Blocker \#1 \quad \Lean{higgs\_mechanism}}\label{blocker:higgs}\label{sec:open-higgs}
 
 \noindent\textbf{Target file.} \Lean{PhysProof/Physics/GUT/SymmetryBreaking.lean}.
 \textbf{Kind.} \Lean{infrastructure} (in-house build target per the s397 charter).
@@ -532,7 +536,7 @@ file (the architectural scaffolding is already present). The
 \Lean{drafted} status; the in-house construction is
 the named retirement target~\cite{physproof_charter_s397}.
 
-\subsubsection*{Blocker \#2 \quad \Lean{beta\_function\_coupling\_unification}}\label{blocker:beta}
+\subsubsection*{Blocker \#2 \quad \Lean{beta\_function\_coupling\_unification}}\label{blocker:beta}\label{sec:open-beta}
 
 \noindent\textbf{Target file.} \Lean{PhysProof/Physics/GUT/CouplingUnification.lean}.
 \textbf{Kind.} \Lean{infrastructure} (in-house build target).

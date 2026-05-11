@@ -1,0 +1,269 @@
+% §8 The Berry-Keating axiom — Riemann Hypothesis pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §8 spec.
+% 1500--2000 words. Five sub-parts:
+% 1) The Berry-Keating conjecture (~400 w),
+% 2) The PhysProof formalisation (~400 w),
+% 3) The retirement plan (~400 w),
+% 4) Why this matters (~300 w),
+% 5) Why this is hard (~200 w).
+% Focused on a single conjectural object; respectful of 167-year history.
+
+\label{sec:bk-axiom}
+
+%---------------------------------------------------------------------
+% 1. The Berry-Keating conjecture
+%---------------------------------------------------------------------
+
+The Riemann pillar carries one open red node:
+\Lean{berry\_keating\_operator\_existence\_axiom}. It is the project's
+named-open commitment to the spectral interpretation of the Riemann
+Hypothesis, the axiom against which the unconditional capstone
+\Lean{berryKeatingConjecture\_unconditional} discharges, and the
+formal counterpart of the Hilbert--P\'olya conjecture under the
+Berry--Keating refinement. The conjecture's history is long enough
+that its formal restatement deserves to be located in it.
+
+In 1914, Hilbert and P\'olya proposed in an oral remark --- preserved
+in the written record by Wightman in 1959 \cite{wightman_1959} and
+standardised by Edwards in 1974 \cite{edwards_1974} --- that the
+nontrivial zeros of $\zeta(s)$ lie on the critical line because their
+imaginary parts are eigenvalues of a self-adjoint operator. A
+self-adjoint operator on a complex Hilbert space has real spectrum
+by the spectral theorem; if the operator existed, RH would follow as
+a corollary. The proposal stayed conjectural for the better part of
+the twentieth century; no operator was specified, no Hilbert space
+was named, no domain was given.
+
+In 1999, Berry and Keating proposed a specific candidate: the
+classical Hamiltonian $H = xp$, the symmetrised product
+$H = (xp + px)/2$ as a quantum-mechanical Hermitian operator on a
+suitable $L^2$ space. The associated classical dynamics is the
+hyperbolic flow $p(t) = p(0) e^t$, $x(t) = x(0) e^{-t}$ in phase
+space, whose orbit periods at energy $E$ are
+$T(E) = (\hbar/E) \log E$ --- a logarithmic dependence whose semiclassical
+trace formula reproduces the leading $T \log T - T$ asymptotic of
+$N(T)$, the von Mangoldt counting function for zeta zeros up to
+height $T$ \cite{berry_keating_1999a, berry_keating_1999b}. The
+proposal was: realise $H = xp$ as a self-adjoint operator with the
+right boundary conditions on $L^2(\mathbb{R}_+, dx/x)$ or a related
+space; show its eigenvalues are the imaginary parts of the
+nontrivial $\zeta$ zeros; conclude RH.
+
+In the same year, Connes proposed an alternative \cite{connes_1999}:
+realise the zeros as the spectrum of the natural action of the idele
+class group on a space derived from the adele class space, via a
+trace formula in noncommutative geometry. The Connes approach and
+the Berry--Keating approach are not equivalent --- they construct
+different Hilbert spaces and different operators --- but they share
+the structural assumption that the zeros are spectral data. A third
+class of proposals followed (Sierra and Townsend 2008
+\cite{sierra_townsend_2008}, the Hamiltonian $H = (xp + px)/2$ with
+modified boundary conditions; Bender, Brody, and M\"uller 2017
+\cite{bender_brody_muller_2017}, a $\mathcal{PT}$-symmetric variant
+on a complex contour). The unifying name for the entire programme
+is the Hilbert--P\'olya conjecture; the variants differ in how the
+operator is constructed and on which Hilbert space.
+
+After twenty-seven years, no construction in any of these variants
+has produced a peer-reviewed proof. The Berry--Keating $H = xp$
+realisation has resisted correct boundary-condition specification:
+naive choices yield self-adjoint extensions whose spectra do not
+match the zero distribution at the required precision. The Connes
+approach has been refined extensively over the same period but has
+not produced a Lean-formalisable construction; the trace formula
+itself remains a conjecture at the analytic-number-theoretic level.
+The Sierra--Townsend and Bender--Brody--M\"uller variants face
+similar boundary-condition and self-adjointness obstacles. The
+spectral interpretation, taken collectively, is widely respected and
+substantially open.
+
+%---------------------------------------------------------------------
+% 2. The PhysProof formalisation
+%---------------------------------------------------------------------
+
+PhysProof's formalisation of the conjecture is a named-property axiom
+plus a witness theorem plus an honest unconditional companion. The
+declaration of the axiom sits at
+\Lean{PhysProof/Targets/RiemannHypothesis.lean:365}:
+
+\begin{verbatim}
+axiom berry_keating_operator_existence_axiom :
+    BerryKeatingOperatorExistenceProperty
+\end{verbatim}
+
+\noindent The conclusion is a named \Lean{Prop} defined earlier in the
+same file. \Lean{BerryKeatingOperatorExistenceProperty} unfolds
+definitionally to a six-binder existential: there exists a type
+\Lean{H} carrying \Lean{NormedAddCommGroup}, \Lean{InnerProductSpace ℂ},
+and \Lean{CompleteSpace} instance slots; a \Lean{BerryKeatingOperator H}
+structure; and the universal critical-line reconstruction
+\begin{verbatim}
+∀ (z : NontrivialZetaZero), z.val = 1/2 + i * z.val.im
+\end{verbatim}
+The conjunction of operator existence and universal critical-line
+reconstruction is the strongest form of the Hilbert--P\'olya
+conjecture; it implies RH directly.
+
+Reading the type signature carefully matters. The axiom states the
+existence of a Hilbert space and an operator structure, plus the
+universal claim that every nontrivial $\zeta$ zero has real part
+exactly $1/2$. The latter universal is RH itself. The axiom does
+not separate ``the operator exists'' from ``the operator's
+eigenvalues are the zeros'' from ``the zeros lie on the critical
+line.'' All three are bundled into the property. This bundling is
+deliberate: in the Hilbert--P\'olya programme, the three claims are
+\emph{conjecturally equivalent}, and the axiom states the
+equivalence by stating the conjunction.
+
+Two associated declarations live in the same file. The witness
+theorem at \Lean{RiemannHypothesis.lean:387},
+\begin{verbatim}
+theorem berryKeatingOperatorExistenceProperty :
+    BerryKeatingOperatorExistenceProperty :=
+  berry_keating_operator_existence_axiom
+\end{verbatim}
+is the axiom under the property name --- a structural-typing
+indirection introduced in session~346 (Stream~D, iter~15). The
+indirection serves two purposes: downstream consumers obtain a
+Path~$\beta$ surface even if they cannot or should not refer to the
+Mathlib-debt axiom directly; and the witness theorem provides a
+semantic indirection that survives any eventual axiom retirement.
+When (if) the Hilbert--P\'olya programme closes, the witness theorem
+can be re-proved without an axiom and downstream Path~$\beta$ consumers
+require no edit.
+
+The honest unconditional companion at \Lean{RiemannHypothesis.lean:427},
+\Lean{berryKeatingConjecture\_unconditional}, discharges against the
+property witness by genuine destructure-and-weaken: the proof body
+projects through \Lean{obtain} on the six-binder existential, drops
+the universal critical-line reconstruction conjunct, and rebuilds the
+strictly weaker five-binder existential ``there exists a Hilbert
+space and a Berry--Keating operator on it.'' Classifier verdict
+\Lean{genuine} under the session-247 honest-count discipline: the
+first tactic is \Lean{obtain}, not \Lean{exact}, \Lean{apply}, or
+\Lean{refine} of the axiom, and the conclusion is structurally
+weaker than the axiom's conclusion. The unconditional capstone is a
+real (if weak) statement; the strong statement remains red.
+
+%---------------------------------------------------------------------
+% 3. The retirement plan
+%---------------------------------------------------------------------
+
+The retirement plan is named at \Lean{PhysProof/Axioms/MathLibDebt.lean:424-433}.
+The target file is \Lean{PhysProof/Targets/RiemannHypothesis.lean}
+(EXTEND, $\sim$400 LOC, charter Layer~1 + Layer~15). The plan
+identifies two open mathematical paths:
+
+\textbf{Path (a).} The Berry--Keating $H = xp$ realisation. Build the
+candidate operator as the symmetrised product
+$H = (xp + px)/2$ on a regularised $L^2(\mathbb{R}_+)$ domain with
+explicit boundary conditions; establish self-adjointness via Stone's
+theorem on the in-house spectral substrate (PhysProof's
+\Lean{stones\_theorem\_bijection\_nontrivial} discharge from
+\S\ref{sec:dag}). The eigenvalue--zero correspondence remains
+conjectural; the operator-existence claim is the more tractable
+half. The unsolved component is the boundary-condition specification:
+naive choices yield self-adjoint extensions whose spectrum is wrong.
+Sierra--Townsend 2008 \cite{sierra_townsend_2008} discusses the
+boundary-condition variants in detail; no choice has yielded the
+correct spectrum.
+
+\textbf{Path (b).} The Connes noncommutative trace formula. Formalise
+the adele ring, the idele class group, the trace formula's
+analytic-number-theoretic side, and the noncommutative-geometric
+infrastructure that supports the operator-spectral correspondence.
+The full programme is research-frontier in number theory; the
+infrastructure prerequisites (adeles in particular) are not in
+Mathlib as of April~2026.
+
+The two paths are not exclusive. A novel third path --- not yet
+proposed --- would also retire the axiom; the plan records both
+existing approaches as named possibilities and leaves the choice of
+attack open. The session-397 charter framing is explicit: PhysProof
+commits to \emph{building} the spectral-theory and Hurwitz-zeta
+infrastructure that feeds this axiom; it does \emph{not} claim to
+discharge the axiom itself.
+
+The aggregate sizing in the charter is conservative. The named
+$\sim$400 LOC target covers the operator-existence half on the
+$H = xp$ path; the eigenvalue identification --- the mathematical
+content of the Hilbert--P\'olya conjecture --- is open and not
+included in the LOC estimate. The plan names where the proof would
+live; it does not estimate when the proof exists.
+
+The retirement plan also notes a cross-pillar dependency: Stone's
+theorem on a general separable Hilbert space, declared in
+\Lean{PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean} as a
+shared capstone, is the operator-theoretic substrate the
+Berry--Keating construction would build on. The Stone's-theorem axiom
+is reused from the YM-pillar scope (\S\ref{sec:dag} step~3). Twin
+capstones of this kind --- one named axiom shared across two
+pillars, retiring in both when its in-house construction lands ---
+are the precondition that makes the Riemann pillar's Lean statement
+non-trivially different from its status as a 167-year-old
+mathematical conjecture.
+
+%---------------------------------------------------------------------
+% 4. Why this matters
+%---------------------------------------------------------------------
+
+\Lean{berry\_keating\_operator\_existence\_axiom} is the
+\emph{single named axiom} that, if retired, would close the entire
+Riemann pillar modulo the residue-theorem campaign and the
+Hurwitz-zeta specialisation. It is the Riemann analog of the
+Yang-Mills pillar's \Lean{constructive\_yang\_mills\_existence\_axiom}:
+the named open commitment whose retirement is the headline event
+the pillar exists to host. The retirement structure differs, however,
+in a way that matters.
+
+The Clay axiom in YM is a direct existence claim: ``there exists a
+Wightman QFT with strictly positive mass gap.'' Retiring it is
+exactly proving the Clay statement. The Berry--Keating axiom is a
+\emph{conditional} existence claim in a slightly subtler sense: it
+asserts that there exists an operator \emph{and} that the operator
+has the right spectrum. Retiring the operator-existence half does
+not close RH; it constructs a candidate operator whose spectrum is
+the open problem. Closing the spectrum half is RH. The axiom bundles
+the two; the retirement plan names them as one $\sim$400 LOC target.
+The plan's honesty is that the LOC estimate covers the
+operator-existence half --- the more tractable component --- not the
+spectral identification.
+
+The structural reading is therefore this. The Berry--Keating axiom
+is the Riemann pillar's named-open commitment in the same sense the
+Clay axiom is the YM-pillar's: it sits at the top of the pillar's
+build queue, the unconditional capstone discharges against it, and
+retiring it is the closure event the pillar's structural graph
+exists to host. The axiom is the destination of the pillar's
+in-house construction work, not an obstacle to it.
+
+%---------------------------------------------------------------------
+% 5. Why this is hard
+%---------------------------------------------------------------------
+
+Twenty-seven years after Berry and Keating's proposal,
+sixty-six years after Wightman's standardisation of the
+Hilbert--P\'olya framing, one hundred and twelve years after the
+oral conjecture itself, and one hundred and sixty-seven years after
+Riemann's original memoir, no spectral construction has produced
+the operator the conjecture requires. The Berry--Keating $H = xp$
+proposal has been cited extensively; refined into the
+Sierra--Townsend boundary-condition variants and the
+Bender--Brody--M\"uller $\mathcal{PT}$-symmetric variant; and tested
+numerically against the known zero distribution at high precision.
+None of the variants has produced an operator whose spectrum
+matches the zeros at the required level. The Connes noncommutative
+geometry approach has been actively developed for the same
+twenty-seven years and has not produced a peer-reviewed
+construction. The open status is not a research-coordination
+failure; it is the mathematical content of the problem.
+
+The Berry--Keating axiom names this openness honestly. It states
+the conclusion the conjecture requires --- operator existence plus
+critical-line reconstruction --- without pretending the proof
+exists. The retirement plan names where the proof would live in
+PhysProof if the underlying mathematics yielded; the underlying
+mathematics has resisted, and the pillar treats the resistance as a
+fact of the literature rather than as a failure of the formalisation.
+
+% End of §8

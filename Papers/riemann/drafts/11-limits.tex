@@ -1,0 +1,451 @@
+% §11 Limitations: 150 years and counting — Riemann Hypothesis pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §11 spec.
+% 2500--3000 words. Ten sub-parts:
+% 1) RH is not proved (~250 w),
+% 2) The 150-year history of failed attempts (~500 w),
+% 3) The Berry-Keating axiom has a plan, not a proof (~250 w),
+% 4) The Mathlib campaign is committed, not complete (~250 w),
+% 5) Witness depth: declared vs intended (~500 w),
+% 6) Empirical anchoring is constraint, not proof (~200 w),
+% 7) No permanent-by-design admissions in Riemann (~150 w),
+% 8) The two open questions are different in kind (~300 w),
+% 9) Comparison with Loeffler-Stoll zeta programme (~250 w),
+% 10) Future work (~250 w).
+% Reflective on 150 years of RH effort.
+
+\label{sec:limits}
+
+This section catalogues what the paper does \emph{not} establish. The
+catalogue is structural rather than apologetic: each item names a
+specific claim the paper refrains from making and points to where in
+the graph the corresponding open work sits. Reading
+\S\ref{sec:limits} as the negative complement of
+\S\ref{sec:contributions} is the intended discipline. The Riemann
+Hypothesis has been open for 167 years, and the paper has been
+careful throughout to claim auditability rather than progress.
+\S\ref{sec:limits} is where the absence of progress is fully named.
+
+%---------------------------------------------------------------------
+% 1. The Riemann Hypothesis is not proved
+%---------------------------------------------------------------------
+
+\subsection*{The Riemann Hypothesis is not proved}
+\label{sec:limits-rh}
+
+Riemann's 1859 conjecture \cite{riemann_1859} that the nontrivial
+zeros of $\zeta(s)$ lie on the critical line $\Re(s) = 1/2$ remains
+open. PhysProof does not provide a proof. The relevant declaration
+in the codebase is \Lean{berry\_keating\_operator\_existence\_axiom}
+at \Lean{PhysProof/Targets/RiemannHypothesis.lean:365}, treated in
+detail in \S\ref{sec:bk-axiom}. It is a named axiom; it is not a
+theorem. The retirement plan named in
+\Lean{PhysProof/Axioms/MathLibDebt.lean:424-433} commits PhysProof
+to building the candidate Berry--Keating operator on an in-house
+regularised $L^2(\mathbb{R}_+)$ domain; the retirement plan does
+not promise to prove that the operator's spectrum coincides with the
+zeros of $\zeta$, which is the open mathematical content of the
+Hilbert--P\'olya programme.
+
+The negative claim is the same one Riemann made in 1859: the
+location of the nontrivial zeros is conjectured but not proved.
+PhysProof's contribution is not to close the conjecture. It is to
+provide a kernel-checkable structural object against which any
+future closure attempt --- spectral, analytic, or otherwise --- can
+be located. The 27 figure nodes in \S\ref{sec:introduction} are the
+contribution; the lone red node, the Berry--Keating axiom, is the
+named open commitment.
+
+%---------------------------------------------------------------------
+% 2. The 150-year history of failed attempts
+%---------------------------------------------------------------------
+
+\subsection*{The 150-year history of failed attempts}
+\label{sec:limits-history}
+
+The Riemann Hypothesis has resisted proof for 167 years. The history
+is too long to compress; a partial chronology suffices to locate the
+present paper alongside it.
+
+Hadamard \cite{hadamard_1896} and de~la~Vall\'ee~Poussin
+\cite{vallee_poussin_1896} independently proved the Prime Number
+Theorem in 1896 by establishing the non-vanishing of $\zeta(s)$ on
+the line $\Re(s) = 1$; the proof did not extend to the critical line.
+Hardy proved in 1914 \cite{hardy_1914} that infinitely many zeros lie
+\emph{on} the critical line; Hardy and Littlewood (1921) sharpened
+the count to $cT$ zeros with $0 < c < 1$. Selberg \cite{selberg_1942}
+established in 1942 that a positive proportion of zeros lie on the
+critical line; the proportion was later quantified at approximately
+1/3 by Levinson \cite{levinson_1974} in 1974 and improved to 2/5 by
+Conrey \cite{conrey_1989} in 1989. The fraction of nontrivial zeros
+known to lie exactly on the critical line is therefore $\geq 2/5$
+unconditionally; the fraction known to satisfy $\Re(s) = 1/2$ is, by
+numerical verification, exactly $10^{13}/N(10^{13}) \approx 1.0$ for
+the first $10^{13}$ zeros (Gourdon \cite{gourdon_2004}). The gap
+between the analytic lower bound (2/5) and the empirical bound (1.0
+on the finite range) is the structural shape of the open problem.
+
+De~Branges has, since 1985, proposed several programmes for a proof
+via Hilbert spaces of entire functions; the programmes have produced
+controversy and partial results without consensus
+\cite{conrey_2003}. Bombieri's 2000 statement of the Clay problem
+\cite{bombieri_2000} reviews the analytic state of the art and notes
+the physics-inspired Berry--Keating proposal \cite{berry_keating_1999a}
+as one of several open directions. Conrey's 2003 survey
+\cite{conrey_2003} catalogues the mainstream analytic approaches:
+the Selberg trace formula, the explicit formula and zero-density
+estimates, the Riemann--Siegel formula and its computational
+refinements, mean-value theorems for $|\zeta|^2$ and $|\zeta|^4$ on
+the critical line. Each approach has produced partial results; none
+has produced an unconditional proof.
+
+The spectral interpretation that the present paper formalises is one
+strand among several. Hilbert and P\'olya's oral conjecture
+predates Berry--Keating by 85 years; Berry--Keating's $H = xp$
+refinement \cite{berry_keating_1999a, berry_keating_1999b} is itself
+27 years old at the present commit; the Connes noncommutative
+geometry approach \cite{connes_1999} has been developed at the same
+cadence over the same period; the Sierra--Townsend
+\cite{sierra_townsend_2008} and Bender--Brody--M\"uller
+\cite{bender_brody_muller_2017} variants are more recent refinements.
+Each names a specific candidate operator or a specific construction
+strategy; none has produced a proof. The collective state of the
+spectral programme is best described as \emph{actively conjectured
+without construction}.
+
+The point of this paragraph is not a complete history. It is honesty
+about where the present paper sits. PhysProof has produced a
+kernel-checkable structural graph of one specific spectral approach
+to RH; the analytic approaches, the de~Branges programmes, the
+Selberg trace formula, the Bombieri survey, the Conrey reviews, and
+the Bender--Brody--M\"uller and Sierra--Townsend variants of the
+spectral interpretation are all part of the surrounding literature
+the paper has not formalised. The graph is one external lens; the
+deeper literature has many more.
+
+%---------------------------------------------------------------------
+% 3. The Berry-Keating axiom has a plan, not a proof
+%---------------------------------------------------------------------
+
+\subsection*{The Berry--Keating axiom has a plan, not a proof}
+\label{sec:limits-bk}
+
+The \S\ref{sec:bk-axiom} retirement plan for
+\Lean{berry\_keating\_operator\_existence\_axiom} is credible at the
+level of named target file (\Lean{PhysProof/Targets/RiemannHypothesis.lean},
+EXTEND) and rough LOC ($\sim$400). Credibility is not construction.
+Connes' noncommutative geometry approach \cite{connes_1999} has been
+actively developed for 27 years without producing a Lean-formalisable
+construction; Berry and Keating's $H = xp$ approach
+\cite{berry_keating_1999a, berry_keating_1999b} has been actively
+developed for the same period without producing a correct
+boundary-condition specification. The Sierra--Townsend variant
+\cite{sierra_townsend_2008} and the Bender--Brody--M\"uller variant
+\cite{bender_brody_muller_2017} have similarly resisted construction.
+The plan names where the proof would live in PhysProof; the
+underlying mathematics has resisted, and the plan inherits that
+resistance.
+
+A retirement plan that has been outstanding for 27 years across two
+non-equivalent approaches and four named variants is, in honest
+project terms, a long-horizon commitment. The session-397 charter
+commits PhysProof to building the spectral-theory and Hurwitz-zeta
+infrastructure that feeds the axiom; it does not commit the project
+to discharging the axiom itself. The honest reading of the
+retirement plan is that it is a named address for the open work, not
+a schedule.
+
+The plan's $\sim$400 LOC estimate covers the operator-existence half
+of the construction: define a candidate operator on a regularised
+$L^2(\mathbb{R}_+)$ domain, specify boundary conditions, prove
+self-adjointness via Stone's theorem (which is already present
+in PhysProof's in-house spectral substrate). The estimate does not
+cover the eigenvalue identification --- the claim that the spectrum
+of the constructed operator coincides with the imaginary parts of the
+nontrivial $\zeta$ zeros, which is the open mathematical content. The
+plan therefore names a target file in which the operator-existence
+half can be discharged; it does not name a target file in which RH
+is discharged. The two are not the same. The honest framing is that
+even a successful execution of the $\sim$400 LOC plan would not close
+the Hilbert--P\'olya conjecture; it would supply the structural
+substrate on which the open spectral identification could be
+attempted.
+
+%---------------------------------------------------------------------
+% 4. The Mathlib upstream campaign is committed-to, not complete
+%---------------------------------------------------------------------
+
+\subsection*{The Mathlib upstream campaign is committed-to, not complete}
+\label{sec:limits-mathlib}
+
+\S\ref{sec:mathlib-campaign} stated the campaign's state explicitly:
+0 PRs filed against the v4.0.0 release-audit's $\geq$~3-PR exit
+criterion; only 1 of the 3 Riemann-pillar ledger entries
+(\Lean{residue\_theorem}) is a true Mathlib upstream candidate. The
+paper does not claim the campaign is done. It claims the campaign
+is committed-to and visibly tracked. The exit-criterion gap is
+named: 3 PRs to file. The campaign is reviewable as an engineering
+object; it has not yet delivered.
+
+This is a deliberate framing rather than an apology. Long-horizon
+formalisation programmes commonly under-report the gap between
+commitment and delivery; the project's discipline is to record both,
+in the same ledger, against the same release-audit criterion. The
+campaign is the load-bearing engineering-open object in the Riemann
+pillar's structural picture, and \S\ref{sec:limits} records it as
+open work the paper has not yet completed.
+
+%---------------------------------------------------------------------
+% 5. Witness depth: declared vs intended
+%---------------------------------------------------------------------
+
+\subsection*{Witness depth (declared vs intended)}
+\label{sec:limits-witness}
+
+The Berry--Keating Path~$\beta$ projection surface
+(\S\ref{sec:dag} Path~$\beta$) admits a \emph{declared} witness level
+(the level at which the Lean declaration typechecks) and an
+\emph{intended} witness level (the level at which the claim carries
+its physically- and mathematically-meaningful content).
+\Lean{docs/WITNESS-DEPTH.md} \cite{physproof_witness_depth} introduced
+this distinction as the fifth honest-count dimension the four
+honest-count detectors of \S\ref{sec:classifier} cannot see; the
+AWARENESS paper \cite{physproof_awareness_paper} deploys it
+canonically as the rationale for the
+\Lean{physproof\_isAware\_unconditional} honest companion. For the
+Riemann pillar the distinction matters at each of the nine kernel-checked
+names that comprise the Path~$\beta$ surface.
+
+\textbf{\Lean{criticalLineDecomposition} and \Lean{zero\_re\_eq\_half}.}
+The declared witness is a destructure of the
+\Lean{BerryKeatingOperatorExistenceProperty} that projects out the
+universal critical-line statement. The intended witness is a proved
+critical-line statement obtained without the property axiom --- i.e.,
+RH itself. The declared witness is structural; the intended witness
+is the open mathematical claim.
+
+\textbf{\Lean{nonempty\_operator} and the four-binder existential
+projections.} The declared witness is the inhabitation of the
+\Lean{BerryKeatingOperator H} structure derived from the property's
+existential. The intended witness is a constructive realisation:
+$H = xp$ with correct boundary conditions, or the Connes adele
+construction, or a third path. The declared witness comes for free
+from the axiom; the intended witness is the open construction
+problem.
+
+\textbf{\Lean{spectralBridge\_apply}.} The declared witness is the
+conditional spectral-bridge theorem: ``if there exists a Berry--Keating
+operator whose spectrum encodes the imaginary parts of the
+nontrivial $\zeta$ zeros, then RH.'' The intended witness is the
+unconditional bridge: the operator exists, its spectrum is identified,
+and RH follows. The conditional bridge is provable from the named
+property; the unconditional bridge requires the Berry--Keating
+axiom's retirement.
+
+\textbf{\Lean{toExistential} and \Lean{toNonemptyExistential}.} The
+declared witnesses are logical weakenings of the property witness:
+each drops one or more conjuncts to obtain a strictly weaker
+statement that the unconditional companion can discharge. The
+intended witnesses are the property itself or its constructive
+strengthening. The declared and intended witnesses agree in form
+but diverge in content: the declared witness is provable; the
+intended witness is conjectural.
+
+The general pattern across the Path~$\beta$ surface is that the
+declared witnesses are structurally available from the named-property
+axiom and the intended witnesses presuppose the axiom's retirement.
+This is not, in the present session, a defect: the structural
+exposition is the contribution. The witness-depth audit makes the
+distinction explicit so that a reader does not mistake the declared
+projections for an unconditional discharge of the spectral
+interpretation.
+
+%---------------------------------------------------------------------
+% 6. Empirical anchoring is constraint, not proof
+%---------------------------------------------------------------------
+
+\subsection*{Empirical anchoring is constraint, not proof}
+\label{sec:limits-empirical}
+
+\S\ref{sec:empirical-honesty} stated this framing; \S\ref{sec:limits}
+restates it as a limitation. The numerical verification of the first
+$10^{13}$ zeros on the critical line \cite{gourdon_2004}, the
+sub-percent agreement of zero-spacing statistics with GUE predictions
+\cite{odlyzko_1987, odlyzko_2001}, and the density-estimate
+agreement between numerical zero counts and the von Mangoldt formula
+constrain the formal theorems but do not certify them. A reader who
+treats the $10^{13}$-zero verification as ``evidence for RH'' has
+crossed a layer boundary that the paper deliberately does not
+cross. Numerical verification on a finite range does not prove a
+universal statement; statistical agreement does not imply
+deterministic identity. The empirical anchoring layer is what makes
+the formal theorems \emph{about $\zeta$ as computed}, in the sense
+of \S\ref{sec:empirical-why}; it is not what makes them \emph{true},
+and the paper does not claim otherwise.
+
+%---------------------------------------------------------------------
+% 7. No permanent-by-design admissions in the Riemann pillar
+%---------------------------------------------------------------------
+
+\subsection*{No permanent-by-design admissions in the Riemann pillar}
+\label{sec:limits-permanent}
+
+A separate honest-gap category exists in PhysProof but is not
+exercised by the Riemann pillar. The AWARENESS paper
+\cite{physproof_awareness_paper} and the
+\emph{In-Verse Elephant} paper \cite{physproof_in_verse_elephant}
+each carry, in their respective \S 8 sections, a small set of
+\emph{permanent-by-design} admissions: open Lean declarations whose
+tags (\Lean{permanent-by-design}, \Lean{honest-open-gap},
+\Lean{paper-admission}) declare project policy to preserve them as
+\Lean{sorry}. These are not items to be closed in future work; they
+are admitted limits of the framing, and closing them without a
+corresponding paper revision would falsify the paper's framework.
+
+The Riemann pillar carries no such items. Every open \Lean{sorry} in
+Riemann scope is either an attackable target or a fatigued
+\Lean{mathlib-blocker} reclassified under the s397 charter as an
+in-house build-queue item. None is marked \Lean{permanent-by-design}.
+The Riemann pillar's open work is dischargeable in principle: the
+Berry--Keating axiom can in principle be retired (it is the
+mathematics-open question, but the question is in-principle
+answerable), the residue-theorem campaign can be filed, the
+Hurwitz-zeta specialisation can be constructed. The conceptual
+category is named here for completeness; the Riemann pillar does
+not occupy it.
+
+The asymmetry between the Riemann pillar and the
+permanent-admission-bearing papers is structural rather than
+stylistic. The AWARENESS and In-Verse Elephant papers each formalise
+philosophical frameworks whose open gaps name conceptual limits of
+the framing itself --- the is/ought distinction, the predicate /
+extension gap, the vagueness-ontological gap. Closing these without
+revising the framing would falsify the framework. The Riemann pillar
+formalises a mathematical conjecture whose open content is a
+specific spectral identification; the identification is in-principle
+discharable by mathematical argument, and the discharge would not
+falsify the paper's framing but rather complete it. The two paper
+genres occupy different epistemic categories, and the absence of
+permanent admissions in the Riemann pillar reflects the genre, not
+a confidence claim about the conjecture.
+
+%---------------------------------------------------------------------
+% 8. The two open questions are different in kind
+%---------------------------------------------------------------------
+
+\subsection*{The two open questions are different in kind}
+\label{sec:limits-two-opens}
+
+The Riemann pillar carries two structurally distinct open questions
+that the paper has been careful to distinguish throughout. They are
+worth restating side-by-side as a limitations item.
+
+\textbf{The Berry--Keating axiom is mathematics-open.} Retiring it
+requires solving an open mathematical problem in spectral theory ---
+either the $H = xp$ boundary-condition specification, or the Connes
+trace formula formalisation, or a novel third path. The axiom has
+been open since 1914 (Hilbert--P\'olya), refined to its present form
+in 1999 (Berry--Keating), and remains conjectural. No timeline is
+offered.
+
+\textbf{The Mathlib upstream campaign is engineering-open.} Closing
+it requires filing PRs against \Lean{leanprover-community/mathlib4}
+that establish residue-theorem-suite results whose proofs exist in
+the standard complex-analysis literature \cite{ahlfors_1979,
+rudin_1987}. The PRs have not been filed; the literature is settled.
+Timelines are measured in quarters.
+
+The two open questions occupy different epistemic categories.
+Progress on the engineering-open campaign does not narrow the gap to
+the mathematics-open question; progress on the spectral
+interpretation does not file Mathlib PRs. The paper has maintained
+this distinction throughout, and \S\ref{sec:limits} reinforces it:
+the headline open commitments of the Riemann pillar are two, not
+one, and conflating them would be a category error.
+
+%---------------------------------------------------------------------
+% 9. Comparison with Loeffler-Stoll zeta programme
+%---------------------------------------------------------------------
+
+\subsection*{Comparison with the Loeffler--Stoll zeta programme}
+\label{sec:limits-loeffler-stoll}
+
+Loeffler and Stoll's 2025 contribution to Mathlib
+\cite{loeffler_stoll_2025} formalised the Hurwitz zeta function, the
+Riemann zeta function as a specialisation, the analytic continuation
+across the functional equation, and several of the surrounding
+arithmetic-counting infrastructure pieces. Their work is
+complementary to ours --- they built the analytic foundation, on
+which the present paper's Hurwitz-zeta specialisation path
+(\S\ref{sec:dag}) depends; we build the spectral-bridge
+superstructure that turns the analytic foundation into a candidate
+proof object. Neither programme proves RH; both advance the
+formal-methods substrate around it.
+
+The complementarity is structurally clean. Loeffler--Stoll consume
+the analytic side: the integrals, the functional equation, the
+density estimates. The present paper consumes the operator-theoretic
+side: the unbounded operators, the spectral theorem, Stone's
+theorem, the projection-valued measures. The two sides meet at the
+Berry--Keating spectral interpretation, which converts an analytic
+zero-counting problem into an operator-spectral problem. Future
+work that closes the meeting point --- either by constructing the
+Berry--Keating operator on the Loeffler--Stoll Hurwitz substrate, or
+by establishing the explicit-formula side of the trace formula in
+PhysProof's PVM infrastructure --- would draw on both programmes.
+The two programmes do not compete; they cover different parts of
+the substrate.
+
+%---------------------------------------------------------------------
+% 10. Future work
+%---------------------------------------------------------------------
+
+\subsection*{Future work}
+\label{sec:limits-future}
+
+The Riemann pillar's next 40--70 sessions of work, per
+\Lean{docs/PILLAR-COMPLETION-CRITERIA.md} \S Pillar~4, would close
+named items in the following order:
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{File the first three Mathlib PRs} in the
+    residue-theorem campaign (singularities classification, residue
+    formula, argument principle), moving the v4.0.0 release-audit
+    from \Lean{BLOCKED (3 blockers)} to \Lean{SHAPED}.
+  \item \textbf{Build the in-house Hurwitz-zeta specialisation file}
+    \Lean{PhysProof/Analysis/AnalyticNumberTheory/RiemannZetaSpecialization.lean}
+    ($\sim$400 LOC), retiring the
+    \Lean{riemann\_zeta\_specialization} blocker.
+  \item \textbf{Build the in-house Berry--Keating spectral bridge}
+    \Lean{PhysProof/Targets/BerryKeatingSpectralBridge.lean}
+    ($\sim$200 LOC), retiring the
+    \Lean{berry\_keating\_spectral\_bridge} blocker.
+  \item \textbf{Land
+    \Lean{Validation/RiemannNumericalZerosTest.lean}}, a 200-LOC
+    anchor file declaring the Gourdon $10^{13}$-zero count and the
+    Platt rigorous-arithmetic $10^{11}$-zero count as
+    \Lean{TestablePrediction} instances. Discussed as a future
+    addition in \S\ref{sec:empirical-zeros}.
+  \item \textbf{Extend the Path~$\beta$ projection surface} with
+    further structural-property projections as the Berry--Keating
+    property surface grows.
+  \item \textbf{Cross-walk the Conrey 2003 survey
+    \cite{conrey_2003} as a second external lens}, alongside the
+    Loeffler--Stoll substrate comparison of
+    \S\ref{sec:limits-loeffler-stoll}. The Conrey survey is the
+    mainstream analytic-number-theoretic framing against which the
+    Riemann pillar's spectral approach could be located more fully.
+\end{itemize}
+
+None of the items listed above closes the Berry--Keating axiom or
+proves the Riemann Hypothesis. Closing the axiom in a non-trivial
+way is, mathematically, what the Clay Millennium prize would reward.
+The session-397 charter commits the project to building each layer
+that feeds the axiom, not to discharging the axiom itself. The
+honest reading of ``future work'' for the Riemann pillar is that
+the layers will be built, the Mathlib campaign will be filed, the
+Hurwitz-zeta specialisation will be constructed, the spectral-bridge
+file will land --- and the Berry--Keating axiom will remain, until
+some future mathematician (perhaps using the graph the paper
+presents as a structural starting point) closes it.
+
+% End of §11

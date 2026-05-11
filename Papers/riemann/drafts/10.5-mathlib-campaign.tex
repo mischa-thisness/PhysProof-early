@@ -1,0 +1,281 @@
+% §10.5 The Mathlib upstream campaign as paper contribution — Riemann pillar
+% Drafted per CHAPTER-PLAN.md v2 §10.5 spec.
+% 1500--2000 words. Five sub-parts:
+% 1) Why the campaign matters as a paper contribution (~500 w),
+% 2) The Riemann-pillar slice of the ledger (~400 w),
+% 3) The residue-theorem suite substructure (~400 w),
+% 4) Commitment-not-completion: timelines and honest state (~400 w),
+% 5) Cross-reference to ledger and tooling (~200 w).
+% Honest about commitment-not-completion. Replaces YM's Eriksson cross-walk.
+
+\label{sec:mathlib-campaign}
+
+The Yang-Mills paper's \S 10.5 walks the Eriksson \emph{Master Map}
+cross-walk: 39 reconstructed audit tests against an external
+constructive-QFT framework. The Riemann pillar has no such external
+audit framework to mirror --- the analytic-number-theoretic
+literature on RH is not list-shaped in the way Eriksson's preprint
+\cite{eriksson_master_map_2026} is. What the Riemann pillar does
+have, and what no prior pillar in the series has had, is a
+\emph{Mathlib upstream contribution campaign}: an engineering object
+tracked in a project ledger, drafted but not filed, with a v4.0.0
+release-audit exit criterion the campaign would satisfy if it were
+delivered. This section walks the campaign as the Riemann-specific
+\S 10.5 contribution.
+
+%---------------------------------------------------------------------
+% 1. Why the Mathlib upstream campaign matters
+%---------------------------------------------------------------------
+
+\subsection*{Why the Mathlib upstream campaign is a paper contribution}
+\label{sec:campaign-why}
+
+Analytic number theory in Lean is bottlenecked by a small set of
+missing residue-theory results. Mathlib's complex-analysis layer is
+substantial --- Cauchy's integral formula has been present since
+approximately April~2024 \cite{mathlib_cauchy_integral} via
+\Lean{Mathlib.Analysis.Complex.CauchyIntegral}, the
+Hurwitz-zeta function was developed by Loeffler and Stoll in 2025
+\cite{loeffler_stoll_2025} including the functional equation, and
+the Loeffler--Stoll \Lean{Mathlib.NumberTheory.LSeries.HurwitzZeta}
+hierarchy makes the Riemann zeta function accessible as a Hurwitz
+specialisation --- but the residue calculus that joins them is
+incomplete. The classification of singularities (removable / pole /
+essential) is partial; the residue formula for meromorphic
+functions is missing; the argument principle is missing; Rouch\'e's
+theorem is missing. The
+\Lean{leanprover-community.github.io/undergrad\_todo.html}
+\cite{mathlib_undergrad_todo} catalogue lists each of these as
+``Missing undergraduate mathematics in mathlib.''
+
+PhysProof's Riemann pillar has both the motivation (the
+Berry--Keating axiom of \S\ref{sec:bk-axiom} consumes the
+spectral-bridge construction, which consumes the Hurwitz-zeta
+specialisation, which consumes the residue-theorem suite) and the
+in-house infrastructure (an unbounded operator stack, a
+projection-valued measure module, Stone's theorem) to lead the
+upstream campaign that would close the residue-theorem gap in
+Mathlib. The campaign is a contribution distinct from any individual
+pillar paper: each of the five named residue-theorem results would,
+once landed in Mathlib, benefit the entire Lean community --- the
+PNT+ project \cite{kontorovich_pnt_plus_2024}, the strongpnt project
+under math-inc, the Loeffler--Stoll zeta-function programme, and any
+future L-function work. The campaign is engineering-open in the
+strict sense: the proofs exist in the standard complex-analysis
+literature, the infrastructure to express them is partially
+present in Mathlib, and the remaining work is named PR drafting,
+filing, and review.
+
+The framing this section maintains throughout is
+\emph{commitment-not-completion}. PhysProof has committed to filing
+the residue-theorem campaign upstream. PhysProof has not yet
+delivered the campaign. At the cited commit hash, the
+\Lean{.mathlib-contributions.json} ledger records the campaign as
+\Lean{drafted}; the v4.0.0 release-audit exit criterion
+($\geq$~3 PRs filed) is not satisfied. The paper says so plainly,
+and the rest of this section walks the structure honestly.
+
+%---------------------------------------------------------------------
+% 2. The Riemann-pillar slice of the ledger
+%---------------------------------------------------------------------
+
+\subsection*{The Riemann-pillar slice}
+\label{sec:campaign-slice}
+
+The project's full Mathlib-contribution ledger
+(\Lean{.mathlib-contributions.json}) records 8 entries at the cited
+commit hash, all in status \Lean{drafted}. Of the 8, three are
+Riemann-pillar relevant; the other five feed the YM, GUP, and
+AWARENESS pillars. The three Riemann-pillar entries are:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+Entry & URL field & Riemann role \\
+\midrule
+\Lean{residue\_theorem} & \Lean{pull/PENDING-DRAFT-SERIES} & Mathlib upstream: residue-theorem suite (Cauchy / singularities / residues / argument principle / Rouch\'e) \\
+\Lean{riemann\_zeta\_specialization} & \Lean{PhysProof/issues/PENDING-INFRA} & In-house: Hurwitz $\zeta$ specialisation lemma + critical-strip infrastructure \\
+\Lean{berry\_keating\_spectral\_bridge} & \Lean{PhysProof/issues/PENDING-INFRA} & In-house: spectral-bridge construction connecting PVM to RH formulation \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The critical caveat for \S 10.5 reading is this: \textbf{only one of
+the three Riemann-pillar entries is a true Mathlib upstream
+candidate.} The \Lean{residue\_theorem} entry carries
+\Lean{pull/PENDING-DRAFT-SERIES} --- a Mathlib URL sentinel. The
+other two carry \Lean{PhysProof/issues/PENDING-INFRA} --- a
+PhysProof-internal issue-tracker sentinel. The latter two are
+in-house infrastructure targets routed through the same ledger for
+tracking convenience, per the session-397 in-house construction
+charter \cite{physproof_charter_2026}. The charter framing is
+deliberate: the ledger is a tracking-and-reporting surface, not a
+strict-Mathlib-upstream surface. Routing in-house targets through
+the same ledger keeps the campaign's structural picture in one
+place; it does not make those targets Mathlib upstream candidates.
+
+The paper's \S 10.5 contribution is therefore precisely the
+\Lean{residue\_theorem} entry. The other two are referenced for
+completeness and are treated in \S\ref{sec:gaps-trackA} as
+infrastructure blockers in the per-pillar audit. The honest count
+for the v4.0.0 $\geq$~3-PR exit criterion is that the campaign
+needs three Mathlib PRs filed, and the residue-theorem suite's
+five named sub-results are the natural source of those PRs.
+
+%---------------------------------------------------------------------
+% 3. The residue-theorem suite substructure
+%---------------------------------------------------------------------
+
+\subsection*{The residue-theorem suite}
+\label{sec:campaign-residue}
+
+The residue-theorem suite is the cluster of five complex-analysis
+results that join Cauchy's integral formula to the
+zero-counting machinery of analytic number theory. The five are:
+
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \textbf{Cauchy integral formula} for functions
+    $f: \mathbb{C} \to E$ on bounded domains, with $E$ a complex
+    Banach space. \emph{Already in Mathlib} via
+    \Lean{Mathlib.Analysis.Complex.CauchyIntegral} (PR \#10000,
+    $\sim$April~2024 era) \cite{mathlib_cauchy_integral}. The
+    campaign's PR series starts one level above this result.
+  \item \textbf{Classification of singularities.} Removable
+    singularity, pole, essential singularity. \emph{Partial in
+    Mathlib}: the removable case is present; the pole and essential
+    classification framework is incomplete. $\sim$200--300~LOC to
+    complete.
+  \item \textbf{Residue formula for meromorphic functions.}
+    $\oint f\,dz = 2\pi i \sum \mathrm{Res}_{z_k} f$ for a
+    meromorphic function $f$ with isolated singularities $z_k$
+    inside the contour. \emph{Missing.} $\sim$400~LOC including
+    the residue definition, Laurent series specialisation, and the
+    closed-contour Cauchy variant.
+  \item \textbf{Argument principle.} For a meromorphic function
+    $f$, the contour integral
+    $\frac{1}{2\pi i}\oint \frac{f'}{f}\,dz$ counts $Z - P$, the
+    difference between zeros and poles inside the contour (counted
+    with multiplicity). \emph{Missing.} $\sim$300~LOC building on
+    the residue formula.
+  \item \textbf{Rouch\'e's theorem.} If $|g(z)| < |f(z)|$ on a
+    contour and both functions are holomorphic inside it, then $f$
+    and $f + g$ have the same number of zeros inside. \emph{Missing.}
+    $\sim$250~LOC building on the argument principle.
+\end{enumerate}
+
+The dependency order is structural: classification of singularities
+$\to$ residue formula $\to$ argument principle $\to$ Rouch\'e. Each
+PR consumes its predecessors and is small enough to be reviewed
+independently; the campaign's strategy is to file them as a
+coordinated PR series, beginning one level above Cauchy's integral
+formula. The first three PRs (singularities classification +
+residue formula + argument principle) are the natural target for
+the v4.0.0 $\geq$~3-PR exit criterion.
+
+The link from the residue-theorem suite to the Riemann pillar runs
+through the analytic-number-theoretic Hurwitz-zeta specialisation
+path. Specifically, the argument principle is what allows
+\emph{counting} zeros in a contour --- and the explicit formula for
+the Riemann zeta function (the von Mangoldt formula) is, in one of
+its standard derivations, the argument-principle contour integral
+applied to a rectangular contour enclosing the critical strip up to
+height $T$. Rouch\'e's theorem is what controls the zero count
+under perturbation, which is the technical lemma used in establishing
+the functional equation's zero correspondences. The campaign's
+upstream-Mathlib contributions are therefore not abstractly useful
+--- they are precisely what the Riemann pillar's in-house
+construction work needs.
+
+%---------------------------------------------------------------------
+% 4. Commitment-not-completion
+%---------------------------------------------------------------------
+
+\subsection*{Commitment-not-completion}
+\label{sec:campaign-honest}
+
+The load-bearing paragraph of this section is the following. As of
+the cited commit, the Mathlib contribution ledger records 8 drafted
+entries and 0 filed. The residue-theorem entry, which is the
+Riemann pillar's single Mathlib upstream candidate, carries the
+sentinel URL \Lean{pull/PENDING-DRAFT-SERIES} --- no GitHub PR has
+been opened. The v4.0.0 release-audit's $\geq$~3-PR exit criterion
+is not satisfied. The two other Riemann-relevant ledger entries
+(\Lean{riemann\_zeta\_specialization},
+\Lean{berry\_keating\_spectral\_bridge}) are in-house infrastructure
+targets routed through the ledger for tracking convenience and are
+not Mathlib upstream candidates per the s397 charter.
+
+The campaign's state, in numbers:
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item Ledger entries total: 8.
+  \item Ledger entries drafted: 8.
+  \item Ledger entries filed: 0.
+  \item Ledger entries in-review: 0.
+  \item Ledger entries merged: 0.
+  \item Riemann-pillar entries (subset): 3.
+  \item Riemann-pillar Mathlib-upstream entries: 1
+    (\Lean{residue\_theorem}).
+  \item Gap to v4.0.0 exit criterion: 3 PRs filed.
+\end{itemize}
+
+Timelines. Mathlib PR review for complex-analysis infrastructure is
+typically 1--3 months for medium-difficulty PRs, longer for novel
+infrastructure (residue formula and argument principle in particular
+require Mathlib-community consensus on the natural API). The
+campaign's filing-to-review-to-merge timeline is measured in
+quarters. The paper notes this without complaining: Mathlib review
+is appropriately thorough, the residue-theorem API choices are
+genuinely consequential for the entire analytic-number-theoretic
+ecosystem downstream, and the cadence is outside PhysProof's
+control. The point of stating the timeline here is to set
+expectations: the campaign is committed-to and trackable, not
+delivered.
+
+The honest reading of the campaign is therefore this. PhysProof
+maintains a ledger, the ledger lives in HEAD, the Riemann-pillar
+subset is three entries (one Mathlib + two in-house), the v4.0.0
+release-audit's exit criterion is unmet by three PRs, and the
+paper does not claim otherwise. The campaign's progress is forever
+pinned at the cited commit hash; readers may track future state
+through the ledger or the SourceHut mirror.
+
+%---------------------------------------------------------------------
+% 5. Cross-reference to ledger and tooling
+%---------------------------------------------------------------------
+
+\subsection*{Tracking the campaign}
+\label{sec:campaign-tracking}
+
+The ledger lives at \Lean{.mathlib-contributions.json}, tracked in
+HEAD. The companion tooling is
+\Lean{python3 scripts/mathlib-contribution-tracker.py --status},
+which produces the current state including per-entry URL fields and
+linked-axiom names. The dashboard at
+\url{https://physproof.thisness.us/} surfaces each ledger entry's
+state in the Riemann-pillar subgraph as an orange node when drafted,
+yellow when filed, green when merged --- the Track~A column of
+\S\ref{sec:gaps-trackA}'s six-tile cluster. A reader who chases the
+audit's blocker output back to a specific ledger entry can use the
+tracker script's URL field to navigate to the Mathlib pull request
+(when filed) or the PhysProof issue (for the two in-house entries).
+The campaign's progress between submission and publication of this
+paper will surface in the live dashboard against the same commit
+hash this paper cites; the SourceHut mirror is the canonical pinned
+record.
+
+The split of the residue-theorem entry into five separate ledger
+entries --- one per named sub-result (Cauchy / singularities /
+residues / argument principle / Rouch\'e) --- is deferred until the
+first PR is filed. The current single-entry, multi-PR-series framing
+matches the actual filing strategy and avoids stale ledger noise.
+At filing time, each independently-trackable PR will receive its own
+ledger entry. This is a project-policy decision recorded in
+\Lean{Papers/riemann/predrafting/05-mathlib-campaign-state.md}; the
+paper notes it here for the reader chasing the ledger directly. The
+unsplit ledger entry counts as \emph{one} PR toward the
+$\geq$~3-PR exit criterion when filed; the exit criterion is more
+demanding than the single-entry framing suggests, and the paper
+records the gap honestly.
+
+% End of §10.5

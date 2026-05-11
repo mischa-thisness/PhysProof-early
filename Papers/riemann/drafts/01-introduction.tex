@@ -1,0 +1,230 @@
+% §1 Introduction — Riemann Hypothesis pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §1 spec.
+% 1500--2000 words. Five-paragraph first-page arc (Context, Object, Claim,
+% Honest framing, Auditability) carries the load; remainder deepens the
+% three woven callouts (lone red BK axiom; structurally-orange residue-theorem
+% campaign; PhysProof's unique spectral infrastructure).
+
+\label{sec:introduction}
+
+The Riemann Hypothesis is the eighth of Hilbert's 1900 problems
+\cite{hilbert_1900} and the first of the seven Clay Millennium Problems
+\cite{bombieri_2000}; it is the longest-standing open problem on either
+list. Riemann's 1859 memoir \cite{riemann_1859} introduced the
+analytic continuation of the zeta function $\zeta(s)$ to the complex
+plane and noted, in a remark whose mathematical content has resisted
+167~years of attack, that ``it is very probable that all'' the
+nontrivial zeros of $\zeta(s)$ lie on the line $\Re(s) = 1/2$. The
+modern history runs through Hadamard and de~la~Vall\'ee~Poussin's
+proofs of the Prime Number Theorem from $\zeta$'s non-vanishing on
+$\Re(s) = 1$ \cite{hadamard_1896,vallee_poussin_1896}, Hilbert and
+P\'olya's oral conjecture of 1914 that the nontrivial zeros are
+eigenvalues of a Hermitian operator (reported retrospectively in
+Wightman 1959 \cite{wightman_1959} and standardised by Edwards 1974
+\cite{edwards_1974}), the Selberg--Montgomery pair-correlation work of
+the 1970s linking zero spacings to random-matrix statistics
+\cite{montgomery_1973}, Berry and Keating's 1999 proposal of the
+classical Hamiltonian $H = xp$ as the spectral generator
+\cite{berry_keating_1999a,berry_keating_1999b}, and Connes's 1999
+trace-formula approach via noncommutative geometry
+\cite{connes_1999}. Conrey \cite{conrey_2003} and Bombieri
+\cite{bombieri_2000} survey the analytic-number-theoretic landscape;
+Odlyzko's numerical work \cite{odlyzko_1987,odlyzko_2001} verifying the
+critical-line lie of the first $10^{13}$ zeros stands as the
+empirical pole of the problem. No proof is known.
+
+This paper is not a proof. It is a structural object: the dependency
+graph that a Lean~4 proof along Berry--Keating lines would have to
+populate.
+
+Figure~\ref{fig:rh-subgraph} renders the object. The 27~nodes are the
+Riemann-pillar subgraph at the present commit, decomposed across 16
+module clusters. The figure is split, by a dashed vertical divider,
+into two tracks. Track~B (left, $\sim$72\% of canvas) is the
+\emph{in-house RH stack}: unbounded operator infrastructure
+(\Lean{PhysProof/Analysis/UnboundedOperator/}), projection-valued
+measures, the spectral theorem and Stone's theorem (the twin capstones
+shared with the Yang--Mills pillar of the PhysProof series), the
+Hurwitz-zeta specialisation path that consumes Mathlib's
+\Lean{riemannZeta}, the Berry--Keating operator structure and its
+iter-15 structurally-typed property witness, and the conditional
+spectral bridge that closes RH against the Berry--Keating axiom. Track~A
+(right, $\sim$22\%) is the \emph{Mathlib upstream residue-theorem
+campaign}: a six-tile cluster (five members of the residue-theorem
+suite plus a spectral-theorem entry for bounded self-adjoint operators)
+rendered in dashed-orange to signal \emph{drafted, not filed}. The
+six orange tiles are the Riemann signature: no prior pillar paper in
+the series has carried Track~A representation, because no prior pillar
+depends on a Mathlib upstream contribution programme for its
+in-house construction. The single red node at row~3 of Track~B is
+\Lean{berry\_keating\_operator\_existence\_axiom}, declared inline at
+\Lean{PhysProof/Targets/RiemannHypothesis.lean:365} and registered in
+the named-axiom catalogue at \Lean{PhysProof/Axioms/MathLibDebt.lean:424}.
+
+\textbf{We have not proved the Riemann Hypothesis. We have not
+constructed the Berry--Keating operator.} We have built the graph
+against which any future spectral attack on RH must be located. Of the
+27~figure nodes, 16 are green (the spectral-theory scaffolding, the
+Path~$\beta$ projection surface, the empirical anchors), 4 are yellow
+(the Berry--Keating property witness, the conditional spectral bridge,
+and the two L4 placeholder carriers \Lean{MontgomeryPairCorrelationHolds}
+and \Lean{ConnesTraceFormulaHolds}), 6 are orange (Track~A drafted
+PRs), and 1 is red (the Berry--Keating axiom). The Hilbert--P\'olya
+conjecture is the red node. The retirement plan for that red node is a
+paragraph in \Lean{PhysProof/Axioms/MathLibDebt.lean} naming
+charter-Layer~1 and charter-Layer~15 in-house construction targets and
+a rough $\sim$400 LOC estimate. The contribution of this paper is the
+structural separation of what is built (Track~B in-house, green and
+yellow), what is committed (Track~A drafted, orange), and what is
+mathematically open (the Berry--Keating axiom, red).
+
+Every verdict in the previous paragraph is reproducible. From a clean
+clone of the public mirror at
+\url{https://git.sr.ht/~thisness-us/PhysProof-alpha}, the command
+\Lean{python3 scripts/release-audit.py --pillar riemann} returns the
+verdict map underlying Figure~\ref{fig:rh-subgraph} in
+$\sim$45~ms. The script is stdlib-only Python~3, reads four JSON files
+tracked in HEAD (\Lean{.sorry-db}, \Lean{.axiom-stratification.json},
+\Lean{.proof-kind-summary.json}, \Lean{.mathlib-contributions.json}),
+and requires no Lean build to reproduce the audit verdicts the paper
+makes. At the cited commit hash the audit returns
+\Lean{BLOCKED (3 blockers)} — the three named blockers being
+\Lean{residue\_theorem}, \Lean{riemann\_zeta\_specialization}, and
+\Lean{berry\_keating\_spectral\_bridge}, each carrying status
+\Lean{drafted} in the ledger but not yet \Lean{filed} against the
+v4.0.0 release-audit's $\geq 3$-PR exit criterion. Reproducing the
+Lean source itself from scratch is a separate path (the Mathlib
+download is on the order of 5~GB, the full \texttt{lake build} on the
+order of half an hour); the audit verdicts do not depend on it. The
+dashboard at \url{https://physproof.thisness.us} renders the same
+graph interactively from the same data files; the residue-theorem
+campaign state is co-rendered via
+\Lean{scripts/mathlib-contribution-tracker.py --status}.
+
+Reader: locate yourself. If you are an analytic number theorist, the
+spectral interpretation lives in \S\ref{sec:dag} step~10 and Path~$\beta$
+in \S\ref{sec:stack}\S6.7. If you work on quantum chaos or the
+Hilbert--P\'olya programme, Stone's theorem and the unbounded operator
+infrastructure are at \S\ref{sec:stack}\S\S6.1--6.3. If you contribute
+to Mathlib, the residue-theorem campaign is \S\ref{sec:campaign}; the
+campaign is committed-to and reviewable, and a single PR filing would
+move the v4.0.0 audit closer to its exit criterion. If you work on
+formalisation epistemics, the four-detector honest-count classifier of
+\S\ref{sec:classifier} and the \S\ref{sec:campaign} treatment of
+\emph{committed-not-completed} engineering objects are the contributions
+of methodological interest. We do not claim correctness against
+external critique; we claim auditability, in the operational sense
+that any reader can produce counter-evidence in the time it takes to
+read the corresponding \texttt{.lean} file or to inspect the cited
+JSON ledger.
+
+\smallskip
+
+The remainder of this introduction names three structural features
+of the graph that a first reading should not miss. Each is a
+callout for the reader's eye; the substantive contributions are
+summarised in \S\ref{sec:contributions}.
+
+\textbf{The lone red is by design.} The single red node in
+Figure~\ref{fig:rh-subgraph} is \Lean{berry\_keating\_operator\_existence\_axiom},
+declared at \Lean{PhysProof/Targets/RiemannHypothesis.lean:365} and
+catalogued at \Lean{PhysProof/Axioms/MathLibDebt.lean:424}. It is not
+a failure to prove a thing we attempted to prove. The axiom asserts
+the existence of a self-adjoint unbounded operator on a Hilbert space
+whose point spectrum encodes the imaginary parts of the nontrivial
+zeros of $\zeta(s)$ — i.e., the Hilbert--P\'olya conjecture under the
+Berry--Keating spectral interpretation. PhysProof's session-397
+construction charter (\Lean{docs/YANG-MILLS-CONSTRUCTION.md},
+charter-Layer~1 and charter-Layer~15) commits the project to building
+each layer that \emph{feeds} the axiom — the operator-theoretic
+infrastructure, the PVM integration, the Hurwitz-zeta specialisation
+path — not to discharging the Berry--Keating conjecture itself. The
+axiom is the destination, not the obstacle. The structural honesty of
+the graph requires that we mark the conjecture-class step as such;
+\S\ref{sec:bkaxiom} treats the retirement plan in full.
+
+\textbf{The orange Track~A column is structurally informative.} No
+prior pillar paper in the series has had Track~A representation in
+its Figure~1. The six orange tiles capture an engineering object that
+is real, tracked, and incomplete: the Mathlib upstream residue-theorem
+campaign. \S\ref{sec:campaign} walks the campaign in detail. The
+brief framing here: PhysProof's Riemann-pillar Hurwitz-zeta
+specialisation path consumes Mathlib's existing \Lean{riemannZeta}
+infrastructure but depends on a residue-theorem suite that Mathlib
+does not yet carry. Cauchy's integral formula has landed
+\cite{mathlib_cauchy_integral}; classification of singularities,
+the residue formula, the argument principle, and Rouch\'e's theorem
+have not. PhysProof maintains a contribution ledger at
+\Lean{.mathlib-contributions.json} (8~entries, 8~drafted, 0~filed at
+the cited commit) and a tracker script
+(\Lean{scripts/mathlib-contribution-tracker.py}). Of the 3
+Riemann-pillar ledger entries, exactly 1 (\Lean{residue\_theorem}) is
+a true Mathlib upstream candidate; the other 2
+(\Lean{riemann\_zeta\_specialization} and
+\Lean{berry\_keating\_spectral\_bridge}) carry
+\Lean{PhysProof/issues/PENDING-INFRA} sentinels and are in-house
+charter-Layer construction targets routed through the same ledger for
+tracking convenience. The 6 orange tiles in Figure~\ref{fig:rh-subgraph}
+make this distinction visible; \S\ref{sec:campaign} writes the prose.
+
+\textbf{PhysProof's spectral infrastructure is the precondition.}
+The Berry--Keating conjecture is not currently statable in any other
+proof assistant in the form the conjecture requires. The infrastructure
+the statement needs — densely-defined unbounded operators with
+explicitly-tracked domains, the projection-valued measure machinery
+that backs the spectral theorem on a general separable Hilbert space,
+Stone's theorem for one-parameter unitary groups, and the
+specialisation route from Mathlib's Hurwitz-zeta function to the
+Riemann zeta along the critical strip — has been the focus of the
+PhysProof Yang--Mills pillar's bottom-up construction work since the
+pillar opened. The Riemann pillar inherits this infrastructure
+\emph{verbatim}: the same \Lean{IsSelfAdjoint} formalisation, the
+same PVM module, the same Stone's-theorem capstone. The Berry--Keating
+operator structure (\Lean{BerryKeatingOperator} at
+\Lean{RiemannHypothesis.lean:171}) is a Riemann-specific specialisation
+on top of the YM-shared spectral substrate. Twin capstones of this
+kind — \Lean{spectral\_thm} and \Lean{stones\_thm}, both green in
+Figure~\ref{fig:rh-subgraph} — are the reason the Riemann pillar can
+be stated at all in the present commit, and the reason the conjecture's
+status as a Lean~4 dependency object is non-trivially different from
+its status as a 167-year-old mathematical conjecture.
+
+\smallskip
+
+The graph is the contribution. The 1 sorry-free unconditional
+companion in Riemann scope (\Lean{berryKeatingConjecture\_unconditional}
+at \Lean{RiemannHypothesis.lean:427}) and the Path~$\beta$ projection
+surface of \S\ref{sec:stack}\S6.7 — a single witness theorem plus
+eight projection theorems, nine kernel-checked names total — are the
+substance; the 3 named-open axioms (1 L2 mathlib-debt-class +
+2 L4 frontier-research) are the credible scaffolding; the Mathlib
+upstream campaign and the Berry--Keating axiom together are the
+\emph{commitment} layer, distinguished from the \emph{completion}
+layer by a discipline the paper makes its own. None of these are
+independent. The paper's claim is that the kernel-checked directed
+acyclic structure linking the 27 figure nodes (and, by extension, the
+240-node total-project graph the dashboard renders) is itself a
+research object. A spectral-theoretic number theorist working on the
+Hilbert--P\'olya programme can use the graph to locate exactly which
+PhysProof modules feed Berry--Keating and which Mathlib modules feed
+those. A formal-methods researcher can read the residue-theorem
+campaign as a worked case of \emph{committed-not-completed}
+engineering in a long-horizon formalisation. A philosopher of
+mathematics can read the discipline of distinguishing the Berry--Keating
+axiom (\emph{mathematics-open}, 167 years) from the Mathlib campaign
+(\emph{engineering-open}, drafted not filed) as a contribution to
+working through long-standing open problems with auditable patience.
+
+We do not promise the graph is complete. We promise it is honest
+about its incompleteness. Where the graph says ``green'' a reader
+can verify a sorry-free typechecking proof. Where it says ``yellow''
+a reader can read a retirement plan naming a PhysProof file and a
+rough LOC estimate. Where it says ``orange'' a reader can find a
+ledger entry naming what would be filed, why, and against what
+Mathlib gap. Where it says ``red'' a reader can find the
+Berry--Keating axiom itself, declared inline with a named retirement
+plan to which we are committed but on which we make no timeline claim.
+The Riemann Hypothesis has been open for 167 years; we do not
+narrow that gap. We make it auditable.
+
+The rest of the paper walks the graph.

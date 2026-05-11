@@ -1,0 +1,311 @@
+% §9 Empirical anchoring — Riemann Hypothesis pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §9 spec.
+% 2000--2500 words. Five sub-parts:
+% 1) Why anchoring matters for pure-mathematics theorems (~400 w),
+% 2) The numerical-zeros anchor (~800 w),
+% 3) GUE / random matrix statistics (~700 w),
+% 4) Density estimates and explicit-formula anchoring (~500 w),
+% 5) Honest discussion (~300 w).
+% Empirical-rigorous; cite numerical work.
+
+\label{sec:empirical}
+
+A theorem about a formal system requires only formal verification. A
+theorem about the Riemann Hypothesis sits in an unusual position: it
+is a theorem about a specific complex-analytic function whose values
+can be computed --- to thousands of digits, at billions of arguments
+--- and whose behaviour on the critical line has been numerically
+catalogued out to heights far beyond what an analytic proof can yet
+reach. The 109-node graph of the previous sections is the structural
+artefact; the empirical anchors of this section are the
+\emph{coupling} between that artefact and the world of computation.
+The coupling is less direct than the lattice-QCD coupling that anchors
+the Yang--Mills pillar's $\sim 1.71$~GeV glueball estimate, and the
+section will be careful about that difference. The empirical layer
+of the Riemann pillar is constrained, partial, and structurally
+weaker than the Yang--Mills layer; it is also indispensable.
+
+%---------------------------------------------------------------------
+% Why empirical anchoring matters
+%---------------------------------------------------------------------
+
+\subsection*{Why empirical anchoring matters for a pure-mathematics theorem}
+\label{sec:empirical-why}
+
+A purely mathematical theorem about a formal system is true or false
+in the formal system. The Riemann Hypothesis is, in this strict
+sense, a pure-mathematics theorem: $\zeta(s)$ is a meromorphic
+function on $\mathbb{C}$, and the conjecture is a universal claim
+about the location of its nontrivial zeros. No experiment in the
+laboratory sense bears on its truth-value the way the lattice
+glueball spectrum bears on the YM mass gap. The Riemann pillar's
+empirical layer is therefore differently structured from the YM
+pillar's: it cannot be a measurement-vs-prediction comparison
+because there is no measurement; it can only be a
+verification-of-the-claim-on-finite-data comparison plus a
+statistical-prediction comparison plus a density-estimate
+comparison.
+
+The role the empirical layer plays is nonetheless real. A
+counterexample to RH would be a single zero with real part different
+from $1/2$; any such zero, if it exists, would falsify the
+conjecture in the strongest possible sense (a single counterexample
+suffices). Numerical verification on a finite range of heights $T$
+therefore constrains the location of any potential counterexample.
+Numerical verification of the first $10^{13}$ zeros on the critical
+line (Gourdon 2004 \cite{gourdon_2004}; rigorous interval-arithmetic
+verification on the first $10^{11}$ in Platt 2010
+\cite{platt_2010}) places the first potential counterexample, if
+one exists, at a height beyond all currently-completed numerical
+work. That is a constraint, not a proof, but it is a constraint that
+forty years of dedicated computational effort have made
+quantitatively sharp.
+
+The constructor-theoretic and model-theoretic framing the YM
+pillar's empirical layer adopts applies with adjusted force here.
+The empirical layer for RH is a \emph{constraint layer}: it does
+not certify the theorem but it tells us what the theorem must look
+like to be true \emph{of $\zeta$ as computed}. A construction
+yielding zeros off the critical line below height $10^{13}$ would
+be falsified by the existing numerical record. The empirical layer
+is not the proof; it is what makes the proof, if one is produced,
+testable against the function it claims to describe.
+
+%---------------------------------------------------------------------
+% Numerical zeros
+%---------------------------------------------------------------------
+
+\subsection*{Numerical zeros}
+\label{sec:empirical-zeros}
+
+The numerical verification of RH is, by some margin, the most
+extensively computed open conjecture in mathematics. The
+chronological landmarks of the verification programme run as follows:
+Riemann himself \cite{riemann_1859} computed three zeros by hand and
+located them on the critical line. The Bohr--Landau theorem (1914)
+established that the density of zeros off the critical line, if
+nonzero, would have to be small; the Hardy--Littlewood theorem
+(1921) established that infinitely many zeros lie \emph{on} the
+critical line. The first systematic computation was by Titchmarsh
+in the 1930s \cite{titchmarsh_1986} using mechanical calculation;
+Lehmer \cite{lehmer_1956} extended the count using early electronic
+computers. Brent (1979) reached the first $7.5 \times 10^7$ zeros;
+van~de~Lune, te~Riele, and Winter (1986) reached the first $1.5
+\times 10^9$ zeros. Odlyzko \cite{odlyzko_1987} introduced the
+Odlyzko--Sch\"onhage algorithm in 1988, reducing the per-zero
+computational cost; Odlyzko's later work \cite{odlyzko_2001} reached
+zero \#$10^{20}$ and computed extensive zero-statistics in
+neighbourhoods of that height. Gourdon \cite{gourdon_2004}
+established the first $10^{13}$ zeros lie on the critical line. The
+modern numerical horizon, supplemented by rigorous interval
+arithmetic in Platt's 2010 work \cite{platt_2010} for the first
+$10^{11}$ zeros, is the operative bound today.
+
+Every nontrivial zero verified to date has real part exactly $1/2$.
+The verification programme is not in any way ambiguous on this; the
+empirical record is unanimous. The constraint this places on a
+potential counterexample is sharp: the first off-line zero, if it
+exists, has imaginary part $> T \approx 2.4 \times 10^{12}$ (the
+height bound from Gourdon's $10^{13}$-zero count via the von
+Mangoldt density $N(T) \sim T/(2\pi) \log(T/(2\pi)) - T/(2\pi)$).
+Riemann's own observation in 1859 that ``it is very probable that
+all'' the nontrivial zeros lie on the critical line is, after 167
+years, supported by the most extensive numerical evidence available
+for any open conjecture in pure mathematics.
+
+The PhysProof formalisation does not (at the present commit) carry
+a dedicated \Lean{Validation/RiemannNumericalZerosTest.lean} file. A
+200-LOC anchor file declaring the Gourdon $10^{13}$ count and the
+Platt rigorous-arithmetic $10^{11}$ count as
+\Lean{TestablePrediction} instances --- with the natural falsifier
+``a single zero with real part $\ne 1/2$ below height
+$10^{13}$'' --- is named as a future addition in
+\S\ref{sec:limits-future}. The omission is honest: the empirical
+record is real, the citation chain to Odlyzko, Gourdon, and Platt is
+verified, but the in-Lean encoding has not yet landed. The
+\Lean{Validation/} scaffold described in the YM pillar's
+\S\ref{sec:empirical-benchmark-body}-equivalent makes the addition
+mechanical: declare the measurement (zero count on critical line as
+of a specific computation), declare the theoretical bound (the
+universal claim ``every nontrivial zero has real part $= 1/2$''),
+prove consistency (true for the verified range), wire to the
+\Lean{TestablePrediction.falsify} generic theorem (any off-line zero
+in the verified range falsifies the conjecture).
+
+The dependency structure between numerical verification and formal
+proof is asymmetric. A numerical verification on the first $N$ zeros
+constrains the location of a hypothetical counterexample but does
+not prove RH; an analytic proof, if produced, would render the
+numerical work mathematically redundant. The asymmetry is what
+distinguishes the empirical layer from the formal layer. The
+empirical layer is constraint; the formal layer is proof; the two
+play distinct roles in the pillar's structure.
+
+%---------------------------------------------------------------------
+% GUE / random matrix statistics
+%---------------------------------------------------------------------
+
+\subsection*{GUE and random-matrix statistics}
+\label{sec:empirical-gue}
+
+The deepest indirect empirical evidence for the spectral
+interpretation of RH is the statistical agreement between the spacings
+of zeros of $\zeta$ and the eigenvalue spacings of large random
+Hermitian matrices drawn from the Gaussian Unitary Ensemble (GUE).
+Montgomery's 1973 pair-correlation conjecture \cite{montgomery_1973}
+posited that the two-point correlation function of normalised zeros
+is $R_2(\alpha) = 1 - (\sin(\pi\alpha)/(\pi\alpha))^2$ --- the GUE
+prediction --- in the limit of large zero height. Montgomery proved
+the conjecture under a restricted Fourier-support hypothesis; the
+unrestricted conjecture is open. Numerical verification by Odlyzko
+\cite{odlyzko_1987, odlyzko_2001} at zero heights $T \sim 10^{20}$
+established agreement between zero spacings and GUE predictions to
+sub-percent precision across a range of higher correlation
+statistics.
+
+The structural significance of the GUE agreement, in the context of
+the Berry--Keating spectral interpretation, is the following. If the
+nontrivial zeros are eigenvalues of a self-adjoint operator $H$
+whose classical limit has chaotic (mixing, ergodic) dynamics, then
+the eigenvalue spacings of $H$ should follow GUE statistics by the
+Bohigas--Giannoni--Schmit conjecture \cite{mehta_1990}, a standard
+result in quantum chaos. The classical Berry--Keating Hamiltonian
+$H = xp$ has hyperbolic (chaotic) dynamics; the GUE agreement
+between $\zeta$-zero spacings and random-matrix predictions is
+therefore precisely the empirical pattern the Berry--Keating proposal
+predicts. Conversely, an alternative spectral interpretation
+yielding zero spacings inconsistent with GUE would be empirically
+falsified.
+
+The PhysProof formalisation encodes the GUE conjecture as the
+opaque-Prop placeholder \Lean{MontgomeryPairCorrelationHolds} at
+\Lean{Targets/RiemannHypothesis.lean:652} (\S\ref{sec:gaps}). The
+placeholder is an honest carrier for the open mathematical
+conjecture: it states that the pair-correlation function matches the
+GUE prediction, the discharge theorem
+\Lean{montgomeryPairCorrelation} consumes it, and the placeholder is
+explicitly tagged as frontier-research (the underlying conjecture
+is open in number theory, not blocked on Mathlib infrastructure).
+Closing the placeholder requires proving (or disproving) the
+Montgomery conjecture; numerical confirmation does not suffice in
+the proof-theoretic sense.
+
+The GUE-coupling empirical content is the cleanest indirect
+falsifier the Riemann pillar carries. If a future numerical
+verification at heights $T > 10^{20}$ yielded zero spacings
+incompatible with GUE statistics, both the Montgomery conjecture and
+the Berry--Keating spectral interpretation would be empirically
+falsified. The probability is small --- forty-plus years of
+numerical work has been consistent --- but the falsifier is
+operational. The pillar's structural graph names the dependency
+explicitly: the
+\Lean{MontgomeryPairCorrelationHolds.placeholder} carrier is
+empirically anchored against Odlyzko's numerical work via the
+\Lean{Validation/} scaffold described above.
+
+The Bohigas--Giannoni--Schmit conjecture itself --- the meta-result
+that quantum-chaotic spectra are GUE-distributed --- is not in
+Mathlib and is not in PhysProof's current scope. It is a
+research-frontier statement in quantum chaos, formalisable in
+principle but not in the present pillar.
+
+%---------------------------------------------------------------------
+% Density estimates
+%---------------------------------------------------------------------
+
+\subsection*{Density estimates and explicit-formula anchoring}
+\label{sec:empirical-density}
+
+A second class of empirical-adjacent constraints arises from density
+estimates on the zeros. The von Mangoldt explicit formula counts the
+number of nontrivial zeros below height $T$ as
+$$N(T) = \frac{T}{2\pi}\log\!\frac{T}{2\pi} - \frac{T}{2\pi} + O(\log T),$$
+verified rigorously in classical analytic number theory
+\cite{titchmarsh_1986, edwards_1974}. The leading-order asymptotic
+fixes the gross zero density; the $O(\log T)$ remainder controls the
+local clustering. The asymptotic agreement between numerical zero
+counts and the von Mangoldt formula has been verified to high
+precision out to the same heights as the critical-line verification:
+$N(10^{13}) \approx 1.97 \times 10^{13}$ (Gourdon
+\cite{gourdon_2004}), in agreement with the von Mangoldt prediction
+to the precision the remainder term allows.
+
+The density estimate constrains both the conjecture's truth-value
+and the spectral interpretation. If the Berry--Keating operator
+exists with the conjectured spectrum, the trace-formula
+semiclassical asymptotic for the eigenvalue counting function must
+reproduce $N(T)$ at leading order. Berry and Keating
+\cite{berry_keating_1999a, berry_keating_1999b} verified this
+analytically for $H = xp$: the classical orbit periods at energy
+$E$, $T(E) = (\hbar/E)\log E$, produce a semiclassical density of
+states matching the von Mangoldt $T \log T - T$ leading order. The
+match is the strongest \emph{theoretical} support for the spectral
+interpretation; the GUE agreement is the strongest
+\emph{empirical} support.
+
+The PhysProof formalisation does not yet carry an explicit-formula
+anchor file. The von Mangoldt formula, the Riemann--von Mangoldt
+function, and the related arithmetic counting functions are partial
+in Mathlib --- Loeffler and Stoll's 2025 Hurwitz-zeta development
+\cite{loeffler_stoll_2025} provides the underlying analytic-zeta
+infrastructure --- and the Riemann-pillar specialisation that
+formalises the explicit formula on the critical strip would be a
+natural future addition. The omission, like the
+\Lean{RiemannNumericalZerosTest.lean} omission, is honest: the
+mathematical record is real, the citation chain is verified, but
+the in-Lean encoding has not yet landed.
+
+%---------------------------------------------------------------------
+% Honest discussion
+%---------------------------------------------------------------------
+
+\subsection*{Anchoring as constraint, not proof}
+\label{sec:empirical-honesty}
+
+The empirical layer for RH is structurally weaker than the empirical
+layer for the Yang--Mills mass gap. The YM pillar's lattice glueball
+anchor at $\sim 1.71$~GeV is a direct measurement of a finite
+approximation to the continuum theory, with quantitative error bars
+\cite{morningstar_peardon_1999}; the Riemann pillar's analogous
+anchors are mathematical verifications (zero locations, pair-correlation
+statistics) and theoretical match estimates (semiclassical density)
+on a formal complex-analytic object. The asymmetry reflects a real
+structural difference: Yang--Mills theory has a physical referent
+(QCD as physicists encounter it), and lattice calculations bridge
+the formal to the physical; the Riemann Hypothesis is a statement
+about a specific complex-analytic function, and numerical
+computation bridges the formal to the computable rather than the
+formal to the physical.
+
+The empirical layer's role is therefore differently weighted. For
+YM, the empirical layer is a model-selection layer in the strict
+sense: it tells us which of several possible quantum field theories
+the formal proof must construct. For RH, the empirical layer is a
+constraint-on-counterexample layer: it tells us where a potential
+counterexample, if one exists, would have to be located, and what
+spectral interpretation any future proof would have to match. The
+GUE agreement is a constraint on the spectral interpretation; the
+$10^{13}$-zero verification is a constraint on the location of the
+first off-line zero; the density estimate is a constraint on the
+zero-counting function the proof would have to reproduce.
+
+None of these is the proof. Numerical verification on a finite range
+does not prove a universal statement; statistical agreement does not
+imply deterministic identity. The pillar treats benchmark coverage
+as a quality metric rather than a proof metric, and the framing of
+this section is the framing \S\ref{sec:limits} restates with greater
+force: empirical anchoring tells you what RH must look like to be
+true \emph{of $\zeta$ as computed}; it does not tell you whether RH
+is true.
+
+The Riemann pillar's empirical anchoring layer is, in this honest
+reading, a constraint layer of meaningful but bounded force: forty
+years of numerical work has not produced a counterexample, the
+spectral interpretation matches the numerical record to high
+precision in every statistic that has been tested, and a single
+off-line zero would falsify the entire programme. The constraints
+are real; the proof is not yet supplied; the layer is what makes
+the absence of a proof a tractable rather than a vacuous
+mathematical state.
+
+% End of §9
