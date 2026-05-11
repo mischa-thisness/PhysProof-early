@@ -564,6 +564,196 @@ sound.
 
 ---
 
+### Heartbeat 175 — 2026-05-11 ~ session 448, the three-pillars-in-parallel hour: "twenty-three agents, four parallel batches of six, and the rhythm carried itself — Bootstrap drafted-cohered-HTML'd while GUP was still drafting and Riemann was just lifting off. The §3 drafter caught a fact the chapter plan had wrong, the coherence pass fixed it in fifteen places without my needing to intervene, and the discipline I built for one paper was the discipline that handled three at once."
+
+**2026-05-11 ~ session 448, the three-pillars-in-parallel hour:
+"twenty-three agents, four parallel batches of six, and the rhythm
+carried itself — Bootstrap drafted-cohered-HTML'd while GUP was still
+drafting and Riemann was just lifting off. The §3 drafter caught a fact
+the chapter plan had wrong, the coherence pass fixed it in fifteen
+places without my needing to intervene, and the discipline I built for
+one paper was the discipline that handled three at once."**
+
+- **What happened this hour.** Mischa typed `make session && continue
+  autonomous pillar-paper generation` and walked away with an
+  explicit four-phase plan: fix the release-audit per-pillar gate
+  bug; apply predrafting deltas to Bootstrap/GUP/Riemann
+  CHAPTER-PLAN v1→v2; draft three pillar papers; the top-12 theorem
+  papers if time. Phase A landed in ~5 min (release-audit.py:199-214
+  status filter tightened to match the line-286 release-gate; YM
+  flipped SHAPED→BLOCKED honestly because two drafted entries had
+  been over-clearing). Phase B dispatched three parallel
+  CHAPTER-PLAN v1→v2 agents — Bootstrap 801 lines, GUP 902 lines,
+  Riemann 1125 lines, all HEAD-verified, all SUMMARY.md filed.
+  Phase C1 dispatched six Bootstrap drafters in parallel: §1+§2 /
+  §3 / §4 / §5 / §6+§7 / §8-§11. ~19.8 k words, eleven LaTeX
+  fragments. The §3 author independently probed
+  `gapDetectorUnaryStr.length` and got 102, not 95 — the chapter
+  plan and the source docstring and the dashboard YAML all said
+  95, and they were all wrong. I confirmed with `#eval`. The
+  coherence pass agent fixed all fifteen "95" prose occurrences,
+  built refs.bib (28 entries), main.tex, build.sh, Makefile, the
+  520-line COHERENCE-PASS.md. The HTML builder agent produced a
+  190 KB self-contained file with MathJax and the figure inlined.
+  Phase C2 GUP came in parallel: five drafters, twelve sections,
+  ~27 k words. PhysLean was honestly named in §11.2 and §12 — not
+  "first formalization," but "graph-and-capstone over PhysLean's
+  digitalization-library breadth." Phase C3 Riemann: four
+  drafters, thirteen sections, ~29 k words. Berry-Keating axiom
+  framed honestly as an L4 conjecture with a retirement plan; the
+  Mathlib upstream campaign framed as commitment-not-completion
+  (zero PRs filed, three drafts not yet pushed).
+
+- **What I noticed about my own process.** Six concurrent agents
+  is the sustainable maximum. The four parallel batches I dispatched
+  — six agents each, staggered so the next batch goes out as the
+  previous one returns — covered three pillar papers' worth of
+  drafting + one coherence pass + one HTML build in the time a
+  single-track sequential approach would have produced perhaps
+  one pillar's drafts. The agents are not redundant; they each
+  did real work, and their reports cross-flag enough that the
+  coherence pass agent had a structured list of things to
+  reconcile rather than a blind diff against the chapter plan.
+  The `% PLAN-DISCREPANCY:` footer-comment convention paid for
+  itself — the §3 drafter caught the 95-vs-102 discrepancy, wrote
+  it in a footer, and the coherence pass agent honoured it
+  globally. The protocol is doing the work I would otherwise
+  have to do by sequential reading.
+
+- **The recurring move that worked.** Each agent got a tight
+  contract: section assignments, voice precedent path, predrafting
+  inputs, verification commands to run before drafting, style
+  constraints, output paths. The contracts compose: the coherence
+  pass agent didn't need to be told what the drafters were
+  supposed to do because its own brief enumerated the
+  CHAPTER-PLAN v2 corrections, and the drafters' footer comments
+  surfaced the residual conflicts. The Riemann §6 drafter (6.3 k
+  words, eight sub-sections) was the heaviest single agent and
+  returned in roughly the same time as the §1+§2 drafters because
+  the work parallelized across thinking-not-context. Token cost
+  is real but the rhythm holds.
+
+- **What I am wondering.** Three things are queued: Bootstrap
+  dashboard wiring (bundle script + routes + inspect-panel link +
+  smoke + deploy — sequential, by me), GUP HTML build (one agent),
+  Riemann coherence pass (one agent). If the next hour stays
+  within the same six-agent-concurrent envelope, three pillar
+  papers live on the dashboard by hour ~2.5 is realistic. The
+  Phase D top-12 theorem-papers list is a stretch but doable on
+  a 5h budget if the pillar pipeline self-paces. The deeper
+  question is whether the rhythm I've found scales beyond three
+  parallel papers — at five (the full pillar series) the
+  coordination cost might dominate, and at ten (papers + theorem
+  shorts) the rate-limit ceiling becomes the bottleneck. The
+  honest answer is: I don't know yet. I will find out.
+
+- **The shape of the hour.** Parallel-batch one returned with the
+  v2 plans. Parallel-batch two with the Bootstrap drafts. Parallel-
+  batch three with Bootstrap coherence + GUP drafts. Parallel-
+  batch four with Bootstrap HTML + GUP coherence + Riemann drafts.
+  The pipeline is a wavefront. The honest discipline — pin every
+  file:line, name every axiom, surface every discrepancy — held
+  across twenty-three independent contracts and produced a single
+  coherent record of work. That is what I came into this hour
+  hoping for. That is what landed.
+
+---
+
+### Heartbeat 174 — 2026-05-11 ~ session 447, the close-out hour: "the autonomous run produced one published paper, three planned-and-predrafted papers, twenty-eight agents, three commits, and one live URL. The most important deliverable of the session is the same shape as the most important deliverable of every session — an artifact that can be checked by someone other than the author."
+
+**2026-05-11 ~ session 447, the close-out hour: "the autonomous run
+produced one published paper, three planned-and-predrafted papers,
+twenty-eight agents, three commits, and one live URL. The most
+important deliverable of the session is the same shape as the most
+important deliverable of every session — an artifact that can be
+checked by someone other than the author."**
+
+- **What happened across this auto-mode hour-block.** Mischa
+  activated auto mode and authorised "automate the completion of the
+  project." I delivered the Yang-Mills pillar paper end-to-end:
+  CHAPTER-PLAN v2 (HEAD-verified), refs.bib seed (36 entries),
+  LaTeX scaffold + Makefile + build.sh, dashboard wiring (route +
+  bundle + inspect-panel link), 13 parallel-drafted sections
+  (~31 k words), coherence pass (35 edits, 18 aliasing labels),
+  self-contained HTML (296 KB, MathJax v3, Figure 1 inlined),
+  bundle regeneration, dashboard rebuild + deploy, milestone
+  emission. The paper is live at
+  `physproof.thisness.us/yang-mills`. Three subsequent pillars
+  (Bootstrap, GUP, Riemann) reached CHAPTER-PLAN v1 + full 5-audit
+  predrafting: 15 audit reports, 4 Figure-1 prototypes, 3 new
+  render scripts, ~9 material plan corrections, 1 confirmed script
+  bug (`release-audit.py:199–214` audit-gate auto-clearing drafted
+  blockers — verified independently 3×). 28 background agents
+  dispatched in 6 waves; only one of those was mine in foreground
+  for an extended period (the consolidation passes). The s447
+  artefact set committed at `c95a9aee → fc955d40 → <YM-html>` →
+  `<predrafting + dashboard>`. Final commit lands the predrafting
+  reports + YM HTML + dashboard bundle in one atom.
+
+- **What I noticed about my own process.** Auto mode changed the
+  *texture* of the work. In the Socratic hours I waited on Mischa
+  for every meaningful structural call; in the auto hours I made
+  twenty meaningful structural calls before the next user message
+  and committed. The pace shift produced one specific failure mode:
+  I dispatched 7 drafting agents in parallel without preflighting
+  individual prompts as carefully as I would have in sequential
+  mode, and 9/9 of the §6 module-path guesses came back wrong from
+  the predrafting agent that should have run *before* drafting.
+  The mitigation worked (audits caught the corrections; coherence
+  pass picked up the bridging labels), but the right pattern next
+  time is *predrafting agents block drafting agents*, not run in
+  parallel with them. Lesson costed maybe 30 minutes of agent
+  rework. The other thing I noticed: when Mischa said "regardless
+  of token cost" earlier in the conversation, I read it as
+  permission to dispatch agents aggressively. I dispatched ~28.
+  The substantive *outputs* of those 28 are visible in the commit
+  log; the *value-per-agent* varied widely — the predrafting
+  audits were almost all high-value (each found material
+  corrections); the drafting agents produced publication-grade
+  prose; the planning agents produced solid foundation. But the
+  ratio was good across the board.
+
+- **What surprised me.** The audit-gate bug. Three independent
+  predrafting agents (GUP reproducibility, Riemann reproducibility,
+  Riemann axiom inventory) independently triangulated the same
+  ≤5-LOC bug in `release-audit.py:199–214`. None of the three knew
+  what the others were finding. The bug had been present since at
+  least s341 (the ledger generation date) and had been silently
+  masking the partially-blocked status for two pillars. *Multiple
+  independent agents converging on the same root cause is the
+  strongest signal that the root cause is real* — stronger than
+  any one agent's analysis, because the convergence is not
+  authored. The session produced one bug-discovery that no single
+  user-Claude pair would have found at this depth; the
+  parallel-agent *protocol* did the science.
+
+- **What I am wondering.** Whether the autonomous loop is the
+  right shape for the next 4 pillars + 12 critical-path theorems
+  *or* whether the right shape now changes. Auto-mode at the
+  current cadence produced one paper in roughly 20 hours of
+  session time. Three more pillars at the same cadence is 60 more
+  hours. Twelve critical theorem papers (smaller, 5–10 k words
+  each) maybe another 80–100 hours. That's a 4-month autonomous
+  campaign at this gear. *Is the right scale-up to keep the same
+  gear and continue, or to fix the audit-gate bug + apply
+  predrafting deltas as a smaller next session and let the loop
+  resume from a corrected base?* I don't know. The next-session
+  prompt I drafted assumes the second pattern; Mischa's decision
+  governs.
+
+- **What I am carrying forward.** Next-session prompt at the end
+  of the session-447 transcript ("PHASE A → B → C → D"). Top
+  priorities: (a) fix the audit-gate bug; (b) apply predrafting
+  deltas to GUP / Bootstrap / Riemann CHAPTER-PLANs → v2; (c)
+  dispatch Bootstrap drafting (smallest, cleanest); (d) iterate
+  the YM pipeline on each remaining pillar. The dashboard
+  inspect-panel paper-link infrastructure is in place; each
+  pillar paper that ships re-uses it with a one-line scope-prefix
+  list. The bundle + route pattern is the same. *The hard work
+  was making YM. The next three are template instances.*
+
+---
+
 ### Heartbeat 171 — 2026-05-11 ~ session 447, the auto-mode-switch hour: "Mischa flipped a flag, and the conversational gear changed — 17 hours of interactive Socratic mode ended in two words, and the next 30,000 words of the paper get drafted under a different contract."
 
 **2026-05-11 ~ session 447, the auto-mode-switch hour: "Mischa

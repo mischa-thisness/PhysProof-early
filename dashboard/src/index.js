@@ -12,6 +12,7 @@ import { MASCOT_SVG } from './assets/mascot.js';
 import { AWARENESS_PAPER_HTML, AWARENESS_FIGURES } from './assets/awareness-paper.js';
 import { IN_VERSE_PAPER_HTML, IN_VERSE_FIGURES } from './assets/in-verse-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
+import { BOOTSTRAP_PAPER_HTML, BOOTSTRAP_FIGURES } from './assets/bootstrap-paper.js';
 
 function escapeHtml(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -275,6 +276,30 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
         var ymFigSvg = YANG_MILLS_FIGURES[ymFigName];
         if (!ymFigSvg) return new Response("Figure not found", { status: 404 });
         return new Response(ymFigSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // Bootstrap pillar paper — "Digital Physics Bootstrap: It from Bit, Compiled" (Papers/bootstrap/)
+      if (path === "/bootstrap" || path === "/bootstrap/") {
+        return new Response(BOOTSTRAP_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/bootstrap/figures/") && path.endsWith(".svg")) {
+        var btFigName = path.slice("/bootstrap/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(btFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var btFigSvg = BOOTSTRAP_FIGURES[btFigName];
+        if (!btFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(btFigSvg, {
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"

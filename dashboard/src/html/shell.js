@@ -7690,9 +7690,9 @@ function renderDetail() {
 
   // 1b. Pillar-paper link (between header and meta). If this node belongs
   // to a pillar that has a published pillar paper, surface a one-line
-  // link to it under the title. Yang-Mills is the first pillar with a
-  // paper at /yang-mills; awareness + in-verse are already linked
-  // contextually elsewhere.
+  // link to it under the title. Yang-Mills was the first pillar paper
+  // at /yang-mills; Bootstrap (Digital Physics / It from Bit) is the
+  // second at /bootstrap (session 448).
   var _ymScopePrefixes = [
     'Physics/QFT/',
     'Targets/YangMillsMassGap',
@@ -7706,8 +7706,19 @@ function renderDetail() {
     'Foundations/Pregeometry/',
     'Axioms/MathLibDebt' // the Clay axiom lives inline here
   ];
+  var _bootstrapScopePrefixes = [
+    'Foundations/ItFromBit/',
+    'Targets/ItFromBitBridge',
+    'Targets/DigitalPhysicsBootstrap',
+    'Targets/SpectralGapUndecidability', // boundary lives here; shared with YM scope
+    'Foundations/Metatheory/Soundness',
+    'Foundations/ComputableAnalysis/NeuralGapDetection',
+    'Targets/NeuralVerification',
+    'Physics/Quantum/BellTheorem'
+  ];
   var _nf = String(n.file || '');
   var _isYMScope = _ymScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
+  var _isBootstrapScope = _bootstrapScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
   if (_isYMScope) {
     html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
          +    '\u{1F4C4} '
@@ -7717,6 +7728,17 @@ function renderDetail() {
          +    'Yang-Mills Pillar Paper'
          +    '</a>'
          +    ' <span style="color:var(--text3);font-size:10px">— the dependency graph this node sits in</span>'
+         +  '</div>';
+  }
+  if (_isBootstrapScope) {
+    html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
+         +    '\u{1F4C4} '
+         +    '<a href="/bootstrap" target="_blank" rel="noopener" '
+         +       'style="color:var(--green,#3fb950);border-bottom:1px dotted var(--green,#3fb950);text-decoration:none" '
+         +       'title="Open the Bootstrap pillar paper (Digital Physics / It from Bit, Compiled — HTML, MathJax-rendered)">'
+         +    'Bootstrap Pillar Paper'
+         +    '</a>'
+         +    ' <span style="color:var(--text3);font-size:10px">— It from Bit, Compiled (30/31 green)</span>'
          +  '</div>';
   }
 
