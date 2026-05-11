@@ -13,7 +13,7 @@
 \label{sec:stack}
 
 The Riemann pillar's PhysProof anchor lives in two layers. Track A (the
-upstream Mathlib campaign, treated in \S\ref{sec:upstream}) is engineering
+upstream Mathlib campaign, treated in \S\ref{sec:mathlib-campaign}) is engineering
 against a residue-theorem PR series in the Mathlib community repository.
 Track B (this section) is the in-house spectral-theory stack that sits
 beneath the spectral-bridge formulation of the Riemann hypothesis. Both
@@ -360,7 +360,7 @@ on the side of constructing a candidate Berry--Keating $H = xp$:
 any candidate self-adjoint operator on $L^2(\mathbb R^+)$ is the
 generator of a strongly continuous unitary group of dilations
 $\psi(x) \mapsto e^{t/2}\psi(e^t x)$ (Berry and Keating 1999
-\cite{berry_keating_1999}, Sakurai and Napolitano
+\cite{berry_keating_1999a}, Sakurai and Napolitano
 \cite{sakurai_napolitano_2017}), and the operator's spectrum is
 determined by the unitary group's representation theory. The two
 theorems therefore feed in from both sides: the spectral theorem
@@ -595,7 +595,7 @@ proofs through Mathlib without re-deriving them.
 The sixth layer is the Berry--Keating operator structure: a six-field
 Lean structure that connects the spectral theory of \S\S\ref{subsec:uos}--%
 \ref{subsec:spectral-stone} to the zeta zeros of \S\ref{subsec:hurwitz-spec}
-at the type level. Berry and Keating \cite{berry_keating_1999} conjectured
+at the type level. Berry and Keating \cite{berry_keating_1999a} conjectured
 in 1999 that the classical Hamiltonian $H = xp$ (the generator of
 dilation on the half-line) admits a quantisation whose eigenvalues are
 the imaginary parts of the nontrivial zeta zeros; the Connes 1999
@@ -614,7 +614,7 @@ ordering $\tfrac{1}{2}(xp + px)$, formally
 $\hat H = -i\hbar(x\,\partial_x + 1/2)$ on $L^2(\mathbb R^+, dx)$,
 does not produce a self-adjoint operator without boundary conditions
 at $x = 0$ and at $x = \infty$. Berry and Keating's 1999 proposal
-\cite{berry_keating_1999} introduces a regulator
+\cite{berry_keating_1999a} introduces a regulator
 $x_{\min} \leq x \leq x_{\max}$ with specific boundary conditions on
 the wavefunctions, producing a discrete spectrum whose mean spacing
 agrees with the mean spacing of the nontrivial zeta zeros (the
@@ -703,7 +703,7 @@ plan that names the target file as
 \Lean{PhysProof/Targets/RiemannHypothesis.lean} itself (EXTEND) and
 points to two candidate constructions: (a)~the regularised
 $H = xp$ realisation following Berry and Keating
-\cite{berry_keating_1999} with Sierra--Townsend
+\cite{berry_keating_1999a} with Sierra--Townsend
 \cite{sierra_townsend_2008} smoothing; (b)~the Connes noncommutative
 trace formula approach \cite{connes_1999}, gated on Mathlib gaining
 adele infrastructure (not present at v4.30). The retirement plan is
@@ -716,7 +716,7 @@ discharge it; the charter framing \cite{physproof_repo} is that
 PhysProof commits to building the spectral-theory and Hurwitz-zeta
 infrastructure that \emph{feeds} the axiom, not to discharging the
 axiom itself. The Berry--Keating axiom and its iter-15 structural-typing
-upgrade are the §8 set-piece of this paper; \S\ref{sec:axiom} walks
+upgrade are the §8 set-piece of this paper; \S\ref{sec:bk-axiom} walks
 the upgrade in detail.
 
 %---------------------------------------------------------------------
@@ -948,5 +948,5 @@ dilations and recover the self-adjoint generator via the Stone bijection
 of \S\ref{subsec:spectral-stone}. The cross-pillar reuse with
 Yang--Mills is intentional, and the engineering of the spectral stack
 is one investment with two pillar applications. The §8 axiom spotlight
-\S\ref{sec:axiom} walks the iter-15 upgrade in detail and frames the
+\S\ref{sec:bk-axiom} walks the iter-15 upgrade in detail and frames the
 axiom as the named open Clay-class question for the Riemann pillar.

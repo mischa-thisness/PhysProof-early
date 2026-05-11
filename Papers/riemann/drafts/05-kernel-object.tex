@@ -12,7 +12,7 @@
 % Sub-part 1: Construction
 %---------------------------------------------------------------------
 
-The graph of Figure~\ref{fig:riemann-subgraph} is not an illustration
+The graph of Figure~\ref{fig:rh-subgraph} is not an illustration
 drawn after the fact. It is the direct rendering of a JSON file that
 the project regenerates on every commit and that the Lean kernel itself
 references through file paths and module imports. The construction
@@ -70,7 +70,7 @@ The Riemann-specific fourth layer is the Track~A campaign overlay.
 \Lean{closed}, \Lean{rejected}); the Riemann-pillar subset of this
 ledger (three of nine entries: \Lean{residue\_theorem},
 \Lean{riemann\_zeta\_specialization}, \Lean{berry\_keating\_spectral\_bridge})
-is surfaced into the Figure~\ref{fig:riemann-subgraph} renderer as six
+is surfaced into the Figure~\ref{fig:rh-subgraph} renderer as six
 synthetic Track~A tiles --- five for the residue-theorem suite
 (Cauchy / singularities / residues / argument principle / Rouch\'e)
 plus one for \Lean{spectral\_theorem\_bounded\_self\_adjoint}. All six
@@ -95,7 +95,7 @@ history, and source-file location. The Riemann subgraph is visible
 either by filtering on \Lean{phase = 10} or by clicking the pillar tag
 \Lean{riemann} in the navigation.
 
-The second rendering is the static Figure~\ref{fig:riemann-subgraph}
+The second rendering is the static Figure~\ref{fig:rh-subgraph}
 of the paper. It is produced by
 \Lean{scripts/render-figure1-riemann.py}, a single Python script
 (stdlib + zero external dependencies) that reads \Lean{.sorry-db},
@@ -225,7 +225,7 @@ thirty minutes for the Lean compilation.
 Second, the dashboard reflects \Lean{HEAD} continuously, but the paper
 cites a specific commit hash. The figure caption, the abstract's
 ``27~nodes'' / ``16~clusters'' / ``3~axioms (1~L4-named, 2~L4-frontier
-placeholders)'' counts, and the \S\ref{sec:axioms} per-axiom use-counts
+placeholders)'' counts, and the \S\ref{sec:gaps} per-axiom use-counts
 are all verdicts at the paper's submission commit. The dashboard will
 continue to evolve --- the Track~A campaign may file PRs, the
 Berry-Keating axiom may eventually retire if and when the Hilbert-Polya

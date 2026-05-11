@@ -1,0 +1,321 @@
+% !TEX program = lualatex
+% The Riemann Hypothesis: The Berry-Keating Spectral Bridge as a Lean 4
+% Dependency Object — Papers/riemann/main.tex
+% Build: latexmk -pdf -shell-escape main.tex   (requires minted)
+%   or:  lualatex main && biber main && lualatex main && lualatex main
+%   or:  ./build.sh
+%
+% Pillar paper 4 of 5 for PhysProof. CC-BY-SA 4.0.
+% Chapter spec: ../riemann/CHAPTER-PLAN.md (v2, HEAD-verified)
+%
+% Body content lives in drafts/*.tex, slotted in via \input. This keeps
+% main.tex a thin shell of preamble + structure; drafts are editable
+% independently.
+
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{svg}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes,shadows.blur}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=alphabetic,sorting=nyt]{biblatex}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\usepackage{cleveref}
+\usepackage{csquotes}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{mdframed}
+
+% --- Geometry & typography ---
+\geometry{a4paper,margin=30mm,top=32mm,bottom=32mm}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setstretch{1.08}
+
+% --- Colours (matching Papers/awareness/ and Papers/yang-mills/) ---
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{inkSoft}{HTML}{3A3A3A}
+\definecolor{inkDim}{HTML}{6A6A6A}
+\definecolor{accent}{HTML}{8B6914}
+\definecolor{green}{HTML}{1F6E43}
+\definecolor{yellow}{HTML}{B8860B}
+\definecolor{orange}{HTML}{C46A1D}
+\definecolor{red}{HTML}{B23A2B}
+\definecolor{paper}{HTML}{FBF9F3}
+\definecolor{quoteBg}{HTML}{F4EFE3}
+
+% --- Headings ---
+\titleformat{\section}{\normalfont\bfseries\Large}{\thesection\quad$\cdot$\quad}{0pt}{}
+\titleformat{\subsection}{\normalfont\itshape\large}{\thesubsection\quad}{0pt}{}
+
+% --- Theorem-like environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem*{remark}{Remark}
+
+% --- Quote style ---
+\renewenvironment{quotation}{%
+  \par\begingroup\small\itshape\vskip3pt\leftskip2em\rightskip2em
+  \color{inkSoft}}%
+  {\endgroup\par\vskip3pt}
+
+% --- Bibliography ---
+\addbibresource{refs.bib}
+
+% --- Headers / footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\thepage}
+\fancyhead[LO]{\footnotesize\textit{The Riemann Hypothesis: A Lean~4 Dependency Object}}
+\fancyhead[RE]{\footnotesize\textit{\leftmark}}
+\renewcommand{\headrulewidth}{0.2pt}
+
+% --- Title data ---
+\title{\vspace{-10mm}\textbf{\Huge The Riemann Hypothesis}\\[4pt]
+  \LARGE\itshape The Berry--Keating spectral bridge as a Lean~4 dependency object}
+
+\author{Mischa\\
+  {\normalsize with co-authorship by Claude Opus 4.7 (1M context)}\\
+  {\small per \texttt{Claude.Nature.md} (CC-BY-SA 4.0)}\\[2pt]
+  {\normalsize\itshape PhysProof: Physics, Computation, and Information --- Formalised}}
+\date{Version 0.1 \,\textbullet\, \today \,\textbullet\, Lean anchors live in
+  \texttt{PhysProof/\{Analysis/UnboundedOperator,\,Targets\}/} (1 sorry-free
+  unconditional companion in Riemann scope; 3 named-open axioms; 1 lone red
+  Berry--Keating axiom; 6 Track~A drafted Mathlib contributions)}
+
+% --- Custom commands ---
+\newcommand{\Lean}[1]{\texttt{\footnotesize #1}}
+\newcommand{\inlinecite}[1]{\mbox{\scriptsize[#1]}}
+\newcommand{\nodegreen}{\textcolor{green}{$\bullet$}}
+\newcommand{\nodeyellow}{\textcolor{yellow}{$\bullet$}}
+\newcommand{\nodeorange}{\textcolor{orange}{$\bullet$}}
+\newcommand{\nodered}{\textcolor{red}{$\bullet$}}
+
+\begin{document}
+\maketitle
+
+%---------------------------------------------------------------------
+% Disclaimer / scope
+%---------------------------------------------------------------------
+\begin{mdframed}[linewidth=0.4pt,linecolor=accent,backgroundcolor=quoteBg,leftline=true,topline=false,bottomline=false,rightline=false,innermargin=8pt,outermargin=0pt]
+\small\noindent\textbf{Scope statement.}\enspace
+The paper does not claim a proof of the Riemann Hypothesis. The Clay
+Millennium problem and the Hilbert--P\'olya conjecture both remain open.
+What the paper presents is the \emph{dependency graph} of one specific
+spectral attack along Berry--Keating lines, made kernel-checkable in
+Lean~4: 27 nodes in the Riemann-pillar subgraph across 16 module
+clusters, 1 sorry-free unconditional companion in Riemann scope, 3
+named-open axioms with retirement plans, 1 lone red Berry--Keating
+axiom (the conjecture-class step), and 6 orange Track~A tiles
+recording a drafted-but-not-filed Mathlib upstream residue-theorem
+campaign. Every verdict in the paper is reproducible in under 50~ms by
+running \Lean{python3 scripts/release-audit.py --pillar riemann} against
+\href{https://git.sr.ht/~thisness-us/PhysProof-alpha}{the public mirror}
+--- no Lean build required. The Riemann Hypothesis is not closed here;
+the graph against which any future spectral attack on RH must be
+located is.
+\end{mdframed}
+
+\begin{abstract}
+\noindent A spectral-interpretation proof of the Riemann Hypothesis in
+Lean~4 would require a dependency graph --- every axiom, every
+supporting theorem, every named gap, every retirement plan --- made
+kernel-checkable. PhysProof builds that graph. We have not proved the
+Riemann Hypothesis. We have not constructed the Berry--Keating
+operator. We have formalised the ten-step structural DAG along
+Berry--Keating lines, populated 3 named-open axioms in the Riemann
+scope with retirement plans, anchored the Path~$\beta$ projection
+surface (one witness theorem plus eight projection theorems, nine
+kernel-checked names total) on top of the iter-15 structural-typing
+upgrade of the Berry--Keating axiom, and laid the in-house spectral
+substrate (unbounded operators, projection-valued measures, the
+spectral theorem and Stone's theorem as twin capstones shared with the
+Yang--Mills pillar). The Hilbert--P\'olya conjecture itself is a
+named-open axiom (\Lean{berry\_keating\_operator\_existence\_axiom})
+with a $\sim$400~LOC charter-Layer-1+15 retirement plan, framed as
+\emph{commitment-not-completion}. A second commitment-not-completion
+layer is the Riemann pillar's signature: 6 orange Track~A tiles
+recording an in-flight Mathlib upstream residue-theorem PR series
+(Cauchy / singularities / residues / argument principle / Rouch\'e),
+drafted but not yet filed against the v4.0.0 release-audit's
+$\geq$~3-PR exit criterion. The contribution of the paper is the
+graph: an auditable structural object against which any future spectral
+attack on RH can be located, critiqued, and extended.
+
+\smallskip\noindent\textbf{Keywords.} Riemann Hypothesis; Berry--Keating
+spectral interpretation; Hilbert--P\'olya conjecture; Lean~4; formal
+verification; dependency graph; honest-count classifier; Mathlib
+upstream campaign; commitment-not-completion; Clay Millennium Problem.
+\end{abstract}
+
+\tableofcontents
+
+%=====================================================================
+% PART I — WHAT THIS PAPER IS
+%=====================================================================
+\part*{Part I --- What this paper is}
+\addcontentsline{toc}{section}{Part I --- What this paper is}
+
+%---------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+\input{drafts/01-introduction}
+
+\begin{figure}[t]
+\centering
+\includesvg[width=0.96\textwidth]{predrafting/04-figure1-prototype.svg}
+\caption{The Riemann pillar subgraph at HEAD: 27~nodes across 16~module
+clusters, laid out as a two-column two-track decomposition. Track~B
+(left, in-house RH stack) carries the unbounded-operator spectral
+substrate, the projection-valued measure machinery, the twin capstones
+(spectral theorem + Stone's theorem) shared with the Yang--Mills pillar,
+the Hurwitz-zeta specialisation that consumes Mathlib's
+\Lean{riemannZeta}, the Berry--Keating operator structure with its
+iter-15 Path~$\beta$ surface, and the conditional spectral bridge.
+Track~A (right, drafted-orange Mathlib upstream campaign) is the
+six-tile residue-theorem suite cluster --- Cauchy / singularities /
+residues / argument principle / Rouch\'e plus a bounded-self-adjoint
+spectral-theorem entry, \emph{drafted-but-not-filed}. Green~(16) =
+sorry-free, classifier-genuine or axiom-discharged-with-named-referent;
+yellow~(4) = named-open with retirement plans (Berry--Keating property
+witness, conditional spectral bridge, plus two L4 placeholders
+\Lean{MontgomeryPairCorrelationHolds} and
+\Lean{ConnesTraceFormulaHolds}); orange~(6) = Track~A drafted PRs;
+red~(1) = \Lean{berry\_keating\_operator\_existence\_axiom}, the lone
+conjecture-class step (the Hilbert--P\'olya conjecture itself), declared
+inline at \Lean{PhysProof/Targets/RiemannHypothesis.lean:365}. Every
+claim in the paper is reproducible at HEAD via
+\Lean{python3 scripts/release-audit.py --pillar riemann}
+(sub-50~ms, stdlib-only Python, no Lean build required).}
+\label{fig:rh-subgraph}
+\end{figure}
+
+%---------------------------------------------------------------------
+\section{Statement of contributions}\label{sec:contributions}
+\input{drafts/02-contributions}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}clXl@{}}
+\toprule
+\# & Contribution & Where & Verification \\
+\midrule
+C1 & Berry--Keating dependency graph as object (27-node Riemann subgraph; 16-cluster, two-track decomposition) & \S\ref{sec:dag}, \S\ref{sec:kernel-object} & \Lean{make priority}, dashboard \\
+C2 & Track~B in-house RH stack (8 sub-sections, 1 sorry-free \Lean{*\_unconditional} companion in scope) & \S\ref{sec:stack} & \Lean{lake build} \\
+C3 & 3 named-open axioms (1 L4 Berry--Keating + 2 L4 placeholders) plus 3 infrastructure blockers & \S\ref{sec:gaps}, \S\ref{sec:bk-axiom} & \Lean{make axiom-stratification} \\
+C4 & Mathlib upstream residue-theorem campaign as tracked engineering object (\emph{commitment-not-completion}; 8 drafted / 0 filed; gap to v4.0.0 = 3 PRs) & \S\ref{sec:mathlib-campaign} & \Lean{python3 scripts/mathlib-contribution-tracker.py --status} \\
+C5 & Empirical anchoring via 193 experiments / 7 domains, with numerical-zero and GUE / random-matrix anchors specific to the Riemann pillar & \S\ref{sec:empirical} & \Lean{make benchmark} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+%=====================================================================
+% PART II — THE GRAPH
+%=====================================================================
+\part*{Part II --- The graph}
+\addcontentsline{toc}{section}{Part II --- The graph}
+
+%---------------------------------------------------------------------
+\section{The 10-step Berry--Keating DAG}\label{sec:dag}
+\input{drafts/03-dag}
+
+%---------------------------------------------------------------------
+\section{Node taxonomy: the four-detector honest-count classifier}\label{sec:classifier}
+\input{drafts/04-classifier}
+
+%---------------------------------------------------------------------
+\section{The dependency graph as a kernel-checkable object}\label{sec:kernel-object}
+\input{drafts/05-kernel-object}
+
+%=====================================================================
+% PART III — TRACK B IN-HOUSE RH STACK
+%=====================================================================
+\part*{Part III --- Track B in-house RH stack}
+\addcontentsline{toc}{section}{Part III --- Track B in-house RH stack}
+
+%---------------------------------------------------------------------
+\input{drafts/06-stack}
+
+%=====================================================================
+% PART IV — NAMED-OPEN WORK
+%=====================================================================
+\part*{Part IV --- Named-open work}
+\addcontentsline{toc}{section}{Part IV --- Named-open work}
+
+%---------------------------------------------------------------------
+\section{Track B in-PhysProof gaps}\label{sec:gaps}
+\input{drafts/07-gaps}
+
+%---------------------------------------------------------------------
+\section{The Berry--Keating axiom}\label{sec:bk-axiom}
+\input{drafts/08-bk-axiom}
+
+%=====================================================================
+% PART V — EMPIRICAL ANCHORING
+%=====================================================================
+\part*{Part V --- Empirical anchoring}
+\addcontentsline{toc}{section}{Part V --- Empirical anchoring}
+
+%---------------------------------------------------------------------
+\section{Empirical anchoring: numerical zeros, GUE, density}\label{sec:empirical}
+\input{drafts/09-empirical}
+
+%=====================================================================
+% PART VI — REPRODUCIBILITY
+%=====================================================================
+\part*{Part VI --- Reproducibility}
+\addcontentsline{toc}{section}{Part VI --- Reproducibility}
+
+%---------------------------------------------------------------------
+\section{\Lean{release-audit.py --pillar riemann}}\label{sec:reproducibility}
+\input{drafts/10-reproducibility}
+
+%---------------------------------------------------------------------
+\section{The Mathlib upstream campaign}\label{sec:mathlib-campaign}
+
+The Yang--Mills paper's \S~10.5 walks the Lluis Eriksson \emph{Master
+Map} cross-walk. The Riemann pillar's \S~10.5 is structurally different:
+no external audit framework like the Master Map exists for analytic
+number theory, but the pillar maintains its own Mathlib upstream
+campaign --- a residue-theorem PR series whose three Riemann-relevant
+ledger entries are tracked in
+\Lean{.mathlib-contributions.json}. The campaign is the Riemann
+pillar's signature engineering-open contribution: drafted, named, and
+visibly tracked, but not yet filed. The framing this section maintains
+is \emph{commitment-not-completion}.
+
+\input{drafts/10.5-mathlib-campaign}
+
+%=====================================================================
+% PART VII — DISCUSSION
+%=====================================================================
+\part*{Part VII --- Discussion}
+\addcontentsline{toc}{section}{Part VII --- Discussion}
+
+%---------------------------------------------------------------------
+\section{Limitations and witness depth: 167 years and counting}\label{sec:limits}
+\input{drafts/11-limits}
+
+%---------------------------------------------------------------------
+\section{Conclusion}\label{sec:conclusion}
+\input{drafts/12-conclusion}
+
+% --- Bibliography ---
+\printbibliography
+
+\end{document}

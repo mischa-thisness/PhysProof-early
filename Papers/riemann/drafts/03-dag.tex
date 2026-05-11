@@ -21,7 +21,7 @@ content in different orders. The decomposition below is the one
 PhysProof's module graph commits to: a foundation-up walk that begins
 with unbounded operator infrastructure and ends, ten steps later, at the
 conditional RH theorem that closes against the named open
-Berry-Keating axiom \cite{berry_keating_1999}. Each subsection treats
+Berry-Keating axiom \cite{berry_keating_1999a}. Each subsection treats
 one step: an $\sim 80$-word mathematical statement, an $\sim 25$-word
 note on what the step says about the Berry-Keating programme, an
 $\sim 25$-word note on the step's structural location, the Lean
@@ -94,14 +94,14 @@ Lean anchor: \Lean{PhysProof/Analysis/UnboundedOperator/Basic.lean}
 \Lean{unbounded\_basic} and \Lean{spectrum}. Classifier verdict:
 \texttt{genuine} --- the file's headlines are \texttt{def}s and
 \texttt{theorem}s with no sorry tokens. Forward pointer:
-\S\ref{sec:capstones-cap-1} expands the structural definitions and the
+\S\ref{subsec:uos} expands the structural definitions and the
 \Lean{spectrum\_real} proof.
 
 %---------------------------------------------------------------------
 % Step 2 — PVM integration
 %---------------------------------------------------------------------
 
-\medskip\noindent\textbf{Step 2 --- PVM integration.}\quad
+\medskip\noindent\textbf{Step 2 --- PVM integration.}\label{sec:dag-2}\quad
 \nodegreen\quad
 A projection-valued measure (PVM) on a measurable space
 $(\Omega, \mathcal{B})$ valued in $B(\mathcal{H})$ is a map
@@ -128,7 +128,7 @@ Lean anchor:
 (\Lean{integralBounded}, \Lean{integralUnbounded}). Classifier
 verdict: \texttt{genuine} (the module is a definitional layer with
 proved supporting lemmas; no theorem of \S\ref{sec:dag-2} carries an
-open sorry). Forward pointer: \S\ref{sec:capstones-cap-2}.
+open sorry). Forward pointer: \S\ref{subsec:pvm}.
 
 %---------------------------------------------------------------------
 % Step 3 — Spectral theorem (bounded SA case) — twin capstone, shared with YM
@@ -165,7 +165,7 @@ Lean anchor:
 \Lean{spectral\_theorem\_axiom} at line~2607. Classifier verdict:
 \texttt{axiom-discharged} for the headline theorem; the
 unconditional companion is the target of the Track~A drafted
-upstream PR. Forward pointer: \S\ref{sec:capstones-cap-3} for the
+upstream PR. Forward pointer: \S\ref{subsec:spectral-stone} for the
 proof sketch; \S\ref{sec:dag-9} for the Track~A campaign treatment.
 
 %---------------------------------------------------------------------
@@ -207,14 +207,14 @@ verdict: \texttt{specified} (conditional form) /
 \texttt{axiom-discharged} (the unconditional companion). The
 Berry-Keating axiom retirement plan in \Lean{MathLibDebt.lean:424}
 explicitly names this axiom as the self-adjointness construction
-dependency. Forward pointer: \S\ref{sec:capstones-cap-4} for the
-proof architecture; \S\ref{sec:axioms} for the named axiom inventory.
+dependency. Forward pointer: \S\ref{subsec:spectral-stone} for the
+proof architecture; \S\ref{sec:gaps} for the named axiom inventory.
 
 %---------------------------------------------------------------------
 % Step 5 — Prime Number Theorem (external)
 %---------------------------------------------------------------------
 
-\medskip\noindent\textbf{Step 5 --- Prime Number Theorem.}\quad
+\medskip\noindent\textbf{Step 5 --- Prime Number Theorem.}\label{sec:dag-5}\quad
 \nodegreen\quad
 The Prime Number Theorem (PNT) states that the prime-counting function
 $\pi(x)$ satisfies $\pi(x) \sim x / \log x$ as $x \to \infty$, and
@@ -242,7 +242,7 @@ Lean anchor: external. \Lean{PNT+}
 \Lean{strongpnt} (\url{https://github.com/math-inc/strongpnt}).
 Classifier verdict: external; not in PhysProof's
 \Lean{.proof-kind-summary.json}. Forward pointer:
-\S\ref{sec:capstones-cap-5} treats the external-formalisation citation
+\S\ref{subsec:pnt} treats the external-formalisation citation
 practice.
 
 %---------------------------------------------------------------------
@@ -283,7 +283,7 @@ the single PhysProof reference is the
 \Lean{NontrivialZetaZero.isZero} field at line~144 of
 \Lean{Targets/RiemannHypothesis.lean}. Classifier verdict:
 external Mathlib; PhysProof's reference site is structural
-(\texttt{genuine} as a field declaration). Forward pointer: \S\ref{sec:capstones-cap-6}
+(\texttt{genuine} as a field declaration). Forward pointer: \S\ref{subsec:hurwitz-spec}
 spells the ``consume, do not extend'' commitment in full and explains
 why an in-house \Lean{Targets/RiemannZeta.lean} is not on the
 build queue.
@@ -328,8 +328,8 @@ verdict: \texttt{genuine} (the structure itself is a typechecking
 \Lean{structure} declaration; no theorem of the structure is open).
 The \texttt{yellow} verdict on this step refers to its consumer ---
 Step~8 axiomatises the existence of a witness for this structure
---- not the structure declaration. Forward pointer: \S\ref{sec:capstones-cap-6.6}
-and \S\ref{sec:capstones-cap-6.7}.
+--- not the structure declaration. Forward pointer: \S\ref{subsec:bk-operator}
+and \S\ref{subsec:path-beta}.
 
 %---------------------------------------------------------------------
 % Step 8 — Path β surface (1 witness + 8 projections = 9 names)
@@ -370,7 +370,7 @@ re-destructuring the axiom each time.
 Depends on Steps~1--7 plus the typed property
 \Lean{BerryKeatingOperatorExistenceProperty}; feeds Step~10 (the
 conditional bridge axiom-discharges through one of the eight
-projections) and \S\ref{sec:axioms} (the axiom is the single
+projections) and \S\ref{sec:gaps} (the axiom is the single
 Riemann-pillar L4-frontier name in the project's axiom ledger).
 
 Lean anchor: the axiom at
@@ -382,8 +382,8 @@ verdict for the axiom itself: \texttt{red} (the single red node in
 the Riemann pillar's dependency graph); for the eight projections:
 \texttt{genuine}; for the witness theorem and the unconditional
 companion: \texttt{axiom-discharged} with named referent. Forward
-pointer: \S\ref{sec:capstones-cap-7} walks the iter-15 upgrade in
-detail; \S\ref{sec:clay} treats the axiom as the §8 set-piece.
+pointer: \S\ref{subsec:path-beta} walks the iter-15 upgrade in
+detail; \S\ref{sec:bk-axiom} treats the axiom as the §8 set-piece.
 
 %---------------------------------------------------------------------
 % Step 9 — Residue theorem campaign (Track A)
@@ -428,7 +428,7 @@ entries (\Lean{riemann\_zeta\_specialization},
 infrastructure targets per the s397 charter, not Mathlib upstream
 candidates; only \Lean{residue\_theorem} is a true upstream entry.
 Classifier verdict: \texttt{drafted} (the ledger entry exists; the PR
-does not). Forward pointer: \S\ref{sec:eriksson} (which in the Riemann
+does not). Forward pointer: \S\ref{sec:mathlib-campaign} (which in the Riemann
 pillar is the §10.5 Mathlib-upstream-campaign treatment) walks the
 ledger contents in full and states the gap to the v4.0.0 release
 audit's $\geq 3$-PR-filed exit criterion (currently 3).
@@ -486,7 +486,7 @@ $\forall$-form composition); \texttt{axiom-discharged} for
 the property witness via \Lean{obtain} and weakens the existential,
 classifier-verdict-genuine under the s247 discipline because the first
 tactic is \Lean{obtain}, not \Lean{exact some\_axiom}). Forward
-pointer: \S\ref{sec:capstones-cap-8} for the proof architecture in
+pointer: \S\ref{subsec:bridge} for the proof architecture in
 full; \S\ref{sec:limits} for the witness-depth caveat between the
 conditional and the unconditional companion.
 
@@ -508,8 +508,8 @@ visible, but with zero pull requests filed. Step~8 is the named open
 the in-house build queue would prioritise if a discharge plan
 existed; Step~10 is the conditional RH that closes against it. The
 supporting theorems that make Steps~1--7 and 10 green-or-yellow are
-the subject of \S\ref{sec:capstones}; the named axioms that anchor
+the subject of \S\ref{sec:stack}; the named axioms that anchor
 Steps~3, 4, and 8 in their conditional-form variants are the subject of
-\S\ref{sec:axioms} and \S\ref{sec:clay}; the empirical anchors of
+\S\ref{sec:gaps} and \S\ref{sec:bk-axiom}; the empirical anchors of
 Step~10 are the subject of \S\ref{sec:empirical}; and the Mathlib
-upstream campaign of Step~9 is the subject of \S\ref{sec:eriksson}.
+upstream campaign of Step~9 is the subject of \S\ref{sec:mathlib-campaign}.
