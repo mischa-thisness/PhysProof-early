@@ -1,0 +1,305 @@
+% §4 Node taxonomy: the four-detector honest-count classifier
+% Drafted per CHAPTER-PLAN.md v2 §4 spec.
+% 2000-2500 words. σ-body (s247 audit narrative) + τ-close (formal-methods generalisation).
+% Real PhysProof theorem names; short Lean snippets up to 5 lines per example.
+% Tone: technical-deadpan. §4 is supporting machinery; not the subject.
+
+%---------------------------------------------------------------------
+% Sub-part 1: The five buckets (~300 words)
+%---------------------------------------------------------------------
+
+Every declaration in the Yang-Mills pillar lands in one of five honest-count
+buckets. The Lean kernel does not distinguish them --- to the kernel, a
+declaration either typechecks or does not. The classifier in this section is
+the layer that does distinguish, and the buckets are how its verdicts are
+reported.
+
+\textbf{Genuine} --- the proof does real mathematical work. The body
+contains tactics that reduce a non-trivial goal to a sequence of named
+lemmas, computations, or rewrites that collectively cover the gap between
+hypotheses and conclusion. The 712 PhysProof declarations in this bucket
+(per \Lean{.proof-kind-summary.json} at HEAD) are the headline ``proved''
+count the project reports without footnotes.
+
+\textbf{Specified} --- the proof is structurally a conditional-form
+tautology. The theorem takes its conclusion as a hypothesis (often hidden
+inside a record or with existentially-bound witnesses passed in by name)
+and packages the binders into the return type via anonymous-constructor
+syntax. The conclusion is technically derived but the derivation is
+hypothesis projection rather than mathematical work. PhysProof currently
+carries 20 such declarations, each paired with an honest
+\Lean{*\_unconditional} companion (\S\ref{sec:limits}).
+
+\textbf{Axiom-discharged} --- the body is a direct invocation of a named
+project axiom whose statement is the theorem's conclusion. The proof is
+\Lean{some\_axiom args}; the kernel accepts it; \Lean{\#print axioms}
+honestly reports the dependency. 68 declarations live here. The axiom
+carries the unproved work; the theorem is the wrapper that exposes it
+under a callable name.
+
+\textbf{Vacuous} --- the proof closes by \Lean{exfalso} on an
+unsatisfiable hypothesis (the False-implies-anything pattern), or the
+conclusion itself reduces to \Lean{True}, or a structure field is typed
+\Lean{True := trivial}. After the session-265 cleanup the YM pillar
+carries exactly one such declaration, retained as a documented sentinel.
+
+\textbf{Open} --- the body is \Lean{sorry}. The declaration typechecks
+under the kernel's sorry-axiom but the project records it as an
+acknowledged debt with status, tags, difficulty, and attempt history in
+\Lean{.sorry-db}.
+
+%---------------------------------------------------------------------
+% Sub-part 2: The four detectors (~700 words)
+%---------------------------------------------------------------------
+
+Four Python scanners populate the four non-genuine buckets. Each is a
+standalone tool runnable in isolation; each writes a JSON report; the
+aggregate classifier in the next sub-part joins their outputs into a
+single per-declaration verdict. The scanners are deliberately
+syntactic --- they read Lean source and report structural patterns;
+they do not invoke the elaborator. This is part of their value: they
+remain fast (sub-second on the full PhysProof tree) and they catch
+patterns that elaboration accepts.
+
+\textit{Conditional-form detection} ---
+\Lean{scripts/detect-conditional-form.py} flags theorems whose proof is
+structurally a tuple of hypothesis names. The detector parses each
+\Lean{theorem} declaration, extracts the named binders from the
+signature, locates the proof body after \Lean{:=}, and tests two patterns
+in order: an anonymous-constructor primary pattern where at least 50\%
+of the angle-bracket-delimited elements are hypothesis names with at
+least two such references; and a term-mode-forwarding secondary pattern
+where the proof is a single function application whose arguments are all
+hypothesis names and whose conclusion contains an existential.
+\Lean{yang\_mills\_existence\_and\_mass\_gap} at
+\Lean{PhysProof/Targets/YangMillsMassGap.lean:241} is the canonical
+example. The theorem takes a Wightman theory \texttt{qft}, a positivity
+witness \texttt{h\(\Delta\) : 0 < \(\Delta\)}, a mass-gap hypothesis
+\texttt{hgap : qft.hasMassGap \(\Delta\)}, and a classical-limit hypothesis
+\texttt{hcl} among its premises, and concludes the existence of a Hilbert
+space, a Wightman theory, a positive \(\Delta\), and a classical limit
+matching the conjunction the premises already deliver. The proof is the
+anonymous constructor
+\begin{verbatim}
+  <H_space, hnag, hips, hcs, qft, hnt, <D, hD, hgap>, hcl>
+\end{verbatim}
+The Clay-class theorem is technically true given its hypotheses, but the
+hypotheses encode the conclusion. The detector flags this with a 10/10
+hypothesis-name ratio in the anonymous constructor.
+
+\textit{Axiom-discharge detection} ---
+\Lean{scripts/detect-axiom-discharge.py} enumerates every \Lean{axiom}
+declaration in the project (public and private), then for each theorem
+checks whether the proof's first identifier-token matches a project axiom
+name. It also catches \Lean{by exact axiom\_name ...} and
+\Lean{by apply axiom\_name ...} variants, and the multi-line \Lean{by}
+block with a leading \Lean{exact}, \Lean{apply}, or \Lean{refine}.
+Mathlib axioms are excluded --- the scanner cares about PhysProof's own
+named open commitments. The canonical example is
+\Lean{simply\_connected} at
+\Lean{PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1228}: a theorem
+asserting $\pi_1(\mathrm{SU}(n)) = 0$ for $n \geq 2$ whose body is
+\Lean{su\_n\_simply\_connected\_axiom n \_hn} ---
+a single application of an axiom whose statement is the theorem's
+conclusion. The Lean kernel accepts the proof; \Lean{\#print axioms}
+reports the dependency; the detector reports the structural identity
+between proof-token and axiom-token.
+
+\textit{Vacuous detection} --- two scanners cover this bucket.
+\Lean{scripts/detect-vacuous.py} flags declarations whose conclusion is
+\Lean{True}, or whose conclusion is an existential or unique-existential
+with \Lean{True} body, or whose declared type contains a \(\wedge\)~\Lean{True}
+conjunct on either side, or which are structure fields typed
+\Lean{True := trivial}. The pattern \(\exists!\,\)\Lean{E, True} is flagged
+critical: it asks for unique existence of a value whose constraint is
+empty, which is a question with no content.
+\Lean{scripts/detect-exfalso-vacuous.py} flags theorems whose proof
+opens \Lean{by exfalso} or \Lean{by absurd} within its first four
+non-empty tactic lines, scored high-severity when an accompanying
+docstring or inline comment self-indicts via phrases like ``structural
+mismatch'', ``contradiction from hypothesis'', or ``vacuously true''.
+The historical exemplar is \Lean{bit\_implies\_it} (removed
+session~269 after detection) at
+\Lean{PhysProof/Targets/ItFromBitBridge.lean:347 (pre-removal)}. The
+proof opened
+\begin{verbatim}
+  by exfalso
+     obtain <D, ...> := hgap [0] ...
+     linarith
+\end{verbatim}
+where instantiating \Lean{hgap} on the singleton spectrum \Lean{[0]}
+forced \(\Delta \leq 0\), contradicting \(0 < \Delta\), so any
+conclusion followed. The theorem typechecked; \Lean{\#print axioms} was
+clean; the detector found the pattern via the leading \Lean{exfalso}.
+
+\textit{Unused-hypothesis detection} ---
+\Lean{scripts/detect-unused-hypothesis.py} is the fourth scanner; it
+catches cosmetic binders that never appear in the proof body, the
+conclusion, or any other binder's type. An ``unused'' hypothesis is one
+the theorem declares but the theorem does not need; its presence
+strengthens the type signature without strengthening the proof. The
+detector records a confidence field --- \Lean{high} for term-mode or
+explicit-tactic proofs, \Lean{low} for proofs using \Lean{linarith},
+\Lean{simp}, \Lean{omega}, \Lean{positivity}, or other tactics that
+reach into the local context implicitly --- and prioritises high-confidence
+findings. \Lean{thermodynamic\_limit\_exists} at
+\Lean{PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean:141}
+is a high-confidence flag: the theorem takes the dimension constraint
+\texttt{hd : 2 \(\leq\) d}, the Schwinger-family witness \texttt{family},
+and the uniform-gap positivity hypothesis \texttt{h\(\Delta_0\) : 0 < \(\Delta_0\)}
+among its binders, and the proof \Lean{exact huniform 1 one\_pos}
+mentions none of them. The detector
+output here is read as a statement-strength flag rather than a fraud
+finding: the binders are honest about what data the proof \emph{would}
+need at the intended witness level, while the proof at the declared
+witness level discharges via a single uniform-gap instance.
+\Lean{thermodynamic\_limit\_exists\_unconditional} carries the rich
+witness; \Lean{thermodynamic\_limit\_exists} is the reduction lemma.
+
+%---------------------------------------------------------------------
+% Sub-part 3: The aggregate classifier (~400 words)
+%---------------------------------------------------------------------
+
+\Lean{scripts/classify-proof-kind.py} joins the four detector reports
+with the \Lean{.sorry-db} status field and writes one verdict per
+declaration. The join is a fixed priority rule: \Lean{status != "done"}
+is authoritative for non-done entries (the status itself --- \Lean{open},
+\Lean{ready}, \Lean{blocked}, \Lean{stuck} --- carries through); for done
+entries, the classifier checks \Lean{vacuous} membership first
+(high-severity \Lean{exfalso} hits or detected True-conclusion patterns),
+then \Lean{specified} membership (conditional-form-detector hits), then
+\Lean{axiom\_discharged} membership (axiom-discharge-detector hits), and
+falls through to \Lean{genuine} as the default. The priority chooses
+vacuous over specified over axiom-discharged so that the most
+information-poor classification wins when more than one pattern fires ---
+a theorem that exfalso-closes from a tuple of hypotheses is reported
+\Lean{vacuous}, not \Lean{specified}, because the exfalso closure is the
+deeper fact about the proof.
+
+The output schema lives at \Lean{.proof-kind-summary.json}. The file
+carries: a \Lean{generated} ISO timestamp, a \Lean{counts} object with
+per-bucket totals (\Lean{genuine}, \Lean{specified}, \Lean{axiom\_discharged},
+\Lean{vacuous}, \Lean{stuck}, \Lean{ready}, \Lean{blocked}, \Lean{open},
+\Lean{other}), a \Lean{total\_declarations} integer, a
+\Lean{honest\_genuine\_count} integer mirroring \Lean{counts.genuine}
+for headline use, a \Lean{headline\_done} integer summing
+\Lean{genuine + specified + axiom\_discharged + vacuous} so the project
+can compare the inflated headline to the honest figure, a
+\Lean{silent\_findings} object counting detector hits not tracked in
+\Lean{.sorry-db}, and a \Lean{methodology} block documenting what each
+bucket means. The classifier writes the verdict back into the
+\Lean{.sorry-db} entry as a \Lean{proof\_kind} field, so downstream
+queries (the dashboard, the briefing composer, the per-pillar release
+audit) read from a single source of truth.
+
+At present \Lean{.proof-kind-summary.json} reports
+\Lean{712 genuine + 20 specified + 68 axiom\_discharged + 1 vacuous}
+across 806 declarations, with the headline ``done'' count at 801 and
+the honest ``proved'' count at 712, the silent-findings counts all
+zero, and three open \Lean{stuck} sorrys (the paper-§8 permanent
+admissions in \Lean{HonestGaps.lean}, scope-out of the Yang-Mills
+pillar). \Lean{make honesty} runs the four detectors plus the
+classifier in one shell-call; \Lean{make honest} prints the markdown
+breakdown for the briefing.
+
+%---------------------------------------------------------------------
+% Sub-part 4: What this catches (~400 words) -- σ-framing, audit narrative
+%---------------------------------------------------------------------
+
+The four detectors were added together in the session-247 audit. The
+audit was triggered by a deep read of the headline counters: the
+project was reporting ``686 done, 2 stuck, 0 vacuous'' across the
+detectors that existed at the time (token-counting and
+\Lean{detect-vacuous.py}), and the deep read showed that the headline
+concealed 20 conditional-form repackagings, 71 axiom-discharges
+(12 tracked in \Lean{.sorry-db}, \textbf{60 silent}: detected by the
+new scanner but not recorded anywhere as outstanding work), and 1
+exfalso-on-false-hypothesis. The honest ``proved'' count, after
+subtracting the three non-genuine buckets, was 594. The headline was
+inflated by 92 declarations relative to the honest figure.
+
+The audit shipped the three new scanners plus the classifier on one
+session and planted five \Lean{*\_unconditional} sorry companions for
+the top-five conditional-form capstones
+(\Lean{yang\_mills\_existence\_and\_mass\_gap\_unconditional},
+\Lean{yang\_mills\_3d\_mass\_gap\_unconditional},
+\Lean{os\_reconstruction\_with\_mass\_gap\_unconditional},
+\Lean{cpt\_theorem\_unconditional},
+\Lean{berryKeatingConjecture\_unconditional}). The other 15
+conditional-form capstones gained companions across sessions 248--250.
+The 60 silent axiom-discharged theorems were converted into tracked
+\Lean{.sorry-db} entries or retired across sessions 248--265; the
+silent-findings counter has held at zero since.
+
+Two concrete cases illustrate what the audit caught. The first is
+\Lean{simply\_connected} above: a theorem asserting
+$\pi_1(\mathrm{SU}(n)) = 0$ for $n \geq 2$, whose body discharges to
+the named axiom \Lean{su\_n\_simply\_connected\_axiom}. Before the
+audit, this theorem was indistinguishable in the headline count from
+a genuine proof of the same fact. After the audit, the \Lean{proof\_kind}
+field reports \Lean{axiom\_discharged}, the axiom's retirement plan
+points to four named Mathlib infrastructure pieces (fibration LES;
+$\pi_1(S^n) = 0$ for $n \geq 2$; the SU(2) $\cong S^3$ homeomorphism;
+the smooth principal bundle structure on $\mathrm{SU}(n+1)$), and the
+dashboard renders the node yellow rather than green.
+
+The second is \Lean{cpt\_implies\_equal\_masses} at
+\Lean{PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1612}. The theorem
+takes a CPT operator $\Theta$ and its translation-intertwining
+property as hypotheses and concludes the existence of such a $\Theta$
+with the same property. The proof is the anonymous constructor
+\Lean{<Theta, h\_intertwine>}.
+The session-151 audit had previously flagged the strategy as circular
+(the intertwining is what Jost's construction \emph{produces}; it is
+not derivable from abstract \Lean{CPTOperator}); the session-247
+audit captured the same fact \emph{syntactically} via the
+anonymous-constructor pattern. The honest \Lean{*\_unconditional}
+companion now states the theorem without the hypothesis and carries the
+real open problem.
+
+%---------------------------------------------------------------------
+% Sub-part 5: Honest limits + closing τ-paragraph (~300 words)
+%---------------------------------------------------------------------
+
+The classifier counts tokens. Four kinds of dishonesty produce token
+signatures the scanners detect: hypothesis projection, axiom
+forwarding, exfalso on false, and True-conclusion. A fifth kind of
+dishonesty does not.
+
+\textbf{Witness depth.} A declaration with a fixed type signature can
+typecheck under two distinct value assignments to its fields: a
+\emph{declared} witness, where the fields hold minimal stubs that
+satisfy the types vacuously, and an \emph{intended} witness, where the
+fields hold values carrying the scientific content the type signature
+gestures at. None of the four detectors distinguish the two. A proof
+of \texttt{IsAware} \(\epsilon\) \texttt{physproofSystem} that typechecks
+at the declared witness level (where the population is the empty list
+and the benchmark is empty) and a proof at the intended witness level
+(where
+the population is the actual repository and the benchmark is the
+163-entry PDG/CODATA file) are, to Lean and to the scanners, the same
+proof. The witness-depth document
+(\Lean{docs/WITNESS-DEPTH.md}, written following the session-257
+AWARENESS capstone) names this fifth dimension and prescribes the
+\Lean{*\_unconditional} companion pattern as the mechanism by which
+witness-depth honesty is maintained for headline-class theorems. The
+mechanism is structural; the honesty is human.
+
+The token-metric horizon is broader than this single pillar. Across
+formal-methods work in any prover, ``sorry-free'' or
+``\Lean{Admitted}-free'' or ``\Lean{cheat}-free'' is a token-counter
+verdict. The two thousand other forms a proof can take without a
+token-counter flagging them --- a definition typed \Lean{True} and used
+downstream as a placeholder, a structure field constrained only by
+\Lean{True} that downstream code threads through as if it were
+load-bearing, an axiom whose name encodes the conclusion of every
+theorem that ``proves'' it, an existential whose body is satisfied by
+\Lean{default}, a theorem whose hypotheses include its conclusion --- are
+silent in the headline. The four scanners of this section, together
+with the \Lean{*\_unconditional} companion convention and the
+witness-depth document, are PhysProof's machinery for surfacing them.
+The contribution generalises: any sufficiently large formal-methods
+project will accumulate a similar shadow ledger if the headline counter
+goes unchallenged. Token-metric sorry-counting is necessary; it is not
+sufficient; the detector framework here is what the next step looks
+like.

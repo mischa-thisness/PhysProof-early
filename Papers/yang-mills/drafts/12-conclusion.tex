@@ -1,0 +1,87 @@
+% §12 Conclusion — body content
+% Slots into \section{Conclusion}\label{sec:conclusion} in main.tex.
+% Acknowledgments are a separate \section*{} in main.tex; do NOT duplicate.
+% ~800-1000 words, five paragraphs.
+
+The Clay problem remains open. Nothing in this paper has narrowed the
+distance between what the constructive QFT literature knows in 2026 and
+what a complete proof of the Yang-Mills mass gap would require; the
+single open red node in Figure~\ref{fig:ym-subgraph} is the entire
+Clay statement, and it sits at the top of a 15-layer in-house
+construction queue exactly as the s397 charter scoped it. What this
+paper has done is build the dependency graph against which a future
+proof would have to locate itself. Every node in the graph is a Lean
+module. Every edge is a kernel-checked import. Every verdict is a
+function of four data files tracked in \Lean{HEAD}. The graph is what
+we have, and it is enough to be a useful object even while the proof
+that animates it remains absent.
+
+The next mathematical breakthrough that would close the lone red node
+will not come from the formal-verification side. It will come from
+mathematics: from a tractable construction of the continuum measure
+that survives $a\to 0$ in 4D with a strictly positive mass gap; from a
+block-spin step that preserves transfer-matrix positivity uniformly
+across scales (row~8 of the Eriksson cross-walk, not yet addressed in
+any verified scaffold); from a sharp form of the $2^{4k}$
+dimensional-cancellation argument that makes $d=4$ the right
+dimension. The 50 named-open axioms in YM scope are not the
+breakthrough; they are scaffolding the breakthrough would let us
+retire one at a time. The PhysProof contribution to that day is the
+machinery that would let the community check, in under a minute, that
+a candidate construction does what its author claims it does and that
+the supporting Lean infrastructure has not regressed. The work that
+remains for mathematicians is the work that has always remained.
+
+What this paper enables in the meantime is three concrete things. It
+is a referee toolkit: a working theoretical physicist with a candidate
+construction in hand can locate its claims against named nodes in
+Figure~\ref{fig:ym-subgraph}, inspect the surrounding axiom set in
+\S\ref{sec:axioms}, run \Lean{python3 scripts/release-audit.py --pillar
+yang-mills} to see which supporting capstones are sorry-free at HEAD,
+and form an opinion about whether the candidate's gap structurally
+sits where the author thinks it does. It is a contribution scaffold:
+a formal-methods researcher who wants to retire one of the 50 axioms,
+or to discharge one of the six stubs that the Eriksson cross-walk
+identified, has a named target file, a named bibliographic referent,
+and a rough LOC budget waiting for them; the build queue in
+\Lean{docs/YANG-MILLS-CONSTRUCTION.md} sorts the targets by which
+unlock which. And it is a critique target: a mathematician who
+believes a particular verdict in Figure~\ref{fig:ym-subgraph} is
+wrong --- that a green node we report as classifier-genuine is in
+fact specified, or that an orange node we report as ready is in fact
+blocked --- can file an issue against the underlying \Lean{.sorry-db}
+entry, naming the specific theorem and the specific structural
+deficit. The honest-count framework that \S\ref{sec:classifier}
+documents is not the project's defense; it is the surface against
+which the project invites being audited. A wrong verdict in the
+graph is the most useful kind of finding the framework can absorb,
+because it lands on a named record that the next session's audit
+will surface again until either the verdict or the underlying Lean
+declaration is corrected.
+
+The invitation that follows from this is plural. The reader can
+\textbf{contribute} by submitting a pull request to the SourceHut
+mirror at \url{https://git.sr.ht/~thisness-us/PhysProof-alpha}: a
+proof of one of the 50 named-open axioms; a strengthening of one of
+the six stubs in the Eriksson cross-walk; a Glimm--Jaffe-flavoured
+cross-walk parallel to \S\ref{sec:eriksson}; a new \Lean{Validation/}
+module anchoring an additional empirical prediction to the
+\Lean{TestablePrediction} scaffold; or a clarification of a docstring
+where the witness depth declared and the witness depth intended diverge.
+The reader can \textbf{critique} by filing an issue against any node
+verdict in Figure~\ref{fig:ym-subgraph} that they believe is
+classifier-wrong; the dispute resolves to a specific \Lean{.sorry-db}
+record and a specific Lean theorem, which is the form of disagreement
+the framework was designed to host. Or the reader can \textbf{fork}:
+clone the mirror, walk the 240-node project graph at their own pace,
+re-derive the audit verdict on their own hardware, and decide whether
+the verdict their copy reports matches the verdict the paper cites at
+the commit hash on the title page. The dependency graph is not the
+proof, but it is the form the proof's eventual auditability would
+take, and it is available to inspect today.
+
+The paper's substantive close lands here. The acknowledgments that
+follow record the upstream mathematical communities, the formal-methods
+substrate, and the Academic Research Skills attribution per CC-BY-NC
+under which the chapter plan was produced. They are not the
+conclusion; they are the receipts.

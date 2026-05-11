@@ -1,0 +1,194 @@
+% §1 Introduction — Yang-Mills Mass Gap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §1 spec.
+% 1500--2000 words. First five paragraphs / ~500 words carry the heavy lifting;
+% the remainder deepens the three woven callouts (lone orange, Pregeometry
+% yellow concentration, Clay red as scope-out per s397 charter).
+
+The Yang-Mills mass gap is the second of the seven Clay Millennium
+Problems and the only one whose informal statement physicists report as
+``obvious'' and whose formal statement mathematicians report as not yet
+in reach. Jaffe and Witten's official problem description
+\cite{jaffe_witten_2006} asks for a quantum Yang-Mills theory on
+$\mathbb{R}^4$ with compact simple gauge group $G$, satisfying the
+Wightman or Haag-Kastler axioms, with a strictly positive mass gap: an
+$M > 0$ such that every state in the physical Hilbert space, other than
+the vacuum, has energy at least $M$. The theory whose existence is
+asked for is the one Yang and Mills wrote down in 1954
+\cite{yang_mills_1954}; the difficulty is that no human-verified
+construction of a non-trivial 4-dimensional gauge theory satisfying the
+Wightman or Haag-Kastler axioms exists, and the problem has remained
+open in that form for the twenty-five years since the Clay statement
+was issued and for substantially longer than that as an unstated
+constructive-QFT target. Glimm and Jaffe's program
+\cite{glimm_jaffe_1987} closed the 2- and 3-dimensional cases under
+stringent assumptions; the 4-dimensional case sits beyond their reach
+and beyond the reach of every subsequent program, including the
+asymptotically-free perturbative constructions, the renormalisation-group
+constructive programs, and the lattice-to-continuum scaling-limit
+programs descended from Wilson \cite{wilson_1974}.
+
+This paper is not a solution. It is a structural object: the
+dependency graph that a Lean~4 solution would have to populate.
+
+Figure~\ref{fig:ym-subgraph} renders the object. The 109 nodes are the
+modules of the PhysProof Yang-Mills pillar at the present commit. The
+21 clusters are their decomposition by module directory. The four
+colours are classifier verdicts. Green nodes (97) are
+\emph{sorry-free}: every theorem in the module typechecks without
+appeal to \texttt{sorry}, and the classifier --- the four-detector
+honest-count pipeline of \S\ref{sec:classifier} --- assigns each a
+\Lean{genuine} or named-axiom-discharged status. Yellow nodes (10) are
+\emph{named-open}: each carries a tracked sorry with a retirement plan
+pointing to a specific PhysProof file and a rough line-of-code
+estimate. Orange nodes (1, the lone \Lean{mass\_gap\_lattice}) are
+\emph{ready}: typechecked, dependencies closed, awaiting a
+final-assembly proof. Red nodes (1, the lone
+\Lean{constructive\_yang\_mills\_existence\_axiom}) are the Clay axiom
+itself, posited as a named open commitment rather than discharged.
+The Clay node is drawn as a discrete vertex in
+Figure~\ref{fig:ym-subgraph} for figure clarity; in the codebase it
+lives inline in \Lean{PhysProof/Axioms/MathLibDebt.lean}, where every
+named-open commitment is gathered.
+
+\textbf{We have not proved the mass gap.} We have built the graph
+against which any future proof must be located. Of the 109 nodes,
+97 are green, 10 yellow, 1 orange, 1 red. The mass gap is the red
+node. The retirement plans are the yellow ones. The lone orange is
+the structural piece closest to closure and the structural piece a
+reader looking for the cheapest contribution should examine first.
+
+Every verdict in the previous paragraph is reproducible. From a clean
+clone of the public mirror at
+\url{https://git.sr.ht/~thisness-us/PhysProof-alpha}, the command
+\Lean{python3 scripts/release-audit.py --pillar yang-mills} returns
+the verdict map underlying Figure~\ref{fig:ym-subgraph} in under
+50~ms. The script is stdlib-only Python~3, reads four JSON files
+tracked in HEAD, and requires no Lean build to reproduce the audit
+verdicts the paper makes. Reproducing the Lean source itself from
+scratch is a separate path (the Mathlib download is on the order of
+5~GB, the full \texttt{lake build} is on the order of half an hour);
+the audit verdicts do not depend on that path. The dashboard at
+\url{https://physproof.thisness.us} renders the same graph
+interactively from the same data files.
+
+Reader: locate yourself. Find the verdict that surprises you. If you
+believe a green node is not green, you can produce the
+counter-evidence in the time it takes to read the corresponding
+\texttt{.lean} file. If you believe a yellow retirement plan is
+implausible, the plan is a paragraph in
+\Lean{docs/YANG-MILLS-CONSTRUCTION.md} with a named file and a rough
+LOC estimate; counterargue at that grain. If you believe the red
+Clay axiom is misposed, that is the strongest claim a reader can
+make against the paper, and we invite it. We do not claim
+correctness against external critique; we claim auditability.
+
+\smallskip
+
+The remainder of this introduction names three structural features of
+the graph that a first reading should not miss. Each is a callout for
+the reader's eye, not a substantive contribution; the substantive
+contributions are summarised in \S\ref{sec:contributions}.
+
+\textbf{The lone orange is informative.} The single orange node in
+Figure~\ref{fig:ym-subgraph} is \Lean{mass\_gap\_lattice}, declared
+in \Lean{PhysProof/Targets/MassGapFromLattice.lean}. Its status is
+\texttt{ready}: the module typechecks, its dependencies are all
+green, and the headline statement is locally provable from those
+dependencies modulo a final-assembly step. \emph{Ready} is not
+\emph{closed}. A node moves from orange to green by a discharging
+proof that uses no \texttt{sorry} and discharges no axiom not
+already discharged elsewhere in the graph. \Lean{mass\_gap\_lattice}
+states the lattice version of the mass gap claim --- a finite-volume,
+finite-spacing positivity result that, on its own, would not close
+the Clay statement (the continuum limit and the OS-to-Wightman
+reconstruction step in \S\ref{sec:dag} are required for that) but
+would close the easier, lattice-only target.
+\S\ref{sec:capstones} treats the lattice context in detail;
+\S\ref{sec:limits} names what work would close the orange.
+
+\textbf{The yellow concentration is structural.} The ten yellow
+nodes in Figure~\ref{fig:ym-subgraph} cluster in the
+\emph{Pregeometry} sub-tree of the graph
+(\Lean{PhysProof/Foundations/Pregeometry/}). They are not Yang-Mills
+nodes in the narrow sense. Pregeometry, in the PhysProof sense, is
+the structural-substrate cluster carrying causal-set, spin-network,
+Regge-calculus, and tensor-network constructions; it is adjacent to
+Yang-Mills in the dependency graph because the Yang-Mills pillar's
+notion of background space-time is built on top of it, but it is not
+where mass-gap-specific mathematics lives. We surface the yellow
+concentration here because honesty about \emph{where} the open work
+sits is a load-bearing claim of the paper, and because a reader
+expecting the open work to cluster in the OS-reconstruction or
+Wightman-axiom chains should know that it does not. The
+quantum-field-theoretic spine of the pillar (\S\S\ref{sec:dag},
+\ref{sec:capstones}) is uniformly green; the open work is concentrated
+in the substrate the spine sits on. \nodeyellow{} clustering is a
+fact about the architecture, not about the mass gap.
+
+\textbf{The lone red is by design.} The single red node is
+\Lean{constructive\_yang\_mills\_existence\_axiom}, the Clay axiom
+itself, declared inline in
+\Lean{PhysProof/Axioms/MathLibDebt.lean}. It is not a failure to
+prove a thing we attempted to prove. PhysProof's session-397
+construction charter\,---\,reproduced in
+\Lean{docs/YANG-MILLS-CONSTRUCTION.md} and discussed in
+\S\ref{sec:clay}\,---\,commits the project to building each layer
+of the constructive 4-D QFT stack that \emph{feeds} the Clay axiom,
+not to discharging the Clay axiom itself. The Clay axiom is
+explicitly the top of a 15-layer in-house build queue; the layers
+below it are precisely the yellow retirement plans and the orange
+ready-target. The charter is the policy decision underlying every
+verdict in Figure~\ref{fig:ym-subgraph}: we report what we have
+built, we name what we have not, and we do not equivocate the two.
+The Clay axiom sits at \nodered{} because closing it analytically
+would be a Clay-Prize-class result, and the structural honesty of
+the graph requires that we mark the Clay-Prize-class step as such.
+
+\smallskip
+
+The graph is the contribution. The 9 sorry-free unconditional
+companions of \S\ref{sec:capstones} are the substance; the 50
+named-open axioms of \S\ref{sec:axioms} are the credible scaffolding;
+the Clay axiom of \S\ref{sec:clay} is the destination. None of these
+are independent of the others. The paper's claim is that the
+\emph{interconnection} --- the kernel-checkable directed acyclic
+structure linking 109 modules through Lean~4's import system --- is
+itself a research object. A formal mathematician working on
+Osterwalder-Schrader reconstruction can use the graph to locate
+exactly which PhysProof modules import which Mathlib theorems and
+which retirement plans depend on what. A constructive-QFT physicist
+working on lattice-to-continuum scaling can read off the graph which
+of the in-house build queue items would unlock which downstream
+capstones. A formal-methods researcher can read the classifier's
+four-detector pipeline (\S\ref{sec:classifier}) as a contribution to
+honest-count infrastructure broadly, separable from any commitment
+to PhysProof's specific Yang-Mills construction.
+
+The contribution we are most attached to is not the 97 green nodes
+or the 50 axioms with retirement plans. It is the discipline of
+distinguishing them. The fifth-bucket honest-count classifier
+defined in \S\ref{sec:classifier} and applied node-by-node
+throughout the rest of the paper separates \emph{genuine} proofs
+(the proof body does real mathematical work) from \emph{specified}
+reductions (the theorem takes its conclusion as a hypothesis and
+repackages it), \emph{axiom-discharged} theorems (the proof body is
+an axiom application where the axiom is the conclusion),
+\emph{vacuous} closings (an \texttt{exfalso} from an unsatisfiable
+hypothesis, or a \texttt{True} conclusion), and \emph{open} sorrys
+(the honest tag for what is not yet proved). The classifier is run
+automatically at every commit. The dashboard displays the bucket
+breakdown live. The paper cites a specific commit hash so that the
+verdicts the paper makes are forever pinned against the graph the
+reader can inspect.
+
+We do not promise that the graph is complete. We promise that it is
+honest about its incompleteness. Where the graph says ``green'' a
+reader can verify a sorry-free typechecking proof. Where it says
+``yellow'' a reader can read a paragraph-long retirement plan
+naming a PhysProof file and a rough LOC estimate. Where it says
+``orange'' a reader can find a typechecking module awaiting a
+final-assembly proof. Where it says ``red'' a reader can find the
+Clay axiom itself, declared as a named open commitment with the
+15-layer in-house build queue feeding it.
+
+The rest of the paper walks the graph.

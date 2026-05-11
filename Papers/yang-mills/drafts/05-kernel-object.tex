@@ -1,0 +1,232 @@
+% §5 The dependency graph as a kernel-checkable object
+% Drafted per CHAPTER-PLAN.md v2 §5 spec.
+% 1500-2000 words. Four sub-parts: Construction, Rendering, Querying, Guarantees.
+% Real PhysProof script names. Commit-pinned reproducibility claim.
+
+%---------------------------------------------------------------------
+% Sub-part 1: Construction
+%---------------------------------------------------------------------
+
+The graph of Figure~\ref{fig:ym-subgraph} is not an illustration drawn
+after the fact. It is the direct rendering of a JSON file that the
+project regenerates on every commit and that the Lean kernel itself
+references through file paths and module imports. The construction
+proceeds in three layers --- edges from Lean source, node metadata from
+\Lean{.sorry-db}, and node colour from the per-declaration classifier
+verdict --- and each layer is a single Python script with no inputs
+beyond the working tree.
+
+The edge layer is produced by
+\Lean{scripts/export-module-import-graph.py}, which walks every
+\Lean{PhysProof/**/*.lean} file, parses the leading
+\Lean{import X.Y.Z} directives with comment-and-blank-line tolerance,
+and emits one edge \Lean{{from, to}} per import where both endpoints
+are PhysProof modules. Imports of Mathlib, Lean core, and Std are
+collected in a separate \Lean{externals} list rather than added as
+graph edges, on the rationale that the YM-pillar topology is a question
+about \emph{internal} dependencies. The output lives at
+\Lean{.module-import-graph.json} and carries fields \Lean{modules},
+\Lean{edges}, \Lean{externals}, \Lean{stats} (node/edge counts,
+per-subarea distribution, leaves, roots, max fan-in, max fan-out), and
+\Lean{subareas}. Every edge is a kernel-checked import directive: if the
+import compiles, the edge exists; if the import fails, the file does
+not build, the project does not pass \Lean{lake build}, and the graph
+file is never regenerated. The kernel-checking is structural rather than
+semantic --- the edges record that one module mentions another, not that
+the second supplies any specific lemma used by the first --- but the
+structural fact is itself meaningful: \Lean{Targets/YangMillsMassGap.lean}
+imports \Lean{Targets/MassGapFromLattice.lean} if and only if the
+constructive proof chain expects the lattice strategy to feed the
+continuum reconstruction, and the import directive is the formal record
+of that expectation.
+
+The node metadata layer is \Lean{.sorry-db}, the project's
+source-of-truth catalogue of every declaration the project considers
+significant. Each entry carries: \Lean{name} (the declared Lean
+identifier), \Lean{file} and \Lean{line} (location), \Lean{status}
+(\Lean{done} / \Lean{open} / \Lean{ready} / \Lean{blocked} /
+\Lean{stuck}), \Lean{difficulty}
+(\Lean{trivial} / \Lean{easy} / \Lean{medium} / \Lean{hard} /
+\Lean{clay}), \Lean{tags} (a free-form list including
+\Lean{honest-unconditional}, \Lean{mathlib-blocker},
+\Lean{permanent-by-design}, \Lean{paper-admission}, \Lean{capstone},
+and family-specific tags like \Lean{millennium-prize}),
+\Lean{attempt\_history} (per-session strategy records),
+\Lean{sorry\_count} (kernel-side token count), and the
+\Lean{proof\_kind} field written by the classifier of
+\S\ref{sec:classifier}. The \Lean{.sorry-db} file is not generated from
+the Lean source; it is maintained as a peer to the source by
+\Lean{make scan} and the session-end machinery, and the source is
+checked against it by build-time linters (\Lean{vacuousDecl},
+\Lean{sorryInDef}, \Lean{barePropField}) and by per-session integrity
+audits that refuse to ship a commit whose source and \Lean{.sorry-db}
+have drifted apart.
+
+The colour layer is the join. Each node's colour is computed from its
+\Lean{(sorry-token, classifier-verdict, tag-set)} triple. A node is
+green if the file's declarations are all sorry-free and the classifier
+verdicts for that file are predominantly \Lean{genuine}, or
+predominantly \Lean{genuine} mixed with \Lean{axiom\_discharged} where
+the discharged axioms each carry a named referent (a bibliographic
+citation and a retirement plan with a target file and a rough line-of-code
+estimate). A node is yellow when more than half of the file's done
+verdicts are \Lean{axiom\_discharged} --- the file typechecks, but the
+proof load is carried by named open commitments. A node is orange when
+the file's headline declaration carries the \Lean{ready} status: the
+declaration's dependencies are closed but the declaration itself has
+not yet been written. A node is red when the file declares a posited
+axiom rather than a discharged one, and the axiom carries the
+out-of-scope tag (per the s397 charter, the Clay axiom itself is the
+single red node in the YM pillar). The colour assignment is implemented
+inline in the renderer (\Lean{scripts/render-figure1-yang-mills.py})
+and mirrored by the dashboard's client-side JS so that the static
+figure and the interactive site agree.
+
+%---------------------------------------------------------------------
+% Sub-part 2: Rendering
+%---------------------------------------------------------------------
+
+The graph is rendered twice. The first rendering is the dashboard's
+live page at \href{https://physproof.thisness.us}{physproof.thisness.us}.
+The dashboard polls the JSON files maintained by the previous sub-part,
+lays out the 240-node total-project graph as a force-directed network,
+and exposes per-node click-through to a modal carrying the declaration's
+\Lean{.sorry-db} entry, its classifier verdict, its attempt history,
+and its source-file location. Each commit to the main branch triggers
+a CI step that regenerates \Lean{.sorry-db}, the four detector reports,
+\Lean{.proof-kind-summary.json}, \Lean{.axiom-stratification.json},
+\Lean{.module-import-graph.json}, and the dashboard's data bundle, then
+pushes the bundle through \Lean{push-dashboard.sh}. The live dashboard
+therefore reflects \Lean{HEAD} on a delay of one minute or less
+(deploy: a flat-file Cloudflare static-site push).
+
+The second rendering is the static Figure~\ref{fig:ym-subgraph} of
+this paper. It is produced by
+\Lean{scripts/render-figure1-yang-mills.py}, a single Python script
+(stdlib + zero external dependencies) that reads \Lean{.sorry-db}
+directly, filters nodes to the Yang-Mills pillar scope (the
+\Lean{scope\_paths} field of \Lean{docs/pillar-criteria.json}: the YM
+target files plus \Lean{Physics/QFT/} plus the three structural
+\Lean{Foundations/} subdirectories that feed in via the Triangle
+families), computes the transitive dependency closure via
+\Lean{blockedBy} edges, assigns colours via the
+\Lean{(sorry-token, classifier-verdict, tag-set)} triple of the
+previous sub-part, groups the 109 nodes into 21 module clusters by
+file-path prefix, and emits an SVG. The Clay axiom is added as a
+synthetic node (\Lean{\_\_clay\_axiom\_\_}) so the red category has a
+discrete renderable target; in the underlying source it lives inline in
+\Lean{PhysProof/Axioms/MathLibDebt.lean}, and the figure caption is
+explicit about this convention.
+
+The static figure is pinned to a single commit. The build script for
+this paper (\Lean{Papers/yang-mills/build.sh}) records the
+\Lean{git rev-parse HEAD} at PDF-compile time and embeds it as a
+metadata stamp in the SVG. A reader who clones the public mirror at
+\Lean{git.sr.ht/\~{}thisness-us/PhysProof-alpha} can check out that
+commit and re-run \Lean{render-figure1-yang-mills.py} to regenerate the
+same SVG byte-for-byte, and the live dashboard at the same commit will
+agree. The dashboard tracks \Lean{HEAD} continuously; the figure pins a
+specific point in the project's history; the two views agree at that
+point.
+
+%---------------------------------------------------------------------
+% Sub-part 3: Querying
+%---------------------------------------------------------------------
+
+The graph is not only renderable; it is queryable. Three query
+mechanisms exist, sorted by audience.
+
+\textit{Programmatic.} \Lean{scripts/release-audit.py} is the
+machine-readable verdict tool. \Lean{python3 scripts/release-audit.py --pillar yang-mills}
+reads the four source-of-truth JSON files (\Lean{.sorry-db},
+\Lean{.axiom-stratification.json}, \Lean{.proof-kind-summary.json},
+\Lean{.mathlib-contributions.json}) and evaluates the YM pillar's exit
+criterion from \Lean{docs/pillar-criteria.json}: every headline
+theorem must be \Lean{status=done} or carry a named-blocked tag; every
+axiom in \Lean{scope\_axioms} must be retired or carry a named referent;
+every axiom in any \Lean{scope\_paths} directory must be classified at
+stratification level $\leq 4$ with a non-default reason; and any
+\Lean{blockers} entries must either resolve or be referenced by the
+Mathlib-contribution ledger. The script emits a structured report ---
+either \Lean{SHAPED} (no blockers) or \Lean{BLOCKED} (with a
+per-criterion list of the failures) --- and an exit code of 0 on
+\Lean{SHAPED} and 1 on \Lean{BLOCKED}. The \Lean{--what-blocks
+yang-mills} mode emits the blocker list directly without re-stating
+the criterion. The \Lean{--json} flag makes the entire output
+machine-readable. The runtime is sub-50 ms on a cold Python interpreter
+and stdlib-only --- no PyPI dependencies, no Lean build required ---
+which means the verdict is reproducible from a clean clone in a
+single shell invocation.
+
+\textit{Interactive.} The live dashboard exposes the same data with a
+human-facing UI. The headline pills (``honest proved'', ``open
+sorrys'', ``axioms'') are click-targets; the proof-kind pill opens the
+five-bucket modal of \S\ref{sec:classifier} with per-bucket sample
+declarations; each node opens an inspect panel carrying the
+\Lean{.sorry-db} entry, the classifier verdict, the per-axis
+file-confidence breakdown, the priority ranking, the triage assessment,
+and the strategy journal. The dashboard is the operational view; the
+\Lean{release-audit.py} script is the CI view; both read from the
+same JSON files.
+
+\textit{Source-of-truth.} \Lean{.sorry-db} is the authoritative
+schema. The dashboard is derived from it (the dashboard mirrors the
+file with thin JSON shape adjustments for the renderer); the
+\Lean{release-audit.py} verdict is derived from it; the
+classifier-verdict field is written into it. The
+\Lean{.sorry-db} schema is the place where new metadata is added
+first; the renderers and the audit tools are downstream consumers. If
+a new tag becomes load-bearing (\Lean{paper-admission} was added
+session 306; \Lean{honest-open-gap} in the same session), the schema
+is the place it appears first, and the dashboard / audit / briefing
+pick it up automatically by mirror rules.
+
+%---------------------------------------------------------------------
+% Sub-part 4: Guarantees
+%---------------------------------------------------------------------
+
+Four guarantees follow from this layout. First, every verdict in this
+paper is reproducible from a clean clone of the public mirror in under
+a minute. The clone is one shell command; the verdict is one Python
+invocation (\Lean{python3 scripts/release-audit.py --pillar yang-mills})
+that completes in sub-50 ms; the dependency surface is Python 3.10+
+standard library and four JSON files tracked in the working tree. No
+\Lean{lake build} is required for the audit verdicts. A reader who
+wants to also regenerate the \Lean{.sorry-db} from source (rather than
+trusting the tracked file) runs \Lean{make scan} and waits roughly
+thirty minutes for the Lean compilation; readers who want only the
+audit verdict skip the Lean rebuild entirely.
+
+Second, the dashboard reflects \Lean{HEAD} continuously, but the paper
+cites a specific commit hash. The figure caption, the abstract's
+``109 nodes'' / ``$\geq 11$ unconditional capstones'' / ``50 axioms''
+counts, and the \S\ref{sec:axioms} per-axiom use-counts are all
+verdicts at the paper's submission commit. The dashboard will
+continue to evolve --- nodes will close, axioms will retire, the
+honest count will rise --- but the paper's claims are pinned to one
+point in that evolution.
+
+Third, the schema is the source of truth. Adding a new node to the
+project is adding a Lean declaration plus a \Lean{.sorry-db} entry;
+neither half ships without the other (the integrity check refuses).
+Retiring an axiom is replacing its declaration with a discharged
+theorem plus updating the stratification entry; the dashboard and the
+release-audit verdict pick up the change on the next commit's
+regeneration.
+
+Fourth, the entire mechanism is auditable end-to-end by a reader with
+no Lean expertise. The reader does not need to inspect proof terms.
+The reader runs the four detectors, reads
+\Lean{.proof-kind-summary.json}, runs \Lean{release-audit.py}, and
+arrives at the verdict the paper makes. If the reader disagrees with
+how a particular node is classified --- for instance, contends that a
+particular axiom should be classified as L4 with a named referent
+rather than L3 physics-standard --- the disagreement is locatable
+exactly: the named referent appears in the
+\Lean{.axiom-stratification.json} entry, the reader files an issue
+against the public mirror naming the entry, and the project either
+revises the classification or defends it in the issue thread. The
+graph is the kernel-checkable object against which any future proof
+of the mass gap must be located. It is also the kernel-checkable
+object against which any reader's critique of \emph{this paper} can
+be located.

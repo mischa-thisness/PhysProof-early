@@ -234,19 +234,144 @@
 }
 
 % ============================================================
-% TODO during drafting — add as cited:
-%
-% - Lüscher / Weisz lattice QCD glueball mass references
-% - Magnen, Sénéor, Rivasseau constructive 2D/3D YM
-% - Brydges, Federbush constructive QFT papers
-% - Balaban renormalisation group constructive approach
-% - Gawedzki-Kupiainen renormalisation
-% - PhysProof self-citations: AWARENESS paper (Mischa 2026a), In-Verse
-%   Elephant (Mischa 2026b)
-% - PCT theorem original references (Schwinger 1951, Lüders 1954)
-% - Reflection positivity beyond OS: Hegerfeldt, Glaser
-% - Lattice gauge theory textbooks: Smit, Rothe, Münster
-% - Asymptotic freedom: 't Hooft, Politzer, Gross, Wilczek 1973
-% - Confinement reviews: Greensite, Bali
-% - Cybenko (1989) UAT — if §6 ReLU subsection cites it
+% I. Lattice QCD and confinement (Yang-Mills empirical anchors)
 % ============================================================
+
+@article{luscher_weisz_1985,
+  author  = {L{\"u}scher, M. and Weisz, P.},
+  title   = {Computation of the action for on-shell improved lattice gauge theories at weak coupling},
+  journal = {Physics Letters B},
+  volume  = {158}, pages = {250--254}, year = {1985},
+  doi     = {10.1016/0370-2693(85)90966-9}
+}
+
+@book{rothe_2012,
+  author    = {Rothe, H. J.},
+  title     = {Lattice Gauge Theories: An Introduction},
+  edition   = {4th},
+  publisher = {World Scientific},
+  year      = {2012}
+}
+
+@article{morningstar_peardon_1999,
+  author  = {Morningstar, C. and Peardon, M.},
+  title   = {The glueball spectrum from an anisotropic lattice study},
+  journal = {Physical Review D},
+  volume  = {60}, number = {3}, pages = {034509}, year = {1999},
+  doi     = {10.1103/PhysRevD.60.034509}
+}
+
+@article{chen_etal_2006,
+  author  = {Chen, Y. and others},
+  title   = {Glueball spectrum and matrix elements on anisotropic lattices},
+  journal = {Physical Review D},
+  volume  = {73}, pages = {014516}, year = {2006},
+  doi     = {10.1103/PhysRevD.73.014516}
+}
+
+@book{greensite_2011,
+  author    = {Greensite, J.},
+  title     = {An Introduction to the Confinement Problem},
+  publisher = {Springer},
+  series    = {Lecture Notes in Physics},
+  volume    = {821}, year = {2011}
+}
+
+% ============================================================
+% J. Asymptotic freedom (gauge coupling foundations)
+% ============================================================
+
+@article{politzer_1973,
+  author  = {Politzer, H. D.},
+  title   = {Reliable perturbative results for strong interactions?},
+  journal = {Physical Review Letters},
+  volume  = {30}, pages = {1346--1349}, year = {1973},
+  doi     = {10.1103/PhysRevLett.30.1346}
+}
+
+@article{gross_wilczek_1973,
+  author  = {Gross, D. J. and Wilczek, F.},
+  title   = {Ultraviolet behavior of non-{A}belian gauge theories},
+  journal = {Physical Review Letters},
+  volume  = {30}, pages = {1343--1346}, year = {1973},
+  doi     = {10.1103/PhysRevLett.30.1343}
+}
+
+% ============================================================
+% K. Constructive 2D / 3D Yang-Mills and related (precedents)
+% ============================================================
+
+@article{magnen_seneor_1976,
+  author  = {Magnen, J. and S{\'e}n{\'e}or, R.},
+  title   = {The infinite volume limit of the $\phi_3^4$ model},
+  journal = {Annales de l'I.H.P. Physique th{\'e}orique},
+  volume  = {24}, pages = {95--159}, year = {1976}
+}
+
+@article{brydges_federbush_1976,
+  author  = {Brydges, D. and Federbush, P.},
+  title   = {The cluster expansion in statistical mechanics},
+  journal = {Communications in Mathematical Physics},
+  volume  = {49}, pages = {233--246}, year = {1976},
+  doi     = {10.1007/BF01608967}
+}
+
+@article{balaban_1989,
+  author  = {Balaban, T.},
+  title   = {Large field renormalization. {II}: localization, exponentiation, and bounds for the {R} operation},
+  journal = {Communications in Mathematical Physics},
+  volume  = {122}, pages = {355--392}, year = {1989},
+  doi     = {10.1007/BF01237142}
+}
+
+% ============================================================
+% L. PhysProof self-citations
+% ============================================================
+
+@misc{mischa_awareness_2026,
+  author       = {Mischa},
+  title        = {The Participatory Proof: A formal scaffolding for digital machine awareness},
+  howpublished = {PhysProof companion paper, \url{https://physproof.thisness.us/awareness}},
+  year         = {2026},
+  note         = {CC-BY-SA 4.0; with co-authorship by Claude Opus 4.7 per \texttt{Claude.Nature.md}}
+}
+
+@misc{mischa_inverseelephant_2026,
+  author       = {Mischa},
+  title        = {The {I}n-{V}erse {E}lephant, {C}ompiled: a reply to Jaimungal's Reverse Elephant},
+  howpublished = {PhysProof companion paper, \texttt{Papers/in-verse-elephant/}},
+  year         = {2026},
+  note         = {CC-BY-SA 4.0}
+}
+
+@misc{physproof_repo,
+  author       = {Mischa and {others}},
+  title        = {{P}hys{P}roof: Physics, Computation, and Information — Formalised},
+  howpublished = {Lean~4 library, \url{https://git.sr.ht/~thisness-us/PhysProof-alpha}},
+  year         = {2026},
+  note         = {CC-BY-SA 4.0; dashboard at \url{https://physproof.thisness.us}}
+}
+
+% ============================================================
+% M. Verified kernel and formal-methods infrastructure
+% ============================================================
+
+@article{carneiro_lean4lean_2024,
+  author       = {Carneiro, M.},
+  title        = {{Lean4Lean}: Towards a verified typechecker for {Lean}, in {Lean}},
+  howpublished = {arXiv preprint 2403.14064},
+  year         = {2024},
+  note         = {arXiv:2403.14064}
+}
+
+% ============================================================
+% N. Eriksson Master Map public audit repo
+% ============================================================
+
+@misc{eriksson_audit_repo_2026,
+  author       = {Eriksson, Ll.},
+  title        = {ym-audit: Public audit repository for the {M}aster {M}ap},
+  howpublished = {GitHub repository, \url{https://github.com/lluiseriksson/ym-audit}},
+  year         = {2026},
+  note         = {Companion to \cite{eriksson_master_map_2026}; non-peer-reviewed.}
+}

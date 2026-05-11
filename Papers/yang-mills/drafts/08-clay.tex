@@ -1,0 +1,294 @@
+% §8 The Clay axiom — Yang-Mills Mass Gap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §8 spec.
+% 1500--2000 words total. Seven sub-parts:
+% 1) axiom statement; 2) what discharging would require;
+% 3) the 15-layer in-house build queue (~600 w covering 15 layers);
+% 4) where this axiom sits in the queue; 5) relationship to §3 step 10;
+% 6) scope-out per s397 charter; 7) forward pointer to §11.
+
+%---------------------------------------------------------------------
+% 1. Axiom statement
+%---------------------------------------------------------------------
+
+The Yang-Mills pillar carries one open red node:
+\Lean{constructive\_yang\_mills\_existence\_axiom}. It is the project's
+named-open commitment, the axiom against which the unconditional
+capstone \Lean{yang\_mills\_existence\_and\_mass\_gap\_unconditional}
+discharges, and the formal counterpart of the Clay Millennium statement
+\cite{jaffe_witten_2006}. Its declaration sits in
+\Lean{PhysProof/Targets/YangMillsMassGap.lean:353}:
+
+\begin{verbatim}
+axiom constructive_yang_mills_existence_axiom
+    (G : Type*) [TopologicalSpace G] [Group G]
+    [CompactSimpleLieGroup G]
+    (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ) :
+    ∃ (H_space : Type)
+      (_ : NormedAddCommGroup H_space)
+      (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space)
+      (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧
+      (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
+      qft.hasClassicalLimit classicalAction eulerLagrangeOp
+\end{verbatim}
+
+\noindent Read in informal mathematics: for every compact simple Lie
+group $G$, every classical Yang-Mills action functional, and every
+Euler-Lagrange operator derived from it, there exists a separable
+Hilbert space $\mathcal{H}$, a Wightman quantum field theory
+$\mathcal{Q}$ on $\mathcal{H}$ with the standard Yang-Mills field
+content, and a strictly positive real $\Delta$ such that $\mathcal{Q}$
+is nontrivial, $\mathcal{Q}$ has mass gap $\Delta$, and $\mathcal{Q}$
+recovers the supplied classical action in the appropriate classical
+limit. The Jaffe-Witten official statement
+\cite{jaffe_witten_2006} reads similarly; the only formal differences
+are bookkeeping (Lean requires us to make the Hilbert-space
+constructors explicit) and the addition of the classical-limit
+compatibility conjunct (\Lean{hasClassicalLimit}) which the informal
+statement leaves implicit.
+
+%---------------------------------------------------------------------
+% 2. What discharging it would require
+%---------------------------------------------------------------------
+
+Discharging the axiom requires the full constructive 4-D quantum field
+theory programme. No human-verified construction satisfying the Wightman
+or Haag-Kastler axioms exists for any nontrivial gauge theory in four
+dimensions \cite{glimm_jaffe_1987}. The closest analogous successes
+constitute the inventory of partial achievements in lower dimensions:
+Glimm and Jaffe's $P(\phi)_2$ programme through the 1970s for
+two-dimensional polynomial scalar theories; Magnen and Sénéor's
+extension to three-dimensional $\phi^4_3$ \cite{glimm_jaffe_1987}; the
+Brydges-Federbush cluster-expansion machinery; the
+Osterwalder-Seiler theorem on the strong-coupling regime of lattice
+Yang-Mills; and Balaban's renormalisation-group programme for 4-D
+lattice Yang-Mills in the ultraviolet, which establishes uniform bounds
+on the lattice partition function but does not extract the continuum
+mass gap. Twenty-five years after the Clay statement, the consensus
+position of constructive QFT is that no piece of the existing
+literature comes within reach of the 4-D nontriviality-plus-gap
+combination, and that the central technical obstruction --- preserving
+a uniform mass gap through the block-spin continuum limit while
+controlling infrared and ultraviolet behaviour simultaneously --- is
+open as a mathematical problem, not merely as a formalisation problem.
+The axiom encodes that openness honestly: it states the conclusion
+without pretending the proof exists.
+
+%---------------------------------------------------------------------
+% 3. The 15-layer in-house build queue
+%---------------------------------------------------------------------
+
+PhysProof commits, per the session-397 construction charter
+(\Lean{docs/YANG-MILLS-CONSTRUCTION.md}), to building every layer of
+mathematics the axiom rests on, in-house, regardless of Mathlib
+\cite{mathlib_community_2024} status. The mathematics factors into
+fifteen layers. Each has a target home directory inside PhysProof,
+each is either partially built and being extended or scheduled as a
+new build with a named entry-point file, and each carries an
+approximate line-of-code estimate intended to size the work rather
+than bind any session.
+
+\textbf{Layer 1 --- Functional analysis foundations.}
+\Lean{Analysis/}. The vocabulary every later layer is stated in:
+Hilbert spaces, bounded and unbounded operators, the spectral theorem
+in both forms, Stone's theorem \cite{stone_1932}, projection-valued
+measures, trace-class and Hilbert-Schmidt operators. Partial: extend.
+
+\textbf{Layer 2 --- Distribution theory and Fourier transforms.}
+\Lean{Analysis/Distribution/}. Schwartz space, tempered distributions,
+operator-valued distributions, the Bargmann-Hall-Wightman analyticity
+theorem on the forward tube, the edge-of-the-wedge theorem. Partial:
+extend.
+
+\textbf{Layer 3 --- Measure theory on infinite-dimensional spaces.}
+\Lean{Analysis/Measure/}. The home of path integrals: probability
+measures on Banach spaces, cylindrical measures, Minlos's theorem,
+Bochner-mean and covariance operator API, reproducing kernel Hilbert
+spaces. New build.
+
+\textbf{Layer 4 --- Gaussian and Gaussian-free-field measures.}
+\Lean{Analysis/Gaussian/}. The first nontrivial path-integral
+construction: the free scalar field of mass $m > 0$ as a Gaussian
+measure on $\mathcal{S}'(\mathbb{R}^4)$ with covariance the Euclidean
+propagator $(-\Delta + m^2)^{-1}$; the free Yang-Mills measure
+linearised around the trivial connection. New build.
+
+\textbf{Layer 5 --- Sobolev spaces and elliptic estimates.}
+\Lean{Analysis/Sobolev/}. $H^k(\Omega)$, embedding theorems, trace
+theorems, elliptic regularity, Hardy-Littlewood-Sobolev and
+Calderón-Zygmund. Required to make sense of ``smooth Yang-Mills
+connection.'' New build.
+
+\textbf{Layer 6 --- Compact simple Lie groups and Lie algebras.}
+\Lean{Algebra/Lie/}. The structural theory the gauge group lives in:
+Killing-Cartan classification, root systems, the Maurer-Cartan form,
+faithful representations. Partial: extend; current
+\Lean{compact\_simple\_classification} axiom retires as part of this
+layer.
+
+\textbf{Layer 7 --- Differential geometry / principal bundles.}
+\Lean{Geometry/FiberBundle/}. Smooth principal $G$-bundles,
+connections (one-form and horizontal-distribution formulations), the
+curvature 2-form and Bianchi identity, the Yang-Mills functional and
+its Euler-Lagrange equations, Sobolev spaces of connections, gauge
+orbit space, Faddeev-Popov gauge fixing, Picard-Lindelöf
+retirements. Partial: extend.
+
+\textbf{Layer 8 --- Fock space and second quantization.}
+\Lean{Physics/Quantum/FockSpace.lean}. Bosonic and fermionic Fock
+spaces, creation and annihilation operators, CCR and CAR algebras,
+Wick ordering, the number operator, Bogoliubov transformations and
+the Shale-Stinespring theorem. Sessions 328--329 closed the
+architectural pause that had blocked this layer for sixty sessions
+through the \Lean{HilbertSymmetricPower} / \Lean{HilbertExteriorPower}
+wrappers; the remaining work is two fermionic boundedness axioms with
+named retirement plans paralleling the existing CCR pattern.
+
+\textbf{Layer 9 --- Wightman axioms.}
+\Lean{Physics/QFT/Wightman/}. The Lorentzian / relativistic statement
+\cite{wightman_1956, streater_wightman_1964}: vacuum vector,
+operator-valued distributions, locality, Lorentz covariance, spectrum
+condition, vacuum cyclicity, positivity, plus the Wightman
+reconstruction theorem. Partial: extend.
+
+\textbf{Layer 10 --- Osterwalder-Schrader axioms (Euclidean).}
+\Lean{Physics/QFT/OS/}. The Euclidean reformulation
+\cite{osterwalder_schrader_1973, osterwalder_schrader_1975}:
+Schwinger functions on Euclidean space and the five OS axioms
+(analyticity, Euclidean covariance, reflection positivity, symmetry,
+cluster). Partial: extend.
+
+\textbf{Layer 11 --- OS reconstruction theorem.}
+\Lean{Physics/QFT/OSReconstruction/}. The implication ``OS axioms
+$\Rightarrow$ Wightman QFT exists''
+\cite{glimm_jaffe_1987}: half of the Glimm-Jaffe \emph{Quantum
+Physics} programme. The other half --- constructing a measure that
+satisfies OS --- is Layers 13--15. New build (~8 k LOC);
+\Lean{os\_reconstruction\_with\_mass\_gap\_and\_nontriviality\_axiom}
+retires here. The full Glimm-Jaffe reconstruction is ~80 pages of
+analytic continuation and operator-domain bookkeeping.
+
+\textbf{Layer 12 --- Lattice gauge theory.}
+\Lean{Physics/QFT/Lattice/}. The Wilson lattice regularisation
+\cite{wilson_1974}: link variables in $G$, the Wilson action, the
+lattice transfer matrix, reflection positivity, a lattice mass gap.
+The lattice itself has a manifest gap by transfer-matrix spectral
+theory; the difficulty is preserving it through the continuum limit.
+Partial: extend.
+
+\textbf{Layer 13 --- Cluster expansion / polymer gas.}
+\Lean{Analysis/ClusterExpansion/}. Convergent series representations
+for partition functions and Schwinger functions where ordinary
+perturbation theory fails. The technical engine of every known
+constructive 4-D field theory result. As a milestone target, the
+Osterwalder-Seiler theorem \cite{osterwalder_seiler_1978} on
+strong-coupling lattice Yang-Mills converges here. New build.
+
+\textbf{Layer 14 --- Renormalisation group / Balaban UV stability.}
+\Lean{Analysis/RenormalizationGroup/}. The block-spin RG framework
+required to take the continuum limit of lattice Yang-Mills uniformly
+in the lattice spacing. Balaban's 1980s programme is the only proof
+currently known of UV stability for non-Abelian gauge theories in
+four dimensions. The single largest in-house build the charter
+commits to (~25 k LOC); Balaban's original papers run to several
+hundred pages each. New build.
+
+\textbf{Layer 15 --- Continuum limit and mass gap.}
+\Lean{Targets/YangMillsMassGap.lean}. The headline statement: the
+continuum Schwinger functions as the limit of block-spun lattice
+Schwinger functions, verification of OS0--OS4 for the limit measure,
+continuum mass gap as the positive limit of the lattice gap scaled
+with the spacing, composition with Layer 11 to obtain a Wightman
+theory. Discharge of \Lean{constructive\_yang\_mills\_existence\_axiom}
+via this composition. Currently scaffolded.
+
+%---------------------------------------------------------------------
+% 4. Where this axiom sits
+%---------------------------------------------------------------------
+
+\Lean{constructive\_yang\_mills\_existence\_axiom} sits at the top of
+the build queue. The fifteen layers feed it from below. Each Layer 1
+through 14 closure removes a precondition; Layer 15 is the composition
+itself, the point at which the axiom signature unifies with the
+output of all prior layers and the axiom retires by replacement with a
+theorem. The aggregate sizing in the charter (~100 k LOC of new
+in-house Lean across the fifteen layers, doubling the present
+PhysProof footprint of ~50 k LOC) names a multi-year programme. The
+estimate is conservative: it exists to make the scope visible and to
+stop counting velocity in proved-sorry units when the relevant unit
+is built-layer. The build-queue priority order, also fixed in the
+charter, places Layer~1 closure first (highest unblocking power),
+then Layer~6 extensions, then Layer~2, with Layers~13 and~14 ordered
+last by virtue of their dependence on the lower layers.
+
+%---------------------------------------------------------------------
+% 5. Relationship to §3 step 10
+%---------------------------------------------------------------------
+
+The ten-step structural DAG of \S\ref{sec:dag} ends at step 10, the
+Clay statement itself --- ``Yang-Mills existence plus mass gap on
+$\mathbb{R}^4$ with compact simple gauge group, satisfying the
+Wightman axioms, with a strictly positive mass gap.'' Steps 1
+through 9 are green or yellow in
+Figure~\ref{fig:ym-subgraph}: each carries either a sorry-free
+unconditional capstone (steps 1, 3, 5--9, treated in
+\S\ref{sec:capstones}), a ready node awaiting final-assembly proof
+(step~2 via \Lean{mass\_gap\_lattice}, the lone orange), or a yellow
+named-open with retirement plan (step~4, continuum limit, partially
+formalised). Step~10 is the lone red. The axiom
+\Lean{constructive\_yang\_mills\_existence\_axiom} is the kernel
+witness of step~10 being open: the
+\Lean{yang\_mills\_existence\_and\_mass\_gap\_unconditional} theorem
+in \Lean{Targets/YangMillsMassGap.lean} discharges against this axiom
+by anonymous-constructor pairing, performing genuine structural
+reconstruction (the \Lean{obtain} destructures the axiom's output and
+the subsequent \Lean{exact} rebuilds the tuple) rather than naked
+dispatch --- but the axiom IS the content, and the unconditional
+theorem becomes a genuine theorem only when the axiom retires.
+
+%---------------------------------------------------------------------
+% 6. Scope-out per s397 charter
+%---------------------------------------------------------------------
+
+The session-397 charter commitment is explicit. PhysProof commits to
+\emph{building} the fifteen layers that feed
+\Lean{constructive\_yang\_mills\_existence\_axiom}. PhysProof
+\emph{does not claim} to discharge the axiom itself within the scope
+of this paper or the present phase of the project. The graph is the
+contribution. The mass gap is not. This is a deliberate
+scope-out, not a hedge: the charter records a posture change away
+from the earlier framing in which the YM programme was gated on
+upstream Mathlib infrastructure. Under the charter, every axiom in
+\Lean{mathlibDebtItems} carries a retirement plan that names a
+PhysProof file and a rough LOC. The retirement plans for the spotlight
+ten of \S\ref{sec:axioms} are credible at the level of named target
+file and bibliographic referent. The full programme that retires the
+Clay axiom remains beyond present reach as a mathematical undertaking,
+and the charter does not promise a timeline. It commits to a
+direction: the proofs will be written in this repository, not on a
+queue elsewhere. ``Waiting for Mathlib'' is banned outside historical
+context; ``axiom-discharged with named referent'' is honest; the open
+axiom is the open axiom. The Clay Millennium Prize has no Mathlib
+clause, and the charter records that recognition.
+
+%---------------------------------------------------------------------
+% 7. Forward pointer to §11
+%---------------------------------------------------------------------
+
+\S\ref{sec:limits-massgap} restates this scope-out in the
+limitations register: the mass gap is not proved, the fifty axioms
+of \S\ref{sec:axioms} have retirement plans rather than proofs,
+the strong-form OS reconstruction
+\Lean{lattice\_to\_wightman\_unconditional\_strong} (a stricter
+variant requiring stronger continuity and convergence assumptions)
+remains open and is named explicitly there, and the witness-depth
+discussion of \S\ref{sec:limits-witness} qualifies what the
+sorry-free capstones of \S\ref{sec:capstones} do and do not provide.
+The Clay axiom is the headline open commitment; the limitations
+section is where the rest of the open work is gathered. The lone red
+node in Figure~\ref{fig:ym-subgraph} is not a failure to be hidden
+but a structural commitment to be named.
+
+% End of §8

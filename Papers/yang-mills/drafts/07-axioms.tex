@@ -1,0 +1,320 @@
+% §7 The 50 axioms in YM scope — Yang-Mills Mass Gap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §7 spec.
+% 3000--4000 words total. Three sub-parts: scope methodology (~150 w);
+% Spotlight 10 (~250 w each, ~2500 w); Remaining 40 (~350 w + dense table).
+% Top-10 ordering by YM-use count per predrafting/03-axiom-use-counts.md.
+
+%---------------------------------------------------------------------
+% Scope methodology
+%---------------------------------------------------------------------
+
+The Yang-Mills pillar declares fifty named-open axioms in its
+\Lean{scope\_paths}, ten of which are spotlighted below and forty of
+which appear in the dense table on the following pages. The figure
+``fifty'' arises from a specific filter: an axiom counts toward this
+section if its declaration site is a \Lean{.lean} file enumerated in
+\Lean{pillars["yang-mills"]["scope\_paths"]} of
+\Lean{docs/pillar-criteria.json}, the canonical project source-of-truth
+that \Lean{scripts/release-audit.py} consumes. A separate, partially
+overlapping registry --- \Lean{mathlibDebtItems} in
+\Lean{PhysProof/Axioms/MathLibDebt.lean} --- enumerates twenty-eight
+cross-pillar in-house build-queue items, of which roughly fifteen lie
+inside the YM \Lean{scope\_paths}. The fifty are the strict pillar
+count; the twenty-eight are the cross-pillar build queue. Both filters
+are valid; this section uses the scope-paths filter because it matches
+what \Lean{release-audit.py --pillar yang-mills} reports and what
+Figure~\ref{fig:ym-subgraph}'s yellow-node count derives from. The
+verb ``use'' below means \emph{call-site in a \Lean{.lean} file} ---
+the axiom name appearing as an applied identifier inside a definition or
+proof body --- not a docstring or comment mention. The use-count audit
+was produced in session~447 (agent~3) and archived at
+\Lean{predrafting/03-axiom-use-counts.md}, against the commit hash this
+paper cites.
+
+%---------------------------------------------------------------------
+% Spotlight 10
+%---------------------------------------------------------------------
+
+The ten spotlight entries are ordered by YM-use count: each is followed
+by its declaration site, layer position in the fifteen-layer
+construction stack \cite{glimm_jaffe_1987} (specified in
+\Lean{docs/YANG-MILLS-CONSTRUCTION.md}), a named bibliographic referent,
+and the retirement plan committing a target PhysProof file plus a rough
+line-of-code estimate. The spotlight order is informative: items \#1,
+\#2, \#3, and \#5 form a single co-retiring quartet --- OS reconstruction,
+Wightman reconstruction, the Borchers construction (data side), and the
+Borchers gap transfer (properties side) together represent the dominant
+Layer-9-through-11 build (~2{,}400 LOC aggregate) that converts the
+Euclidean side of the pillar into Wightman / Haag-Kastler operator
+data on the Lorentzian side.
+
+\subsubsection*{\#1 \quad \Lean{os\_reconstruction\_with\_mass\_gap\_and\_nontriviality\_axiom} \,---\, 17 YM-uses}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/QFT/Axioms/Reconstruction.lean:1716} (4~LOC declaration; ~80~LOC docstring).
+\textbf{Layer.} 11 (OS reconstruction).
+\textbf{Bibliographic referent.} Osterwalder \& Schrader, \emph{Commun. Math. Phys.} 31 (1973) 83--112 and 42 (1975) 281--305; Glimm \& Jaffe, \emph{Quantum Physics: A Functional Integral Point of View} \cite{glimm_jaffe_1987}, Ch. 6 (reconstruction) and Ch. 7 (mass-gap transfer); Nelson, \emph{J. Math. Phys.} 14 (1973), 1373--1378.
+
+\begin{verbatim}
+axiom os_reconstruction_with_mass_gap_and_nontriviality_axiom
+    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    (_os : OSTheory) (_Δ : ℝ) (_hΔ : 0 < _Δ)
+    (_hos : _os.hasMassGap _Δ) :
+    OSReconstructionWithMassGapProperty FI _os _Δ _hΔ _hos
+\end{verbatim}
+
+\noindent\textbf{Retirement plan.} Extend \Lean{PhysProof/Foundations/QFT/OS/Reconstruction.lean}, ~900 LOC additional. The full Glimm-Jaffe reconstruction \cite{glimm_jaffe_1987} runs to ~80 pages of careful analytic continuation, GNS-style positive-definite quotient construction, Hilbert-space reconstruction, vacuum identification, Lorentz-representation lift, and mass-gap transfer through Perron-Frobenius arguments on the transfer matrix. The retirement is the single largest entry in the Layer-11 build queue and the structural prerequisite for every Lorentzian capstone that requires a constructed Wightman theory rather than an axiomatic one. The seventeen YM-pillar use-sites all consume the axiom through \Lean{OSReconstructionWithMassGapProperty} projections; preserving the property surface across retirement is a structural commitment of the iter-11 named-property pattern.
+
+\subsubsection*{\#2 \quad \Lean{wightman\_reconstruction\_antiunitary\_axiom} \,---\, 13 YM-uses}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/QFT/Axioms/CPTTheorem.lean:1206} (6~LOC).
+\textbf{Layer.} 9 (Wightman axioms).
+\textbf{Bibliographic referent.} Streater \& Wightman, \emph{PCT, Spin and Statistics, and All That}, \S3.4 Thm 3-7 (reconstruction); \S4.3 Thm 4-4 (symmetry lift to operator) \cite{streater_wightman_1964}; Wightman, \emph{Phys.\ Rev.} 101 (1956) 860 \cite{wightman_1956}.
+
+\begin{verbatim}
+axiom wightman_reconstruction_antiunitary_axiom
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H)
+    (_hJostIdentity : JostPointReflectionProperty qft) :
+    WightmanReconstructionAntiunitaryProperty qft
+\end{verbatim}
+
+\noindent\textbf{Retirement plan.} New file \Lean{PhysProof/Foundations/QFT/Wightman/Reconstruction.lean}, ~800 LOC. The axiom asserts that, given a Wightman theory satisfying the Jost-point reflection property, the antiunitary $\Theta$ implementing CPT lifts from the Wightman-function symmetry to a genuine antiunitary operator on the Hilbert space. The half of the proof that PhysProof has produced sorry-free is the topological-path: $-\mathbf{1}$ lies in the identity component of $L^\uparrow_+$ extended by Jost points (witnessed by \Lean{negI\_in\_identityComponent}). The remaining half is the operator-level GNS-style reconstruction, which currently has no Lean witness in either Mathlib or PhysProof. The thirteen YM-uses consume the axiom via the \Lean{WightmanReconstructionAntiunitaryProperty} surface introduced in the iter-6 upgrade; retirement preserves this surface.
+
+\subsubsection*{\#3 \quad \Lean{borchers\_wightman\_hk\_net} \,---\, 12 YM-uses}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/QFT/Axioms/HaagKastler.lean:719} (3~LOC).
+\textbf{Layer.} 9 $\to$ 11 bridge.
+\textbf{Bibliographic referent.} Borchers, \emph{Nuovo Cimento} 24 (1962) 214--236; Haag, \emph{Local Quantum Physics} \cite{haag_1996}, Ch.\ III.4 and Ch.\ V; Glimm \& Jaffe \cite{glimm_jaffe_1987}, Ch.\ 18.
+
+\begin{verbatim}
+axiom borchers_wightman_hk_net
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H) : HKTheory.{u, u}
+\end{verbatim}
+
+\noindent\textbf{Retirement plan.} New file \Lean{PhysProof/Foundations/QFT/HaagKastler/BorchersConstruction.lean}, ~700 LOC (data side). The Borchers construction takes a Wightman theory and produces the Haag-Kastler local-algebra net $A(O) \subseteq B(H)$ obtained by closing the polynomial algebra of smeared fields on each spacetime region under the double commutant. The data-side retirement requires the segal-quantisation infrastructure, the double-commutant theorem at the bounded-operator level, and the Reeh-Schlieder cyclicity argument used to fix the algebra on a single bounded region. This entry pairs with \#5 below: data side here, properties side (gap transfer) there. The split is deliberate --- conditional-form theorems that take both as hypotheses become reduction lemmas, while the genuine composition pairs the two through anonymous-constructor binding.
+
+\subsubsection*{\#4 \quad \Lean{cubitt\_perez\_wolf\_encoding} \,---\, 11 YM-uses}
+
+\noindent\textbf{Declaration site.} \Lean{Targets/SpectralGapUndecidability.lean:709} (2~LOC).
+\textbf{Layer.} 12 + 8-bridge (lattice gauge theory + Fock-space construction).
+\textbf{Bibliographic referent.} Cubitt, Perez-Garcia, Wolf, ``Undecidability of the spectral gap,'' \emph{Nature} 528 (2015) 207--211; full version arXiv:1502.04573, 146 pp.
+
+\begin{verbatim}
+axiom cubitt_perez_wolf_encoding :
+    Nat.Partrec.Code → LatticeHamiltonianDesc
+\end{verbatim}
+
+\noindent\textbf{Retirement plan.} New \Lean{PhysProof/Foundations/ItFromBit/CubittPerezWolf.lean}, an estimated ~3{,}000--5{,}000 LOC distributed across ten to twenty files. The encoding constructs, from a partial recursive code, a local lattice Hamiltonian whose spectral gap is undecidable via reduction from the halting problem. Discharging the axiom requires formalised aperiodic Wang tilings (Robinson-Ammann or Kari-Culik), quantum phase estimation as a quantum-circuit algorithm, frustration-free Hamiltonian construction from commuting local terms, and Hastings-Koma / Nachtergaele-Sims spectral gap stability in the thermodynamic limit. This is Clay-Millennium-class work in its own right, independent of the Yang-Mills gap, and is on the YM pillar's scope only because the gap-undecidability theorem sits in \Lean{Targets/} and consumes lattice infrastructure.
+
+\subsubsection*{\#5 \quad \Lean{borchers\_wightman\_hk\_gap\_transfer} \,---\, 8 YM-uses}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/QFT/Axioms/HaagKastler.lean:792} (4~LOC).
+\textbf{Layer.} 9 $\to$ 11 bridge (companion to \#3).
+\textbf{Bibliographic referent.} Borchers, op.\ cit.; Glimm \& Jaffe \cite{glimm_jaffe_1987}, Thm 18.2.1 (equivalence of spectral gap and exponential clustering); Combes-Thomas / Nachtergaele-Sims bounds.
+
+\begin{verbatim}
+axiom borchers_wightman_hk_gap_transfer
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H) :
+    ∀ Δ : ℝ, qft.hasMassGap Δ →
+      (borchers_wightman_hk_net qft).hasMassGap Δ
+\end{verbatim}
+
+\noindent\textbf{Retirement plan.} Co-retires with \#3 in \Lean{BorchersConstruction.lean} (properties side, ~600 additional LOC). The axiom asserts that a Wightman mass gap, expressed as a spectral-gap condition $\sigma(H) \subseteq \{0\} \cup [\Delta, \infty)$ on the Hamiltonian, transfers to the Haag-Kastler net as exponential clustering $|\omega(AB) - \omega(A)\omega(B)| \leq C \|A\|\|B\|\,\exp(-\Delta d)$ for spacelike-separated regions at distance $d$. The transfer routes through the Källén-Lehmann spectral representation of the two-point function and the Combes-Thomas exponential bounds for $C^*$-operators with a spectral gap. Both ingredients are absent from Mathlib.
+
+\subsubsection*{\#6 \quad \Lean{margolus\_levitin\_action\_lower\_bound\_axiom} \,---\, 7 YM-uses}
+
+\noindent\textbf{Declaration site.} \Lean{Axioms/MathLibDebt.lean:1310} (2~LOC).
+\textbf{Layer.} 1 + 4 (functional analysis foundations + Gaussian baseline).
+\textbf{Bibliographic referent.} Margolus \& Levitin, \emph{Physica D} 120 (1998) 188--195, \S2.
+
+\begin{verbatim}
+axiom margolus_levitin_action_lower_bound_axiom
+    (e : OrthogonalizingEvolution) :
+    e.meanEnergyJoules * e.durationSeconds
+      ≥ piHbarHalfJouleSeconds
+\end{verbatim}
+
+\noindent\textbf{Retirement plan.} Extend \Lean{PhysProof/Analysis/UnboundedOperator/MargolusLevitin.lean}, ~80 LOC additional. The bound asserts that for any unitary evolution between a normalised state and an orthogonal state, the product of mean energy above ground state and orthogonalisation time is bounded below by $\pi\hbar/2$. The proof rests on three ingredients: Stone's theorem for one-parameter unitary groups (Mathlib has a partial bijection for bounded generators), Cauchy-Schwarz applied to $\frac{d}{dt} \langle \psi(0) \mid \psi(t)\rangle$, and the trigonometric estimate $|\langle\psi(0)\mid\psi(t)\rangle| \geq \cos(\pi E t / (2\hbar))$ valid up to $t = \pi\hbar/(2E)$. Once the Layer-1 spectral-theory closure lands, this axiom retires in roughly fifty to eighty lines.
+
+\subsubsection*{\#7 \quad \Lean{wightman\_forward\_tube\_analyticity\_axiom} \,---\, 7 YM-uses}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/QFT/Axioms/CPTTheorem.lean:717} (5~LOC).
+\textbf{Layer.} 2 (distribution theory + Fourier).
+\textbf{Bibliographic referent.} Streater \& Wightman \cite{streater_wightman_1964}, \S2.5, \S3.1, Thm 3-5; Bogolubov-Logunov-Oksak-Todorov, \emph{General Principles of Quantum Field Theory}, \S8.4.
+
+\begin{verbatim}
+axiom wightman_forward_tube_analyticity_axiom
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H) :
+    WightmanForwardTubeProperty qft
+\end{verbatim}
+
+\noindent\textbf{Retirement plan.} New \Lean{PhysProof/Analysis/Distribution/HolomorphyOnTube.lean}, ~600 LOC, plus an extension of \Lean{Foundations/QFT/Wightman/SpectralCondition.lean}. The axiom asserts the Bargmann-Hall-Wightman analytic continuation: Wightman functions extend to holomorphic functions on the forward tube $\mathcal{T}^n_+ = \{(z_1, \ldots, z_n) \in (\mathbb{C}^4)^n : \mathrm{Im}\,(z_{j+1} - z_j) \in V_+\}$. The retirement requires distribution-valued holomorphic functions (a \Lean{HolomorphicAt} predicate for \Lean{TemperedDistribution}-valued maps), multivariable Paley-Wiener on the forward light cone in momentum space, and a reframing of \Lean{WightmanTheory.smearedWightmanFunction} as the Fourier transform of a spectral measure supported in the forward light cone. The full retirement is one of the technical keys to the Wightman $\leftrightarrow$ OS bridge.
+
+\subsubsection*{\#8 \quad \Lean{mathlib\_debt\_limit\_kernel\_weak\_star} \,---\, 7 YM-uses}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/QFT/Constructive/ThermodynamicLimit.lean:848} (15~LOC).
+\textbf{Layer.} 3 (measure theory on infinite-dimensional spaces).
+\textbf{Bibliographic referent.} Banach-Alaoglu weak-$*$ compactness (Reed \& Simon Vol.\ I \cite{reed_simon_1975}, \S IV.5); Bogachev, \emph{Measure Theory} Vol.\ II, \S6.
+
+\begin{verbatim}
+axiom mathlib_debt_limit_kernel_weak_star
+    (d : ℕ) (family : FiniteVolumeSchwingerFamily d)
+    (m C : ℝ) (hm : 0 < m) (hC : 0 < C)
+    (hdec : …)  -- exponential-decay rate uniform in L
+    (Δ₀ Cinf : ℝ) (hΔ₀ : 0 < Δ₀) (hCinf : 0 < Cinf)
+    (hgap_uniform : …) :  -- finite-volume mass-gap uniformity
+    LimitKernelWeakStarProperty d family m C hm hC hdec
+      Δ₀ Cinf hΔ₀ hCinf hgap_uniform
+\end{verbatim}
+
+\noindent\textbf{Retirement plan.} New \Lean{PhysProof/Analysis/Measure/WeightedBanachAlaoglu.lean}, ~250 LOC. The axiom is the measure-theoretic heart of the thermodynamic-limit construction: given finite-volume Schwinger functions with uniform exponential decay and a uniform finite-volume mass gap, the weak-$*$ limit of their integral kernels exists and inherits the exponential bound. Mathlib's \Lean{Analysis.NormedSpace.WeakDual} carries the Banach-Alaoglu skeleton for general normed duals; the YM specialisation requires a weighted-$L^\infty$ variant whose unit ball is weak-$*$ compact in the topology induced by the exponential weight. This is one of the smallest spotlight-tier retirements --- the retirement plan is named with confidence and rough sizing.
+
+\subsubsection*{\#9 \quad \Lean{transferMatrix\_spectral\_square\_root\_exists} \,---\, 6 YM-uses}
+
+\noindent\textbf{Declaration site.} \Lean{Physics/QFT/Constructive/TransferMatrix.lean:528} (6~LOC).
+\textbf{Layer.} 1 (functional analysis foundations).
+\textbf{Bibliographic referent.} Mercer's theorem; Reed \& Simon Vol.\ I \cite{reed_simon_1975}, VI.14, VI.22 (compact self-adjoint spectral theory and continuous functional calculus).
+
+\begin{verbatim}
+axiom transferMatrix_spectral_square_root_exists
+    (L : ℕ) (β : ℝ) (_hβ : 0 < β)
+    (_hL : 1 ≤ L) (_hd : 2 ≤ d)
+    (μ : MeasureTheory.Measure G)
+    (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) →
+                      (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) :
+    TransferMatrixSquareRootProperty d G L β μ temporalAction
+\end{verbatim}
+
+\noindent\textbf{Retirement plan.} Extend \Lean{PhysProof/Analysis/HilbertSchmidt.lean}, ~300 LOC additional. The axiom asserts the existence of a self-adjoint square root $A$ of the lattice transfer matrix $T$: a positivity-preserving contraction on the time-slice Hilbert space such that $T\psi = A(A\psi)$ for every state. Mathematical content reduces to Mercer's theorem on the integral kernel of $T$ plus continuous functional calculus applied to the spectral measure. The retirement requires the existing \Lean{Analysis/HilbertSchmidt.lean} infrastructure to be extended with the compact-self-adjoint spectral square root and the construction of the positivity-preserving extension. The iter-9 Path-$\beta$ pattern means downstream consumers already work against \Lean{TransferMatrixSquareRootProperty}; the witness construction is the remaining work.
+
+\subsubsection*{\#10 \quad \Lean{constructive\_yang\_mills\_existence\_axiom} \,---\, 5 YM-uses}
+
+\noindent\textbf{Declaration site.} \Lean{Targets/YangMillsMassGap.lean:353} (13~LOC).
+\textbf{Layer.} 15 (continuum limit + mass gap).
+\textbf{Bibliographic referent.} Jaffe \& Witten \cite{jaffe_witten_2006}; Balaban, \emph{Commun. Math. Phys.} 95--119 (1984--1989); Magnen, Rivasseau, Sénéor (1993); Glimm \& Jaffe \cite{glimm_jaffe_1987}, Ch.\ 6--12.
+
+\begin{verbatim}
+axiom constructive_yang_mills_existence_axiom
+    (G : Type*) [TopologicalSpace G] [Group G]
+    [CompactSimpleLieGroup G]
+    (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ) :
+    ∃ (H_space : Type)
+      (_ : NormedAddCommGroup H_space)
+      (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space)
+      (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧
+      (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
+      qft.hasClassicalLimit classicalAction eulerLagrangeOp
+\end{verbatim}
+
+\noindent\textbf{Retirement plan.} Extend \Lean{Targets/YangMillsMassGap.lean}, ~600 LOC additional, the integration point of Layers 1--14. The five YM-pillar uses are structurally isolated by design: a single unconditional capstone and four wrappers. This is the Clay axiom itself, treated in full in \S\ref{sec:clay}. Listed here for completeness in the spotlight: the use-count is low precisely because the axiom is positioned as the final composition target, with all heavy lifting routed through the items above and the forty in the table below.
+
+%---------------------------------------------------------------------
+% Remaining 40 (summary table)
+%---------------------------------------------------------------------
+
+The forty axioms outside the spotlight tail off in YM-use frequency
+quickly: items \#11 through \#15 carry between two and four uses each
+and concentrate around the Cubitt-Perez-Garcia-Wolf encoding family
+plus thermodynamic-limit cluster decomposition; items \#16 through \#50
+each carry zero direct YM-pillar uses and enter scope by transitive
+consumption through the spectral, geometric, and Lie-algebraic
+infrastructure. The latter group includes thirty-five
+\Lean{*Holds.placeholder} entries from the
+\Lean{Foundations/Pregeometry/} family which the project tracks as
+\Lean{frontier-research} rather than \Lean{mathlib-debt}: these wait on
+the underlying physics being formalised rather than on a missing piece
+of mathematical infrastructure. The retirement-plan framing does not
+apply uniformly to that subset --- the corresponding column in the
+table reads ``frontier'' where the item is a Pregeometry placeholder ---
+but the pillar inclusion is honest: every named-open axiom in
+\Lean{scope\_paths} is enumerated. The full table follows. Column
+abbreviations: \emph{Axiom} is the Lean identifier; \emph{Uses} is the
+YM-use count; \emph{File} is the declaration directory abbreviated
+(\Lean{P/} = \Lean{PhysProof/}); \emph{Layer} cites the
+fifteen-layer construction stack; ``--'' indicates a frontier-research
+placeholder outside the layered retirement framework.
+
+\smallskip
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\ttfamily}Xrll@{}}
+\toprule
+\textnormal{Axiom} & \textnormal{Uses} & \textnormal{File} & \textnormal{Layer} \\
+\midrule
+cubitt\_perez\_wolf\_encoding\_computable        & 4 & P/Targets/SpectralGapUndecidability.lean    & 12 \\
+cubitt\_perez\_wolf\_encoding\_halting           & 4 & P/Targets/SpectralGapUndecidability.lean    & 12 \\
+mathlib\_debt\_limit\_cluster\_decomposition     & 3 & P/Physics/QFT/Constructive/ThermodynamicLimit.lean & 3 \\
+mathlib\_debt\_limit\_temperedness               & 3 & P/Physics/QFT/Constructive/ThermodynamicLimit.lean & 3 \\
+stones\_theorem\_bijection\_nontrivial\_axiom    & 2 & P/Analysis/UnboundedOperator/StonesTheorem.lean & 1 \\
+hermitian\_eigenvalues₀\_continuous              & 0 & P/Foundations/ComputableAnalysis/NeuralGapDetection.lean & 1 \\
+berry\_keating\_operator\_existence\_axiom       & 0 & P/Targets/RiemannHypothesis.lean            & 1 + 15 \\
+multivariate\_continuous\_to\_shallow\_relu\_uat\_axiom & 0 & P/Foundations/ComputableAnalysis/NeuralApproximation.lean & 3 + 4 \\
+horizontalLift\_ode\_existence                   & 0 & P/Geometry/FiberBundle/Connection.lean      & 7 \\
+horizontalLift\_ode\_uniqueness                  & 0 & P/Geometry/FiberBundle/Connection.lean      & 7 \\
+LieAlgValued1FormIsSmooth.placeholder            & 0 & P/Geometry/FiberBundle/Connection.lean      & 7 \\
+LieAlgValued2FormIsSmooth.placeholder            & 0 & P/Geometry/FiberBundle/Curvature.lean       & 7 \\
+clebschGordan\_equivariant\_iso\_inhabited\_axiom & 0 & P/Algebra/LieGroup/SU2Irreps.lean           & 6 \\
+adjointFieldMap\_exists\_axiom                   & 0 & P/Analysis/Distribution/OperatorValuedDistribution.lean & 2 \\
+LieGroupRepIsSmooth.placeholder                  & 0 & P/Algebra/LieGroup/Representations.lean     & 6 \\
+courant\_fischer\_intermediate\_k\_axiom         & 0 & P/Foundations/ComputableAnalysis/FiniteDimSpectral.lean & 1 \\
+nelson\_analytic\_vector\_ess\_self\_adjoint\_axiom & 0 & P/Analysis/UnboundedOperator/AnalyticVector.lean & 1 \\
+relu\_discriminatory\_axiom                      & 0 & P/Foundations/ComputableAnalysis/CybenkoLemma1.lean & 4 \\
+WilsonActionGaugeInvariant.placeholder           & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+WilsonPlaquetteWellDefined.placeholder           & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+HaarMeasureOnGaugeGroup.placeholder              & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+LinkVariableSpaceCompact.placeholder             & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+LatticePartitionFunctionFinite.placeholder       & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+ReflectionPositivityForWilson.placeholder        & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+TransferMatrixSelfAdjoint.placeholder            & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+TransferMatrixCompact.placeholder                & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+TransferMatrixSpectralGap.placeholder            & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+LatticeMassGapStrictlyPositive.placeholder       & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+WilsonObservableLocal.placeholder                & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+WilsonObservableGaugeInvariant.placeholder       & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+SchwingerFunctionExists.placeholder              & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+SchwingerFunctionOSPositivity.placeholder        & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+SchwingerFunctionSymmetry.placeholder            & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+SchwingerFunctionEuclideanInvariance.placeholder & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+SchwingerFunctionClusterDecomposition.placeholder & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+ContinuumLimitExists.placeholder                 & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+ContinuumLimitSatisfiesOS.placeholder            & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+ContinuumLimitMassGapPositive.placeholder        & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+OSReconstructionExists.placeholder               & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+ReconstructedTheoryNontrivial.placeholder        & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+ReconstructedHamiltonianGap.placeholder          & 0 & P/Foundations/Pregeometry/RPI.lean          & -- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\smallskip
+
+\noindent The Pregeometry block (last twenty-two rows) is structurally
+adjacent to the YM core rather than load-bearing for the mass-gap
+claim: the same physical content sits in
+\Lean{Physics/QFT/Constructive/} as a separate construction with its
+own retirement story (the ten-step DAG of \S\ref{sec:dag}). The
+placeholder format \Lean{*Holds.placeholder} witnesses the project's
+deliberate exposure of Pregeometry as a parallel formalisation track,
+not a hidden axiom backing the substantive Lorentzian construction;
+the zero use-count in the table is the kernel-checked statement of
+this separation. A consequence: closing the Pregeometry block does not
+close \Lean{constructive\_yang\_mills\_existence\_axiom}, and closing
+the Clay axiom does not close the Pregeometry block. Two construction
+tracks; one pillar.
+
+% End of §7

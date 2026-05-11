@@ -1,0 +1,280 @@
+% §9 The 193-experiment benchmark — Yang-Mills Mass Gap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §9 spec.
+% 2000--2500 words. Five sub-parts. INSIGHT §9_framing: empirical anchoring
+% as constraint, not proof. Tone: honest, technical-deadpan.
+
+A theorem about a formal system requires only formal verification. A
+theorem about Yang-Mills theory --- a quantum field theory whose
+referent is the strong nuclear force as physicists encounter it ---
+requires more. It must be consistent with what the world actually
+shows us. The 109-node graph of the previous sections is the
+structural artefact; the 193 experiments of this section are the
+\emph{coupling} between that artefact and the world. Neither replaces
+the other. The graph without the experiments is a mathematical object
+that may or may not describe nature; the experiments without the
+graph are measurements that may or may not correspond to a coherent
+mathematical theory. The pillar requires both, and \S\ref{sec:limits}
+will be careful to say why.
+
+\subsection*{Why empirical anchoring matters for a physical theorem}
+\label{sec:empirical-why-body}
+
+A purely mathematical theorem about a formal system is true or false
+in the formal system. The Yang-Mills mass gap, however, is not
+purely mathematical. The Clay statement \cite{jaffe_witten_2006}
+asks for a quantum field theory satisfying the Wightman or
+Haag-Kastler axioms; both axiom systems contain provisions
+(temperedness of distributions, cluster decomposition, locality of
+observable algebras) whose purpose is to ensure that the formal
+object the axioms describe corresponds to the kind of thing
+physicists call a quantum field theory. The axioms are not arbitrary
+formal stipulations; they are a distillation of what relativistic
+quantum mechanics is, refined over seventy years of cross-talk
+between mathematics and experiment. A formal proof of the mass gap
+that satisfied the Wightman axioms but yielded predictions
+incompatible with QCD --- a confined Yang-Mills theory with no
+$\rho$-meson resonance, say, or with a glueball spectrum
+disagreeing wildly with lattice estimates --- would not be a
+solution to the Clay problem. It would be a proof about a different
+theory. The Clay statement implicitly demands that the constructed
+object be \emph{the} Yang-Mills theory whose lattice approximations
+physicists routinely compute.
+
+This implicit demand is hard to formalise inside the axiom system
+itself. The axioms specify what a quantum field theory \emph{is}; they
+do not, in general, specify which quantum field theory. PhysProof's
+response to this constraint is the empirical anchoring layer: a
+collection of 193 measurements, declared as Lean theorems with
+explicit numerical bounds and Popper falsifiers, that together
+constrain which mathematical objects the formal theorems are allowed
+to describe. Constructor-theoretic and model-theoretic readers will
+recognise the move: the empirical anchoring layer is, in the strict
+sense, a \emph{model-selection} layer. It does not prove the mass
+gap; it constrains the space of mathematical objects compatible with
+calling the proof a proof of Yang-Mills.
+
+The distinction the rest of this section maintains is this: empirical
+anchoring tells you what the mathematical statement must \emph{look
+like} to be true \emph{of the world}; it does not tell you whether the
+mathematical statement is true. The mass gap is a mathematical
+theorem; lattice-QCD evidence is consistent with the theorem and is
+not evidence for the theorem in the proof-theoretic sense. PhysProof
+treats the two layers separately, and the present section is one of
+the two layers.
+
+\subsection*{The 193-experiment benchmark structure}
+\label{sec:empirical-benchmark-body}
+
+The benchmark comprises 193 measurements distributed across seven
+physics domains, declared in 55 files under
+\Lean{PhysProof/Validation/}. The domain decomposition at the present
+commit is condensed matter (22 experiments), cosmology and gravity
+(25), information theory (31), quantum information (23), quantum
+gravity (24), particle physics (66), and a small residual covering
+constants, mutation tests, and ultimate-laptop bounds. Each
+experiment is a Lean theorem whose conclusion includes a measured
+quantity, a theoretical bound, and a consistency proof; the union of
+all 193 forms the \Lean{data/experiment-benchmark.json} bundle that
+the dashboard and the release-audit script read.
+
+The scaffold each experiment follows is the
+\Lean{TestablePrediction} typeclass declared in
+\Lean{PhysProof/Validation/TestablePrediction.lean}. An instance of
+the typeclass for a phantom experiment type $\alpha$ supplies two
+fields: a \Lean{theoreticalBound : Set $\mathbb{R}$} representing the
+theory's prediction as a set of admissible values, and a
+\Lean{measurement : Measurement} structure carrying the experimental
+value, its reported uncertainty, the primary citation, and a
+dimension tag. Consistency,
+\Lean{TestablePrediction.isConsistent}, is a derived predicate: the
+measurement's uncertainty interval $[v - \sigma, v + \sigma]$ lies
+entirely within the theoretical bound. Falsification,
+\Lean{TestablePrediction.falsify}, is a one-line generic theorem
+obtained by modus tollens: if a theory $T$ implies consistency and
+the measurement violates consistency, then $T$ is false. The
+falsification theorem is declared once, in
+\Lean{PhysProof/Validation/Falsifiability.lean}, and inherits to
+every instance of the typeclass without per-experiment boilerplate.
+
+Three anchor modules anchor the benchmark.
+\Lean{PhysProof/Validation/ParticleZooTest.lean} declares thirteen
+hadron and lepton mass measurements drawn from PDG 2024
+\cite{pdg_2024}, together with the $Z$ boson width and three lifetime
+benchmarks; the file is 600 lines and is the densest single locus of
+particle-physics anchoring in the codebase.
+\Lean{PhysProof/Validation/FundamentalConstantsTest.lean} declares
+eight CODATA 2022 constants \cite{codata_2022} and contains a formal
+theorem proving a 3.1$\sigma$ shift in the fine-structure constant
+$\alpha$ between the 2018 and 2022 CODATA revisions; the shift is
+not a measurement error but a credibility upgrade to the benchmark,
+and the file makes the discipline explicit.
+\Lean{PhysProof/Validation/MutationTest.lean} carries deliberate-error
+experiments: bounds tightened until the consistency proof fails,
+exposing where the theoretical interval has room and where it is
+already at the experimental edge. The mutation tests are the
+benchmark's self-audit; they ensure that the consistency proofs are
+load-bearing rather than vacuously true.
+
+The five-part scaffold (measurement, theoretical bound, consistency
+proof, Popper falsifier, cross-reference) was stable by session 273.
+The per-file authoring cost dropped from approximately 90 minutes to
+30 minutes once the template was fixed, and the file count has grown
+to 55 across the seven domains while the structural pattern has not
+changed. The benchmark is, in this sense, a contribution distinct from
+any individual measurement: it is the methodology that allows new
+experiments to enter the formal record at minimal marginal cost.
+
+\subsection*{Yang-Mills-specific anchors}
+\label{sec:empirical-ym-body}
+
+Four families of measurements bear directly on the Yang-Mills pillar:
+lattice-QCD glueball masses, the PDG 2024 hadron spectrum where it
+constrains the gluon mass, the QCD running coupling at low energy,
+and electroweak precision constraints on the strong-coupling regime.
+Each is a class of experiments whose theoretical bound is a
+consequence (or a near-consequence) of the analytical statements the
+graph proves or names.
+
+\textbf{Lattice-QCD glueball masses.} The lightest scalar glueball
+state $0^{++}$ is, in the Yang-Mills pillar's terms, the mass gap
+made physical. Pure-glue lattice simulations report this state at
+$M(0^{++}) = 1.71 \pm 0.05$~GeV (Morningstar and Peardon, 1999;
+confirmed by Chen et al.~2006 and Bali~2000). The PhysProof anchor is
+\Lean{PhysProof/Validation/ParticlePhysics/GlueballTest.lean}, which
+declares the $0^{++}$ value as a \Lean{TestablePrediction} instance
+with theoretical bound $(0, \infty)$ --- the positive-mass-gap region
+the formal mass gap claim predicts. Two heavier states ($2^{++}$ at
+$2.39 \pm 0.03$~GeV and $0^{-+}$ at $2.56 \pm 0.035$~GeV) and the
+string tension $\sqrt{\sigma} = 0.440 \pm 0.010$~GeV are declared in
+the same file. The consistency proof in each case is short
+(\Lean{norm\_num} reductions on positivity claims); the load-bearing
+content is that lattice-QCD pure-glue calculations agree, across
+three decades of independent simulation work, that the lightest
+gauge-invariant bound state in $SU(3)$ pure-glue Yang-Mills has a
+strictly positive mass.
+
+\textbf{Hadron masses and gluon-mass implications.} PDG 2024
+\cite{pdg_2024} reports the pion, kaon, $\eta$, and $\rho$ masses to
+sub-percent precision. PhysProof's
+\Lean{ParticleZooTest.lean} declares thirteen of these as
+\Lean{TestablePrediction} instances. The Yang-Mills relevance is
+indirect but load-bearing: the pion is a pseudoscalar in QCD with
+two light quarks; its observed mass of
+$m_{\pi^\pm} = 139.57039 \pm 0.00018$~MeV
+combined with chiral perturbation theory constrains the gluon
+mass to be effectively zero perturbatively, which the formal
+construction must respect.
+
+\textbf{QCD running coupling.} The strong coupling
+$\alpha_s(M_Z^2) = 0.1180 \pm 0.0009$ at the $Z$-boson pole is
+declared in \Lean{PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean}.
+The running of $\alpha_s$ from $M_Z$ down to hadronic scales is the
+physical content of asymptotic freedom: if the coupling did not run
+this way, the lattice extrapolation underlying the glueball
+calculation would not be reliable. The PhysProof anchor states the
+$Z$-pole value as a $TestablePrediction$ and the asymptotic-freedom
+constraint as a separate theorem in
+\Lean{PhysProof/Physics/QFT/}.
+
+\textbf{Electroweak precision.} Constraints on the strong-coupling
+regime from electroweak precision tests are declared in
+\Lean{PhysProof/Validation/ParticlePhysics/} (the $W$ and $Z$ boson
+modules). These are weaker than the lattice anchors for the mass-gap
+claim itself, but they ensure that the strong-coupling regime sits
+in a self-consistent global fit with the rest of the Standard Model.
+The Yang-Mills pillar's theoretical predictions would have to be
+compatible with this fit.
+
+Two further benchmarks deserve mention. The Casimir effect anchor
+\linebreak (\Lean{PhysProof/Validation/CondensedMatter/CasimirQHETest.lean})
+constrains the long-distance behaviour of the vacuum and is
+load-bearing for the OS reconstruction step's analyticity claims.
+The CP-violation anchor
+(\Lean{PhysProof/Validation/ParticlePhysics/CPViolationTest.lean})
+bears on the CPT theorem in \S\ref{sec:cap-8}: the formal CPT
+theorem predicts that any Wightman QFT is CPT-symmetric, and the
+experimental observation of CP violation in kaon and B-meson
+systems, combined with a Wightman QFT, fixes the T-violation
+signature.
+
+\subsection*{The falsifier coupling}
+\label{sec:empirical-falsifier-body}
+
+The empirical layer is connected to the formal layer through the
+Popper-falsifier coupling. Each Yang-Mills-scope theorem in
+PhysProof, where it makes a numerical claim, names a
+\Lean{TestablePrediction} instance against which the claim is
+checkable. The falsification path is direct: if experiment $X$
+yields a measured value $v$ outside the theoretical bound $B$, the
+named theorem in the formal layer is falsified by the
+\Lean{Measurement.falsifies} derivation in
+\Lean{PhysProof/Validation/Falsifiability.lean}.
+
+The falsifier coupling is what makes physics-extended theorems
+falsifiable inside PhysProof's axiom stratification. The
+session-273-onwards convention is that any theorem at the
+physics-extended (L4) level of \Lean{axiom-stratification.py} must
+name at least one Popper falsifier in
+\Lean{Validation/*Test.lean}; theorems with no named falsifier are
+demoted to placeholder (L5) until a falsifier is supplied. The
+discipline is structural: a theorem cannot enter the physics-extended
+layer without an experimental coupling.
+
+For the Yang-Mills pillar specifically, the falsifier coupling
+operates in two directions. \emph{Outward}: the mass gap claim, were
+it discharged, would predict $M > 0$ on the lattice in the
+$a \to 0$ continuum limit. The glueball benchmark constrains $M$ to
+within roughly $\pm 50$~MeV of the lattice estimate; an analytical
+proof yielding a continuum $M$ outside this range would fail the
+benchmark. \emph{Inward}: the lattice benchmark itself constrains
+the \Lean{lattice\_to\_wightman\_unconditional} reconstruction step
+by fixing the spectrum of the transfer matrix the proof handles
+abstractly. If a future reader proposes a reconstruction that
+yields a transfer-matrix spectrum incompatible with the lattice
+glueball spectrum, the falsifier-coupling layer would surface the
+inconsistency.
+
+\subsection*{Anchoring as constraint, not proof}
+\label{sec:empirical-honesty-body}
+
+Empirical anchoring is the load-bearing physical-realism check the
+formal layer requires. It is not a substitute for the formal layer.
+The mass gap is a mathematical theorem; the lattice glueball
+spectrum is consistent with the theorem and is not, in the
+proof-theoretic sense, evidence for the theorem. The empirical
+anchoring layer constrains which mathematical objects we are allowed
+to call ``the Yang-Mills theory''; it does not certify that the
+mathematical object exists.
+
+This distinction is easy to blur. A reader who looks at the
+glueball benchmark, observes that $M(0^{++}) = 1.71$~GeV is well
+above zero, and concludes that the mass gap is ``empirically
+established'' has confused two layers. The lattice computation is
+itself a calculation \emph{inside} a mathematical theory --- the
+lattice-regulated approximation of Yang-Mills --- whose continuum
+limit is precisely the constructive object the Clay problem asks
+for. The lattice's success at producing a positive glueball mass
+is evidence that the conjecture is well-posed; it is not a proof
+that the limit exists. A construction failing to produce the
+continuum limit would still permit the lattice calculation to
+return its $1.71$~GeV value, because the lattice value is a finite
+computation that does not require the continuum object to exist.
+
+PhysProof's empirical anchoring is therefore structural-physical
+hygiene, not mathematical certification. The hygiene is necessary:
+without it, the formal theorems are unconstrained by what the world
+shows. The 33\% axiom-experiment coverage figure --- 33 of the 123
+project axioms have at least one tightly-coupled experimental
+benchmark --- is the honest reading of the coupling, and the figure
+is per-axiom, computed from the four-detector classifier's coverage
+graph (\Lean{scripts/axiom-dependency-matrix.py}). Before the
+session-270 scanner fix the figure read 71\%, on phantom edges; the
+33\% value is what remains when only semantically-used edges are
+counted, and the drop is a credibility upgrade.
+
+The framing of this section is therefore the framing
+\S\ref{sec:limits} restates with greater force: empirical anchoring
+is what makes the formal theorem \emph{about the world}, not what
+makes it \emph{true}. The 193 experiments do not prove the mass gap.
+They name what the proof, if it existed, would have to be compatible
+with.

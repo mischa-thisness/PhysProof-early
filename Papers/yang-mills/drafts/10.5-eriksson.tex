@@ -1,0 +1,177 @@
+% §10.5 Eriksson cross-walk — body content
+% Slots into \section{Eriksson cross-walk (with caveats)}\label{sec:eriksson}
+% in main.tex. The mdframed caveat block is already in main.tex; we do NOT duplicate it.
+% Three sub-parts, ~800-1200 words.
+
+The constructive QFT literature rarely advertises a checklist against
+which an outside audit can match a proof line-by-line. The Eriksson
+\emph{Master Map} is unusual in offering exactly that, and unusual in
+the venue and the caveats that surround it. This section explains what
+the reference is, surfaces the caveats that the reader must hold while
+reading the cross-walk, presents the 39-row reconstruction that
+session~339 produced internally, and lands an honest reading of where
+PhysProof sits against one external framing.
+
+\subsection*{The reference}\label{sec:eriksson-ref}
+
+The Master Map is Lluis Eriksson's \emph{A 29-test audit for
+constructive 4D Yang-Mills mass gap}, viXra:2602.0117v2
+\cite{eriksson_master_map_2026}, dated February~2026. It packages a
+constructive proof programme for 4D~SU($N$) Yang-Mills as a sequence
+of 29 mechanical audit tests grouped into five papers (Papers~86--90
+in Eriksson's numbering): lattice setup and Balaban renormalization
+group, cluster and polymer expansion, thermodynamic limit and OS1
+vanishing rate, Osterwalder--Schrader axioms with Wightman
+reconstruction, and the mass gap proper. The audit is a Python
+notebook of \Lean{numpy} and \Lean{scipy} numerical consistency
+checks; passing it certifies internal arithmetic compatibility of the
+proof's quantitative claims. The full audit code is public at
+\url{https://github.com/lluiseriksson/ym-audit}.
+
+This is the closest thing the field has produced to a
+test-grained specification of what a constructive YM proof would have
+to check. That alone makes the framework useful to mirror, regardless
+of the eventual community verdict on the underlying preprint.
+
+\subsection*{Caveats}\label{sec:eriksson-caveats-prose}
+
+The \Lean{mdframed} caveat block above the table is the load-bearing
+one and is not repeated here. The expansion that warrants prose is the
+following.
+
+First, on venue. viXra is an open-deposit archive that, unlike arXiv,
+performs no editorial moderation. Constructive QFT preprints have
+appeared on viXra at non-trivial cadence over the past several years;
+the community's evaluation of any specific entry is case-by-case and
+slow. PhysProof's internal collaboration plan
+(\Lean{.planning/ym-collaboration-plan.md}~\S2.1) names committing to
+formalize the Eriksson programme \emph{before} the community has
+weighed in as ``the single largest scope-failure mode'' on the
+Yang-Mills surface. Mirroring is not endorsement; nothing in this
+section advances the question of whether the Master Map's underlying
+analysis is correct.
+
+Second, on what an audit test certifies. The 29 tests are mechanical:
+they assert numerical compatibility between intermediate quantities
+under controlled perturbations (e.g.\ the Kotec\'{y}--Preiss margin
+surviving a 10\% degradation, the Bakry--\'{E}mery curvature
+\(\text{Ric}(\mathrm{SU}(N))=N/4\) matching at small $N$). Passing
+such a test is a necessary condition for the corresponding analytical
+claim; it is not a proof of that claim. Glimm and Jaffe's standard
+\cite{glimm_jaffe_1987} remains the canonical mathematical bar for what
+a constructive proof would have to establish, and the Eriksson tests
+do not displace it.
+
+Third, on reconstruction. PhysProof's local copy of the Master Map
+does not preserve the exact 29-test row partition. The session-339
+audit at \Lean{.planning/ym-eriksson-gap-report.md} reconstructs the
+tests from the memory-card summary together with the canonical
+Papers~86--90 architecture, and reports 39 finer-grained tests rather
+than 29 --- because the Paper~90 mass-gap material is reported as ten
+separate rows rather than absorbed into earlier groupings. The row
+numbering is therefore PhysProof's reading of the framework, not
+Eriksson's authoritative statement. A reader who needs the
+authoritative partition should consult the preprint directly.
+
+\subsection*{The 39-row cross-walk}\label{sec:eriksson-table}
+
+The table below summarises the session-339 audit. Eight rows are
+``addressed'' (sorry-free, classifier-genuine Lean theorems matching
+the Eriksson intent); seventeen are ``partial'' (type-correct theorem
+with weakened or axiom-discharged content); six are ``stub'' (opaque
+placeholder or trivial-vacuum witness); two are ``not addressed'' (no
+Lean scaffold).
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lXll@{}}
+\toprule
+Row & Eriksson test (PhysProof reconstruction) & Where & Verdict \\
+\midrule
+\multicolumn{4}{l}{\textit{Paper 86 --- Lattice / Balaban RG}} \\
+\midrule
+1 & Wilson action gauge invariance & \S\ref{sec:dag-1}, \S\ref{sec:cap-1} & addressed \\
+2 & Plaquette gauge-transform identity & \S\ref{sec:dag-1}, \S\ref{sec:cap-1} & addressed \\
+3 & Wilson-loop area-law (structural) & \S\ref{sec:dag-1} & addressed \\
+4 & Transfer-matrix kernel positivity & \S\ref{sec:cap-7}, \S\ref{sec:axioms} & partial \\
+5 & Asymptotic-freedom $\beta_0$ sign & \S\ref{sec:dag-4} & partial \\
+6 & Bakry--\'{E}mery curvature $\mathrm{Ric}(\mathrm{SU}(N))=N/4$ & \S\ref{sec:capstones} & addressed \\
+7 & Coupling recursion $g^{-2}_{k+1}=g^{-2}_k+b_0+r_k$ & \S\ref{sec:dag-4}, \S\ref{sec:axioms} & partial \\
+8 & Block-spin RG preserves transfer positivity & ---  & not addressed \\
+\midrule
+\multicolumn{4}{l}{\textit{Paper 87 --- Cluster / polymer expansion}} \\
+\midrule
+9  & Kotec\'{y}--Preiss convergence criterion (deep form) & \S\ref{sec:capstones}, \S\ref{sec:limits} & partial \\
+10 & Exponential decay of connected correlations & \S\ref{sec:limits} & partial \\
+11 & KP margin under 10\% degradation (numerics) & \S\ref{sec:limits} & partial \\
+12 & Polymer-activity sum / KP geometric parameter & \S\ref{sec:capstones} & addressed \\
+13 & Pressure / partition-function regularity bundle & \S\ref{sec:capstones} & addressed \\
+\midrule
+\multicolumn{4}{l}{\textit{Paper 88 --- Thermodynamic limit / OS1 rate}} \\
+\midrule
+14 & Schwinger functions uniformly bounded (Cauchy) & \S\ref{sec:dag-5}, \S\ref{sec:cap-3} & partial \\
+15 & Thermodynamic limit exists (volume convergence) & \S\ref{sec:axioms} & partial \\
+16 & Thermodynamic limit preserves OS axioms & \S\ref{sec:axioms} & partial \\
+17 & Thermodynamic limit preserves mass gap & \S\ref{sec:axioms} & partial \\
+18 & OS1 vanishing rate $\eta^{2}\log\eta^{-1}\to 0$ & \S\ref{sec:capstones} & addressed \\
+19 & Wilson-action classical limit (Symanzik) & \S\ref{sec:axioms} & stub \\
+20 & Continuum limit recovers Poincar\'{e} covariance & \S\ref{sec:axioms} & stub \\
+21 & Hypercubic group $W_4$ has order 384 & \S\ref{sec:capstones} & addressed \\
+22 & Continuous-symmetry handling for digital physics & \S\ref{sec:axioms} & stub \\
+\midrule
+\multicolumn{4}{l}{\textit{Paper 89 --- OS axioms / Wightman reconstruction}} \\
+\midrule
+23 & OS reconstruction (Euclidean $\to$ Minkowski) & \S\ref{sec:cap-4}, \S\ref{sec:axioms} & partial \\
+24 & OS mass gap $\to$ Wightman mass gap transfer & \S\ref{sec:cap-4}, \S\ref{sec:axioms} & partial \\
+25 & Wightman $\to$ OS direction (Wick rotation) & \S\ref{sec:limits} & stub \\
+26 & Borchers Wightman $\to$ Haag--Kastler net & \S\ref{sec:cap-5}, \S\ref{sec:axioms} & partial \\
+27 & Petz recovery bound $1-F\le C\exp(-2mr)$ & \S\ref{sec:capstones}, \S\ref{sec:limits} & partial \\
+28 & Jost CPT theorem & \S\ref{sec:cap-8}, \S\ref{sec:axioms} & partial \\
+29 & LCQFT functorial framework & \S\ref{sec:axioms} & stub \\
+\midrule
+\multicolumn{4}{l}{\textit{Paper 90 --- Mass gap proper (10 supplementary rows)}} \\
+\midrule
+30 & Mass gap on finite lattice (Perron--Frobenius) & \S\ref{sec:capstones}, \S\ref{sec:axioms} & partial \\
+31 & Lattice $\to$ Wightman composition & \S\ref{sec:limits} & partial \\
+32 & OS reconstruction with mass gap (full pipeline) & \S\ref{sec:cap-4}, \S\ref{sec:axioms} & partial \\
+33 & Continuum mass gap survives $a\to 0$ & \S\ref{sec:clay}, \S\ref{sec:limits} & stub \\
+34 & Yang-Mills existence and mass gap (Clay statement) & \S\ref{sec:clay} & partial \\
+35 & 3D YM mass gap (MRS 1993) & \S\ref{sec:axioms}, \S\ref{sec:limits} & partial \\
+36 & 2D YM exact solution (Migdal 1975) & \S\ref{sec:capstones}, \S\ref{sec:empirical} & addressed \\
+37 & Non-triviality $C_4(N)>0$ (Haar kurtosis $\ne 3$) & \S\ref{sec:limits} & partial \\
+38 & $2^{4k}$ cancellation argument (Section 14.2) & --- & not addressed \\
+39 & Confinement / string-tension area-law witness & \S\ref{sec:dag-1}, \S\ref{sec:empirical} & addressed \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{What the cross-walk shows}\label{sec:eriksson-interpretation}
+
+The honest reading is that PhysProof addresses 8 of 39 reconstructed
+tests, partially addresses 17, leaves 6 as stubs, and does not address
+2. The not-addressed rows are the block-spin step preserving transfer
+matrix positivity (row 8) and the $2^{4k}$ dimensional-cancellation
+argument that the Master Map advances as the d=4-specific content of
+the proof (row 38). Both are research-frontier; both are named open in
+\S\ref{sec:limits}.
+
+The single most consequential row is~33: continuum survival of the
+mass gap under $a\to 0$. Its Lean unconditional companion
+(\Lean{yang\_mills\_continuum\_limit\_unconditional}) proves the
+type-level inhabitation form of the predicate by instantiating
+$\Delta':=1$ with a constant gap function, ignoring the gauge group.
+The docstring is explicit about this and the companion is tagged
+\Lean{honest-unconditional} per the s247 convention. Closing row~33
+in a non-trivial way is, mathematically, what the Clay Millennium
+prize would reward.
+
+This cross-walk is one external framing, not the canonical one.
+Glimm and Jaffe~\cite{glimm_jaffe_1987} Chapter~7 supplies a
+peer-reviewed, more mainstream architecture against which the same
+PhysProof scaffold could be cross-walked; future work would do so.
+\S\ref{sec:eriksson} is included because it is the only external
+audit framework that advertises mechanical line-by-line checking
+today, not because it is the framework against which PhysProof has
+chosen to prove the result. The honest-count discipline that
+\S\ref{sec:classifier} applies internally is the same discipline
+applied here: where the Lean theorem matches the external claim
+sorry-free we say so; where it is partial or absent we say that.

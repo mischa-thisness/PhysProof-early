@@ -1,0 +1,490 @@
+% §3 The 10-step structural DAG — Yang-Mills Mass Gap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §3 spec.
+% 10 lattice-up subsections. Per subsection: ~80-word mathematical
+% statement + ~25-word physics meaning + ~25-word structural location +
+% Lean module/theorem + classifier verdict + forward pointer. Tone:
+% technical-deadpan. 3000--4000 words total. Step~5 cites
+% `lattice_to_wightman_unconditional` (the proved variant); the strong
+% form `_strong` remains open and is named in \S\ref{sec:limits-os}.
+
+The Clay Millennium statement of the Yang-Mills mass gap factors into
+ten structural steps. The factorisation is not unique; lattice-to-continuum
+constructive programmes \cite{wilson_1974,glimm_jaffe_1987} and
+analytic-continuation constructive programmes
+\cite{osterwalder_schrader_1973,osterwalder_schrader_1975} traverse
+roughly the same logical content in different orders. The decomposition
+below is the one PhysProof's module graph commits to: a lattice-up walk
+that begins with the Wilson regularisation and ends, ten steps later,
+at the Jaffe-Witten statement \cite{jaffe_witten_2006}. Each subsection
+treats one step: an $\sim 80$-word mathematical statement, an $\sim 25$-word
+note on what the step says about the physical world, an $\sim 25$-word
+note on the step's structural location (what depends on it, what it
+depends on), the Lean module(s) that carry the step, the classifier
+verdict, and a forward pointer to the section that supplies further
+detail. The first nine steps are green or yellow; the tenth is red by
+design.
+
+\subsubsection*{Reading the verdicts}
+\nodegreen\ \emph{green}: every supporting capstone in the step typechecks
+sorry-free and the four-detector honest-count classifier
+(\S\ref{sec:classifier}) assigns \texttt{genuine}, \texttt{specified}, or
+\texttt{axiom-discharged} status with a named referent.
+\nodeyellow\ \emph{yellow}: the step carries an open companion sorry with
+a retirement plan naming a target PhysProof file and a rough LOC
+estimate.
+\nodeorange\ \emph{orange}: the step is \emph{ready} --- typechecked,
+dependencies closed, awaiting final assembly.
+\nodered\ \emph{red}: the step is a posited open axiom rather than a
+discharged claim. Exactly one step (the tenth) is red.
+
+%---------------------------------------------------------------------
+% Step 1 — Lattice Yang-Mills
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 1 --- Lattice Yang-Mills.}\quad
+\nodegreen\quad
+The Wilson regularisation \cite{wilson_1974} replaces continuum
+spacetime $\mathbb{R}^4$ with a hypercubic lattice
+$\Lambda = a\mathbb{Z}^4 \cap [0, L]^4$ of spacing $a > 0$ and side
+length $L$. The continuum gauge field
+$A_\mu \in \Omega^1(\mathbb{R}^4; \mathfrak{g})$ becomes a discrete
+assignment $U_{x,\mu} \in G$ on each oriented link
+$(x, x + a\hat{\mu})$, interpreted as the parallel transporter
+$\exp(iag A_\mu(x))$ along that link. The Wilson action
+$S_W[U] = \beta \sum_{p} \big(1 - \tfrac{1}{N}\operatorname{Re}\operatorname{Tr} U_p\big)$
+is built from plaquette holonomies
+$U_p = U_{x,\mu}\, U_{x + a\hat{\mu}, \nu}\, U_{x + a\hat{\nu}, \mu}^{-1}\, U_{x, \nu}^{-1}$
+around the elementary square faces of $\Lambda$, and is invariant under
+the local gauge transformation
+$U_{x,\mu} \mapsto g_x\, U_{x,\mu}\, g_{x + a\hat{\mu}}^{-1}$ at every
+vertex; on plaquettes the transformation is conjugation, which leaves
+the trace invariant. As $a \to 0$ with $\beta = 2N/g^2$, the Wilson
+action reduces to the continuum Yang-Mills action
+$S = \tfrac{1}{4g^2}\int |F|^2$ up to terms of order $a^2$.
+
+\emph{Physics meaning.} The lattice is the standard non-perturbative
+regulator: it preserves gauge invariance exactly, makes confinement a
+calculable phenomenon, and is the only known route through the
+strong-coupling regime.
+
+\emph{Structural location.} Foundational. The lattice supplies the
+measure space on which every later step is built; the lattice
+formulation is depended upon by Steps~2, 3, 7, 8, 9 directly and by
+Step~10 transitively.
+
+Lean anchor: \Lean{PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean}.
+The headline \Lean{wilsonAction} typechecks against the link-variable
+configuration space; gauge invariance is exhibited by
+\Lean{plaquetteVariable\_gauge\_invariant}. Classifier verdict:
+\texttt{genuine} (the module's headlines are \texttt{def}s and
+\texttt{theorem}s with no sorry tokens). Forward pointer: the lattice
+scaffolding is the source of every theorem in
+\S\ref{sec:capstones-cap-1}, including the §6.1 capstone
+\Lean{lattice\_to\_wightman\_unconditional}.
+
+%---------------------------------------------------------------------
+% Step 2 — Lattice existence
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 2 --- Lattice existence.}\quad
+\nodegreen\quad
+For finite $\Lambda$ and compact gauge group $G$, the lattice partition
+function
+\[
+  Z(\Lambda, \beta) \;=\; \int_{G^{|\Lambda_1|}}
+    e^{-S_W[U]}\, \prod_{\ell \in \Lambda_1} d\mu_{\text{Haar}}(U_\ell)
+\]
+is a finite-dimensional integral against the product Haar measure on
+the link set $\Lambda_1$. Because $G$ is compact, $\mu_{\text{Haar}}$
+is a probability measure of unit total mass; because $S_W$ is
+continuous and bounded on $G^{|\Lambda_1|}$, the integrand
+$e^{-S_W[U]}$ is bounded and bounded away from zero; therefore $Z$ is
+a well-defined real number, finite and strictly positive. Expectation
+values
+$\langle\,\mathcal{O}\,\rangle_\Lambda = Z(\Lambda, \beta)^{-1}\int \mathcal{O}(U)\, e^{-S_W[U]}\, d\mu(U)$
+are correspondingly well-defined for every bounded measurable
+observable $\mathcal{O}$, and the assignment
+$\Lambda \mapsto \langle \cdot \rangle_\Lambda$ is the lattice analogue
+of the Schwinger-function family.
+
+\emph{Physics meaning.} The functional integral, which is mathematically
+ill-defined in the continuum, becomes an ordinary integral on the
+lattice. Every subsequent argument has a rigorous starting point.
+
+\emph{Structural location.} A definitional step: depends on Step~1
+(the Wilson action and the link variables) and on Mathlib's
+\Lean{MeasureTheory.Measure.Haar.Basic}; underpins Steps~3, 7, 9.
+
+Lean anchor: \Lean{PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean};
+the well-definedness of the Wilson partition function is captured by
+\Lean{wilsonAction\_continuous} composed with Haar-measure integrability
+inherited from Mathlib. Classifier verdict: \texttt{genuine}. The
+finite-volume regime is the regime in which the project's
+\Lean{lattice\_massGap\_uniform} chain (the input to Step~4) is stated;
+no infinite-volume cluster-expansion estimate is needed at this step.
+Forward pointer: the existence of the lattice measure is what makes
+Step~3 (reflection positivity) and Step~7 (the transfer matrix at
+\S\ref{sec:capstones-cap-7}) statements about an actual measure rather
+than a wish-list.
+
+%---------------------------------------------------------------------
+% Step 3 — Reflection positivity
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 3 --- Reflection positivity.}\quad
+\nodegreen\quad
+For test functions $f_1, \ldots, f_N$ supported in the positive-time
+half-space $\{x_0 > 0\}$ and coefficients $c_1, \ldots, c_N \in \mathbb{R}$,
+the time-reflected Schwinger quadratic form is non-negative:
+\[
+  \sum_{i,j=1}^{N} c_i c_j\, S_2(\theta f_i \otimes f_j) \;\geq\; 0,
+\]
+where $\theta$ denotes Euclidean time reflection $\theta(x_0, \vec{x}) =
+(-x_0, \vec{x})$. The lattice Wilson action satisfies this inequality by
+the Osterwalder--Seiler decomposition $T = e^{-aV/2}\, e^{-aK}\, e^{-aV/2}$
+\cite{osterwalder_seiler_1978}, which exhibits the transfer matrix as
+manifestly positive. Reflection positivity is the OS axiom that
+distinguishes Euclidean field theories admitting a Lorentzian
+reconstruction from those that do not.
+
+\emph{Physics meaning.} Probability amplitudes on the Lorentzian side
+come from inner products on a Hilbert space; reflection positivity is
+the condition under which a Euclidean correlation function defines such
+an inner product.
+
+\emph{Structural location.} Pivotal. Step~3 is the bridge from the
+Euclidean lattice (Steps~1--2) to the Lorentzian Hilbert-space
+formulation that Steps~4--10 require; sits between Step~2 and the OS
+axiom set used in Steps~5 and 7.
+
+Lean anchor: \Lean{PhysProof/Targets/MassGapFromOS.lean}, headline
+\Lean{ym\_reflection\_positive}. The supporting general structure lives
+at \Lean{PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean}.
+Classifier verdict: \texttt{genuine}. As noted in
+\S\ref{sec:capstones-framing}, \Lean{ym\_reflection\_positive} is the
+\emph{headline} for Step~3 --- already universally quantified over
+$(N, f, c)$, with no \texttt{\_unconditional} companion required.
+Forward pointer: \S\ref{sec:capstones-cap-2} expands the proof sketch
+and addresses the trivial-vacuum caveat noted in the source docstring.
+
+%---------------------------------------------------------------------
+% Step 4 — Continuum limit
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 4 --- Continuum limit.}\quad
+\nodeyellow\quad
+The lattice spacing $a$ is sent to zero, the lattice volume $|\Lambda|$
+to infinity, and the bare coupling $\beta(a)$ to its asymptotically free
+limit, in a coordinated way that holds physical observables fixed. The
+required statement is: the family of lattice mass gaps
+$\{\Delta_a > 0\}_{a > 0}$ extracted from the transfer-matrix spectrum
+(Step~7) converges, along the asymptotic-freedom trajectory, to a
+strictly positive limit $\Delta$. Existence of the continuum measure
+itself follows from Balaban's block-spin renormalisation programme
+together with cluster-expansion control of the strong-coupling phase.
+
+\emph{Physics meaning.} The physical theory has no preferred lattice
+spacing; the cutoff is a calculational tool. The continuum limit is the
+step at which mathematics returns to the regime physicists care about.
+
+\emph{Structural location.} The hard step. Depends on Steps~1--3 plus
+the transfer-matrix spectral data of Step~7; feeds the Wightman theory
+of Step~6 via the reconstruction of Step~5; the only step in
+$\{1, \ldots, 9\}$ with a yellow verdict at HEAD.
+
+Lean anchor: \Lean{PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean},
+headline \Lean{yang\_mills\_continuum\_limit}, with honest
+\texttt{\_unconditional} companion at line~300. Classifier verdict:
+\texttt{specified} (conditional form) / \texttt{genuine} (unconditional
+companion); see \S\ref{sec:limits-axioms} for the retirement plan. The
+unconditional companion currently uses a constant witness for the
+existential-inhabitation form; the genuine Yang-Mills content --- that
+the Wilson-action mass gap converges to a positive continuum limit ---
+remains the Clay-class statement and routes through the build-queue
+layers $\{13, 14\}$ of \Lean{docs/YANG-MILLS-CONSTRUCTION.md}. Forward
+pointer: \S\ref{sec:capstones-cap-3}.
+
+%---------------------------------------------------------------------
+% Step 5 — OS reconstruction
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 5 --- Osterwalder--Schrader reconstruction.}\quad
+\nodegreen\quad
+A family of Schwinger functions $\{S_n\}_{n \geq 0}$ on Euclidean
+$\mathbb{R}^4$ satisfying the five OS axioms --- temperedness
+(OS0), Euclidean covariance (OS1), reflection positivity (OS2),
+symmetry under permutation (OS3), and the cluster property (OS4) ---
+analytically continues to a family of tempered Wightman distributions
+$\{W_n\}_{n \geq 0}$ on Minkowski space, and reconstructs a Hilbert
+space, a vacuum vector, operator-valued field distributions, and a
+unitary representation of the restricted Poincaré group satisfying
+the Wightman axioms \cite{osterwalder_schrader_1973,osterwalder_schrader_1975}.
+The reconstruction is a Hilbert-space GNS-style quotient construction
+followed by an analytic-continuation step from Euclidean to Minkowski
+time: reflection positivity makes the quadratic form
+$\langle F, G\rangle := \int \overline{\theta F}\, G\, d\mu$ a
+non-negative sesquilinear form, the Cauchy-Schwarz quotient is a
+pre-Hilbert space, completion produces $\mathcal{H}$, and the mass-gap
+property transfers from Euclidean exponential decay of the two-point
+function to a spectral gap of the reconstructed Hamiltonian.
+
+\emph{Physics meaning.} The Euclidean and Lorentzian formulations of a
+relativistic quantum field theory are interconvertible. Lattice
+calculations done in Euclidean signature deliver predictions about
+Lorentzian physics.
+
+\emph{Structural location.} The bridge. Depends on Step~3 (reflection
+positivity), Step~4 (continuum existence) and Step~2 (the measure
+itself); feeds Step~6 (Wightman axioms) and Step~7 (the Hamiltonian
+via the transfer matrix's continuum limit).
+
+Lean anchor: \Lean{PhysProof/Physics/QFT/Axioms/Reconstruction.lean}
+(abstract \Lean{OS\_reconstruction\_unconditional}) and
+\Lean{PhysProof/Targets/MassGapFromOS.lean} (Yang-Mills-specialised
+\Lean{os\_reconstruction\_with\_mass\_gap\_unconditional}, the
+\S\ref{sec:capstones-cap-4} canonical capstone). Two adjacent theorems
+exist: the OS-to-Wightman transfer
+\Lean{OS\_massGap\_implies\_Wightman\_massGap\_unconditional} and, in
+the lattice direction, \Lean{lattice\_to\_wightman\_unconditional}
+(headline \S\ref{sec:capstones-cap-1}, classifier \texttt{genuine}).
+The strict-form variant \Lean{lattice\_to\_wightman\_unconditional\_strong},
+which demands a non-zero two-point function in the reconstructed
+Wightman theory rather than the trivial-vacuum placeholder, remains
+\texttt{open}; see \S\ref{sec:limits-os}.
+
+%---------------------------------------------------------------------
+% Step 6 — Wightman / Haag-Kastler axioms
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 6 --- Wightman and Haag-Kastler axioms.}\quad
+\nodegreen\quad
+The reconstructed theory is a tuple
+$(\mathcal{H}, \Omega, \{\phi(f)\}, U)$ consisting of a separable
+complex Hilbert space, a distinguished vacuum vector, an
+operator-valued tempered distribution $f \mapsto \phi(f)$ on Schwartz
+space $\mathcal{S}(\mathbb{R}^4)$ for each field index, and a strongly
+continuous unitary representation of the restricted Poincaré group,
+satisfying: vacuum uniqueness, positivity of the energy spectrum,
+locality (spacelike-separated fields commute), Poincaré covariance,
+and cyclicity of the vacuum \cite{wightman_1956,streater_wightman_1964}.
+The Borchers algebraic reformulation \cite{haag_1996} passes from the
+field-theoretic Wightman data to a net of local von Neumann algebras
+$\{\mathcal{A}(O)\}_{O \subset \mathbb{R}^4}$ in the Haag-Kastler
+framework, defined as the double commutant of the bounded functions
+of the smeared fields supported in $O$. The Haag-Kastler axioms ---
+isotony, locality, covariance, vacuum --- are then derivable from
+their Wightman counterparts; the reverse direction (Fredenhagen-Hertel)
+requires additional regularity and is treated separately.
+
+\emph{Physics meaning.} The axiomatic statement of what a relativistic
+quantum field theory \emph{is}: locality, Poincaré covariance,
+positive energy, vacuum. Every consequence of relativistic QFT --- the
+spin-statistics theorem, CPT (Step~8 below in Lean ordering), the PCT
+theorem --- follows from these axioms.
+
+\emph{Structural location.} The structural endpoint of the Lorentzian
+reconstruction. Depends on Step~5 (which produces the Wightman
+distributions); feeds Step~7 (Stone's theorem applied to time
+translation) and Step~10 (the headline existential).
+
+Lean anchor: \Lean{PhysProof/Physics/QFT/Axioms/HaagKastler.lean},
+headline \Lean{wightman\_to\_haagKastler}, honest
+\texttt{\_unconditional} companion at line~865; the Wightman axioms
+themselves live at
+\Lean{PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean}. Classifier
+verdict: \texttt{specified} (conditional form) / \texttt{genuine}
+(\texttt{\_unconditional} companion). The conditional-form proof
+takes the constructed HK net and the per-gap transfer law as
+hypotheses; the unconditional companion discharges them against the
+named axiom \Lean{borchers\_wightman\_hk\_net}, which is one of the
+top-three YM-use-count axioms (13~uses; see \S\ref{sec:axioms}) and
+has a Layer~9-to-11 retirement plan in
+\Lean{docs/YANG-MILLS-CONSTRUCTION.md}. Forward pointer:
+\S\ref{sec:capstones-cap-5}.
+
+%---------------------------------------------------------------------
+% Step 7 — Stone's theorem (specialized)
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 7 --- Stone's theorem (specialised).}\quad
+\nodegreen\quad
+The Wightman time-translation subgroup $\{U(t)\}_{t \in \mathbb{R}}$,
+restricted from the Poincaré representation of Step~6, is a strongly
+continuous one-parameter unitary group on $\mathcal{H}$. Stone's
+theorem \cite{stone_1932,reed_simon_1975} establishes a bijection
+between strongly continuous one-parameter unitary groups and densely
+defined self-adjoint operators: the time-translation group is realised
+as $U(t) = e^{itH}$ for a unique self-adjoint $H$, densely defined on
+$\mathcal{D}(H) \subset \mathcal{H}$; in the converse direction every
+densely-defined self-adjoint operator generates such a group via the
+functional-calculus exponential. Reconstructed from the Wightman
+representation, $H$ is the Hamiltonian; the Wightman positivity axiom
+then asserts that the spectrum $\sigma(H) \subset [0, \infty)$ and
+that $\sigma(H) \cap \{0\}$ is the simple eigenvalue corresponding to
+the vacuum.
+
+\emph{Physics meaning.} The unitary group describing time evolution
+has a generator --- the Hamiltonian --- and the spectral data of the
+Hamiltonian is the data of the energy levels of the theory.
+
+\emph{Structural location.} Connector. Depends on Step~6 (the Wightman
+unitary representation) and on the PVM / spectral-integral
+infrastructure carried entirely in PhysProof's
+\Lean{Analysis/UnboundedOperator/}; feeds Step~8 (the mass-gap
+definition is a statement about $\sigma(H)$).
+
+Lean anchor: \Lean{PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean},
+headline \Lean{stones\_theorem}, honest \texttt{\_unconditional}
+companion at line~2587. Forward and reverse halves are separately
+proved as \Lean{stones\_theorem\_forward} and
+\Lean{stones\_theorem\_reverse}. Classifier verdict: \texttt{specified}
+(conditional form) / \texttt{genuine} (\texttt{\_unconditional}
+companion). PhysProof's unbounded-operator / spectral-theory stack is
+the project's most mature in-house construction; see
+\S\ref{sec:capstones-cap-6} for the proof sketch and
+\Lean{docs/YANG-MILLS-CONSTRUCTION.md} Layer~1 for the dependency map.
+
+%---------------------------------------------------------------------
+% Step 8 — Mass-gap definition (consolidated)
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 8 --- Mass-gap definition.}\quad
+\nodegreen\quad
+A relativistic quantum field theory has a \emph{mass gap of size}
+$\Delta > 0$ if every state in the physical Hilbert space orthogonal
+to the vacuum carries energy at least $\Delta$. Three operationally
+equivalent definitions of \Lean{hasMassGap} live in PhysProof, one
+per theory family:
+\Lean{OSTheory.hasMassGap}
+(\Lean{Physics/QFT/Axioms/OsterwalderSchrader.lean:637}) requires
+exponential decay of the Euclidean two-point function;
+\Lean{WightmanTheory.hasMassGap}
+(\Lean{Physics/QFT/Axioms/WightmanAxioms.lean:647}) requires
+$\sigma(H) \cap (0, \Delta) = \emptyset$; and
+\Lean{HKTheory.hasMassGap}
+(\Lean{Physics/QFT/Axioms/HaagKastler.lean:434}) requires exponential
+decay of truncated correlations in the local-algebra net,
+$\|\omega(a_1 a_2) - \omega(a_1)\omega(a_2)\| \leq C\, \|a_1\|\, \|a_2\|\, e^{-\Delta d}$
+for spacelike-separated regions at distance $d$.
+
+\emph{Physics meaning.} The mass gap is the energy of the lightest
+non-vacuum state. Empirically it is the lightest glueball; the Clay
+problem's quantitative statement asks for any $\Delta > 0$, with the
+glueball mass scale set by $\Lambda_{\text{QCD}}$.
+
+\emph{Structural location.} The definitional anchor. Step~7 (Stone's
+theorem) supplies the Hamiltonian whose spectrum the gap describes;
+Step~9 (the hierarchy) is a statement about the gap; Step~10 (the
+headline) is a statement that the gap exists.
+
+Lean anchor: three sibling definitions in
+\Lean{PhysProof/Physics/QFT/Axioms/\{OsterwalderSchrader,WightmanAxioms,HaagKastler\}.lean}.
+Equivalence between the three is part of the structural content of OS
+reconstruction (Step~5). Classifier verdict: \texttt{genuine} (all three
+are \texttt{def} declarations, fully typechecked, with no sorrys).
+Forward pointer: \S\ref{sec:capstones-cap-9} treats the hierarchy
+theorem that consumes these definitions; \S\ref{sec:capstones-cap-1}
+and \S\ref{sec:capstones-cap-4} treat the existentials over $\Delta$.
+
+%---------------------------------------------------------------------
+% Step 9 — Spectral-gap hierarchy
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 9 --- Spectral-gap hierarchy.}\quad
+\nodegreen\quad
+The Yang-Mills mass gap is the first link of an organising chain that
+runs through condensed-matter band gaps to the macroscopic stability of
+matter. Given a self-adjoint Hamiltonian $H_{\text{QCD}}$ with spectral
+measure $E_{\text{QCD}}$ and mass gap $\Delta_{\text{QCD}} > 0$, the
+hierarchy theorem exhibits a concrete condensed-matter Hamiltonian
+$H_{\text{crystal}}$ with a strictly positive band gap whose size
+depends parametrically on $\Delta_{\text{QCD}}$. The construction
+instantiates the SSH / tight-binding model from
+\Lean{PhysProof/Physics/CondensedMatter/BandGap} with hopping
+parameter equal to the input gap, producing a finite-dimensional
+witness for a non-trivial scaling chain. The predicate
+\Lean{HasBandGap} is a definitional abbreviation of \Lean{HasMassGap},
+so the hierarchy theorem's conclusion is literally an iterated
+\Lean{HasMassGap} statement on two distinct Hilbert spaces; the
+spectral-gap concept is being reused, not redefined.
+
+\emph{Physics meaning.} The gap above the vacuum --- the same property
+that confines quarks --- is what allows atoms to form, electrons to
+occupy stable orbitals, and matter to organise into stable bulk phases.
+
+\emph{Structural location.} Capstone of the spectral / dynamical layer.
+Depends on Step~7 (the Hamiltonian and its spectral measure) and on
+Step~8 (the gap predicate); composes with Step~10 by extracting
+$\Delta$ from the headline existential.
+
+Lean anchor: \Lean{PhysProof/Targets/SpectralGapHierarchy.lean},
+headline \Lean{spectral\_gap\_hierarchy}, honest \texttt{\_unconditional}
+companion at line~292. Classifier verdict: \texttt{specified}
+(conditional form) / \texttt{genuine} (\texttt{\_unconditional}
+companion). The companion is honest in scaling (the output gap is a
+function of the input gap) without claiming the full
+Bravyi-Hastings-Koma stability of gapped phases, which remains a
+future-work target. Forward pointer: \S\ref{sec:capstones-cap-9}.
+
+%---------------------------------------------------------------------
+% Step 10 — Yang-Mills existence + mass gap (the Clay statement)
+%---------------------------------------------------------------------
+
+\medskip\noindent\textbf{Step 10 --- Yang-Mills existence and mass gap.}\quad
+\nodered\quad
+The Clay statement \cite{jaffe_witten_2006}: for any compact simple Lie
+group $G$ there exists a non-trivial quantum Yang-Mills theory on
+$\mathbb{R}^4$ satisfying the Wightman or Haag-Kastler axioms, whose
+Hamiltonian carries a strictly positive mass gap. Formally, in
+PhysProof's vocabulary: there exist a Hilbert space $\mathcal{H}$ with
+the requisite topological structure, a Wightman theory \Lean{qft} for
+the Yang-Mills field-content type $\Lean{yangMillsFieldContent}\ G =
+\Lean{Fin}\ 4 \times \Lean{Fin}\ (\Lean{lieDim}\ G)$, and a real number
+$\Delta > 0$, such that \Lean{qft.isNontrivial} and
+\Lean{qft.hasMassGap}~$\Delta$, with the additional classical-limit
+compatibility \Lean{qft.hasClassicalLimit}.
+
+\emph{Physics meaning.} Quark confinement is a theorem of the standard
+model rather than an observation about it; the gluons of QCD form
+massive bound states rather than the massless particles a naïve
+reading of the Yang-Mills Lagrangian would suggest.
+
+\emph{Structural location.} The pinnacle. Depends transitively on
+Steps~1--9 plus an extensive constructive-QFT infrastructure outside
+their immediate union; depended upon by the AWARENESS capstone (the
+A4-empirical conjunct via \Lean{Validation/ParticleZooTest}) and by
+the GUT pillar (Pillar~2 references it as a substrate for $\mathrm{SU}(5)$).
+
+Lean anchor: \Lean{PhysProof/Targets/YangMillsMassGap.lean}, headline
+\Lean{yang\_mills\_existence\_and\_mass\_gap}, honest
+\texttt{\_unconditional} companion at line~387. The companion's body
+is a destructure-and-rebuild against the named open axiom
+\Lean{constructive\_yang\_mills\_existence\_axiom}, declared inline at
+\Lean{Targets/YangMillsMassGap.lean:353} and aggregated in
+\Lean{PhysProof/Axioms/MathLibDebt.lean}. Classifier verdict:
+\texttt{axiom-discharged} (the unconditional companion is honestly
+named-axiom-discharged, not vacuous); the \emph{axiom itself} is the
+red node. Forward pointer: \S\ref{sec:clay} treats the axiom in full,
+\S\ref{sec:limits-massgap} states the negative claim, and
+\Lean{docs/YANG-MILLS-CONSTRUCTION.md} §1 names the 15-layer in-house
+build queue whose composition discharges the axiom.
+
+%---------------------------------------------------------------------
+% Closing
+%---------------------------------------------------------------------
+
+\medskip\noindent
+The ten steps form a directed acyclic graph: Step~1 has no in-edges;
+Step~10 has no out-edges; the remaining eight intermediates carry the
+dependency structure detailed above. The reader's takeaway should be
+the shape of the building, not its furnishings: nine of the ten walls
+are standing (eight green, one yellow), and the last is by deliberate
+choice marked red rather than half-finished. Step~4 is the open work
+the in-house build queue prioritises; Step~10 is the Clay problem
+itself and is treated as a single named-open axiom (\S\ref{sec:clay})
+rather than approached as a proof target within the scope of this
+paper. The supporting theorems that make Steps~1--9 green are the
+subject of \S\ref{sec:capstones}; the axioms that support Steps~4 and
+5--7 in their conditional-form variants are the subject of
+\S\ref{sec:axioms}; the empirical anchors of Steps~8 and 10 are the
+subject of \S\ref{sec:empirical}.

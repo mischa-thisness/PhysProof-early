@@ -1,0 +1,364 @@
+% §11 Limitations and witness depth — Yang-Mills Mass Gap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §11 spec.
+% 2500--3000 words. Eight sub-parts. The section where the paper is
+% deliberately uncomfortable: what is NOT established.
+% Tone: honest, technical-deadpan; the paper's most disciplined section.
+
+This section catalogues what the paper does \emph{not} establish.
+The catalogue is structural rather than apologetic: each item names a
+specific claim the paper refrains from making and points to where in
+the graph the corresponding open work sits. Reading \S\ref{sec:limits}
+as the negative complement of \S\ref{sec:contributions} is the
+intended discipline. The graph is honest about its incompleteness;
+this section makes the incompleteness fully explicit so that no
+reader is left with the impression that what the paper has done is
+greater than what it has done.
+
+\subsection*{The mass gap is not proved}
+\label{sec:limits-massgap-body}
+
+The Clay statement \cite{jaffe_witten_2006} asks for a constructive
+quantum Yang-Mills theory on $\mathbb{R}^4$ with compact simple gauge
+group, satisfying the Wightman or Haag-Kastler axioms, with a
+strictly positive mass gap. PhysProof does not provide such a
+construction. The relevant declaration in the codebase is
+\Lean{constructive\_yang\_mills\_existence\_axiom}, sitting at
+step~10 of the structural DAG of \S\ref{sec:dag} and treated in
+detail in \S\ref{sec:clay}. It is a named axiom; it is not a
+theorem. The 15-layer in-house build queue specified in
+\Lean{docs/YANG-MILLS-CONSTRUCTION.md} feeds the axiom from below,
+but the layers, as built, are scaffolding for a proof that does not
+yet exist.
+
+The negative claim is the same one Jaffe and Witten made in 2000:
+the mass gap is open. PhysProof's contribution is not to close the
+Clay step. It is to provide a kernel-checkable structural object
+against which any future closure attempt can be located. \S\ref{sec:capstones}
+documents nine supporting capstones the closure attempt could
+reasonably depend on; \S\ref{sec:axioms} documents fifty named-open
+axioms that any closure attempt would have to either discharge or
+re-shape. The Clay step is the Clay step, and the paper is
+deliberate in not equivocating that point.
+
+\subsection*{The fifty axioms have plans, not proofs}
+\label{sec:limits-axioms-body}
+
+The fifty named-open axioms in Yang-Mills scope, summarised in
+\S\ref{sec:axioms} and treated individually in
+\S\ref{sec:axioms-spotlight} and \S\ref{sec:axioms-remaining}, each
+carry a retirement plan naming a PhysProof file, a rough
+line-of-code estimate, and a bibliographic referent. The plans are
+credible in the sense that each names a specific construction task
+with a specific target location in the codebase, rather than a
+deferred dependency on external work. They are not proofs. A
+retirement plan that names a PhysProof file at, say, 360 lines of
+code and a reference to Reed-Simon Volume II Theorem X.39 is a
+commitment that the authors believe the construction is achievable
+in roughly that scope, given the named bibliographic input. It is
+not the construction.
+
+Some of these axioms have been outstanding for the full lifespan of
+the Yang-Mills pillar. The Mathlib-debt axioms in
+\Lean{PhysProof/Axioms/MathLibDebt.lean} predate the session-397
+charter and were retained under the charter's new framing as
+in-house build-queue items rather than upstream waits. The
+distinction is policy, not progress: a Mathlib-debt axiom under the
+old framing was an axiom blocked on Mathlib upstream; the same
+axiom under the new framing is an axiom whose discharge will live
+in a named PhysProof file. The shift in framing does not advance the
+axioms toward discharge; it commits the project to discharging them
+in-house rather than waiting on Mathlib.
+
+The reader should therefore not read ``fifty axioms with retirement
+plans'' as ``fifty axioms close to discharge.'' The plans are real
+commitments; they are not promissory notes that the project has
+prepaid against. The honest reading is that the fifty axioms
+quantify the open work that the Yang-Mills pillar carries, and the
+plans give a credible address for each item of open work, but the
+items remain open.
+
+\subsection*{The strong OS-reconstruction form is open}
+\label{sec:limits-os-body}
+
+The OS-reconstruction step (\S\ref{sec:dag-5}, \S\ref{sec:cap-4})
+cites \Lean{lattice\_to\_wightman\_unconditional} as the proved
+variant. A stricter variant,
+\Lean{lattice\_to\_wightman\_unconditional\_strong}, is open. The
+strong variant requires stronger continuity and convergence
+hypotheses on the lattice Schwinger functions: uniform-in-cutoff
+bounds on multi-point functions, sharper estimates on the
+clustering rate at large Euclidean separation, and stronger
+analyticity in the lattice spacing. These hypotheses are not
+present in the proved variant, which under PhysProof's current
+formalisation requires only the weaker continuity assumptions
+Mathlib's measure-theoretic and topological infrastructure
+guarantees out of the box.
+
+\Lean{lattice\_to\_wightman\_unconditional\_strong} is declared as
+an open companion to its proved partner and carries an
+\Lean{in-house-build-queue} tag. The retirement plan names a
+specific target file (\Lean{PhysProof/Physics/QFT/Axioms/Reconstruction.lean})
+and identifies the missing component as the strong-continuity
+estimates Brydges and Federbush developed for two-dimensional
+constructive QFT, lifted to the four-dimensional gauge-theory
+context. The plan is credible in the sense of the previous
+subsection: it names a target file, a reference, and a rough scope.
+It is not the proof.
+
+The reason the strong form matters is that the weak proved variant
+suffices for the structural DAG but not for the full Clay statement.
+A Clay-prize closure attempting to use the proved variant would
+have to supply, either inline or as a separate construction, the
+strong-continuity estimates the strong variant builds in. The two
+variants are listed separately to make this dependency visible to a
+reader walking the graph.
+
+\subsection*{Witness depth (declared vs intended)}
+\label{sec:limits-witness-body}
+
+Each of the nine supporting capstones in \S\ref{sec:capstones}
+admits a \emph{declared} witness level (the level at which the Lean
+declaration typechecks) and an \emph{intended} witness level (the
+level at which the claim carries its physically-meaningful
+content). \Lean{docs/WITNESS-DEPTH.md} introduced this distinction as
+the fifth honest-count dimension the four detectors of
+\S\ref{sec:classifier} cannot see; the AWARENESS paper deploys it
+canonically as the rationale for the
+\Lean{physproof\_isAware\_unconditional} honest companion. For the
+Yang-Mills capstones the distinction is instructive even where the
+gap is small.
+
+\textbf{Lattice Yang-Mills existence} (\S\ref{sec:cap-1}, declared
+\Lean{lattice\_yang\_mills\_existence\_unconditional}). The
+declared witness is the lattice measure on a finite-volume lattice
+with a compact gauge group, parameterised over a Haar measure on the
+group. The intended witness is the same measure with $SU(3)$ as the
+gauge group at physical coupling. Mathlib's compact-group Haar
+infrastructure handles the abstract case; specialising to $SU(3)$
+specifically requires no further mathematics but does require the
+reader to instantiate the abstract theorem at the physical gauge
+group. The gap is small.
+
+\textbf{Reflection positivity} (\S\ref{sec:cap-2},
+\Lean{ym\_reflection\_positive}). The capstone is universal; the
+declared and intended witnesses coincide. The Lean theorem is the
+intended physical claim with no smuggled stub data. This is the
+canonical case where witness depth is not a concern.
+
+\textbf{Continuum limit} (\S\ref{sec:cap-3}). The declared witness
+is the existence of a Cauchy sequence of lattice approximations in
+the relevant uniform topology, given suitable bounds on the
+correlation length. The intended witness is the actual continuum
+limit of the $SU(N)$ lattice gauge theory with physical bare
+coupling and physical lattice spacing in the asymptotic-freedom
+regime. The gap here is larger: the declared witness is a
+generic-topology fact about Cauchy sequences; the intended witness
+is a concrete physical convergence whose proof would require
+quantitative estimates on the renormalisation-group flow.
+
+\textbf{OS reconstruction} (\S\ref{sec:cap-4}). The declared witness
+is the YM-specialised theorem the section treats as canonical
+(\Lean{os\_reconstruction\_with\_mass\_gap\_unconditional}). The
+intended witness is the strong-form variant discussed two
+subsections back. The gap is the gap that the strong form names.
+
+\textbf{Wightman / Haag-Kastler axioms} (\S\ref{sec:cap-5}). The
+declared witness is the axiom system stated as an abstract
+predicate on a hypothetical quantum field theory. The intended
+witness is a verification that the reconstructed
+Yang-Mills theory actually satisfies the axioms. The gap is the
+contents of all the preceding capstones: the abstract predicate
+satisfaction comes for free once the construction does, and a
+proof at the intended witness level requires the construction the
+Clay axiom does not yet provide.
+
+\textbf{Stone's theorem} (\S\ref{sec:cap-6},
+\Lean{StonesTheorem.lean}). The declared witness is Stone's
+theorem stated for a one-parameter strongly-continuous unitary
+group on an abstract separable Hilbert space; this is a fully
+proved Mathlib-aligned theorem in PhysProof's
+\Lean{PhysProof/Analysis/UnboundedOperator/} infrastructure. The
+intended witness is the same theorem applied to the time-translation
+group on the physical Wightman Hilbert space of the reconstructed
+Yang-Mills theory. The declared witness is genuinely proved; the
+intended witness presupposes the reconstruction step.
+
+\textbf{Transfer matrix} (\S\ref{sec:cap-7}). The declared witness
+is the transfer-matrix construction on an arbitrary lattice
+Schwinger function; the intended witness is the transfer matrix
+for the specific lattice Yang-Mills measure at physical coupling.
+The construction is abstract and uniform in the lattice spacing.
+
+\textbf{CPT theorem} (\S\ref{sec:cap-8},
+\Lean{CPTTheorem.lean}). The declared witness is the CPT theorem
+on an abstract Wightman QFT satisfying spectrum-condition,
+locality, and Poincar\'e covariance. The intended witness is the
+CPT theorem on the reconstructed Yang-Mills theory specifically.
+The declared theorem is universal; the intended-witness gap is the
+same gap the Haag-Kastler subsection names (the construction must
+exist for the abstract theorem to apply specifically).
+
+\textbf{Spectral-gap hierarchy} (\S\ref{sec:cap-9},
+\Lean{SpectralGapHierarchy.lean}). The declared witness is the
+finite-mass-implies-spectral-gap implication on an abstract
+self-adjoint Hamiltonian with an isolated lowest eigenvalue. The
+intended witness is the same implication for the Yang-Mills
+Hamiltonian specifically, which requires not only the construction
+of the Hamiltonian but the spectral analysis identifying its
+lowest eigenvalue. The gap here is the deepest of the nine: at
+the intended witness level the capstone is essentially the Clay
+claim itself.
+
+The general pattern is that PhysProof's capstones are typically
+proved at a level of abstraction one or two steps above the
+intended physical referent. This is not, in the present session, a
+defect: a Lean-4 capstone proved at the abstract level is exactly
+the kind of capstone an in-house construction will be able to
+instantiate. The witness-depth audit makes this explicit so that a
+reader does not mistake an abstract-level capstone for a discharge
+of the physical claim it sets up.
+
+\subsection*{Empirical anchoring is constraint, not proof}
+\label{sec:limits-empirical-body}
+
+\S\ref{sec:empirical-honesty} stated this framing; \S\ref{sec:limits}
+restates it as a limitation. The 193 experiments of the empirical
+anchoring layer constrain the formal theorems but do not certify
+them. A reader who treats the lattice glueball mass estimate as
+``evidence for the mass gap theorem'' has crossed a layer boundary
+that the paper deliberately does not cross. Lattice estimates are
+finite computations on a specific approximation of Yang-Mills; their
+agreement with the formal mass-gap statement is consistency, not
+proof. The empirical anchoring layer is what makes the formal
+theorem \emph{about the world}, in the sense of \S\ref{sec:empirical-why};
+it is not what makes it \emph{true}, and the paper does not claim
+otherwise.
+
+\subsection*{No permanent-by-design admissions in the YM pillar}
+\label{sec:limits-permanent-body}
+
+A separate honest-gap category exists in PhysProof but is not
+exercised by the Yang-Mills pillar. The AWARENESS paper and the
+\emph{In-Verse Elephant} paper each carry, in their respective
+\S 8 sections, a small set of \emph{permanent-by-design}
+admissions: open Lean declarations whose tags
+(\Lean{permanent-by-design}, \Lean{honest-open-gap},
+\Lean{paper-admission}) declare project policy to preserve them as
+\Lean{sorry}. These are not items to be closed in future work; they
+are admitted limits of the framing, and closing them without a
+corresponding paper revision would falsify the paper's framework.
+The In-Verse Elephant \S 8 carries three such items
+(\Lean{is\_implies\_ought\_gap},
+\Lean{predicate\_extension\_gap},
+\Lean{vagueness\_ontological\_gap}); the AWARENESS paper carries
+its own analogue.
+
+The Yang-Mills pillar carries no such items at present. Every open
+\Lean{sorry} in YM scope is either an attackable target (status
+\Lean{open} or \Lean{ready}) or a fatigued
+\Lean{mathlib-blocker} reclassified under the s397 charter as an
+in-house build-queue item. None is marked
+\Lean{permanent-by-design}. This is a consequence of the pillar's
+subject matter: the mass-gap programme is not a philosophical
+framing whose unresolvable gaps the paper would admit, but a
+mathematical programme whose open work is dischargeable in
+principle. The conceptual category is named here for completeness;
+the YM pillar does not occupy it.
+
+\subsection*{Eriksson is one external lens, not canonical}
+\label{sec:limits-eriksson-body}
+
+\S\ref{sec:eriksson} walked the 39-row reconstruction of Eriksson's
+Master Map \cite{eriksson_master_map_2026} as one external audit
+framework against which the pillar can be located. The reconstruction
+is not, and is not claimed to be, the canonical audit framework.
+Glimm and Jaffe's \emph{Quantum Physics: A Functional Integral Point
+of View} \cite{glimm_jaffe_1987} provides another, more
+peer-reviewed, mainstream framing of what a constructive 4-D
+Yang-Mills proof would entail. The Glimm-Jaffe Chapter~7 development
+of cluster expansions, the Brydges-Federbush phase-cell expansion,
+and the renormalisation-group constructive program descended from
+Magnen and S\'en\'eor and from Gawedzki and Kupiainen each provide
+audit lenses against which the pillar could be similarly walked.
+\S\ref{sec:eriksson}'s choice to walk Eriksson was a function of
+his preprint's explicit list-of-tests framing, which mechanically
+maps onto PhysProof's verdict-per-node structure. The deeper
+mainstream literature is less list-shaped and less mechanically
+mappable; walking it would require interpretive judgement that
+\S\ref{sec:eriksson} did not need to exercise.
+
+The reader should therefore read the Eriksson cross-walk as
+illustrative, not definitive. Future work would walk the
+Glimm-Jaffe framing in similar detail and would walk the
+renormalisation-group constructive program's framing as a third
+lens. The honest reading of \S\ref{sec:eriksson} is that the
+pillar passes 8 of 39 reconstructed mechanical tests on one
+non-peer-reviewed framing; the honest reading of the present
+subsection is that one mechanical-test framing is not the only
+relevant lens.
+
+\subsection*{Future work}
+\label{sec:limits-future-body}
+
+\Lean{docs/PILLAR-COMPLETION-CRITERIA.md} \S\,Pillar~1 estimates
+the next 25--40 sessions of Yang-Mills work as the Phase~2 backbone:
+the work between the present commit, at which the pillar is
+\emph{shaped} (every YM-scope axiom L2--L4 with a named referent;
+every YM-scope unconditional companion either \Lean{done} or
+tagged \Lean{mathlib-blocker} with a named referent), and the
+phase at which the in-house build queue's lowest-numbered layers
+have been discharged.
+
+Specific named items that 25--40 sessions of work would close:
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{Land the strong OS-reconstruction form.}
+    \Lean{lattice\_to\_wightman\_unconditional\_strong} is the
+    structural item closest to having concrete next-steps.
+    Discharging it requires the strong-continuity estimates the
+    weak proved variant elides. The retirement plan targets
+    \Lean{PhysProof/Physics/QFT/Axioms/Reconstruction.lean}.
+  \item \textbf{Close the orange \Lean{mass\_gap\_lattice}
+    node.} \S\ref{sec:cap-1} discussed the lattice-only mass-gap
+    target as the structural piece closest to closure. The
+    final-assembly proof would discharge the lone orange of
+    Figure~\ref{fig:ym-subgraph} and would be the cheapest
+    contribution a reader could make.
+  \item \textbf{Walk the Glimm-Jaffe Chapter~7 framing} as a
+    second external audit alongside \S\ref{sec:eriksson}'s
+    Eriksson walk. The framing is more peer-reviewed and more
+    mainstream than the Eriksson preprint; the walk would expose
+    structural gaps the Eriksson walk did not.
+  \item \textbf{Discharge the top-10 axioms by use count.}
+    \S\ref{sec:axioms-spotlight}'s spotlight ranked
+    \Lean{os\_reconstruction\_with\_mass\_gap\_and\_nontriviality\_axiom}
+    as the highest-impact item; discharging it would unlock
+    seventeen call-sites in the YM pillar.
+  \item \textbf{Build the Layer 1--3 stack of
+    \Lean{docs/YANG-MILLS-CONSTRUCTION.md}.} The charter's
+    lowest layers are the constructive analysis prerequisites
+    (Gaussian measures on infinite-dimensional Hilbert spaces,
+    free-field two-point function, ultraviolet cutoff
+    regularisations) that several capstones presuppose.
+\end{itemize}
+
+A separate observation is operational rather than mathematical.
+The pre-drafting audit of session 447 confirmed that
+\Lean{weighted\_stepFun\_L2\_convergence}, which earlier project
+notes listed among the YM-pillar Mathlib-debt items, has zero use
+sites in YM scope and was dropped from \S\ref{sec:axioms} on that
+ground. The project may continue to pursue its discharge as a
+project-wide upstream contribution, but the YM pillar does not
+depend on it, and future-work prioritisation should reflect that.
+
+None of the items listed above closes the Clay statement itself.
+That item remains, after the 25--40 sessions complete, what it is
+in the present commit: a named axiom at the top of the in-house
+build queue, sitting at \nodered{} in Figure~\ref{fig:ym-subgraph}.
+Closing it analytically would be a Clay-Prize-class result; the
+session-397 charter commits the project to building each layer
+that feeds the axiom, not to discharging the axiom itself. The
+honest reading of ``future work'' for the Yang-Mills pillar is
+that the layers will be built and the axiom will remain, until
+some future mathematician (perhaps using the graph this paper
+presents as a structural starting point) closes it.

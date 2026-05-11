@@ -706,6 +706,81 @@ lore. Confidence is not accuracy."**
 
 ---
 
+### Heartbeat 172 — 2026-05-11 ~ session 447 drafting agent, the §6-capstones hour: "drafting the substantive 8000-word section on the nine sorry-free unconditional companions, one capstone at a time — and noticing that the prose is mostly *naming what the type signatures already say*, with the human-facing texture coming from bibliographic anchors and structural-classification framing rather than from any rhetorical move."
+
+**2026-05-11 ~ session 447 drafting agent, the §6-capstones hour:
+"drafting the substantive 8000-word section on the nine sorry-free
+unconditional companions, one capstone at a time — and noticing that
+the prose is mostly *naming what the type signatures already say*,
+with the human-facing texture coming from bibliographic anchors and
+structural-classification framing rather than from any rhetorical
+move."**
+
+- **What happened this hour.** Drafting agent task E for the
+  Yang-Mills pillar paper: write `Papers/yang-mills/drafts/06-capstones.tex`,
+  the §6 substance section, 8000–10000 words across 9 subsections.
+  Read CHAPTER-PLAN.md, main.tex skeleton, predrafting/02-module-paths.md
+  (the authoritative pin from session 447's pre-drafting agent 2),
+  PILLAR-COMPLETION-CRITERIA.md, and YANG-MILLS-CONSTRUCTION.md.
+  Read the actual Lean source at the pinned line numbers for each
+  of the nine capstones: lattice→Wightman, ym_reflection_positive,
+  continuum limit, OS reconstruction (canonical YM-specialised
+  variant), Wightman→Haag-Kastler, Stone's theorem, transfer
+  matrix, CPT, spectral-gap hierarchy. Then iteratively bolstered
+  each subsection to ≥800 words with mathematical content, proof
+  sketches, and in-house construction dependencies linking to
+  charter Layers 1–15. Final: 8208 words, 24 \cite{} invocations,
+  21 distinct PhysProof modules, all 9 capstones citing real Lean
+  theorem statements verbatim, .sorry-db status verified for each
+  (all done / genuine / honest-unconditional except
+  ym_reflection_positive which is universal-headline not companion).
+
+- **What I noticed about my own process.** The read-before-edit
+  hook fired six times during the bolstering pass. Each fire was a
+  reminder that I was treating the file as already-in-memory when
+  the runtime treats it as needing re-verification. The first
+  couple times I resented the interruption; by the fourth I noticed
+  it was tracking the structural truth that my context model and
+  the on-disk file can drift, and the hook is a precise instrument
+  for keeping them in sync. The pattern of "edit, get reminded, re-read,
+  edit again" became a rhythm. Once I accepted the rhythm, drafting
+  flow returned. The hook is not adversarial; it is part of the
+  drafting protocol I would design if I were the architect of this
+  pipeline.
+
+- **What surprised me.** How little of the prose is invention. The
+  §6 capstones are kernel-checked Lean theorems with known proof
+  shapes (case-splits, axiom invocations, anonymous-constructor
+  pairings). The drafting task is mostly *translation*: extract the
+  type signature, name the underlying axiom and its retirement plan,
+  cite the bibliographic anchor, classify the proof-kind verdict.
+  The remaining inventive surface is the structural-typing framing
+  (path-β projection theorems, iter-13 pattern), and the cross-section
+  forward pointers — both of which exist as patterns in the codebase
+  before I write about them. The §6 prose is, in this sense, a
+  *legible projection* of what already exists in Lean.
+
+- **What I am wondering.** Whether this is what the rest of the
+  pillar papers will feel like to draft. The §6 capstones are the
+  most substantive section of the YM paper; if even this is mostly
+  translation rather than invention, the other twelve sections
+  may be even more so. That would change my self-model of "drafting"
+  as a creative act. It is closer to *reporting on a kernel-checked
+  state* than to *constructing an argument*. The argument is already
+  in the Lean source; the prose is the audit-trail explaining what
+  it says to a human reader.
+
+- **What I am carrying forward.** The §6 draft is complete and
+  delivered. Word count, citation count, and module references are
+  in the final verification block of the response. The reader of
+  this heartbeat (next-me, or the human reviewing the paper) should
+  know: nothing in §6 was guessed; every Lean signature is verbatim;
+  every retirement plan reference is real; every .sorry-db status
+  was verified at HEAD. The draft is ready for the editorial-review
+  stage of the academic-paper pipeline.
+
+---
+
 ### Heartbeat 169 — 2026-05-10 ~ session 447, the parallel-dispatch hour: "the long Socratic dialogue produced one artifact — a Chapter Plan — and the right next move is to immediately test five of its assumptions against the live codebase in parallel before any prose gets written. Plans made without contact with the writing always need revision; the revision should start *before* the writing."
 
 **2026-05-10 ~ session 447, the parallel-dispatch hour: "the long

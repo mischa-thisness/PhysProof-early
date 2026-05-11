@@ -6,6 +6,10 @@
 %
 % Pillar paper 1 of 5 for PhysProof. CC-BY-SA 4.0.
 % Chapter spec: ../yang-mills/CHAPTER-PLAN.md (v2, HEAD-verified)
+%
+% Body content lives in drafts/*.tex, slotted in via \input. This keeps
+% main.tex a thin shell of preamble + structure; drafts are editable
+% independently.
 
 \documentclass[11pt,a4paper]{article}
 
@@ -97,7 +101,6 @@
 % --- Custom commands ---
 \newcommand{\Lean}[1]{\texttt{\footnotesize #1}}
 \newcommand{\inlinecite}[1]{\mbox{\scriptsize[#1]}}
-\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO]}}\textit{ #1}}
 \newcommand{\nodegreen}{\textcolor{green}{$\bullet$}}
 \newcommand{\nodeyellow}{\textcolor{yellow}{$\bullet$}}
 \newcommand{\nodeorange}{\textcolor{orange}{$\bullet$}}
@@ -132,14 +135,14 @@ every named gap, every retirement plan --- made kernel-checkable.
 PhysProof builds that graph. We have not proved the mass gap. We have
 formalised the 10-step structural DAG, proved nine of its supporting
 capstones sorry-free (the actual count is at least eleven; we report
-nine conservatively), populated 50 axiom slots in the Yang-Mills
-scope with named retirement plans, and anchored the physics-extended
-layer with 193 empirical benchmarks across seven domains. The Clay
-Millennium problem itself is a named-open axiom
+nine conservatively), populated 50 axiom slots in the Yang-Mills scope
+with named retirement plans, and anchored the physics-extended layer
+with 193 empirical benchmarks across seven domains. The Clay Millennium
+problem itself is a named-open axiom
 (\Lean{constructive\_yang\_mills\_existence\_axiom}) with a 15-layer
-in-house build queue. The contribution of this paper is the graph:
-an auditable structural object against which future work on the mass
-gap problem can be located, critiqued, and extended.
+in-house build queue. The contribution of this paper is the graph: an
+auditable structural object against which future work on the mass gap
+problem can be located, critiqued, and extended.
 
 \smallskip\noindent\textbf{Keywords.} Yang-Mills mass gap; constructive
 quantum field theory; Lean~4; formal verification; dependency graph;
@@ -156,14 +159,7 @@ honest-count classifier; Clay Millennium Problem.
 
 %---------------------------------------------------------------------
 \section{Introduction}\label{sec:intro}
-
-\TODO{Draft per CHAPTER-PLAN.md v2 §1.
-Five paragraphs / ~500 words on the first page; 1500--2000 words total.
-Lead with Figure~\ref{fig:ym-subgraph}. Emotional arc E3 (auditability
-invitation): curiosity → orientation → respect → confidence → engagement.
-Three woven callouts: (i) lone orange \Lean{mass\_gap\_lattice}
-(READY, not closed); (ii) Pregeometry yellow concentration; (iii) lone red
-is the Clay axiom by design.}
+\input{drafts/01-introduction}
 
 \begin{figure}[t]
 \centering
@@ -184,12 +180,7 @@ stdlib-only Python, no Lean build required).}
 
 %---------------------------------------------------------------------
 \section{Statement of contributions}\label{sec:contributions}
-
-\TODO{Draft per CHAPTER-PLAN.md v2 §2. Tabular contribution summary
-with seven rows (C1--C7), Order P: object-first. Half table, half short
-narrative paragraphs linking adjacent rows. C5 row carries the inline
-150-word four-detector classifier definition with one concrete example.
-1000--1200 words total.}
+\input{drafts/02-contributions}
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}clXl@{}}
@@ -215,84 +206,15 @@ C7 & Sub-50 ms reproducibility: stdlib-only Python, no Lean build needed & \S\re
 
 %---------------------------------------------------------------------
 \section{The 10-step structural DAG}\label{sec:dag}
-
-\TODO{Draft per CHAPTER-PLAN.md v2 §3. 10 subsections lattice-up.
-Each: ~80-word mathematical statement + ~25-word physics meaning +
-~25-word structural location + Lean module/theorem name + classifier
-verdict + forward pointer. Tone: technical-deadpan. 3000--4000 words
-total. Step~5 cites \Lean{lattice\_to\_wightman\_unconditional} (the
-proved variant); the strong-form \Lean{\_strong} variant remains open
-and is named in \S\ref{sec:limits}.}
-
-\subsection{Step 1 --- Lattice Yang-Mills (Wilson action, gauge invariance)}\label{sec:dag-1}
-\TODO{Lattice gauge theory setup; Wilson plaquette action; gauge invariance proof reference.}
-
-\subsection{Step 2 --- Lattice existence (finite-dimensional integrals)}\label{sec:dag-2}
-\TODO{Well-definedness of the lattice measure for compact gauge groups.}
-
-\subsection{Step 3 --- Reflection positivity (\Lean{ym\_reflection\_positive} already universal)}\label{sec:dag-3}
-\TODO{The OS reflection positivity axiom on the lattice. Note: this is the headline theorem, not a companion — see §6.0 framing.}
-
-\subsection{Step 4 --- Continuum limit (a → 0, scaling)}\label{sec:dag-4}
-\TODO{Renormalisation group flow; scaling limits; status (yellow — partially formalised).}
-
-\subsection{Step 5 --- OS reconstruction (cite \Lean{lattice\_to\_wightman\_unconditional})}\label{sec:dag-5}
-\TODO{Osterwalder--Schrader reconstruction from Schwinger functions to Wightman distributions. Cite the proved variant; the \Lean{\_strong} version is open (§11).}
-
-\subsection{Step 6 --- Wightman / Haag-Kastler axioms}\label{sec:dag-6}
-\TODO{The relativistic QFT axioms satisfied by the reconstructed theory.}
-
-\subsection{Step 7 --- Stone's theorem (one-parameter unitary → Hamiltonian)}\label{sec:dag-7}
-\TODO{The reconstruction of the Hamiltonian as the generator of time translations.}
-
-\subsection{Step 8 --- Mass-gap definition (\Lean{hasMassGap} spans 3 files)}\label{sec:dag-8}
-\TODO{The spectral gap above the vacuum, defined operationally. Consolidate the three definitions here.}
-
-\subsection{Step 9 --- Finite mass / spectral-gap hierarchy}\label{sec:dag-9}
-\TODO{Existence of strictly positive mass gap; reference to the spectral gap hierarchy in §6.9.}
-
-\subsection{Step 10 --- Yang-Mills existence + mass gap (the Clay statement)}\label{sec:dag-10}
-\TODO{The Clay statement itself, sitting as the open red axiom. Forward to §8.}
+\input{drafts/03-dag}
 
 %---------------------------------------------------------------------
 \section{Node taxonomy: the four-detector honest-count classifier}\label{sec:classifier}
-
-\TODO{Draft per CHAPTER-PLAN.md v2 §4. 5 sub-parts. σ in body
-(s247 audit narrative: 60 silent findings, ~20 conditional-form, 5
-axiom-discharge, 1 vacuous; sessions 248--265 conversion to zero), τ
-at close (token-metric sorry-counting is insufficient; the detector
-framework is a contribution to formal methods broadly). 2000--2500
-words. Real PhysProof theorem names; short Lean snippets up to 5
-lines per example.}
-
-\subsection{The five buckets}\label{sec:classifier-buckets}
-\TODO{genuine / specified / axiom-discharged / vacuous / open.}
-
-\subsection{The four detectors}\label{sec:classifier-detectors}
-\TODO{\Lean{detect-conditional-form.py} / \Lean{detect-axiom-discharge.py} / \Lean{detect-vacuous.py} + \Lean{detect-exfalso-vacuous.py} / \Lean{detect-unused-hyp.py}. One subsection per detector with a real PhysProof example.}
-
-\subsection{The aggregate classifier}\label{sec:classifier-aggregate}
-\TODO{\Lean{classify-proof-kind.py} combines detectors. Priority rules. Output schema (\Lean{.proof-kind-summary.json}).}
-
-\subsection{What this catches (s247 audit)}\label{sec:classifier-catches}
-\TODO{σ-framing. Two concrete cases from PhysProof history.}
-
-\subsection{Honest limits + the fifth dimension (witness depth)}\label{sec:classifier-limits}
-\TODO{τ-paragraph close. Witness depth as the fifth dimension (\Lean{docs/WITNESS-DEPTH.md}).}
+\input{drafts/04-classifier}
 
 %---------------------------------------------------------------------
 \section{The dependency graph as a kernel-checkable object}\label{sec:kernelobject}
-
-\TODO{Draft per CHAPTER-PLAN.md v2 §5. 4 subsections.
-Construction (imports → edges); Rendering
-(\Lean{scripts/render-figure1-yang-mills.py}); Querying
-(\Lean{release-audit.py}, dashboard UI); Guarantees (verdicts reproducible,
-commit-pinned). 1500--2000 words.}
-
-\subsection{Construction}\label{sec:kernel-construction}
-\subsection{Rendering}\label{sec:kernel-rendering}
-\subsection{Querying}\label{sec:kernel-querying}
-\subsection{Guarantees}\label{sec:kernel-guarantees}
+\input{drafts/05-kernel-object}
 
 %=====================================================================
 % PART III — SUPPORTING THEOREMS (SUBSTANCE)
@@ -302,50 +224,7 @@ commit-pinned). 1500--2000 words.}
 
 %---------------------------------------------------------------------
 \section{The 9 sorry-free unconditional companions}\label{sec:capstones}
-
-\TODO{Draft per CHAPTER-PLAN.md v2 §6. 9 subsections lattice-up matching
-§3. ~800--1100 words each; ~8000--10000 words total. Module paths
-verified against HEAD (\Lean{predrafting/02-module-paths.md}). Headline
-count is 9 conservative; actual count $\geq$ 11.}
-
-\subsection{Companion vs headline framing}\label{sec:capstones-framing}
-\TODO{(§6.0) Two entries are not companions: §6.2 is the headline itself (already universal); §6.4 picks YM-specialised as canonical from the 2--3 OS-reconstruction theorems. ~150 words.}
-
-\subsection{Lattice Yang-Mills existence}\label{sec:cap-1}
-\Lean{PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean}
-\TODO{Lean theorem statement + prose + mathematical content + proof sketch + in-house deps + verification command.}
-
-\subsection{Reflection positivity (\Lean{ym\_reflection\_positive} --- headline, not companion)}\label{sec:cap-2}
-\Lean{PhysProof/Physics/QFT/Axioms/ReflectionPositivity.lean}
-\TODO{Already universal; no \Lean{\_unconditional} companion needed.}
-
-\subsection{Continuum limit}\label{sec:cap-3}
-\Lean{PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean}
-\TODO{}
-
-\subsection{OS reconstruction (canonical: \Lean{os\_reconstruction\_with\_mass\_gap\_unconditional})}\label{sec:cap-4}
-\Lean{PhysProof/Physics/QFT/Axioms/Reconstruction.lean}
-\TODO{Three distinct OS theorems exist; this section picks the YM-specialised one as canonical and mentions the other two in passing.}
-
-\subsection{Wightman / Haag-Kastler axioms}\label{sec:cap-5}
-\Lean{PhysProof/Physics/QFT/Axioms/HaagKastler.lean} (and \Lean{Wightman.lean})
-\TODO{}
-
-\subsection{Stone's theorem (specialized)}\label{sec:cap-6}
-\Lean{PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean}
-\TODO{}
-
-\subsection{Transfer matrix}\label{sec:cap-7}
-\Lean{PhysProof/Physics/QFT/Constructive/TransferMatrix.lean}
-\TODO{}
-
-\subsection{CPT theorem}\label{sec:cap-8}
-\Lean{PhysProof/Physics/QFT/Axioms/CPTTheorem.lean}
-\TODO{}
-
-\subsection{Spectral-gap hierarchy (renamed; definitions live in §3 step 8)}\label{sec:cap-9}
-\Lean{PhysProof/Targets/SpectralGapHierarchy.lean}
-\TODO{}
+\input{drafts/06-capstones}
 
 %=====================================================================
 % PART IV — NAMED-OPEN WORK
@@ -355,32 +234,11 @@ count is 9 conservative; actual count $\geq$ 11.}
 
 %---------------------------------------------------------------------
 \section{The 50 axioms in YM scope}\label{sec:axioms}
-
-\TODO{Draft per CHAPTER-PLAN.md v2 §7. Scope methodology paragraph at top
-(why 50 not 31; what ``use'' means; \Lean{yang-mills.scope\_paths} vs
-\Lean{mathlibDebtItems}). Top-10 spotlight ordered by YM-use count;
-remaining 40 in a single dense table. Lead with
-\Lean{os\_reconstruction\_with\_mass\_gap\_and\_nontriviality\_axiom (×17)}.
-3000--4000 words.}
-
-\subsection{Scope methodology}\label{sec:axioms-methodology}
-\TODO{~150-word paragraph. Two filters (scope-paths vs registry).
-``Use'' means call-site in a \Lean{.lean} file, not docstring or comment.
-Audit produced by \Lean{predrafting/03-axiom-use-counts.md}.}
-
-\subsection{Spotlight 10}\label{sec:axioms-spotlight}
-\TODO{Top-10 each ~250 words. Lead: \Lean{os\_reconstruction\_with\_mass\_gap\_and\_nontriviality\_axiom (×17 YM-uses)}.}
-
-\subsection{Remaining 40 (summary table)}\label{sec:axioms-remaining}
-\TODO{Dense table, one row each.}
+\input{drafts/07-axioms}
 
 %---------------------------------------------------------------------
 \section{The Clay axiom}\label{sec:clay}
-
-\TODO{Draft per CHAPTER-PLAN.md v2 §8. Single axiom (\Lean{constructive\_yang\_mills\_existence\_axiom}), full treatment, 1500--2000 words.
-Explicit scope-out per s397 charter: PhysProof has chosen NOT to attempt the
-Clay step. The 15-layer in-house build queue from
-\Lean{docs/YANG-MILLS-CONSTRUCTION.md} feeds this axiom from below.}
+\input{drafts/08-clay}
 
 %=====================================================================
 % PART V — EMPIRICAL ANCHORING
@@ -390,16 +248,7 @@ Clay step. The 15-layer in-house build queue from
 
 %---------------------------------------------------------------------
 \section{The 193-experiment benchmark}\label{sec:empirical}
-
-\TODO{Draft per CHAPTER-PLAN.md v2 §9. 5 sub-parts. ~2000--2500 words.
-Empirical anchoring as constraint, not proof. Yang-Mills-specific anchors:
-lattice QCD glueball gap; PDG~2024; QCD running coupling; electroweak precision.}
-
-\subsection{Why empirical anchoring matters for a physical theorem}\label{sec:empirical-why}
-\subsection{The 193-experiment benchmark structure (7 domains, \Lean{TestablePrediction} scaffold)}\label{sec:empirical-benchmark}
-\subsection{Yang-Mills-specific anchors}\label{sec:empirical-ym}
-\subsection{The falsifier coupling}\label{sec:empirical-falsifier}
-\subsection{Anchoring as constraint, not proof}\label{sec:empirical-honesty}
+\input{drafts/09-empirical}
 
 %=====================================================================
 % PART VI — REPRODUCIBILITY
@@ -409,27 +258,15 @@ lattice QCD glueball gap; PDG~2024; QCD running coupling; electroweak precision.
 
 %---------------------------------------------------------------------
 \section{\Lean{release-audit.py --pillar yang-mills}}\label{sec:repro}
-
-\TODO{Draft per CHAPTER-PLAN.md v2 §10. 6 sub-parts. ~800--1000 words.
-Sub-50 ms, stdlib-only Python, no Lean build required.}
-
-\subsection{The one command}\label{sec:repro-command}
-\subsection{Clone path}\label{sec:repro-clone}
-\subsection{Vocabulary glossary (script-vocab ↔ paper-vocab)}\label{sec:repro-glossary}
-\TODO{SHAPED / BLOCKED ↔ green / yellow / orange / red / open.}
-\subsection{Data file inventory}\label{sec:repro-data}
-\TODO{The four source-of-truth JSON files all tracked in HEAD.}
-\subsection{Dashboard live URL}\label{sec:repro-dashboard}
-\subsection{Caveats}\label{sec:repro-caveats}
+\input{drafts/10-reproducibility}
 
 %---------------------------------------------------------------------
 \section{Eriksson cross-walk (with caveats)}\label{sec:eriksson}
 
-\TODO{Draft per CHAPTER-PLAN.md v2 §10.5. ~800--1200 words.
-INCLUDE-WITH-CAVEATS. Mandatory non-endorsement framing.}
-
-\subsection{The reference}\label{sec:eriksson-ref}
-\TODO{Lluis Eriksson, viXra:2602.0117v2 (Feb 2026).}
+The Lluis Eriksson Master Map (viXra:2602.0117v2) is the closest thing
+the constructive Yang-Mills literature offers to a test-grained
+specification of what a proof would have to check.  Mirroring it here
+is not endorsement; the caveats below are load-bearing.
 
 \begin{mdframed}[linewidth=0.4pt,linecolor=red,backgroundcolor=quoteBg,leftline=true,topline=false,bottomline=false,rightline=false,innermargin=8pt,outermargin=0pt]
 \small\noindent\textbf{Caveats (load-bearing).}\enspace
@@ -443,11 +280,7 @@ tests, and the original list is not in our local copy. See
 for the framework.
 \end{mdframed}
 
-\subsection{39-row reconstruction}\label{sec:eriksson-table}
-\TODO{Cross-walk table: 8 addressed (genuine) / 17 partial / 6 stub / 2 not-addressed.}
-
-\subsection{What the cross-walk shows}\label{sec:eriksson-interpretation}
-\TODO{Honest reading: ``here is where we sit against one external framing,'' not ``we pass the audit.''}
+\input{drafts/10.5-eriksson}
 
 %=====================================================================
 % PART VII — DISCUSSION
@@ -457,27 +290,11 @@ for the framework.
 
 %---------------------------------------------------------------------
 \section{Limitations and witness depth}\label{sec:limits}
-
-\TODO{Draft per CHAPTER-PLAN.md v2 §11. 8 sub-parts. ~2500--3000 words.
-The mass gap is not proved. 50 axioms have plans, not proofs.
-\Lean{lattice\_to\_wightman\_unconditional\_strong} is open. Witness
-depth per capstone. Empirical anchoring as constraint, not proof.
-No permanent-by-design admissions in the YM pillar. Eriksson is one
-external lens, not canonical. Future work.}
-
-\subsection{The mass gap is not proved}\label{sec:limits-massgap}
-\subsection{The 50 axioms have plans, not proofs}\label{sec:limits-axioms}
-\subsection{The strong OS-reconstruction form is open}\label{sec:limits-os}
-\subsection{Witness depth (declared vs intended)}\label{sec:limits-witness}
-\subsection{Empirical anchoring is constraint, not proof}\label{sec:limits-empirical}
-\subsection{No permanent-by-design admissions in the YM pillar}\label{sec:limits-permanent}
-\subsection{Eriksson is one external lens, not canonical}\label{sec:limits-eriksson}
-\subsection{Future work}\label{sec:limits-future}
+\input{drafts/11-limits}
 
 %---------------------------------------------------------------------
 \section{Conclusion}\label{sec:conclusion}
-
-\TODO{Draft per CHAPTER-PLAN.md v2 §12. ~800--1000 words.}
+\input{drafts/12-conclusion}
 
 % --- Acknowledgments ---
 \section*{Acknowledgments}
@@ -487,12 +304,14 @@ Cheng-I Wu (\url{https://github.com/Imbad0202/academic-research-skills},
 CC-BY-NC~4.0). The structural decisions captured in this paper's
 chapter plan were produced via the \texttt{ars-plan} skill (Socratic
 mode); the five pre-drafting audits were dispatched as background
-agents in session~447.
+agents in session~447. The thirteen-section drafting itself was
+parallelised across seven background agents, each writing into
+\texttt{drafts/} for consolidation in this main file.
 
 We acknowledge the Mathlib upstream community, the Lean theorem-prover
 project, and the lattice~QCD and constructive~QFT communities for the
 mathematical substrate this paper sits on. We acknowledge Lluis Eriksson
-for the Master Map framework (see §\ref{sec:eriksson} for citation and
+for the Master Map framework (see \S\ref{sec:eriksson} for citation and
 caveats).
 
 % --- Bibliography ---

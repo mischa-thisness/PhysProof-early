@@ -1,0 +1,182 @@
+% §2 Statement of contributions — Yang-Mills Mass Gap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §2 spec.
+% 1000--1200 words total. Order P: object-first (C1 -> C2 -> C3 -> C4 -> C5
+% -> C6 -> C7). Two short narrative paragraphs link adjacent rows
+% (C2 -> C3 and C5 -> C6). C5 carries a hard 150-word inline paragraph
+% defining the four detectors with one concrete example.
+
+The contributions of the paper are seven, summarised in the table on
+the following page and developed across \S\S\ref{sec:dag}--\ref{sec:eriksson}.
+Order is structural: the graph comes first because the rest of the
+paper is its annotation. Each row of the table is a claim with a
+named verification command; the prose below each row deepens it just
+enough to enable the reader to evaluate the claim before
+\S\ref{sec:dag} opens the substantive treatment.
+
+\smallskip
+
+\textbf{C1 --- the dependency graph as object.} The Yang-Mills pillar
+subgraph at the present commit comprises 109 nodes laid out as a
+21-cluster module decomposition (Figure~\ref{fig:ym-subgraph}). The
+graph is a directed acyclic structure whose vertices are Lean~4
+modules, whose edges are kernel-checked import statements, and whose
+vertex colours are honest-count classifier verdicts. The
+240-node total-project graph rendered on the live dashboard
+(\url{https://physproof.thisness.us}) is a strict superset; the
+109-node subgraph here is the filter against
+\Lean{yang-mills.scope\_paths} per
+\Lean{docs/pillar-criteria.json}, plus the math-infrastructure
+dependencies the YM-scope modules import. \S\ref{sec:dag} treats the
+ten-step structural DAG that organises the substantive vertices;
+\S\ref{sec:kernelobject} treats the graph itself as a
+kernel-checkable object whose construction, rendering, query
+interface, and reproducibility guarantees are specified.
+
+\smallskip
+
+\textbf{C2 --- nine sorry-free unconditional companions.} Nine
+capstone theorems in the Yang-Mills pillar typecheck without
+\texttt{sorry} and are tagged \Lean{honest-unconditional} per the
+session-247 companion convention (the AWARENESS paper introduces
+this convention; we adopt it without re-derivation). The headline
+count of nine is conservative; the actual count at HEAD is at least
+eleven (twelve if the three-dimensional variant is included). The
+nine sit at the lattice-up positions of the ten-step structural DAG:
+lattice Yang-Mills existence, reflection positivity (a universal
+statement, not a companion, as \S\ref{sec:capstones} discusses),
+continuum-limit infrastructure, OS reconstruction in its YM-specialised
+form, Wightman / Haag-Kastler axioms, Stone's theorem in its
+specialised form, the transfer matrix, the CPT theorem, and the
+spectral-gap hierarchy. Each capstone's full Lean statement, prose
+statement, mathematical content, proof sketch, in-house construction
+dependencies, and verification command are treated in
+\S\ref{sec:capstones}.
+
+\smallskip
+
+\textit{What is open is named with the same care as what is closed.}
+The nine sorry-free capstones above are the substantive proofs the
+paper offers; the named-open axioms below are the substantive
+\emph{gaps} the paper names. We hold both to the same standard
+(per-target metadata, dashboard surfacing, release-audit treatment)
+because a graph that is honest about its open vertices is more
+informative than one whose green nodes outnumber its acknowledged
+sorrys.
+
+\smallskip
+
+\textbf{C3 --- fifty named-open axioms in YM scope.} Fifty axioms
+declared in files under
+\Lean{yang-mills.scope\_paths} carry retirement plans naming a
+target PhysProof file and a rough LOC estimate.
+\S\ref{sec:axioms-methodology} explains why fifty is the right count
+under the scope-path filter (the cross-pillar
+\Lean{mathlibDebtItems} registry yields a different number);
+\S\ref{sec:axioms-spotlight} spotlights the top ten by Yang-Mills use
+count, led by
+\Lean{os\_reconstruction\_with\_mass\_gap\_and\_nontriviality\_axiom}
+at seventeen call-sites; \S\ref{sec:axioms-remaining} tables the
+remaining forty in a single dense view. Every retirement plan names a
+PhysProof file: per the session-397 in-house construction charter,
+retirement plans of the form ``retires when Mathlib gains $X$'' are
+not accepted; the plan must name the file \emph{we} will build $X$
+in.
+
+\smallskip
+
+\textbf{C4 --- the Clay axiom located.} The Clay statement itself
+is declared as a single named axiom,
+\Lean{constructive\_yang\_mills\_existence\_axiom}, sitting at the
+top of the 15-layer in-house build queue specified in
+\Lean{docs/YANG-MILLS-CONSTRUCTION.md} and at step 10 of the
+structural DAG of \S\ref{sec:dag}. \S\ref{sec:clay} treats the
+axiom in full: what discharging it would require, where its layers
+of feed-in sit, and why the session-397 charter commits the project
+to building the feed-in layers rather than to discharging the Clay
+axiom itself. The kernel command \Lean{\#print axioms} run against
+any theorem that depends on the Clay statement surfaces the axiom
+explicitly. The axiom is not hidden behind a wrapper definition,
+and no theorem in the codebase asserts the Clay statement without
+appearing as a kernel dependency.
+
+\smallskip
+
+\textbf{C5 --- the four-detector honest-count classifier.}
+PhysProof's session-247 audit established that a token-counting
+sorry scanner is insufficient for distinguishing genuine
+mathematical work from theorems whose body discharges no real
+content. The four-detector classifier addresses this. The four
+detectors are: \Lean{detect-conditional-form.py}, which flags
+theorems whose body is a projection of a hypothesis identical to the
+conclusion (the canonical example is a theorem of the form
+\Lean{(hgap : hasMassGap $\Delta$) : $\exists$ $\Delta$, hasMassGap $\Delta$}, where the
+body $\langle\Delta, \text{hgap}\rangle$ does no proof work);
+\Lean{detect-axiom-discharge.py}, which flags theorems whose body is
+\Lean{some\_axiom args} where the axiom \emph{is} the conclusion;
+\Lean{detect-vacuous.py} together with
+\Lean{detect-exfalso-vacuous.py}, which flag theorems whose
+conclusion is \texttt{True} or whose body uses
+\texttt{exfalso}/\texttt{absurd} from an unsatisfiable hypothesis;
+and \Lean{detect-unused-hyp.py}, which flags cosmetic binders never
+referenced. The aggregate classifier
+\Lean{classify-proof-kind.py} routes each declaration into one of
+five buckets: \Lean{genuine}, \Lean{specified}, \Lean{axiom\_discharged},
+\Lean{vacuous}, \Lean{open}. \S\ref{sec:classifier} develops each
+detector with worked PhysProof examples.
+
+\smallskip
+
+\textit{Auditability is structural; empirical anchoring is its
+physical correlate.} The classifier asks whether a proof body
+does mathematical work. The benchmark below asks whether the
+proved statements agree with the world. Either alone is
+insufficient: a structurally honest theorem about a physically
+false claim is empty, and a structurally fraudulent theorem about a
+physically true claim is fraudulent. The pillar requires both.
+
+\smallskip
+
+\textbf{C6 --- empirical anchoring via 193 experiments.} The PhysProof
+benchmark comprises 193 experiments across seven physics domains,
+declared in 55 \Lean{Validation/*.lean} files following the
+\Lean{TestablePrediction} scaffold (measurement + theoretical bound +
+consistency proof + Popper falsifier). The Yang-Mills-specific
+anchors include lattice-QCD glueball mass estimates, the PDG~2024
+hadron mass tables \cite{pdg_2024} where they constrain the gluon
+mass, the QCD running coupling, and electroweak precision constraints
+on the strong-coupling regime. \S\ref{sec:empirical} develops the
+benchmark structure, the YM-specific anchors, and the
+\emph{anchoring-is-constraint, not proof} framing that distinguishes
+this empirical layer from a falsifying test of the analytical
+mathematics.
+
+\smallskip
+
+\textbf{C7 --- sub-50~ms reproducibility, no Lean build required.}
+The single command
+\Lean{python3 scripts/release-audit.py --pillar yang-mills},
+run against a clean clone of the public mirror at
+\url{https://git.sr.ht/~thisness-us/PhysProof-alpha}, reproduces every
+audit-line verdict the paper makes in under 50~ms. The script is
+stdlib-only Python~3 with no PyPI dependencies; it reads four
+JSON files (\Lean{.sorry-db}, \Lean{.axiom-stratification.json},
+\Lean{.proof-kind-summary.json}, \Lean{.mathlib-contributions.json})
+all tracked in HEAD. Reproducing the Lean source itself from scratch
+is a separate path requiring Mathlib (on the order of 5~GB) and a
+full \texttt{lake build} (on the order of half an hour);
+\S\ref{sec:repro} distinguishes the two paths. The reproducibility
+claim attaches to the audit verdicts, not to the underlying Lean
+build.
+
+\bigskip
+
+The contributions are intentionally graded. C1 is the structural
+object the paper exists to present. C2 and C3 are the substantive
+proofs and substantive gaps respectively, held to symmetric standards.
+C4 is the destination, named honestly. C5 is the methodological
+discipline that makes the substantive claims auditable. C6 is the
+empirical layer that constrains the mathematical claims against the
+world. C7 is the operational guarantee that the previous six can be
+verified by a reader without a Lean build. Each is independently
+useful and each is treated in detail in its own section; the rest of
+the paper is the long-form expansion of this table.
