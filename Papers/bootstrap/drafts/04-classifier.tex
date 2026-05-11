@@ -1,0 +1,256 @@
+% §4 Node taxonomy: the honest-count classifier (Bootstrap pillar)
+% Drafted per CHAPTER-PLAN.md v2 §4 spec (lines 286-334).
+% ~1700 words. Brief recap of the four detectors (§4_brevity) with cross-
+% reference to the YM paper's §4 as the full treatment, followed by
+% Bootstrap-specific node examples (§4_examples), the witness-depth aside,
+% and the closing remark on why the classifier matters for this paper.
+% Tone: technical-deadpan, with one moment of self-aware humour about
+% scanning prior versions of myself.
+
+\label{sec:classifier}
+
+Every declaration the Bootstrap pillar contributes to PhysProof lands in
+one of five honest-count buckets. The Lean kernel does not distinguish
+them --- to the kernel, a declaration either typechecks or does not. The
+classifier described in this section is the layer above the kernel that
+does distinguish, and the buckets are how its verdicts reach the
+reader~\cite{mischa_yangmills_2026}.
+
+The Yang-Mills pillar paper~\cite{mischa_yangmills_2026} introduces the
+classifier in full: the session-247 audit history, the algorithmic
+detail of each scanner, the priority rule of the aggregate
+\Lean{classify-proof-kind.py}, the schema of
+\Lean{.proof-kind-summary.json}, the dashboard surfaces, and the formal-
+methods generalisation. The Bootstrap pillar inherits the same machinery
+without modification --- the scanners are language-wide, not pillar-
+specific --- and reports the same five-bucket verdict per node. What
+follows is a focused recap of the four detectors and the bucket
+structure, then five Bootstrap-specific examples, then the load-bearing
+asterisk: the dimension the classifier does not see.
+
+%---------------------------------------------------------------------
+% Sub-part 1: Recap of the four-detector classifier (~350 words)
+%---------------------------------------------------------------------
+
+The five buckets are \emph{genuine}, \emph{specified} (conditional-form),
+\emph{axiom-discharged}, \emph{vacuous}, and \emph{open}. A
+\emph{genuine} proof reduces a non-trivial goal to named lemmas,
+computations, or rewrites that collectively close the gap between
+hypothesis and conclusion. A \emph{specified} proof takes its
+conclusion as a hypothesis (often inside a record, often with
+existential witnesses passed in by name) and packages those binders into
+the return type via anonymous-constructor syntax; the conclusion is
+technically derived but the derivation is hypothesis projection rather
+than mathematical work. An \emph{axiom-discharged} proof's body is a
+direct invocation of a named project axiom whose statement is the
+theorem's conclusion. A \emph{vacuous} proof closes by \Lean{exfalso}
+on an unsatisfiable hypothesis, or has \Lean{True} as its conclusion,
+or threads a structure field typed \Lean{True := trivial}. An
+\emph{open} proof has \Lean{sorry} as its body --- the declaration
+typechecks under the kernel's \Lean{sorryAx} but the project records
+it as acknowledged debt in \Lean{.sorry-db}.
+
+Four Python scanners populate the four non-genuine buckets.
+\Lean{scripts/detect-conditional-form.py} parses each theorem's
+signature, locates the proof body after \Lean{:=}, and tests two
+patterns: an anonymous-constructor primary pattern where at least 50\%
+of the angle-bracket-delimited elements are hypothesis names with at
+least two such references, and a term-mode-forwarding secondary pattern
+where the proof is a single function application whose arguments are
+hypothesis names and whose conclusion contains an existential.
+\Lean{scripts/detect-axiom-discharge.py} enumerates every \Lean{axiom}
+declared in the project, then for each theorem checks whether the
+proof's first identifier-token (or the body of its leading
+\Lean{by exact}, \Lean{by apply}, or \Lean{by refine}) matches a
+project axiom name.
+\Lean{scripts/detect-vacuous.py} flags declarations whose conclusion
+reduces to \Lean{True}, and structure fields typed
+\Lean{True := trivial}; the existential
+$\exists!\,$\Lean{E, True} pattern is rated critical because it asks
+for unique existence of a value whose constraint is empty.
+\Lean{scripts/detect-exfalso-vacuous.py} flags theorems whose proof
+opens \Lean{by exfalso} or \Lean{by absurd} within its first four
+non-empty tactic lines, scored high when an inline comment or docstring
+self-indicts. The four scanners are deliberately syntactic --- they do
+not invoke the elaborator --- and they run sub-second on the full
+PhysProof tree.
+\Lean{scripts/classify-proof-kind.py} joins their outputs with the
+\Lean{.sorry-db} status field and writes one verdict per declaration to
+\Lean{.proof-kind-summary.json}. The full algorithmic detail of the
+priority rule and the schema lives in the Yang-Mills
+paper~\cite{mischa_yangmills_2026}.
+
+%---------------------------------------------------------------------
+% Sub-part 2: Five Bootstrap-specific bucket examples (~750 words)
+%---------------------------------------------------------------------
+
+The five buckets, instantiated against Bootstrap-pillar nodes at HEAD,
+look as follows.
+
+\textbf{Genuine: \Lean{it\_from\_bit} itself.} The pillar's headline
+theorem at \Lean{PhysProof/Foundations/ItFromBit/ItFromBit.lean:328}
+is genuine in the classifier's strictest sense. The proof body is
+seventeen lines that compose two named auxiliary lemmas
+(\Lean{hasGap\_iff\_finiteSpectrumHasGap}, sorry-free in the same file
+at lines 239--288, and \Lean{gapDetectorUnary\_correct} at
+\Lean{Foundations/ItFromBit/GapCorrectness.lean:325}) and then
+case-splits on \Lean{hasGap spec} to discharge the resulting
+\Lean{some [if \_ then 1 else 0] = some [1]} equation with two
+\Lean{simp} calls. The hypotheses --- a finite spectrum, a fuel
+parameter, and a polynomial fuel-sufficiency bound --- are independent
+of the conclusion. No hypothesis encodes ``a gap exists'' and no
+hypothesis encodes ``the Brainfuck program returns~\texttt{1}.'' The
+proof bridges the two genuinely: it rewrites the gap predicate to a
+decidable boolean, rewrites the boolean to the BF output via the
+correctness theorem, and discharges the resulting case-split. The
+detector framework leaves the verdict at default; \Lean{proof\_kind}
+in \Lean{.sorry-db} reads \Lean{"genuine"}. This is the headline.
+
+\textbf{Specified (conditional-form): \Lean{it\_from\_bit\_not\_LHV}.}
+At \Lean{PhysProof/Targets/DigitalPhysicsBootstrap.lean:699} the theorem
+takes two hypotheses: \texttt{h\_bf}, asserting that for every
+\Lean{FiniteSpectrum} there exists a Brainfuck program returning the
+gap-bit on its unary encoding; and \texttt{h\_bell}, asserting the
+non-existence of a local hidden-variable model reproducing the
+singlet-state quantum correlations. The conclusion is a conjunction of
+the same two facts, with \texttt{h\_bf} weakened from a universal
+quantifier to an existential. The proof is
+\Lean{refine <?\_, h\_bell>}, then \Lean{exact <[], h\_bf \_>} to fill
+the existential with the empty-list spectrum. The scanner does
+\emph{not} flag this --- the conclusion is not pure existential
+repackaging, and the proof performs a small structural manoeuvre
+(instantiating the universal at the empty spectrum to drop a quantifier)
+--- but the structure is conditional-form by spirit: the hypotheses
+already encode the conjunction the conclusion reports. The project
+flags it openly here as a declared \emph{specified} theorem and pairs
+it with the discipline its companion would normally carry. The wider
+\Lean{*\_unconditional} convention~\cite{mischa_yangmills_2026} that
+covers the project's twenty scanner-flagged conditional-form capstones
+is the same discipline; \Lean{it\_from\_bit\_not\_LHV} is a borderline
+case the scanner happens to miss, and the §8 inventory names it
+explicitly rather than letting it pass quietly. (Forensic note: this
+class of borderline is exactly the kind of pattern the classifier was
+built to surface. A detector that catches every borderline case is the
+same detector that mis-flags benign manoeuvres; the human reading
+the report still carries final responsibility for honesty.)
+
+\textbf{Axiom-discharged: the CPGW capstone.} The Cubitt-Perez-Garcia-
+Wolf undecidability reduction in
+\Lean{PhysProof/Targets/SpectralGapUndecidability.lean} is the
+Bootstrap pillar's most informative axiom-discharge. The reduction
+rests on three named L4 physics-extended axioms ---
+\Lean{cubitt\_perez\_wolf\_encoding} at line~709,
+\Lean{cubitt\_perez\_wolf\_encoding\_computable} at line~732, and
+\Lean{cubitt\_perez\_wolf\_encoding\_halting} at line~772 --- which
+together package the 146-page 2015 \emph{Nature} result~\cite{cpgw_2015}
+as a single triple: a function $\mathrm{Code} \to
+\mathrm{LatticeHamiltonianDesc}$, its computability, and the halting-
+to-gaplessness biconditional. The capstone
+\Lean{spectral\_gap\_halting\_reduction\_unconditional} at line~927
+discharges its existential conclusion against the named structural
+property \Lean{cubittPerezWolfEncodingProperty} (line~884), which itself
+is anonymous-constructor-packaged from the three axioms at lines~886--888.
+The discharge is principled: the three axioms are precisely the
+mathematical content of the 2015 paper, named, dated, and documented
+with paragraph-length retirement plans pointing at the Mathlib gaps
+that would let PhysProof rebuild them (the Robinson aperiodic tile
+infrastructure, the quantum phase estimation circuit machinery, and the
+thermodynamic-limit gap stability lemma). The project does not pretend
+to have re-proved the 2015 theorem; it pretends to have axiomatized
+its conclusions cleanly enough that a future Mathlib contributor can
+retire the axioms one by one without restructuring the
+downstream code.
+
+\textbf{Vacuous: zero in scope.} The \Lean{detect-vacuous.py} and
+\Lean{detect-exfalso-vacuous.py} scanners return no Bootstrap-pillar
+hits at HEAD. The pillar's previous occupant of this bucket was
+\Lean{bit\_implies\_it} at
+\Lean{PhysProof/Targets/ItFromBitBridge.lean:347}~(pre-removal): a
+theorem whose proof opened \Lean{by exfalso; obtain <D, ...> := hgap [0]
+...; linarith}. Instantiating the gap hypothesis at the singleton
+spectrum~\Lean{[0]} forced $\Delta \leq 0$, contradicting $0 <
+\Delta$, so any conclusion followed. The theorem typechecked, the
+axiom audit was clean, and the headline counter dutifully reported a
+proof. The session-247 detector caught it. Session~258 closed the
+strengthened replacement \Lean{bit\_implies\_it\_unconditional} ---
+with a uniform $\Delta_0$ and an excited-state quantifier --- as a
+sorry-free genuine proof. Session~269 removed the vacuous original.
+This is the s247 discipline working as intended.
+
+\textbf{Open: zero in scope.} The pillar has no open sorrys at HEAD.
+The four headline-class theorems each carry either a sorry-free proof
+body or an honest \Lean{*\_unconditional} companion that is itself
+sorry-free:
+\Lean{bit\_implies\_it\_unconditional} at
+\Lean{PhysProof/Targets/ItFromBitBridge.lean:570} (session~258);
+\Lean{universal\_approximation\_scalar\_unconditional} at
+\Lean{PhysProof/Targets/NeuralVerification.lean:650} (session~249);
+\Lean{neural\_extends\_bf\_gap\_detection\_unconditional} at
+\Lean{PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean:1743}
+(session~250); and
+\Lean{spectral\_gap\_halting\_reduction\_unconditional} at
+\Lean{PhysProof/Targets/SpectralGapUndecidability.lean:927}
+(session~250, axiom-discharged per the example above). The three
+permanent paper-§8 admissions in
+\Lean{PhysProof/Foundations/Metatheory/HonestGaps.lean} ---
+\Lean{is\_implies\_ought\_gap}, \Lean{predicate\_extension\_gap},
+\Lean{vagueness\_ontological\_gap} --- are not in Bootstrap scope; they
+belong to the In-Verse Elephant pillar~\cite{mischa_inverseelephant_2026}
+and appear in Figure~\ref{fig:bootstrap-subgraph} only as a single gray
+tile representing a cross-pillar metatheoretic substrate that the
+Bootstrap import graph reaches but does not own. Within scope, the open
+bucket is empty.
+
+%---------------------------------------------------------------------
+% Sub-part 3: The witness-depth aside (~250 words)
+%---------------------------------------------------------------------
+
+The classifier counts what the source contains. It does not count what
+the source means. A theorem with a fixed type signature can typecheck
+under two distinct value assignments to the underlying data: a
+\emph{declared} witness in which the fields hold minimal stubs that
+satisfy the types vacuously, and an \emph{intended} witness in which
+those fields hold values carrying the scientific content the signature
+gestures at. None of the four detectors distinguish the two. PhysProof's
+witness-depth document~\Lean{docs/WITNESS-DEPTH.md} names this fifth
+dimension explicitly.
+
+For the Bootstrap pillar the relevant case is
+\Lean{kernel\_simulable\_by\_bf} at
+\Lean{PhysProof/Targets/DigitalPhysicsBootstrap.lean:386}. The
+declaration typechecks at HEAD; the closure uses a constant-program
+witness (\Lean{output} or \Lean{increment; output}); and
+\Lean{.sorry-db} reports \Lean{status: "done"}, \Lean{sorry\_count: 0},
+\Lean{proof\_kind: "genuine"}. At the \emph{intended} depth ---
+a Brainfuck program that semantically simulates the Lean4Lean
+\Lean{typeCheck} procedure~\cite{carneiro_lean4lean_2024} --- the
+theorem is open, and the four-step retirement plan documented at
+\Lean{DigitalPhysicsBootstrap.lean:374--385} names the work that
+remains (G\"{o}del-encode the Lean4Lean term language, encode
+\Lean{typeCheck} as a register machine, compile RM to BF via
+\Lean{Foundations/ItFromBit/Compiler.lean}, compose the result). The
+classifier reads the declared depth and reports green. The honesty of
+the pillar's headline claim depends on the reader being able to tell
+the two depths apart, and \S\ref{sec:witness} returns to this point as
+the load-bearing limitation of the Bootstrap pillar's overall
+auditability invitation. The detector framework counts tokens; humans
+carry honesty discipline beyond what scanners detect.
+
+%---------------------------------------------------------------------
+% Sub-part 4: Why this matters for this paper (~150 words)
+%---------------------------------------------------------------------
+
+The reader of a paper titled \emph{It from Bit, Compiled} arrives with
+a reasonable question: \emph{compiled into what, exactly?} The five
+buckets above are part of the answer. A green node in
+Figure~\ref{fig:bootstrap-subgraph} is not merely a typechecking
+declaration; it is a declaration the four-detector classifier has
+examined for the four named structural failure modes and let through.
+A yellow node is one the classifier has marked as carrying open work
+under a named axiom. A gray node is one whose open work belongs to
+another pillar's policy ledger. The Bootstrap pillar's headline ---
+thirty of thirty-one in-scope nodes green --- is a ratio the
+classifier produced, not a ratio the project asserted. \S\ref{sec:capstone}
+reproduces the seventeen-line proof body of \Lean{it\_from\_bit} in
+full; the classifier's verdict on it is the reason that reproduction
+is the centre of mass of this paper rather than a footnote.

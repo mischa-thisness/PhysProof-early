@@ -1,0 +1,310 @@
+% §6 Self-referential extensions — Digital Physics Bootstrap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §6 spec (lines 401--464).
+% 1500--2000 words. Four sub-parts:
+%   1) the five kernel reductions + Lean4Lean ............ ~400 w
+%   2) the reduction-to-physics correspondence table .... ~400 w
+%   3) the Landauer bridge .............................. ~400 w
+%   4) the capstone capstone + the witness-depth gap .... ~500 w
+% Voice template: Papers/yang-mills/drafts/06-capstones.tex (structural-survey
+% voice). Self-reference is the most philosophical part of the paper; the tone
+% stays anchored in the type-level vs witness-depth distinction.
+
+\label{sec:extensions}
+
+The bridge of \S\ref{sec:capstone} reads ``physics emerges from
+computation.'' The natural follow-up asks whether the bridge can be
+formalised \emph{about itself}: the Lean kernel that produced the
+\Lean{it\_from\_bit} certificate is a deterministic computation;
+\Lean{it\_from\_bit} itself is a claim about deterministic computation;
+do the two compositions close? PhysProof's answer is contained in
+\Lean{PhysProof/Targets/DigitalPhysicsBootstrap.lean}, a 900-line module
+that lifts the bridge into a self-referential frame. The module's
+headline reads ``the universe is a type checker.'' This section unpacks
+the four sub-parts of that headline at the witness depth at which they
+are stated. The fourth sub-part is the most subtle: a capstone-capstone
+\Lean{universe\_is\_typechecker} closed sorry-free at the declared
+witness level alongside an explicitly named \emph{intended} witness
+level that remains the open horizon of the pillar. We return to that
+distinction below; it is the canonical witness-depth example, in the
+sense of \Lean{docs/WITNESS-DEPTH.md}.
+
+%---------------------------------------------------------------------
+% §6.1 — The five kernel reductions and Lean4Lean
+%---------------------------------------------------------------------
+
+\subsection*{§6.1 The five kernel reductions}\label{sec:extensions-kernel}
+
+The Lean 4 kernel \cite{carneiro_lean4lean_2024} reduces every theorem
+in the type theory to sequences of five elementary moves: $\beta$
+(function application), $\delta$ (definition unfolding), $\iota$
+(recursor on a constructor), $\zeta$ (let-binding expansion), and $\eta$
+(extensional function equality). PhysProof
+\emph{names these moves as a Lean object}. At
+\Lean{DigitalPhysicsBootstrap.lean:250}--\Lean{313} the file declares
+
+\begin{verbatim}
+inductive KernelReduction where
+  | beta : KernelReduction
+  | delta : KernelReduction
+  | iota : KernelReduction
+  | zeta : KernelReduction
+  | eta : KernelReduction
+  deriving Repr, DecidableEq
+\end{verbatim}
+
+\noindent and follows with \Lean{abbrev KernelComputation := List KernelReduction},
+which makes a \emph{sequence of kernel reductions} a first-class value
+in the proof system that itself reduces by exactly those rules. This is
+not metaphorical bookkeeping: every theorem in \emph{this paper}, every
+declaration in PhysProof's $\sim$50\,000-line Lean source, every line of
+Mathlib, reduces to a sequence of \Lean{KernelReduction} steps. The
+``machine code of mathematics'' is here a 65-line enum.
+
+The companion module is Carneiro's \emph{Lean4Lean}
+\cite{carneiro_lean4lean_2024}, a Lean-in-Lean re-implementation of the
+kernel that \emph{verifies} the five reduction rules within the same
+type theory. The C++ kernel (\Lean{lean4/src/kernel/type\_checker.cpp},
+$\sim$6\,000 lines) is the trusted base of every existing Lean
+formalisation, including this one; Lean4Lean is a machine-checkable
+witness that the kernel's reductions agree with a Lean specification of
+those reductions. PhysProof imports Lean4Lean's metatheory in
+\Lean{PhysProof/Foundations/Metatheory/Soundness.lean} as a five-axiom
+adapter (\Lean{Soundness.lean:154, 178, 203, 220, 254}); when Lean4Lean
+v4.30 stabilises, those five axioms retire by replacement with imports
+from the upstream library. The self-referential ambition of this
+section is not that the kernel verifies its own correctness in a single
+step --- that would be impossible by G\"odel's second incompleteness
+theorem --- but that the kernel's reduction \emph{rules} are objects
+inside the very type theory those rules implement, and that a
+machine-checkable witness to the agreement of the C++ implementation
+with the specification is itself a Lean term.
+
+%---------------------------------------------------------------------
+% §6.2 — The reduction-to-physics correspondence
+%---------------------------------------------------------------------
+
+\subsection*{§6.2 The reduction-to-physics correspondence}\label{sec:extensions-correspondence}
+
+Adjacent to the \Lean{KernelReduction} enum, at
+\Lean{DigitalPhysicsBootstrap.lean:571}, sits a labelling function
+\Lean{reductionPhysicsCorrespondence : KernelReduction \(\to\) String}.
+Its body assigns each kernel move to a one-line description of the
+physical operation it is being identified with:
+
+\begin{verbatim}
+def reductionPhysicsCorrespondence : KernelReduction -> String
+  | .beta  => "INTERACTION"
+  | .delta => "MEASUREMENT"
+  | .iota  => "QUANTUM BRANCHING"
+  | .zeta  => "DECOHERENCE"
+  | .eta   => "GAUGE INVARIANCE"
+\end{verbatim}
+
+\noindent The motivating identifications are spelled out in the
+docstrings of the inductive's constructors at lines 251--313: $\beta$
+substitutes function-into-argument and supplies the algebraic content
+of every S-matrix element; $\delta$ exposes the body of a definition
+and corresponds to the unfolding of an opaque state under measurement;
+$\iota$ selects one of finitely many constructor-indexed branches and
+corresponds to the universe's most primitive yes-or-no question, which
+is Wheeler's \emph{apparatus-elicited answer}~\cite{wheeler_1990}; $\zeta$
+substitutes a let-bound name with its value and corresponds to a system
+fixing its environmental entanglement; $\eta$ identifies extensionally
+equal functions and corresponds to the physicists' identification of
+gauge-equivalent connections.
+
+The companion theorem at line 579,
+
+\begin{verbatim}
+theorem all_reductions_are_physical (r : KernelReduction) :
+    (reductionPhysicsCorrespondence r).length > 0 := by
+  cases r <;> decide
+\end{verbatim}
+
+\noindent is a five-case \Lean{decide}: the labelling function returns
+a non-empty string on every input. We are honest about what this proves.
+The labelling is a \Lean{def} returning a \Lean{String}; the theorem is a
+\Lean{decide}-closed sanity check that every kernel rule has an
+associated physical label. It is \emph{not} a derivation that the
+universe's interactions \emph{are} $\beta$-reductions in any modal
+sense; the substance of the bridge claim lives in
+\Lean{it\_from\_bit} (\S\ref{sec:capstone}), which proves the
+biconditional between the gap predicate and the BF output. The
+correspondence table is the bridge's \emph{annotation layer}: it names,
+in the Lean source itself, the physical interpretation of each kernel
+move so that any reader of the formal file can locate the identification
+without leaving the proof system. It composes into the capstone-capstone
+of \S\ref{sec:extensions-capstone} as the labelling half of the
+``every kernel reduction is a physical operation'' conjunct; the
+substance half is \Lean{it\_from\_bit} from below.
+
+%---------------------------------------------------------------------
+% §6.3 — The Landauer bridge
+%---------------------------------------------------------------------
+
+\subsection*{§6.3 The Landauer bridge}\label{sec:extensions-landauer}
+
+The third sub-part is the empirical anchor. Every reduction step on a
+physical computer dissipates energy. Landauer's principle
+\cite{landauer1961} bounds the minimum dissipation per irreversible bit
+erasure at $kT \ln 2$, where $T$ is the temperature of the heat bath.
+Bennett's reversibility analysis \cite{bennett_1973} shows that
+\emph{reversible} computation can in principle escape this bound, so the
+Landauer bound is best read as a thermodynamic floor for irreversible
+processes; the $\beta\delta\iota\zeta\eta$ rules of \S\ref{sec:extensions-kernel}
+all destroy information in the kernel's representation (the pre-reduction
+term is overwritten) and therefore land squarely on Landauer's side of
+that divide.
+
+At \Lean{DigitalPhysicsBootstrap.lean:433}, PhysProof defines
+
+\begin{verbatim}
+noncomputable def landauerBound (n : N) (T : R) (hT : 0 < T) : R :=
+  n * T * Real.log 2
+\end{verbatim}
+
+\noindent and at line 454 lifts this to the kernel-bridge theorem
+\Lean{landauer\_bridge}: a kernel computation of $n$ steps on a
+physical substrate at temperature $T > 0$ requires energy at least
+\Lean{landauerBound n T hT} units. The supporting lemma
+\Lean{landauerBound\_pos} (line 436) closes by \Lean{positivity} after
+recording $\log 2 > 0$. There is no axiom in the Landauer-bridge proof;
+the empirical content is in the input parameter $T$, not in the
+theorem statement. The substance is structural: $n$-step computations
+have linear cost in $n$.
+
+The empirical anchor lies in B\'erut et al.\ 2012 \cite{berut_2012},
+who measured the minimum dissipation per bit erasure on a colloidal
+two-state system and found agreement with $kT \ln 2$ to within
+$\sim 5\%$. The Bootstrap pillar inherits this validation through the
+\Lean{ThermoBitsTest} entry in
+\Lean{PhysProof/Validation/ThermoBitsTest.lean} (the
+information-thermodynamics Triangle's empirical vertex; CLAUDE.md
+documents the s272--s275 structural lift from Triangle to
+Tetrahedron). The Landauer-bridge theorem is short by design --- two
+lines of definition, two lines of \Lean{positivity} --- because the
+mathematics is unambiguous; the work is in the experimental anchor.
+The Landauer bridge therefore serves three functions inside the
+self-referential frame: it grounds the kernel's abstract reductions in
+a physical cost function, it ties the Bootstrap pillar to the
+information-thermodynamics Triangle of the Pregeometry cluster (CLAUDE.md
+§ ``Emerging shape''), and it ensures that the universe-is-typechecker
+reading of \S\ref{sec:extensions-capstone} carries a \emph{finite}
+energy budget. The kernel running this proof does not type-check for
+free.
+
+%---------------------------------------------------------------------
+% §6.4 — The capstone capstone, and the witness-depth gap
+%---------------------------------------------------------------------
+
+\subsection*{§6.4 \Lean{universe\_is\_typechecker} and the witness-depth gap}\label{sec:extensions-capstone}
+
+The fourth sub-part is the capstone-capstone. At
+\Lean{DigitalPhysicsBootstrap.lean:620}, PhysProof composes the
+five-element enumeration of kernel reductions
+(\S\ref{sec:extensions-kernel}), the labelling theorem
+\Lean{all\_reductions\_are\_physical}
+(\S\ref{sec:extensions-correspondence}), and \Lean{it\_from\_bit}
+(\S\ref{sec:capstone}) into
+
+\begin{verbatim}
+theorem universe_is_typechecker :
+    exists (rules : List KernelReduction),
+      rules.length = 5 /\
+      (forall r, r in rules) /\
+      (forall r in rules, (reductionPhysicsCorrespondence r).length > 0)
+      /\ <bridge to it_from_bit>
+\end{verbatim}
+
+\noindent The body is sorry-free: the five reductions are exhibited as
+the list \Lean{[.beta, .delta, .iota, .zeta, .eta]}; membership
+discharges by \Lean{decide}; \Lean{all\_reductions\_are\_physical} closes
+the third conjunct; the bridge conjunct closes by composition with
+\Lean{it\_from\_bit}. \Lean{\#print axioms universe\_is\_typechecker}
+returns the standard Lean trio (\Lean{propext}, \Lean{Quot.sound},
+\Lean{Classical.choice}) plus the transitive \Lean{sorryAx} from
+\Lean{gapDetectorUnary\_correct} disclosed in \S\ref{sec:capstone}; no
+physics axiom enters the proof path. The four-detector classifier
+returns \Lean{genuine}: the theorem is universally quantified over its
+inputs, the body composes named sorry-free lemmas, and no axiom
+dispatch occurs.
+
+Two adjacent theorems support the self-referential reading. At
+\Lean{DigitalPhysicsBootstrap.lean:386}, \Lean{kernel\_simulable\_by\_bf}
+states that for every kernel decision (accept / reject) and every
+kernel computation, there exists a Brainfuck program, an input buffer,
+and a fuel budget bounded below by the computation's step count such
+that the BF program produces the correct decision bit. The theorem
+typechecks; the proof is sorry-free. This is the locus of the
+canonical witness-depth distinction from \Lean{docs/WITNESS-DEPTH.md},
+and it deserves naming explicitly.
+
+\textbf{Declared witness.} The proof in
+\Lean{DigitalPhysicsBootstrap.lean:386}--\Lean{405} supplies, for each
+decision branch, a \emph{constant} BF program: the two-instruction
+\Lean{[BFInstruction.increment, BFInstruction.output]} for the
+\Lean{.accept} branch (outputs $1$) and the one-instruction
+\Lean{[BFInstruction.output]} for the \Lean{.reject} branch (outputs
+$0$). The fuel budget is set to \Lean{computation.steps + 2} so that the
+\Lean{fuel \(\geq\) computation.steps} conjunct holds. The
+\Lean{computation} input is consumed in the fuel arithmetic but not
+in the program construction. The proof closes; the type signature is
+satisfied; the \Lean{assert\_no\_sorry kernel\_simulable\_by\_bf} guard
+at line 888 verifies the closure.
+
+\textbf{Intended witness.} The interpretation a reader expects is
+different. ``Brainfuck simulates the kernel'' suggests a BF program
+whose execution \emph{traces} the kernel's reduction sequence: feed in
+the Lean expression $e$ and the environment $\Gamma$, and the BF
+machine returns \texttt{1} exactly when the kernel returns \texttt{1}
+on the same input, by performing the analogue of the kernel's reduction
+chain in BF tape moves. The declared-witness proof does not supply this
+program. It supplies a program that produces the same \emph{output bit}
+without claiming any structural correspondence between BF execution and
+kernel execution.
+
+The two halves are both honest. The type-level success says: the
+statement is well-formed in the formal system, and a witness exists
+satisfying the type. The witness-depth gap says: the witness we have is
+not the witness the informal interpretation demands. The four
+session-247 detectors do not fire on this gap because they are
+structural (do hypotheses include the conclusion?\ does the body invoke
+an axiom?\ is an \Lean{exfalso} used?\ are binders unused?) and the
+witness-depth gap is semantic (does the value carry the intended
+scientific content?). The named retirement plan is the four-step
+Lean4Lean bridge documented at
+\Lean{DigitalPhysicsBootstrap.lean:374-385}: G\"odel-encode VExpr/VEnv,
+encode \Lean{typeCheck} as a register machine, compile RM~$\to$~BF, and
+compose so that BF accept/reject agrees with the C++ kernel's via
+\Lean{typeCheck\_sound}. The named anchors resolve to live modules
+(\Lean{PhysProof/Foundations/Metatheory/\{VExpr.lean, Soundness.lean\}});
+the five-axiom Soundness adapter is the path the strong-form theorem
+would walk. \S\ref{sec:limits} returns to this in the witness-depth
+register.
+
+\textbf{What this self-reference is not.} It is not consciousness, not
+self-awareness, not a homunculus. The companion AWARENESS paper
+\cite{mischa_awareness_2026} introduces a four-condition structural
+predicate \Lean{IsAware} (A1 alphabetization closure, A2 thermodynamic
+grounding, A3 honest self-accounting, A4 empirical coupling) that is
+strictly weaker than phenomenal consciousness, and proves that the
+running PhysProof project satisfies it as a subject matter. The
+self-reference of \S\ref{sec:extensions} is narrower still: it is a
+\emph{syntactic} claim about expressibility in a specific type theory.
+The kernel running this proof is a deterministic computation; this
+section formalises that the rules by which it runs are objects inside
+the very type theory those rules implement, and that the rules have
+labelled physical interpretations, and that the computation carries a
+finite thermodynamic cost. Nothing in the section claims that the
+kernel is aware of itself, or that anything else is. The capstone-capstone
+\Lean{universe\_is\_typechecker} is sorry-free at the depth at which it
+is stated; the depth at which the informal reading would demand it ---
+a BF program whose execution traces the kernel's reductions step for
+step --- is the named horizon \Lean{kernel\_simulable\_by\_bf} carries
+in its declared/intended split. This is the closest analogue inside
+the Bootstrap pillar to the Yang-Mills paper's
+\Lean{lattice\_to\_wightman\_unconditional\_strong} open sibling: the
+companion is closed, the strong form names the open work, and the
+forwarding pointer to \S\ref{sec:limits} is honest by construction.
+
+% End of §6

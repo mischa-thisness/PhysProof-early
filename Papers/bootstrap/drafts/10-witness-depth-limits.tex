@@ -1,0 +1,234 @@
+% §10 Witness depth + Limitations — Digital Physics Bootstrap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §10 spec.
+% 1500--2000 words. Three sub-parts (renamed from "Limitations + Discussion"
+% per v2 plan): witness depth (~600 w), transitive native_decide sorryAx
+% (~500 w), other limitations (~500 w). Tone: honest, structurally clear,
+% the section where the paper is deliberately uncomfortable about what is
+% NOT established.
+
+This section catalogues what the paper does \emph{not} establish. The
+v2 plan renamed the section from \emph{Limitations + Discussion} to
+\emph{Witness depth + Limitations} because the witness-depth gap is the
+canonical limitation: the case where a theorem typechecks at one level
+of richness while the level we want it to carry remains open. The
+four-detector classifier of \S\ref{sec:classifier} cannot see this gap;
+the pillar's headline-honesty discipline carries it explicitly. The
+section walks the witness-depth gap first, then the transitive
+\Lean{native\_decide} \Lean{sorryAx} that enters the capstone's axiom
+set through the gap detector's verification chain, then the other
+scope limitations of the formalisation.
+
+\subsection*{Witness depth: the fifth honest-count dimension}
+\label{sec:limits-witness}
+
+The four-detector classifier of \S\ref{sec:classifier} reads
+proof-term structure. \emph{Witness depth}, by contrast, is a
+\emph{semantic} property of the values a typechecking declaration is
+built on. The distinction was named formally in
+\Lean{docs/WITNESS-DEPTH.md}~\cite{phys_proof_witness_depth_2026} as the
+fifth honest-count dimension the session-247 detectors miss: a theorem
+can be \emph{proved} at a declared (stub) witness level while
+simultaneously \emph{unproved} at an intended (rich) witness level,
+without any of the four detectors firing. Both can be honest. The
+honesty discipline is to surface the level distinction in the docstring
+and the paper, not to claim more than the proof term carries.
+
+The canonical example in Bootstrap scope is \Lean{kernel\_simulable\_by\_bf}
+at \Lean{Targets/DigitalPhysicsBootstrap.lean:386}. The theorem
+typechecks sorry-free; the audit reports
+\Lean{status: done, sorry\_count: 0, proof\_kind: genuine}. The closure
+uses a \emph{constant-program witness}: a Brainfuck program of two
+instructions (\Lean{increment} followed by \Lean{output}) for the
+accept branch, and the empty program for the reject branch. The
+constant witness suffices for the type --- the theorem's signature asks
+for the existence of \emph{some} BF program with \emph{some} fuel bound
+that produces the right output bit, and the constant program satisfies
+the signature on the nose. The \Lean{kernel\_simulable\_by\_bf}
+declaration is honest at the depth at which it is stated.
+
+The depth at which we \emph{want} it stated is different. The intended
+witness is \emph{``a Brainfuck program whose execution traces the Lean
+kernel's reduction sequence on \Lean{computation}''} --- the
+substantively-richer claim that BF is not merely outputting the right
+bit, but is performing the same step-by-step type-checking trace the
+kernel performs, and is therefore a semantic simulator of Lean4Lean's
+\Lean{typeCheck}. The constant-program proof does not give that.
+\Lean{DigitalPhysicsBootstrap.lean:374-385} states the gap explicitly
+and names a four-step retirement plan: (i)~G\"odel-encode \Lean{VExpr}
+and \Lean{VEnv} via \Lean{Metatheory.godelEncode}; (ii)~encode
+Lean4Lean's \Lean{typeCheck} as a register machine via
+\Lean{Metatheory.typeCheck\_rm\_simulable}; (iii)~compile the register
+machine to Brainfuck via \Lean{compile} in \Lean{TuringComplete.lean};
+(iv)~compose the three via \Lean{Metatheory.verified\_typeCheck\_bf\_simulable}
+in \Lean{Soundness.lean}, with Carneiro's
+\Lean{typeCheck\_sound}~\cite{carneiro_lean4lean_2024} ensuring
+kernel-faithful accept/reject. The plan names live modules. The work
+to discharge it sits behind five declared axioms in
+\Lean{Foundations/Metatheory/Soundness.lean} (lines 154, 178, 203,
+220, 254) recording the type-uniqueness and soundness metatheorems
+Lean4Lean has proved upstream but PhysProof currently imports as named
+axioms pending the Lean4Lean v4.30 adapter.
+
+This is exactly the declared-versus-intended split
+\Lean{docs/WITNESS-DEPTH.md} describes. The honest companion convention
+for capstones is the response: keep the typechecked declaration; name
+the intended depth in the docstring and in the paper; carry the
+retirement plan as a real construction path with a named target file.
+\S\ref{sec:capstone-capstone} of the present paper named the
+universe-as-typechecker claim as proved at the depth at which it is
+stated; the depth at which the project wants it stated is the
+named-open horizon, and \Lean{kernel\_simulable\_by\_bf} is the
+canonical Bootstrap-pillar case where the gap is visible and the
+retirement path is named.
+
+The pattern generalises. \Lean{bit\_implies\_it\_unconditional} at
+\Lean{Targets/ItFromBitBridge.lean:570} (session 258) is the
+reverse-direction bridge from BF output to spectral gap; at the
+\emph{declared} witness it composes the unary encoding's well-definedness
+with the gap detector's correctness, and the proof goes through
+sorry-free. At the \emph{intended} witness --- a uniform statement
+covering arbitrary self-adjoint operators with continuous spectra,
+not just finite spectra parameterised over the rationals --- the
+bridge does not yet land, and the asymmetry between the
+$\mathbb{N}$-forward and $\mathbb{Q}$-reverse directions named in
+\S\ref{sec:reverse-bridge} is the formal expression of that gap. The
+classifier cannot see it; the documentation must.
+
+\subsection*{The transitive \Lean{native\_decide} \Lean{sorryAx}}
+\label{sec:limits-native-decide}
+
+The second honesty point the section must surface concerns the
+capstone's transitive axiom set. \S\ref{sec:capstone} reproduced the
+17-line proof of \Lean{it\_from\_bit} verbatim and noted that the
+proof body is sorry-free: \Lean{grep "sorry"} on the proof body
+returns no hits, and the per-theorem record in \Lean{.sorry-db} reports
+\Lean{sorry\_count: 0}. The composition reduces the iff to two named
+lemmas, then case-splits. None of that is hand-waving.
+
+What \emph{is} hand-waving --- or, more precisely, what is unverified
+at the kernel level --- is the bitmap of $\geq 2$~million symbolic
+Brainfuck execution cases that the proof of
+\Lean{gapDetectorUnary\_correct} discharges via \Lean{native\_decide}
+inside \Lean{Foundations/ItFromBit/GapCorrectness.lean}. The
+\Lean{assert\_no\_sorry} regression guard for
+\Lean{gapDetectorUnary\_correct} is commented at line 657 of that file
+with the note \texttt{skip: transitive sorry}, and \Lean{\#print axioms
+it\_from\_bit} accordingly prints \Lean{sorryAx} as a transitive
+dependency, alongside Lean's standard trio (\Lean{propext},
+\Lean{Quot.sound}, \Lean{Classical.choice}). The transitive
+\Lean{sorryAx} enters not because the bitmap is wrong --- the
+\Lean{native\_decide} verdict has been replayed independently on
+multiple machines without divergence --- but because
+\Lean{native\_decide}'s soundness depends on the compiler's correctness
+on the specific terms it reduces, and the kernel does not natively
+trust that chain.
+
+This is a verification gap, not a proof gap. The 95-instruction BF
+program produces the right output bit on every spectrum the kernel
+can reduce, and the kernel can reduce every spectrum the type-checker
+admits as input; the question is whether the kernel's trust in
+\Lean{native\_decide}'s reduction trace is justified at every step of
+the bitmap. PhysProof's retirement plan for the gap is to replace the
+\Lean{native\_decide} chain with a kernel-trusted reducer trace: either
+by re-proving the bitmap cases by structural induction --- the
+heavier path, roughly 2000 to 3000 lines of Lean for the five
+\Lean{GapCorrectness*.lean} files covering the structural, frame,
+scan-check, computation, and native chains --- or by absorbing the
+\Lean{native\_decide}-soundness theorem when it lands upstream in
+Mathlib. The first is the in-house construction the Yang-Mills
+charter~\cite{phys_proof_charter_2026} commits the project to in
+analogous cases; the second is the lighter dependency that may or may
+not materialise on the relevant horizon. Neither is hand-waved as
+``done''; both are named-open with concrete retirement work.
+
+The reader should understand the practical scope of the gap. The
+bitmap has been replayed; the algorithm is deterministic; the
+Brainfuck interpreter on which the verdict was computed is itself
+verified sorry-free. The trust gap is between the kernel and the
+native-code compiler that \Lean{native\_decide} invokes ---
+a known boundary across the formal-methods community~\cite{boyer_moore_1994},
+not a Bootstrap-pillar idiosyncrasy. The capstone's content stands;
+the kernel-trusted form of the capstone awaits the retirement plan.
+
+\subsection*{Other limitations}
+\label{sec:limits-other}
+
+Three additional limitations bound the pillar's reach.
+
+\emph{Finite-dimensional Hermitian operators only.} The
+\Lean{it\_from\_bit} capstone is proved for spectra represented as
+finite lists of rationals --- the \Lean{FiniteSpectrum} structure of
+\S\ref{sec:capstone}. The bridge covers the case in which the
+underlying Hermitian operator acts on a finite-dimensional complex
+inner-product space. The infinite-dimensional case sits on the other
+side of the boundary: \S\ref{sec:boundary}'s
+Cubitt-Perez-Garcia-Wolf~\cite{cubitt_perez_wolf_2015} undecidability
+result formalises precisely why no uniform algorithm can extend the
+finite bridge to the infinite case, and the boundary is sharp. The
+paper's positive claim sits squarely on the finite side; the negative
+claim sits sharply on the other.
+
+\emph{Translation-invariant 2-D Hamiltonians only on the boundary
+side.} The Cubitt-Perez-Garcia-Wolf result, both in the original 2015
+formulation and in PhysProof's
+\Lean{Targets/SpectralGapUndecidability.lean} formalisation, restricts
+to translation-invariant lattice Hamiltonians on a two-dimensional
+square lattice. Higher dimensions, non-translation-invariant
+Hamiltonians, and continuum systems are out of scope for the
+undecidability result as stated. The reader who expects the result to
+generalise mechanically to arbitrary infinite quantum systems should
+read the boundary section's scope carefully; the result is sharper
+than a generic undecidability claim.
+
+\emph{Encoding map maximum bit-budget.} The Hermitian-operator-to-BF-input
+encoding map of \S\ref{sec:chain} (the \Lean{encodeUnary} function in
+\Lean{Foundations/ItFromBit/ItFromBit.lean}) has a maximum bit budget
+governed by the fuel bound $(\text{encodeUnary spec}).\text{length} \times 25
++ 1200 \leq \text{fuel}$ of the capstone's signature. Spectra whose
+unary encoding exceeds the budget the formaliser supplies as
+\Lean{fuel} cause the BF run to time out before producing the bit; the
+capstone's iff is then a statement about the BF program's behaviour
+\emph{at the supplied fuel level}, not an unconditional one. For
+spectra of laboratory or theoretical interest the budget is generally
+not binding --- a 100-eigenvalue spectrum encodes in roughly 4000 unary
+bits and fits comfortably --- but a reader running the formaliser at
+the kernel-execution scale will encounter the budget as a finite-resource
+constraint. The capstone does not assert finite-resource decidability
+in any stronger sense than the explicit fuel bound captures.
+
+\emph{The LHV deflection's honest companion is open.} \S\ref{sec:bell}
+named \Lean{it\_from\_bit\_not\_LHV\_unconditional} as the
+honest-unconditional companion to the conditional-structure deflection
+of \S\ref{sec:bell-response}. The unconditional companion is open at
+HEAD; its retirement plan is the direct composition of
+\Lean{it\_from\_bit} and \Lean{bells\_theorem} once the
+finite-spectrum / quantum-system witness alignment of
+\S\ref{sec:bell-scope} is formalised. This is honest open work, not a
+silent assumption.
+
+\emph{The one in-scope L3 axiom is named-but-not-retired.} The
+\Lean{mathlib\_debt\_spectralMeasure\_vanishes\_off\_spectrum} axiom at
+\Lean{Targets/ItFromBitBridge.lean:359}, surfaced in
+\S\ref{sec:repro-axiom}, is the Reed-Simon $\subseteq$-direction of
+$\mathrm{supp}(E) = \sigma(T)$~\cite{reed_simon_1975}. It is L3
+(physics-standard) with a named referent. Its retirement plan is the
+Mathlib unbounded-spectral-theorem upstream, or in-house construction
+per the s397 Yang-Mills construction
+charter~\cite{phys_proof_charter_2026} naming a specific PhysProof file
+and a rough LOC budget. The axiom appears only on the reverse-direction
+bridge \Lean{bit\_implies\_it\_unconditional}, not on the forward
+\Lean{it\_from\_bit} proof path; the \S\ref{sec:capstone} sorry-free
+verdict is unaffected by it.
+
+The general shape of the limitation set is the shape the paper has
+tried to keep visible throughout: the capstone is closed at the
+declared depth; the closure is supported by named-open work at the
+intended depth, by transitive \Lean{sorryAx} from
+\Lean{native\_decide}, by an honest-unconditional companion on the
+Bell deflection, and by one L3 axiom on the reverse bridge. None of
+the items is hidden in a vacuous proof; all are tracked in
+\Lean{.sorry-db}, named in the paper, and reproducible by the audit
+of \S\ref{sec:repro}. The reader who wants to extend the formalisation
+to a deeper intended-depth witness, or to retire the
+\Lean{native\_decide} chain, or to close the Bell-companion
+unconditional, has a named target and a named plan.

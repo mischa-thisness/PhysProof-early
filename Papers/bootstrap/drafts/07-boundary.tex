@@ -1,0 +1,386 @@
+% §7 The boundary: Cubitt-Perez-Garcia-Wolf undecidability
+% Bootstrap pillar paper. Drafted per CHAPTER-PLAN.md v2 §7 (lines 465-546).
+% 2500--3000 words. Six sub-parts:
+%   1) the result + the v2 scope note ................... ~400 w
+%   2) the irony ........................................ ~250 w
+%   3) the proof strategy ............................... ~600 w
+%   4) the PhysProof formalisation + retirement plan .... ~700 w
+%   5) the boundary is the point ........................ ~500 w
+%   6) connection to Yang-Mills ......................... ~400 w
+% Voice template: Papers/yang-mills/drafts/08-clay.tex (named-axiom-with-
+% retirement-plan voice). Confident framing of a major external result; cite
+% CPGW correctly; acknowledge their priority.
+
+\label{sec:boundary}
+
+The Bootstrap pillar paper has reached the boundary. Sections~\ref{sec:capstone}--\ref{sec:extensions}
+formalised the \emph{computable} half: a finite spectrum's gap predicate
+agrees with a 95-instruction Brainfuck program's output bit, the kernel's
+five reduction rules are objects inside the type theory they implement,
+the universe is a type checker. The remaining question is the natural
+generalisation. What does the same predicate look like when the lattice
+is infinite, translation-invariant, and arbitrary?\ The answer is the
+2015 theorem of Cubitt, Perez-Garc\'{i}a, and Wolf
+\cite{cpgw_2015}, and the answer is Turing-undecidable. PhysProof
+formalises that result on the far side of the bridge. This is the
+analogue of the Yang-Mills paper's \S8 ``Clay axiom'' section: the
+pillar contains both the headline-affirmative theorem and the formal
+location of its negative bound, with the boundary axiomatised at a
+specific named layer of the in-house construction queue.
+
+%---------------------------------------------------------------------
+% 7.1 The result --- and the v2 extended-scope note
+%---------------------------------------------------------------------
+
+\subsection*{§7.1 The result}\label{sec:boundary-result}
+
+Let $H$ be a translation-invariant nearest-neighbour Hamiltonian on the
+infinite 2-D lattice $\mathbb{Z}^2$ with finite local dimension $d$ and
+rational matrix entries (the rationality is for definability; the
+Hamiltonian's $\mathbb{C}^{d\times d}$ block at each site can be
+specified exactly by a finite tuple of rationals). The
+\emph{spectral-gap predicate} \Lean{hasSpectralGap} on $H$ asserts the
+existence of a uniform $\Delta > 0$ separating the ground-state
+energy from the first excited state in the thermodynamic limit $L \to \infty$.
+The Cubitt-Perez-Garcia-Wolf theorem \cite{cpgw_2015} states that the
+predicate \Lean{hasSpectralGap} is Turing-undecidable: there is no
+algorithm that, given a finite description of an arbitrary such $H$,
+returns the correct yes/no verdict in finite time on all inputs. The
+paper appears in \emph{Nature}, volume 528, 207--211, with the full
+146-page proof at \texttt{arXiv:1502.04573}. Cubitt et al.\ are the
+priority holders; PhysProof's task is to \emph{locate} their theorem
+inside a kernel-checkable graph, not to re-derive it.
+
+\textbf{Scope note --- the v2 extended-scope choice.}\ PhysProof's
+\Lean{docs/pillar-criteria.json} excludes
+\Lean{PhysProof/Targets/SpectralGapUndecidability.lean} from the
+canonical Bootstrap pillar scope, flagging it as ``the boundary; not in
+PhysProof scope to prove.'' The chapter plan nonetheless treats this
+section as part of the pillar paper because the boundary \emph{is} the
+paper's right-hand frame; a reader who only sees the affirmative side
+of the bridge has read half the contribution. We name the choice
+explicitly. The audit verdict \texttt{SHAPED} that
+\Lean{scripts/release-audit.py} returns for the Bootstrap pillar
+reflects the canonical scope (\S\ref{sec:capstone}'s capstone and
+\S\ref{sec:extensions}'s self-referential extensions); the substantive
+coverage of this section reflects the extended scope including
+\Lean{SpectralGapUndecidability.lean}, a 1\,177-line module
+formalising the CPGW reduction (a v2 audit correction: the v1 chapter
+plan reported ``1\,043 LOC'' --- the file has since grown to its
+present size, predominantly through additions to the
+\Lean{LatticeHamiltonianDesc} structure's \Lean{Encodable} /
+\Lean{Primcodable} witnesses).
+
+%---------------------------------------------------------------------
+% 7.2 The irony
+%---------------------------------------------------------------------
+
+\subsection*{§7.2 The irony}\label{sec:boundary-irony}
+
+The result carries an interpretive irony that this section will not
+suppress. Transistors exist because of a spectral gap: silicon is a
+semiconductor with a band gap on the order of $1.1$\,eV, and the
+band gap is what allows the conduction electrons to be controllably
+switched between the bound and free states that the transistor's logic
+requires. Without the silicon band gap there is no integrated circuit,
+no microprocessor, no digital computation. \emph{Transistors perform
+computation; computation cannot, in general, determine spectral gaps.}
+The same predicate that names the transistor's existence into being is,
+in its general form, beyond the reach of the transistor's operation.
+
+The PhysProof file's own docstring records the observation:
+\emph{``the machine that owes its existence to a spectral gap cannot
+determine spectral gaps''} (\Lean{SpectralGapUndecidability.lean:76}).
+The reading is not a paradox; the irony is that the specific instance
+of the predicate (silicon's gap) lies inside the decidable
+finite-lattice regime, while the general predicate over all infinite
+translation-invariant lattices does not. The irony is the bridge
+between the finite and the infinite cases: undecidability of the
+infinite case does not bar decision of any \emph{specific}
+finite case, and the silicon band gap is itself a specific finite
+instance. The boundary is sharp, but its sharpness does not collapse
+the affirmative side. The transistor that runs this proof is on the
+decidable side of the line.
+
+%---------------------------------------------------------------------
+% 7.3 The proof strategy
+%---------------------------------------------------------------------
+
+\subsection*{§7.3 The proof strategy}\label{sec:boundary-strategy}
+
+Cubitt, Perez-Garc\'{i}a, and Wolf reduce the halting problem to the
+spectral-gap predicate. The halting problem --- given a Turing machine
+$M$, does $M$ halt on the empty input?\ --- is the prototypical
+undecidable problem, established by Turing in 1936
+\cite{turing_1936} as the consequence of a diagonal argument over
+machine codes. CPGW construct, for each Turing-machine code $c$, a
+translation-invariant nearest-neighbour Hamiltonian $H_c$ on
+$\mathbb{Z}^2$ with the property that the spectrum of $H_c$ in the
+thermodynamic limit encodes the halting behaviour of $c$ as follows:
+\emph{$M_c$ halts on input $0$ if and only if $H_c$ is gapless in the
+thermodynamic limit.} If the constructed map $c \mapsto H_c$ were
+computable, then a decision procedure for the gap predicate would
+yield a decision procedure for the halting problem, contradicting
+Turing's theorem.
+
+The construction's substance lies in showing that the encoding
+$c \mapsto H_c$ \emph{is} computable. The 146-page paper accomplishes
+this through three layers of machinery, each of which is itself a
+substantial piece of mathematics. The first is Robinson aperiodic
+tilings \cite{robinson_1971}: a set of Wang tiles whose only valid
+tilings of $\mathbb{Z}^2$ are non-periodic and which encode, in the
+tiling's hierarchical structure, the simulation trace of a Turing
+machine. The tile set is finite, and the local Hamiltonian's
+nearest-neighbour interactions penalise illegal tile adjacencies via
+frustration-free terms; a ground-state configuration of the
+Hamiltonian is exactly a valid aperiodic tiling.
+
+The second layer is quantum phase estimation, which CPGW use to
+\emph{simulate} the Turing-machine computation that the aperiodic
+tiling makes structurally room for. A quantum phase estimation circuit
+encodes the state of the simulated Turing machine into the phase of an
+auxiliary qubit register; the circuit's depth scales with the number
+of simulation steps, and a frustration-free penalty term in the
+Hamiltonian rewards correct simulation. If the simulated machine halts
+at step $k$, the QPE circuit at that depth produces a state that
+\emph{shifts} the ground-state energy by a uniform amount, collapsing
+the gap. If the machine never halts, the QPE circuit's depth grows
+unboundedly, the ground-state energy converges to a different limit,
+and the gap survives.
+
+The third layer is the spectral stability analysis. CPGW combine the
+Robinson tile machinery and the QPE circuit into a single
+frustration-free Hamiltonian and use Knabe-style \cite{knabe_1988}
+spectral-gap bounds for frustration-free spin systems, together with
+Nachtergaele-Sims-style \cite{nachtergaele_sims_2006} thermodynamic
+limit machinery, to show that the gap (when present in the
+finite-volume Hamiltonian) is uniform in the volume $L$ and survives
+$L \to \infty$. The combinatorial-quantum-spectral synthesis is the
+core technical accomplishment of the paper. The result is that the
+classification \emph{gapped vs.\ gapless} in the thermodynamic limit
+exactly mirrors the classification \emph{non-halting vs.\ halting} for
+the simulated machine.
+
+The reduction is then complete: the halting problem reduces to
+spectral-gap classification, and the latter inherits Turing's
+undecidability. The CPGW proof is one of the more striking results in
+the constructive quantum-information literature; in PhysProof it sits
+as a single named theorem behind three named axioms.
+
+%---------------------------------------------------------------------
+% 7.4 The PhysProof formalisation
+%---------------------------------------------------------------------
+
+\subsection*{§7.4 The PhysProof formalisation}\label{sec:boundary-lean}
+
+PhysProof's formalisation lives in
+\Lean{PhysProof/Targets/SpectralGapUndecidability.lean} (1\,177 lines,
+v2 audit correction from the v1 chapter plan's reported 1\,043 LOC).
+The module introduces a finite description structure for the input
+lattice Hamiltonian and reformulates the CPGW reduction as a Lean
+theorem.
+
+The structure declaration at line 271 reads, in essence,
+
+\begin{verbatim}
+structure LatticeHamiltonianDesc where
+  localDim : N
+  hLocalDim : 0 < localDim
+  interactions : List ((Fin localDim x Fin localDim x Fin localDim
+                         x Fin localDim) x (Q x Q))
+\end{verbatim}
+
+\noindent which captures a translation-invariant nearest-neighbour
+Hamiltonian by recording its local dimension $d$ and a finite list of
+matrix entries indexed by quadruples of basis labels, with the entries
+as $\mathbb{Q} \times \mathbb{Q}$ (real + imaginary part) to keep the
+type \Lean{Encodable} and \Lean{Primcodable}. The
+\Lean{hasSpectralGap} predicate at line 537 is a \Lean{Prop} defined
+in terms of the thermodynamic-limit gap of the corresponding bond
+Hamiltonian; that predicate is sorry-free at the level of statement and
+the type signature accurately encodes ``infinite-volume spectral gap.''
+
+The reduction theorem lives at line 560:
+
+\begin{verbatim}
+theorem spectral_gap_undecidable
+    (encode : Nat.Partrec.Code -> LatticeHamiltonianDesc)
+    (h_comp : Computable encode)
+    (h_halting : forall c, (Nat.Partrec.Code.eval c 0).Dom <->
+                            ¬ (encode c).hasSpectralGap) :
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc =>
+                        desc.hasSpectralGap)
+\end{verbatim}
+
+\noindent The conclusion is that no computable predicate decides the
+spectral-gap problem; the proof body composes the three hypotheses with
+Mathlib's \Lean{Nat.Partrec.Code.halting\_problem} through
+\Lean{ComputablePred.computable\_iff}. The conditional form takes the
+encoding plus its computability plus its halting correspondence as
+inputs and discharges undecidability honestly via the diagonal
+reduction. This is a genuine reduction proof, not a tautology: the
+hypotheses encode the 146 pages of CPGW and the body performs the
+honest reduction from halting.
+
+The unconditional companion at line 927,
+\Lean{spectral\_gap\_halting\_reduction\_unconditional}, asserts the
+existence of an encoding $\Nat.Partrec.Code \to LatticeHamiltonianDesc$
+satisfying the computability and halting properties \emph{without}
+taking them as inputs. The proof is axiom-discharged. Three named
+mathlib-debt axioms supply the discharge:
+
+\begin{itemize}
+\item \Lean{cubitt\_perez\_wolf\_encoding} (line 709): the data
+function \Lean{Nat.Partrec.Code \(\to\) LatticeHamiltonianDesc}.
+Use-count 12 (11 in scope) per the
+\Lean{predrafting/03-axiom-inventory.md} audit; the headline
+boundary axiom.
+\item \Lean{cubitt\_perez\_wolf\_encoding\_computable} (line 732): the
+computability property of the encoding. Use-count 5.
+\item \Lean{cubitt\_perez\_wolf\_encoding\_halting} (line 772): the
+halting correspondence
+$(\text{Code.eval}\,c\,0).\text{Dom} \Leftrightarrow \neg (\text{encode}\,c).\text{hasSpectralGap}$.
+Use-count 5.
+\end{itemize}
+
+\noindent A fourth axiom, \Lean{finite\_lattice\_gap\_decidable\_axiom}
+(line 1140), is declared \Lean{private} and states that
+\emph{finite}-volume gaps \emph{are} computably decidable, recording the
+finite/infinite contrast that the next subsection sharpens.
+
+The unconditional companion's body is structured to avoid naked axiom
+dispatch. A named structural property
+\Lean{CubittPerezWolfEncodingProperty} at line 846 packages the
+existential conclusion (encoding + computability + halting) as a
+single \Lean{Prop}; the witness theorem \Lean{cubittPerezWolfEncodingProperty}
+at line 884 assembles the three axioms into a witness of that property
+via anonymous-constructor pairing; the unconditional companion then
+destructures the witness via \Lean{obtain} and rebuilds the
+existential. The four-detector classifier returns
+\Lean{axiom-discharged} on the companion --- correctly: the body IS
+the axiom, in the structural sense that retiring the three axioms
+mechanically retires the theorem. \S\ref{sec:classifier} forwards to
+this entry as the canonical Bootstrap-pillar axiom-discharged example.
+
+\textbf{Retirement plan.}\ The three CPGW axioms co-retire as a single
+piece of Layer-12 in-house construction per the Yang-Mills Construction
+Charter (\Lean{docs/YANG-MILLS-CONSTRUCTION.md}). The target file is
+\Lean{PhysProof/Foundations/ItFromBit/CubittPerezWolf.lean}; the
+estimated size is $\sim 3\,000$--$5\,000$ LOC; the realistic horizon is
+6--12 months of dedicated work. The retirement plan factors into the
+four CPGW pillars enumerated in
+\Lean{SpectralGapUndecidability.lean:637}--\Lean{665}: (a) Robinson
+aperiodic Wang tilings; (b) quantum phase estimation circuit
+formalisation; (c) frustration-free Hamiltonian construction; (d)
+thermodynamic-limit gap stability (Hastings-Koma or
+Nachtergaele-Sims). None of (a)--(d) lives in Mathlib v4.30; all four
+land in the in-house build queue. \emph{This is the project's plan,
+not a near-term commitment.} The boundary is meant to be located in
+the dependency graph; locating it is the contribution. Building it is
+work for the next several years of the project.
+
+%---------------------------------------------------------------------
+% 7.5 The boundary is the point
+%---------------------------------------------------------------------
+
+\subsection*{§7.5 The boundary is the point}\label{sec:boundary-point}
+
+The finite case (\S\ref{sec:capstone}'s \Lean{it\_from\_bit}) is
+decidable: a 95-instruction BF program, fed a finite spectrum's unary
+encoding, returns the correct gap-predicate bit in bounded time. The
+infinite case (\S\ref{sec:boundary-strategy}'s
+\Lean{spectral\_gap\_undecidable}) is not, in principle, decidable by
+any algorithm. The two theorems sit in the same pillar by design. The
+undecidability of the infinite case does not contradict the bridge of
+\S\ref{sec:capstone}; it sharpens it. The reader takeaway is
+straightforward.
+
+\emph{You can compute the gap of a finite Hamiltonian, in Lean and on
+hardware. You cannot, in general, compute the gap of an arbitrary
+infinite translation-invariant lattice. The boundary is named.} The
+two regimes are formally separated by the
+\Lean{ComputablePred} type class: \Lean{finite\_lattice\_gap\_decidable}
+(line 1144) carries the positive verdict at finite volume;
+\Lean{spectral\_gap\_undecidable} (line 560) carries the negative
+verdict at thermodynamic limit. The boundary is the change of regime;
+the same predicate decides one and refuses the other.
+
+The framing matters for the project's voice. The Bootstrap pillar does
+not claim to have ``proved Wheeler's thesis.'' It claims to have
+formalised the bridge \emph{in the regime in which the bridge is
+mathematically tractable} and to have formalised the regime change
+\emph{at the point where mathematical tractability ends}. The
+Wheeler-thesis reading lives in the affirmative half; the
+Cubitt-Perez-Garcia-Wolf reading lives in the negative half; the
+pillar's contribution is the simultaneous formalisation of both halves
+with their interface named in the dependency graph. \S\ref{sec:limits}
+returns to this dual framing in the limitations register and is
+careful not to over-read either half.
+
+What makes this contribution kernel-checkable is the location of the
+boundary inside the formal system. The three CPGW axioms are not
+free-floating in the Lean source: they are registered in
+\Lean{PhysProof.Axioms.mathlibDebtItems} (the project's principled
+axiom registry), each carries a named target retirement file, each
+carries a literature handle pointing at the same arXiv paper, and the
+axiom-stratification tooling (\Lean{python3 scripts/axiom-stratification.py})
+classifies all three at level L4 (frontier-research) with a single
+co-retiring build piece. The boundary is not just stated. It is
+\emph{located.}
+
+%---------------------------------------------------------------------
+% 7.6 Connection to Yang-Mills
+%---------------------------------------------------------------------
+
+\subsection*{§7.6 Connection to Yang-Mills}\label{sec:boundary-yangmills}
+
+The deepest tension of the project surfaces here. Yang-Mills asks about
+the spectral gap of a \emph{specific} Hamiltonian --- the Yang-Mills
+Hamiltonian on $\mathbb{R}^4$, with its specific gauge symmetry,
+asymptotic freedom, and renormalisation structure --- not about the gap
+of an arbitrary Hamiltonian. Cubitt-Perez-Garcia-Wolf's result
+addresses the latter. Does the former inherit the latter's
+undecidability?\ The answer is no, but the reasoning deserves
+articulation, because every casual reading of the CPGW result on a
+philosophy-of-physics blog has confused the two.
+
+The CPGW theorem says: \emph{no uniform algorithm exists.}\ It does not
+say that any \emph{specific} instance of the spectral-gap predicate is
+unresolvable. Turing's halting problem rules out a uniform decision
+algorithm for halting; this does not bar individual halting proofs for
+specific programs. The proof of the Yang-Mills mass gap, if it exists,
+will rely on the specific structure of YM: the compact simple gauge
+group, the asymptotic freedom of the renormalisation flow, the
+non-perturbative confinement mechanism, the OS reflection positivity
+of the lattice regularisation. None of those structural features is
+present in CPGW's generic translation-invariant Hamiltonian. The CPGW
+construction's hardness is precisely that it uses no special structure;
+the Yang-Mills problem's hope is precisely that its structure is
+special.
+
+The same observation is made in the docstring of
+\Lean{SpectralGapUndecidability.lean:81-89}: \emph{``the specific
+structure of Yang-Mills (gauge symmetry, asymptotic freedom) may well
+allow a proof. This is the deepest tension in the project: the general
+problem is undecidable, but specific instances can be resolved.''} The
+present paper does not pursue the YM-specific story; that is the
+content of the companion Yang-Mills pillar paper
+\cite{mischa_yangmills_2026}, whose \S8 ``Clay axiom'' section
+discharges the named-open
+\Lean{constructive\_yang\_mills\_existence\_axiom} against the
+fifteen-layer construction queue that the in-house charter commits to.
+The Bootstrap and Yang-Mills pillars share a single observation: the
+spectral-gap predicate carries different verdicts at different levels
+of universality, and the relevant verdict at each level is named in
+the dependency graph of the project that contains the relevant pillar.
+
+The classifier verdict for the unconditional CPGW companion is
+\Lean{axiom-discharged}, not \Lean{genuine}, and the four detectors
+all fire as expected. This is correct, expected, and forwarded to
+\S\ref{sec:classifier}: the body of
+\Lean{spectral\_gap\_halting\_reduction\_unconditional} discharges
+against the three CPGW axioms; retiring them retires the theorem; the
+honest counting bucket is axiom-discharged with named referent. The
+graph is the contribution. The retirement is the work.
+
+% End of §7

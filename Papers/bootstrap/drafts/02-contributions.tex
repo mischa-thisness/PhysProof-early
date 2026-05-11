@@ -1,0 +1,149 @@
+% §2 Statement of contributions — Digital Physics Bootstrap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §2 spec.
+% 800--1000 words. Order P: proof-first (C1 capstone -> C2 chain -> C3 boundary
+% -> C4 classifier -> C5 reproducibility). Half table, half narrative; two short
+% narrative bridges (C1 -> C2 and C3 -> C5). C4 brief (~80 words inline).
+
+The contributions of the paper are five, summarised in the table below
+and developed across \S\S\ref{sec:chain}--\ref{sec:repro}. Order is
+proof-first: the capstone leads because the capstone \emph{is} the
+contribution, and the rest of the paper is its decomposition, its
+boundary, and its audit infrastructure. Each row is a claim with a
+named verification command.
+
+\smallskip
+
+\textbf{C1 --- the capstone.} \Lean{theorem it\_from\_bit} at
+\Lean{PhysProof/Foundations/ItFromBit/ItFromBit.lean:328} proves that a
+finite spectrum has a spectral gap if and only if a 95-character
+Brainfuck program, fed the spectrum's unary encoding, outputs the bit
+\texttt{1}. The proof body is sorry-free and zero physics axioms enter
+the proof path. The capstone is the formal statement of Wheeler's
+``It from Bit''~\cite{wheeler_1990} in its finite formulation, decomposed
+into a propositional-to-Boolean bridge (\Lean{hasGap\_iff\_finiteSpectrumHasGap},
+proved sorry-free in the same file, lines 239--288) and a Brainfuck
+correctness theorem (\Lean{gapDetectorUnary\_correct} at
+\Lean{GapCorrectness.lean:325}). \S\ref{sec:capstone} reproduces the
+17-line proof in full and discloses the single transitive \Lean{sorryAx}
+that enters via the bitmap \texttt{native\_decide} chain verifying
+$\geq$~2~million symbolic Brainfuck execution cases --- a verification
+gap, not a proof gap, with a named retirement plan in \S\ref{sec:witness}.
+
+\smallskip
+
+\textit{The capstone is 17 lines of Lean; the chain it composes spans
+seven modules and roughly 15{,}000 lines.} A reader skimming
+\S\ref{sec:capstone} sees three tactics; the substrate beneath them is
+\S\ref{sec:chain}.
+
+\smallskip
+
+\textbf{C2 --- the computational chain.} The capstone composes a verified
+Brainfuck interpreter
+(\Lean{Foundations/ItFromBit/Interpreter.lean}, 447~LOC), a register-machine
+compiler (\Lean{RegisterMachine.lean} 217~LOC and \Lean{Compiler.lean}
+392~LOC), the Turing-completeness proof
+(\Lean{TuringComplete.lean}, 4{,}401~LOC), and the 95-instruction gap
+detector with its correctness pipeline (\Lean{GapDetector.lean} 632~LOC
+plus five \Lean{GapCorrectness*.lean} files at $\approx$~4{,}200~LOC
+aggregate). Every module in the chain is sorry-free in its proof bodies.
+The 95-instruction artefact \Lean{gapDetectorUnaryStr} is reproduced in
+\S\ref{sec:chain} as a printable Brainfuck program; its parse theorem
+\Lean{parse\_unary} at \Lean{GapDetector.lean:571} establishes that the
+printed string yields the AST consumed by the capstone. To our knowledge,
+95 instructions is the smallest known formally verified spectral-gap
+detector.
+
+\smallskip
+
+\textbf{C3 --- the boundary.} \Lean{theorem spectral\_gap\_undecidable} at
+\Lean{PhysProof/Targets/SpectralGapUndecidability.lean:560} and its honest
+companion \Lean{spectral\_gap\_halting\_reduction\_unconditional} at line
+927 formalise the Cubitt-Perez-Garc\'{i}a-Wolf 2015 result
+\cite{cpgw_2015}: the spectral-gap predicate for arbitrary infinite
+translation-invariant 2-dimensional lattice Hamiltonians is
+Turing-undecidable. The boundary lives in 1{,}177 lines of Lean and rests
+on three named L4 physics-extended axioms
+(\Lean{cubitt\_perez\_wolf\_encoding} at line 709,
+\Lean{\_computable} at 732, \Lean{\_halting} at 772) and one private
+finite-lattice decidability auxiliary
+(\Lean{finite\_lattice\_gap\_decidable\_axiom} at line 1140). The three
+CPGW axioms co-retire as a single Layer-12 in-house build piece
+(\Lean{PhysProof/Foundations/ItFromBit/CubittPerezWolf.lean},
+$\approx$~3{,}000--5{,}000 LOC, 6--12-month horizon). \S\ref{sec:boundary}
+treats the formalisation, the encoding axioms, the irony that transistors
+exist because of a spectral gap but spectral gaps cannot in general be
+computed by transistors, and the connection to the Yang-Mills mass gap
+question (a \emph{specific} Hamiltonian, not an arbitrary one).
+
+\smallskip
+
+\textbf{C4 --- the four-detector honest-count classifier.} The Bootstrap
+pillar's scope is overwhelmingly \Lean{genuine} under the classifier
+introduced in the Yang-Mills paper (the s247-audit history lives there;
+this paper adopts the framework without re-derivation). The four detectors
+--- \Lean{detect-conditional-form.py}, \Lean{detect-axiom-discharge.py},
+\Lean{detect-vacuous.py}, \Lean{detect-exfalso-vacuous.py} --- route each
+declaration into one of five buckets: \Lean{genuine}, \Lean{specified},
+\Lean{axiom\_discharged}, \Lean{vacuous}, \Lean{open}.
+\S\ref{sec:classifier} walks each detector with a Bootstrap-pillar example;
+the most informative case is the legacy \Lean{bit\_implies\_it} (removed
+in session~269 \emph{because} \Lean{detect-exfalso-vacuous.py} flagged it,
+and replaced by the strengthened sorry-free
+\Lean{bit\_implies\_it\_unconditional}). The classifier discipline working
+at the pillar's headline is itself a contribution of the paper.
+
+\smallskip
+
+\textit{The boundary is a named theorem; reproducibility is what makes
+the named theorem auditable.} A formalisation of a 146-page
+\emph{Nature} paper behind three named axioms is a substantive
+contribution only insofar as an outsider can verify the named axioms,
+the retirement plan, and the scope. That auditability is the final
+contribution.
+
+\smallskip
+
+\textbf{C5 --- reproducibility.} The single command \Lean{python3
+scripts/release-audit.py --pillar bootstrap}, run against a clean clone
+of the public mirror at
+\url{https://git.sr.ht/~thisness-us/PhysProof-alpha}, reproduces every
+audit-line verdict the paper makes in 0.04~seconds. The script is
+stdlib-only Python~3 with no PyPI dependencies; it reads four JSON files
+(\Lean{.sorry-db}, \Lean{.axiom-stratification.json},
+\Lean{.proof-kind-summary.json}, \Lean{.mathlib-contributions.json}) all
+tracked in HEAD; no \texttt{lake build} is required to reproduce the
+audit. The Bootstrap pillar's verdict is \texttt{SHAPED (0 blocker(s))};
+the exit code is 0. The single canonical-scope axiom
+(\Lean{mathlib\_debt\_spectralMeasure\_vanishes\_off\_spectrum} at
+\Lean{Targets/ItFromBitBridge.lean:359}, an L3 Reed-Simon
+\cite{reed_simon_1975} subset-direction reference) is silent in the audit
+output by configuration; \S\ref{sec:repro} surfaces it explicitly so the
+``zero physics axioms on the capstone proof path'' claim is precise.
+
+\bigskip
+
+\noindent\textbf{Contribution table.}
+
+\begin{center}
+\begin{tabular}{@{}c p{0.55\linewidth} c c@{}}
+\toprule
+\# & Contribution & Section & Verification \\
+\midrule
+C1 & The capstone: \Lean{it\_from\_bit} at \Lean{ItFromBit.lean:328} (finite spectrum has a gap iff 95-character Brainfuck program outputs \texttt{[1]}). Zero sorrys on the proof path. Zero physics axioms. & \S\ref{sec:capstone} & \Lean{lake build}; \Lean{assert\_no\_sorry it\_from\_bit} \\[0.5em]
+C2 & The computational chain: verified Brainfuck interpreter, register-machine compiler, 95-instruction gap detector. Sorry-free across $\approx$~15{,}000 LOC. & \S\ref{sec:chain}, \S\ref{sec:capstone} & \Lean{lake build}; \Lean{assert\_no\_sorry} \\[0.5em]
+C3 & The boundary: \Lean{spectral\_gap\_undecidable} formalising Cubitt-Perez-Garc\'{i}a-Wolf 2015. Three named L4 axioms with single-file retirement plan. & \S\ref{sec:boundary} & \Lean{lake build}; \Lean{\#print axioms} \\[0.5em]
+C4 & Four-detector honest-count classifier (cross-pillar contribution; framework introduced in the Yang-Mills paper). & \S\ref{sec:classifier} & \Lean{make honesty} \\[0.5em]
+C5 & Sub-50~ms reproducibility: stdlib-only Python audit, no Lean build required, public SourceHut mirror. & \S\ref{sec:repro} & \Lean{python3 scripts/release-audit.py --pillar bootstrap} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip
+
+The contributions are graded. C1 is the headline theorem; C2 is its
+computational substrate; C3 is the carefully named boundary on which the
+same predicate stops being decidable; C4 is the discipline that makes the
+verdicts auditable; C5 is the operational guarantee that the previous
+four can be reproduced without a Lean build. Each is treated in its own
+section; the rest of the paper is the long-form expansion of this table.

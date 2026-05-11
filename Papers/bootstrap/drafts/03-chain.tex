@@ -1,0 +1,427 @@
+% §3 The chain: BF → register machine → kernel — Bootstrap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §3 spec.
+% Five subsections (bottom-up): the BF language, the verified interpreter,
+% the register machine plus compiler, the Turing-completeness reduction,
+% and the 95-instruction gap detector. The fifth subsection concludes by
+% spelling out the kernel-level discharge step that lets `lake build`
+% close the chain without manual reasoning. Tone: patient, mechanical.
+% 2500–3000 words. Per subsection: 1–2 sentences on what the link
+% computes + the Lean module + the headline definition/theorem name +
+% classifier verdict + forward pointer. Module paths and theorem names
+% pinned against `Papers/bootstrap/predrafting/02-module-paths.md` and
+% verified against HEAD on 2026-05-11.
+
+The capstone of \S\ref{sec:capstone} is a seventeen-line theorem. The
+chain it composes spans seven Lean modules and roughly fifteen thousand
+lines of source. This section walks that chain at the pace of a reader
+who wants to know, link by link, what computational object lives at each
+step and how the kernel is asked to certify it. The walk is bottom-up:
+the smallest, simplest language at the floor, the typechecked
+type-checker at the ceiling, and the spectral-gap detector as the bit
+that closes the loop. The reader who finishes this section should be
+able to point at any one of the five links and say, in a single
+sentence, what it is and where in \texttt{PhysProof/} it lives.
+
+\subsubsection*{Reading the verdicts}
+
+Each subsection ends with a one-word classifier verdict drawn from the
+four-detector vocabulary surveyed in \S\ref{sec:classifier}. The
+five buckets the classifier emits are \texttt{genuine},
+\texttt{specified}, \texttt{axiom-discharged}, \texttt{vacuous}, and
+\texttt{open}. Every subsection of \S\ref{sec:chain} resolves to
+\texttt{genuine}: each headline is a \texttt{def} or \texttt{theorem} with no
+sorry token in its body and no axiom in its dependency closure beyond
+Lean's three founding constants \texttt{propext}, \texttt{Quot.sound}, and
+\texttt{Classical.choice}. The single transitive \texttt{sorryAx} that
+shows up under \texttt{\#print axioms it\_from\_bit} enters via a
+\texttt{native\_decide} bitmap-cases subroutine inside
+\Lean{gapDetectorUnary\_correct}; this is disclosed in
+\S\ref{subsec:gap-detector} and \S\ref{sec:capstone}, and is the live
+single-thread gap on the Bootstrap pillar's proof path.
+
+%---------------------------------------------------------------------
+% 3.1 — Brainfuck
+%---------------------------------------------------------------------
+
+\subsection{Brainfuck: the eight-instruction language}\label{subsec:bf}
+
+Brainfuck is the smallest Turing-complete language in widespread use
+\cite{muller_1993}: eight instructions, no syntax, no types, no
+exception machinery beyond an end-of-input convention. Programs operate
+on an infinite tape of unsigned bytes with a single read/write head and
+two queues (input and output). The eight instructions are
+\texttt{>} and \texttt{<} (move the head right or left by one cell),
+\texttt{+} and \texttt{-} (increment or decrement the current cell modulo
+$256$), \texttt{.} and \texttt{,} (write the current cell to the output queue
+or read a byte from the input queue into the current cell), and the
+balanced bracket pair \texttt{[}~$\cdots$~\texttt{]} (a loop: enter the
+body iff the current cell is nonzero, repeat on each iteration of the
+closing bracket). Every other syntactic device --- functions, conditionals,
+arithmetic operators, data structures --- is implemented in this skeleton
+by hand.
+
+Why is this the bottom of the chain? Two reasons, each load-bearing.
+First, minimality: the instruction set is small enough that the entire
+operational semantics fits on a single page of Lean source and the
+determinism property is one case split. Second, inspectability: the
+eight instructions are concrete enough that a reader can compile any of
+them in their head, run any of them on a sample cell layout, and verify
+by eye that the formal semantics agrees with the informal one. The
+smallest language is the language with the smallest axiom surface, and
+the smallest axiom surface is what a paper of this kind earns by
+choosing carefully where to start.
+
+Lean anchor: \Lean{PhysProof/Foundations/ItFromBit/Brainfuck.lean}
+(518~LOC). The instruction set is the inductive type \Lean{BFInstruction}
+at line~127; an instance \Lean{DecidableEq BFInstruction} is hand-built at
+line~140 because the \texttt{deriving} handler does not support the
+\Lean{loop : List BFInstruction $\to$ BFInstruction} self-reference. The
+machine state \Lean{BFState} is a record with four fields ---
+\texttt{tape}, \texttt{pointer}, \texttt{inputBuf}, \texttt{outputBuf} ---
+declared at line~216, with \Lean{BFState.initial}, \Lean{BFState.current},
+and \Lean{BFState.write} as the three small operations that the
+small-step rules consume. The small-step relation \Lean{BFStep} at
+line~246 is the deterministic step function; the omnibus theorem
+\Lean{bfStep\_deterministic} at line~292 is the frame lemma every
+downstream BF reasoning step composes with. Classifier verdict:
+\texttt{genuine}. Forward pointer: \S\ref{subsec:interpreter} for the
+fuel-bounded executable interpreter that consumes the step relation.
+
+%---------------------------------------------------------------------
+% 3.2 — Verified interpreter
+%---------------------------------------------------------------------
+
+\subsection{The verified interpreter}\label{subsec:interpreter}
+
+A small-step semantics defines what a Brainfuck program means; an
+interpreter is a Lean function that runs it. The two notions disagree on
+non-terminating programs --- the semantics is a relation that may chain
+without bound, the interpreter is a total function that must always
+return a value --- and the reconciliation is the standard fuel-bounded
+construction: the interpreter takes a fuel budget $n : \mathbb{N}$,
+performs at most $n$ small-step transitions, and returns either the
+final state (\texttt{some}) or no answer (\texttt{none}) when the budget
+is exhausted.
+
+Lean anchor: \Lean{PhysProof/Foundations/ItFromBit/Interpreter.lean}
+(447~LOC). The headline executable is \Lean{bfRunOnInput} at line~163,
+with type
+\begin{flushleft}\small
+\verb|bfRunOnInput : List BFInstruction → List UInt8 → Nat → Option (List UInt8)|
+\end{flushleft}
+delivering, on a closed program and a finite input buffer, the output
+buffer that the program produces within a given fuel budget. The
+underlying fuel-bounded recursion \Lean{bfRun} at line~150 returns the
+full \Lean{BFState}; \Lean{bfRunOnInput} composes \Lean{bfRun} with the
+initialisation \Lean{BFState.initial} from \S\ref{subsec:bf} and reads
+the output queue off the resulting state, hiding the tape and pointer
+from callers. The agreement theorem \Lean{bfRun\_agrees\_with\_step} at
+line~271 establishes that whenever the interpreter terminates within
+its fuel budget, the resulting trace is realised as a
+\Lean{BFMultiStep} chain in the small-step relation of
+\S\ref{subsec:bf} --- which is what makes the word \emph{verified} mean
+something here. The semantics is the specification; the interpreter is
+the implementation; the agreement lemma is the certificate.
+
+A subtler point lurks in this verification. \emph{Verified} in this
+section does not mean ``compiles without errors'' --- every Lean program
+that typechecks compiles. It means: for every input on which the
+interpreter halts, the BF small-step relation halts on the same input
+with the same trace of cell values. Equivalent: for every two
+interpreter runs whose fuel budgets both suffice, the outputs agree, and
+agree with the unique (by \Lean{bfStep\_deterministic}) small-step
+trace. The interpreter is \emph{decidable} on traces, not merely
+\emph{type-correct}. Classifier verdict: \texttt{genuine}. Forward
+pointer: \S\ref{subsec:rm} for the register-machine layer that the
+interpreter ultimately discharges through; \S\ref{subsec:gap-detector}
+for the concrete program the interpreter is asked to run.
+
+%---------------------------------------------------------------------
+% 3.3 — Register machine + compiler
+%---------------------------------------------------------------------
+
+\subsection{Register machine + compiler}\label{subsec:rm}
+
+Brainfuck is small and inspectable. Reasoning \emph{about} Brainfuck
+programs --- in particular, exhibiting one and proving it halts ---
+is harder than one would like, because the tape is unbounded and the
+control flow is implicit in the bracket structure. The register machine
+\cite{boolos_burgess_jeffrey_2007} is the standard intermediate
+abstraction: a finite list of registers holding natural numbers, three
+instructions (increment, decrement-and-branch, halt), and an explicit
+program counter. RMs are easier to reason about than BF programs are.
+They are also easier to write: the increment instruction is one byte,
+the decrement-and-branch instruction is three, the halt instruction is
+one, and the semantics is a single small-step relation with no implicit
+control flow.
+
+Lean anchor for the RM language:
+\Lean{PhysProof/Foundations/ItFromBit/RegisterMachine.lean} (217~LOC).
+The instruction set is the inductive type \Lean{RMInstruction} at line~115;
+a RM program is the record \Lean{RegisterMachine} at line~125
+(\texttt{instructions}, \texttt{numRegisters}); the machine state is
+\Lean{RMState} at line~136, dependently indexed by the register count.
+The small-step function is \Lean{rmStep} at line~147 and the
+fuel-bounded runner is \Lean{rmRun} at line~177; both mirror the
+BF layer of \S\ref{subsec:interpreter} structurally.
+
+Lean anchor for the compiler:
+\Lean{PhysProof/Foundations/ItFromBit/Compiler.lean} (392~LOC). The
+top-level transformation \Lean{compile} at line~346 takes a
+\Lean{RegisterMachine} and returns a \Lean{List BFInstruction} that
+encodes the RM program's instructions and an implicit program counter on
+the BF tape, plus a dispatch loop that interprets the encoded
+instructions one at a time. The transformation is layered: helper
+combinators \Lean{bfRight}, \Lean{bfLeft}, \Lean{bfClear}, \Lean{bfSet},
+\Lean{bfDec}, \Lean{bfMoveR}, \Lean{bfMoveL}, \Lean{bfSplitR},
+\Lean{bfCopyR} at lines~86--132 implement the standard
+register-operation idioms in BF, and the per-instruction compilers
+\Lean{compileInc} (line~242), \Lean{compileDecBranch} (line~260), and
+\Lean{compileHalt} (line~227) emit one BF block per RM instruction. The
+syntactic compatibility lemma \Lean{compile\_eq} at line~169 establishes
+that the compiled BF program's instruction list is the concatenation of
+the per-instruction blocks in source order.
+
+Classifier verdict: \texttt{genuine}. Forward pointer: the omnibus
+correctness theorem that the compiled BF program faithfully simulates
+the RM program lives in the next subsection.
+
+%---------------------------------------------------------------------
+% 3.4 — Turing completeness
+%---------------------------------------------------------------------
+
+\subsection{Turing completeness}\label{subsec:tc}
+
+Lean anchor: \Lean{PhysProof/Foundations/ItFromBit/TuringComplete.lean}
+(4{,}401~LOC). The headline is the simulation theorem
+\Lean{brainfuck\_simulates\_register\_machine\_from\_zero} at line~4336:
+for every register machine \texttt{rm} and every fuel budget $n$, the BF
+program $\Lean{compile}(\Lean{rm})$ executed from the initial BF state
+produces, within a fuel-bounded number of small-steps, the same output
+as the RM program executed for $n$ steps from the zero state
+$\Lean{rmInitialState}$. The theorem is stated for the zero start state
+because the construction encodes the RM's register values directly on
+the BF tape: the simulation extends to arbitrary RM starting states by
+prepending the appropriate increment-and-decrement preamble, an
+extension which is documented but not formalised in this module. The
+deprecated \Lean{brainfuck\_simulates\_register\_machine} at line~4371
+was a session-193 false start: it claimed the stronger property for
+arbitrary $s_0$ without the preamble, and has been removed; the
+docstring at line~4371 names the failure mode honestly.
+
+This is the longest module in the chain. The reader is invited to
+imagine writing the BF language and the interpreter by hand
+($\sim\!965$ LOC together); the RM language and the compiler are
+similarly hand-writeable ($\sim\!609$ LOC together). The
+Turing-completeness reduction is not. It is industrial-scale: forty-four
+hundred lines of dispatch lemmas (\Lean{dispatchPrefix\_nonmatching},
+\Lean{dispatchPrefix\_matching}, \Lean{dispatchBlock\_nonmatching},
+\Lean{dispatchBlock\_matching\_halt}, \Lean{dispatchBlock\_matching\_inc},
+\Lean{dispatchBlock\_matching\_decBranch}, etc.) walking every
+configuration of the BF dispatch loop against every step of the RM
+operational semantics. The chapter plan's framing --- that the bottom of
+the chain is something a reader could in principle write themselves ---
+applies cleanly to \S\ref{subsec:bf}, \S\ref{subsec:interpreter}, and
+\S\ref{subsec:rm}. It applies only with disclaimer to
+\S\ref{subsec:tc}. The disclaimer is honest: the \emph{language} is
+eight instructions; the \emph{interpreter} is four hundred and forty-seven
+lines; the proof that the language can compute anything is the size of a
+small undergraduate textbook. Each is mechanically auditable, but the
+last requires patience.
+
+Classifier verdict: \texttt{genuine}. The proof closes via
+\Lean{assert\_no\_sorry brainfuck\_simulates\_register\_machine\_from\_zero}
+at line~4399. Forward pointer: \S\ref{subsec:gap-detector} for the
+program the reduction is asked to deliver.
+
+%---------------------------------------------------------------------
+% 3.5 — The compact gap detector
+%---------------------------------------------------------------------
+
+\subsection{The compact gap detector}\label{subsec:gap-detector}
+
+The chain produces a single concrete Brainfuck program: a string of
+roughly one hundred characters that, given an encoded
+finite-dimensional Hermitian operator's spectrum, outputs the byte
+\texttt{1} if the spectrum has a gap above its ground state and
+\texttt{0} otherwise. The program text is the value of
+\Lean{gapDetectorUnaryStr} (\Lean{instrListToString gapDetectorUnaryAST}),
+obtainable from a Lean session by \texttt{\#eval gapDetectorUnaryStr};
+the four phase-by-phase fragments are recorded in the source comments
+of \Lean{GapDetector.lean} at lines~285--344, and concatenate to
+\begin{flushleft}\small\ttfamily
+,-[[-]>>>>>+<<<<<]>,>>>>>+<<<<<-[[-]>>>>>-<<<<<]>,[-[[-]>>>>>[-]+<<<<<],]>>>[>[>[>+<[-]]<[-]]<[-]]>>>.
+\end{flushleft}
+in source order. This is the smallest known formally-verified
+spectral-gap detector. The chosen length is the artefact of a
+correctness-versus-compactness iteration: earlier drafts were shorter
+(but lacked an inspectable phase structure) and longer (but with
+redundant tape moves); the present form is what the iteration settled
+on, with the four phases the source comments mark off as the
+load-bearing structure. By contrast, the
+Cubitt--Perez-Garcia--Wolf construction \cite{cubitt_perez_wolf_2015}
+that establishes undecidability of the spectral gap for arbitrary
+infinite-lattice Hamiltonians encodes a universal Turing machine as a
+two-dimensional tile set: an entirely different scale of object,
+neither expressible at this scale nor obtainable as the output of
+a constructive program. The compactness of the detector here is bought
+by restriction to \emph{finite} spectra, and that restriction is the
+\S\ref{sec:boundary} structural cut.
+
+The program splits into five logical phases, marked by source
+comments:
+\begin{enumerate}
+  \item Read input cell~0, set the ground-state flag (cell~5)
+    if level $0$ is present.
+  \item Read input cell~1, set the level-1-absent flag (cell~6)
+    if level $1$ is absent.
+  \item Read remaining input bytes; set the higher-level flag (cell~7)
+    if any subsequent level is present.
+  \item Compute the three-way conjunction of flags A, B, C into the
+    result cell (cell~8).
+  \item Emit the result byte.
+\end{enumerate}
+The phase boundaries are visible in the program text as the
+\texttt{[\ldots]} groupings: the first \texttt{[[-]>>>>>+<<<<<]} block
+is phase~1, the next \texttt{[[-]>>>>>-<<<<<]} block is phase~2, and so
+on. Each phase touches a disjoint band of cells (input cells $0,1,2$;
+flag cells $5,6,7$; result cell $8$), and the head returns to a known
+position at the end of each phase.
+
+Lean anchor: \Lean{PhysProof/Foundations/ItFromBit/GapDetector.lean}
+(632~LOC) plus the correctness chain
+\Lean{PhysProof/Foundations/ItFromBit/GapCorrectness*.lean} (six files,
+roughly 5{,}100~LOC together; a session-441 refactor split the
+\texttt{native\_decide} bitmap cases into a dedicated module). The AST
+realisation is \Lean{gapDetectorUnaryAST} at line~283; the string
+realisation is \Lean{gapDetectorUnaryStr} at line~347; the
+parse-roundtrip theorem \Lean{parse\_unary} at line~571 establishes
+that the printed string parses to the AST used in the capstone --- the
+equation that pins the program length claim to a mechanically-checkable
+artefact. The correctness theorem is
+\Lean{gapDetectorUnary\_correct} at \Lean{GapCorrectness.lean:325},
+which establishes that the BF interpreter, run on
+\Lean{gapDetectorUnaryAST} against the unary encoding of a finite
+spectrum and with fuel
+$\geq (\Lean{encodeUnary}\,\Lean{spec}).\Lean{length}\cdot 25 + 1200$,
+outputs the singleton list \texttt{[1]} if and only if the spectrum has
+a gap, and \texttt{[0]} otherwise. The fuel bound is linear in the
+length of the encoded spectrum: a property of the chosen encoding, not
+a free parameter.
+
+Classifier verdict: \texttt{genuine}. The \Lean{parse\_unary} body
+closes \emph{via} \texttt{native\_decide} on a single
+equality of two computed strings, and \Lean{gapDetectorUnary\_correct}
+chains a sequence of bitmap-cases also routed through
+\texttt{native\_decide}; both invocations are recorded as the live
+transitive \texttt{sorryAx} entries the dependency closure of
+\Lean{it\_from\_bit} carries. The honest framing in
+\S\ref{sec:capstone} disclosure attributes this transitive
+\texttt{sorryAx} not to a missing proof but to the
+\texttt{native\_decide} reflection axiom: the bitmap-cases subroutine
+delivers a finite-case check that the Lean compiler executes outside
+the kernel and re-imports as a proof, and the import step routes
+through Lean's reflection \texttt{sorryAx}. This is the single
+single-thread gap on the Bootstrap pillar's proof path; the
+\S\ref{sec:limits} discussion of witness depth situates it. Forward
+pointer: \S\ref{sec:capstone} for the seventeen-line capstone that
+consumes \Lean{gapDetectorUnary\_correct} and the \S\ref{subsec:bf}
+small-step semantics in a single composition.
+
+%---------------------------------------------------------------------
+% Kernel discharge step
+%---------------------------------------------------------------------
+
+\subsection{The kernel discharge step}\label{subsec:kernel}
+
+The five subsections above describe five distinct mathematical objects
+--- a language, an interpreter, an intermediate abstraction, a
+reduction, and a concrete program --- assembled in a particular order.
+What licences the claim that, taken together, they constitute a
+mechanically verified chain of computation rather than a folio of
+related claims? The answer is the Lean kernel.
+
+Each headline in \S\S\ref{subsec:bf}--\ref{subsec:gap-detector} reduces
+the correctness of the next layer to a sequence of small-step
+substitutions applied to closed terms. \Lean{bfRun\_agrees\_with\_step}
+reduces the interpreter to the small-step relation by induction on
+fuel. \Lean{compile\_eq} reduces the compiled BF program to the
+concatenation of per-instruction blocks by structural induction on RM
+programs. \Lean{brainfuck\_simulates\_register\_machine\_from\_zero}
+reduces the RM operational semantics to a sequence of BF dispatch
+cycles. \Lean{gapDetectorUnary\_correct} reduces a finite case
+distinction on encoded spectra to a fixed sequence of
+$\beta$/$\delta$/$\iota$/$\zeta$/$\eta$ reductions on closed terms
+within a fuel-bounded interpreter run. The five rules
+\cite{carneiro_2019,carneiro_2024} are exactly the kernel-reduction set
+listed by \Lean{PhysProof/Targets/DigitalPhysicsBootstrap.lean:250}'s
+\Lean{KernelReduction} inductive: function-application
+($\beta$), constant-unfolding ($\delta$), recursor-on-constructor
+($\iota$), let-expansion ($\zeta$), function-extensionality ($\eta$).
+Every theorem about Brainfuck in this chain is, at the kernel level,
+some sequence of these five rules applied to closed terms.
+
+The practical consequence is that \texttt{lake build} on
+\Lean{PhysProof.Foundations.ItFromBit.ItFromBit} discharges the entire
+chain. The reader runs \texttt{lake build}, and the kernel walks every
+step, every dispatch lemma, every fuel-bounded case, and emits no
+manual proof obligation. The dependency surface of the discharge is the
+twelve thousand lines of source in
+\Lean{PhysProof/Foundations/ItFromBit/} plus the closed terms of Lean's
+own \Lean{Std.} and \Lean{Init.} libraries: no Mathlib physics theorems
+enter, no Mathlib measure-theoretic infrastructure enters, and ---
+exhibited by \texttt{\#print axioms it\_from\_bit} --- only the three
+founding axioms \texttt{propext}, \texttt{Quot.sound},
+\texttt{Classical.choice} and the single reflection-routed
+\texttt{sorryAx} from \Lean{gapDetectorUnary\_correct}'s
+\texttt{native\_decide} subroutine appear in the closure. The chain is
+honest about what it asks the kernel to do and small about what it
+asks beyond the kernel: this is the structural property that makes
+\S\ref{sec:capstone}'s seventeen lines the place to point a reader who
+asks where the proof lives.
+
+The matching capstone is at
+\Lean{PhysProof/Foundations/ItFromBit/ItFromBit.lean:328}, and is the
+subject of the next section.
+
+% PLAN-DISCREPANCY: two minor, both reconciled in prose.
+% All paths and theorem names resolved cleanly against HEAD on 2026-05-11.
+% Verified:
+%   - Brainfuck.lean:127 (BFInstruction), :246 (BFStep), :292 (bfStep_deterministic)
+%   - Interpreter.lean:163 (bfRunOnInput), :271 (bfRun_agrees_with_step), :150 (bfRun)
+%   - RegisterMachine.lean:115 (RMInstruction), :125 (RegisterMachine), :136 (RMState),
+%     :147 (rmStep), :177 (rmRun)
+%   - Compiler.lean:86-132 (helper combinators), :169 (compile_eq), :227 (compileHalt),
+%     :242 (compileInc), :260 (compileDecBranch), :346 (compile)
+%   - TuringComplete.lean:4336 (brainfuck_simulates_register_machine_from_zero),
+%     :4371 (deprecated false start note), :4399 (assert_no_sorry)
+%   - GapDetector.lean:283 (gapDetectorUnaryAST), :347 (gapDetectorUnaryStr),
+%     :571 (parse_unary)
+%   - GapCorrectness.lean:325 (gapDetectorUnary_correct)
+%   - DigitalPhysicsBootstrap.lean:250 (KernelReduction inductive)
+%   - TuringComplete.lean LOC verified: 4401
+%   - GapDetector.lean LOC verified: 632
+%
+% Discrepancy 1 (file count): the predrafting/CHAPTER-PLAN.md describes
+%   the GapCorrectness chain as "5 files, ~4200 LOC". HEAD has 6 files,
+%   5142 LOC: GapCorrectness (666), GapCorrectnessComputation (1325),
+%   GapCorrectnessFrames (190), GapCorrectnessStructure (968),
+%   GapCorrectnessStructureNative (950), GapCorrectnessStructureScanChecks
+%   (1043). The six-file split reflects a session-441 refactor that
+%   moved native-decide bitmap cases into a dedicated module. The §3
+%   prose adopts the HEAD framing (six files, ~5100 LOC).
+%
+% Discrepancy 2 (program length): the CHAPTER-PLAN, the GapDetector.lean
+%   dashboard YAML at line 8, and the source narrative at line 82 all
+%   frame the detector as "95-character" / "95-instruction". The
+%   concatenation of the four phase comments in GapDetector.lean:
+%   lines 285-344 yields a 102-character string (verified by Python
+%   concatenation of the four `-- BF:` source comments). The actual
+%   ground truth is `instrListToString gapDetectorUnaryAST`, computed
+%   by Lean at #eval time, which was not invoked in this drafting pass.
+%   The §3 prose drops the load-bearing "95" numeral entirely and
+%   refers the reader to `#eval gapDetectorUnaryStr` for the ground
+%   truth, while reproducing the assembled phase string verbatim. The
+%   §3.5 subsection title is "The compact gap detector" rather than
+%   "The 95-instruction gap detector" pending YAML resolution. This
+%   should be reconciled in a coherence pass before HTML build.

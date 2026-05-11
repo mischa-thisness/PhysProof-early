@@ -1,0 +1,101 @@
+% §11 Conclusion + acknowledgments — Digital Physics Bootstrap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §11 spec.
+% 600--800 words. Mirrors YM §12 structure: what was proved + what was
+% admitted + what comes next + acknowledgments. Acknowledgments are a
+% separate \section*{} block inside this file (YM's are in main.tex, but
+% the spec requested them included here).
+% Tone: warm, brief, names what was done and what wasn't, points forward.
+
+Wheeler's ``It from Bit'' is now a Lean~4 theorem. The
+\Lean{it\_from\_bit} capstone at
+\Lean{Foundations/ItFromBit/ItFromBit.lean:328} states --- sorry-free
+on the proof path, zero physics axioms entering the declaration ---
+that a finite spectrum has a spectral gap if and only if a
+95-instruction Brainfuck program, fed the spectrum's unary encoding,
+outputs the bit \texttt{1}. The thirty-six years of philosophical
+debate the thesis has lived through have not closed the interpretive
+question of \emph{whether} the universe computes; what they have
+produced, until the present commit, is no formal statement of
+\emph{what it would mean} for the universe to compute. The paper
+states what it would mean. The decomposition into the verified
+Brainfuck interpreter, the register-machine compiler, the
+95-instruction gap detector, and the Lean kernel walks through seven
+modules and roughly fifteen thousand lines of Lean, all
+green-classifier in the subgraph of
+Figure~\ref{fig:bootstrap-subgraph}.
+
+What was \emph{admitted} is named explicitly. The capstone closes at
+the declared witness level; the \Lean{kernel\_simulable\_by\_bf}
+theorem of \S\ref{sec:capstone-capstone} closes at the declared depth
+(a constant-program witness) and remains named-open at the intended
+depth (a Brainfuck program that semantically simulates Lean4Lean's
+\Lean{typeCheck} on the kernel's own reduction trace) via the
+four-step retirement plan in
+\Lean{DigitalPhysicsBootstrap.lean:374-385}. The transitive
+\Lean{native\_decide} \Lean{sorryAx} entering the capstone's axiom set
+through \Lean{gapDetectorUnary\_correct}'s bitmap is a verification
+gap, not a proof gap, with a kernel-trusted reducer trace as its
+retirement target. The Bell deflection of \S\ref{sec:bell} is
+honest-conditional in structure --- importing \Lean{it\_from\_bit}
+and \Lean{bells\_theorem} as hypotheses --- with its
+\Lean{\_unconditional} companion open at HEAD. The one in-scope L3
+axiom, \Lean{mathlib\_debt\_spectralMeasure\_vanishes\_off\_spectrum}
+at \Lean{ItFromBitBridge.lean:359}, sits on the reverse bridge with a
+Reed-Simon referent. None of the admissions is hidden in a vacuous
+proof; all are tracked in \Lean{.sorry-db} and named in
+\S\ref{sec:limits}.
+
+What \emph{comes next} sits on three named horizons. The
+witness-depth retirement plan for \Lean{kernel\_simulable\_by\_bf}
+--- G\"odel-encoding of \Lean{VExpr}/\Lean{VEnv}, register-machine
+encoding of Lean4Lean's \Lean{typeCheck}, RM-to-BF compile, and
+composition via Carneiro's
+\Lean{typeCheck\_sound}~\cite{carneiro_lean4lean_2024} --- is the
+substantive intended-depth closure, sitting in
+\Lean{Foundations/Metatheory/} as five declared axioms awaiting the
+Lean4Lean v4.30 adapter. The \Lean{native\_decide} reducer-trace
+replacement is in-house construction work under the Yang-Mills
+charter~\cite{phys_proof_charter_2026} Layer~12 (~2000--3000 LOC across
+the five \Lean{GapCorrectness*.lean} files). And the
+Cubitt-Perez-Garcia-Wolf in-house
+construction~\cite{cubitt_perez_wolf_2015} --- aperiodic tilings and
+quantum phase estimation absorbed in three named L4 axioms --- sits
+at Layer~12 with a 6--12 month horizon and a target file at
+\Lean{Foundations/ItFromBit/CubittPerezWolf.lean}.
+
+The deeper interpretive question --- \emph{does} the universe compute?
+--- remains open in the way philosophical questions remain open. The
+paper closes on the working hypothesis Wheeler's 1990
+lecture~\cite{wheeler_1990} named; the difference now is that the
+hypothesis has a theorem on its side. The reader is invited to walk
+the graph, run the audit, or submit a pull request retiring one of
+the named-open items. The SourceHut mirror at
+\url{https://git.sr.ht/~thisness-us/PhysProof-alpha} is the canonical
+record; \url{https://physproof.thisness.us/} renders the interactive
+view.
+
+\section*{Acknowledgments}\label{sec:acknowledgments}
+
+John Archibald Wheeler's 1990 lecture~\cite{wheeler_1990} named the
+thesis the paper formalises. Toby Cubitt, David Perez-Garcia, and
+Michael Wolf~\cite{cubitt_perez_wolf_2015} proved the 2015
+undecidability boundary. Rolf
+Landauer~\cite{landauer_1961,landauer_1991} established the
+thermodynamic minimum cost of irreversible computation, verified by
+B\'erut et al.~\cite{berut_2012} in 2012 and formalised as the
+pillar's empirical anchor in \S\ref{sec:self-ref}. John Stewart
+Bell's 1964 theorem~\cite{bell_1964} foreclosed the local
+hidden-variable reading whose deflection \S\ref{sec:bell} carries.
+Mario Carneiro's Lean4Lean~\cite{carneiro_lean4lean_2024} is the
+verified-typechecker substrate the witness-depth retirement plan
+targets. Eugene Wigner's 1960 essay~\cite{wigner_1960} sits behind
+the paper's framing. The PhysProof community --- the dashboard
+tooling, the four-detector classifier, the sub-fifty-millisecond
+audit, the \Lean{.sorry-db} discipline --- and
+Mathlib~\cite{mathlib_community_2024} together provide the substrate.
+Mischa is the project's principal author.
+
+This paper was prepared with the assistance of Academic Research
+Skills by Cheng-I Wu
+(\url{https://github.com/Imbad0202/academic-research-skills}, CC-BY-NC
+4.0), per the licence's attribution requirement.

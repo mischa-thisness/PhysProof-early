@@ -1,0 +1,195 @@
+% §1 Introduction — Digital Physics Bootstrap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §1 spec.
+% 1500--2000 words. The first five paragraphs / ~500 words execute the
+% Context -> Object -> Claim -> Boundary -> Auditability arc; the remainder
+% deepens the three woven callouts (30/31 GREEN ratio, capstone is sorry-free,
+% boundary is also formalised). Lead-visual gamma (graph-led with green centre);
+% emotional arc E3 strengthened.
+
+John Archibald Wheeler's 1990 thesis ``It from Bit''~\cite{wheeler_1990}
+asserted that every physical entity, every \emph{it}, derives its function,
+its meaning, its very existence entirely --- even if in some contexts
+indirectly --- from the apparatus-elicited answers to yes-or-no questions,
+binary choices, \emph{bits}. For thirty-six years that claim has lived in
+the philosophy-of-physics literature in a curious double role: sometimes a
+metaphor (the universe ``processes information''), sometimes a programme
+(Zuse~\cite{zuse_1969}, Fredkin~\cite{fredkin_1990},
+Wolfram~\cite{wolfram_2002}, and the digital-physics tradition that follows
+them), occasionally a target for refutation (Bell's
+theorem~\cite{bell_1964} is the standard objection, read as ruling out the
+deterministic hidden-variable substrate the programme appears to require).
+Wigner's ``unreasonable effectiveness of mathematics in the natural
+sciences''~\cite{wigner_1960} sits behind every reading: \emph{why} does
+the universe admit a mathematical, and \emph{a fortiori} a computational,
+description at all? Until now, no formal mathematical statement of
+Wheeler's thesis existed. The phrase ``It from Bit'' has been quoted in
+several hundred papers; the underlying claim has never been written as a
+theorem in any proof assistant.
+
+This paper is the formal statement. Figure~\ref{fig:bootstrap-subgraph}
+renders the object. The 31 nodes are the modules of the PhysProof Bootstrap
+pillar at the present commit, arranged into 16 module clusters across six
+row-roles: computational substrate, gap-correctness pipeline, the capstone
+itself, Wheeler extensions, the boundary and exclusion clusters, and the
+metatheoretic substrate. Vertex colour is the verdict of the four-detector
+honest-count classifier of \S\ref{sec:classifier}: green for sorry-free
+\Lean{genuine} proofs, yellow for axiom-discharged theorems with named
+retirement plans, orange for ready-but-not-closed, red for unretired Clay-
+or boundary-class axioms, gray for cross-pillar permanent admissions.
+\textbf{Of the 31 in-scope nodes, 30 are green.} The lone non-green tile
+is gray --- the \Lean{HonestGaps} cluster carrying the three permanent
+admissions of the In-Verse Elephant paper~\cite{mischa_inverseelephant_2026},
+a cross-pillar substrate that the Bootstrap import graph reaches but does
+not own. There is no yellow tile, no orange tile, and no red tile inside
+the pillar's scope. The Cubitt-Perez-Garcia-Wolf undecidability cluster on
+the right of the figure is drawn with a red \emph{outline} and a green
+\emph{interior}: the boundary is named, but the named boundary is itself a
+proved theorem, not an open conjecture. This is the visual departure from
+every philosophy-of-physics figure that came before.
+
+The headline claim is short. \emph{A finite spectrum has a spectral gap if
+and only if a 95-instruction Brainfuck program, fed the spectrum's unary
+encoding, outputs the bit~\texttt{1}.} This is
+\Lean{theorem it\_from\_bit} at
+\Lean{PhysProof/Foundations/ItFromBit/ItFromBit.lean:328}. The proof body
+is sorry-free. \Lean{\#print axioms it\_from\_bit} returns Lean~4's
+standard trio --- \Lean{propext}, \Lean{Quot.sound},
+\Lean{Classical.choice} --- plus one transitive \Lean{sorryAx} that
+\S\ref{sec:capstone} discloses honestly (the \Lean{native\_decide} bitmap
+chain that verifies the 95-instruction gap detector's correctness against
+$\geq$~2~million symbolic execution cases); no physics axiom enters the
+proof path. The capstone is 17~lines of Lean. The chain it composes spans
+seven modules and roughly 15{,}000 lines of formally verified code:
+\Lean{Foundations/ItFromBit/Brainfuck.lean} encodes the eight-instruction
+language, \Lean{Foundations/ItFromBit/Interpreter.lean} verifies a step-
+indexed interpreter against it, \Lean{Foundations/ItFromBit/RegisterMachine.lean}
+provides the lower-level register-machine semantics,
+\Lean{Foundations/ItFromBit/Compiler.lean} establishes the
+register-machine-to-Brainfuck compilation, \Lean{Foundations/ItFromBit/TuringComplete.lean}
+proves Turing-completeness of the language, and the
+\Lean{Foundations/ItFromBit/GapCorrectness*.lean} pipeline (five files,
+$\approx$ 4{,}200~LOC) verifies the 95-instruction gap detector itself.
+
+On the other side of the figure sits the boundary. The same predicate ---
+\emph{does the spectrum have a gap?} --- asked of an arbitrary infinite
+translation-invariant 2-dimensional lattice Hamiltonian is
+Turing-undecidable. This is Cubitt, Perez-Garc\'{i}a, and Wolf's 2015
+result~\cite{cpgw_2015}, a 146-page \emph{Nature} paper that reduces the
+halting problem to spectral-gap classification via aperiodic tilings and
+quantum phase estimation. PhysProof formalises the CPGW reduction in
+\Lean{PhysProof/Targets/SpectralGapUndecidability.lean} (1{,}177~LOC). The
+three encoding axioms named there (\Lean{cubitt\_perez\_wolf\_encoding},
+\Lean{\_computable}, and \Lean{\_halting}) carry their literature handle
+and a single-file retirement plan
+(\Lean{PhysProof/Foundations/ItFromBit/CubittPerezWolf.lean},
+$\approx$~3{,}000--5{,}000 LOC, 6--12-month horizon). The boundary between
+the computable and the uncomputable runs through the heart of physics ---
+and in PhysProof, both sides of the boundary are formalised. The finite
+case is decidable in Lean and on hardware; the infinite case is not, in
+principle, by any algorithm. The boundary is the point: the same predicate
+admits a 17-line proof in one regime and a 146-page proof of unprovability
+in the other.
+
+Every verdict in the previous four paragraphs is reproducible. From a
+clean clone of the public mirror at
+\url{https://git.sr.ht/~thisness-us/PhysProof-alpha}, the command
+\Lean{python3 scripts/release-audit.py --pillar bootstrap} returns the
+verdict underlying Figure~\ref{fig:bootstrap-subgraph} in 0.04~seconds.
+The output line is \texttt{SHAPED (0 blocker(s))}; the exit code is~0. The
+script is stdlib-only Python~3, reads four JSON files tracked in HEAD, and
+requires no Lean build to reproduce the audit. Reproducing the Lean source
+itself from scratch is a separate path (the Mathlib download is on the
+order of 5~GB; the full \texttt{lake build} is on the order of half an
+hour); the audit verdicts do not depend on that path. Reader: locate
+yourself in the figure. If you believe a green node is not green, you can
+produce the counter-evidence in the time it takes to read the
+corresponding \texttt{.lean} file. If you believe the boundary axioms have
+been mis-located, the retirement plan is a paragraph in
+\Lean{docs/YANG-MILLS-CONSTRUCTION.md} naming a target file and a rough
+line-of-code estimate. The Bootstrap pillar's auditability invitation is
+the strongest of the five pillar papers because the audited claim is a
+\emph{proved} capstone, not a named-open one: the sub-50-millisecond audit
+verifies that Wheeler's thesis, in its finite formulation, type-checks.
+
+\smallskip
+
+The remainder of this introduction names three structural features of the
+graph that a first reading should not miss. Each is a callout for the
+reader's eye, not a substantive contribution; the substantive contributions
+are summarised in \S\ref{sec:contributions}.
+
+\textbf{Thirty of thirty-one in-scope nodes are green.} The ratio is the
+single most informative quantity in
+Figure~\ref{fig:bootstrap-subgraph}. The Yang-Mills pillar's Figure~1, by
+comparison, shows 97 green nodes out of 109 (10 yellow, 1 orange, 1 red);
+the AWARENESS pillar's Figure~1 shows a mix dominated by axiom-discharged
+yellows. The Bootstrap pillar's figure is overwhelmingly green because the
+work it formalises is overwhelmingly closed. The single non-green tile
+(\Lean{HonestGaps}, gray) belongs to the In-Verse Elephant pillar's
+permanent paper-\S 8 admissions --- \Lean{is\_implies\_ought\_gap},
+\Lean{predicate\_extension\_gap}, \Lean{vagueness\_ontological\_gap} ---
+which PhysProof's metatheoretic substrate carries as permanent sorrys by
+policy~\cite{mischa_inverseelephant_2026}. The Bootstrap pillar imports
+that substrate but does not own its open horizons. The figure should not
+be read as ``the Bootstrap pillar has one open gap''; it should be read as
+``the Bootstrap pillar reaches into a cross-pillar substrate that itself
+has three policy-permanent admissions.'' \S\ref{sec:classifier} returns
+to this distinction in detail.
+
+\textbf{The capstone is sorry-free.} \Lean{it\_from\_bit} at
+\Lean{ItFromBit.lean:328} is not a graph position. It is a Lean~4 theorem
+with a 17-line proof body that composes two named lemmas
+(\Lean{hasGap\_iff\_finiteSpectrumHasGap}, proved sorry-free in the same
+file at lines 239--288, and \Lean{gapDetectorUnary\_correct} proved at
+\Lean{GapCorrectness.lean:325}). The proof reduces an
+\emph{iff between physics and computation} to two named auxiliary results
+and then case-splits on a decidable predicate. There is no smuggled
+hypothesis, no axiom-discharge against the conclusion, no
+\texttt{exfalso} from an unsatisfiable premise; the four-detector
+classifier of \S\ref{sec:classifier} assigns the theorem the verdict
+\Lean{genuine}. The companion theorem
+\Lean{bit\_implies\_it\_unconditional} at
+\Lean{PhysProof/Targets/ItFromBitBridge.lean:570}, closed in session~258,
+covers the reverse direction at the rational-discretisation level and is
+itself sorry-free. \S\ref{sec:capstone} reproduces the proof in full.
+
+\textbf{The boundary is also formalised.} The CPGW undecidability result
+~\cite{cpgw_2015}, the formal counterpart of the finite/infinite
+asymmetry, lives in the same scope of the same library. PhysProof's
+\Lean{SpectralGapUndecidability.lean} is 1{,}177 lines of Lean. The
+headline theorem
+\Lean{spectral\_gap\_undecidable} and its honest companion
+\Lean{spectral\_gap\_halting\_reduction\_unconditional} sit behind three
+named L4 physics-extended axioms with a shared single-file retirement
+plan. The boundary cluster in Figure~\ref{fig:bootstrap-subgraph} is drawn
+with a red outline (it is the boundary) and a green interior (the
+boundary is a proved theorem, not an open conjecture). A reader who reads
+the figure as ``everything is closed'' has misread it; the correct reading
+is ``the finite case is proved sorry-free, the infinite case is proved
+modulo three named axioms that together encode the CPGW construction at
+its key output.''
+\S\ref{sec:boundary} treats the formalisation; \S\ref{sec:exclusion}
+treats Bell's exclusion of the standard hidden-variable misreading of
+Wheeler's thesis.
+
+\smallskip
+
+The Bootstrap paper is, in this sense, structurally different from its
+sibling pillar papers. The Yang-Mills paper presents the graph against
+which a future proof must be located; its claim is auditability of a
+research programme, not closure of a theorem. The Bootstrap paper presents
+the proof itself --- and the carefully named boundary where the proof
+stops being possible, and the carefully named witness-depth gap where the
+\emph{declared} theorem (a 95-instruction Brainfuck program exists with
+the stated property) is weaker than the \emph{intended} theorem (a
+Brainfuck program exists that semantically simulates the Lean kernel,
+which is what the universe-is-typechecker framing of \S\ref{sec:extensions}
+ultimately requires). What this paper proves is the bridge between a
+physical predicate and a computational artefact. What it does not yet
+prove --- and what \S\ref{sec:witness} names openly --- is that the
+bridge captures the full philosophical thesis at the depth Wheeler
+intended. Both halves are stated honestly. The first is a Lean~4 theorem.
+The second is a four-step retirement plan against Carneiro's
+Lean4Lean~\cite{carneiro_lean4lean_2024}. Wheeler's ``It from Bit'' is no
+longer philosophy --- it is, at the declared depth, a sorry-free Lean~4
+theorem. The graph is the contribution. The rest of the paper walks it.

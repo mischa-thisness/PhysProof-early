@@ -1,0 +1,125 @@
+% §8 Bell exclusion + the LHV defense — Digital Physics Bootstrap pillar paper
+% Drafted per CHAPTER-PLAN.md v2 §8 spec.
+% 800-1000 words. Three sub-parts: the objection (~250 w), the response
+% (~400 w), what this is and isn't (~250 w). Tone: confident, brief, no
+% defensiveness. The section deflects the LHV reading of digital physics
+% by importing PhysProof's own formalisation of Bell.
+
+The standard objection to any digital-physics reading of Wheeler's
+thesis is short: \emph{is this not just hidden-variable physics with a
+different vocabulary?} The objection lands against the deterministic
+substrate Zuse~\cite{zuse_1969}, Fredkin~\cite{fredkin_1990}, and
+Wolfram~\cite{wolfram_2002} each took as their starting point ---
+elementary cells whose pre-existing discrete values determine measurement
+outcomes in advance --- and Bell's 1964 theorem~\cite{bell_1964} rules
+that picture out. A critic who reads the \Lean{it\_from\_bit} capstone
+of \S\ref{sec:capstone} can reasonably ask whether the bridge from
+physical predicate to Brainfuck output simply re-introduces the
+deterministic substrate Bell killed. This section deflects the reading.
+The deflection is short by design.
+
+\subsection*{The objection}\label{sec:bell-objection}
+
+State the objection in the strongest form it admits. ``It from Bit''
+as Zuse, Fredkin, and Wolfram read it asserts that the universe
+\emph{is} a deterministic computation on discrete underlying values.
+The bits are ontic --- they pre-exist measurement and determine its
+outcome. Bell's theorem rules out the local version of this picture:
+any model in which the outcomes of an Alice-measurement and a
+Bob-measurement on a singlet state are determined by some local hidden
+variable $\lambda$, conditioned only on each party's measurement
+choice, must satisfy the CHSH inequality $|S| \leq 2$. Quantum
+mechanics predicts and experiment
+confirms~\cite{aspect_1982,hensen_2015} the Tsirelson value $S =
+2\sqrt{2} \approx 2.83$. The bound is violated. The local
+hidden-variable picture is therefore wrong, and any formalisation of
+Wheeler's thesis that smuggles the deterministic-substrate reading
+back in --- under cover of ``computation'' or ``information
+processing'' --- recapitulates Zuse's mistake.
+
+\subsection*{The PhysProof response}\label{sec:bell-response}
+
+The response has two parts, both kernel-checked in the same library.
+
+\emph{First}, the \Lean{bit} of \Lean{it\_from\_bit} is the
+\emph{measurement outcome}, not a pre-existing ontic value. The 95-character
+Brainfuck program of \S\ref{sec:capstone} operates on the classical
+binary output of the gap-detection process: \texttt{1} if a spectral gap
+is present, \texttt{0} otherwise. It does not operate on, and the
+capstone does not name, any underlying hidden variable. The
+\Lean{FiniteSpectrum} input to the program is the explicit list of
+eigenvalues of a finite Hermitian operator; the operator is whatever the
+formaliser supplies, and the gap predicate is a property of the
+spectrum, not of an underlying ontic substrate. Whether the spectrum
+arises from a measurement, a calculation, or a thought experiment is
+beyond the scope of the capstone.
+
+\emph{Second}, Bell's theorem is itself a theorem in the PhysProof
+library. \Lean{Physics/Quantum/BellTheorem.lean} formalises the CHSH
+inequality for arbitrary local hidden-variable models
+(\Lean{chsh\_inequality}, line 224, sorry-free), the singlet-state
+quantum violation of the inequality (\Lean{quantum\_violates\_chsh},
+line 299, sorry-free), and the headline non-existence statement
+(\Lean{bells\_theorem}, line 349, sorry-free) that no local
+hidden-variable model reproduces the four singlet correlations at the
+CHSH angles. The result is then imported into the digital-physics
+boundary file. \Lean{theorem it\_from\_bit\_not\_LHV} at
+\Lean{Targets/DigitalPhysicsBootstrap.lean:699} takes two hypotheses
+--- the gap-detector correctness hypothesis $h_{\mathrm{bf}}$ (a
+corollary of \Lean{it\_from\_bit}) and the no-LHV hypothesis
+$h_{\mathrm{bell}}$ (a direct corollary of \Lean{bells\_theorem}) ---
+and produces the conjunction: \emph{the BF gap detector exists, and no
+local hidden-variable model reproduces the singlet correlations}. The
+two facts coexist. Wheeler's thesis, as PhysProof formalises it, does
+not require local hidden variables; the formal statement and Bell's
+exclusion are simultaneously inhabitable.
+
+% PLAN-DISCREPANCY: CHAPTER-PLAN.md §8 spec describes it_from_bit_not_LHV
+% as "conditional-form (specified)" by the classifier; in fact, at HEAD
+% the .conditional-form-report.json does NOT list this theorem (verified
+% 2026-05-11: 21 conditional-form entries, none matching LHV/bit_not).
+% The CHAPTER-PLAN §4 spec explicitly notes "the scanner does not tag it
+% because the conclusion is not a pure existential repackaging."
+% No `_unconditional` companion exists at HEAD either. The honest framing
+% retained here matches that nuance: the theorem is conditional-form
+% by structure (takes its two corollaries as hypotheses) but is not
+% scanner-flagged, so the paragraph below names the conditional structure
+% openly without claiming the classifier verdict.
+
+The conditional structure is honest by construction. \Lean{it\_from\_bit\_not\_LHV}
+takes its two constituent results as hypotheses rather than discharging
+them inline because both constituents are full-weight theorems
+elsewhere in the same library --- \Lean{it\_from\_bit} (capstone) and
+\Lean{bells\_theorem} (Bell). A reader can compose the argument
+end-to-end by walking three named files. The four-detector classifier
+of \S\ref{sec:classifier} does \emph{not} flag the theorem as
+conditional-form, because the conclusion is a conjunction rather than
+a pure existential repackaging of the inputs; we surface the
+structure here so no reader is left with the impression that the
+LHV deflection is hand-waved. The honest companion --- an unconditional
+$\Lean{it\_from\_bit\_not\_LHV\_unconditional}$ stating the conjunction
+without taking the two facts as hypotheses --- is named-open at HEAD;
+its retirement plan is to compose \Lean{it\_from\_bit} and
+\Lean{bells\_theorem} directly, with the only obstruction the
+finite-spectrum / quantum-system witness alignment that
+\S\ref{sec:bell-scope} below names.
+
+\subsection*{What this is and isn't}\label{sec:bell-scope}
+
+The defense is philosophical, not constitutive. \Lean{it\_from\_bit\_not\_LHV}
+establishes that Wheeler's thesis \emph{as PhysProof has formalised it}
+is consistent with Bell's exclusion; it does not derive quantum
+mechanics, it does not derive Born's rule, and it does not derive the
+specific form of the singlet correlations from any deeper structure.
+The theorem says \emph{less} than the digital-physics programme's
+critics sometimes assume Wheeler said, and \emph{more} than the
+philosophical literature has so far rendered precise: it says that the
+formalisation runs through, that the bridge between physical predicate
+and computational artefact does not require local hidden variables,
+and that the two pillars of the defense --- the bridge and the
+exclusion --- are theorems in the same Lean library, importable
+together, kernel-checked, and reproducible in under a minute via the
+audit of \S\ref{sec:repro}. The deeper interpretive question of
+\emph{whether} the universe computes, in any operational sense,
+remains open. \S\ref{sec:limits} returns to it as one of the bounded
+limits of the pillar's reach.
