@@ -1,0 +1,223 @@
+% Papers/theorem-shorts/signed-riesz/refs.bib
+% PhysProof Theorem Short: the signed Riesz-Markov-Kakutani representation
+% theorem. Sessions 408-419 in-house construction. APA-7 style.
+%
+% Shared keys reused verbatim from Papers/yang-mills/refs.bib where the
+% same source supports both papers. New entries below cover the
+% measure-theoretic and universal-approximation literature specific to
+% this theorem.
+
+% ============================================================
+% A. Riesz - Markov - Kakutani lineage
+% ============================================================
+
+@article{riesz_1909,
+  author  = {Riesz, F.},
+  title   = {Sur les op{\'e}rations fonctionnelles lin{\'e}aires},
+  journal = {Comptes Rendus de l'Acad{\'e}mie des Sciences},
+  volume  = {149}, pages = {974--977}, year = {1909},
+  note    = {First representation theorem: bounded linear functionals on
+             {$C([a,b])$} via Stieltjes integrals.}
+}
+
+@article{markov_1938,
+  author  = {Markov, A. A.},
+  title   = {On mean values and exterior densities},
+  journal = {Matematicheski{\u\i} Sbornik (New Series)},
+  volume  = {4}, number = {46}, pages = {165--190}, year = {1938},
+  note    = {Russian original. Extension of Riesz 1909 to
+             bounded-variation set functions on a normal space.}
+}
+
+@article{kakutani_1941,
+  author  = {Kakutani, S.},
+  title   = {Concrete representation of abstract {$(M)$}-spaces
+             (a characterization of the space of continuous functions)},
+  journal = {Annals of Mathematics},
+  volume  = {42}, number = {4}, pages = {994--1024}, year = {1941},
+  doi     = {10.2307/1968778}
+}
+
+@article{hahn_1921,
+  author  = {Hahn, H.},
+  title   = {{\"U}ber die {M}ultiplikation total-additiver
+             {M}engenfunktionen},
+  journal = {Annali della Scuola Normale Superiore di Pisa --
+             Classe di Scienze},
+  volume  = {2}, pages = {429--452}, year = {1933},
+  note    = {Hahn decomposition theorem for signed measures.
+             First-publication date in print is 1933; Hahn's earlier
+             1921 lectures developed the result.}
+}
+
+@article{jordan_1881,
+  author  = {Jordan, C.},
+  title   = {Sur la s{\'e}rie de {F}ourier},
+  journal = {Comptes Rendus de l'Acad{\'e}mie des Sciences},
+  volume  = {92}, pages = {228--230}, year = {1881},
+  note    = {Origin of the Jordan decomposition of a function of
+             bounded variation as the difference of two monotone
+             functions.}
+}
+
+% ============================================================
+% B. Measure theory textbook references
+% ============================================================
+
+@book{folland_1999,
+  author    = {Folland, G. B.},
+  title     = {Real Analysis: Modern Techniques and Their Applications},
+  edition   = {2nd},
+  publisher = {Wiley-Interscience},
+  address   = {New York},
+  year      = {1999},
+  isbn      = {0-471-31716-0},
+  note      = {The signed Riesz representation theorem is developed in
+               {\S}7.3 via a Hahn-Jordan-of-functional construction
+               parallel to the one this paper implements in Lean.}
+}
+
+@book{rudin_1991,
+  author    = {Rudin, W.},
+  title     = {Functional Analysis},
+  edition   = {2nd},
+  publisher = {McGraw-Hill},
+  year      = {1991},
+  isbn      = {0-07-054236-8},
+  note      = {{\S}6 develops signed measures and the Riesz-Markov-
+                Kakutani theorem.  {\S}6.19 carries the uniqueness
+                argument under regularity hypotheses we match in iter-24.}
+}
+
+@book{halmos_1950,
+  author    = {Halmos, P. R.},
+  title     = {Measure Theory},
+  publisher = {D. Van Nostrand},
+  year      = {1950},
+  note      = {Canonical reference for the Jordan decomposition language
+               PhysProof inherits from Mathlib.  The
+               toJordanDecomposition / posPart-negPart split this paper
+               consumes mirrors Halmos's {\S}29.}
+}
+
+@book{bogachev_2007,
+  author    = {Bogachev, V. I.},
+  title     = {Measure Theory},
+  volume    = {1--2},
+  publisher = {Springer},
+  year      = {2007},
+  doi       = {10.1007/978-3-540-34514-5},
+  note      = {Modern reference for Radon measures on Hausdorff spaces
+               and regularity hypotheses on signed measures.}
+}
+
+% ============================================================
+% C. Universal approximation (downstream Cybenko)
+% ============================================================
+
+@article{cybenko_1989,
+  author  = {Cybenko, G.},
+  title   = {Approximation by superpositions of a sigmoidal function},
+  journal = {Mathematics of Control, Signals, and Systems},
+  volume  = {2}, number = {4}, pages = {303--314}, year = {1989},
+  doi     = {10.1007/BF02551274},
+  note    = {The original universal approximation theorem for single-
+             hidden-layer feedforward networks with sigmoidal activation.
+             Lemma~1 (the discriminatory property) routes through the
+             signed Riesz representation in {\S}III.}
+}
+
+@article{hornik_1991,
+  author  = {Hornik, K.},
+  title   = {Approximation capabilities of multilayer feedforward
+             networks},
+  journal = {Neural Networks},
+  volume  = {4}, number = {2}, pages = {251--257}, year = {1991},
+  doi     = {10.1016/0893-6080(91)90009-T}
+}
+
+@article{leshno_lin_pinkus_1993,
+  author  = {Leshno, M. and Lin, V. Y. and Pinkus, A. and Schocken, S.},
+  title   = {Multilayer feedforward networks with a nonpolynomial
+             activation function can approximate any function},
+  journal = {Neural Networks},
+  volume  = {6}, number = {6}, pages = {861--867}, year = {1993},
+  doi     = {10.1016/S0893-6080(05)80131-5}
+}
+
+% ============================================================
+% D. Reused from Papers/yang-mills/refs.bib
+% ============================================================
+
+@book{reed_simon_1975,
+  author    = {Reed, M. and Simon, B.},
+  title     = {Methods of Modern Mathematical Physics, Vol. II:
+               Fourier Analysis, Self-Adjointness},
+  publisher = {Academic Press},
+  year      = {1975}
+}
+
+@book{glimm_jaffe_1987,
+  author    = {Glimm, J. and Jaffe, A.},
+  title     = {Quantum Physics: A Functional Integral Point of View},
+  edition   = {2nd},
+  publisher = {Springer-Verlag},
+  address   = {New York},
+  year      = {1987},
+  doi       = {10.1007/978-1-4612-4728-9}
+}
+
+@misc{mathlib_community_2024,
+  author       = {{The Mathlib Community}},
+  title        = {Mathlib4: a unified mathematical library for {L}ean 4},
+  howpublished = {GitHub repository
+                  \url{https://github.com/leanprover-community/mathlib4}},
+  year         = {2024}
+}
+
+@inproceedings{moura_ullrich_2021,
+  author    = {de Moura, L. and Ullrich, S.},
+  title     = {The {L}ean 4 theorem prover and programming language},
+  booktitle = {Proceedings of the 28th International Conference on
+               Automated Deduction},
+  series    = {CADE 2021},
+  pages     = {625--635},
+  publisher = {Springer},
+  year      = {2021},
+  doi       = {10.1007/978-3-030-79876-5_37}
+}
+
+@misc{physproof_repo,
+  author       = {Mischa and {others}},
+  title        = {{P}hys{P}roof: Physics, Computation, and Information
+                  --- Formalised},
+  howpublished = {Lean~4 library,
+                  \url{https://git.sr.ht/~thisness-us/PhysProof-alpha}},
+  year         = {2026},
+  note         = {CC-BY-SA 4.0; dashboard at
+                  \url{https://physproof.thisness.us}}
+}
+
+@article{carneiro_lean4lean_2024,
+  author       = {Carneiro, M.},
+  title        = {{Lean4Lean}: Towards a verified typechecker for
+                  {Lean}, in {Lean}},
+  howpublished = {arXiv preprint 2403.14064},
+  year         = {2024},
+  note         = {arXiv:2403.14064}
+}
+
+% ============================================================
+% E. PhysProof companion papers
+% ============================================================
+
+@misc{mischa_yangmills_2026,
+  author       = {Mischa},
+  title        = {The {Y}ang-{M}ills mass gap: a {L}ean~4 dependency
+                  graph for a Clay Millennium problem},
+  howpublished = {PhysProof Pillar 1 paper,
+                  \url{https://physproof.thisness.us/yang-mills}},
+  year         = {2026},
+  note         = {CC-BY-SA 4.0; with co-authorship by Claude Opus 4.7
+                  per \texttt{Claude.Nature.md}.}
+}

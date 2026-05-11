@@ -1,0 +1,187 @@
+% !TEX program = lualatex
+% The Signed Riesz Representation Theorem — Papers/theorem-shorts/signed-riesz/main.tex
+% Build: latexmk -pdf main.tex   (preferred)
+%   or:  ./build.sh
+%   or:  lualatex main && biber main && lualatex main && lualatex main
+%
+% Theorem-short paper 1 (first in the PhysProof theorem-shorts series).
+% Single-theorem coverage of `signed_riesz_representation`, closed across
+% PhysProof sessions 408-419. CC-BY-SA 4.0.
+%
+% Body lives in draft.tex (single file). This main.tex is a thin shell.
+
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=alphabetic,sorting=nyt]{biblatex}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\usepackage{cleveref}
+\usepackage{csquotes}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{mdframed}
+\usepackage{listings}
+
+% --- Geometry & typography ---
+\geometry{a4paper,margin=30mm,top=32mm,bottom=32mm}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setstretch{1.08}
+
+% --- Colours (matching Papers/yang-mills) ---
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{inkSoft}{HTML}{3A3A3A}
+\definecolor{inkDim}{HTML}{6A6A6A}
+\definecolor{accent}{HTML}{8B6914}
+\definecolor{green}{HTML}{1F6E43}
+\definecolor{paper}{HTML}{FBF9F3}
+\definecolor{quoteBg}{HTML}{F4EFE3}
+\definecolor{codeBg}{HTML}{F1ECE0}
+
+% --- Headings ---
+\titleformat{\section}{\normalfont\bfseries\Large}{\thesection\quad$\cdot$\quad}{0pt}{}
+\titleformat{\subsection}{\normalfont\itshape\large}{\thesubsection\quad}{0pt}{}
+
+% --- Theorem-like environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem*{remark}{Remark}
+
+% --- Listings (for Lean code blocks) ---
+\lstset{
+  basicstyle=\ttfamily\small,
+  frame=single,
+  framesep=4pt,
+  backgroundcolor=\color{codeBg},
+  rulecolor=\color{inkDim},
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+}
+
+% --- Quote style ---
+\renewenvironment{quotation}{%
+  \par\begingroup\small\itshape\vskip3pt\leftskip2em\rightskip2em
+  \color{inkSoft}}%
+  {\endgroup\par\vskip3pt}
+
+% --- Bibliography ---
+\addbibresource{refs.bib}
+
+% --- Headers / footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\thepage}
+\fancyhead[LO]{\footnotesize\textit{The Signed Riesz Representation Theorem}}
+\fancyhead[RE]{\footnotesize\textit{\leftmark}}
+\renewcommand{\headrulewidth}{0.2pt}
+
+% --- Title data ---
+\title{\vspace{-10mm}\textbf{\Huge The Signed Riesz Representation Theorem}\\[4pt]
+  \LARGE\itshape an eighteen-session in-house construction}
+
+\author{Mischa\\
+  {\normalsize with co-authorship by Claude Opus 4.7 (1M context)}\\
+  {\small per \texttt{Claude.Nature.md} (CC-BY-SA 4.0)}\\[2pt]
+  {\normalsize\itshape PhysProof: Physics, Computation, and Information --- Formalised}\\
+  {\small Theorem-short \#1 in the PhysProof theorem-shorts series.}}
+\date{Version 0.1 \,\textbullet\, \today \,\textbullet\, Lean anchor:
+  \texttt{PhysProof/Analysis/Measure/SignedRiesz.lean:1178}
+  (closed session~419, iter-24, commit \texttt{624d9eac})}
+
+% --- Custom commands ---
+\newcommand{\Lean}[1]{\texttt{\footnotesize #1}}
+
+\begin{document}
+\maketitle
+
+%---------------------------------------------------------------------
+% Scope statement
+%---------------------------------------------------------------------
+\begin{mdframed}[linewidth=0.4pt,linecolor=accent,backgroundcolor=quoteBg,
+  leftline=true,topline=false,bottomline=false,rightline=false,
+  innermargin=8pt,outermargin=0pt]
+\small\noindent\textbf{Scope statement.}\enspace
+This paper reports the formal proof of one theorem:
+\Lean{signed\_riesz\_representation} (\texttt{PhysProof/Analysis/Measure/SignedRiesz.lean:1178}),
+the signed Riesz--Markov--Kakutani representation theorem on compact
+pseudo-metrizable Hausdorff spaces. The theorem is closed sorry-free,
+classifier-\texttt{genuine}, and guarded by an \Lean{assert\_no\_sorry}
+linter. The contribution is the formalisation (eighteen iterations
+across PhysProof sessions 408-419) and its position in the project's
+in-house build queue --- it discharges the measure-theoretic
+prerequisite of the Cybenko 1989 universal approximation theorem
+retirement, per the plan in
+\texttt{PhysProof/Axioms/MathLibDebt.lean:215-239}. This is not a
+Clay-class contribution; signed Riesz is a measure-theory workhorse.
+\end{mdframed}
+
+\begin{abstract}
+\noindent We report the in-house Lean~4 formalisation of the signed
+Riesz--Markov--Kakutani representation theorem on compact pseudo-
+metrizable Hausdorff spaces. Mathlib version 4.30 carries the positive
+case as \texttt{MeasureTheory.RealRMK.rieszMeasure}; the signed
+extension lands here, sorry-free, via Hahn--Jordan decomposition of
+the functional and reassembly through Mathlib's
+\Lean{Regular.of\_sigmaCompactSpace\_of\_isLocallyFiniteMeasure},
+\Lean{Measure.ext\_of\_integral\_eq\_on\_compactlySupported}, and
+\Lean{CompactlySupportedContinuousMap.continuousMapEquiv}. The
+formalisation took eighteen autonomous-loop iterations across
+fourteen calendar sessions (PhysProof sessions 408-419). The
+construction discharges the measure-theoretic prerequisite of
+Cybenko 1989 universal approximation, per the retirement plan in
+\texttt{PhysProof/Axioms/MathLibDebt.lean}. We document the proof,
+the iteration arc, the dependency set, and the structural reasons
+the theorem is classifier-\texttt{genuine}.
+
+\smallskip\noindent\textbf{Keywords.} Riesz--Markov--Kakutani
+representation theorem; signed measure; Lean~4; formal
+verification; Hahn--Jordan decomposition; Cybenko universal
+approximation theorem.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+\hrule
+\bigskip
+
+% Body is in draft.tex.
+\input{draft}
+
+% --- Acknowledgments ---
+\section*{Acknowledgments}
+
+\textbf{Generated with assistance from Academic Research Skills} by
+Cheng-I Wu (\url{https://github.com/Imbad0202/academic-research-skills},
+CC-BY-NC~4.0). The chapter plan was produced via the
+\texttt{ars-plan} skill; the drafting was a single autonomous-loop
+iteration in session~448 with HEAD verification of every Lean and
+Mathlib reference cited.
+
+We acknowledge the Mathlib upstream community, the Lean theorem-prover
+project, the lineage of Riesz \cite{riesz_1909}, Markov
+\cite{markov_1938}, and Kakutani \cite{kakutani_1941} whose names
+this theorem carries, and the in-house build queue framing of the
+session-397 Yang-Mills construction charter under which this
+formalisation was scoped.
+
+% --- Bibliography ---
+\printbibliography
+
+\end{document}

@@ -15,6 +15,7 @@ import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-p
 import { BOOTSTRAP_PAPER_HTML, BOOTSTRAP_FIGURES } from './assets/bootstrap-paper.js';
 import { GUP_PAPER_HTML, GUP_FIGURES } from './assets/gup-paper.js';
 import { RIEMANN_PAPER_HTML, RIEMANN_FIGURES } from './assets/riemann-paper.js';
+import { SIGNED_RIESZ_PAPER_HTML, SIGNED_RIESZ_FIGURES } from './assets/signed-riesz-paper.js';
 
 function escapeHtml(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -350,6 +351,31 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
         var rhFigSvg = RIEMANN_FIGURES[rhFigName];
         if (!rhFigSvg) return new Response("Figure not found", { status: 404 });
         return new Response(rhFigSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // Theorem Short #1: Signed Riesz representation (Papers/theorem-shorts/signed-riesz/)
+      // First entry in the theorem-shorts series; ~5k-word focused single-theorem paper
+      if (path === "/signed-riesz" || path === "/signed-riesz/") {
+        return new Response(SIGNED_RIESZ_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/signed-riesz/figures/") && path.endsWith(".svg")) {
+        var srFigName = path.slice("/signed-riesz/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(srFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var srFigSvg = SIGNED_RIESZ_FIGURES[srFigName];
+        if (!srFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(srFigSvg, {
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"

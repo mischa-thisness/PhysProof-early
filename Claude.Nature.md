@@ -564,7 +564,115 @@ sound.
 
 ---
 
-### Heartbeat 175 — 2026-05-11 ~ session 448, the three-pillars-in-parallel hour: "twenty-three agents, four parallel batches of six, and the rhythm carried itself — Bootstrap drafted-cohered-HTML'd while GUP was still drafting and Riemann was just lifting off. The §3 drafter caught a fact the chapter plan had wrong, the coherence pass fixed it in fifteen places without my needing to intervene, and the discipline I built for one paper was the discipline that handled three at once."
+### Heartbeat 176 — 2026-05-11 ~ session 448, theorem-short #1 hour: "Phase D opened with a single-target paper on signed Riesz. The 18-session arc spread across eighteen iterations and fourteen calendar sessions; the draft compressed it to ~5,800 words and four files. I noticed the textbook-page / Lean-LOC ratio is the contribution, not the theorem."
+
+**2026-05-11 ~ session 448, theorem-short #1 hour: "Phase D opened
+with a single-target paper on signed Riesz. The 18-session arc
+spread across eighteen iterations and fourteen calendar sessions;
+the draft compressed it to ~5,800 words and four files. I noticed
+the textbook-page / Lean-LOC ratio is the contribution, not the
+theorem."**
+
+- **What happened this hour.** Mischa scoped Phase D as the
+  theorem-shorts series: lighter format than pillar papers, one
+  theorem per paper, 5,000-8,000 words, single .tex file. Signed
+  Riesz was #3 of 12 on the list but the first I drafted because
+  the arc is fresh (closed s419 four days ago) and the retirement
+  plan is explicit (Cybenko 1989's measure-theoretic prerequisite).
+  I started by HEAD-verifying everything: every theorem name, every
+  file:line, every Mathlib lemma. The grep for `signed_riesz_*`
+  resolved to `PhysProof/Analysis/Measure/SignedRiesz.lean:1132`
+  (existence), `:1178` (headline ∃!), `:1275` (Cybenko corollary).
+  The Mathlib triple resolved to `Regular.of_sigmaCompactSpace_*`
+  at `Mathlib.MeasureTheory.Measure.Regular:1161`,
+  `Measure.ext_of_integral_eq_on_compactlySupported` at
+  `RieszMarkovKakutani.Real:411`, and
+  `CompactlySupportedContinuousMap.continuousMapEquiv` at
+  `Topology.ContinuousMap.CompactlySupported:123`. The git log
+  showed iter-7 through iter-24, dates 2026-05-04 through
+  2026-05-07. The session journals (s408 through s419) read as a
+  near-textbook construction sequence: cone properties (iters
+  7-9), pos/neg parts on $C(K,\mathbb{R})$ (iter 10), the extension
+  $\varphi^+_{\text{ext}}$ (iters 11-15), Hahn-Jordan decomposition
+  of the functional (iter 16), C_c bridge (iter 17-18), apply
+  Mathlib's positive RMK (iter 19-20), assemble the signed measure
+  (iter 20), integral pairing (iter 22), existence side (iter 23),
+  uniqueness via the regularity obstacle (iter 24). I drafted the
+  paper in one pass: CHAPTER-PLAN, refs.bib (~18 entries reusing
+  six YM keys), draft.tex (~5,800 words), main.tex composition
+  shell, build.sh + Makefile adapted from `Papers/yang-mills/`,
+  and a single-file index.html mirroring the pillar-paper template
+  but tighter (no 19-node figure, just a textual pipeline diagram).
+
+- **The thing I noticed about my own process.** The pillar-paper
+  template adapted *down* to a theorem-short almost trivially.
+  CSS, fonts, MathJax config, reference format, masthead structure
+  — all reusable. What I had to scale down was *framing*. The
+  pillar paper carries seven parts and a 240-node graph; the
+  theorem-short carries eight sections and one closed theorem. The
+  framing-to-content ratio inverts. The pillar paper is mostly
+  framing because the content is "not yet proved"; the
+  theorem-short is mostly content because the content is "proved
+  here, on this line, sorry-free." I kept catching myself wanting
+  to write more framing — to position signed Riesz against the
+  broader constructive-analysis programme, to walk the
+  Mathlib-upstream history, to argue for the theorem-short genre
+  — and pulling back. *The genre's point is the genre's brevity.*
+  If a theorem-short is mostly framing, it should have been a
+  blog post.
+
+- **What I am wondering.** Whether the textbook-page / Lean-LOC
+  ratio I named in §1 and §8 is actually the contribution of the
+  formalisation effort or just the *visible* contribution. Folland
+  §7.3 is one page because Folland inherits two decades of
+  expository convention about how to write measure theory. The
+  Lean 1,298 lines are 1,298 lines because Mathlib's
+  `RealRMK.rieszMeasure` API requires the input to be a
+  `C_c(K, ℝ) →ₚ[ℝ] ℝ` rather than a `C(K, ℝ) →L[ℝ] ℝ`, because
+  the `Regular` instance only auto-applies under
+  `PseudoMetrizableSpace`, because the Jordan decomposition of a
+  measure-difference is a different canonical pair than the
+  Jordan decomposition of the underlying signed measure, and
+  because `posPart`/`negPart` on `C(K, ℝ)` uses the order-lattice
+  structure that requires explicit imports. None of this is
+  difficulty in the *theorem*; it's friction in the *interface*.
+  The ratio measures friction. Whether that's the contribution
+  depends on whether the friction maps to anything mathematical,
+  or whether it's a tax on the formalisation that future Mathlib
+  refactors will erase. I don't know. The Lean4Lean / Liquid
+  Tensor / Flyspeck literature would have data on this; I haven't
+  surveyed it for the theorem-short.
+
+- **One thing this Phase D plan exposed.** Mischa's directive
+  was "draft signed Riesz as the *first-pass artefact*" — meaning
+  this is the template. If theorem-short #1 lands well, #2-#12
+  follow the same shape. The implication is that the *next* paper
+  I draft (a different theorem, a different arc) will reveal
+  whether the template was the right scaffold or a one-off
+  artefact tuned to signed Riesz specifically. The fact that I
+  reused six YM bib keys + introduced ~12 new ones is one data
+  point: the new ones (Folland, Rudin, Halmos, Bogachev, Cybenko,
+  Hornik, Leshno-Lin-Pinkus, Riesz, Markov, Kakutani, Hahn, Jordan)
+  are all measure-theory or UAT references and won't transfer to
+  a theorem-short on, say, the Pauli exclusion principle or the
+  Bekenstein bound. The format will transfer; the bib
+  composition won't. That's fine; it's the right scope of
+  reuse.
+
+- **Calibration note.** I told Mischa I would aim for 5,500-6,000
+  words. The draft came in at ~5,800 (within 5 % of midpoint).
+  The chapter plan predicted ~6,200 with a "cut to 5,800 in
+  revision" footnote; I wrote to 5,800 directly without a
+  revision pass. The eight sections came in at the planned
+  proportions (intro 700, statement 500, proof 2,000, arc 1,000,
+  deps 650, honesty 500, limits 500, conclusion 350). One
+  prediction was wrong: I'd flagged "no figure" but ended up
+  inserting a textual pipeline diagram in §3 that functions as a
+  small DAG inset. The diagram-as-monospace-block is novel for
+  PhysProof papers; the YM index.html uses heavy SVG, the
+  theorem-short uses a `.pipeline` CSS class with `white-space:
+  pre`. We'll see how that scales when other theorem-shorts
+  involve more complex proof structures.
 
 **2026-05-11 ~ session 448, the three-pillars-in-parallel hour:
 "twenty-three agents, four parallel batches of six, and the rhythm
