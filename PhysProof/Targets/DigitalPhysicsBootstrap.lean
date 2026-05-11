@@ -723,6 +723,59 @@ theorem it_from_bit_not_LHV
   -- and prove the BF gap detector satisfies it; that requires connecting
   -- FiniteSpectrum to quantum measurement theory (out of current scope).
 
+/-- **UNCONDITIONAL "It from Bit" is not a local hidden variable theory — OPEN.**
+
+    Honest companion to the conditional-form `it_from_bit_not_LHV` above,
+    added per the session-247 `_unconditional` companion convention
+    (session 448 follow-up surfaced during Bootstrap §8 drafting).
+
+    The conditional form *takes* both halves as hypotheses (`h_bf`,
+    `h_bell`) and packages them into the conjunction; this is a valid
+    reduction lemma but not a stand-alone proof that "It from Bit" is
+    not an LHV theory. The unconditional form states the claim **without
+    smuggling the conclusion** as input:
+
+    *There exists a finite spectrum, a Brainfuck program, and a fuel
+    bound such that the program decides the spectrum's gap, AND
+    there is no local hidden variable model reproducing the singlet
+    correlations.*
+
+    Both conjuncts must be discharged *unconditionally*:
+    - The left conjunct discharges via `gapDetectorUnary_correct`
+      (`GapCorrectness.lean:325`) — the 102-instruction BF program,
+      acting on `encodeUnary` of the empty spectrum, returns the
+      expected bit. The witness `prog := gapDetectorUnaryAST` is
+      explicit; the fuel bound is the BF semantics' standard upper
+      bound for the program length and input size.
+    - The right conjunct discharges via Bell's theorem in
+      `PhysProof/Physics/Quantum/BellTheorem.lean:349`
+      (`bells_theorem`, sorry-free at HEAD): no LHV reproduces
+      the singlet correlations. The connecting `quantumCorrelation_singlet`
+      definition is in scope.
+
+    The proof is not in this file because both anchor lemmas reach
+    across module boundaries (`Foundations/ItFromBit/GapCorrectness` +
+    `Physics/Quantum/BellTheorem`) and Bell-side normalisation of
+    `LocalHiddenVariableModel` against the `bells_theorem` formulation
+    requires a per-binder adapter that has not been written.
+
+    Companion to the conditional-form `it_from_bit_not_LHV` above
+    (session 242 / session 448). -/
+theorem it_from_bit_not_LHV_unconditional :
+    (∃ spec : FiniteSpectrum, ∃ prog fuel,
+        bfRunOnInput prog (encodeUnary spec) fuel =
+          some [if hasGap spec then 1 else 0]) ∧
+    (¬ ∃ model : LocalHiddenVariableModel,
+         ∀ a b, model.correlation a b = quantumCorrelation_singlet a b) := by
+  sorry
+  -- NOTE: honest companion added session 448. The conditional-form
+  -- `it_from_bit_not_LHV` above takes both halves as inputs; this
+  -- unconditional version states them as the standalone conclusion.
+  -- Retirement path: combine `gapDetectorUnary_correct` (left conjunct,
+  -- explicit BF witness) with `bells_theorem` (right conjunct, adapter
+  -- from PhysProof's `LocalHiddenVariableModel` definition to the
+  -- `BellTheorem`-side `LHV` shape). Estimated 40-80 LOC bridge.
+
 /-- **Summary: PhysProof's position on digital physics criticisms.**
 
 Each field carries specific mathematical content — no bare Props.
