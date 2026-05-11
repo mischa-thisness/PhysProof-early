@@ -7688,6 +7688,38 @@ function renderDetail() {
   }
   html += '</div>';
 
+  // 1b. Pillar-paper link (between header and meta). If this node belongs
+  // to a pillar that has a published pillar paper, surface a one-line
+  // link to it under the title. Yang-Mills is the first pillar with a
+  // paper at /yang-mills; awareness + in-verse are already linked
+  // contextually elsewhere.
+  var _ymScopePrefixes = [
+    'Physics/QFT/',
+    'Targets/YangMillsMassGap',
+    'Targets/MassGapFromLattice',
+    'Targets/MassGapFromOS',
+    'Targets/ConstructiveProofChain',
+    'Targets/SpectralGapHierarchy',
+    'Targets/SpectralGapUndecidability',
+    'Foundations/InformationThermodynamics/',
+    'Foundations/Holography/',
+    'Foundations/Pregeometry/',
+    'Axioms/MathLibDebt' // the Clay axiom lives inline here
+  ];
+  var _nf = String(n.file || '');
+  var _isYMScope = _ymScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
+  if (_isYMScope) {
+    html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
+         +    '\u{1F4C4} '
+         +    '<a href="/yang-mills" target="_blank" rel="noopener" '
+         +       'style="color:var(--accent,#8b6914);border-bottom:1px dotted var(--accent,#8b6914);text-decoration:none" '
+         +       'title="Open the Yang-Mills pillar paper (HTML, MathJax-rendered)">'
+         +    'Yang-Mills Pillar Paper'
+         +    '</a>'
+         +    ' <span style="color:var(--text3);font-size:10px">— the dependency graph this node sits in</span>'
+         +  '</div>';
+  }
+
   // 2. Meta: status, difficulty, kind, sorrys, file — all inline
   html += '<div class="detail-meta">';
   html += '<span title="Proof status: open = unproved, done = proved, stuck = attempted but blocked">' + esc(n.status) + '</span>';

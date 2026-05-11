@@ -101,7 +101,7 @@ therefore reflects \Lean{HEAD} on a delay of one minute or less
 (deploy: a flat-file Cloudflare static-site push).
 
 The second rendering is the static Figure~\ref{fig:ym-subgraph} of
-this paper. It is produced by
+the paper. It is produced by
 \Lean{scripts/render-figure1-yang-mills.py}, a single Python script
 (stdlib + zero external dependencies) that reads \Lean{.sorry-db}
 directly, filters nodes to the Yang-Mills pillar scope (the
@@ -119,7 +119,7 @@ discrete renderable target; in the underlying source it lives inline in
 explicit about this convention.
 
 The static figure is pinned to a single commit. The build script for
-this paper (\Lean{Papers/yang-mills/build.sh}) records the
+the paper (\Lean{Papers/yang-mills/build.sh}) records the
 \Lean{git rev-parse HEAD} at PDF-compile time and embeds it as a
 metadata stamp in the SVG. A reader who clones the public mirror at
 \Lean{git.sr.ht/\~{}thisness-us/PhysProof-alpha} can check out that
@@ -203,7 +203,7 @@ cites a specific commit hash. The figure caption, the abstract's
 counts, and the \S\ref{sec:axioms} per-axiom use-counts are all
 verdicts at the paper's submission commit. The dashboard will
 continue to evolve --- nodes will close, axioms will retire, the
-honest count will rise --- but the paper's claims are pinned to one
+honest-count figure will rise --- but the paper's claims are pinned to one
 point in that evolution.
 
 Third, the schema is the source of truth. Adding a new node to the
@@ -228,5 +228,5 @@ against the public mirror naming the entry, and the project either
 revises the classification or defends it in the issue thread. The
 graph is the kernel-checkable object against which any future proof
 of the mass gap must be located. It is also the kernel-checkable
-object against which any reader's critique of \emph{this paper} can
+object against which any reader's critique of \emph{the paper} can
 be located.

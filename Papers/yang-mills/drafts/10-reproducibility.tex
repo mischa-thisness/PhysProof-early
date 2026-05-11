@@ -2,7 +2,7 @@
 % Slots into \section{\Lean{release-audit.py --pillar yang-mills}}\label{sec:repro} in main.tex.
 % Six subsections, ~800-1000 words. INSIGHT §10_command: single command lead.
 
-The discipline this paper has tried to keep is that every claim it makes
+The discipline the paper has tried to keep is that every claim it makes
 about the state of the dependency graph is reproducible by an outsider in
 under a minute, on a clean machine, with no Lean toolchain installed.
 This section names the one command that delivers on that claim,
@@ -12,7 +12,7 @@ read from.
 
 \subsection*{The one command}\label{sec:repro-command}
 
-Every per-node verdict cited in this paper is reproducible by
+Every per-node verdict cited in the paper is reproducible by
 \begin{verbatim}
 $ python3 scripts/release-audit.py --pillar yang-mills
 === Pillar 1 -- Yang-Mills Mass Gap ===
@@ -122,13 +122,13 @@ For interactive inspection of the dependency graph,
 reads, with click-through per-node modals showing the classifier
 breakdown, attempt history, and inbound/outbound import edges. The
 dashboard tracks \Lean{HEAD} continuously; a reader who wants the
-canonical state at the moment this paper went to press should use
+canonical state at the moment the paper went to press should use
 the commit hash cited in the SourceHut mirror and the script, not
 the live dashboard.
 
 \subsection*{Caveats}\label{sec:repro-caveats}
 
-The four data files are HEAD-pinned in the commit cited by this paper.
+The four data files are HEAD-pinned in the commit cited by the paper.
 A reader cloning at a later commit may see the audit emit different
 verdicts --- not because the script is unstable but because the
 underlying graph has moved. This is intentional: the dashboard and the

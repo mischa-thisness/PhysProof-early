@@ -11,6 +11,7 @@ import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
 import { AWARENESS_PAPER_HTML, AWARENESS_FIGURES } from './assets/awareness-paper.js';
 import { IN_VERSE_PAPER_HTML, IN_VERSE_FIGURES } from './assets/in-verse-paper.js';
+import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
 
 function escapeHtml(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -250,6 +251,30 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
         var ivFigSvg = IN_VERSE_FIGURES[ivFigName];
         if (!ivFigSvg) return new Response("Figure not found", { status: 404 });
         return new Response(ivFigSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // Yang-Mills paper — "The Yang-Mills Mass Gap: A Lean 4 Dependency Graph" (Papers/yang-mills/)
+      if (path === "/yang-mills" || path === "/yang-mills/") {
+        return new Response(YANG_MILLS_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/yang-mills/figures/") && path.endsWith(".svg")) {
+        var ymFigName = path.slice("/yang-mills/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(ymFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var ymFigSvg = YANG_MILLS_FIGURES[ymFigName];
+        if (!ymFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(ymFigSvg, {
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"

@@ -11,6 +11,7 @@
 %---------------------------------------------------------------------
 % §6.0 — Companion vs headline framing
 %---------------------------------------------------------------------
+\label{sec:capstones-framing}
 
 Two structural notes scope this section before the proofs begin. First,
 most entries below are explicit \Lean{*\_unconditional} companions to a
@@ -47,7 +48,7 @@ continuum limit, and the headline existence theorem). The conservative
 % §6.1 — Lattice Yang-Mills existence
 %---------------------------------------------------------------------
 
-\subsection*{§6.1 details}\label{sec:cap-1-body}
+\subsection*{§6.1 details}\label{sec:cap-1-body}\label{sec:cap-1}\label{sec:capstones-cap-1}
 
 The first capstone is the lattice-to-Wightman bridge. The Wilson
 lattice gauge theory \cite{wilson_1974} regularises Yang-Mills by
@@ -194,7 +195,7 @@ witness depth.
 % §6.2 — Reflection positivity (headline, not companion)
 %---------------------------------------------------------------------
 
-\subsection*{§6.2 details}\label{sec:cap-2-body}
+\subsection*{§6.2 details}\label{sec:cap-2-body}\label{sec:cap-2}\label{sec:capstones-cap-2}
 
 The second capstone is the Yang-Mills reflection-positivity property,
 OS2 in the Osterwalder--Schrader axiomatic system. It is a
@@ -328,7 +329,7 @@ guards.
 % §6.3 — Continuum limit
 %---------------------------------------------------------------------
 
-\subsection*{§6.3 details}\label{sec:cap-3-body}
+\subsection*{§6.3 details}\label{sec:cap-3-body}\label{sec:cap-3}\label{sec:capstones-cap-3}
 
 The third capstone is the continuum-limit predicate inhabitation. The
 \Lean{ContinuumMassGap} predicate (defined in
@@ -455,7 +456,7 @@ spacing $a$.
 % §6.4 — OS reconstruction (canonical: YM-specialised with mass gap)
 %---------------------------------------------------------------------
 
-\subsection*{§6.4 details}\label{sec:cap-4-body}
+\subsection*{§6.4 details}\label{sec:cap-4-body}\label{sec:cap-4}\label{sec:capstones-cap-4}
 
 The fourth capstone is the Osterwalder--Schrader reconstruction
 theorem with mass-gap transfer, specialised to the Yang-Mills field
@@ -605,7 +606,7 @@ encoding the Glimm--Jaffe Ch.~7 Perron--Frobenius argument.
 % §6.5 — Wightman / Haag-Kastler axioms
 %---------------------------------------------------------------------
 
-\subsection*{§6.5 details}\label{sec:cap-5-body}
+\subsection*{§6.5 details}\label{sec:cap-5-body}\label{sec:cap-5}\label{sec:capstones-cap-5}
 
 The fifth capstone is the Wightman-to-Haag--Kastler transfer ---
 algebraic quantum field theory's bridge from the operator-valued
@@ -753,7 +754,7 @@ naked-axiom dispatch.
 % §6.6 — Stone's theorem (specialized)
 %---------------------------------------------------------------------
 
-\subsection*{§6.6 details}\label{sec:cap-6-body}
+\subsection*{§6.6 details}\label{sec:cap-6-body}\label{sec:cap-6}\label{sec:capstones-cap-6}
 
 The sixth capstone is Stone's theorem in its full bijection form: the
 canonical equivalence between self-adjoint unbounded operators on a
@@ -908,7 +909,7 @@ self-adjoint operator $\leftrightarrow$ unitary-group equivalence
 % §6.7 — Transfer matrix
 %---------------------------------------------------------------------
 
-\subsection*{§6.7 details}\label{sec:cap-7-body}
+\subsection*{§6.7 details}\label{sec:cap-7-body}\label{sec:cap-7}\label{sec:capstones-cap-7}
 
 The seventh capstone is the lattice transfer matrix's positivity
 factorisation: the statement that the Wilson-action transfer matrix
@@ -1044,7 +1045,7 @@ Hamiltonian construction.
 % §6.8 — CPT theorem
 %---------------------------------------------------------------------
 
-\subsection*{§6.8 details}\label{sec:cap-8-body}
+\subsection*{§6.8 details}\label{sec:cap-8-body}\label{sec:cap-8}\label{sec:capstones-cap-8}
 
 The eighth capstone is the CPT theorem: every Wightman quantum field
 theory admits an antiunitary operator $\Theta$ on its Hilbert space
@@ -1199,7 +1200,7 @@ eventual axiom retirement.
 % §6.9 — Spectral-gap hierarchy
 %---------------------------------------------------------------------
 
-\subsection*{§6.9 details}\label{sec:cap-9-body}
+\subsection*{§6.9 details}\label{sec:cap-9-body}\label{sec:cap-9}\label{sec:capstones-cap-9}
 
 The ninth capstone is the spectral-gap hierarchy: the structural
 claim that the \Lean{HasMassGap} predicate, originally formulated for
@@ -1391,11 +1392,11 @@ well-definedness argument), and step~10 (Yang-Mills existence
 $+$ mass gap, which is the Clay axiom itself, treated in §8 as
 the open root). These omissions are by design: step~1 and step~2
 are structural shape, not capstones; step~10 is the open Clay
-content this paper scopes out. Read the 9-entry §6 roster as
+content the paper scopes out. Read the 9-entry §6 roster as
 ``every theorem the structural DAG carries that has substance
 beyond definitions and is not the Clay axiom itself.''
 
-\textbf{What \emph{honest count} buys.} Without the honest-count
+\textbf{What \emph{honest-count} buys.} Without the honest-count
 discipline of §4 the §6 roster would be unreadable: any of the
 nine capstones could in principle be ``proved'' by taking its
 conclusion as a hypothesis and returning the hypothesis. The
