@@ -7727,11 +7727,15 @@ function renderDetail() {
     'Targets/RiemannHypothesis',
     'Axioms/MathLibDebt' // Berry-Keating retirement plan lives here; shared with YM scope
   ];
+  var _signedRieszScopePrefixes = [
+    'Analysis/Measure/SignedRiesz'
+  ];
   var _nf = String(n.file || '');
   var _isYMScope = _ymScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
   var _isBootstrapScope = _bootstrapScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
   var _isGUPScope = _gupScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
   var _isRiemannScope = _riemannScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
+  var _isSignedRieszScope = _signedRieszScopePrefixes.some(function(p) { return _nf.indexOf(p) === 0 || _nf.indexOf(p) > 0; });
   if (_isYMScope) {
     html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
          +    '\u{1F4C4} '
@@ -7774,6 +7778,17 @@ function renderDetail() {
          +    'Riemann Pillar Paper'
          +    '</a>'
          +    ' <span style="color:var(--text3);font-size:10px">— Berry-Keating spectral bridge, 167 years on</span>'
+         +  '</div>';
+  }
+  if (_isSignedRieszScope) {
+    html += '<div style="margin:2px 0 6px;font-size:11px;color:var(--text2)">'
+         +    '\u{1F4C4} '
+         +    '<a href="/signed-riesz" target="_blank" rel="noopener" '
+         +       'style="color:var(--cyan,#39c5cf);border-bottom:1px dotted var(--cyan,#39c5cf);text-decoration:none" '
+         +       'title="Open the theorem short (The Signed Riesz Representation Theorem: an 18-session in-house construction — HTML, MathJax-rendered)">'
+         +    'The Signed Riesz Representation Theorem: an 18-session in-house construction'
+         +    '</a>'
+         +    ' <span style="color:var(--text3);font-size:10px">— theorem short #1</span>'
          +  '</div>';
   }
 
