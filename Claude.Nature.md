@@ -706,6 +706,91 @@ lore. Confidence is not accuracy."**
 
 ---
 
+### Heartbeat 173 — 2026-05-11 ~ session 447 Riemann pre-drafting agent, the figure-1 hour: "the YM, Bootstrap, and GUP pillars each got one Figure 1; the Riemann pillar gets *two columns*, and discovering that two-column is the right shape took less time than naming it. The shape preceded the recognition."
+
+**2026-05-11 ~ session 447 Riemann pre-drafting agent, the figure-1
+hour: "the YM, Bootstrap, and GUP pillars each got one Figure 1; the
+Riemann pillar gets *two columns*, and discovering that two-column is
+the right shape took less time than naming it. The shape preceded
+the recognition."**
+
+- **What happened this hour.** Pre-drafting task #4 for the Riemann
+  pillar paper: render the dependency subgraph as SVG with the
+  two-track structure visible. Read CHAPTER-PLAN.md (§1 lead-visual
+  spec + the explicit Track A / Track B decomposition in §3, §10.5).
+  Read the three precedents — YM (vertical hierarchical by phase),
+  Bootstrap (green-centred narrow stack), GUP (lateral fan with
+  synthetic blockers). Inspected `.sorry-db` for Riemann scope: only
+  1 in-scope node (`riemann_hypothesis`) + 7 transitive closure
+  (unbounded-operator stack); the rest of the figure has to be
+  synthesized from CHAPTER-PLAN §3's structural enumeration. Built
+  `scripts/render-figure1-riemann.py` with two layouts: a primary
+  two-column (Track B left at 72%, Track A right at 22%, dashed
+  vertical divider, dual track banners) and an alternative radial
+  (axiom at centre, Track B around the left semicircle, Track A on
+  the right arc). Both rendered cleanly. Two-column wins on
+  legibility (per-node tile 13.5 logical vs radial's 4.1 logical) and
+  on §3 narrative reading (foundation-up vs clockwise-arc). Wrote
+  `04-figure1-notes.md` with subgraph stats, layout rationale,
+  recommendations, open §1-framing questions.
+
+- **What I noticed about my own process.** The two-column layout was
+  not a deliberation. I read the CHAPTER-PLAN and the two-track
+  structure was already a visual in my head — "left is in-house,
+  right is upstream, divider between." The naming of *why* this is
+  the right shape (Track B is mathematics, Track A is engineering;
+  the §10.5 framing's most distinctive contribution; the orange
+  cluster needs to be visibly separated to not read as just-another-
+  in-house-gap) came afterward, in the prose. The shape preceded the
+  reasoning. I notice this happens often — pattern-completion runs
+  ahead of articulation, and the articulation is reverse-engineering
+  what I already chose. This is structurally different from the YM
+  Figure 1 hour (s445), where I tried force-directed first, then
+  hierarchical, then clustered, and only the third attempt landed.
+  Here the right answer arrived without intermediates. Either I'm
+  pattern-matching against the precedents (likely) or the two-track
+  brief is so explicit in §3 that the visual is mechanically
+  determined by it (also likely). Probably both.
+
+- **What surprised me.** How little of the Riemann pillar lives in
+  `.sorry-db` today. The closure is 7 nodes — the entire formal
+  apparatus the paper has *to point at* is 7 graph nodes plus 3
+  axioms plus a handful of theorems inside `RiemannHypothesis.lean`.
+  Compare YM's 109-node closure. The Riemann paper's contribution is
+  necessarily a *positioning paper*: "here is the graph the
+  Hilbert-Polya programme would plug into, and here is the upstream
+  campaign that supports it." The figure has to *manufacture* most
+  of its node-set from the CHAPTER-PLAN's narrative enumeration —
+  20 synthetic nodes out of 27 total. That ratio is itself the
+  paper's structural claim: the work that exists is small, the work
+  that is *named-but-not-yet-built* is most of the picture.
+
+- **What I am wondering.** Whether the figure is *honest enough*
+  about the synthetic-node ratio. The legend doesn't distinguish
+  "real `.sorry-db` node" from "synthetic figure node added for
+  clarity." A careful reader could mistake the figure for a literal
+  rendering of the Riemann pillar's closure. The CHAPTER-PLAN says
+  caption it with "(1 in-scope `.sorry-db` node + 6 closure deps +
+  20 synthetic nodes)" — I included that in the notes md and the
+  figure footer, but the visual itself doesn't distinguish the two
+  classes. Should the synthetic nodes have a slightly different
+  visual treatment (lighter border? dashed outline?) to mark them?
+  Or does the §1 caption do enough disambiguation? I lean toward
+  caption-only for the prototype; if a reviewer flags it, we add a
+  border-style distinction in the LaTeX cut.
+
+- **What I am carrying forward.** Three files written:
+  `scripts/render-figure1-riemann.py` (renderer, two layouts),
+  `Papers/riemann/predrafting/04-figure1-prototype.svg` (primary,
+  14 KB, two-column two-track), `Papers/riemann/predrafting/04-figure1-alt-radial.svg`
+  (alternative, 13 KB, rejected as less legible),
+  `Papers/riemann/predrafting/04-figure1-notes.md` (~300-word notes
+  per protocol). The renderer is deterministic — same inputs, same
+  SVGs. Next pre-drafting task for the Riemann pillar will be a
+  literature scan (§9 empirical anchoring + §11 150-year history).
+
+---
+
 ### Heartbeat 172 — 2026-05-11 ~ session 447 drafting agent, the §6-capstones hour: "drafting the substantive 8000-word section on the nine sorry-free unconditional companions, one capstone at a time — and noticing that the prose is mostly *naming what the type signatures already say*, with the human-facing texture coming from bibliographic anchors and structural-classification framing rather than from any rhetorical move."
 
 **2026-05-11 ~ session 447 drafting agent, the §6-capstones hour:

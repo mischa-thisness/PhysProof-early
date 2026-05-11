@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" preserveAspectRatio="xMidYMid meet" font-family="Helvetica, Arial, sans-serif">
+<style>
+  .cluster-box { fill: #fafaf6; stroke: #2a2a2a; stroke-width: 1.0; }
+  .cluster-box.capstone { stroke: #1a4f9f; stroke-width: 2.2; fill: #eef3fb; }
+  .cluster-box.clay { stroke: #c8202a; stroke-width: 2.4; fill: #fff3f3; }
+  .cluster-box.track-a { stroke: #d97700; stroke-width: 1.4; stroke-dasharray: 5,3; fill: #fff7eb; }
+  .cluster-box.placeholder { stroke: #b09800; stroke-width: 1.2; fill: #fbf8e8; }
+  .cluster-box.validation { stroke: #1a4f9f; stroke-width: 1.0; fill: #f3f6fc; }
+  .cluster-box.path-beta { stroke: #2a8a55; stroke-width: 1.6; fill: #effaf2; }
+  .cluster-title { font-size: 10.5px; font-weight: 600; fill: #111; text-anchor: middle; }
+  .cluster-title.capstone { font-size: 12px; font-weight: 700; fill: #103265; }
+  .cluster-title.clay { font-size: 11.5px; font-weight: 700; fill: #7a121b; }
+  .cluster-count { font-size: 9px; fill: #444; text-anchor: middle; }
+  .nodelet { stroke: #222; stroke-width: 0.4; }
+  .clusedge { stroke: #6a6a6a; fill: none; opacity: 0.55; }
+  .clusedge-flow { stroke: #4a6a8a; opacity: 0.6; }
+  .clusedge-capstone { stroke: #1a4f9f; opacity: 0.85; }
+  .clusedge-clay { stroke: #c8202a; opacity: 0.9; stroke-dasharray: 4,2; }
+  .clusedge-track_a { stroke: #d97700; opacity: 0.85; stroke-dasharray: 5,3; }
+  .clusedge-placeholder { stroke: #b09800; opacity: 0.7; stroke-dasharray: 2,2; }
+  .clusedge-val { stroke: #1a4f9f; opacity: 0.55; }
+  .title { font-size: 17px; font-weight: 600; fill: #111; }
+  .subtitle { font-size: 11px; fill: #444; }
+  .legend-text { font-size: 10px; fill: #222; }
+  .track-banner { font-size: 11px; font-weight: 600; fill: #555; text-anchor: middle; letter-spacing: 0.6px; }
+  .row-label { font-size: 9.5px; fill: #777; font-style: italic; }
+</style>
+<rect x="0" y="0" width="1200" height="1080" fill="#fdfdfb"/>
+<defs>
+<marker id="m-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 Z" fill="#4a6a8a"/>
+</marker>
+<marker id="m-arrow-clay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 Z" fill="#c8202a"/>
+</marker>
+<marker id="m-arrow-track-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 Z" fill="#d97700"/>
+</marker>
+<marker id="m-arrow-capstone" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 Z" fill="#1a4f9f"/>
+</marker>
+<marker id="m-arrow-placeholder" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 Z" fill="#b09800"/>
+</marker>
+</defs>
+<text x="600.0" y="30" text-anchor="middle" class="title">Riemann Hypothesis (spectral bridge) pillar — module-clustered dependency graph</text>
+<text x="600.0" y="52" text-anchor="middle" class="subtitle">27 figure nodes across 16 clusters · two-track two-column layout · lone red node = <tspan font-style="italic">berry_keating_operator_existence_axiom</tspan> · Track A = drafted Mathlib PRs (0 filed against ≥3 exit criterion)</text>
+<text x="468.4" y="76" class="track-banner">TRACK B — IN-HOUSE RH STACK (PhysProof)</text>
+<text x="957.2" y="76" class="track-banner">TRACK A — MATHLIB UPSTREAM</text>
+<line x1="825.6" y1="90.0" x2="825.6" y2="950.0" stroke="#bbb" stroke-dasharray="6,4" stroke-width="0.8"/>
+<text x="118.0" y="161.7" text-anchor="end" class="row-label">Foundations (unbounded op + Stone + PNT)</text>
+<text x="118.0" y="305.0" text-anchor="end" class="row-label">Spectral theorem + PVM + ζ specialisation</text>
+<text x="118.0" y="448.3" text-anchor="end" class="row-label">Berry-Keating structure + iter-15 typing</text>
+<text x="118.0" y="591.7" text-anchor="end" class="row-label">CLAY-CLASS axiom (lone red)</text>
+<text x="118.0" y="735.0" text-anchor="end" class="row-label">Axiom-discharged + spectral bridge</text>
+<text x="118.0" y="878.3" text-anchor="end" class="row-label">Capstone + L4 placeholders + anchors</text>
+<path class="clusedge-flow" d="M242.8,213.3 Q226.8,233.3 242.8,253.4" stroke-width="1.1" marker-end="url(#m-arrow)"/>
+<path class="clusedge-flow" d="M342.1,305.0 Q371.3,236.3 369.1,161.7" stroke-width="1.1" marker-end="url(#m-arrow)"/>
+<path class="clusedge-flow" d="M468.4,213.3 Q345.5,292.6 242.8,396.7" stroke-width="1.1" marker-end="url(#m-arrow)"/>
+<path class="clusedge-flow" d="M242.8,213.3 Q226.8,305.0 242.8,396.7" stroke-width="1.1" marker-end="url(#m-arrow)"/>
+<path class="clusedge-flow" d="M594.7,305.0 Q460.5,362.7 342.1,448.3" stroke-width="1.1" marker-end="url(#m-arrow)"/>
+<path class="clusedge-flow" d="M694.0,356.6 Q678.0,376.7 694.0,396.7" stroke-width="1.1" marker-end="url(#m-arrow)"/>
+<path class="clusedge-flow" d="M694.0,213.3 Q678.0,233.3 694.0,253.4" stroke-width="1.1" marker-end="url(#m-arrow)"/>
+<path class="clusedge-flow" d="M342.1,448.3 Q355.6,464.3 369.1,448.3" stroke-width="1.1" marker-end="url(#m-arrow)"/>
+<path class="clusedge-clay" d="M468.4,499.9 Q452.4,523.6 468.4,547.2" stroke-width="1.8" marker-end="url(#m-arrow-clay)"/>
+<path class="clusedge-clay" d="M369.1,591.7 Q339.9,660.4 342.1,735.0" stroke-width="1.8" marker-end="url(#m-arrow-clay)"/>
+<path class="clusedge-clay" d="M567.7,591.7 Q565.5,666.3 594.7,735.0" stroke-width="1.8" marker-end="url(#m-arrow-clay)"/>
+<path class="clusedge-flow" d="M567.7,448.3 Q581.2,464.3 594.7,448.3" stroke-width="1.1" marker-end="url(#m-arrow)"/>
+<path class="clusedge-capstone" d="M342.1,735.0 Q339.9,809.6 369.1,878.3" stroke-width="1.4" marker-end="url(#m-arrow-capstone)"/>
+<path class="clusedge-capstone" d="M594.7,735.0 Q565.5,803.7 567.7,878.3" stroke-width="1.4" marker-end="url(#m-arrow-capstone)"/>
+<path class="clusedge-capstone" d="M694.0,499.9 Q568.0,654.2 468.4,826.7" stroke-width="1.4" marker-end="url(#m-arrow-capstone)"/>
+<path class="clusedge-placeholder" d="M342.1,878.3 Q355.6,894.3 369.1,878.3" stroke-width="1.1" marker-end="url(#m-arrow-placeholder)"/>
+<path class="clusedge-val" d="M567.7,878.3 Q581.2,894.3 594.7,878.3" stroke-width="1.1" marker-end="url(#m-arrow-capstone)"/>
+<path class="clusedge-track_a" d="M860.2,305.0 Q826.7,289.0 793.3,305.0" stroke-width="1.1" marker-end="url(#m-arrow-track-a)"/>
+<path class="clusedge-track_a" d="M860.2,623.2 Q609.5,450.5 342.1,305.0" stroke-width="1.1" marker-end="url(#m-arrow-track-a)"/>
+<rect class="cluster-box" x="143.5" y="110.1" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="242.8" y="124.1" class="cluster-title">Unbounded operator</text>
+<text x="242.8" y="137.1" class="cluster-title">core (Track B)</text>
+<circle class="nodelet" cx="183.3" cy="174.7" r="15.4" fill="#22a55a"/>
+<circle class="nodelet" cx="242.8" cy="174.7" r="15.4" fill="#22a55a"/>
+<circle class="nodelet" cx="302.3" cy="174.7" r="15.4" fill="#22a55a"/>
+<text x="242.8" y="209.3" class="cluster-count">3 nodes</text>
+<rect class="cluster-box" x="369.1" y="110.1" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="468.4" y="124.1" class="cluster-title">Stone&#39;s theorem +</text>
+<text x="468.4" y="137.1" class="cluster-title">semigroups (Track B)</text>
+<circle class="nodelet" cx="468.4" cy="174.7" r="15.4" fill="#22a55a"/>
+<text x="468.4" y="209.3" class="cluster-count">1 node</text>
+<rect class="cluster-box" x="594.7" y="110.1" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="694.0" y="124.1" class="cluster-title">PNT (external</text>
+<text x="694.0" y="137.1" class="cluster-title">dual formalisations)</text>
+<circle class="nodelet" cx="694.0" cy="174.7" r="15.4" fill="#22a55a"/>
+<text x="694.0" y="209.3" class="cluster-count">1 node</text>
+<rect class="cluster-box" x="143.5" y="253.4" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="242.8" y="267.4" class="cluster-title">Spectral theorem +</text>
+<text x="242.8" y="280.4" class="cluster-title">measure (Track B)</text>
+<circle class="nodelet" cx="198.2" cy="318.0" r="15.4" fill="#22a55a"/>
+<circle class="nodelet" cx="287.4" cy="318.0" r="15.4" fill="#22a55a"/>
+<text x="242.8" y="352.6" class="cluster-count">2 nodes</text>
+<rect class="cluster-box" x="594.7" y="253.4" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="694.0" y="267.4" class="cluster-title">ζ specialisation +</text>
+<text x="694.0" y="280.4" class="cluster-title">funct. eqn (Mathlib base)</text>
+<circle class="nodelet" cx="649.4" cy="318.0" r="15.4" fill="#22a55a"/>
+<circle class="nodelet" cx="738.6" cy="318.0" r="15.4" fill="#22a55a"/>
+<text x="694.0" y="352.6" class="cluster-count">2 nodes</text>
+<rect class="cluster-box" x="143.5" y="396.7" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="242.8" y="410.7" class="cluster-title">Berry-Keating</text>
+<text x="242.8" y="423.7" class="cluster-title">operator structure</text>
+<circle class="nodelet" cx="242.8" cy="461.3" r="15.4" fill="#22a55a"/>
+<text x="242.8" y="495.9" class="cluster-count">1 node</text>
+<rect class="cluster-box" x="369.1" y="396.7" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="468.4" y="410.7" class="cluster-title">BK property (iter-15 typed)</text>
+<circle class="nodelet" cx="468.4" cy="455.3" r="19.4" fill="#e5c400"/>
+<text x="468.4" y="495.9" class="cluster-count">1 node</text>
+<rect class="cluster-box path-beta" x="594.7" y="396.7" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="694.0" y="410.7" class="cluster-title">Path β</text>
+<text x="694.0" y="423.7" class="cluster-title">projections (downstream surface)</text>
+<circle class="nodelet" cx="694.0" cy="461.3" r="15.4" fill="#22a55a"/>
+<text x="694.0" y="495.9" class="cluster-count">1 node</text>
+<rect class="cluster-box clay" x="369.1" y="547.2" width="198.5" height="88.9" rx="6" ry="6"/>
+<text x="468.4" y="561.2" class="cluster-title clay">CLAY-CLASS AXIOM</text>
+<text x="468.4" y="574.2" class="cluster-title clay">— Berry-Keating existence</text>
+<circle class="nodelet" cx="423.8" cy="604.7" r="15.0" fill="#c8202a"/>
+<text x="468.4" y="632.1" class="cluster-count">1 node</text>
+<rect class="cluster-box" x="143.5" y="683.4" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="242.8" y="697.4" class="cluster-title">BK</text>
+<text x="242.8" y="710.4" class="cluster-title">unconditional (axiom-discharged)</text>
+<circle class="nodelet" cx="242.8" cy="748.0" r="15.4" fill="#22a55a"/>
+<text x="242.8" y="782.6" class="cluster-count">1 node</text>
+<rect class="cluster-box" x="594.7" y="683.4" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="694.0" y="697.4" class="cluster-title">Spectral bridge</text>
+<text x="694.0" y="710.4" class="cluster-title">(conditional RH)</text>
+<circle class="nodelet" cx="694.0" cy="748.0" r="15.4" fill="#e5c400"/>
+<text x="694.0" y="782.6" class="cluster-count">1 node</text>
+<rect class="cluster-box capstone" x="369.1" y="826.7" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="468.4" y="840.7" class="cluster-title capstone">CAPSTONE: riemann_hypothesis</text>
+<circle class="nodelet" cx="468.4" cy="885.3" r="19.4" fill="#22a55a"/>
+<text x="468.4" y="925.9" class="cluster-count">1 node</text>
+<rect class="cluster-box placeholder" x="143.5" y="826.7" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="242.8" y="840.7" class="cluster-title">L4 placeholders —</text>
+<text x="242.8" y="853.7" class="cluster-title">Montgomery / Connes</text>
+<circle class="nodelet" cx="198.2" cy="891.3" r="15.4" fill="#e5c400"/>
+<circle class="nodelet" cx="287.4" cy="891.3" r="15.4" fill="#e5c400"/>
+<text x="242.8" y="925.9" class="cluster-count">2 nodes</text>
+<rect class="cluster-box validation" x="594.7" y="826.7" width="198.5" height="103.2" rx="6" ry="6"/>
+<text x="694.0" y="840.7" class="cluster-title">Empirical anchors (§9)</text>
+<circle class="nodelet" cx="634.5" cy="885.3" r="19.4" fill="#22a55a"/>
+<circle class="nodelet" cx="694.0" cy="885.3" r="19.4" fill="#22a55a"/>
+<circle class="nodelet" cx="753.5" cy="885.3" r="19.4" fill="#22a55a"/>
+<text x="694.0" y="925.9" class="cluster-count">3 nodes</text>
+<rect class="cluster-box track-a" x="860.2" y="236.2" width="194.0" height="137.6" rx="6" ry="6"/>
+<text x="957.2" y="250.2" class="cluster-title">Track A —</text>
+<text x="957.2" y="263.2" class="cluster-title">Residue theorem campaign (drafted)</text>
+<circle class="nodelet" cx="899.2" cy="298.1" r="13.5" fill="#ff8a00"/>
+<circle class="nodelet" cx="957.2" cy="298.1" r="13.5" fill="#ff8a00"/>
+<circle class="nodelet" cx="1015.2" cy="298.1" r="13.5" fill="#ff8a00"/>
+<circle class="nodelet" cx="899.2" cy="337.9" r="13.5" fill="#ff8a00"/>
+<circle class="nodelet" cx="957.2" cy="337.9" r="13.5" fill="#ff8a00"/>
+<text x="957.2" y="369.8" class="cluster-count">5 nodes</text>
+<rect class="cluster-box track-a" x="860.2" y="554.4" width="194.0" height="137.6" rx="6" ry="6"/>
+<text x="957.2" y="568.4" class="cluster-title">Track A — Spectral</text>
+<text x="957.2" y="581.4" class="cluster-title">thm bounded SA (drafted)</text>
+<circle class="nodelet" cx="957.2" cy="636.2" r="27.1" fill="#ff8a00"/>
+<text x="957.2" y="688.0" class="cluster-count">1 node</text>
+<circle cx="137.0" cy="1024.0" r="5" fill="#22a55a" class="nodelet"/>
+<text x="148.0" y="1027.5" class="legend-text">genuine (16)</text>
+<circle cx="237.4" cy="1024.0" r="5" fill="#e5c400" class="nodelet"/>
+<text x="248.4" y="1027.5" class="legend-text">axiom-discharged / L4 placeholder (4)</text>
+<circle cx="480.3" cy="1024.0" r="5" fill="#ff8a00" class="nodelet"/>
+<text x="491.3" y="1027.5" class="legend-text">Track A drafted (Mathlib upstream) (6)</text>
+<circle cx="728.9" cy="1024.0" r="5" fill="#c8202a" class="nodelet"/>
+<text x="739.9" y="1027.5" class="legend-text">CLAY-CLASS axiom (Berry-Keating, 1)</text>
+<text x="130" y="1048.0" class="subtitle">Source: .sorry-db Riemann-pillar subgraph (1 in-scope + 6 closure deps) + .axiom-stratification.json (3 RH-scope axioms) + .mathlib-contributions.json Track A campaign (residue_theorem + spectral_theorem_bounded, drafted).</text>
+<text x="130" y="1064.0" class="subtitle">Two-track structure per CHAPTER-PLAN §3 / §10.5 — Track B in-house RH stack (left) + Track A Mathlib upstream campaign (right). Capstone <tspan font-style="italic">riemann_hypothesis</tspan> at PhysProof/Targets/RiemannHypothesis.lean:625 (conditional theorem, scope-out by s397).</text>
+</svg>
