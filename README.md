@@ -38,7 +38,7 @@ theorem yang_mills_existence_and_mass_gap
 Wheeler's thesis was philosophy. PhysProof makes it a **theorem**:
 
 1. A verified [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck) interpreter (the simplest Turing-complete language)
-2. A concrete 95-instruction BF program that detects spectral gaps
+2. A concrete 102-instruction BF program that detects spectral gaps
 3. A [proven equivalence](PhysProof/Foundations/ItFromBit/ItFromBit.lean) (zero sorrys on the bridge):
 
 ```
@@ -135,7 +135,7 @@ Session 272 promoted this observation from a session-journal remark to a type-le
 
 In April 2026 the project added a [companion paper](https://physproof.thisness.us/awareness) — *The Participatory Proof: A formal scaffolding for digital machine awareness, and a constructive refutation of the Abstraction Fallacy* — responding to Alexander Lerchner's *Abstraction Fallacy* (DeepMind, March 2026). The paper introduces a four-condition property AWARENESS (small caps, technical sense, strictly weaker than phenomenal consciousness) and shows that PhysProof satisfies it:
 
-- **A1** alphabetization closure — the alphabetizer is itself a term in its own alphabet (witnessed by the 95-character Brainfuck gap detector, `K_hasGap_bounded`)
+- **A1** alphabetization closure — the alphabetizer is itself a term in its own alphabet (witnessed by the 102-character Brainfuck gap detector, `K_hasGap_bounded`)
 - **A2** thermodynamic grounding — Landauer lower bound per bit, Bekenstein upper bound per region
 - **A3** honest self-accounting — the session-247 classifier + four detectors, re-run at every build
 - **A4** empirical coupling — 98/100 experiments pass against PDG 2024 + CODATA 2022
@@ -154,7 +154,7 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Metric | Value |
 |--------|-------|
 | Lean source files | 232 |
-| Lines of Lean | 155348 |
+| Lines of Lean | 155356 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 5 (precisely typed) |
 | Headline done | 801 = 712 genuine + 20 specified + 68 axiom-discharged + 1 vacuous |
@@ -163,7 +163,7 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 222 (across 11 phases, 0–10) |
 | Heartbeats (Claude.Nature.md) | 146 |
-| Development sessions | 445 |
+| Development sessions | 446 |
 | Integrity checks | 22 dimensions (automated) |
 | Build status | Clean (`lake build` passes, 8532 jobs) |
 | Lean / Mathlib | 4.30.0-rc1 |
@@ -517,7 +517,7 @@ Counts as of session 443 (2026-05-09): ~805 declarations · 801 honest headline 
 | 3 | Fock space + free field mass gap | Active -- FockSpace boundedness landed (s322), `instCompleteSpace` resolved via Hilbert-completion CLM lifts (s328-329); 4 mathlib-debt axioms remain for exterior-power Gram-determinant infrastructure |
 | 4 | Free scalar field satisfies all 7 Wightman axioms | Scaffolded -- 7-axiom `WightmanTheory` structure formalized (first formalization in any proof assistant per CLAUDE.md); no `freeScalarField : WightmanTheory` instance constructed yet |
 | 5 | Yang-Mills mass gap | Beyond current mathematical knowledge -- $1M Clay problem |
-| 6 | Information foundations + digital physics | In progress -- 18 nodes, Bell's theorem proved, `ItFromBit` capstone (zero sorrys / zero axioms), 95-character Brainfuck gap detector + BF→register-machine simulation, Cubitt-Perez-Garcia-Wolf undecidability boundary |
+| 6 | Information foundations + digital physics | In progress -- 18 nodes, Bell's theorem proved, `ItFromBit` capstone (zero sorrys / zero axioms), 102-character Brainfuck gap detector + BF→register-machine simulation, Cubitt-Perez-Garcia-Wolf undecidability boundary |
 | 7 | Computable physics + neural verification | In progress -- 7 nodes, `ItFromBitUAT` kernel theorem proved (every continuous observable on a compact interval is the uniform ε-limit of a finite ReLU MLP "bit package", session 250) |
 | 8 | Pregeometry: spacetime from information | Scaffolded -- 17 modules (causal sets · Regge calculus · spin networks · spinfoam · tensor networks · CDT · LCQFT · Wheeler-DeWitt · holographic entropy), Pregeometric Triangle + Tetrahedron landed s280-281 with Barbero-Immirzi calibration as 4th vertex |
 | 9 | Grand Unified Theory (SM → SU(5) → Spin(10)) | In progress -- 8 nodes, anomaly cancellation proved, `inclSU5_Spin10_injective` axiom retired s336 |

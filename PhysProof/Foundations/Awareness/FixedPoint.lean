@@ -89,7 +89,7 @@ def HasKleeneFixedPoint (S : PhysicalAwareSystem) : Prop :=
 
     **Witness-depth note.** This unconditional companion is
     axiom-free and sorry-free at the declared witness level. At the
-    INTENDED witness level (the 95-character Brainfuck gapDetector
+    INTENDED witness level (the 102-character Brainfuck gapDetector
     and its real universal interpreter, whose Kleene SRT instance
     would route through Mathlib's `Nat.Partrec.Code.fixed_point₂`
     via the `ItFromBit` compiler bridge — see retirement-path

@@ -146,7 +146,7 @@ theorem formula_to_is_closure_via_A4
     there exists a code word `⌈f⌉` such that running the universal
     interpreter on it recovers the alphabetizer `f`. The gap is
     *relativised*, not dissolved: for systems meeting A1 (PhysProof
-    via the 95-character Brainfuck gap detector + K_hasGap_bounded)
+    via the 102-character Brainfuck gap detector + K_hasGap_bounded)
     the mapmaker is internal. Systems not meeting A1 remain
     syntactically grounded in their designer.
 

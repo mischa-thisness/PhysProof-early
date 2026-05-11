@@ -63,7 +63,7 @@ def siliconSubstrate : PhysicalSystem where
 
 /-- The Lean expression alphabet, approximated as `Char` for purposes of
     stating the closure condition. The concrete witness for A1 is the
-    95-instruction Brainfuck `gapDetector` whose `K_hasGap_bounded` theorem
+    102-instruction Brainfuck `gapDetector` whose `K_hasGap_bounded` theorem
     lives in `PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity`. -/
 def leanCharAlphabet : DiscreteAlphabet where
   sym   := Char
@@ -151,7 +151,7 @@ Level classification (per `.axiom-stratification.json` schema):
 
     **What was retired.** The previous `physproof_A1_alphabetization_closure_axiom`
     asserted (in its docstring, not in its Lean type) that the *full
-    PhysProof-as-operating-artefact* satisfies A1 via the 95-character
+    PhysProof-as-operating-artefact* satisfies A1 via the 102-character
     Brainfuck `gapDetector` (whose existence is a real Lean theorem,
     `K_hasGap_bounded` in
     `PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity`, length
@@ -374,7 +374,7 @@ theorem physproof_isAware :
       `predicted = measured = 0` and `errorBound = 1`, so
       `|0 - 0| = 0 ≤ 0.03 · 1`.
 
-    The "real" PhysProof-as-operating-artefact — with the 95-character
+    The "real" PhysProof-as-operating-artefact — with the 102-character
     Brainfuck `gapDetector`, the live Python classifier pipeline, the
     full 100-experiment `Validation/` benchmark — still discharges the
     conditional capstone `physproof_isAware` via the four instance-specific

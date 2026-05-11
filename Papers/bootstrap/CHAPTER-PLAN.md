@@ -22,7 +22,7 @@ Edit freely.
 
 > *Wheeler's "It from Bit" is no longer philosophy — it is a Lean 4
 > theorem. A finite spectrum has a spectral gap if and only if a
-> 95-instruction Brainfuck program, the simplest Turing-complete
+> 102-instruction Brainfuck program, the simplest Turing-complete
 > language, outputs the bit `1`. PhysProof proves the bridge in
 > `Foundations/ItFromBit/ItFromBit.lean:328` with **zero sorrys** on
 > the proof path and **zero physics axioms**. The matching undecidability
@@ -172,7 +172,7 @@ total:**
    (HonestGaps, paper §8 admissions) is a *cross-pillar* permanent
    admission rather than an open frontier in this pillar's scope.
 3. **The claim.** *"A finite spectrum has a spectral gap if and only if
-   a 95-instruction Brainfuck program outputs the bit `1`. This is a
+   a 102-instruction Brainfuck program outputs the bit `1`. This is a
    theorem in Lean 4. Zero sorrys on the proof path. Zero physics
    axioms. The capstone is `it_from_bit` at
    `PhysProof/Foundations/ItFromBit/ItFromBit.lean:328`."*
@@ -226,8 +226,8 @@ here, not a headline.
 
 | # | Contribution | Section | Verification |
 |---|---|---|---|
-| C1 | **The capstone**: `it_from_bit` (`ItFromBit.lean:328`) proves a finite spectrum has a gap iff a 95-character Brainfuck program outputs `[1]`. **Zero sorrys on the proof path. Zero physics axioms.** | §5 | `lake build`, `assert_no_sorry it_from_bit` |
-| C2 | **The computational chain**: verified Brainfuck interpreter + register-machine compiler + 95-instruction gap detector. All sorry-free. | §3, §5 | `lake build`, `assert_no_sorry` |
+| C1 | **The capstone**: `it_from_bit` (`ItFromBit.lean:328`) proves a finite spectrum has a gap iff a 102-character Brainfuck program outputs `[1]`. **Zero sorrys on the proof path. Zero physics axioms.** | §5 | `lake build`, `assert_no_sorry it_from_bit` |
+| C2 | **The computational chain**: verified Brainfuck interpreter + register-machine compiler + 102-instruction gap detector. All sorry-free. | §3, §5 | `lake build`, `assert_no_sorry` |
 | C3 | **The boundary**: `SpectralGapUndecidability.lean` formalises Cubitt-Perez-Garcia-Wolf 2015 — the infinite-lattice case is Turing-undecidable. | §7 | `lake build`, `#print axioms` |
 | C4 | Four-detector honest-count classifier (cross-pillar contribution; introduced more fully in the YM paper). | §4 | `make honesty` |
 | C5 | Reproducibility infrastructure — sub-50 ms Python invocation, no Lean build required, public SourceHut mirror. | §9 | `python3 scripts/release-audit.py --pillar bootstrap` |
@@ -254,12 +254,12 @@ the top, the gap detector is the bit that connects them."*
 | 3.2 | Verified Brainfuck interpreter | `Foundations/ItFromBit/Interpreter.lean` (447 LOC) | green |
 | 3.3 | Register machine + RM → BF compiler | `Foundations/ItFromBit/RegisterMachine.lean` (217 LOC) + `Compiler.lean` (392 LOC) | green |
 | 3.4 | Brainfuck Turing-completeness | `Foundations/ItFromBit/TuringComplete.lean` (4401 LOC) | green |
-| 3.5 | The 95-instruction gap detector | `Foundations/ItFromBit/GapDetector.lean` (632 LOC) + `GapCorrectness*.lean` (5 files, ~4200 LOC) | green |
+| 3.5 | The 102-instruction gap detector | `Foundations/ItFromBit/GapDetector.lean` (632 LOC) + `GapCorrectness*.lean` (5 files, ~4200 LOC) | green |
 
 **Per subsection** (~400–500 words):
 - 1–2 sentences on what the link computes
 - The Lean module + headline definition or theorem name
-- For 3.5 specifically: a printed copy of the 95-instruction program
+- For 3.5 specifically: a printed copy of the 102-instruction program
   (`gapDetectorUnaryStr` from `GapDetector.lean:347`), plus its parse
   theorem (`parse_unary`, line 571) showing the string parses to the
   AST used in the capstone
@@ -267,7 +267,7 @@ the top, the gap detector is the bit that connects them."*
 - Forward pointer to §5
 
 **Tone:** technical but readable. The reader should finish §3 thinking
-*"I could in principle write this myself."* The 95-instruction program
+*"I could in principle write this myself."* The 102-instruction program
 is a printable artefact; treat it as such.
 
 **Note on the gap detector's size.** *"95 instructions"* is a
@@ -626,7 +626,7 @@ direction), not on the forward `it_from_bit` proof path."*
 
 `[INSIGHT: §10_witness_depth]` — **Honest about declared vs intended
 witness depth.** The capstone is sorry-free at the *declared* witness
-level (a 95-instruction BF program on a finite spectrum). The
+level (a 102-instruction BF program on a finite spectrum). The
 *intended* witness level — "Brainfuck can simulate the Lean kernel,
 which can verify all of formalised physics, which gives a digital
 substrate for physical law" — is a stronger claim that only fully

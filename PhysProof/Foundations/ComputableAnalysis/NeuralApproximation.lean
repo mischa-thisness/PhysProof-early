@@ -31,7 +31,7 @@ CertifiedApprox certificates for continuous spectral computations.
 
 ## Philosophy: from 95 characters to certified approximation
 
-The BF gap detector is a 95-character program that decides gaps in
+The BF gap detector is a 102-character program that decides gaps in
 FINITE spectra exactly. A neural network is a smooth function that
 approximates gap detection in CONTINUOUS spectra approximately. The
 CertifiedNeuralApprox structure makes the approximation PROVABLY

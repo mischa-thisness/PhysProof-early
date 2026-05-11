@@ -726,7 +726,7 @@ The CORRECT Schnorr equivalence is `EffectiveMLRandom ↔ isIncompressible`:
 /-- **Bridge 10: The spectral gap is compressible information.**
 
 The `hasGap` predicate on a `FiniteSpectrum` (from GapDetector.lean)
-is a 1-bit output — maximally compressed. The 95-character BF program
+is a 1-bit output — maximally compressed. The 102-character BF program
 extracts this single bit from the full spectrum.
 
 In Martin-Lof randomness terms: the gap question is the COMPRESSIBLE

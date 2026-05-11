@@ -5,7 +5,7 @@ phase: 0
 difficulty: hard
 blocks: bf_gap_correctness
 blockedBy: bf_interpreter
-desc: Concrete 95-character BF program that detects spectral gaps in finite spectra, with unary and bitmap encodings
+desc: Concrete 102-character BF program that detects spectral gaps in finite spectra, with unary and bitmap encodings
 relevance: The "bit" in "It from Bit": a BF program that computes whether a finite spectrum has a mass gap. Verified on 4 test spectra via #eval.
 diffRationale: Hard. Designing a correct BF program for gap detection requires creative algorithm design within severe constraints. 3 open sorrys (bitmap AST, bitmap string, parse_bitmap).
 ref: Wheeler (1990); Clay Mathematics Institute, Yang-Mills problem
@@ -79,7 +79,7 @@ PAPER: Wheeler 1990
   arxiv: 1009.0518v1
   abstract: Observations with the Hubble Space Telescope (HST), conducted since 1990, now offer an unprecedented glimpse into fast astrophysical shocks in the young remnant of supernova 1987A. Comparing observations taken in 2010 using the refurbished instrum...
   open_access: https://doi.org/10.1126/science.1192134
-  "Information, Physics, Quantum: The Search for Links. The gap detector is the 'bit' in 'It from Bit': a concrete 95-instruction BF program that answers the yes/no question 'does this spectrum have a gap?'"
+  "Information, Physics, Quantum: The Search for Links. The gap detector is the 'bit' in 'It from Bit': a concrete 102-instruction BF program that answers the yes/no question 'does this spectrum have a gap?'"
 
 OPEN: Jaffe & Witten 2000
   url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/

@@ -688,7 +688,7 @@ def RatHermitian.computableSpectralGap {n : ℕ} (H : RatHermitian n)
 
     This connects the computable spectral analysis to the BF gap
     detector from GapDetector.lean: first compute eigenvalues,
-    then discretize, then run the 95-character BF program.
+    then discretize, then run the 102-character BF program.
 
     `scale` controls the resolution: eigenvalue λ is mapped to
     ⌊λ * scale⌋.toNat. A larger scale preserves more information

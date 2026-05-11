@@ -112,7 +112,7 @@ interpreter simulating another incurs at most constant overhead in complexity
 (kolmogorov_simulate_le, proved by chaining Nat.find_le with the simulation bound), and
 the full invariance theorem showing mutual simulation implies complexity agreement up to
 max(c_12, c_21). The file's most striking contribution is its bridge to physics: a
-concrete 95-instruction Brainfuck program that detects spectral gaps serves as a witness
+concrete 102-instruction Brainfuck program that detects spectral gaps serves as a witness
 for K(hasGap) <= 95, verified by native_decide, quantifying Wheeler's "It from Bit"
 thesis — the spectral gap, a deep physical property relevant to the Yang-Mills mass gap
 problem, has remarkably low descriptive complexity. All theorems in this file are fully
@@ -196,7 +196,7 @@ the BF interpreter, is at most 95 — the length of the gap detector
 BF program from GapDetector.lean.
 
 The BF program `gapDetectorUnaryAST` IS the witness: it is a concrete
-95-instruction program that computes `hasGap` on unary-encoded spectra.
+102-instruction program that computes `hasGap` on unary-encoded spectra.
 Its existence proves that the spectral gap question has low descriptive
 complexity.
 

@@ -13,7 +13,7 @@ relationship between physics, computation, and information.
   assistant), the 10-step constructive proof chain DAG, 2D SU(N) exact
   solution as toy-model validation.
 - **Wheeler's "It from Bit"** — physical reality emerges from information.
-  A 95-character Brainfuck gap detector, BF→register-machine simulation,
+  A 102-character Brainfuck gap detector, BF→register-machine simulation,
   the `ItFromBit` capstone (zero sorrys, zero axioms), the Cubitt–Perez-Garcia–Wolf
   undecidability on the other side of the boundary, and Bell's theorem
   ruling out the hidden-variable misreading.
@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-10T16:56:11-06:00 -->
+<!-- Last updated: 2026-05-11T14:11:23-06:00 -->
 
 ## Current Project State
 
@@ -747,12 +747,18 @@ Build completed successfully.
 - `bosonSym_re_inner_nonneg` — session 237
 
 ### Sessions Completed
-       445 sessions
+       446 sessions
 
 ### Next Priority
-1. **Land Helper 2 (`shifted_taylor_summable`)** — `~50-70 LOC`. Use polynomial-times-geometric trick.
-   Key Mathlib lemma: `summable_pow_mul_geometric_of_norm_lt_one`. Inequality `le_tsum'`
-   (or `Summable.tsum_le_tsum` variant) for bounding individual terms by tsum.
-2. **Land main assembly for `norm_expOrbit_taylor_bound_at_t`** — `~50-70 LOC` once Helper 2 is in.
-   Expand LHS via `tsum_congr` + Helper 1 per-term + `norm_tsum_le_tsum_norm` + factor ‖h‖² out.
-3. **Step 3 of Nelson plan**: `(
+Top 2 proof targets
+  Total: 5 open | 800 done | 3 stuck
+ → 1. theorem lattice_to_wightman_unconditional_strong
+      PhysProof/Targets/MassGapFromLattice.lean:1542
+      Difficulty: very-hard  |  Unblocks: 2  |  Attempts: 0
+   2. lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
+
+### Previous predictions
+(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
+
+### Predictions for next session
+(Format: `target` (file): DIFFICULTY — approach, lines, key r

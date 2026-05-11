@@ -59,7 +59,7 @@
         "PhysProof/Targets/NeuralVerification.lean"
       ],
       "headline_theorems": [
-        "ItFromBit",
+        "it_from_bit",
         "kernel_simulable_by_bf",
         "gapDetectorUnary_correct"
       ],
@@ -146,9 +146,12 @@
         "PhysProof/Targets/GrandUnification.lean"
       ],
       "headline_theorems": [
-        "anomaly_cancellation",
-        "suEquiv",
-        "grand_unification_consistency"
+        "anomaly_cancels_su5",
+        "gravitational_anomaly_cancels",
+        "grand_unified_proof_su5_unconditional",
+        "grand_unified_proof_spin10_unconditional",
+        "mass_gap_universality_unconditional",
+        "grand_unified_bootstrap_unconditional"
       ],
       "scope_axioms_inferred_by_path": true,
       "blockers": [
@@ -184,8 +187,7 @@
         "PhysProof/Targets/RiemannHypothesis.lean"
       ],
       "headline_theorems": [
-        "riemann_zeta_critical_line",
-        "berry_keating_spectral_interpretation",
+        "berryKeatingConjecture",
         "berryKeatingConjecture_unconditional"
       ],
       "scope_axioms_inferred_by_path": true,
