@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg446" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f1a"/>
+      <stop offset="0.55" stop-color="#0e1a2e"/>
+      <stop offset="1" stop-color="#1d1430"/>
+    </linearGradient>
+    <radialGradient id="orb446" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7df5b8" stop-opacity="0.85"/>
+      <stop offset="0.6" stop-color="#7df5b8" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#7df5b8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft446" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr446" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a5b4fc"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7df5b8"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f87171" opacity="0.7"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg446)"/>
+
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="13" letter-spacing="0.5">
+    Session 446 · two routes to bound a tsum · the witness is used once or N times
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    Helper A consolidated · roadmap landed in-file · bits_to_geometry_unconditional discharged
+  </text>
+
+  <g font-family="monospace" font-size="10">
+    <text x="450" y="62" text-anchor="middle" fill="#cfd5e8">
+      ‖ ∑' n, expOrbit_term n ‖   ≤   ‖h‖² · ∑' n, n(n−1)/2 · r₀^(n−2)
+    </text>
+  </g>
+
+  <g transform="translate(60, 92)">
+    <rect width="370" height="118" fill="rgba(248,113,113,0.07)" stroke="#f87171" stroke-width="0.6" stroke-dasharray="3,2" rx="4"/>
+    <text x="185" y="18" text-anchor="middle" fill="#f87171" font-size="10.5">REJECTED · partial-sum-then-limit</text>
+    <text x="185" y="34" text-anchor="middle" fill="#cfd5e8" font-size="9" font-family="monospace">Finset.sum_le_sum · manual bookkeeping</text>
+
+    <g stroke="#f87171" stroke-width="0.8" fill="none" opacity="0.85">
+      <path d="M20,52 Q60,48 90,60 T160,72 T240,68 T330,82" marker-end="url(#arrR)"/>
+    </g>
+    <g fill="#f87171" opacity="0.85">
+      <circle cx="20"  cy="52" r="2"/>
+      <circle cx="90"  cy="60" r="2"/>
+      <circle cx="160" cy="72" r="2"/>
+      <circle cx="240" cy="68" r="2"/>
+    </g>
+    <text x="20"  y="44" fill="#9fa9c5" font-size="8" font-family="monospace">S₁</text>
+    <text x="90"  y="52" fill="#9fa9c5" font-size="8" font-family="monospace">S₂</text>
+    <text x="160" y="64" fill="#9fa9c5" font-size="8" font-family="monospace">S₃</text>
+    <text x="240" y="60" fill="#9fa9c5" font-size="8" font-family="monospace">Sₙ</text>
+    <text x="340" y="78" fill="#f87171" font-size="9" font-style="italic">lim?</text>
+
+    <text x="185" y="100" text-anchor="middle" fill="#cfd5e8" font-size="9">witness used N times · ~200 LOC · compounding sorrys</text>
+    <text x="185" y="112" text-anchor="middle" fill="#f87171" font-size="9" font-style="italic">summability rebuilt at each partial sum</text>
+  </g>
+
+  <g transform="translate(470, 92)">
+    <rect width="370" height="118" fill="rgba(125,245,184,0.09)" stroke="#7df5b8" stroke-width="0.7" rx="4" filter="url(#soft446)"/>
+    <text x="185" y="18" text-anchor="middle" fill="#7df5b8" font-size="10.5">CHOSEN · tsum-direct</text>
+    <text x="185" y="34" text-anchor="middle" fill="#cfd5e8" font-size="9" font-family="monospace">le_tsum' · Summable.tsum_le_tsum · norm_tsum_le_tsum_norm</text>
+
+    <circle cx="280" cy="70" r="40" fill="url(#orb446)"/>
+    <circle cx="280" cy="70" r="3.5" fill="#7df5b8" filter="url(#soft446)"/>
+    <text x="280" y="106" text-anchor="middle" fill="#7df5b8" font-size="8.5" font-family="monospace">summable_pow_mul_geometric</text>
+
+    <g stroke="#7df5b8" stroke-width="0.9" fill="none">
+      <path d="M20,70 L235,70" marker-end="url(#arrG)"/>
+    </g>
+    <text x="20"  y="62" fill="#cfd5e8" font-size="9" font-family="monospace">goal</text>
+    <text x="125" y="62" text-anchor="middle" fill="#9fa9c5" font-size="8.5" font-style="italic">one witness — once</text>
+
+    <text x="185" y="106" text-anchor="middle" fill="#cfd5e8" font-size="9">Helper A · Helper 2 (~50–70 LOC) · main assembly</text>
+  </g>
+
+  <g transform="translate(60, 226)">
+    <rect width="370" height="42" fill="rgba(165,180,252,0.06)" stroke="#a5b4fc" stroke-width="0.4" rx="3"/>
+    <text x="14" y="16" fill="#a5b4fc" font-size="10">bits_to_geometry_unconditional</text>
+    <text x="14" y="30" fill="#cfd5e8" font-size="9" font-family="monospace">open → done · witness-discharged via It-from-Bit ↔ pregeometry bridge</text>
+  </g>
+
+  <g transform="translate(470, 226)" font-size="9" font-family="monospace">
+    <text x="0"   y="14" fill="#9fa9c5">Nelson Step-2  →  Stone (L5)  →  Wightman (L9)  →  mass gap (L11)  →  Clay (L15)</text>
+    <text x="0"   y="30" fill="#cfd5e8">800 done · 5 open · 3 stuck (permanent §8) · Helper 2 named, not yet landed</text>
+  </g>
+
+  <text x="20"  y="293" fill="#5a6c92" font-size="8.5">PhysProof · session 446 · 2026-05-10 · charter Layer 1 · pattern: tsum-direct over partial-sum-then-limit</text>
+  <text x="880" y="293" text-anchor="end" fill="#5a6c92" font-size="8.5">the witness is the resource</text>
+</svg>

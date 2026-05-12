@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-serif,Georgia,serif">
+  <defs>
+    <linearGradient id="bg447" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1d"/>
+      <stop offset="0.45" stop-color="#101a32"/>
+      <stop offset="1" stop-color="#1b1338"/>
+    </linearGradient>
+    <radialGradient id="ymLit" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7df5b8" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#7df5b8" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#7df5b8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pillarDim" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a5b4fc" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#a5b4fc" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft447" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a5b4fc" opacity="0.85"/>
+    </marker>
+    <marker id="arrConv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fbbf77"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg447)"/>
+
+  <text x="450" y="22" text-anchor="middle" fill="#e7ecff" font-size="13" letter-spacing="0.5">
+    Session 447 · the pillar-paper pipeline · YM goes live, three pillars predrafted
+  </text>
+  <text x="450" y="40" text-anchor="middle" fill="#9fa9c5" font-size="10" font-style="italic">
+    ARS installed · 28 agents in 6 waves · 4 commits · 0 Lean proofs · the protocol did the science
+  </text>
+
+  <g transform="translate(95, 72)">
+    <g transform="translate(0, 0)">
+      <circle cx="60" cy="50" r="48" fill="url(#ymLit)" filter="url(#soft447)"/>
+      <circle cx="60" cy="50" r="22" fill="rgba(125,245,184,0.18)" stroke="#7df5b8" stroke-width="1"/>
+      <text x="60" y="48" text-anchor="middle" fill="#7df5b8" font-size="11" font-weight="600">YM</text>
+      <text x="60" y="62" text-anchor="middle" fill="#cfd5e8" font-size="8" font-family="monospace">LIVE</text>
+      <text x="60" y="116" text-anchor="middle" fill="#cfd5e8" font-size="9">/yang-mills</text>
+      <text x="60" y="128" text-anchor="middle" fill="#9fa9c5" font-size="8" font-family="monospace">296 KB · 13 §§ · 109 nodes</text>
+      <text x="60" y="140" text-anchor="middle" fill="#9fa9c5" font-size="8" font-family="monospace">38 refs · 30 k words</text>
+    </g>
+
+    <g transform="translate(180, 0)">
+      <circle cx="60" cy="50" r="36" fill="url(#pillarDim)"/>
+      <circle cx="60" cy="50" r="22" fill="rgba(165,180,252,0.08)" stroke="#a5b4fc" stroke-width="0.7" stroke-dasharray="3,2"/>
+      <text x="60" y="48" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="600">Bootstrap</text>
+      <text x="60" y="62" text-anchor="middle" fill="#9fa9c5" font-size="8" font-family="monospace">predraft</text>
+      <text x="60" y="116" text-anchor="middle" fill="#cfd5e8" font-size="9">CHAPTER-PLAN v1</text>
+      <text x="60" y="128" text-anchor="middle" fill="#9fa9c5" font-size="8" font-family="monospace">5/5 audits · v2 pending</text>
+    </g>
+
+    <g transform="translate(360, 0)">
+      <circle cx="60" cy="50" r="36" fill="url(#pillarDim)"/>
+      <circle cx="60" cy="50" r="22" fill="rgba(165,180,252,0.08)" stroke="#a5b4fc" stroke-width="0.7" stroke-dasharray="3,2"/>
+      <text x="60" y="48" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="600">GUP</text>
+      <text x="60" y="62" text-anchor="middle" fill="#9fa9c5" font-size="8" font-family="monospace">predraft</text>
+      <text x="60" y="116" text-anchor="middle" fill="#cfd5e8" font-size="9">PhysLean noted</text>
+      <text x="60" y="128" text-anchor="middle" fill="#9fa9c5" font-size="8" font-family="monospace">§11 reframe required</text>
+    </g>
+
+    <g transform="translate(540, 0)">
+      <circle cx="60" cy="50" r="36" fill="url(#pillarDim)"/>
+      <circle cx="60" cy="50" r="22" fill="rgba(165,180,252,0.08)" stroke="#a5b4fc" stroke-width="0.7" stroke-dasharray="3,2"/>
+      <text x="60" y="48" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="600">Riemann</text>
+      <text x="60" y="62" text-anchor="middle" fill="#9fa9c5" font-size="8" font-family="monospace">predraft</text>
+      <text x="60" y="116" text-anchor="middle" fill="#cfd5e8" font-size="9">two-track plan</text>
+      <text x="60" y="128" text-anchor="middle" fill="#9fa9c5" font-size="8" font-family="monospace">§10.5 honest framing</text>
+    </g>
+  </g>
+
+  <g transform="translate(60, 220)" font-family="monospace" font-size="9" fill="#cfd5e8">
+    <text x="0" y="0" fill="#9fa9c5">parallel waves</text>
+    <g stroke="#a5b4fc" stroke-width="0.7" fill="none" opacity="0.7">
+      <path d="M0,8 L60,8" marker-end="url(#arrA)"/>
+      <path d="M80,8 L140,8" marker-end="url(#arrA)"/>
+      <path d="M160,8 L220,8" marker-end="url(#arrA)"/>
+      <path d="M240,8 L300,8" marker-end="url(#arrA)"/>
+      <path d="M320,8 L380,8" marker-end="url(#arrA)"/>
+      <path d="M400,8 L460,8" marker-end="url(#arrA)"/>
+    </g>
+    <text x="30"  y="22" text-anchor="middle" fill="#a5b4fc">plan</text>
+    <text x="110" y="22" text-anchor="middle" fill="#a5b4fc">5 preaudit</text>
+    <text x="190" y="22" text-anchor="middle" fill="#a5b4fc">7 drafters</text>
+    <text x="270" y="22" text-anchor="middle" fill="#a5b4fc">cohere</text>
+    <text x="350" y="22" text-anchor="middle" fill="#a5b4fc">HTML</text>
+    <text x="430" y="22" text-anchor="middle" fill="#a5b4fc">bundle+wire</text>
+    <text x="510" y="14" fill="#9fa9c5">28 agents · 0 throttles</text>
+  </g>
+
+  <g transform="translate(620, 220)">
+    <rect width="220" height="50" fill="rgba(251,191,119,0.08)" stroke="#fbbf77" stroke-width="0.6" rx="3"/>
+    <text x="110" y="14" text-anchor="middle" fill="#fbbf77" font-size="10">triangulation</text>
+    <g stroke="#fbbf77" stroke-width="0.8" fill="none" opacity="0.85">
+      <path d="M20,38 L100,28" marker-end="url(#arrConv)"/>
+      <path d="M110,42 L110,30" marker-end="url(#arrConv)"/>
+      <path d="M200,38 L120,28" marker-end="url(#arrConv)"/>
+    </g>
+    <text x="20"  y="48" fill="#cfd5e8" font-size="8" font-family="monospace">GUP-rep</text>
+    <text x="110" y="48" text-anchor="middle" fill="#cfd5e8" font-size="8" font-family="monospace">RH-rep</text>
+    <text x="200" y="48" text-anchor="end" fill="#cfd5e8" font-size="8" font-family="monospace">RH-axiom</text>
+    <text x="110" y="24" text-anchor="middle" fill="#fbbf77" font-size="8" font-family="monospace">release-audit.py:199</text>
+  </g>
+
+  <text x="20"  y="293" fill="#5a6c92" font-size="8.5">PhysProof · session 447 · 2026-05-10/11 · pipeline-for-pillar-papers · the protocol did the science</text>
+  <text x="880" y="293" text-anchor="end" fill="#5a6c92" font-size="8.5">audit-then-revise separates confidence from accuracy</text>
+</svg>

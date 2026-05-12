@@ -63,6 +63,7 @@ import PhysProof.Validation.HeisenbergMetrologyTest
 import PhysProof.Validation.QuantumInfo.SuperDenseCodingTest
 import PhysProof.Validation.CosmologyGravity.BlackHoleShadowTest
 import PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest
+import PhysProof.Validation.CondensedMatter.CondensedMatterClassicsTest
 import PhysProof.Validation.QuantumInfo.HBTCoherenceTest
 import PhysProof.Validation.PageWoottersTimeEmergenceTest
 import PhysProof.Validation.UltimateLaptopTest

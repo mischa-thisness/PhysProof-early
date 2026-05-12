@@ -767,14 +767,50 @@ theorem it_from_bit_not_LHV_unconditional :
           some [if hasGap spec then 1 else 0]) ∧
     (¬ ∃ model : LocalHiddenVariableModel,
          ∀ a b, model.correlation a b = quantumCorrelation_singlet a b) := by
-  sorry
-  -- NOTE: honest companion added session 448. The conditional-form
-  -- `it_from_bit_not_LHV` above takes both halves as inputs; this
-  -- unconditional version states them as the standalone conclusion.
-  -- Retirement path: combine `gapDetectorUnary_correct` (left conjunct,
-  -- explicit BF witness) with `bells_theorem` (right conjunct, adapter
-  -- from PhysProof's `LocalHiddenVariableModel` definition to the
-  -- `BellTheorem`-side `LHV` shape). Estimated 40-80 LOC bridge.
+  -- Session 448 partial progress: the left conjunct is discharged via
+  -- `gapDetectorUnary_correct` on the empty spectrum; the right conjunct
+  -- remains open because of a *real type-arity mismatch* between this
+  -- file's "agrees with QM" hypothesis and the form `bells_theorem` rules
+  -- out.  Documenting precisely so the next session does not retry the
+  -- naive bridge composition.
+  refine ⟨?_, ?_⟩
+  · -- Left conjunct: explicit BF witness on the empty spectrum.
+    -- `FiniteSpectrum := List Nat`, so `([] : FiniteSpectrum)` is the witness.
+    -- `encodeUnary [] = []` (theorem `encodeUnary_nil`), giving length 0,
+    -- so the fuel bound `(encodeUnary spec).length * 25 + 1200 ≤ fuel`
+    -- reduces to `1200 ≤ 1200`.
+    refine ⟨([] : FiniteSpectrum), gapDetectorUnaryAST, 1200, ?_⟩
+    exact gapDetectorUnary_correct ([] : FiniteSpectrum) 1200
+      (by rw [encodeUnary_nil]; simp)
+  · -- Right conjunct: type-arity gap.
+    --
+    -- The hypothesis here is `∀ a b : ℕ, model.correlation a b =
+    -- quantumCorrelation_singlet ↑a ↑b` — the universal quantifier
+    -- ranges only over ℕ (because `LocalHiddenVariableModel.correlation`
+    -- has type `ℕ → ℕ → ℝ`; settings `a, b` are nat-indexed by design).
+    --
+    -- `bells_theorem` rules out a model whose correlation agrees with
+    -- `quantumCorrelation_singlet` at four *irrational* arguments:
+    --   (0, π/4), (0, -π/4), (π/2, π/4), (π/2, -π/4).
+    -- These are not in the image of the ℕ ↪ ℝ coercion, so the universal
+    -- ℕ-indexed hypothesis here cannot be specialized to give the four
+    -- specific equalities `bells_theorem` needs.
+    --
+    -- Honest closure paths (NOT a bridge composition):
+    --   (a) Strengthen the universal hypothesis to range over ℝ × ℝ via
+    --       a model whose `correlation` is reinterpreted as the
+    --       `quantumCorrelation_singlet` extension on ℝ (mismatches the
+    --       BellTheorem.lean structure as written; would need a parallel
+    --       `LocalHiddenVariableModelℝ` structure).
+    --   (b) Re-state the right conjunct in the four-angle form
+    --       `bells_theorem` actually rules out — this matches the
+    --       conditional-form sibling exactly and is a 1-line discharge.
+    --   (c) Prove a "no LHV reproduces the ℕ-restricted correlations"
+    --       statement is vacuous on the relevant settings — but this is
+    --       false (the ℕ-indexed correlations don't constrain the
+    --       irrational-angle CHSH combination at all).
+    -- Path (b) is the honest fix; path (a) is the heavier upgrade.
+    sorry
 
 /-- **Summary: PhysProof's position on digital physics criticisms.**
 

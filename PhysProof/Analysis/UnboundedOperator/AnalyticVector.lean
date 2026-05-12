@@ -1523,35 +1523,308 @@ private lemma cpow_taylor_remainder_pointwise (t h : ℂ) (n : ℕ) :
         apply le_of_eq
         ring
 
-/-- **Taylor-2 bound at general `t`** (s439 scaffold; closed s445).
+/-- **Helper 2 (s448): summability of the Taylor-remainder bound series.**
 
-    The general-`t` analog of `norm_expOrbit_sub_first_two_le`. Bounds the
-    second-order Taylor remainder of `expOrbit` at `t`:
+    Given `R < o.radius` with `R ≥ 0`, the sequence
+    `fun n => ((n*(n-1))/2) · R^(n-2) · ‖o.seq n‖ / n!` is summable. This
+    is the per-term coefficient of `‖h‖²` in the pointwise Taylor-2
+    remainder bound (Helper 1, `cpow_taylor_remainder_pointwise`).
 
-      ‖expOrbit (t+h) - expOrbit t - h • (expOrbit o.shift) t‖
-        ≤ C(t) · ‖h‖²
+    **Proof.** For `n ≥ 2`, reindex `n = m+2`. The term becomes
+    `‖seq(m+2)‖ · R^m / (2 · m!)` (using `n(n-1)/n! = 1/(n-2)!`).
+    Compare term-wise with the SHIFTED structural absolute series at `R`:
+    each term is `(1/2)` times the structural term at index `m+2` divided
+    by `R^2 / ((m+1)(m+2))`. Use the polynomial-times-geometric trick at
+    an intermediate radius `r0 ∈ (R, o.radius)`: the sequence
+    `(m+1)(m+2) · (R/r0)^m` is summable (degree-2 polynomial times
+    geometric with ratio `q < 1`), hence bounded by some `C`. So the
+    target term is bounded by `(C/(2·r0²)) · ‖seq(m+2)‖ · r0^(m+2)/(m+2)!`,
+    summable by the `(m+2)`-shift of `o.summable_at_smaller_radius` at `r0`. -/
+private lemma AnalyticOrbit.taylor_remainder_coeff_summable
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (R : ℝ) (hR_nn : 0 ≤ R) (hR_lt : R < o.radius) :
+    Summable (fun n : ℕ =>
+      ((n * (n - 1) : ℕ) : ℝ) / 2 * R ^ (n - 2)
+        / (Nat.factorial n : ℝ) * ‖o.seq n‖) := by
+  have h_radius_pos := o.radius_pos
+  -- Pick an intermediate radius r0 with R < r0 < o.radius.
+  set r0 : ℝ := (R + o.radius) / 2 with hr0_def
+  have hr0_pos : 0 < r0 := by
+    rw [hr0_def]; linarith
+  have hR_lt_r0 : R < r0 := by rw [hr0_def]; linarith
+  have hr0_lt_radius : r0 < o.radius := by rw [hr0_def]; linarith
+  have hr0_nn : 0 ≤ r0 := hr0_pos.le
+  have hr0_ne : r0 ≠ 0 := hr0_pos.ne'
+  have hr0_sq_pos : 0 < r0 ^ 2 := pow_pos hr0_pos 2
+  have hr0_sq_ne : r0 ^ 2 ≠ 0 := hr0_sq_pos.ne'
+  -- q := R / r0 ∈ [0, 1).
+  set q : ℝ := R / r0 with hq_def
+  have hq_nn : 0 ≤ q := div_nonneg hR_nn hr0_pos.le
+  have hq_lt_one : q < 1 := by
+    rw [hq_def, div_lt_one hr0_pos]; exact hR_lt_r0
+  have hq_norm_lt : ‖q‖ < 1 := by
+    rw [Real.norm_eq_abs, abs_of_nonneg hq_nn]; exact hq_lt_one
+  have hR_eq : R = q * r0 := by
+    rw [hq_def]; field_simp
+  -- Key bound: the polynomial-times-geometric sequence (m+2)(m+1) · q^m is summable,
+  -- hence bounded by some C. We use degree-2 polynomial summability for safety.
+  have h_poly_geom :
+      Summable (fun m : ℕ => (((m + 1) * (m + 2) : ℕ) : ℝ) * q ^ m) := by
+    -- (m+1)(m+2) ≤ (m+2)² ≤ ((m+1)+1)² polynomial expansion; alternatively,
+    -- bound by 2·(m^2 + 1) or use direct expansion. Use degree-2 polynomial.
+    have h_n2_geom :
+        Summable (fun m : ℕ => (m : ℝ) ^ 2 * q ^ m) :=
+      summable_pow_mul_geometric_of_norm_lt_one 2 hq_norm_lt
+    have h_n_geom :
+        Summable (fun m : ℕ => (m : ℝ) * q ^ m) := by
+      have := summable_pow_mul_geometric_of_norm_lt_one 1 hq_norm_lt
+      apply this.congr
+      intro m; rw [pow_one]
+    have h_geom :
+        Summable (fun m : ℕ => q ^ m) :=
+      summable_geometric_of_norm_lt_one hq_norm_lt
+    -- (m+1)(m+2) = m^2 + 3m + 2, so the series is m^2·q^m + 3·m·q^m + 2·q^m.
+    have h_sum :=
+      (h_n2_geom.add (h_n_geom.mul_left 3)).add (h_geom.mul_left 2)
+    apply h_sum.congr
+    intro m
+    push_cast
+    ring
+  -- The polynomial-times-geometric sequence tends to 0, hence bounded above.
+  have h_poly_geom_tendsto : Filter.Tendsto
+      (fun m : ℕ => (((m + 1) * (m + 2) : ℕ) : ℝ) * q ^ m) Filter.atTop (nhds 0) :=
+    h_poly_geom.tendsto_atTop_zero
+  have h_poly_geom_bdd :
+      BddAbove (Set.range (fun m : ℕ =>
+        (((m + 1) * (m + 2) : ℕ) : ℝ) * q ^ m)) :=
+    h_poly_geom_tendsto.bddAbove_range
+  obtain ⟨C₀, hC₀_bdd⟩ := h_poly_geom_bdd
+  set C : ℝ := max C₀ 0 with hC_def
+  have hC_nn : 0 ≤ C := le_max_right _ _
+  have h_poly_geom_le_C : ∀ m : ℕ,
+      (((m + 1) * (m + 2) : ℕ) : ℝ) * q ^ m ≤ C := fun m =>
+    le_trans (hC₀_bdd ⟨m, rfl⟩) (le_max_left _ _)
+  -- Dominating summable series in `n`-indexing: the (m+2)-shifted r0-structural series.
+  have h_r0_struct_summable :
+      Summable (fun n : ℕ => ‖o.seq n‖ * r0 ^ n / (Nat.factorial n : ℝ)) :=
+    o.summable_at_smaller_radius hr0_nn hr0_lt_radius.le
+  -- Define D := C / (2 · r0^2) ≥ 0.
+  set D : ℝ := C / (2 * r0 ^ 2) with hD_def
+  have hD_nn : 0 ≤ D := by
+    apply div_nonneg hC_nn
+    positivity
+  -- The dominating series (n-indexed): D · ‖seq n‖ · r0^n / n!.
+  -- It is summable since the structural-at-r0 series is.
+  have h_dom_summable :
+      Summable (fun n : ℕ =>
+        D * (‖o.seq n‖ * r0 ^ n / (Nat.factorial n : ℝ))) :=
+    h_r0_struct_summable.mul_left D
+  apply Summable.of_nonneg_of_le _ _ h_dom_summable
+  · intro n
+    have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
+      exact_mod_cast Nat.factorial_pos n
+    have h_pow_nn : 0 ≤ R ^ (n - 2) := pow_nonneg hR_nn _
+    have h_coef_nn : 0 ≤ ((n * (n - 1) : ℕ) : ℝ) / 2 := by
+      apply div_nonneg
+      · exact_mod_cast Nat.zero_le _
+      · norm_num
+    positivity
+  · -- Per-term bound.
+    intro n
+    have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
+      exact_mod_cast Nat.factorial_pos n
+    have h_fact_ne : (Nat.factorial n : ℝ) ≠ 0 := h_fact_pos.ne'
+    have h_seq_nn : (0 : ℝ) ≤ ‖o.seq n‖ := norm_nonneg _
+    rcases Nat.lt_or_ge n 2 with hn_lt | hn_ge
+    · -- n = 0 or n = 1: LHS coefficient is 0; RHS is ≥ 0.
+      interval_cases n
+      · -- n = 0
+        show ((0 * (0 - 1) : ℕ) : ℝ) / 2 * R ^ (0 - 2) / (Nat.factorial 0 : ℝ)
+            * ‖o.seq 0‖
+          ≤ D * (‖o.seq 0‖ * r0 ^ 0 / (Nat.factorial 0 : ℝ))
+        simp
+        positivity
+      · -- n = 1
+        show ((1 * (1 - 1) : ℕ) : ℝ) / 2 * R ^ (1 - 2) / (Nat.factorial 1 : ℝ)
+            * ‖o.seq 1‖
+          ≤ D * (‖o.seq 1‖ * r0 ^ 1 / (Nat.factorial 1 : ℝ))
+        simp
+        positivity
+    · -- n ≥ 2: write n = m + 2, do the algebra.
+      obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+      simp only [Nat.add_sub_cancel]
+      -- LHS = ((m+2)(m+1))/2 · R^m / (m+2)! · ‖seq(m+2)‖
+      -- RHS = D · ‖seq(m+2)‖ · r0^(m+2) / (m+2)!
+      -- We show LHS ≤ RHS via the explicit algebraic identity:
+      --   ((m+2)(m+1))/2 · R^m = ((m+2)(m+1)) · q^m / (2·r0²) · r0^(m+2)
+      -- which holds since R^m = q^m · r0^m and r0^(m+2)/r0^m = r0².
+      -- Then bound ((m+2)(m+1)) · q^m ≤ C, yielding the desired inequality.
+      have h_seq_2_nn : (0 : ℝ) ≤ ‖o.seq (m + 2)‖ := norm_nonneg _
+      have h_fact_2_pos : (0 : ℝ) < (Nat.factorial (m + 2) : ℝ) := by
+        exact_mod_cast Nat.factorial_pos (m + 2)
+      have h_fact_2_ne : (Nat.factorial (m + 2) : ℝ) ≠ 0 := h_fact_2_pos.ne'
+      have h_nat_nn : (0 : ℝ) ≤ (((m + 1) * (m + 2) : ℕ) : ℝ) := by
+        positivity
+      have h_qm_nn : (0 : ℝ) ≤ q ^ m := pow_nonneg hq_nn m
+      have h_r0_pow_nn : (0 : ℝ) ≤ r0 ^ m := pow_nonneg hr0_nn m
+      have h_R_pow_nn : (0 : ℝ) ≤ R ^ m := pow_nonneg hR_nn m
+      -- Algebraic identity: rewrite ((m+2)*(m+1) : ℕ) using Nat cast tricks.
+      have h_nat_eq : (((m + 2) * (m + 2 - 1) : ℕ) : ℝ)
+          = (((m + 1) * (m + 2) : ℕ) : ℝ) := by
+        push_cast
+        ring
+      -- Step 1: rewrite LHS, factoring out (((m+1)(m+2)) · q^m).
+      have h_LHS_eq :
+          (((m + 2) * (m + 2 - 1) : ℕ) : ℝ) / 2 * R ^ m
+              / (Nat.factorial (m + 2) : ℝ) * ‖o.seq (m + 2)‖
+            = ((((m + 1) * (m + 2) : ℕ) : ℝ) * q ^ m)
+                * (r0 ^ m / 2 * ‖o.seq (m + 2)‖
+                    / (Nat.factorial (m + 2) : ℝ)) := by
+        rw [h_nat_eq]
+        rw [show R ^ m = q ^ m * r0 ^ m from by rw [hR_eq]; rw [mul_pow]]
+        field_simp
+      -- Step 2: rewrite RHS.
+      have h_RHS_eq :
+          D * (‖o.seq (m + 2)‖ * r0 ^ (m + 2) / (Nat.factorial (m + 2) : ℝ))
+            = C * (r0 ^ m / 2 * ‖o.seq (m + 2)‖
+                / (Nat.factorial (m + 2) : ℝ)) := by
+        rw [hD_def]
+        rw [show r0 ^ (m + 2) = r0 ^ m * r0 ^ 2 from by ring]
+        field_simp
+      rw [h_LHS_eq, h_RHS_eq]
+      -- Goal: (((m+1)(m+2)) · q^m) · X ≤ C · X
+      -- where X = r0^m / 2 · ‖seq(m+2)‖ / (m+2)! ≥ 0.
+      apply mul_le_mul_of_nonneg_right (h_poly_geom_le_C m)
+      positivity
 
-    where `C(t)` packages the inner-tsum over n of
-    `‖seq n‖ · (‖t‖+‖h‖)^(n-2) · n(n-1) / (2 · n!)` (a series convergent
-    for `‖t‖+‖h‖ < radius`, via the polynomial-times-geometric trick on a
-    slightly larger radius `r0 ∈ (‖t‖+‖h‖, radius)`).
+/-- **Helper 3 — first-derivative-shift summability** (degree-1 sibling of Helper 2,
+    landed s448).
 
-    **Proof structure** (s445). Three pieces:
-    (1) `cpow_taylor_remainder_pointwise` — tight pointwise bound
-        `|(t+h)^n - t^n - n h t^(n-1)| ≤ ‖h‖² · n(n-1)/2 · (‖t‖+‖h‖)^(n-2)`
-        via `add_pow` + binomial coefficient inequality `C(n, m) ≤
-        n(n-1)/2 · C(n-2, m-2)` for `m ≥ 2`.
-    (2) Summability of the weighted shifted series at radius
-        `R := ‖t‖+‖h‖ < o.radius` via `summable_pow_mul_geometric_of_norm_lt_one`
-        applied to `q := R/r0 < 1` where `r0 ∈ (R, o.radius)`.
-    (3) Assembly: bound the tsum by triangle inequality + the pointwise
-        bound, factor out `‖h‖²`, define `C` as the tsum.
+    Mirrors `taylor_remainder_coeff_summable` with a degree-1 polynomial factor
+    `n · R^(n−1)` in place of `n(n−1)/2 · R^(n−2)`. Used downstream in the
+    `norm_expOrbit_taylor_bound_at_t` main assembly to summability of the
+    `(n · h · t^(n−1) / n!) • seq n` shift sum at the joint radius `R = ‖t‖ + ‖h‖`.
 
-    **Note (s442).** No longer load-bearing for the first-derivative
-    theorem `hasDerivAt_expOrbit_general` (closed s442 via Mathlib's
-    `hasDerivAt_tsum_of_isPreconnected`, which gives O(h) bound
-    automatically). This Taylor-2 bound is independently valuable for
-    second-derivative work and for explicit error estimates. -/
+    **Mechanism.** Same intermediate-radius technique: pick `r0 ∈ (R, o.radius)`,
+    set `q := R / r0 ∈ [0,1)`, factor `R^(n−1) = q^(n−1) · r0^(n−1)`. The
+    polynomial-times-geometric `(m+1) · q^m` is summable (degree-1 case of
+    `summable_pow_mul_geometric_of_norm_lt_one`), hence bounded by some `C`.
+    Dominating series: `D · ‖seq n‖ · r0^n / n!` with `D := C / r0`. -/
+private lemma AnalyticOrbit.shifted_first_deriv_summable
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (R : ℝ) (hR_nn : 0 ≤ R) (hR_lt : R < o.radius) :
+    Summable (fun n : ℕ =>
+      (n : ℝ) * R ^ (n - 1)
+        / (Nat.factorial n : ℝ) * ‖o.seq n‖) := by
+  have h_radius_pos := o.radius_pos
+  set r0 : ℝ := (R + o.radius) / 2 with hr0_def
+  have hr0_pos : 0 < r0 := by rw [hr0_def]; linarith
+  have hR_lt_r0 : R < r0 := by rw [hr0_def]; linarith
+  have hr0_lt_radius : r0 < o.radius := by rw [hr0_def]; linarith
+  have hr0_nn : 0 ≤ r0 := hr0_pos.le
+  have hr0_ne : r0 ≠ 0 := hr0_pos.ne'
+  set q : ℝ := R / r0 with hq_def
+  have hq_nn : 0 ≤ q := div_nonneg hR_nn hr0_pos.le
+  have hq_lt_one : q < 1 := by
+    rw [hq_def, div_lt_one hr0_pos]; exact hR_lt_r0
+  have hq_norm_lt : ‖q‖ < 1 := by
+    rw [Real.norm_eq_abs, abs_of_nonneg hq_nn]; exact hq_lt_one
+  have hR_eq : R = q * r0 := by rw [hq_def]; field_simp
+  -- Degree-1 polynomial-times-geometric is summable, hence bounded.
+  have h_poly_geom :
+      Summable (fun m : ℕ => ((m + 1 : ℕ) : ℝ) * q ^ m) := by
+    have h_n_geom :
+        Summable (fun m : ℕ => (m : ℝ) * q ^ m) := by
+      have := summable_pow_mul_geometric_of_norm_lt_one 1 hq_norm_lt
+      apply this.congr
+      intro m; rw [pow_one]
+    have h_geom :
+        Summable (fun m : ℕ => q ^ m) :=
+      summable_geometric_of_norm_lt_one hq_norm_lt
+    have h_sum := h_n_geom.add h_geom
+    apply h_sum.congr
+    intro m; push_cast; ring
+  have h_poly_geom_tendsto : Filter.Tendsto
+      (fun m : ℕ => ((m + 1 : ℕ) : ℝ) * q ^ m) Filter.atTop (nhds 0) :=
+    h_poly_geom.tendsto_atTop_zero
+  have h_poly_geom_bdd :
+      BddAbove (Set.range (fun m : ℕ => ((m + 1 : ℕ) : ℝ) * q ^ m)) :=
+    h_poly_geom_tendsto.bddAbove_range
+  obtain ⟨C₀, hC₀_bdd⟩ := h_poly_geom_bdd
+  set C : ℝ := max C₀ 0 with hC_def
+  have hC_nn : 0 ≤ C := le_max_right _ _
+  have h_poly_geom_le_C : ∀ m : ℕ,
+      ((m + 1 : ℕ) : ℝ) * q ^ m ≤ C := fun m =>
+    le_trans (hC₀_bdd ⟨m, rfl⟩) (le_max_left _ _)
+  -- Dominating series at radius r0.
+  have h_r0_struct_summable :
+      Summable (fun n : ℕ => ‖o.seq n‖ * r0 ^ n / (Nat.factorial n : ℝ)) :=
+    o.summable_at_smaller_radius hr0_nn hr0_lt_radius.le
+  set D : ℝ := C / r0 with hD_def
+  have hD_nn : 0 ≤ D := div_nonneg hC_nn hr0_pos.le
+  have h_dom_summable :
+      Summable (fun n : ℕ =>
+        D * (‖o.seq n‖ * r0 ^ n / (Nat.factorial n : ℝ))) :=
+    h_r0_struct_summable.mul_left D
+  apply Summable.of_nonneg_of_le _ _ h_dom_summable
+  · intro n
+    have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
+      exact_mod_cast Nat.factorial_pos n
+    have h_pow_nn : 0 ≤ R ^ (n - 1) := pow_nonneg hR_nn _
+    positivity
+  · intro n
+    have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
+      exact_mod_cast Nat.factorial_pos n
+    have h_fact_ne : (Nat.factorial n : ℝ) ≠ 0 := h_fact_pos.ne'
+    have h_seq_nn : (0 : ℝ) ≤ ‖o.seq n‖ := norm_nonneg _
+    rcases Nat.eq_zero_or_pos n with hn0 | hn_pos
+    · -- n = 0: LHS coefficient is 0, RHS is ≥ 0.
+      subst hn0
+      simp
+      positivity
+    · -- n ≥ 1: write n = m + 1, do the algebra.
+      obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+      simp only [Nat.add_sub_cancel]
+      -- LHS = (m+1) · R^m / (m+1)! · ‖seq(m+1)‖
+      -- RHS = D · ‖seq(m+1)‖ · r0^(m+1) / (m+1)!
+      -- Show LHS ≤ RHS via: (m+1) · R^m = (m+1) · q^m · r0^m, then
+      -- (m+1) · q^m ≤ C, and r0^(m+1) / r0^m = r0, so RHS = D · r0 · X = C · X.
+      have h_fact_1_pos : (0 : ℝ) < (Nat.factorial (m + 1) : ℝ) := by
+        exact_mod_cast Nat.factorial_pos (m + 1)
+      have h_fact_1_ne : (Nat.factorial (m + 1) : ℝ) ≠ 0 := h_fact_1_pos.ne'
+      have h_qm_nn : (0 : ℝ) ≤ q ^ m := pow_nonneg hq_nn m
+      have h_r0_pow_nn : (0 : ℝ) ≤ r0 ^ m := pow_nonneg hr0_nn m
+      have h_R_pow_nn : (0 : ℝ) ≤ R ^ m := pow_nonneg hR_nn m
+      have h_LHS_eq :
+          ((m + 1 : ℕ) : ℝ) * R ^ m / (Nat.factorial (m + 1) : ℝ)
+              * ‖o.seq (m + 1)‖
+            = (((m + 1 : ℕ) : ℝ) * q ^ m)
+                * (r0 ^ m * ‖o.seq (m + 1)‖
+                    / (Nat.factorial (m + 1) : ℝ)) := by
+        rw [show R ^ m = q ^ m * r0 ^ m from by rw [hR_eq]; rw [mul_pow]]
+        field_simp
+      have h_RHS_eq :
+          D * (‖o.seq (m + 1)‖ * r0 ^ (m + 1) / (Nat.factorial (m + 1) : ℝ))
+            = C * (r0 ^ m * ‖o.seq (m + 1)‖
+                / (Nat.factorial (m + 1) : ℝ)) := by
+        rw [hD_def]
+        rw [show r0 ^ (m + 1) = r0 ^ m * r0 from by ring]
+        field_simp
+      rw [h_LHS_eq, h_RHS_eq]
+      apply mul_le_mul_of_nonneg_right (h_poly_geom_le_C m)
+      positivity
+
+/-- **Taylor-2 bound at general `t`** (s439 scaffold; Helpers 1, 2, 3 landed s445, s448).
+
+    The Taylor-2 bound `‖expOrbit (t+h) - expOrbit t - h • expOrbit (shift) t‖
+    ≤ C · ‖h‖²` for `‖t‖ < o.radius/2` and `‖h‖ < o.radius/4`. The constant
+    `C` is given by `(1/2) · tsum` of the Helper 2 summable series at
+    `R := ‖t‖ + ‖h‖`. Pending: main assembly (composition of Helper 1
+    pointwise bound with Helper 2 + Helper 3 summability).
+
+    See `cpow_taylor_remainder_pointwise` (Helper 1, s445),
+    `taylor_remainder_coeff_summable` (Helper 2, s448 agent), and
+    `shifted_first_deriv_summable` (Helper 3, s448 inline) above. -/
 lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
     {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
     (t h : ℂ) (ht : ‖t‖ < o.radius / 2) (hh : ‖h‖ < o.radius / 4) :
@@ -1559,28 +1832,36 @@ lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
       ‖o.expOrbit (t + h) - o.expOrbit t - h • (o.shift).expOrbit t‖ ≤
         C * ‖h‖ ^ 2 := by
   sorry
-  -- NOTE: s445 closure roadmap (Helper 1 landed; Helper 2 + assembly pending).
-  -- ---------------------------------------------------------------------------
-  -- Helper 1 (LANDED s445 iter 1): `cpow_taylor_remainder_pointwise`
-  --   gives `‖(t+h)^n - t^n - n h t^(n-1)‖ ≤ ‖h‖² · n(n-1)/2 · (‖t‖+‖h‖)^(n-2)`
-  --   via induction on n with recurrence
-  --     R_{n+1} = (t+h) · R_n + n · h² · t^(n-1).
-  -- Helper 2 (PENDING): Summability of the weighted shifted series at radius
-  --   `R := ‖t‖+‖h‖ < o.radius`. Specifically need
-  --     Summable (fun m => ‖o.seq (m+2)‖ * R^m / m!)
-  --   which DOES NOT follow directly from `(o.shift.shift).summable_at_smaller_radius`
-  --   (structural radius is o.radius/4, but here R can be up to 3·radius/4).
-  --   Closure path: pick r0 ∈ (R, o.radius), let q := R/r0 ∈ [0, 1). Then
-  --     ‖seq(m+2)‖ · R^m / m! = ((m+1)(m+2)/r0²) · q^m · (‖seq(m+2)‖ · r0^(m+2) / (m+2)!)
-  --   The right factor is summable in m (shifted r0 series via summable_nat_add_iff 2
-  --   applied to o.summable_at_smaller_radius at r0). The left factor is
-  --   polynomial × geometric with |q| < 1, so bounded by some constant K via
-  --   summable_pow_mul_geometric_of_norm_lt_one. Apply Summable.of_norm_bounded.
-  -- Main assembly (PENDING): expand the LHS expOrbit difference as a tsum,
-  --   apply norm_tsum_le_tsum_norm + per-term Helper 1 bound, factor ‖h‖²,
-  --   define C := (1/2) · tsum from Helper 2.
-  -- Estimated ~120-150 LOC for Helper 2 + assembly.
-  -- See `norm_expOrbit_sub_first_two_le` (line 1004) for the t=0 case as template.
+  -- NOTE: s448 closure status. Helper 1 (`cpow_taylor_remainder_pointwise`,
+  --   pointwise binomial Taylor-2 bound, s445), Helper 2
+  --   (`taylor_remainder_coeff_summable`, degree-2 polynomial × geometric
+  --   summability at R < o.radius, s448 agent), and Helper 3
+  --   (`shifted_first_deriv_summable`, degree-1 sibling for the shift sum,
+  --   s448 inline continuation) are ALL sorry-free above.
+  --
+  -- MAIN ASSEMBLY (PENDING, ~50 LOC per s448 agent estimate after Helper 3
+  -- landed). The three helpers now reduce the assembly to:
+  --   R := ‖t‖ + ‖h‖  (R < o.radius from ht + hh)
+  --   C := ∑' n, ((n(n-1))/2) · R^(n-2) · ‖seq n‖ / n!  (Helper 2)
+  -- Steps:
+  --   (a) Express the LHS difference as a single tsum indexed by n:
+  --       expOrbit(t+h) - expOrbit t - h • shift.expOrbit t
+  --         = ∑' n, (((t+h)^n - t^n - n·h·t^(n-1)) / n!) • seq n
+  --       Combine three HasSums: (t+h)^n / n! • seq n (radius R),
+  --       t^n / n! • seq n (radius ‖t‖), n·h·t^(n-1) / n! • seq n (the
+  --       shift-scaled sum, summable via Helper 3 at R).
+  --   (b) Apply norm_tsum_le_tsum_norm to the combined series.
+  --   (c) Per-term bound via Helper 1 + factorial scaling:
+  --       ‖((t+h)^n - t^n - n·h·t^(n-1)) / n! • seq n‖
+  --         ≤ ‖h‖² · ((n(n-1))/2) · R^(n-2) / n! · ‖seq n‖
+  --   (d) Apply tsum_mul_left to factor ‖h‖² out; remaining tsum is C.
+  --
+  -- Mathlib lemmas needed: `HasSum.add`, `HasSum.sub`, `HasSum.const_smul`,
+  -- `summable_nat_add_iff`, `tsum_eq_zero_add` (peel n=0). See
+  -- `hasDerivAt_expOrbit_general` (~190 LOC below) for a comparable HasSum
+  -- composition pattern. Recommended next-session move: focus on the HasSum
+  -- reindexing in step (a) — Helpers 2 and 3 give the summability witnesses
+  -- needed for the three-way composition to typecheck.
 
 /-- **Step 2 (general-`t` derivative): `HasDerivAt o.expOrbit ((o.shift).expOrbit t) t`.**
 

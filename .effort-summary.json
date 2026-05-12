@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-11T23:32:18Z",
+  "generated_at": "2026-05-12T03:19:57Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -15,8 +15,8 @@
     "red": 3,
     "yellow": 0,
     "green": 0,
-    "zero_attempts": 1,
-    "with_postmortem": 0
+    "zero_attempts": 0,
+    "with_postmortem": 2
   },
   "strategy_families": [
     "mathlib-lookup",
@@ -36,6 +36,72 @@
   ],
   "targets": [
     {
+      "name": "theorem it_from_bit_not_LHV_unconditional",
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 764,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 3,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 3
+      },
+      "sessions_touched": [
+        448
+      ],
+      "unmet": [
+        "attempts 3/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 1828,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "charter-layer-1",
+        "nelson-step-2"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 5,
+      "distinct_families": 2,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 1,
+      "postmortem_written": true,
+      "ladder_max_step": 6,
+      "family_counts": {
+        "verification": 1,
+        "decomposition": 1,
+        "legacy": 3
+      },
+      "sessions_touched": [
+        445,
+        448
+      ],
+      "unmet": [
+        "strategy families 2/3",
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
       "name": "theorem lattice_to_wightman_unconditional_strong",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
       "line": 1542,
@@ -47,84 +113,21 @@
       "class": "attackable",
       "verdict": "RED",
       "raw_verdict": "RED",
-      "attempts": 0,
+      "attempts": 8,
       "distinct_families": 0,
       "probes": 0,
       "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem it_from_bit_not_LHV_unconditional",
-      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 764,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 1,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
+      "counterexample_attempts": 2,
+      "postmortem_written": true,
       "ladder_max_step": 0,
       "family_counts": {
-        "legacy": 1
+        "legacy": 8
       },
       "sessions_touched": [
         448
       ],
       "unmet": [
-        "attempts 1/5",
         "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
-      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1555,
-      "status": "open",
-      "difficulty": "hard",
-      "tags": [
-        "charter-layer-1",
-        "nelson-step-2"
-      ],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 2,
-      "distinct_families": 2,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 1,
-      "postmortem_written": false,
-      "ladder_max_step": 6,
-      "family_counts": {
-        "verification": 1,
-        "decomposition": 1
-      },
-      "sessions_touched": [
-        445
-      ],
-      "unmet": [
-        "attempts 2/5",
-        "strategy families 2/3",
         "probes 0/3",
         "mathlib searches 0/1"
       ]

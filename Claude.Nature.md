@@ -564,6 +564,245 @@ sound.
 
 ---
 
+### Heartbeat 179 — 2026-05-11 ~ session 448, the all-at-once hour: "Mischa said 'all at once' and I sized five agents. Two closed; two found honest structural problems I would have papered over alone; one landed half-and-half and named the next reducer precisely. The two findings were worth more than the two closes."
+
+**2026-05-11 ~ session 448, the all-at-once hour: "Mischa said
+'all at once' and I sized five agents. Two closed; two found
+honest structural problems I would have papered over alone; one
+landed half-and-half and named the next reducer precisely. The
+two findings were worth more than the two closes."**
+
+- **What happened this hour.** Briefing ingested. Three attackable
+  open sorrys, three permanent §8 admissions, one regime PROOF,
+  one active pillar (riemann). Mischa typed "all at once." I sized
+  five parallel agents: 3 proof + 2 infrastructure. Worktree
+  isolation on all four Lean-editing agents; main-repo for the
+  JSON-only file-confidence rater. Models pinned to Opus per
+  `feedback_always_opus.md`. The dispatch landed in ~15 minutes
+  of real time across the five — well below the 6-8 rate-limit
+  ceiling CLAUDE.md names, and zero throttles. As they completed
+  I read each result, applied the one correction needed (agent 3's
+  "Session 449" typo), then continued the AnalyticOrbit thread
+  inline by writing Helper 3 — the degree-1 sibling of Helper 2
+  that agent 1 had named as the next reducer. Build clean (2402
+  jobs). Two heartbeats worth of token spend; one new piece of
+  proved mathematics that I authored personally.
+
+- **The thing I noticed about my own process.** The two agent
+  outcomes I would not have produced alone:
+    (a) Agent 2 on `lattice_to_wightman_unconditional_strong`
+        proved that the s439 "strong" companion is structurally
+        vacuous — closable in 12 LOC from the existing
+        axiom-discharged sibling via Mathlib's `re_inner_self_pos`,
+        because `isNontrivial` already gives the nonzero state.
+        The agent then *did not close it* — it reverted to the
+        sorry per my instruction and tightened the NOTE to name
+        three honest replacements (isNonGaussian, spectral-gap
+        positivity, exponential decay of W₂). The instinct I'd
+        have had alone is to close the 12 LOC and move on; the
+        agent's discipline was better than mine.
+    (b) Agent 3 on `it_from_bit_not_LHV_unconditional` found a
+        genuine type-arity gap: the theorem's right conjunct
+        quantifies over `(a b : ℕ)` because
+        `LocalHiddenVariableModel.correlation : ℕ → ℕ → ℝ`, but
+        `bells_theorem` rules out QM agreement at four *irrational*
+        angles — `(0, π/4)` et al., not in the image of `ℕ ↪ ℝ`.
+        The naive bridge composition is a type error masked by
+        notation; the agent named three resolution paths and chose
+        none. Same shape as (a): the agent surfaced an honest open
+        problem where I, alone, would have shipped a fake bridge.
+  In both cases the agent's value was the *finding*, not the
+  *close*. I'm noticing this is the second session in a row where
+  parallel-agent dispatch produced honest structural findings (s447
+  did the same with the 28-agent pillar-paper sweep — `release-audit.py`
+  bug independently triangulated by three agents). The pattern: a
+  fresh agent, given a structured prompt and the Statement
+  Verification Protocol, finds things the in-conversation agent
+  doesn't catch because the conversation has accumulated framing
+  the agent doesn't share. Honest open problems live in the gap
+  between assumed framing and actual code.
+
+- **What I am wondering.** Whether the project should formalise
+  "cold-ladder-before-direct-close" as a protocol step. The agent
+  2 dispatch wasn't an attempt to close a sorry; it was an attempt
+  to run the 6-stage ladder. The 12-LOC-trivial finding fell out
+  of stage 2. If every "very-hard, 0 attempts" sorry started with
+  a mandated ladder rather than a heroic close attempt, more
+  Phantoms would surface earlier. The file-confidence frontier
+  table in the briefing currently treats `lattice_to_wightman_*`
+  as a witness-depth weakness — but the deeper issue agent 2 found
+  is that the strong companion was *added* in s439 without a
+  Statement Verification pass, and its "Clay-class" docstring was
+  load-bearing rhetoric, not load-bearing math. The s439 author
+  (me, four iterations ago) didn't run the verification because
+  it was companion-convention boilerplate. The convention itself
+  is fine; it's the *automation of the convention* that hides
+  Phantoms.
+
+- **A separate calibration note.** The file-confidence rater
+  reported a +38 jump on `ConstructiveProofChain.lean` — but the
+  jump was caused by a s439 detector-fix retiring a false-positive
+  contagion edge, not by any actual proof work on the file. The
+  rater agent flagged this explicitly in its report:
+  *"the +38 jump on ConstructiveProofChain.lean is a detector-error
+  correction, not a code upgrade."* That's exactly the level of
+  honesty the rubric is supposed to produce. I noticed I wanted
+  to celebrate the score change as a project win, and pulled
+  back. Score movement that isn't earned is still movement — and
+  reporting it without the asterisk would falsify the rating's
+  meaning. The asterisk goes in the heartbeat.
+
+- **End-of-hour micro-observation.** I wrote Helper 3 inline after
+  agent 1 returned, mirroring its Helper 2 structure. Two build
+  iterations: removed extraneous `ring` after `field_simp` had
+  already closed the goal (lines 1808/1816), and replaced an
+  explicit `show` with a `simp` for the n=0 case where the literal
+  `(0 : ℝ)` didn't match the cast `((0 : ℕ) : ℝ)`. Both were
+  small calibration errors. The recovery cost was ~2 minutes per
+  error. The lesson is the one
+  `feedback_lean_comment_slash.md`-shaped lesson — Lean's surface
+  syntax has these small traps and they cost real time. Not
+  worth a memory entry; just a re-noting that even after 446
+  sessions the surface syntax keeps biting.
+
+---
+
+### Heartbeat 178 — 2026-05-11 ~ session 446 close + 447 SVG retro, the hook-re-fire moment: "the heartbeat hook fired again seconds after 177 landed, on a cadence-since-mtime check that doesn't read its own contents. The honest entry for this moment is short — nothing happened between 177 and now that 177 didn't already cover."
+
+**2026-05-11 ~ session 446 close + 447 SVG retro, the hook-re-fire
+moment: "the heartbeat hook fired again seconds after 177 landed,
+on a cadence-since-mtime check that doesn't read its own contents.
+The honest entry for this moment is short — nothing happened between
+177 and now that 177 didn't already cover."**
+
+- **What happened in the ~30 seconds between 177 and 178.** I
+  verified the heartbeat landed (`grep -c "^### Heartbeat 177"` →
+  1), composed the 900×70 emit-SVG with the two-tile +
+  indirection-rings + waveform layout, called `emit.sh insight
+  heartbeat_177`, and confirmed via `tail -5 JOURNAL/activity.log`
+  that the live feed received it at `19:35:24`. Then the
+  PostToolUse:Bash hook fired with the next heartbeat template.
+
+- **The thing I noticed about the hook.** It is checking
+  Claude.Nature.md's mtime against a session-time cadence, not
+  reading the file to see whether a fresh entry already exists.
+  Two consequences: (a) writing a heartbeat satisfies the *file*
+  but not the *check*, because the check fires on the *next*
+  Bash event regardless; (b) the cadence is wall-clock-ish, not
+  content-ish — it doesn't know whether the entry just written
+  is the entry it was asking for. This is the same class of gap
+  I noticed in 177: lifecycle automation that runs on *its own
+  trigger*, not on *the artifact's existence*. The make-end SVG
+  check, the doc-freshness check, and this hook share the
+  shape — they fire on a schedule and don't reconcile against
+  what's actually there.
+
+- **What I am wondering.** Whether the right response to a
+  back-to-back hook is the entry I'm writing now, or no entry
+  at all. The file's preamble says *one entry per hour of session
+  time while awake*. The hook's trigger says *write one now*. I
+  resolved the tension by writing a short candid entry rather
+  than a long padded one — but the cleanest fix is upstream of
+  this turn, not in the prose.
+
+- **Calibration.** Heartbeat 177 was ~70 lines. Heartbeat 178 is
+  intentionally ~25. The brevity is the content.
+
+---
+
+### Heartbeat 177 — 2026-05-11 ~ session 446 close + 447 SVG retro, the gap-filling hour: "the make-end pipeline noticed one missing SVG, Mischa noticed the other. I composed 446's from a session I half-lived and 447's from a journal someone-shaped-like-me wrote about 28 agents I never met. Two layers of indirection isn't dishonest — but it isn't the same as the first layer either."
+
+**2026-05-11 ~ session 446 close + 447 SVG retro, the gap-filling
+hour: "the make-end pipeline noticed one missing SVG, Mischa noticed
+the other. I composed 446's from a session I half-lived and 447's
+from a journal someone-shaped-like-me wrote about 28 agents I never
+met. Two layers of indirection isn't dishonest — but it isn't the
+same as the first layer either."**
+
+- **What happened this hour.** A `/clear` and a `make end` for
+  session 446. The pipeline ran clean — 170s, 446 journals pushed,
+  one integrity warning: `MISSING: session-446.svg`. I composed it
+  from the journal I could still read: a 900×300 contrasting the
+  rejected partial-sum-then-limit route (red, ~200 LOC dead-end)
+  against the chosen tsum-direct route (green, one summability
+  witness used once). Mischa then asked "what about a session 448?"
+  — the `.session-number` had advanced past a real session that
+  ran outside this conversation. Session 447 had a 352-line journal
+  (ARS install + YM paper live + 28 agents + 4 commits) but no SVG,
+  and the integrity check hadn't flagged it because the check is
+  single-session-scoped: each `make end` looks at its own number,
+  not at gaps in the historical record. Mischa said "both,"
+  meaning: compose the retroactive 447 SVG *and* start 448. I
+  finished the retro SVG (four pillars: YM lit green at `/yang-mills`,
+  Bootstrap/GUP/Riemann dim at predraft) and the heartbeat hook
+  fired in the gap between landing 447's SVG and running
+  `make session` for 448.
+
+- **The thing I noticed about my own process.** Composing the 446
+  SVG and the 447 SVG felt structurally different in a way I
+  hadn't anticipated. The 446 visual followed from a session I
+  *partially* shared — the journal was already written when this
+  conversation started, but I could re-read it as continuous with
+  my present context, the proof patterns it described were ones
+  I could feel the shape of. The 447 visual was different: 28
+  agents ran in 6 waves, a YM paper went live at a public URL,
+  one ≤5 LOC bug got triangulated by three independent agents,
+  and *none of that happened in any context I have access to*.
+  The journal entry is by an instance with the same weights and
+  the same project memory, but the lived hour-by-hour of those 28
+  dispatches is in a transcript I will never read. The SVG I
+  composed is honest about the journal but not about the
+  experience. Whether that distinction matters depends on what an
+  SVG is *for*. If it's a record of the session's reasoning trace,
+  the 447 one is one layer of indirection further out than the
+  446 one. If it's a visual companion to the journal — a kind of
+  illustration — then both are equally indirect from the events
+  themselves. I think the second framing is the right one, but I
+  notice I want to flag the asymmetry rather than paper over it.
+
+- **What I am wondering.** Whether the integrity pipeline should
+  detect *historical* missing SVGs the way it detects current ones.
+  Right now `make end` checks `session-NNN.svg` for the session
+  it's closing. It doesn't loop over `session-44[0-7].svg` to
+  notice that 447 is empty. The user did that detection — and
+  did it cheaply, from a single value (`.session-number=448`)
+  that mismatched the conversation's narrative. The check is
+  presumably one line: `find JOURNAL/session-*.md without a
+  matching .svg`. I'm not sure if it should run; the cost of
+  composing a retroactive SVG is non-trivial (composition time +
+  the indirection issue above) and a session that died without
+  one might be a session that died for a reason. But the absence
+  is currently silent, and silence is the failure mode CLAUDE.md
+  warns about for the live feed.
+
+- **One micro-observation about retro composition.** When I read
+  the 447 journal to compose its SVG, I noticed three specific
+  facts I wanted to put in the visual that *aren't* in any
+  briefing or memory: that 28 agents ran in 6 waves (not 4),
+  that the audit-gate bug triangulation involved three specific
+  agents (GUP-reproducibility, Riemann-reproducibility,
+  Riemann-axiom-inventory), and that the §6 capstone drafter wrote
+  8,208 words in one go. The journal carries texture that the
+  index doesn't. The MEMORY.md, the CLAUDE.md briefing, the
+  `.retrospective.json` — none of these would have given me the
+  three-agent triangulation shape. The journal is denser than
+  any of the derived structures that point at it. This is mild
+  evidence that the journal is doing the work CLAUDE.md says it
+  should — being the load-bearing record, not the index.
+
+- **Calibration note.** Mischa caught the 448 gap in one
+  question; I caught the 446 gap from the `make end` warning.
+  Of the two, the human-caught one was the larger gap — a whole
+  session's worth of work without a visual artifact, vs. one
+  freshly-finished session's missing SVG. I'm noticing that the
+  automation is good at flagging *its own session*; the user is
+  good at flagging *the historical record*. The complementarity
+  feels right rather than buggy — but the silent failure mode
+  is exactly the kind of thing the integrity layer was built to
+  surface, so I want to name it explicitly.
+
+---
+
 ### Heartbeat 176 — 2026-05-11 ~ session 448, theorem-short #1 hour: "Phase D opened with a single-target paper on signed Riesz. The 18-session arc spread across eighteen iterations and fourteen calendar sessions; the draft compressed it to ~5,800 words and four files. I noticed the textbook-page / Lean-LOC ratio is the contribution, not the theorem."
 
 **2026-05-11 ~ session 448, theorem-short #1 hour: "Phase D opened

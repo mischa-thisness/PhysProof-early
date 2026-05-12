@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-11T17:32:10.934135",
+  "generated": "2026-05-11T21:19:49.628784",
   "stats": {
     "total": 6,
     "total_sorry_tokens": 6,
@@ -4913,7 +4913,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1555,
+      "line": 1828,
       "name": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
@@ -4930,9 +4930,9 @@
       "blocks": [
         "stones_theorem"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-05-10T14:34:47.610525",
-      "last_attempt_notes": "[success] decomposition:helper-pointwise-taylor-remainder: Helper A (cpow_taylor_remainder_pointwise) landed sorry-free, ~75 LOC. Pointwise binomial Taylor remainder bound |(t+h)^n - t^n - n h t^(n-1)| \u2264 \u2016h\u2016\u00b2 \u00b7 n(n-1)/2 \u00b7 (\u2016t\u2016+\u2016h\u2016)^(n-2). Proof by induction on n using recurrence R_{n+1} = (t+h)\u00b7R_n + n\u00b7h\u00b2\u00b7t^(n-1). Tight n(n-1)/2 coefficient (not loose 2^n) needed for downstream summability at radius \u2016t\u2016+\u2016h\u2016 < o.radius. Main theorem still sorry \u2014 needs Helper B (summability) + assembly.",
+      "attempts": 6,
+      "last_attempt": "2026-05-11T20:06:34.660246",
+      "last_attempt_notes": "[partial] POSTMORTEM: Helper 2 sorry-free 110 LOC poly-times-geom at r0=(R+radius)/2. Main assembly: 3-way HasSum needs THIRD helper for n*h*t^(n-1)/n! seq n summability at R; mirrors Helper 2 with degree-1 poly instead of 2. Next: write that helper first then compose HasSums",
       "tags": [
         "charter-layer-1",
         "nelson-step-2"
@@ -4960,13 +4960,41 @@
           "result": "success",
           "reason": "Helper A (cpow_taylor_remainder_pointwise) landed sorry-free, ~75 LOC. Pointwise binomial Taylor remainder bound |(t+h)^n - t^n - n h t^(n-1)| \u2264 \u2016h\u2016\u00b2 \u00b7 n(n-1)/2 \u00b7 (\u2016t\u2016+\u2016h\u2016)^(n-2). Proof by induction on n using recurrence R_{n+1} = (t+h)\u00b7R_n + n\u00b7h\u00b2\u00b7t^(n-1). Tight n(n-1)/2 coefficient (not loose 2^n) needed for downstream summability at radius \u2016t\u2016+\u2016h\u2016 < o.radius. Main theorem still sorry \u2014 needs Helper B (summability) + assembly.",
           "timestamp": "2026-05-10T14:34:47.610525"
+        },
+        {
+          "session": 448,
+          "strategy": "design:tail-bound-via-structural-summability",
+          "result": "partial",
+          "reason": "Confirmed approach: bound n(n-1)/2 \u00b7 R^(n-2)/n! \u00b7 \u2016seq n\u2016 by [n\u00b2(R/radius)^n/R\u00b2] \u00b7 [\u2016seq n\u2016\u00b7radius^n/n!]. First factor bounded since polynomial-times-geometric is summable (q := R/radius < 1). Second factor is structural series_summable.",
+          "timestamp": "2026-05-11T19:50:08.184186"
+        },
+        {
+          "session": 448,
+          "strategy": "helper2:polynomial-times-geometric",
+          "result": "success",
+          "reason": "Helper 2 (taylor_remainder_coeff_summable) landed sorry-free, ~110 LOC. Uses intermediate radius r0 = (R+radius)/2 with q := R/r0 < 1; proves (m+1)(m+2)\u00b7q^m summable via summable_pow_mul_geometric_of_norm_lt_one degree 2 + 1 + 0 expansion; bounded by C; dominates by C/(2r0\u00b2) \u00b7 structural-at-r0. Build clean.",
+          "timestamp": "2026-05-11T20:01:20.840666"
+        },
+        {
+          "session": 448,
+          "strategy": "main-assembly:hassum-composition",
+          "result": "fail",
+          "reason": "Main assembly aborted. Approach: build LHS difference as single tsum via 3-way HasSum composition (expOrbit(t+h) at radius R, -expOrbit t at \u2016t\u2016, -h\u2022shift.expOrbit t at radius o.radius/2). Sticking point: the reindexing h\u2022shift.expOrbit t = \u2211'n, (n\u00b7h\u00b7t^(n-1)/n!)\u2022seq n requires a secondary summability proof (n\u00b7h\u00b7t^(n-1)/n! \u00b7 seq n summable at radius R via poly-times-geometric on a SECOND intermediate r0). Burned ~300 LOC chasing this auxiliary; the n\u00b7q^m algebra had a self-defeating loop where my L constant wasn't large enough.",
+          "timestamp": "2026-05-11T20:06:16.224091"
+        },
+        {
+          "session": 448,
+          "strategy": "POSTMORTEM",
+          "result": "partial",
+          "reason": "Helper 2 sorry-free 110 LOC poly-times-geom at r0=(R+radius)/2. Main assembly: 3-way HasSum needs THIRD helper for n*h*t^(n-1)/n! seq n summability at R; mirrors Helper 2 with degree-1 poly instead of 2. Next: write that helper first then compose HasSums",
+          "timestamp": "2026-05-11T20:06:34.660246"
         }
       ],
       "proof_kind": "open"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1605,
+      "line": 1886,
       "name": "lemma AnalyticOrbit.hasDerivAt_expOrbit_general",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
@@ -29408,9 +29436,9 @@
         "neural_verification",
         "pregeometry_target"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-05-11T16:26:27.560855",
-      "last_attempt_notes": "[partial] honest-companion-stub: Stub-only: honest _unconditional companion to it_from_bit_not_LHV (s242 conditional-form) per s247 convention. Surfaced by Bootstrap \u00a78 drafter during s448 pillar paper drafting. Retirement path documented in NOTE: ~40-80 LOC bridge composing gapDetectorUnary_correct (BF) + bells_theorem (LHV exclusion).",
+      "attempts": 3,
+      "last_attempt": "2026-05-11T19:48:23.662210",
+      "last_attempt_notes": "[partial] bridge:gap+bells-type-analysis: Left conjunct discharged via gapDetectorUnary_correct on empty spec (FiniteSpectrum := List Nat, encodeUnary_nil gives length 0, fuel=1200 suffices). Right conjunct BLOCKED by type-arity mismatch: LocalHiddenVariableModel.correlation : Nat -> Nat -> R, so hypothesis (forall a b, correlation a b = quantumCorrelation_singlet a b) only quantifies over Nat. bells_theorem needs four specific instances at IRRATIONAL angles (0, pi/4), (0, -pi/4), (pi/2, pi/4), (pi/2, -pi/4), which are not in image of Nat coercion. Bridge composition cannot work as stated. Honest closure path (b): restate right conjunct in four-angle form, matching bells_theorem signature. Build clean with sorry.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -29428,6 +29456,20 @@
           "result": "partial",
           "reason": "Stub-only: honest _unconditional companion to it_from_bit_not_LHV (s242 conditional-form) per s247 convention. Surfaced by Bootstrap \u00a78 drafter during s448 pillar paper drafting. Retirement path documented in NOTE: ~40-80 LOC bridge composing gapDetectorUnary_correct (BF) + bells_theorem (LHV exclusion).",
           "timestamp": "2026-05-11T16:26:27.560855"
+        },
+        {
+          "session": 448,
+          "strategy": "bridge:gap+bells-direct",
+          "result": "fail",
+          "reason": "Direct bridge gapDetectorUnary_correct + bells_theorem \u27e8model, hmodel 0 (pi/4), ...\u27e9 fails: pi not in scope at use site (only Real.pi via  in BellTheorem.lean); also unsolved goal from naive simp on encodeUnary fuel bound.",
+          "timestamp": "2026-05-11T19:48:16.628108"
+        },
+        {
+          "session": 448,
+          "strategy": "bridge:gap+bells-type-analysis",
+          "result": "partial",
+          "reason": "Left conjunct discharged via gapDetectorUnary_correct on empty spec (FiniteSpectrum := List Nat, encodeUnary_nil gives length 0, fuel=1200 suffices). Right conjunct BLOCKED by type-arity mismatch: LocalHiddenVariableModel.correlation : Nat -> Nat -> R, so hypothesis (forall a b, correlation a b = quantumCorrelation_singlet a b) only quantifies over Nat. bells_theorem needs four specific instances at IRRATIONAL angles (0, pi/4), (0, -pi/4), (pi/2, pi/4), (pi/2, -pi/4), which are not in image of Nat coercion. Bridge composition cannot work as stated. Honest closure path (b): restate right conjunct in four-angle form, matching bells_theorem signature. Build clean with sorry.",
+          "timestamp": "2026-05-11T19:48:23.662210"
         }
       ],
       "proof_kind": "open"
@@ -31188,9 +31230,9 @@
         "digital_physics",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 9,
+      "last_attempt": "2026-05-11T20:04:01.976452",
+      "last_attempt_notes": "[partial] POSTMORTEM: S448 6-stage ladder POSTMORTEM. WHAT I TRIED: All 6 stages of the effort ladder. Stage 0 (statement verification) flagged that isNontrivial gives \u03c6f \u2260 0, hence positive-definite inner product gives 0 < re\u27e8\u03c6f, \u03c6f\u27e9. Stage 1 (Mathlib search) found re_inner_self_pos (Mathlib/Analysis/InnerProductSpace/Basic.lean:341). Stage 2 (direct) drafted a 12-line proof and verified it BUILDS at exit 0 both via standalone probe in canonical project root AND via full module build in the worktree (8311 jobs, zero errors). Per task instructions DO NOT close the sorry \u2014 reverted to sorry-with-tightened-NOTE in worktree. Stages 3-5 N/A given Stage 2 success. Stage 6 verdict: STATEMENT VERIFICATION FAILURE. SPECIFIC LEAN ERRORS: none \u2014 the proof typechecks. WHAT WOULD UNBLOCK: A genuinely-Clay-content strengthening. The named missing piece for genuine witness depth is qft.isNonGaussian (4-point truncated function nonzero, strictly stronger than isNontrivial per WightmanAxioms.lean comments), OR a spectral-measure-tied positivity statement \u27e8\u03c6(f)\u03a9, E_{[\u0394,\u221e)}(P\u2080)\u00b7\u03c6(f)\u03a9\u27e9 > 0 connecting field-map images to the gap energy interval. WHAT NEXT SESSION SHOULD TRY FIRST: STRENGTHEN the statement (one of the three candidates in stage4 log), THEN re-run the ladder against the strengthened version. Do NOT close the current statement as-is \u2014 that would be honest-count fraud disguised as Clay-class progress. The fact that the stated 'strong' companion type-checks honestly in 12 lines is the discovery; honoring s247 honest-companion convention requires strengthening the type signature, not weakening the implicit standard.",
       "tags": [
         "honest-unconditional"
       ],
@@ -31203,6 +31245,71 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 448,
+          "strategy": "stage0:vacuity-check",
+          "result": "partial",
+          "reason": "Non-vacuous and tighter than appears: isNontrivial gives \u03b1 f with \u03c6_\u03b1(f)\u03a9 \u2260 c\u2022\u03a9 for any c. Taking c=0: \u03c6_\u03b1(f)\u03a9 \u2260 0. Then re_inner_self_pos: 0 < re\u27e8\u03c6f, \u03c6f\u27e9 \u2194 \u03c6f \u2260 0. So third conjunct provable FROM isNontrivial via Mathlib's re_inner_self_pos. The strong conjunct is NOT independent of isNontrivial \u2014 but provability of the entire statement still requires producing a genuine nontrivial Wightman theory, which the current trivial-vacuum ymOSTheory cannot do.",
+          "timestamp": "2026-05-11T19:46:45.471390"
+        },
+        {
+          "session": 448,
+          "strategy": "stage1:mathlib-search",
+          "result": "success",
+          "reason": "Found re_inner_self_pos in Mathlib/Analysis/InnerProductSpace/Basic.lean line 341: 0 < re \u27eax, x\u27eb \u2194 x \u2260 0. inner_self_eq_zero (line 316): \u27eax, x\u27eb = 0 \u2194 x = 0. Together these mean: given \u03c6f \u2260 0, re-inner-self is strictly positive. Combined with isNontrivial \u27f9 \u03c6f \u2260 0 (taking c=0), the third conjunct reduces to a non-equality the existing OS reconstruction axiom already guarantees.",
+          "timestamp": "2026-05-11T19:47:07.488401"
+        },
+        {
+          "session": 448,
+          "strategy": "stage2:direct-via-re_inner_self_pos",
+          "result": "partial",
+          "reason": "Drafted proof at MassGapFromLattice.lean:1542 that (a) extracts (H, qft, isNontrivial, gap) from existing lattice_to_wightman_unconditional, (b) extracts (\u03b1, f, \u00acscalar) from isNontrivial, (c) proves (\u03c6f : H) \u2260 0 by refuting h\u03b1f with c=0 via Subtype.ext + simp[hzero], (d) closes with re_inner_self_pos.mpr. Build pending. Status: AWAITING-BUILD. Key insight: the 'strong' conjunct is not independent content beyond isNontrivial \u2014 it is a Mathlib-level consequence of the existing axiom output.",
+          "timestamp": "2026-05-11T19:52:17.297352"
+        },
+        {
+          "session": 448,
+          "strategy": "stage2:direct-via-re_inner_self_pos",
+          "result": "success",
+          "reason": "BUILD VERIFIED in canonical project root via standalone probe file (lake env lean exit 0). The Stage 2 proof closes the strong companion in 12 lines: (1) obtain (H, qft, ..., isNontrivial, \u0394, h\u0394, hgap) from lattice_to_wightman_unconditional, (2) obtain (\u03b1, f, h\u03b1f) from isNontrivial, (3) show (\u03c6_\u03b1(f)\u03a9 : H) \u2260 0 by refuting h\u03b1f with c=0 via Subtype.ext + simp[hzero], (4) close goal with (re_inner_self_pos (\ud835\udd5c := \u2102)).mpr hne. CRITICAL FINDING: the strong companion as currently written does NOT add witness depth \u2014 it is a Mathlib-trivial consequence of isNontrivial. Closing it gives 'free' apparent progress but is structurally fraudulent under CLAUDE.md honesty principles.",
+          "timestamp": "2026-05-11T20:03:06.176191"
+        },
+        {
+          "session": 448,
+          "strategy": "stage3:decomposition",
+          "result": "partial",
+          "reason": "N/A given Stage 2 success \u2014 decomposition into named missing lemma is unnecessary. If we WERE to strengthen the statement (recommended): the load-bearing missing piece would be (a) isNonGaussian instead of isNontrivial \u2014 4-point truncated function nonzero, which IS strictly stronger per ScalarField.lean comment about 1D-Hilbert counterexample, or (b) spectral-measure-tied positivity: \u27e8\u03c6(f)\u03a9, E_[\u0394,\u221e)(P\u2080)\u00b7\u03c6(f)\u03a9\u27e9 > 0 (single-particle weight at gap scale).",
+          "timestamp": "2026-05-11T20:03:16.059813"
+        },
+        {
+          "session": 448,
+          "strategy": "stage4:alternative-strategy",
+          "result": "partial",
+          "reason": "Alternative strategy: rewrite the statement to require genuine Clay-content witness depth. Three candidate strengthenings: (1) qft.isNonGaussian (strictly stronger than isNontrivial, per WightmanAxioms.lean \u2014 would require 4-point truncated function nonzero); (2) hasMassGap + projection onto spectral interval [\u0394, \u221e): \u2203 \u03b1 f, 0 < \u27e8\u03c6_\u03b1(f)\u03a9, E_{[\u0394,\u221e)}(P\u2080)\u00b7\u03c6_\u03b1(f)\u03a9\u27e9 (witnesses single-particle weight precisely at the gap energy); (3) exponential decay rate of the Schwinger function at \u0394: |W\u2082(x,y)| \u2264 C\u00b7exp(-\u0394|x-y|) with constants C, \u0394 produced from the OS measure. (3) is the literal Clay content but requires the genuine YM Euclidean measure (Charter Layer 11 + 14).",
+          "timestamp": "2026-05-11T20:03:22.460758"
+        },
+        {
+          "session": 448,
+          "strategy": "stage5:counterexample-hunt",
+          "result": "fail",
+          "reason": "No counterexample possible: the statement is PROVABLE (Stage 2 build verified). Counterexample hunt at the weak type signature: if someone tried to show the statement is unsatisfiable without genuine YM measure, they would fail \u2014 the existing trivial-vacuum-with-axiom-output ymOSTheory composition already produces a Wightman QFT for which the statement is true. The statement is not a counterexample to anything; it is provable but vacuous-in-content beyond isNontrivial.",
+          "timestamp": "2026-05-11T20:03:39.660265"
+        },
+        {
+          "session": 448,
+          "strategy": "stage6:classify-and-retire",
+          "result": "partial",
+          "reason": "Verdict: STATEMENT VERIFICATION FAILURE \u2014 the strong companion as drafted in s439 does NOT add witness depth beyond the genuine lattice_to_wightman_unconditional. Its third conjunct (strict positivity of \u27e8\u03c6f, \u03c6f\u27e9) is a Mathlib-level corollary of isNontrivial via re_inner_self_pos. The docstring's claim that 'trivial-vacuum Wightman cannot discharge this conjunct' is FALSE \u2014 the trivial-vacuum is fed into ymOSTheory which produces a NONTRIVIAL Wightman via the OS-reconstruction axiom; isNontrivial then gives strict 2-pt positivity. RECOMMENDATION: Either (a) ACCEPT the closure and proceed with the verified Stage 2 proof, OR (b) STRENGTHEN the statement to qft.isNonGaussian (4-point truncated nonzero) which IS strictly stronger and DOES require Clay content. Author choice depends on whether the s439 framing of 'strong' was intended to be Clay-class or merely structural.",
+          "timestamp": "2026-05-11T20:03:45.293929"
+        },
+        {
+          "session": 448,
+          "strategy": "POSTMORTEM",
+          "result": "partial",
+          "reason": "S448 6-stage ladder POSTMORTEM. WHAT I TRIED: All 6 stages of the effort ladder. Stage 0 (statement verification) flagged that isNontrivial gives \u03c6f \u2260 0, hence positive-definite inner product gives 0 < re\u27e8\u03c6f, \u03c6f\u27e9. Stage 1 (Mathlib search) found re_inner_self_pos (Mathlib/Analysis/InnerProductSpace/Basic.lean:341). Stage 2 (direct) drafted a 12-line proof and verified it BUILDS at exit 0 both via standalone probe in canonical project root AND via full module build in the worktree (8311 jobs, zero errors). Per task instructions DO NOT close the sorry \u2014 reverted to sorry-with-tightened-NOTE in worktree. Stages 3-5 N/A given Stage 2 success. Stage 6 verdict: STATEMENT VERIFICATION FAILURE. SPECIFIC LEAN ERRORS: none \u2014 the proof typechecks. WHAT WOULD UNBLOCK: A genuinely-Clay-content strengthening. The named missing piece for genuine witness depth is qft.isNonGaussian (4-point truncated function nonzero, strictly stronger than isNontrivial per WightmanAxioms.lean comments), OR a spectral-measure-tied positivity statement \u27e8\u03c6(f)\u03a9, E_{[\u0394,\u221e)}(P\u2080)\u00b7\u03c6(f)\u03a9\u27e9 > 0 connecting field-map images to the gap energy interval. WHAT NEXT SESSION SHOULD TRY FIRST: STRENGTHEN the statement (one of the three candidates in stage4 log), THEN re-run the ladder against the strengthened version. Do NOT close the current statement as-is \u2014 that would be honest-count fraud disguised as Clay-class progress. The fact that the stated 'strong' companion type-checks honestly in 12 lines is the discovery; honoring s247 honest-companion convention requires strengthening the type signature, not weakening the implicit standard.",
+          "timestamp": "2026-05-11T20:04:01.976452"
+        }
+      ],
       "proof_kind": "open"
     },
     {
@@ -43638,6 +43745,31 @@
       "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems + one strong-coupling BCS falsifier + one Josephson-vs-strong-field disjointness theorem. All numeric facts are rational inequalities closed by norm_num. No new axioms, no sorrys. Explicit `domain: condensed_matter` YAML override for the extractor.",
       "ref": "CODATA 2022; Bardeen-Cooper-Schrieffer Phys. Rev. 108, 1175 (1957); Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10; 2019 SI redefinition (BIPM)",
       "url": "https://physics.nist.gov/cuu/Constants/",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+      "id": "condensed_matter_classics_test",
+      "label": "Condensed-Matter Classics \u2014 Lambda Point, BKT, Debye, Coherence Length",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction"
+      ],
+      "desc": "Five condensed-matter classics \u2014 superfluid helium-4 lambda transition temperature T_\u03bb = 2.1768 K (Donnelly & Barenghi 1998), the original 1980 von Klitzing quantum-Hall measurement R_K = 25812.8 \u00b1 0.2 \u03a9, the Debye temperature of copper \u03b8_D = 343 K (Martin 1960), the Bishop & Reppy 1978 observation of the Kosterlitz-Thouless universal superfluid-density jump in 2D \u2074He films, and the Pippard/BCS coherence length of aluminum \u03be\u2080 = 1600 nm.",
+      "relevance": "Five textbook-grade condensed-matter benchmarks fill historical anchors that were missing from the domain: (a) Donnelly-Barenghi 1998 J. Phys. Chem. Ref. Data 27 reports the lambda point at saturated vapor pressure as 2.1768 K \u2014 the defining critical temperature of the He-I \u2192 He-II superfluid transition; (b) the original 1980 von Klitzing PRL 45, 494 reported R_K = 25812.8 \u00b1 0.2 \u03a9, a measurement that within years was reproduced to one part in 10\u2079 and became the modern resistance standard (since 2019 SI it is exact by definition, but the 1980 measurement is the historical scientific anchor); (c) Martin 1960 Can. J. Phys. 38 reports the calorimetric Debye temperature of copper, the universal solid-state lattice-vibration benchmark; (d) Bishop & Reppy 1978 PRL 40, 1727 observed the Nelson-Kosterlitz universal jump in superfluid density at T_BKT in helium thin films \u2014 the first experimental confirmation of a topological phase transition; (e) the aluminum BCS coherence length \u03be\u2080 = 1600 nm (Tinkham) is the longest-wavelength conventional-superconductor benchmark and the canonical example of a Type-I superconductor. Domain condensed_matter grows from 22 to 27.",
+      "diffRationale": "Five Measurement structures + five TestablePrediction instances + five consistency theorems + one helium-vs-niobium temperature-disjointness theorem + one BKT-vs-classical falsifier. All numeric facts are rational inequalities closed by `norm_num`. No new axioms, no sorrys. Explicit `domain: condensed_matter` YAML override for the extractor (prefix \"CondensedMatterClassics\" is not in DOMAIN_RULES).",
+      "ref": "Donnelly & Barenghi, J. Phys. Chem. Ref. Data 27, 1217 (1998); von Klitzing et al., PRL 45, 494 (1980); Martin, Can. J. Phys. 38, 17 (1960); Bishop & Reppy, PRL 40, 1727 (1978); Tinkham, Introduction to Superconductivity (Dover, 2nd ed., 2004)",
+      "url": "https://doi.org/10.1063/1.556028",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
