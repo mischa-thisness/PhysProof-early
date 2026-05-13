@@ -229,4 +229,35 @@ theorem zBosonMassTest_consistent :
 #check ZBosonMassTest
 #check zBosonMassTest_consistent
 
+/-! ## Long-chain reasoning: W/Z distinctness + Weinberg angle + CDF tension bundle -/
+
+/-- **Long-chain reasoning theorem** bundling the W/Z mass measurements
+    + Weinberg-angle ratio + CDF II anomaly inconsistency into one
+    electroweak-precision witness.
+
+    ### The chain
+
+    1. **W/Z mass disjointness** (`w_z_mass_disjoint`): the two
+       gauge-boson masses are formally disjoint at 1σ — gap ≥ 10.8 GeV.
+
+    2. **m_W / m_Z = cos θ_W band** (`w_z_ratio_consistent`): ratio
+       in `[0.87, 0.89]` — Weinberg angle cos θ_W consistent with
+       sin²θ_W ≈ 0.231.
+
+    3. **CDF II anomaly inconsistency** (`cdf_anomaly_inconsistent`):
+       CMS 2024 measurement excludes the CDF II value `[80.42, 80.45]`
+       — the 7σ CDF anomaly is *not* confirmed by CMS.
+
+    Chain depth: 3 named cross-references → bundle. -/
+theorem w_z_long_chain_electroweak_precision_with_cdf_tension :
+    w_boson_mass_cms.disjointFrom z_boson_mass_pdg ∧
+    (w_boson_mass_cms.value : ℝ) / (z_boson_mass_pdg.value : ℝ) ∈
+      Set.Icc (87 / 100 : ℝ) (89 / 100) ∧
+    ¬ w_boson_mass_cms.consistentWith (Set.Icc (8042/100 : ℝ) (8045/100)) :=
+  ⟨w_z_mass_disjoint,
+   w_z_ratio_consistent,
+   cdf_anomaly_inconsistent⟩
+
+#check w_z_long_chain_electroweak_precision_with_cdf_tension
+
 end PhysProof
