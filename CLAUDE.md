@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-11T21:20:11-06:00 -->
+<!-- Last updated: 2026-05-12T20:57:58-06:00 -->
 
 ## Current Project State
 
@@ -747,18 +747,7 @@ Build completed successfully.
 - `bosonSym_re_inner_nonneg` — session 237
 
 ### Sessions Completed
-       447 sessions
+       448 sessions
 
 ### Next Priority
-Top 2 proof targets
-  Total: 5 open | 800 done | 3 stuck
- → 1. theorem lattice_to_wightman_unconditional_strong
-      PhysProof/Targets/MassGapFromLattice.lean:1542
-      Difficulty: very-hard  |  Unblocks: 2  |  Attempts: 0
-   2. lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
-      PhysProof/Analysis/AnalyticOrbit.lean
-      Difficulty: hard       |  Unblocks: 1  |  Attempts: 2
-
-### Previous predictions
-Session 446 stub did not record explicit predictions. The implicit
-prediction "ARS inst
+(check latest journal)

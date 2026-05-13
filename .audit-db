@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-11T19:37:52.436762",
+  "generated": "2026-05-12T20:40:44.337384",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,10 +7,10 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 232,
+    "files_audited": 233,
     "files_with_findings": 8,
-    "files_clean": 224,
-    "integrity_avg": 94
+    "files_clean": 225,
+    "integrity_avg": 95
   },
   "findings": [
     {
@@ -1703,7 +1703,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-05-11"
+      "auditDate": "2026-05-12"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1807,7 +1807,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-05-11"
+      "auditDate": "2026-05-12"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -1841,6 +1841,15 @@
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
       "id": "condensed_matter_benchmarks_test",
       "label": "Condensed-Matter Benchmarks \u2014 Josephson, von Klitzing, BCS",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+      "id": "condensed_matter_classics_test",
+      "label": "Condensed-Matter Classics \u2014 Lambda Point, BKT, Debye, Coherence Length",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
