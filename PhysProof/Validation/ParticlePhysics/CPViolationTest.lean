@@ -330,4 +330,33 @@ theorem ckmUnitarityTest_consistent :
 #check CKMUnitarityTest
 #check ckmUnitarityTest_consistent
 
+/-! ## Long-chain reasoning: CKM hierarchy + unitarity + CP-violation + suppression -/
+
+/-- **Long-chain reasoning theorem** bundling Cabibbo hierarchy + first-row
+    unitarity + Jarlskog CP-violation + suppression scale.
+
+    ### The chain
+
+    1. **Cabibbo hierarchy** (`ckm_hierarchy`): `|V_cb| < |V_us| < |V_ud|` —
+       CKM matrix nearly diagonal.
+    2. **First-row unitarity** (`ckm_unitarity_row1`): `|V_ud|² + |V_us|²`
+       ∈ [0.998, 1.001] — unitarity holds to 3 sig figs.
+    3. **CP violation** (`jarlskog_positive`): `J > 0` — SM violates CP.
+    4. **CP suppression** (`jarlskog_small`): `J < 10⁻⁴` — violation
+       small enough to motivate BSM baryogenesis searches.
+
+    Chain depth: 4 named cross-refs → bundle. -/
+theorem cpv_long_chain_ckm_hierarchy_unitarity_jarlskog :
+    ((ckm_vcb.value : ℝ) < (ckm_vus.value : ℝ) ∧
+     (ckm_vus.value : ℝ) < (ckm_vud.value : ℝ)) ∧
+    (ckm_row1_sum_sq.value : ℝ) ∈ Set.Icc (998/1000 : ℝ) (1001/1000) ∧
+    (0 : ℝ) < (jarlskog_invariant.value : ℝ) ∧
+    (jarlskog_invariant.value : ℝ) < 1 / 10000 :=
+  ⟨ckm_hierarchy,
+   ckm_unitarity_row1,
+   jarlskog_positive,
+   jarlskog_small⟩
+
+#check cpv_long_chain_ckm_hierarchy_unitarity_jarlskog
+
 end PhysProof
