@@ -382,6 +382,69 @@ theorem moreva_dual_observer_high_coherence :
 #check moreva2014InternalStationarityTest_consistent
 #check pageWoottersQMCeilingTest_consistent
 #check sub_coherence_visibility_falsified
+
+/-! ## Long-chain reasoning: dual-observer QM-ceiling band fits -/
+
+/-- **Long-chain reasoning theorem** linking the Moreva 2014 Page-Wootters
+    dual-observer measurements to the theoretical QM ceiling.
+
+    ### The chain
+
+    1. **Page-Wootters QM ceiling** (theoretical, this file):
+       `page_wootters_qm_ceiling = 1` exactly (perfect coherence; Page &
+       Wootters 1983).
+
+    2. **Moreva 2014 external visibility** (experimental, this file):
+       `V_ext = 0.85 ± 0.10`. The 1σ upper edge is `0.95`.
+
+    3. **Moreva 2014 internal stationarity fidelity** (experimental, this
+       file): `F_int = 0.95 ± 0.05`. The 1σ upper edge is `1.00`.
+
+    4. **Composition (this theorem)**: *both* Moreva 1σ upper edges
+       respect the Page-Wootters QM ceiling. External: `0.95 ≤ 1` (with
+       0.05 margin). Internal: `1.00 ≤ 1` (saturation case — the
+       fidelity 1σ upper edge touches the QM ceiling but does not
+       exceed it).
+
+    ### Why the long chain matters
+
+    `moreva_measurements_below_qm_ceiling` already states the central
+    values are strictly below the QM ceiling. `moreva_dual_observer_
+    high_coherence` (existing cross-reference) shows both central values
+    fit in a common high-coherence band. This new theorem strengthens to
+    a *dual-observer 1σ-upper-edge* containment: even at the worst
+    upper edge of either Moreva measurement, both observer perspectives
+    respect the same theoretical QM ceiling simultaneously. The internal
+    fidelity 1σ saturation case (`0.95 + 0.05 = 1`) is the load-bearing
+    instance — saturation, not strict inequality.
+
+    Chain depth: 4 named steps. -/
+theorem moreva_dual_observer_long_chain_via_qm_ceiling :
+    (moreva_2014_external_visibility.value : ℝ) +
+      (moreva_2014_external_visibility.uncertainty : ℝ) ≤
+    (page_wootters_qm_ceiling.value : ℝ) ∧
+    (moreva_2014_internal_stationarity_fidelity.value : ℝ) +
+      (moreva_2014_internal_stationarity_fidelity.uncertainty : ℝ) ≤
+    (page_wootters_qm_ceiling.value : ℝ) := by
+  -- Chain step 1: ceiling = 1 (page_wootters_qm_ceiling_value)
+  have h_ceil := page_wootters_qm_ceiling_value
+  -- Chain step 2: external central = 0.85
+  have h_ext := moreva_2014_external_visibility_value
+  -- Chain step 3: internal central = 0.95
+  have h_int := moreva_2014_internal_stationarity_fidelity_value
+  -- Chain step 4: uncertainties via simp
+  have h_ext_unc :
+      (moreva_2014_external_visibility.uncertainty : ℝ) = 10 / 100 := by
+    simp [moreva_2014_external_visibility]
+  have h_int_unc :
+      (moreva_2014_internal_stationarity_fidelity.uncertainty : ℝ) = 5 / 100 := by
+    simp [moreva_2014_internal_stationarity_fidelity]
+  rw [h_ceil, h_ext, h_int, h_ext_unc, h_int_unc]
+  refine ⟨?_, ?_⟩
+  · norm_num -- 0.85 + 0.10 = 0.95 ≤ 1
+  · norm_num -- 0.95 + 0.05 = 1.00 ≤ 1 (saturation)
+
+#check moreva_dual_observer_long_chain_via_qm_ceiling
 #check moreva_dual_observer_high_coherence
 
 end PhysProof
