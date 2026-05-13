@@ -323,4 +323,25 @@ theorem slow_gravity_falsified :
 #check gwSpeedTest_consistent
 #check slow_gravity_falsified
 
+/-! ## Long-chain reasoning: GR precision tests bundle -/
+
+/-- **Long-chain reasoning theorem** bundling PPN γ, PPN β, Hulse-Taylor
+    rate ratio, GW speed, and slow-gravity falsifier into a single GR
+    precision witness.
+
+    Chain depth: 5 named cross-refs → bundle. -/
+theorem precision_gr_long_chain_4_test_bundle :
+    TestablePrediction.isConsistent (alpha := PPNGammaTest) ∧
+    TestablePrediction.isConsistent (alpha := PPNBetaTest) ∧
+    TestablePrediction.isConsistent (alpha := HulseTaylorTest) ∧
+    TestablePrediction.isConsistent (alpha := GWSpeedTest) ∧
+    ¬ gw_speed_ratio.consistentWith (Set.Icc (0 : ℝ) (9 / 10)) :=
+  ⟨ppnGammaTest_consistent,
+   ppnBetaTest_consistent,
+   hulseTaylorTest_consistent,
+   gwSpeedTest_consistent,
+   slow_gravity_falsified⟩
+
+#check precision_gr_long_chain_4_test_bundle
+
 end PhysProof
