@@ -2223,6 +2223,107 @@ lemma AnalyticOrbit.hasDerivAt_shift_expOrbit_general
   rw [h_shift_radius]
   linarith
 
+/-! ### Step 3 — iterated derivative (s451) -/
+
+/-- **The k-th derivative function of `o.expOrbit`** (s451).
+
+    Defined recursively by shifting the orbit at each step:
+    * `kthExpOrbit 0 = o.expOrbit` (the function itself);
+    * `kthExpOrbit (k+1) = (o.shift).kthExpOrbit k`.
+
+    Conceptually, `kthExpOrbit k` is the function
+    `((o.shift)^[k]).expOrbit` — the evolution of the k-fold shifted
+    orbit. The recursive definition avoids exposing the basepoint shift
+    in the type signature (which would require dependent recursion on
+    the sigma-type `Σ y : H, AnalyticOrbit T y`).
+
+    The s443 second-derivative lemma `hasDerivAt_shift_expOrbit_general`
+    is the `k = 1` special case of this construction.
+
+    Charter Layer 1; Nelson Step 3 of the retirement plan documented in
+    this file's header docstring. -/
+def AnalyticOrbit.kthExpOrbit
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    ℕ → ℂ → H
+  | 0     => o.expOrbit
+  | k + 1 => (o.shift).kthExpOrbit k
+
+/-- **`kthExpOrbit` at depth 0 is `expOrbit`.** Definitional. -/
+@[simp] lemma AnalyticOrbit.kthExpOrbit_zero
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    o.kthExpOrbit 0 = o.expOrbit := rfl
+
+/-- **`kthExpOrbit` at depth `k+1` shifts to depth `k`.** Definitional. -/
+lemma AnalyticOrbit.kthExpOrbit_succ
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : ℕ) :
+    o.kthExpOrbit (k + 1) = (o.shift).kthExpOrbit k := rfl
+
+/-- **`kthExpOrbit 1 = (o.shift).expOrbit`.** Definitional sanity check;
+    matches the first-derivative function from `hasDerivAt_expOrbit_general`. -/
+lemma AnalyticOrbit.kthExpOrbit_one
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    o.kthExpOrbit 1 = (o.shift).expOrbit := rfl
+
+/-- **`kthExpOrbit 2 = ((o.shift).shift).expOrbit`.** Definitional sanity
+    check; matches the second-derivative function from
+    `hasDerivAt_shift_expOrbit_general`. -/
+lemma AnalyticOrbit.kthExpOrbit_two
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    o.kthExpOrbit 2 = ((o.shift).shift).expOrbit := rfl
+
+/-- **Step 3 (iterated derivative): the k-th derivative function has the
+    (k+1)-th derivative function value as its derivative** (s451).
+
+    For every depth `k` and every `t` in the open ball of radius
+    `o.radius / 2^(k+1)`,
+
+    `HasDerivAt (o.kthExpOrbit k) (o.kthExpOrbit (k+1) t) t`.
+
+    By induction on `k`:
+    * **Base case (`k = 0`).** `kthExpOrbit 0 = o.expOrbit` and
+      `kthExpOrbit 1 = (o.shift).expOrbit`; the goal reduces to Step 2's
+      `hasDerivAt_expOrbit_general` at radius `o.radius / 2 = o.radius / 2^1`.
+    * **Successor case (`k → k+1`).** Apply the IH to `o.shift` at depth
+      `k`; the radius requirement `‖t‖ < (o.shift).radius / 2^(k+1)`
+      reduces to the hypothesis `‖t‖ < o.radius / 2^(k+2)` by
+      `shift_radius` (`(o.shift).radius = o.radius / 2`).
+
+    This is the formal statement that the analytic-orbit evolution is
+    `C^∞` on the appropriate ball — the differentiability prerequisite
+    for Stone-flavour reconstruction of `e^{itT}` as a unitary group.
+    Charter Layer 1, Nelson Step 3. -/
+lemma AnalyticOrbit.hasDerivAt_kthExpOrbit
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (k : ℕ) (t : ℂ) (ht : ‖t‖ < o.radius / 2 ^ (k + 1)) :
+    HasDerivAt (o.kthExpOrbit k) (o.kthExpOrbit (k + 1) t) t := by
+  induction k generalizing x o with
+  | zero =>
+    -- Goal: `HasDerivAt (o.kthExpOrbit 0) (o.kthExpOrbit 1 t) t`
+    -- unfolds via the simp lemmas (and `kthExpOrbit_one`) to
+    -- `HasDerivAt o.expOrbit ((o.shift).expOrbit t) t`.
+    change HasDerivAt o.expOrbit ((o.shift).expOrbit t) t
+    apply o.hasDerivAt_expOrbit_general
+    -- `ht : ‖t‖ < o.radius / 2^(0+1) = o.radius / 2`
+    have h_pow_one : (2 : ℝ) ^ (0 + 1) = 2 := by norm_num
+    rw [h_pow_one] at ht
+    exact ht
+  | succ k ih =>
+    -- Goal: `HasDerivAt (o.kthExpOrbit (k+1)) (o.kthExpOrbit (k+2) t) t`
+    -- unfolds (via two applications of `kthExpOrbit_succ`) to
+    -- `HasDerivAt ((o.shift).kthExpOrbit k) ((o.shift).kthExpOrbit (k+1) t) t`,
+    -- which is the IH applied to `o.shift` (basepoint `o.seq 1`).
+    change HasDerivAt ((o.shift).kthExpOrbit k) ((o.shift).kthExpOrbit (k + 1) t) t
+    apply ih (o := o.shift)
+    -- New goal: `‖t‖ < (o.shift).radius / 2^(k+1)`
+    -- We have `ht : ‖t‖ < o.radius / 2^(k+1+1)` and
+    -- `(o.shift).radius = o.radius / 2`, so the two bounds coincide.
+    rw [AnalyticOrbit.shift_radius]
+    have h_eq : o.radius / 2 / 2 ^ (k + 1) = o.radius / 2 ^ (k + 1 + 1) := by
+      rw [pow_succ]
+      ring
+    rw [h_eq]
+    exact ht
+
 end UnboundedOperator
 
 end PhysProof
@@ -2234,5 +2335,6 @@ end
 namespace PhysProof
 assert_no_sorry UnboundedOperator.AnalyticOrbit.hasDerivAt_expOrbit_general
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
+assert_no_sorry UnboundedOperator.AnalyticOrbit.hasDerivAt_kthExpOrbit
 end PhysProof
 -- ============================================================
