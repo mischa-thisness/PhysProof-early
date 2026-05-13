@@ -492,7 +492,7 @@ integrity-conservative-default-justify-the-lower-score).
 
 ## Empirical Grounding (Session 214, expanded through 294)
 
-Benchmark: **193 experiments across 55 `PhysProof/Validation/*.lean` files in 7 domains** (as of session 398). All five physics domains ≥ 20 experiments (condensed_matter 22 · cosmology_gravity 25 · information_theory 31 · quantum_info 23 · quantum_gravity 24 · particle_physics 66).
+Benchmark: **198 experiments across 56 `PhysProof/Validation/*.lean` files in 7 domains** (as of session 450). All five physics domains ≥ 20 experiments (condensed_matter 27 · cosmology_gravity 25 · information_theory 31 · quantum_info 23 · quantum_gravity 24 · particle_physics 66).
 
 Anchor modules: `Validation/ParticleZooTest.lean` (13 PDG 2024 masses + Z width + lifetimes), `Validation/FundamentalConstantsTest.lean` (8 CODATA 2022 constants, proves 3.1σ shift in α between 2018 and 2022), `Validation/MutationTest.lean` (deliberate-error testing), `Interactive/Explore.lean` (guided REPL), `Computable/HydrogenSpectrum.lean` (bridges computable/noncomputable gap).
 
@@ -507,10 +507,10 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 | `make axiom-matrix` | `axiom-dependency-matrix.py` | Which experiments validate which axioms. "If axiom X is wrong, which experiments break?" |
 | `make stratification` | `axiom-stratification.py` | Classify 128 axioms by epistemic level (kernel/mathlib-debt/physics/placeholder). Per-node trust scores. |
 | `make conditional-form` | `detect-conditional-form.py` | Find tautological theorems (P->P with existential wrapping) inflating done count. 20 found. |
-| `make benchmark` | `extract-experiment-benchmark.py` | Extract 193 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
+| `make benchmark` | `extract-experiment-benchmark.py` | Extract 198 experiments to `data/experiment-benchmark.json`. "PDG for proof assistants." |
 
 **Current numbers (session 443, regenerated via `make honesty` + `make axiom-matrix`):**
-- **Honest headline done: 801** = 712 genuine + 20 specified (conditional-form) + 68 axiom-discharged + 1 vacuous. **3 stuck (paper-§8 permanent admissions, preserve as written) + 0 statement-level findings + 0 fatigued.** Session 419 closed the SignedRiesz arc fully sorry-free across iters 23–24: `signed_riesz_representation_exists` + `signed_riesz_nonzero_measure` (iter 23, ~60 LOC) + `signed_riesz_representation` headline ∃! (iter 24, ~70 LOC) under added `[PseudoMetrizableSpace K]` hypothesis routing through Mathlib's `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` + `Measure.ext_of_integral_eq_on_compactlySupported` + `CompactlySupportedContinuousMap.continuousMapEquiv`. The 18-session in-house build of the signed Riesz–Markov–Kakutani representation theorem (sessions 408–419, iters 7–24) is now operationally complete, discharging the measure-theoretic prerequisite of the `multivariate_continuous_to_shallow_relu_uat_axiom` Cybenko 1989 retirement plan. Session 396 closed the prior-most attackable open sorry (`truncation_eigenvalue_upper_bound_unconditional`) by axiom-discharge against new named `courant_fischer_intermediate_k_axiom` (mathlibDebtItems entry, retirement plan: ~200 LOC induction on k via `eigenvectorBasis` + orthogonal-complement restriction, retires when Mathlib gains intermediate-k Courant-Fischer min-max). Mirrors s394's clebschGordanDecomp pattern. Session 394 reformulated 3 statement-level findings flagged by s347's verifier: KraftInequalityHolds.placeholder_unconditional was hypothesis-FALSE (∃ _f, True) → strengthened to length-preserving bijection ∃ f : programs ≃ S, ∀ p, length-preservation; proof closes via tsum_fintype + Equiv.sum_comp + Finset.sum_attach + kraft_mcmillan_inequality, no sorry. clebschGordanDecomp_unconditional was Nonempty-of-opaque-type → axiom-discharged against new named clebschGordan_equivariant_iso_inhabited_axiom (mathlibDebtItems entry, retirement plan: SU(2) rep infrastructure ~500-1000 LOC). truncation_eigenvalue_upper_bound_unconditional was VACUOUS ∃ lam, lam = X → Module.End.HasEigenvalue (T : H →ₗ[ℂ] H) (X : ℂ) mirroring Mathlib's smallest/largest cases. Open count 6 → 4. Plus deploy POST-DEPLOY ISSUES detector fix (Layer 1 was silently propagating to PROD_OK, triggering false alarms; introduced LAYER1_OK informational flag). .active-pillar yang-mills → riemann (all 5 pillars SHAPED). Session 392 retired the headline `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP form, Yarotsky 2017 Prop 2) — closed the longest single-target arc in the project (s346 → s392, 8 sessions, 11 proof iterations) via composition: `yarotskyApprox_affine_on_subinterval` + `uniformPLApprox_eq_yarotskyApprox_on_unit_interval` together pin the bridge `uniformPLApprox K = yarotskyApprox K` on `[0, 1]`, and the headline retires by composition with `yarotskyMLP_apply_eq_uniformPLApprox` (s358) and `yarotskyApprox_error_bound_scaled` (s346). Session 331 ran a 5-agent parallel deep-work dispatch authorized by Mischa: Stream A (axiom-retirement scout, negative-as-finding — careful-statement supply structurally exhausted), Stream B (Fermion bound ladder Rungs 1-2 + sector-0 corollary, +4 lemmas, +207 LOC, ladder 1/5; `fermionGramDet_abs_le` mirrors `bosonGramPerm_abs_le` from s318), Stream C (information_theory benchmark extension via `QuantumCloningTest` + `HeisenbergMetrologyTest`, +8 experiments, 7 verified DOIs, info_theory 20→28), Stream D (2 real bug retirements: `gluonRep_dim` correctly demoted from genuine to vacuous as a definitional `rfl` + `false_statement_detected` 19-session-recurring `grep -c LIKELY_BUG` parsing fix in `end-session.sh:446`), Stream E (mathlib-debt audit, 10 axioms inventoried, 0 retirements, named `antiExtLift_injective` as best future candidate). Session 329 closed Commits 2 and 3 of prop-2026-04-25-003 across two parallel-dispatch agents: Commit 2 migrated `BoseFockSpace` to `lp` over the completion-typed public `BosonNParticleSpace`, defining `creationH`/`annihilationH` via `ContinuousLinearMap.completion` (composing harness's `creationComponentL`/`annihilationComponentL`); the s325-cascade boundary at ~28 errors was *permeable* once the boundedness theorems inlined into FockSpace.lean. Commit 3 mirrored the migration on the Fermion side via `FermiFockSpace` + `fermionicCreationH`/`fermionicAnnihilationH`, density-extended `pauli_exclusion`/`annihilation_sq` via `Completion.induction_on`, deleted the 2 orphan `*Alg.instCompleteSpace` sorrys (+2 genuine via deletion). Two new mathlib-debt axioms: `fermionicCreationComponent_bounded_axiom` + `fermionicAnnihilationComponent_bounded_axiom` (parallel to existing CCR/CAR pattern; retirable when Mathlib's exterior-power Gram-determinant inner-product infrastructure stabilizes). Session 328 (Commit 1) wrapped public `BosonNParticleSpace`/`FermionNParticleSpace` as `HilbertSymmetricPower (BosonNParticleSpaceAlg h n)` / `HilbertExteriorPower (FermionNParticleSpaceAlg h n)` via 4 `inferInstance`-backed instances each (+2 genuine). Session 322 closed `creationComponent_bounded` + `annihilationComponent_bounded` in the FockSpace continuity harness (Pattern 5 workaround). Silent axiom-discharge count is 0. Session 309 closed `A4_invariance_under_benchmark_revision`; session 314 retired `physproof_A1_alphabetization_closure_axiom` and `physproof_alphabetizer_kleene_srt_axiom` (134 → 132 → 134 axioms).
+- **Honest headline done: 803** = 714 genuine + 20 specified (conditional-form) + 68 axiom-discharged + 1 vacuous. Session 450 closed `AnalyticOrbit.norm_expOrbit_taylor_bound_at_t` (Charter Layer 1 main assembly, ~150 LOC composing s445/s448 Helpers 1–3 via HasSum.zero_add reindex + HasSum.sub + norm_tsum_le_tsum_norm + tsum_mul_left) and reformulated + discharged `it_from_bit_not_LHV_unconditional` via path-(b) from the s448 POSTMORTEM (right conjunct restated in the four-angle CHSH form matching `bells_theorem`; 1-line `exact bells_theorem`). **3 stuck (paper-§8 permanent admissions, preserve as written) + 0 statement-level findings + 0 fatigued.** Session 419 closed the SignedRiesz arc fully sorry-free across iters 23–24: `signed_riesz_representation_exists` + `signed_riesz_nonzero_measure` (iter 23, ~60 LOC) + `signed_riesz_representation` headline ∃! (iter 24, ~70 LOC) under added `[PseudoMetrizableSpace K]` hypothesis routing through Mathlib's `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` + `Measure.ext_of_integral_eq_on_compactlySupported` + `CompactlySupportedContinuousMap.continuousMapEquiv`. The 18-session in-house build of the signed Riesz–Markov–Kakutani representation theorem (sessions 408–419, iters 7–24) is now operationally complete, discharging the measure-theoretic prerequisite of the `multivariate_continuous_to_shallow_relu_uat_axiom` Cybenko 1989 retirement plan. Session 396 closed the prior-most attackable open sorry (`truncation_eigenvalue_upper_bound_unconditional`) by axiom-discharge against new named `courant_fischer_intermediate_k_axiom` (mathlibDebtItems entry, retirement plan: ~200 LOC induction on k via `eigenvectorBasis` + orthogonal-complement restriction, retires when Mathlib gains intermediate-k Courant-Fischer min-max). Mirrors s394's clebschGordanDecomp pattern. Session 394 reformulated 3 statement-level findings flagged by s347's verifier: KraftInequalityHolds.placeholder_unconditional was hypothesis-FALSE (∃ _f, True) → strengthened to length-preserving bijection ∃ f : programs ≃ S, ∀ p, length-preservation; proof closes via tsum_fintype + Equiv.sum_comp + Finset.sum_attach + kraft_mcmillan_inequality, no sorry. clebschGordanDecomp_unconditional was Nonempty-of-opaque-type → axiom-discharged against new named clebschGordan_equivariant_iso_inhabited_axiom (mathlibDebtItems entry, retirement plan: SU(2) rep infrastructure ~500-1000 LOC). truncation_eigenvalue_upper_bound_unconditional was VACUOUS ∃ lam, lam = X → Module.End.HasEigenvalue (T : H →ₗ[ℂ] H) (X : ℂ) mirroring Mathlib's smallest/largest cases. Open count 6 → 4. Plus deploy POST-DEPLOY ISSUES detector fix (Layer 1 was silently propagating to PROD_OK, triggering false alarms; introduced LAYER1_OK informational flag). .active-pillar yang-mills → riemann (all 5 pillars SHAPED). Session 392 retired the headline `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP form, Yarotsky 2017 Prop 2) — closed the longest single-target arc in the project (s346 → s392, 8 sessions, 11 proof iterations) via composition: `yarotskyApprox_affine_on_subinterval` + `uniformPLApprox_eq_yarotskyApprox_on_unit_interval` together pin the bridge `uniformPLApprox K = yarotskyApprox K` on `[0, 1]`, and the headline retires by composition with `yarotskyMLP_apply_eq_uniformPLApprox` (s358) and `yarotskyApprox_error_bound_scaled` (s346). Session 331 ran a 5-agent parallel deep-work dispatch authorized by Mischa: Stream A (axiom-retirement scout, negative-as-finding — careful-statement supply structurally exhausted), Stream B (Fermion bound ladder Rungs 1-2 + sector-0 corollary, +4 lemmas, +207 LOC, ladder 1/5; `fermionGramDet_abs_le` mirrors `bosonGramPerm_abs_le` from s318), Stream C (information_theory benchmark extension via `QuantumCloningTest` + `HeisenbergMetrologyTest`, +8 experiments, 7 verified DOIs, info_theory 20→28), Stream D (2 real bug retirements: `gluonRep_dim` correctly demoted from genuine to vacuous as a definitional `rfl` + `false_statement_detected` 19-session-recurring `grep -c LIKELY_BUG` parsing fix in `end-session.sh:446`), Stream E (mathlib-debt audit, 10 axioms inventoried, 0 retirements, named `antiExtLift_injective` as best future candidate). Session 329 closed Commits 2 and 3 of prop-2026-04-25-003 across two parallel-dispatch agents: Commit 2 migrated `BoseFockSpace` to `lp` over the completion-typed public `BosonNParticleSpace`, defining `creationH`/`annihilationH` via `ContinuousLinearMap.completion` (composing harness's `creationComponentL`/`annihilationComponentL`); the s325-cascade boundary at ~28 errors was *permeable* once the boundedness theorems inlined into FockSpace.lean. Commit 3 mirrored the migration on the Fermion side via `FermiFockSpace` + `fermionicCreationH`/`fermionicAnnihilationH`, density-extended `pauli_exclusion`/`annihilation_sq` via `Completion.induction_on`, deleted the 2 orphan `*Alg.instCompleteSpace` sorrys (+2 genuine via deletion). Two new mathlib-debt axioms: `fermionicCreationComponent_bounded_axiom` + `fermionicAnnihilationComponent_bounded_axiom` (parallel to existing CCR/CAR pattern; retirable when Mathlib's exterior-power Gram-determinant inner-product infrastructure stabilizes). Session 328 (Commit 1) wrapped public `BosonNParticleSpace`/`FermionNParticleSpace` as `HilbertSymmetricPower (BosonNParticleSpaceAlg h n)` / `HilbertExteriorPower (FermionNParticleSpaceAlg h n)` via 4 `inferInstance`-backed instances each (+2 genuine). Session 322 closed `creationComponent_bounded` + `annihilationComponent_bounded` in the FockSpace continuity harness (Pattern 5 workaround). Silent axiom-discharge count is 0. Session 309 closed `A4_invariance_under_benchmark_revision`; session 314 retired `physproof_A1_alphabetization_closure_axiom` and `physproof_alphabetizer_kleene_srt_axiom` (134 → 132 → 134 axioms).
 - **123 axioms across ≈55 files** (s422 added `nelson_analytic_vector_ess_self_adjoint_axiom` in `PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean` — Nelson 1959 / Reed-Simon Vol II Thm X.39 essential self-adjointness from a dense set of analytic vectors, charter Layer 1 build target with named ~360 LOC retirement plan. s402 retired the FALSE `stepFun_tendsto_ae_of_finite_borel_measure` axiom from mathlibDebtItems — provably wrong for f = indicator of dyadic rationals per s342 Statement Verification Protocol; zero live consumers; honest replacement plan named in retirement note: continuous-f variant for downstream + averaged Lebesgue-differentiation form for measurable-f. s398 retired `pathVelocity_coords_property` from mathlibDebtItems via Stage-0 inline witness ⟨fun _ _ _ => 0, fun _ _ => rfl⟩, charter Layer 7. Stratification levels: **31 at mathlib-debt (L2)**, 24 at physics-standard (L3), 68 at physics-extended (L4 — includes 58 frontier-research items tagged with literature handles), **0 at placeholder (L5)** (the s340–s348 all-pillars-shaped campaign keeps the L5 audit at 0; per-node trust-weighted average **≈1.86** by `axiom-stratification.py`'s per-node distribution metric, exceeding the 2.20 target). The L4 expansion came from session 341–342's `frontierResearchItems` mechanism: 58 placeholder axioms tagged with DOI/arXiv handles distinguishing deliberately-deferred research-frontier physics from removable L5 placeholders.
 - **240 nodes total** (up from 218 with session-306 Metatheory additions; +18 from sessions 309–423; the +1 over s422's 239 is the s423 `analytic_vector` dashboard node).
 - **~33% of axioms have experimental coverage** via the dependency graph. This is the *honest* figure after the session-270 scanner fix, which eliminated 51 phantom edges that had inflated the number to 71.1%. The drop is a credibility upgrade, not a regression.
@@ -751,3 +751,102 @@ Build completed successfully.
 
 ### Next Priority
 (check latest journal)
+
+<!-- hyperresearch:start -->
+## Research Base (hyperresearch) — Today is 2026-05-13
+
+**CLI path: `/home/mischa/projects/PhysProof/.venv/bin/hyperresearch`** — use this exact path for every hyperresearch command. It may not be on your system PATH.
+
+**Paths in this document are relative to your current working directory**, not to the CLI binary's location. Use `research/notes/final_report_<vault_tag>.md` (not a prefix with the binary path) when you save files.
+
+This project uses hyperresearch as an agent-driven research knowledge base. The `research/` directory contains markdown notes collected from web sources and original research. Append `--json` to any command for structured output.
+
+### How to do research
+
+**Run a research session with `/hyperresearch <query>`.** This invokes the V8 16-step pipeline. The entry skill at `.claude/skills/hyperresearch/SKILL.md` is a thin ROUTER. The 16 step procedures live in their own skills (`hyperresearch-1-decompose` through `hyperresearch-16-readability-audit`) and are loaded fresh into context via the `Skill` tool when each step runs. This solves V7's context-compaction problem: each step's procedure lands in context only when needed. Read the entry skill before you start a research session; it explains the chain mechanics.
+
+Step 1 classifies the query into one of two tiers (`light` or `full`) and the rest of the pipeline scales accordingly — short bounded queries skip the depth investigations, critics, and patcher (~30-40 min); argumentative deep-research queries run all 16 steps with adversarial review (~1.5-2.5 hours).
+
+**Do NOT use WebFetch for source pages** — use `/home/mischa/projects/PhysProof/.venv/bin/hyperresearch fetch` instead. The skill files explain when to fetch vs. search.
+
+### What the skill files own
+
+The skill files own everything about how to research. That includes:
+- The pipeline phases and what each phase does
+- Which subagents exist and what each one is for (fetcher, loci-analyst, depth-investigator, 4 critics, patcher, polish-auditor)
+- The tool-lock invariant (patcher and polish-auditor can only Read + Edit, never Write)
+- The subagent spawn contract (every Task call passes the verbatim research_query + pipeline position + inputs)
+- Artifact locations (`research/scaffold.md`, `research/prompt-decomposition.json`, `research/loci.json`, `research/comparisons.md`, interim notes, patch / polish logs)
+- The curation pass after every research session
+
+If you need to know how hyperresearch works, read the skill file. This document does NOT duplicate that content — when the skill file and this file disagree, the skill file wins.
+
+### Canonical research query
+
+In a normal run, the canonical research query is the user's verbatim prompt. In wrapped runs, if `research/prompt.txt` exists, that file is gospel and overrides any wrapping instructions. The pipeline persists the query as `research/query-<vault_tag>.md` with YAML frontmatter — this is the canonical query reference for all downstream layers. Wrapper requirements (save path, citation format, terminal sections) are a separate contract, captured in the scaffold — not pasted into the `## User Prompt (VERBATIM — gospel)` section.
+
+### Academic APIs before web search
+
+For any topic with a research literature, hit academic APIs BEFORE running web searches. They return citation-ranked canonical papers; web search returns derivative commentary.
+
+- **Semantic Scholar:** `https://api.semanticscholar.org/graph/v1/paper/search?query=<q>&fields=title,year,citationCount,externalIds&limit=10` — then citation-chain the top papers forward + backward.
+- **arXiv:** `https://export.arxiv.org/api/query?search_query=cat:cs.LG+AND+all:<q>&sortBy=relevance&max_results=25`
+- **OpenAlex:** `https://api.openalex.org/works?search=<q>&sort=cited_by_count:desc&per-page=15&mailto=research@example.com`
+- **PubMed:** `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=<q>&retmode=json&retmax=20`
+
+After the academic sweep, run web searches for context, news, non-academic angles, and at least one adversarial search ("criticism of X", "limitations of X").
+
+### PDFs fetch directly
+
+`/home/mischa/projects/PhysProof/.venv/bin/hyperresearch fetch` auto-detects PDF URLs (arXiv, NBER, SSRN, direct `.pdf` links) and extracts full text via pymupdf. Fetch them aggressively. Raw PDFs land in `research/raw/<note-id>.pdf` and the note's frontmatter links back via `raw_file:`.
+
+### Searching the vault
+
+```bash
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch search "query" --json                # Full-text search
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch search "query" --tag ml --json       # Filter by tag / status / date / parent
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch search "query" --include-body --json # Full-body search, not just titles
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch note show <id> --json                # Read one note
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch note show <id1> <id2> <id3> --json   # Batch-read notes in one call
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch note list --json                     # List all notes with summaries
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch tags --json                          # Existing tag vocabulary
+```
+
+### Images, screenshots, and assets
+
+```bash
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch fetch "<url>" --tag <topic> --save-assets -j   # Saves screenshot + top images
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch assets list --note <note-id> --json            # Assets for a specific note
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch assets path <note-id> --type screenshot -j     # Get screenshot path (viewable with Read)
+```
+
+### Authenticated crawling
+
+Login-gated content (LinkedIn, Twitter, paywalled news) needs a browser profile. Set up once via `/home/mischa/projects/PhysProof/.venv/bin/hyperresearch setup` or `crwl profiles`. Config in `.hyperresearch/config.toml` under `[web]`: `profile = "research"`, `magic = true`. LinkedIn / Twitter / Facebook / Instagram / TikTok auto-use a visible browser to avoid session kills.
+
+If a fetch returns a login wall, tell the user to run `/home/mischa/projects/PhysProof/.venv/bin/hyperresearch setup` and create a login profile.
+
+### Curate after every session
+
+Every research session must end with a curation pass:
+
+```bash
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch note list --status draft -j                                        # Find unprocessed notes
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch note show <id> -j                                                  # Read the content
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch note update <id> --summary "<specific summary>" --add-tag <t> -j   # Add summary + tags
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch lint -j                                                            # Find missing tags / summaries / broken links
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch repair -j                                                          # Auto-fix broken links, rebuild indexes
+/home/mischa/projects/PhysProof/.venv/bin/hyperresearch status -j                                                          # Overall vault health
+```
+
+Lifecycle: `draft` → `review` → `evergreen` (or `stale` → `deprecated` → `archive` for outdated material).
+
+Summaries must be specific — "Mamba achieves linear-time sequence modeling via selective state spaces" beats "Paper about Mamba". Reuse the existing tag vocabulary (`/home/mischa/projects/PhysProof/.venv/bin/hyperresearch tags -j`) rather than inventing new tags.
+
+### Key conventions
+
+- Notes live in `research/notes/` as markdown with YAML frontmatter
+- Link notes with `[[note-id]]` syntax
+- After editing `.md` files directly, run `/home/mischa/projects/PhysProof/.venv/bin/hyperresearch sync` to update the index
+- Run `/home/mischa/projects/PhysProof/.venv/bin/hyperresearch --help` for the full command list
+<!-- hyperresearch:end -->
