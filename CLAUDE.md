@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-13T10:05:34-06:00 -->
+<!-- Last updated: 2026-05-13T15:18:38-06:00 -->
 
 ## Current Project State
 
@@ -747,17 +747,15 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       450 sessions
+       451 sessions
 
 ### Next Priority
-With the attackable pool empty, future iterations are charter §3
-build-queue work per `docs/YANG-MILLS-CONSTRUCTION.md` §3. Priority
-order:
+With the attackable pool still empty (no new sorrys were introduced),
+future iterations remain on charter §3 build-queue work:
 
-1. **Layer 1 closure: finish the unbounded-operator spectral theorem.**
-   The PVM stack and integral are in place; the statement that `T`
-   reconstructs from its spectral measure (`T = ∫ λ dE_T(λ)`) has
-   scaffolding but the full closure is part of the YM build queue.
-
-2. **Layer 6 extensions: Killing-Cartan factor + faithful.** Required
-   for compact-s
+1. **Nelson Step 4 (closability of the candidate U(t)).** With Step 3
+   (iterated derivative) in hand, the candidate one-parameter family
+   `t ↦ o.expOrbit t` is `C^∞` on its shrinking ball. The next layer:
+   show that the partial sums are `‖·‖`-bounded by `e^{|t| · ‖seq‖ᵣ}`
+   on the analytic-vector core, hence the family extends boundedly to
+   a candidate unitary 

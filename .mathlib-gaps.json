@@ -1,9 +1,9 @@
 {
-  "generated": "2026-05-13T08:33:30.234177",
+  "generated": "2026-05-13T14:59:46.047581",
   "stats": {
     "active_gaps": 6,
     "total_file_mentions": 15,
-    "total_blocked_sorrys": 1
+    "total_blocked_sorrys": 0
   },
   "gaps": {
     "symmetric_power_inner_product": {
@@ -89,13 +89,7 @@
           "comment": "diffRationale: 2 sorrys (charFunction, cameron_martin). Degenne's Brownian motion project has formalized Gaussian measures on Banach/Hilbert spaces in Lean4 but this is not yet in Mathlib."
         }
       ],
-      "blocked_sorrys": [
-        {
-          "name": "lattice_to_wightman_unconditional_strong",
-          "file": "PhysProof/Targets/MassGapFromLattice.lean",
-          "line": 1542
-        }
-      ],
+      "blocked_sorrys": [],
       "pr_references": [],
       "workaround": null
     },

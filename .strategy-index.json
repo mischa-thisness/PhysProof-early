@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-13T10:05:09.822611",
+  "generated": "2026-05-13T15:18:16.308729",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -15561,6 +15561,155 @@
       "session": 450,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Reading the existing file carefully before writing.** The s443",
+      "session": 451,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Type-stable curried output for dependent-recursion avoidance.**",
+      "session": 451,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`induction k generalizing x o`.** Generalising the implicit `x`",
+      "session": 451,
+      "heading": "What worked",
+      "sorry_refs": [
+        "induction k generalizing x o",
+        "x"
+      ]
+    },
+    {
+      "description": "**The `change` tactic for definitional unfolding.** Lean 4's style",
+      "session": 451,
+      "heading": "What worked",
+      "sorry_refs": [
+        "change"
+      ]
+    },
+    {
+      "description": "**What didn't work (and was bypassed).**",
+      "session": 451,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Initial draft used `show`.** Linter flagged it; trivial fix to",
+      "session": 451,
+      "heading": "What worked",
+      "sorry_refs": [
+        "show"
+      ]
+    },
+    {
+      "description": "**No reformulations needed.** The first draft of the theorem",
+      "session": 451,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Errors encountered.**",
+      "session": 451,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Two `show \u2192 change` lint warnings on first build (lines 2304 and",
+      "session": 451,
+      "heading": "What worked",
+      "sorry_refs": [
+        "show \u2192 change"
+      ]
+    },
+    {
+      "description": "No type-class friction. No `RCLike` vs `Complex` bridging. No",
+      "session": 451,
+      "heading": "What worked",
+      "sorry_refs": [
+        "RCLike",
+        "Complex"
+      ]
+    },
+    {
+      "description": "**Type-stable curried output sidesteps dependent recursion.** When",
+      "session": 451,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Self-similar induction over a halving constraint.** When a",
+      "session": 451,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The \"s443 is k=1 of Step 3\" pattern.** When a previous session",
+      "session": 451,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What Lean forced us to be more precise about than the textbook.**",
+      "session": 451,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The basepoint of the k-fold shifted orbit.** Reed-Simon talks",
+      "session": 451,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`pow_succ` is `a^(n+1) = a^n * a`, not `a * a^n`.** Trivial",
+      "session": 451,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "pow_succ",
+        "a^(n+1) = a^n * a",
+        "a * a^n"
+      ]
+    },
+    {
+      "description": "**`induction k generalizing x o`.** The `generalizing` clause is",
+      "session": 451,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "induction k generalizing x o",
+        "generalizing"
+      ]
+    },
+    {
+      "description": "*original* orbit `o`, and the succ case can't apply IH to",
+      "session": 451,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "o"
+      ]
+    },
+    {
+      "description": "**What was surprising.**",
+      "session": 451,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The proof was shorter than the docstring.** The theorem statement",
+      "session": 451,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`change` is sufficient for both directions of unfolding.** Both",
+      "session": 451,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "change"
+      ]
     }
   ],
   "successful_strategies": [
@@ -17823,24 +17972,29 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_450",
-      "description": "session 450: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
-      "description": "Step (a): three HasSums \u2014 hasSum_expOrbit at (t+h), at t, and shift-reindexed h \u2022 (o.shift).expOrbit t via hasSum_nat_add_iff 1 to get HasSum (fun n => ((n\u00b7h\u00b7t^(n-1))/n!) \u2022 seq n). Step (b): HasSum.sub gives HasSum of the combined series to the target difference. Step (c): per-term algebra: (b_n - a"
-    },
-    {
-      "type": "discovery",
-      "context": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
-      "description": "HasSum.zero_add is the right tool for reindexing h \u2022 (o.shift).expOrbit t into the n-indexed ((n\u00b7h\u00b7t^(n-1))/n!) \u2022 seq n form. The n=0 term is automatically zero so the additive shift trivially recovers the f-series HasSum from the (m+1)-indexed scaled-shift HasSum. Reusable pattern for any analytic-"
-    },
-    {
       "type": "pattern",
       "context": "it_from_bit_not_LHV_unconditional",
       "description": "Statement Verification Protocol path-(b) reformulation: when an unconditional companion's hypothesis-shape can never match the available no-go theorem (type-arity mismatch), reformulate the conclusion to match what the no-go ACTUALLY proves. Same principle as s394 KraftInequalityHolds + clebschGorda"
+    },
+    {
+      "type": "strategy",
+      "context": "session_451",
+      "description": "session 451: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "AnalyticOrbit.kthExpOrbit",
+      "description": "Nelson Step 3 attempt: define recursive kthExpOrbit (k=0 \u2192 expOrbit, k+1 \u2192 o.shift.kthExpOrbit k), then prove HasDerivAt by induction on k composing hasDerivAt_expOrbit_general with shift_radius arithmetic. The s443 second-derivative lemma is the k=1 case \u2014 generalize the pattern. Direct closure att"
+    },
+    {
+      "type": "discovery",
+      "context": "AnalyticOrbit.kthExpOrbit",
+      "description": "Recursive function definition with type-stable output (\u2115 \u2192 \u2102 \u2192 H) avoids the sigma-type dependent recursion that the iterated-shift basepoint would otherwise force. Pattern reusable: when iterating a dependent operation (here .shift : AnalyticOrbit T x \u2192 AnalyticOrbit T (o.seq 1)), define the downst"
+    },
+    {
+      "type": "pattern",
+      "context": "kthExpOrbit recursive shift",
+      "description": "Pattern: dependent-recursion avoidance via curried output type. shift : AnalyticOrbit T x \u2192 AnalyticOrbit T (o.seq 1) has type-changing basepoint, blocking Nat.iterate. Solution: define f : (o : AnalyticOrbit T x) \u2192 \u2115 \u2192 (\u2102 \u2192 H) by k=0 \u21a6 o.expOrbit, k+1 \u21a6 (o.shift).f k. The output type (\u2102 \u2192 H) is ind"
     }
   ],
   "effectiveness": [
@@ -22073,10 +22227,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2190,
+    "journal_insights": 2211,
     "successful_attempts": 301,
     "failed_attempts": 21,
-    "activity_events": 4,
+    "activity_events": 5,
     "effectiveness_scored": 281
   },
   "by_module": {
