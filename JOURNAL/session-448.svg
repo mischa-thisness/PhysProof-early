@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+<!-- LAYOUT SKETCH (s448 chain-reasoning panel)
+  Title band  (y 0-50):
+    (20, 26, ~520, 14pt, "Session 448 · long-chain reasoning lights up part 5 of TestablePrediction")
+    (20, 44, ~360, 10pt, "+6 theorems · 5 physics domains · 0 new axioms · 0 new sorrys · build clean")
+  Art body    (y 60-225): six rows × 26 px showing chains
+    columns:
+       60- 96   domain chip (font 9)
+      105-300   measurement text (font 9)
+      305-330   arrow
+      335-560   core theorem text (font 9 italic)
+      565-590   arrow
+      595-820   quantified conclusion (font 9)
+      835-870   chain depth chip (font 9)
+    row y-baselines: 84, 110, 136, 162, 188, 214
+  Metrics ftr (y 235-278): chain-depth bars + build chip + honest delta
+  Attribution (y 285-300): single line caption
+-->
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0e0f17"/>
+      <stop offset="100%" stop-color="#181a26"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7a8294"/>
+    </marker>
+    <marker id="arBright" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e7eaf5"/>
+    </marker>
+    <style>
+      .title{fill:#e7eaf5;font-size:14px;font-style:italic}
+      .sub{fill:#9aa3b8;font-size:10px}
+      .row{fill:#dde2f0;font-size:9px}
+      .core{fill:#e7eaf5;font-size:9px;font-style:italic}
+      .conc{fill:#cfe8d8;font-size:9px}
+      .depth{fill:#0e0f17;font-size:9px;font-weight:600}
+      .chip{font-size:9px;font-weight:600;fill:#0e0f17}
+      .cap{fill:#7a8294;font-size:9px;font-style:italic}
+      .label{fill:#9aa3b8;font-size:9px}
+      .pp{stop-color:#5b8def}
+      .qg{stop-color:#d97757}
+      .it{stop-color:#c66ee2}
+      .cg{stop-color:#2dd4bf}
+      .cm{stop-color:#f59e0b}
+      .pulse{animation:pulse 4.2s ease-in-out infinite}
+      @keyframes pulse{0%,100%{opacity:.62}50%{opacity:1}}
+    </style>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg)"/>
+
+  <!-- Title band -->
+  <text x="20" y="26" class="title">Session 448 · long-chain reasoning lights up part 5 of TestablePrediction</text>
+  <text x="20" y="44" class="sub">+6 theorems · 5 physics domains · 0 new axioms · 0 new sorrys · build clean (8534 jobs)</text>
+
+  <!-- thin separator -->
+  <line x1="20" y1="56" x2="880" y2="56" stroke="#262837" stroke-width="0.6"/>
+
+  <!-- ROW 1 — Bell (Particle Physics) -->
+  <g transform="translate(0, 84)">
+    <rect x="60" y="-11" width="36" height="14" rx="3" fill="#5b8def"/>
+    <text x="78" y="-1" text-anchor="middle" class="chip">Bell</text>
+    <text x="105" y="0" class="row">hensen2015: S = 2.42 ± 0.20</text>
+    <line x1="305" y1="-3" x2="332" y2="-3" stroke="#7a8294" stroke-width="0.8" marker-end="url(#ar)"/>
+    <text x="335" y="0" class="core">chsh_inequality (BellTheorem.lean)</text>
+    <line x1="565" y1="-3" x2="592" y2="-3" stroke="#e7eaf5" stroke-width="0.9" marker-end="url(#arBright)"/>
+    <text x="595" y="0" class="conc">∀ LHV model, S_LHV ≤ 2 &lt; 2.22</text>
+    <rect x="835" y="-11" width="34" height="14" rx="3" fill="#5b8def" opacity="0.8"/>
+    <text x="852" y="-1" text-anchor="middle" class="depth">d = 3</text>
+  </g>
+
+  <!-- ROW 2 — Bekenstein (Quantum Gravity) -->
+  <g transform="translate(0, 110)">
+    <rect x="60" y="-11" width="36" height="14" rx="3" fill="#d97757"/>
+    <text x="78" y="-1" text-anchor="middle" class="chip">Bek</text>
+    <text x="105" y="0" class="row">m87_mass: 6.5 ± 0.7 × 10⁹ M⊙ (EHT)</text>
+    <line x1="305" y1="-3" x2="332" y2="-3" stroke="#7a8294" stroke-width="0.8" marker-end="url(#ar)"/>
+    <text x="335" y="0" class="core">bh_entropy_saturates_bekenstein</text>
+    <line x1="565" y1="-3" x2="592" y2="-3" stroke="#e7eaf5" stroke-width="0.9" marker-end="url(#arBright)"/>
+    <text x="595" y="0" class="conc">S_BH(M_lo) ≤ S_BH(M_central)</text>
+    <rect x="835" y="-11" width="34" height="14" rx="3" fill="#d97757" opacity="0.8"/>
+    <text x="852" y="-1" text-anchor="middle" class="depth">d = 6</text>
+  </g>
+
+  <!-- ROW 3 — Information Engine (Information Theory) -->
+  <g transform="translate(0, 136)">
+    <rect x="60" y="-11" width="36" height="14" rx="3" fill="#c66ee2"/>
+    <text x="78" y="-1" text-anchor="middle" class="chip">Info</text>
+    <text x="105" y="0" class="row">toyabe2010: W/kT = 0.28 ± 0.04</text>
+    <line x1="305" y1="-3" x2="332" y2="-3" stroke="#7a8294" stroke-width="0.8" marker-end="url(#ar)"/>
+    <text x="335" y="0" class="core">szilard ceiling = ln 2 ≈ 0.693 kT</text>
+    <line x1="565" y1="-3" x2="592" y2="-3" stroke="#e7eaf5" stroke-width="0.9" marker-end="url(#arBright)"/>
+    <text x="595" y="0" class="conc">0.32 + 0.37 kT ≤ 0.692</text>
+    <rect x="835" y="-11" width="34" height="14" rx="3" fill="#c66ee2" opacity="0.8"/>
+    <text x="852" y="-1" text-anchor="middle" class="depth">d = 4</text>
+  </g>
+
+  <!-- ROW 4 — SpinNetwork (LQG) -->
+  <g transform="translate(0, 162)">
+    <rect x="60" y="-11" width="36" height="14" rx="3" fill="#d97757"/>
+    <text x="78" y="-1" text-anchor="middle" class="chip">LQG</text>
+    <text x="105" y="0" class="row">meissner γ = 0.2375 ± 0.001</text>
+    <line x1="305" y1="-3" x2="332" y2="-3" stroke="#7a8294" stroke-width="0.8" marker-end="url(#ar)"/>
+    <text x="335" y="0" class="core">area_gap_pos (SpinNetwork.lean)</text>
+    <line x1="565" y1="-3" x2="592" y2="-3" stroke="#e7eaf5" stroke-width="0.9" marker-end="url(#arBright)"/>
+    <text x="595" y="0" class="conc">∀ ℓ_P² &gt; 0, 0 &lt; area_gap (γ·ℓ_P²)</text>
+    <rect x="835" y="-11" width="34" height="14" rx="3" fill="#d97757" opacity="0.8"/>
+    <text x="852" y="-1" text-anchor="middle" class="depth">d = 5</text>
+  </g>
+
+  <!-- ROW 5 — BlackHole Shadow (Cosmology Gravity) -->
+  <g transform="translate(0, 188)">
+    <rect x="60" y="-11" width="36" height="14" rx="3" fill="#2dd4bf"/>
+    <text x="78" y="-1" text-anchor="middle" class="chip">EHT</text>
+    <text x="105" y="0" class="row">eht_m87 ring: 42 ± 3 μas</text>
+    <line x1="305" y1="-3" x2="332" y2="-3" stroke="#7a8294" stroke-width="0.8" marker-end="url(#ar)"/>
+    <text x="335" y="0" class="core">kerr coef 2√27 ≈ 5.196 (Bardeen 1973)</text>
+    <line x1="565" y1="-3" x2="592" y2="-3" stroke="#e7eaf5" stroke-width="0.9" marker-end="url(#arBright)"/>
+    <text x="595" y="0" class="conc">M87↑ ≤ 9 · Kerr↓ (= 46.7)</text>
+    <rect x="835" y="-11" width="34" height="14" rx="3" fill="#2dd4bf" opacity="0.8"/>
+    <text x="852" y="-1" text-anchor="middle" class="depth">d = 4</text>
+  </g>
+
+  <!-- ROW 6 — FQHE (Condensed Matter) -->
+  <g transform="translate(0, 214)">
+    <rect x="60" y="-11" width="36" height="14" rx="3" fill="#f59e0b"/>
+    <text x="78" y="-1" text-anchor="middle" class="chip">FQHE</text>
+    <text x="105" y="0" class="row">depicciotto97: e*/e = 0.33 ± 0.02</text>
+    <line x1="305" y1="-3" x2="332" y2="-3" stroke="#7a8294" stroke-width="0.8" marker-end="url(#ar)"/>
+    <text x="345" y="0" class="core">laughlin83: e*/e = 1/3 ± 0.001</text>
+    <line x1="565" y1="-3" x2="592" y2="-3" stroke="#e7eaf5" stroke-width="0.9" marker-end="url(#arBright)"/>
+    <text x="595" y="0" class="conc">[0.332, 0.334] ⊆ [0.31, 0.35]</text>
+    <rect x="835" y="-11" width="34" height="14" rx="3" fill="#f59e0b" opacity="0.8"/>
+    <text x="852" y="-1" text-anchor="middle" class="depth">d = 5</text>
+  </g>
+
+  <!-- separator before footer -->
+  <line x1="20" y1="232" x2="880" y2="232" stroke="#262837" stroke-width="0.6"/>
+
+  <!-- Metrics footer (y 240-275) — single row -->
+  <g transform="translate(20, 250)">
+    <text x="0" y="0" class="label">chain depth:</text>
+    <!-- six bars left-to-right, color matching the domain row -->
+    <g transform="translate(76, -8)">
+      <rect x="0" y="0" width="9" height="9" fill="#5b8def" class="pulse"/>
+      <rect x="10" y="2" width="9" height="7" fill="#5b8def"/>
+      <rect x="20" y="4" width="9" height="5" fill="#5b8def"/>
+      <text x="36" y="7" class="label">3</text>
+    </g>
+    <g transform="translate(120, -8)">
+      <rect x="0" y="-6" width="9" height="15" fill="#d97757" class="pulse"/>
+      <rect x="10" y="-3" width="9" height="12" fill="#d97757"/>
+      <rect x="20" y="0" width="9" height="9" fill="#d97757"/>
+      <text x="36" y="7" class="label">6</text>
+    </g>
+    <g transform="translate(164, -8)">
+      <rect x="0" y="-1" width="9" height="10" fill="#c66ee2" class="pulse"/>
+      <rect x="10" y="1" width="9" height="8" fill="#c66ee2"/>
+      <rect x="20" y="3" width="9" height="6" fill="#c66ee2"/>
+      <text x="36" y="7" class="label">4</text>
+    </g>
+    <g transform="translate(208, -8)">
+      <rect x="0" y="-4" width="9" height="13" fill="#d97757" class="pulse"/>
+      <rect x="10" y="-1" width="9" height="10" fill="#d97757"/>
+      <rect x="20" y="2" width="9" height="7" fill="#d97757"/>
+      <text x="36" y="7" class="label">5</text>
+    </g>
+    <g transform="translate(252, -8)">
+      <rect x="0" y="-1" width="9" height="10" fill="#2dd4bf" class="pulse"/>
+      <rect x="10" y="1" width="9" height="8" fill="#2dd4bf"/>
+      <rect x="20" y="3" width="9" height="6" fill="#2dd4bf"/>
+      <text x="36" y="7" class="label">4</text>
+    </g>
+    <g transform="translate(296, -8)">
+      <rect x="0" y="-4" width="9" height="13" fill="#f59e0b" class="pulse"/>
+      <rect x="10" y="-1" width="9" height="10" fill="#f59e0b"/>
+      <rect x="20" y="2" width="9" height="7" fill="#f59e0b"/>
+      <text x="36" y="7" class="label">5</text>
+    </g>
+    <!-- summary chips (right-half of footer, ≥ 20 px gutters) -->
+    <g transform="translate(380, -8)">
+      <rect x="0" y="-1" width="124" height="14" rx="3" fill="#1c2433" stroke="#3a4358" stroke-width="0.4"/>
+      <text x="62" y="9" text-anchor="middle" class="label">+6 honest theorems</text>
+    </g>
+    <g transform="translate(528, -8)">
+      <rect x="0" y="-1" width="132" height="14" rx="3" fill="#1c2433" stroke="#3a4358" stroke-width="0.4"/>
+      <text x="66" y="9" text-anchor="middle" class="label">0 new sorrys / axioms</text>
+    </g>
+    <g transform="translate(684, -8)">
+      <rect x="0" y="-1" width="140" height="14" rx="3" fill="#1d3526" stroke="#2dd4bf" stroke-width="0.4"/>
+      <text x="70" y="9" text-anchor="middle" fill="#9beac4" font-size="9">build · clean (8534 jobs)</text>
+    </g>
+  </g>
+
+  <!-- Caption / attribution -->
+  <text x="20" y="294" class="cap">six atomic commits · part 5 scaffold realised across 5 physics domains</text>
+  <text x="880" y="294" text-anchor="end" class="cap">s448 · 2026-05-12</text>
+</svg>
