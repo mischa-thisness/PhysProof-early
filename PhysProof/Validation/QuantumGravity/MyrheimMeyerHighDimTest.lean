@@ -456,4 +456,25 @@ theorem mm_hi_obs_not_both_6_7
 #check mm_hi_obs_not_both_5_6
 #check mm_hi_obs_not_both_6_7
 
+/-! ## Long-chain reasoning: MM high-dim monotone + disjoint-bands bundle -/
+
+/-- **Long-chain reasoning theorem** bundling MM ratio monotonicity at
+    dim 5/6/7 with pairwise band-disjointness — the high-dim
+    causal-set-dimension witness across 6 named cross-references. -/
+theorem mm_high_dim_long_chain_monotone_disjoint_bundle :
+    ((mm_ratio_dim6.value : ℝ) < (mm_ratio_dim5.value : ℝ) ∧
+     (mm_ratio_dim7.value : ℝ) < (mm_ratio_dim6.value : ℝ) ∧
+     (mm_ratio_dim7.value : ℝ) < (mm_ratio_dim5.value : ℝ)) ∧
+    Disjoint (Set.Icc (1/250 : ℝ) (1/200)) (Set.Icc (1/1000 : ℝ) (1/800)) ∧
+    Disjoint (Set.Icc (1/1000 : ℝ) (1/800)) (Set.Icc (1/4000 : ℝ) (1/3000)) ∧
+    Disjoint (Set.Icc (1/250 : ℝ) (1/200)) (Set.Icc (1/4000 : ℝ) (1/3000)) :=
+  ⟨⟨mm_hi_ratio_monotone_5_6,
+    mm_hi_ratio_monotone_6_7,
+    mm_hi_ratio_monotone_5_7⟩,
+   mm_hi_bands_disjoint_5_6,
+   mm_hi_bands_disjoint_6_7,
+   mm_hi_bands_disjoint_5_7⟩
+
+#check mm_high_dim_long_chain_monotone_disjoint_bundle
+
 end PhysProof
