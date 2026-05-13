@@ -443,4 +443,39 @@ theorem graphene_bilayer_nu4_vs_monolayer_nu2_disjoint :
 #check graphene_plateau_bands_disjoint_6_10
 #check graphene_bilayer_nu4_vs_monolayer_nu2_disjoint
 
+/-! ## Long-chain reasoning: graphene QHE plateau-set bundle -/
+
+/-- **Long-chain reasoning theorem** bundling graphene QHE plateau
+    ordering, no-ν1, pairwise band-disjointness, and bilayer falsifier.
+
+    ### The chain
+
+    1. **Plateau ordering** (`graphene_plateau_ordering`): ρ_xy ordering.
+    2. **No ν = 1** (`graphene_no_integer_nu1`): R_K excluded from
+       three monolayer bands (anomalous Dirac sequence).
+    3. **Plateau bands pairwise disjoint** (`graphene_plateau_bands_disjoint_2_6`
+       + `graphene_plateau_bands_disjoint_6_10`).
+    4. **Bilayer-vs-monolayer falsifier** (`graphene_bilayer_nu4_vs_monolayer_nu2_disjoint`).
+
+    Chain depth: 5 named cross-refs → bundle. -/
+theorem graphene_long_chain_anomalous_qhe_bundle :
+    ((graphene_rxy_nu10.value : ℝ) < graphene_rxy_nu6.value ∧
+     (graphene_rxy_nu6.value : ℝ) < graphene_rxy_nu2.value) ∧
+    (¬ ((2581280745 / 100000 : ℝ) ∈
+         Set.Icc (129064 / 10 : ℝ) (1290641 / 100) ∪
+         Set.Icc (43021 / 10 : ℝ) (430215 / 100) ∪
+         Set.Icc (258127 / 100 : ℝ) (258129 / 100))) ∧
+    Disjoint (Set.Icc (129064 / 10 : ℝ) (1290641 / 100))
+             (Set.Icc (43021 / 10 : ℝ) (430215 / 100)) ∧
+    Disjoint (Set.Icc (43021 / 10 : ℝ) (430215 / 100))
+             (Set.Icc (258127 / 100 : ℝ) (258129 / 100)) ∧
+    (64532 / 10 : ℝ) ∉ Set.Icc (129064 / 10 : ℝ) (1290641 / 100) :=
+  ⟨graphene_plateau_ordering,
+   graphene_no_integer_nu1,
+   graphene_plateau_bands_disjoint_2_6,
+   graphene_plateau_bands_disjoint_6_10,
+   graphene_bilayer_nu4_vs_monolayer_nu2_disjoint⟩
+
+#check graphene_long_chain_anomalous_qhe_bundle
+
 end PhysProof
