@@ -345,4 +345,38 @@ theorem bottomQuarkMassTest_consistent :
 #check BottomQuarkMassTest
 #check bottomQuarkMassTest_consistent
 
+/-! ## Long-chain reasoning: 5-flavor SM quark-mass hierarchy bundle -/
+
+/-- **Long-chain reasoning theorem** bundling the SM quark-mass hierarchy:
+    light, heavy, isospin ratio, Leutwyler ratio, massless-up falsifier.
+
+    ### The chain
+
+    1. **Light hierarchy** (`quark_mass_hierarchy`): `m_u < m_d < m_s`.
+    2. **Heavy hierarchy** (`heavy_quark_hierarchy`): `m_c < m_b`.
+    3. **Isospin ratio** (`up_down_mass_ratio`): `m_d/m_u ∈ [1.8, 2.8]`.
+    4. **Leutwyler ratio** (`strange_to_light_ratio`):
+       `m_s/((m_u+m_d)/2) ∈ [25, 30]`.
+    5. **Massless-up falsifier** (`up_quark_mass_nonzero`):
+       `m_u - σ > 0` — strong CP via Kaplan-Manohar ruled out.
+
+    Chain depth: 5 named cross-refs → bundle. -/
+theorem quark_mass_long_chain_5flavor_sm_hierarchy :
+    ((up_quark_mass.value : ℝ) < (down_quark_mass.value : ℝ) ∧
+     (down_quark_mass.value : ℝ) < (strange_quark_mass.value : ℝ)) ∧
+    (charm_quark_mass.value : ℝ) < (bottom_quark_mass.value : ℝ) ∧
+    (down_quark_mass.value : ℝ) / (up_quark_mass.value : ℝ) ∈
+      Set.Icc (18/10 : ℝ) (28/10) ∧
+    (strange_quark_mass.value : ℝ) /
+      (((up_quark_mass.value : ℝ) + (down_quark_mass.value : ℝ)) / 2) ∈
+      Set.Icc (25 : ℝ) 30 ∧
+    (0 : ℝ) < (up_quark_mass.value : ℝ) - (up_quark_mass.uncertainty : ℝ) :=
+  ⟨quark_mass_hierarchy,
+   heavy_quark_hierarchy,
+   up_down_mass_ratio,
+   strange_to_light_ratio,
+   up_quark_mass_nonzero⟩
+
+#check quark_mass_long_chain_5flavor_sm_hierarchy
+
 end PhysProof
