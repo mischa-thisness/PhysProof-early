@@ -365,4 +365,21 @@ theorem holevo_sub_capacity_falsified :
 #check miciusQKDTest_consistent
 #check holevo_sub_capacity_falsified
 
+/-! ## Long-chain reasoning: classical / quantum capacity bundle -/
+
+/-- **Long-chain reasoning theorem** bundling Shannon-Hartley classical
+    capacity + Holevo qubit-capacity ceiling + Micius QKD rate + the
+    sub-Holevo falsifier. -/
+theorem info_theory_benchmarks_long_chain_bundle :
+    TestablePrediction.isConsistent (alpha := ShannonHartleyV92Test) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) ∧
+    TestablePrediction.isConsistent (alpha := MiciusQKDTest) ∧
+    ¬ holevo_qubit_bound.consistentWith (Set.Icc (0 : ℝ) (1 / 2)) :=
+  ⟨shannonHartleyV92Test_consistent,
+   holevoQubitTest_consistent,
+   miciusQKDTest_consistent,
+   holevo_sub_capacity_falsified⟩
+
+#check info_theory_benchmarks_long_chain_bundle
+
 end PhysProof
