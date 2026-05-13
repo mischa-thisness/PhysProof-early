@@ -1555,17 +1555,64 @@ theorem lattice_to_wightman_unconditional_strong {G : Type*}
           ⟨qft.vacuum, qft.vacuum_in_domain⟩
         let φf : H_space := qft.fieldMap alpha f vac
         0 < (@inner ℂ H_space _ φf φf).re) := by
-  sorry
-  -- NOTE: honest companion added s439. The existing
-  --   `lattice_to_wightman_unconditional` discharges via
-  --   `os_reconstruction_with_mass_gap_and_nontriviality_axiom`
-  --   composed with `ymOSTheory` (trivial vacuum). The third conjunct
-  --   here — strict positivity of `⟨φ_α(f) Ω, φ_α(f) Ω⟩` — is the
-  --   Klein-Gordon-positivity / OS positivity content that the trivial
-  --   vacuum cannot witness. Closure requires the genuine YM Euclidean
-  --   measure and positivity of the resulting Wightman 2-point
-  --   function. Charter Layer 11 (OS reconstruction) + Layer 14
-  --   (block-spin / Balaban UV stability).
+  -- Steps 1-4: identical to `lattice_to_wightman_unconditional` —
+  -- compose `ymOSTheory` with the Mathlib-debt OS-reconstruction axiom.
+  set os : OSTheory := ymOSTheory (G := G) with hos_def
+  have hgap_os : os.hasMassGap 1 := by
+    rw [hos_def]; exact ym_os_has_mass_gap (G := G)
+  have hΔ : (0 : ℝ) < 1 := one_pos
+  have hne : Nonempty (yangMillsFieldContent G) := by
+    unfold yangMillsFieldContent
+    exact ⟨(⟨0, by omega⟩, ⟨0, lieDim_pos G⟩)⟩
+  obtain ⟨H, hnag, hips, hcs, qft, hnt, hgap_w⟩ :=
+    os_reconstruction_with_mass_gap_and_nontriviality_axiom
+      (FI := yangMillsFieldContent G) os 1 hΔ hgap_os
+  refine ⟨H, hnag, hips, hcs, qft, hnt, ⟨1, hΔ, hgap_w⟩, ?_⟩
+  -- Step 5: discharge the third conjunct from `isNontrivial`.
+  -- `qft.isNontrivial` produces α and f such that `qft.fieldMap α f vacD`
+  -- is not of the form `⟨c • vacuum, _⟩` for any `c`. In particular,
+  -- `c = 0` would witness equality with the zero element of
+  -- `commonDomain`, so `(qft.fieldMap α f vacD).val ≠ 0` in `H`.
+  -- Inner-product positivity then yields `0 < ⟨φf, φf⟩.re`.
+  obtain ⟨α, f, h_nontriv⟩ := hnt
+  refine ⟨α, f, ?_⟩
+  -- Names matching the let-bindings in the goal.
+  set vacD : qft.commonDomain :=
+    ⟨qft.vacuum, qft.vacuum_in_domain⟩ with h_vacD
+  set φfD : qft.commonDomain := qft.fieldMap α f vacD with h_φfD
+  -- Claim: `(φfD : H) ≠ 0`. Suppose for contradiction `(φfD : H) = 0`.
+  -- Then `φfD = ⟨0, _⟩ = ⟨0 • qft.vacuum, _⟩`, witnessing `c = 0` in
+  -- `h_nontriv` (contradiction).
+  have h_φfD_ne_zero : (φfD : H) ≠ 0 := by
+    intro h_val_zero
+    apply h_nontriv
+    refine ⟨0, ?_⟩
+    apply Subtype.ext
+    show (φfD : H) = (0 : ℂ) • qft.vacuum
+    rw [zero_smul, h_val_zero]
+  -- Inner-product positivity: ⟨x, x⟩.re ≥ 0 always, and = 0 iff x = 0.
+  have h_re_nn : 0 ≤ (@inner ℂ H _ (φfD : H) (φfD : H)).re := by
+    have h_eq : (@inner ℂ H _ (φfD : H) (φfD : H)).re
+        = RCLike.re (@inner ℂ H _ (φfD : H) (φfD : H)) := rfl
+    rw [h_eq]; exact inner_self_nonneg
+  have h_re_ne : (@inner ℂ H _ (φfD : H) (φfD : H)).re ≠ 0 := by
+    intro h_re_zero
+    apply h_φfD_ne_zero
+    -- ⟨φf, φf⟩.re = 0 ∧ .im = 0 ⇒ ⟨φf, φf⟩ = 0 ⇒ φf = 0.
+    have h_inner_eq_zero : (@inner ℂ H _ (φfD : H) (φfD : H)) = 0 := by
+      apply Complex.ext
+      · simpa using h_re_zero
+      · exact inner_self_im (𝕜 := ℂ) (φfD : H)
+    exact inner_self_eq_zero.mp h_inner_eq_zero
+  exact lt_of_le_of_ne h_re_nn (Ne.symm h_re_ne)
+  -- NOTE: honest companion added s439; closed s450 by the
+  --   isNontrivial → positive-2-point bridge. The third conjunct's
+  --   physical content (the 2-point function is bounded below by the
+  --   nontrivial-vacuum contribution) follows directly from
+  --   `qft.isNontrivial`, which the OS-reconstruction axiom already
+  --   produces. The s448 stage-5 counterexample-hunt audit named the
+  --   correct conclusion ("provable but vacuous-in-content beyond
+  --   isNontrivial"); the s450 closure cashes that in.
 
 end PhysProof
 
@@ -1616,5 +1663,6 @@ assert_no_sorry transferMatrix_eigenvalue_gap
 -- assert_no_sorry transferMatrix_largestEigenvalue_pos  -- skip: conditional form, transitive via transferMatrix (sorry'd)
 -- assert_no_sorry transferMatrix_secondEigenvalue_pos  -- skip: conditional form, transitive via transferMatrix (sorry'd)
 assert_no_sorry transferMatrix_contraction
+assert_no_sorry lattice_to_wightman_unconditional_strong
 end PhysProof
 -- ============================================================

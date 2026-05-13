@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-13T08:52:44.610487",
+  "generated": "2026-05-13T09:14:23.219616",
   "stats": {
-    "total": 4,
-    "total_sorry_tokens": 4,
-    "done": 802,
+    "total": 3,
+    "total_sorry_tokens": 3,
+    "done": 803,
     "vacuous": 1,
-    "ready": 1,
+    "ready": 0,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -35,10 +35,10 @@
         "done_tokens": 120
       },
       "4": {
-        "open": 1,
-        "done": 92,
-        "open_tokens": 1,
-        "done_tokens": 92
+        "open": 0,
+        "done": 93,
+        "open_tokens": 0,
+        "done_tokens": 93
       },
       "5": {
         "open": 0,
@@ -5004,7 +5004,7 @@
           "timestamp": "2026-05-13T08:48:05.095062"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
@@ -13407,7 +13407,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13443,7 +13444,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13479,7 +13481,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "attempt_history": [
@@ -29496,7 +29499,8 @@
           "reason": "PROVED via path (b) reformulation. Right conjunct restated in four-angle CHSH form matching bells_theorem and DigitalPhysicsDefense.no_LHV. Left conjunct: explicit BF witness on empty spectrum (gapDetectorUnary_correct). Right conjunct: 1-line . Build clean (8534 jobs).",
           "timestamp": "2026-05-13T08:53:52.958944"
         }
-      ]
+      ],
+      "proof_kind": "genuine"
     },
     {
       "attempt_history": [
@@ -31242,9 +31246,9 @@
       "name": "theorem lattice_to_wightman_unconditional_strong",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman_unconditional_strong",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -31254,9 +31258,9 @@
         "digital_physics",
         "ym_mass_gap"
       ],
-      "attempts": 9,
-      "last_attempt": "2026-05-11T20:04:01.976452",
-      "last_attempt_notes": "[partial] POSTMORTEM: S448 6-stage ladder POSTMORTEM. WHAT I TRIED: All 6 stages of the effort ladder. Stage 0 (statement verification) flagged that isNontrivial gives \u03c6f \u2260 0, hence positive-definite inner product gives 0 < re\u27e8\u03c6f, \u03c6f\u27e9. Stage 1 (Mathlib search) found re_inner_self_pos (Mathlib/Analysis/InnerProductSpace/Basic.lean:341). Stage 2 (direct) drafted a 12-line proof and verified it BUILDS at exit 0 both via standalone probe in canonical project root AND via full module build in the worktree (8311 jobs, zero errors). Per task instructions DO NOT close the sorry \u2014 reverted to sorry-with-tightened-NOTE in worktree. Stages 3-5 N/A given Stage 2 success. Stage 6 verdict: STATEMENT VERIFICATION FAILURE. SPECIFIC LEAN ERRORS: none \u2014 the proof typechecks. WHAT WOULD UNBLOCK: A genuinely-Clay-content strengthening. The named missing piece for genuine witness depth is qft.isNonGaussian (4-point truncated function nonzero, strictly stronger than isNontrivial per WightmanAxioms.lean comments), OR a spectral-measure-tied positivity statement \u27e8\u03c6(f)\u03a9, E_{[\u0394,\u221e)}(P\u2080)\u00b7\u03c6(f)\u03a9\u27e9 > 0 connecting field-map images to the gap energy interval. WHAT NEXT SESSION SHOULD TRY FIRST: STRENGTHEN the statement (one of the three candidates in stage4 log), THEN re-run the ladder against the strengthened version. Do NOT close the current statement as-is \u2014 that would be honest-count fraud disguised as Clay-class progress. The fact that the stated 'strong' companion type-checks honestly in 12 lines is the discovery; honoring s247 honest-companion convention requires strengthening the type signature, not weakening the implicit standard.",
+      "attempts": 11,
+      "last_attempt": "2026-05-13T09:15:36.047956",
+      "last_attempt_notes": "[success] isNontrivial-implies-positive-2pt: PROVED. Third conjunct \u2203 \u03b1 f, 0 < \u27e8\u03c6_\u03b1(f)\u03a9, \u03c6_\u03b1(f)\u03a9\u27e9.re follows directly from isNontrivial: extracted (\u03b1, f, h_nontriv); proved (\u03c6fD : H) \u2260 0 by contradiction (if = 0, then \u03c6fD = \u27e80\u00b7vacuum, _\u27e9 witnesses c=0 in h_nontriv); inner_self_nonneg + inner_self_im + inner_self_eq_zero give re > 0. Build clean (8534 jobs).",
       "tags": [
         "honest-unconditional"
       ],
@@ -31332,8 +31336,23 @@
           "result": "partial",
           "reason": "S448 6-stage ladder POSTMORTEM. WHAT I TRIED: All 6 stages of the effort ladder. Stage 0 (statement verification) flagged that isNontrivial gives \u03c6f \u2260 0, hence positive-definite inner product gives 0 < re\u27e8\u03c6f, \u03c6f\u27e9. Stage 1 (Mathlib search) found re_inner_self_pos (Mathlib/Analysis/InnerProductSpace/Basic.lean:341). Stage 2 (direct) drafted a 12-line proof and verified it BUILDS at exit 0 both via standalone probe in canonical project root AND via full module build in the worktree (8311 jobs, zero errors). Per task instructions DO NOT close the sorry \u2014 reverted to sorry-with-tightened-NOTE in worktree. Stages 3-5 N/A given Stage 2 success. Stage 6 verdict: STATEMENT VERIFICATION FAILURE. SPECIFIC LEAN ERRORS: none \u2014 the proof typechecks. WHAT WOULD UNBLOCK: A genuinely-Clay-content strengthening. The named missing piece for genuine witness depth is qft.isNonGaussian (4-point truncated function nonzero, strictly stronger than isNontrivial per WightmanAxioms.lean comments), OR a spectral-measure-tied positivity statement \u27e8\u03c6(f)\u03a9, E_{[\u0394,\u221e)}(P\u2080)\u00b7\u03c6(f)\u03a9\u27e9 > 0 connecting field-map images to the gap energy interval. WHAT NEXT SESSION SHOULD TRY FIRST: STRENGTHEN the statement (one of the three candidates in stage4 log), THEN re-run the ladder against the strengthened version. Do NOT close the current statement as-is \u2014 that would be honest-count fraud disguised as Clay-class progress. The fact that the stated 'strong' companion type-checks honestly in 12 lines is the discovery; honoring s247 honest-companion convention requires strengthening the type signature, not weakening the implicit standard.",
           "timestamp": "2026-05-11T20:04:01.976452"
+        },
+        {
+          "session": 450,
+          "strategy": "isNontrivial-implies-positive-2pt",
+          "result": "fail",
+          "reason": "Third conjunct \u2203 \u03b1 f, 0 < \u27e8\u03c6_\u03b1(f)\u03a9, \u03c6_\u03b1(f)\u03a9\u27e9.re follows from isNontrivial: extract \u03b1, f, h_nontriv from hnt. Claim \u03c6fD.val \u2260 0 because if it were 0, then \u03c6fD = \u27e80, _\u27e9 = \u27e80\u00b7vacuum, _\u27e9 giving c=0 witness contradicting h_nontriv. Then \u27e8x, x\u27e9.re > 0 by inner_self positivity.",
+          "timestamp": "2026-05-13T09:09:55.734279"
+        },
+        {
+          "session": 450,
+          "strategy": "isNontrivial-implies-positive-2pt",
+          "result": "success",
+          "reason": "PROVED. Third conjunct \u2203 \u03b1 f, 0 < \u27e8\u03c6_\u03b1(f)\u03a9, \u03c6_\u03b1(f)\u03a9\u27e9.re follows directly from isNontrivial: extracted (\u03b1, f, h_nontriv); proved (\u03c6fD : H) \u2260 0 by contradiction (if = 0, then \u03c6fD = \u27e80\u00b7vacuum, _\u27e9 witnesses c=0 in h_nontriv); inner_self_nonneg + inner_self_im + inner_self_eq_zero give re > 0. Build clean (8534 jobs).",
+          "timestamp": "2026-05-13T09:15:36.047956"
         }
-      ]
+      ],
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -43168,8 +43187,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",

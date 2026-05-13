@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-13T14:33:31.219483+00:00",
+  "generated": "2026-05-13T15:14:49.252204+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -39,18 +39,6 @@
       "total_hypotheses": 5,
       "confidence": "high",
       "proof_preview": "by         exact huniform 1 one_pos"
-    },
-    {
-      "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
-      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1828,
-      "unused": [
-        "ht",
-        "hh"
-      ],
-      "total_hypotheses": 5,
-      "confidence": "high",
-      "proof_preview": "by   sorry"
     },
     {
       "name": "bekenstein_bounds_finiteSpectrum",
@@ -443,7 +431,7 @@
     {
       "name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1886,
+      "line": 2082,
       "unused": [
         "ht"
       ],
@@ -454,13 +442,24 @@
     {
       "name": "AnalyticOrbit.hasDerivAt_shift_expOrbit_general",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2020,
+      "line": 2216,
       "unused": [
         "ht"
       ],
       "total_hypotheses": 3,
       "confidence": "low",
       "proof_preview": "by   apply (o.shift).hasDerivAt_expOrbit_general   show \u2016t\u2016 < (o.shift).radius / 2   have h_shift_radius : (o.shift).radius = o.radius / 2 := rfl   rw [h_shift_"
+    },
+    {
+      "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 1836,
+      "unused": [
+        "hh"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "proof_preview": "by      set R : \u211d := \u2016t\u2016 + \u2016h\u2016 with hR_def   have h_radius_pos := o.radius_pos   have h_radius_half_pos : 0 < o.radius / 2 := half_pos o.radius_pos   have h_t_n"
     },
     {
       "name": "InformationMassGap.correlationBound_decreasing",
@@ -1192,8 +1191,8 @@
   "stats": {
     "total_findings": 105,
     "findings_with_3plus": 7,
-    "high_confidence": 21,
-    "low_confidence": 84,
+    "high_confidence": 20,
+    "low_confidence": 85,
     "high_confidence_3plus": 3
   }
 }
