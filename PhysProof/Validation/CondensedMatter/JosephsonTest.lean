@@ -345,4 +345,36 @@ theorem josephsonCgpmTest_consistent :
 #check JosephsonCgpmTest
 #check josephsonCgpmTest_consistent
 
+/-! ## Long-chain reasoning: Josephson metrology + flux quantum + Shapiro + falsifier -/
+
+/-- **Long-chain reasoning theorem** bundling Josephson-constant
+    metrological convergence + flux-quantum + Shapiro-step
+    + classical falsification.
+
+    ### The chain
+
+    1. **CGPM/SI 30-year convergence** (`josephson_si_in_cgpm_window`):
+       the SI 2019 exact value lies inside the CGPM 1988 window.
+    2. **Flux quantum matches h/(2e)** (`flux_quantum_matches_h_over_2e`):
+       Deaver-Fairbank 1961 fits in `[2.04, 2.10]` fWb.
+    3. **Shapiro 10-GHz step** (`shapiro_step_confirms_josephson_relation`):
+       AC Josephson `V = hf/(2e) ≈ 20.68 μV` confirmed at 1σ.
+    4. **No-tunneling falsifier** (`josephson_excludes_zero`):
+       K_J = 0 (classical conductor) is excluded.
+
+    Chain depth: 4 named cross-refs → bundle. -/
+theorem josephson_long_chain_metrology_quantization_falsifier :
+    (josephson_si_2019.value : ℝ) ∈
+      Set.Icc (4835977 / 10 : ℝ) (4835981 / 10) ∧
+    flux_quantum_deaver_fairbank.consistentWith
+      (Set.Icc (204 / 100 : ℝ) (210 / 100)) ∧
+    shapiro_step_10ghz.consistentWith (Set.Icc (202 / 10 : ℝ) (212 / 10)) ∧
+    ¬ josephson_cgpm_1988.consistentWith (Set.Icc (0 : ℝ) 0) :=
+  ⟨josephson_si_in_cgpm_window,
+   flux_quantum_matches_h_over_2e,
+   shapiro_step_confirms_josephson_relation,
+   josephson_excludes_zero⟩
+
+#check josephson_long_chain_metrology_quantization_falsifier
+
 end PhysProof
