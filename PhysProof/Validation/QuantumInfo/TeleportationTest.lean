@@ -195,4 +195,36 @@ theorem teleportationTest_consistent :
 #check TeleportationTest
 #check teleportationTest_consistent
 
+/-! ## Long-chain reasoning: teleportation fidelity strictly above classical, below ideal -/
+
+/-- **Long-chain reasoning theorem** bundling the Micius 2017 teleportation
+    fidelity 1σ-corner statements: strict beat of the classical 2/3
+    limit AND strict respect of the bosonic ideal `1`.
+
+    ### The chain
+
+    1. **Classical fidelity limit**: `F_classical ≤ 2/3` for any
+       no-cloning classical channel (Massar-Popescu 1995).
+
+    2. **Bosonic / no-cloning unitarity**: `F ≤ 1` always (no-cloning
+       theorem upper bound; Wootters-Zurek 1982).
+
+    3. **Micius 2017 measurement** (`teleportation_fidelity`): `F = 0.80 ± 0.01`
+       over 1400 km ground-to-satellite. 1σ band `[0.79, 0.81]`.
+
+    4. **Composition (this theorem)**: bundles `exceeds_classical_limit`
+       and `fidelity_below_one` into a single statement showing the
+       Micius 1σ band sits *strictly inside* `(2/3, 1)` — quantum-
+       advantage robust at 1σ AND no-cloning bound respected at 1σ.
+
+    Chain depth: 2 named cross-references → bundled 1σ window. -/
+theorem teleportation_long_chain_strictly_quantum_at_1sigma :
+    (2 / 3 : ℝ) < (teleportation_fidelity.value : ℝ) -
+      (teleportation_fidelity.uncertainty : ℝ) ∧
+    (teleportation_fidelity.value : ℝ) +
+      (teleportation_fidelity.uncertainty : ℝ) < 1 :=
+  ⟨exceeds_classical_limit, fidelity_below_one⟩
+
+#check teleportation_long_chain_strictly_quantum_at_1sigma
+
 end PhysProof
