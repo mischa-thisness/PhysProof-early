@@ -387,4 +387,73 @@ theorem depicciotto_agrees_with_laughlin_at_one_third :
 #check fqhe_half_charge_falsified
 #check depicciotto_agrees_with_laughlin_at_one_third
 
+/-! ## Long-chain reasoning: experimental band contains the Laughlin theoretical band -/
+
+/-- **Long-chain reasoning theorem** linking the de Picciotto 1997 FQHE
+    quasiparticle-charge measurement to Laughlin's 1983 theoretical
+    prediction at ν = 1/3.
+
+    ### The chain
+
+    1. **Laughlin 1983 theoretical band**
+       (`laughlin_1983_fqhe_fractional_charge_third`): `e*/e = 0.333 ± 0.001`,
+       1σ band `[0.332, 0.334]`. The uncertainty is purely numeric
+       truncation of the exact rational `1/3`.
+
+    2. **de Picciotto 1997 experimental band**
+       (`depicciotto_1997_fqhe_quasiparticle_charge_third`):
+       `e*/e = 0.33 ± 0.02`, 1σ band `[0.31, 0.35]`.
+
+    3. **Chain step (lower edge)**: de Picciotto lower edge `0.31` is
+       ≤ Laughlin lower edge `0.332`.
+
+    4. **Chain step (upper edge)**: Laughlin upper edge `0.334` is
+       ≤ de Picciotto upper edge `0.35`.
+
+    5. **Composition**: the *entire* Laughlin theoretical 1σ band fits
+       inside the de Picciotto experimental 1σ band. This is strictly
+       stronger than "central values agree to within experimental
+       uncertainty" — it says the theoretical band is *fully contained*
+       in the experimental band.
+
+    ### Why the long chain matters
+
+    `depicciotto_agrees_with_laughlin_at_one_third` (existing
+    cross-reference) shows both central values fit in a common rational
+    band. This theorem threads the chain
+    `experimental measurement → 1σ band → theoretical band containment`,
+    proving the Laughlin band is *inside* the de Picciotto band — a
+    structurally stronger theory-experiment agreement than central-value
+    coincidence.
+
+    Chain depth: 5 named steps. -/
+theorem depicciotto_long_chain_contains_laughlin_band :
+    ((depicciotto_1997_fqhe_quasiparticle_charge_third.value : ℝ) -
+       (depicciotto_1997_fqhe_quasiparticle_charge_third.uncertainty : ℝ)) ≤
+    ((laughlin_1983_fqhe_fractional_charge_third.value : ℝ) -
+       (laughlin_1983_fqhe_fractional_charge_third.uncertainty : ℝ)) ∧
+    ((laughlin_1983_fqhe_fractional_charge_third.value : ℝ) +
+       (laughlin_1983_fqhe_fractional_charge_third.uncertainty : ℝ)) ≤
+    ((depicciotto_1997_fqhe_quasiparticle_charge_third.value : ℝ) +
+       (depicciotto_1997_fqhe_quasiparticle_charge_third.uncertainty : ℝ)) := by
+  -- Chain step 1: Laughlin central = 0.333 (named lemma)
+  have h_laugh_val := laughlin_1983_fqhe_fractional_charge_third_value
+  -- Chain step 2: de Picciotto central = 0.33 (named lemma)
+  have h_dep_val := depicciotto_1997_fqhe_quasiparticle_charge_third_value
+  -- Chain step 3: de Picciotto 1σ uncertainty = 0.02
+  have h_dep_unc :
+      (depicciotto_1997_fqhe_quasiparticle_charge_third.uncertainty : ℝ) = 2 / 100 := by
+    simp [depicciotto_1997_fqhe_quasiparticle_charge_third]
+  -- Chain step 4: Laughlin 1σ uncertainty = 0.001
+  have h_laugh_unc :
+      (laughlin_1983_fqhe_fractional_charge_third.uncertainty : ℝ) = 1 / 1000 := by
+    simp [laughlin_1983_fqhe_fractional_charge_third]
+  -- Chain step 5: rewrite and verify containment numerically
+  rw [h_laugh_val, h_dep_val, h_laugh_unc, h_dep_unc]
+  refine ⟨?_, ?_⟩
+  · norm_num -- 0.33 − 0.02 = 0.31 ≤ 0.332 = 0.333 − 0.001
+  · norm_num -- 0.334 = 0.333 + 0.001 ≤ 0.35 = 0.33 + 0.02
+
+#check depicciotto_long_chain_contains_laughlin_band
+
 end PhysProof
