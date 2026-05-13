@@ -299,4 +299,62 @@ theorem homDipTest_consistent :
 #check HOMDipTest
 #check homDipTest_consistent
 
+/-! ## Long-chain reasoning: 35-year HOM progression past the classical ceiling -/
+
+/-- **Long-chain reasoning theorem** linking the 1987 Hong-Ou-Mandel
+    HOM measurement, the modern on-chip silicon-photonics HOM
+    measurement, and the Fearn-Loudon classical ceiling into a single
+    35-year-progression witness.
+
+    ### The chain
+
+    1. **Fearn-Loudon classical ceiling** (`hom_classical_ceiling`):
+       `V_classical ≤ 1/2` exactly for any distinguishable-photon
+       beam-splitter interferometry (Fearn-Loudon 1989).
+
+    2. **HOM 1987 measurement** (`hom_dip_hom_1987`):
+       `V_1987 = 0.83 ± 0.05`. 1σ lower edge `0.78 > 1/2`.
+
+    3. **On-chip modern measurement** (`hom_dip_on_chip_modern`):
+       `V_modern = 0.99 ± 0.01`. 1σ lower edge `0.98 > 0.88` (the 1987
+       upper edge).
+
+    4. **Composition (this theorem)**: simultaneously,
+       - 1987 1σ band strictly *above* the classical ceiling.
+       - Modern 1σ band strictly *above* the 1987 1σ band.
+       - Modern 1σ upper edge stays at-or-below the bosonic ideal `1`.
+
+       So the 35-year improvement is a *robust 1σ-level progression*:
+       past the classical ceiling AND past the prior measurement
+       band's upper edge AND below the bosonic ideal upper limit.
+
+    ### Why the long chain matters
+
+    `classical_hom_interval_falsified` and `hom_eras_improvement_disjoint`
+    each capture one aspect of the 35-year progression. This theorem
+    threads all three measurements (classical ceiling, 1987, modern)
+    into one *progression witness*: the cumulative HOM story is
+    captured in a single Lean term.
+
+    Chain depth: 4 named steps. -/
+theorem hom_long_chain_35_year_progression_via_classical_ceiling :
+    (hom_classical_ceiling.value : ℝ) <
+      (hom_dip_hom_1987.value : ℝ) -
+        (hom_dip_hom_1987.uncertainty : ℝ) ∧
+    (hom_dip_hom_1987.value : ℝ) +
+      (hom_dip_hom_1987.uncertainty : ℝ) <
+    (hom_dip_on_chip_modern.value : ℝ) -
+      (hom_dip_on_chip_modern.uncertainty : ℝ) ∧
+    (hom_dip_on_chip_modern.value : ℝ) +
+      (hom_dip_on_chip_modern.uncertainty : ℝ) ≤ 1 := by
+  refine ⟨?_, ?_, ?_⟩
+  · -- 0.5 < 0.78 (= 0.83 - 0.05)
+    simp [hom_classical_ceiling, hom_dip_hom_1987]; norm_num
+  · -- 0.88 < 0.98 (1987 upper < modern lower)
+    simp [hom_dip_hom_1987, hom_dip_on_chip_modern]; norm_num
+  · -- 1.00 ≤ 1 (modern upper bounded by bosonic ideal)
+    simp [hom_dip_on_chip_modern]; norm_num
+
+#check hom_long_chain_35_year_progression_via_classical_ceiling
+
 end PhysProof
