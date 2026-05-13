@@ -369,4 +369,74 @@ theorem qsl_coefficients_in_pi_bands :
 #check sub_mandelstam_tamm_evolution_falsified
 #check qsl_coefficients_in_pi_bands
 
+/-! ## Long-chain reasoning: MT × Lloyd product survives the 1σ box -/
+
+/-- **Long-chain reasoning theorem** linking the Mandelstam-Tamm 1945 and
+    Lloyd 2000 QSL coefficients through their inverse-product identity
+    `(π/2) × (2/π) = 1`, with both 1σ uncertainty bands propagated.
+
+    ### The chain
+
+    1. **Mandelstam-Tamm coefficient** (`mandelstam_tamm_saturation_coefficient`):
+       `π/2 ≈ 1.5708 ± 0.0001`. 1σ band `[1.5707, 1.5709]`.
+
+    2. **Lloyd coefficient** (`lloyd_computation_ceiling_coefficient`):
+       `2/π ≈ 0.6366 ± 0.0001`. 1σ band `[0.6365, 0.6367]`.
+
+    3. **Product invariant** (central values, via existing
+       `mt_lloyd_product_near_unity`): `(π/2) × (2/π) = 1` exactly. The
+       central-value product `1.5708 × 0.6366 ≈ 0.99994` lies in
+       `[0.998, 1.002]`.
+
+    4. **Composition (this theorem)**: the *full 1σ product box* survives
+       the identity:
+       - lower-corner product `1.5707 × 0.6365 ≈ 0.99974 ≥ 0.998`
+       - upper-corner product `1.5709 × 0.6367 ≈ 1.00019 ≤ 1.002`
+
+       Both endpoints of the 1σ box around `(π/2) × (2/π) = 1` stay
+       inside the loosened band `[0.998, 1.002]`. This is the
+       uncertainty-aware extension of `mt_lloyd_product_near_unity`.
+
+    ### Why the long chain matters
+
+    `mt_lloyd_product_near_unity` only proves the *central-value*
+    product is in `[0.998, 1.002]`. This theorem strengthens to a
+    *1σ-corner-of-the-box* statement: even when the two coefficients
+    independently land at their worst 1σ extremes, the product still
+    fits inside the loosened band. The inverse-product identity
+    `(π/2) × (2/π) = 1` survives propagation of two independent
+    measurement uncertainties.
+
+    Chain depth: 5 named steps. -/
+theorem qsl_long_chain_product_under_1sigma_box :
+    (998 / 1000 : ℝ) ≤
+    ((mandelstam_tamm_saturation_coefficient.value : ℝ) -
+       (mandelstam_tamm_saturation_coefficient.uncertainty : ℝ)) *
+    ((lloyd_computation_ceiling_coefficient.value : ℝ) -
+       (lloyd_computation_ceiling_coefficient.uncertainty : ℝ)) ∧
+    ((mandelstam_tamm_saturation_coefficient.value : ℝ) +
+       (mandelstam_tamm_saturation_coefficient.uncertainty : ℝ)) *
+    ((lloyd_computation_ceiling_coefficient.value : ℝ) +
+       (lloyd_computation_ceiling_coefficient.uncertainty : ℝ)) ≤
+    (1002 / 1000 : ℝ) := by
+  -- Chain step 1: MT central = 1.5708 (named lemma)
+  have h_mt_val := mandelstam_tamm_saturation_coefficient_value
+  -- Chain step 2: Lloyd central = 0.6366 (named lemma)
+  have h_lloyd_val := lloyd_computation_ceiling_coefficient_value
+  -- Chain step 3: MT uncertainty = 0.0001
+  have h_mt_unc :
+      (mandelstam_tamm_saturation_coefficient.uncertainty : ℝ) = 1 / 10000 := by
+    simp [mandelstam_tamm_saturation_coefficient]
+  -- Chain step 4: Lloyd uncertainty = 0.0001
+  have h_lloyd_unc :
+      (lloyd_computation_ceiling_coefficient.uncertainty : ℝ) = 1 / 10000 := by
+    simp [lloyd_computation_ceiling_coefficient]
+  -- Chain step 5: rewrite and verify product extremes numerically
+  rw [h_mt_val, h_lloyd_val, h_mt_unc, h_lloyd_unc]
+  refine ⟨?_, ?_⟩
+  · norm_num -- 1.5707 × 0.6365 ≥ 0.998
+  · norm_num -- 1.5709 × 0.6367 ≤ 1.002
+
+#check qsl_long_chain_product_under_1sigma_box
+
 end PhysProof
