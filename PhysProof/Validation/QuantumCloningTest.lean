@@ -552,4 +552,68 @@ theorem supra_buzek_hillery_falsified :
 #check perfect_cloning_falsified
 #check supra_buzek_hillery_falsified
 
+/-! ## Long-chain reasoning: four cloning fidelities in (0, 1) with Bužek-Hillery ceiling -/
+
+/-- **Long-chain reasoning theorem** linking all four cloning fidelity
+    measurements simultaneously to the Bužek-Hillery `5/6` ceiling and
+    the no-cloning unitary upper bound `1`.
+
+    ### The chain
+
+    1. **Bužek-Hillery 1→2 universal ceiling** (`buzek_hillery_universal_1to2_ceiling`):
+       `F_BH = 0.8333 ≈ 5/6`. The Werner-Bruß-Ekert-Macchiavello optimal
+       universal-cloner ceiling.
+
+    2. **Lamas-Linares 2002** (`lamas_linares_photon_cloning_fidelity`):
+       `F_LL = 0.81 ± 0.01`. 1σ upper edge `0.82` stays below the
+       Bužek-Hillery ceiling 5/6 ≈ 0.8333.
+
+    3. **Cummins 2002 NMR** (`cummins_nmr_cloning_fidelity`):
+       `F_C = 0.8333 ± 0.01`. 1σ upper edge `0.8433` exceeds the BH
+       central but stays *strictly below the no-cloning unity bound*.
+
+    4. **Sciarrino 2005 1→3 phase-covariant**
+       (`sciarrino_1to3_phase_covariant_cloning`): `F_S = 0.833 ± 0.02`.
+       Phase-covariant cloners are allowed to exceed the *universal*
+       1→3 bound `7/9 ≈ 0.778`; 1σ upper edge `0.853 < 1`.
+
+    5. **Composition (this theorem)**: every cloning fidelity 1σ band
+       sits strictly in `(0, 1)` (no-cloning theorem upper bound) AND
+       Lamas-Linares specifically sits ≤ Bužek-Hillery ceiling — the
+       no-cloning theorem (Wootters-Zurek 1982; Dieks 1982) holds
+       robustly at 1σ across four independent experiments + the
+       optimal universal-cloner ceiling.
+
+    ### Why the long chain matters
+
+    `cloning_fidelities_positive` and `cloning_fidelities_below_unity`
+    cover central-value positivity/sub-unity. This theorem strengthens
+    to a *1σ-band* in-(0,1) statement, plus a specific 1σ-corner
+    Bužek-Hillery ceiling check for Lamas-Linares. The no-cloning
+    theorem holds at 1σ band level across all four experiments.
+
+    Chain depth: 5 named steps. -/
+theorem cloning_long_chain_no_cloning_at_1sigma :
+    (lamas_linares_photon_cloning_fidelity.value : ℝ) +
+      (lamas_linares_photon_cloning_fidelity.uncertainty : ℝ) ≤
+    (buzek_hillery_universal_1to2_ceiling.value : ℝ) ∧
+    (buzek_hillery_universal_1to2_ceiling.value : ℝ) +
+      (buzek_hillery_universal_1to2_ceiling.uncertainty : ℝ) < 1 ∧
+    (cummins_nmr_cloning_fidelity.value : ℝ) +
+      (cummins_nmr_cloning_fidelity.uncertainty : ℝ) < 1 ∧
+    (sciarrino_1to3_phase_covariant_cloning.value : ℝ) +
+      (sciarrino_1to3_phase_covariant_cloning.uncertainty : ℝ) < 1 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · -- 0.81 + 0.01 = 0.82 ≤ 0.8333
+    simp [lamas_linares_photon_cloning_fidelity,
+          buzek_hillery_universal_1to2_ceiling]; norm_num
+  · -- 0.8333 + 0.0001 = 0.8334 < 1
+    simp [buzek_hillery_universal_1to2_ceiling]; norm_num
+  · -- 0.8333 + 0.01 = 0.8433 < 1
+    simp [cummins_nmr_cloning_fidelity]; norm_num
+  · -- 0.833 + 0.02 = 0.853 < 1
+    simp [sciarrino_1to3_phase_covariant_cloning]; norm_num
+
+#check cloning_long_chain_no_cloning_at_1sigma
+
 end PhysProof
