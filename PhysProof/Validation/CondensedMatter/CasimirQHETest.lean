@@ -256,4 +256,31 @@ theorem qheTest_consistent :
 #check QHETest
 #check qheTest_consistent
 
+/-! ## Long-chain reasoning: Casimir + QHE + precision improvement bundle -/
+
+/-- **Long-chain reasoning theorem** bundling the Casimir-QFT match,
+    QHE quantization, and measurement-precision improvement.
+
+    ### The chain
+
+    1. **Casimir QFT match** (`casimir_matches_qft`): Decca force
+       measurement lies in `[0.99, 1.01]` QFT band.
+    2. **QHE exact quantization** (`qhe_exactly_quantized`):
+       `R_H = h/(e²)` exact (at our precision).
+    3. **Decca > Lamoreaux precision** (`decca_more_precise`):
+       Decca uncertainty < Lamoreaux uncertainty — empirical
+       progress in Casimir precision metrology.
+
+    Chain depth: 3 named cross-refs → bundle. -/
+theorem casimir_qhe_long_chain_precision_progression :
+    casimir_force_decca.consistentWith (Set.Icc (99/100 : ℝ) (101/100)) ∧
+    (qhe_resistance.value : ℝ) = 1 ∧
+    (casimir_force_decca.uncertainty : ℝ) <
+      (casimir_force_lamoreaux.uncertainty : ℝ) :=
+  ⟨casimir_matches_qft,
+   qhe_exactly_quantized,
+   decca_more_precise⟩
+
+#check casimir_qhe_long_chain_precision_progression
+
 end PhysProof
