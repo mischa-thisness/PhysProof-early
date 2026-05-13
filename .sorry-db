@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-13T08:47:17.671483",
+  "generated": "2026-05-13T08:52:44.610487",
   "stats": {
-    "total": 5,
-    "total_sorry_tokens": 5,
-    "done": 801,
+    "total": 4,
+    "total_sorry_tokens": 4,
+    "done": 802,
     "vacuous": 1,
-    "ready": 2,
+    "ready": 1,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -65,10 +65,10 @@
         "done_tokens": 30
       },
       "9": {
-        "open": 1,
-        "done": 37,
-        "open_tokens": 1,
-        "done_tokens": 37
+        "open": 0,
+        "done": 38,
+        "open_tokens": 0,
+        "done_tokens": 38
       },
       "10": {
         "open": 3,
@@ -29365,13 +29365,13 @@
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 764,
+      "line": 761,
       "name": "theorem it_from_bit_not_LHV_unconditional",
       "kind": "theorem",
       "decl_name": "it_from_bit_not_LHV_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -29447,9 +29447,9 @@
         "neural_verification",
         "pregeometry_target"
       ],
-      "attempts": 3,
-      "last_attempt": "2026-05-11T19:48:23.662210",
-      "last_attempt_notes": "[partial] bridge:gap+bells-type-analysis: Left conjunct discharged via gapDetectorUnary_correct on empty spec (FiniteSpectrum := List Nat, encodeUnary_nil gives length 0, fuel=1200 suffices). Right conjunct BLOCKED by type-arity mismatch: LocalHiddenVariableModel.correlation : Nat -> Nat -> R, so hypothesis (forall a b, correlation a b = quantumCorrelation_singlet a b) only quantifies over Nat. bells_theorem needs four specific instances at IRRATIONAL angles (0, pi/4), (0, -pi/4), (pi/2, pi/4), (pi/2, -pi/4), which are not in image of Nat coercion. Bridge composition cannot work as stated. Honest closure path (b): restate right conjunct in four-angle form, matching bells_theorem signature. Build clean with sorry.",
+      "attempts": 5,
+      "last_attempt": "2026-05-13T08:53:52.958944",
+      "last_attempt_notes": "[success] statement-reformulation:four-angle-bell: PROVED via path (b) reformulation. Right conjunct restated in four-angle CHSH form matching bells_theorem and DigitalPhysicsDefense.no_LHV. Left conjunct: explicit BF witness on empty spectrum (gapDetectorUnary_correct). Right conjunct: 1-line . Build clean (8534 jobs).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -29481,6 +29481,20 @@
           "result": "partial",
           "reason": "Left conjunct discharged via gapDetectorUnary_correct on empty spec (FiniteSpectrum := List Nat, encodeUnary_nil gives length 0, fuel=1200 suffices). Right conjunct BLOCKED by type-arity mismatch: LocalHiddenVariableModel.correlation : Nat -> Nat -> R, so hypothesis (forall a b, correlation a b = quantumCorrelation_singlet a b) only quantifies over Nat. bells_theorem needs four specific instances at IRRATIONAL angles (0, pi/4), (0, -pi/4), (pi/2, pi/4), (pi/2, -pi/4), which are not in image of Nat coercion. Bridge composition cannot work as stated. Honest closure path (b): restate right conjunct in four-angle form, matching bells_theorem signature. Build clean with sorry.",
           "timestamp": "2026-05-11T19:48:23.662210"
+        },
+        {
+          "session": 450,
+          "strategy": "statement-reformulation:four-angle-bell",
+          "result": "fail",
+          "reason": "Path (b) from s448 POSTMORTEM: reformulate right conjunct from \u2200 a b : \u2115 universal-correlation form to four-angle CHSH form matching bells_theorem and DigitalPhysicsDefense.no_LHV. Discharge right conjunct via bells_theorem directly.",
+          "timestamp": "2026-05-13T08:51:32.262076"
+        },
+        {
+          "session": 450,
+          "strategy": "statement-reformulation:four-angle-bell",
+          "result": "success",
+          "reason": "PROVED via path (b) reformulation. Right conjunct restated in four-angle CHSH form matching bells_theorem and DigitalPhysicsDefense.no_LHV. Left conjunct: explicit BF witness on empty spectrum (gapDetectorUnary_correct). Right conjunct: 1-line . Build clean (8534 jobs).",
+          "timestamp": "2026-05-13T08:53:52.958944"
         }
       ]
     },
@@ -42843,8 +42857,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",

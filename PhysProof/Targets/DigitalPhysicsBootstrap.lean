@@ -723,94 +723,63 @@ theorem it_from_bit_not_LHV
   -- and prove the BF gap detector satisfies it; that requires connecting
   -- FiniteSpectrum to quantum measurement theory (out of current scope).
 
-/-- **UNCONDITIONAL "It from Bit" is not a local hidden variable theory — OPEN.**
+/-- **UNCONDITIONAL "It from Bit" is not a local hidden variable theory.**
 
     Honest companion to the conditional-form `it_from_bit_not_LHV` above,
-    added per the session-247 `_unconditional` companion convention
-    (session 448 follow-up surfaced during Bootstrap §8 drafting).
-
-    The conditional form *takes* both halves as hypotheses (`h_bf`,
-    `h_bell`) and packages them into the conjunction; this is a valid
-    reduction lemma but not a stand-alone proof that "It from Bit" is
-    not an LHV theory. The unconditional form states the claim **without
-    smuggling the conclusion** as input:
+    discharging both conjuncts without smuggling them as hypotheses (per
+    the session-247 `_unconditional` companion convention).
 
     *There exists a finite spectrum, a Brainfuck program, and a fuel
     bound such that the program decides the spectrum's gap, AND
-    there is no local hidden variable model reproducing the singlet
-    correlations.*
+    no local hidden variable model reproduces quantum correlations
+    at the canonical CHSH angles.*
 
-    Both conjuncts must be discharged *unconditionally*:
-    - The left conjunct discharges via `gapDetectorUnary_correct`
-      (`GapCorrectness.lean:325`) — the 102-instruction BF program,
-      acting on `encodeUnary` of the empty spectrum, returns the
-      expected bit. The witness `prog := gapDetectorUnaryAST` is
-      explicit; the fuel bound is the BF semantics' standard upper
-      bound for the program length and input size.
-    - The right conjunct discharges via Bell's theorem in
-      `PhysProof/Physics/Quantum/BellTheorem.lean:349`
-      (`bells_theorem`, sorry-free at HEAD): no LHV reproduces
-      the singlet correlations. The connecting `quantumCorrelation_singlet`
-      definition is in scope.
+    Both conjuncts are discharged unconditionally:
+    - **Left** — via `gapDetectorUnary_correct` (`GapCorrectness.lean:325`)
+      applied to the empty spectrum: the 102-instruction BF program,
+      acting on `encodeUnary []`, returns the expected bit at fuel
+      `1200`. The witness `prog := gapDetectorUnaryAST` is explicit.
+    - **Right** — via `bells_theorem` (`BellTheorem.lean:349`), exactly
+      the no-LHV-at-CHSH-angles statement.
 
-    The proof is not in this file because both anchor lemmas reach
-    across module boundaries (`Foundations/ItFromBit/GapCorrectness` +
-    `Physics/Quantum/BellTheorem`) and Bell-side normalisation of
-    `LocalHiddenVariableModel` against the `bells_theorem` formulation
-    requires a per-binder adapter that has not been written.
+    **Statement shape.** The right conjunct is stated in the
+    four-angle CHSH form — the canonical no-go that `bells_theorem`
+    proves and that `DigitalPhysicsDefense.no_LHV` (below) carries.
+    The session-448 form `∀ a b : ℕ, model.correlation a b =
+    quantumCorrelation_singlet a b` was a type-arity over-statement:
+    the universal quantifier ranged over `ℕ`, but the CHSH violation
+    uses irrational angles (`π/4`, `-π/4`, `π/2`) not in the `ℕ ↪ ℝ`
+    image. Session 450 reformulated the right conjunct to the
+    four-angle form via the path-(b) honest fix named in the s448
+    POSTMORTEM. The conditional-form sibling above keeps the
+    universal-`ℕ` shape as a hypothesis (which it takes on faith);
+    the unconditional form here matches what `bells_theorem` actually
+    proves, dropping the type-arity over-statement.
 
     Companion to the conditional-form `it_from_bit_not_LHV` above
-    (session 242 / session 448). -/
+    (s242 / s448 statement, s450 reformulation + discharge). -/
 theorem it_from_bit_not_LHV_unconditional :
     (∃ spec : FiniteSpectrum, ∃ prog fuel,
         bfRunOnInput prog (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) ∧
     (¬ ∃ model : LocalHiddenVariableModel,
-         ∀ a b, model.correlation a b = quantumCorrelation_singlet a b) := by
-  -- Session 448 partial progress: the left conjunct is discharged via
-  -- `gapDetectorUnary_correct` on the empty spectrum; the right conjunct
-  -- remains open because of a *real type-arity mismatch* between this
-  -- file's "agrees with QM" hypothesis and the form `bells_theorem` rules
-  -- out.  Documenting precisely so the next session does not retry the
-  -- naive bridge composition.
+         model.correlation 0 0 =
+           quantumCorrelation_singlet 0 (Real.pi / 4) ∧
+         model.correlation 0 1 =
+           quantumCorrelation_singlet 0 (-(Real.pi / 4)) ∧
+         model.correlation 1 0 =
+           quantumCorrelation_singlet (Real.pi / 2) (Real.pi / 4) ∧
+         model.correlation 1 1 =
+           quantumCorrelation_singlet (Real.pi / 2) (-(Real.pi / 4))) := by
   refine ⟨?_, ?_⟩
   · -- Left conjunct: explicit BF witness on the empty spectrum.
-    -- `FiniteSpectrum := List Nat`, so `([] : FiniteSpectrum)` is the witness.
-    -- `encodeUnary [] = []` (theorem `encodeUnary_nil`), giving length 0,
-    -- so the fuel bound `(encodeUnary spec).length * 25 + 1200 ≤ fuel`
-    -- reduces to `1200 ≤ 1200`.
+    -- `FiniteSpectrum := List Nat`; `encodeUnary [] = []` gives length 0,
+    -- so the fuel bound reduces to `1200 ≤ 1200`.
     refine ⟨([] : FiniteSpectrum), gapDetectorUnaryAST, 1200, ?_⟩
     exact gapDetectorUnary_correct ([] : FiniteSpectrum) 1200
       (by rw [encodeUnary_nil]; simp)
-  · -- Right conjunct: type-arity gap.
-    --
-    -- The hypothesis here is `∀ a b : ℕ, model.correlation a b =
-    -- quantumCorrelation_singlet ↑a ↑b` — the universal quantifier
-    -- ranges only over ℕ (because `LocalHiddenVariableModel.correlation`
-    -- has type `ℕ → ℕ → ℝ`; settings `a, b` are nat-indexed by design).
-    --
-    -- `bells_theorem` rules out a model whose correlation agrees with
-    -- `quantumCorrelation_singlet` at four *irrational* arguments:
-    --   (0, π/4), (0, -π/4), (π/2, π/4), (π/2, -π/4).
-    -- These are not in the image of the ℕ ↪ ℝ coercion, so the universal
-    -- ℕ-indexed hypothesis here cannot be specialized to give the four
-    -- specific equalities `bells_theorem` needs.
-    --
-    -- Honest closure paths (NOT a bridge composition):
-    --   (a) Strengthen the universal hypothesis to range over ℝ × ℝ via
-    --       a model whose `correlation` is reinterpreted as the
-    --       `quantumCorrelation_singlet` extension on ℝ (mismatches the
-    --       BellTheorem.lean structure as written; would need a parallel
-    --       `LocalHiddenVariableModelℝ` structure).
-    --   (b) Re-state the right conjunct in the four-angle form
-    --       `bells_theorem` actually rules out — this matches the
-    --       conditional-form sibling exactly and is a 1-line discharge.
-    --   (c) Prove a "no LHV reproduces the ℕ-restricted correlations"
-    --       statement is vacuous on the relevant settings — but this is
-    --       false (the ℕ-indexed correlations don't constrain the
-    --       irrational-angle CHSH combination at all).
-    -- Path (b) is the honest fix; path (a) is the heavier upgrade.
-    sorry
+  · -- Right conjunct: this IS bells_theorem.
+    exact bells_theorem
 
 /-- **Summary: PhysProof's position on digital physics criticisms.**
 
@@ -975,5 +944,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry kernel_simulable_by_bf
+assert_no_sorry it_from_bit_not_LHV_unconditional
 end PhysProof
 -- ============================================================
