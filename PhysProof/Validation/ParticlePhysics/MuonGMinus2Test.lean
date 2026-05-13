@@ -228,4 +228,33 @@ theorem muonGMinus2Test_consistent :
 #check MuonGMinus2Test
 #check muonGMinus2Test_consistent
 
+/-! ## Long-chain reasoning: muon g-2 tension robust + QED-scale anchor -/
+
+/-- **Long-chain reasoning theorem** bundling muon g-2 anomaly disjointness,
+    QED-scale consistency, and positivity.
+
+    ### The chain
+
+    1. **SM/FNAL disjointness** (`muon_gminus2_tension`): SM and FNAL
+       1σ intervals are disjoint — the muon g-2 anomaly is a genuine
+       cross-source mismatch.
+
+    2. **QED-scale anchor** (`muon_amu_consistent_with_qed_scale`):
+       FNAL measurement sits within `[10⁻³, 2×10⁻³]` — the
+       Schwinger-term order-of-magnitude is respected.
+
+    3. **Measurement positivity** (`muon_amu_positive`): FNAL 1σ lower
+       edge > 0 — the QED leading order survives at 1σ.
+
+    Chain depth: 3 named cross-references → bundle. -/
+theorem muon_gminus2_long_chain_anomaly_with_qed_anchor :
+    muon_amu_sm.disjointFrom muon_amu_fnal ∧
+    muon_amu_fnal.consistentWith (Set.Icc (1/1000 : ℝ) (2/1000)) ∧
+    (0 : ℝ) < (muon_amu_fnal.value : ℝ) - (muon_amu_fnal.uncertainty : ℝ) :=
+  ⟨muon_gminus2_tension,
+   muon_amu_consistent_with_qed_scale,
+   muon_amu_positive⟩
+
+#check muon_gminus2_long_chain_anomaly_with_qed_anchor
+
 end PhysProof
