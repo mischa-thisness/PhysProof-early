@@ -253,4 +253,39 @@ theorem lambShiftTest_consistent :
 #check LambShiftTest
 #check lambShiftTest_consistent
 
+/-! ## Long-chain reasoning: Lamb shift QED-consistency + Dirac falsification bundle -/
+
+/-- **Long-chain reasoning theorem** bundling the Lamb 2S-2P splitting
+    measurement + QED-prediction overlap + classical Dirac-degeneracy
+    falsification.
+
+    ### The chain
+
+    1. **Measurement / QED overlap** (`lamb_shift_consistent_with_qed`):
+       Lamb shift measurement and QED prediction are *not* disjoint —
+       both 1σ intervals share a witness at 1057.836 MHz.
+
+    2. **Wide-window containment of measurement** (`lamb_shift_in_qed_window`):
+       measurement falls in `[1050, 1065]` MHz.
+
+    3. **Wide-window containment of theory** (`lamb_shift_qed_in_window`):
+       QED prediction also falls in `[1050, 1065]` MHz — both agree.
+
+    4. **Classical Dirac falsification** (`lamb_shift_falsifies_dirac`):
+       `Shift ∈ [0, 1] MHz` (Dirac degeneracy) is rejected — the
+       measured ~1058 MHz is millions of sigma away from zero.
+
+    Chain depth: 4 named cross-references → bundle. -/
+theorem lamb_shift_long_chain_QED_consistency_with_dirac_falsification :
+    ¬ lamb_shift_2s_2p.disjointFrom lamb_shift_qed_prediction ∧
+    lamb_shift_2s_2p.consistentWith (Set.Icc (1050 : ℝ) 1065) ∧
+    lamb_shift_qed_prediction.consistentWith (Set.Icc (1050 : ℝ) 1065) ∧
+    ¬ lamb_shift_2s_2p.consistentWith (Set.Icc (0 : ℝ) 1) :=
+  ⟨lamb_shift_consistent_with_qed,
+   lamb_shift_in_qed_window,
+   lamb_shift_qed_in_window,
+   lamb_shift_falsifies_dirac⟩
+
+#check lamb_shift_long_chain_QED_consistency_with_dirac_falsification
+
 end PhysProof
