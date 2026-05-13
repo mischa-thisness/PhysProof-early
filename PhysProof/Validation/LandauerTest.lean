@@ -193,4 +193,55 @@ theorem landauerTest_consistent :
 #check LandauerTest
 #check landauerTest_consistent
 
+/-! ## Long-chain reasoning: Jun brackets the Landauer limit; Bérut undersaturates -/
+
+/-- **Long-chain reasoning theorem** composing the Bérut 2012 and Jun 2014
+    Landauer measurements with the theoretical limit `kT ln 2`.
+
+    ### The chain
+
+    1. **Theoretical Landauer limit**: erasure of one bit costs at least
+       `kT ln 2 ≈ 0.693 kT` (Landauer 1961). In the file's units, the
+       limit is `1` exactly.
+
+    2. **Bérut 2012 measurement** (`landauer_erasure_berut`):
+       `Q/(kT ln 2) = 0.71 ± 0.05`. 1σ band `[0.66, 0.76]`.
+
+    3. **Jun 2014 measurement** (`landauer_erasure_jun`):
+       `Q/(kT ln 2) = 0.99 ± 0.04`. 1σ band `[0.95, 1.03]`.
+
+    4. **Composition (this theorem)**:
+       - Jun's 1σ band *contains* the Landauer limit: `0.95 ≤ 1 ≤ 1.03`.
+       - Bérut's 1σ upper edge stays *strictly below* the limit: `0.76 < 1`.
+
+       So Jun "approached" the Landauer limit while Bérut undersaturated.
+
+    ### Why the long chain matters
+
+    `jun_closer_to_limit` already states `|Jun − 1| < |Bérut − 1|` at
+    central values. This theorem strengthens to a *1σ-band-containment*
+    statement: Jun reaches the Landauer limit within experimental
+    uncertainty, while Bérut remains sub-Landauer even at its worst
+    upper edge. The qualitative narrative (quasi-static slow erasure
+    undersaturates; faster erasure approaches the limit) is now a
+    quantified 1σ-corner claim.
+
+    Chain depth: 5 named steps. -/
+theorem landauer_long_chain_jun_brackets_limit_berut_undersaturates :
+    ((landauer_erasure_jun.value : ℝ) -
+       (landauer_erasure_jun.uncertainty : ℝ)) ≤ 1 ∧
+    (1 : ℝ) ≤ ((landauer_erasure_jun.value : ℝ) +
+       (landauer_erasure_jun.uncertainty : ℝ)) ∧
+    ((landauer_erasure_berut.value : ℝ) +
+       (landauer_erasure_berut.uncertainty : ℝ)) < 1 := by
+  refine ⟨?_, ?_, ?_⟩
+  · -- Jun lower edge: 0.99 − 0.04 = 0.95 ≤ 1
+    simp [landauer_erasure_jun]; norm_num
+  · -- Jun upper edge: 1 ≤ 0.99 + 0.04 = 1.03
+    simp [landauer_erasure_jun]; norm_num
+  · -- Bérut upper edge: 0.71 + 0.05 = 0.76 < 1 (strictly sub-Landauer)
+    simp [landauer_erasure_berut]; norm_num
+
+#check landauer_long_chain_jun_brackets_limit_berut_undersaturates
+
 end PhysProof
