@@ -245,4 +245,42 @@ theorem electronGMinus2Test_consistent :
 #check ElectronGMinus2Test
 #check electronGMinus2Test_consistent
 
+/-! ## Long-chain reasoning: electron a_e tension + QED window + falsification bundle -/
+
+/-- **Long-chain reasoning theorem** bundling the electron g-2 measurement
+    + QED-prediction tension + QED-scale containment + classical
+    falsification into a single witness.
+
+    ### The chain
+
+    1. **Cs/Rb α-tension** (`electron_ae_qed_tension`): measured Fan
+       2023 a_e and the QED prediction have *disjoint* 1σ intervals
+       — the ~4σ tension is real at the measurement-band level.
+
+    2. **QED-scale containment of measurement** (`electron_ae_consistent_with_qed_bound`):
+       Fan a_e falls in the wide QED window `[0.001159, 0.001160]`.
+
+    3. **QED-scale containment of theory** (`electron_ae_qed_in_bound`):
+       the QED prediction itself also falls in that window — both
+       measurement and theory agree to ~6 sig figs.
+
+    4. **Classical Dirac falsification** (`electron_ae_falsifies_classical`):
+       a_e = 0 (Dirac equation) is rejected by the measurement at
+       ~millions of sigma — quantum loop corrections are *real*.
+
+    Chain depth: 4 named cross-references → bundle. -/
+theorem electron_ae_long_chain_QED_with_tension_bundle :
+    electron_ae_measured.disjointFrom electron_ae_qed ∧
+    electron_ae_measured.consistentWith
+      (Set.Icc (1159 / 1000000 : ℝ) (1160 / 1000000)) ∧
+    electron_ae_qed.consistentWith
+      (Set.Icc (1159 / 1000000 : ℝ) (1160 / 1000000)) ∧
+    ¬ electron_ae_measured.consistentWith (Set.Icc (0 : ℝ) 0) :=
+  ⟨electron_ae_qed_tension,
+   electron_ae_consistent_with_qed_bound,
+   electron_ae_qed_in_bound,
+   electron_ae_falsifies_classical⟩
+
+#check electron_ae_long_chain_QED_with_tension_bundle
+
 end PhysProof
