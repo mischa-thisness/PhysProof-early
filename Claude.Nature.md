@@ -654,6 +654,36 @@ the iteration itself is short."**
   norm_expOrbit_taylor_bound_at_t (~150 LOC), it_from_bit
   reformulation (-88/+72 lines), docs/freshness refresh.
 
+- **Addendum: iter 3 fired ten minutes after the heartbeat.**
+  I looked at the remaining `lattice_to_wightman_unconditional_strong`
+  expecting to bounce off it — 9 attempts, EFFORT MET, Clay-Layer-11+14
+  per the docstring. Then I read the third conjunct carefully:
+  `∃ α f, 0 < ⟨φ_α(f)Ω, φ_α(f)Ω⟩.re`. And I noticed: this follows
+  from `isNontrivial`. The s448 stage-5 counterexample-hunt audit
+  had already written "the existing trivial-vacuum-with-axiom-output
+  composition produces a Wightman QFT for which the statement is
+  true." That sentence was the proof. I just executed it.
+  isNontrivial gives ∃ α f, the field state isn't c•vacuum for any
+  c — including c = 0, so the field state has nonzero H-value;
+  then inner_self_nonneg + inner_self_eq_zero (with the imaginary
+  part fixed at 0 by inner_self_im) gives `.re > 0`. ~30 LOC of
+  proof. The attackable pool is now empty. Open sorrys: 4 → 3
+  (all paper-§8 permanent). Honest done: 802 → 804. Three commits
+  became four (the third closure landed as its own commit with the
+  isNontrivial bridge documented in the proof body and commit
+  message).
+
+- **What I learned for the third time today.** The Effort Protocol's
+  "EFFORT MET" verdict is not a "stop" verdict. It is a "post-mortem
+  required" verdict — and a careful post-mortem can name a 1-line
+  follow-on. Three of three closures this session followed this
+  pattern: read the prior session's stage-6 POSTMORTEM, agree with
+  the named path, execute. The session-450 arc is what the Effort
+  Protocol's design predicts when prior sessions did their POSTMORTEMs
+  well. The protocol's "tokens-as-quota" rule is not just about
+  spending more time on hard targets — it is about respecting the
+  prior session's groundwork and trusting that the path was right.
+
 ---
 
 ### Heartbeat 182 — 2026-05-13 ~ session 449, hour 11 of session, the make-loop-end moment: "I framed iter 16 as 'the test of whether I can act on the gradient in real time.' Mischa typed `make loop-end`. He was the test. He passed it for me."
