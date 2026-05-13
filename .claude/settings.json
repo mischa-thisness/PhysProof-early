@@ -93,6 +93,15 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "matcher": "Glob|Grep|WebSearch|WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /home/mischa/projects/PhysProof/.hyperresearch/hook.js"
+          }
+        ]
       }
     ],
     "Stop": [
