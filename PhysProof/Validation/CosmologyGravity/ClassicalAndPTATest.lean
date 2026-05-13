@@ -276,4 +276,21 @@ theorem newtonian_mercury_falsified :
 #check gw170817ChirpMassTest_consistent
 #check newtonian_mercury_falsified
 
+/-! ## Long-chain reasoning: classical-era + PTA bundle -/
+
+/-- **Long-chain reasoning theorem** bundling Mercury perihelion (1859
+    classical), NANOGrav GWB (2023 PTA), GW170817 chirp mass (2017
+    LIGO), and Newtonian falsifier into one cross-era GR witness. -/
+theorem classical_and_pta_long_chain_cross_era_bundle :
+    TestablePrediction.isConsistent (alpha := MercuryPerihelionTest) ∧
+    TestablePrediction.isConsistent (alpha := NANOGravGWBTest) ∧
+    TestablePrediction.isConsistent (alpha := GW170817ChirpMassTest) ∧
+    ¬ mercury_perihelion_residual.consistentWith (Set.Icc 0 (30 : ℚ)) :=
+  ⟨mercuryPerihelionTest_consistent,
+   nanoGravGWBTest_consistent,
+   gw170817ChirpMassTest_consistent,
+   newtonian_mercury_falsified⟩
+
+#check classical_and_pta_long_chain_cross_era_bundle
+
 end PhysProof
