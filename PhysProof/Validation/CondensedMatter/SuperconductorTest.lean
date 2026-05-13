@@ -315,4 +315,38 @@ theorem bcsGapRatioTest_consistent :
 #check BCSGapRatioTest
 #check bcsGapRatioTest_consistent
 
+/-! ## Long-chain reasoning: BCS-vs-high-Tc cuprate bundle -/
+
+/-- **Long-chain reasoning theorem** bundling BCS universality + Nb
+    conventional + YBCO above-nitrogen + Nb/YBCO disjointness +
+    cuprate-BCS-limit falsification.
+
+    ### The chain
+
+    1. **BCS gap-ratio universality** (`bcs_gap_ratio_consistent`):
+       `2Δ/(k_B T_c) ∈ [3.50, 3.56]` per BCS theory.
+    2. **Nb conventional** (`nb_is_conventional`): T_c ≈ 9.25 K in [9, 10].
+    3. **YBCO high-T_c** (`ybco_above_nitrogen`): T_c 1σ lower > 77 K
+       (above liquid nitrogen).
+    4. **Two-class disjointness** (`high_tc_low_tc_disjoint`): Nb and
+       YBCO intervals disjoint — distinct superconductor classes.
+    5. **Cuprate-BCS falsification** (`ybco_exceeds_bcs_limit_violates`):
+       YBCO cannot fit in `[0, 40] K` simple-BCS limit.
+
+    Chain depth: 5 named cross-refs → bundle. -/
+theorem superconductor_long_chain_bcs_vs_cuprate :
+    bcs_gap_ratio.consistentWith (Set.Icc (350/100 : ℝ) (356/100)) ∧
+    nb_critical_temp.consistentWith (Set.Icc (9 : ℝ) 10) ∧
+    (ybco_critical_temp.value : ℝ) -
+      (ybco_critical_temp.uncertainty : ℝ) > 77 ∧
+    nb_critical_temp.disjointFrom ybco_critical_temp ∧
+    ¬ ybco_critical_temp.consistentWith (Set.Icc (0 : ℝ) 40) :=
+  ⟨bcs_gap_ratio_consistent,
+   nb_is_conventional,
+   ybco_above_nitrogen,
+   high_tc_low_tc_disjoint,
+   ybco_exceeds_bcs_limit_violates⟩
+
+#check superconductor_long_chain_bcs_vs_cuprate
+
 end PhysProof
