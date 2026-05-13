@@ -209,4 +209,31 @@ theorem neutrinoGenerationTest_consistent :
 #check NeutrinoGenerationTest
 #check neutrinoGenerationTest_consistent
 
+/-! ## Long-chain reasoning: neutrino mass + splitting + 3-generation bundle -/
+
+/-- **Long-chain reasoning theorem** bundling the three neutrino
+    measurements + 4th-generation exclusion.
+
+    ### The chain
+
+    1. **KATRIN tiny mass bound** (`neutrino_mass_tiny`): `m_ν < 1 eV`.
+    2. **Super-K Δm² > 0** (`neutrino_mass_splitting_positive`):
+       neutrinos are *massive* (Nobel 2015).
+    3. **LEP 3 generations** (`three_generations`): `N_ν ∈ [2.9, 3.1]`.
+    4. **No 4th generation** (`not_four_generations`): rules out light
+       4th-generation neutrinos.
+
+    Chain depth: 4 named cross-refs → bundle. -/
+theorem neutrino_long_chain_3gen_seesaw_bundle :
+    (neutrino_mass_katrin.value : ℝ) < 1 ∧
+    (0 : ℝ) < (delta_m21_squared.value : ℝ) ∧
+    neutrino_generations_lep.consistentWith (Set.Icc (29/10 : ℝ) (31/10)) ∧
+    ¬ neutrino_generations_lep.consistentWith (Set.Icc (39/10 : ℝ) (41/10)) :=
+  ⟨neutrino_mass_tiny,
+   neutrino_mass_splitting_positive,
+   three_generations,
+   not_four_generations⟩
+
+#check neutrino_long_chain_3gen_seesaw_bundle
+
 end PhysProof
