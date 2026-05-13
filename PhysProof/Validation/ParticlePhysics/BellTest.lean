@@ -354,4 +354,65 @@ theorem hensenBellTest_consistent :
 #check @TestablePrediction.isConsistent (alpha := HensenBellTest)
 #check hensenBellTest_consistent
 
+/-! ## Long-chain reasoning: threading the measurement through `chsh_inequality` -/
+
+/-- **Long-chain reasoning theorem** linking the Hensen 2015 loophole-free
+    Bell test directly to the core `chsh_inequality` theorem in
+    `PhysProof/Physics/Quantum/BellTheorem.lean`.
+
+    ### The chain
+
+    1. **Core theorem (BellTheorem.lean):** `chsh_inequality` states that
+       for *any* `LocalHiddenVariableModel`, the CHSH expression
+       `S := ⟨A₀B₀⟩ + ⟨A₀B₁⟩ + ⟨A₁B₀⟩ - ⟨A₁B₁⟩` satisfies `|S| ≤ 2`,
+       so in particular `S ≤ 2`.
+
+    2. **Experimental fact (this file):** Hensen et al. (Nature 2015)
+       measure `S = 2.42 ± 0.20`. The lower edge of the 1σ confidence
+       interval is `2.42 - 0.20 = 2.22 > 2`.
+
+    3. **Composition:** every LHV model's CHSH value lies *strictly below*
+       Hensen's confidence interval — not merely "outside [0, 2]" as
+       `hensen_violates_lhv` says, but quantifiably below 2.22.
+
+    ### Why the long chain matters
+
+    The TestablePrediction scaffold (docs/VALIDATION-AS-PROOF.md, part 5)
+    asks every validation file to provide a cross-reference theorem
+    linking its measurement back to a named core-library theorem. Most
+    files satisfy parts 1–4 (Measurement / theoretical bound / consistency
+    proof / Popper falsifier) but leave part 5 implicit in docstrings.
+    This theorem realises part 5 for BellTest: the experimental number
+    `2.42 ± 0.20` is *composed* with `chsh_inequality` to produce a
+    quantified separation, not just a set-theoretic exclusion.
+
+    Compare:
+    - `hensen_violates_lhv` — "Hensen's interval is not in `[0, 2]`."
+      (1-step: data ↦ Icc-disjointness.)
+    - `hensen2015_chsh_long_chain` (this theorem) — "Every LHV model
+      lies below Hensen's 1σ floor by at least `2.22 − 2 = 0.22`."
+      (3-step: core theorem ↦ upper bound on `S` ↦ comparison with
+      Hensen's lower edge.) -/
+theorem hensen2015_chsh_long_chain :
+    ∀ (model : LocalHiddenVariableModel),
+      (model.correlation 0 0 + model.correlation 0 1 +
+       model.correlation 1 0 - model.correlation 1 1) <
+      ((hensen2015.value : ℝ) - hensen2015.uncertainty) := by
+  intro model
+  -- Chain step 1: invoke the core CHSH inequality
+  have hchsh := chsh_inequality model
+  -- Chain step 2: extract the upper-half of the absolute value bound
+  have hS_upper :
+      model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1 ≤ 2 :=
+    (abs_le.mp hchsh).2
+  -- Chain step 3: Hensen's lower edge 2.42 - 0.20 = 2.22 strictly exceeds 2
+  have hHensen_lower :
+      (2 : ℝ) < ((hensen2015.value : ℝ) - hensen2015.uncertainty) := by
+    simp [hensen2015]; norm_num
+  -- Compose: S ≤ 2 < Hensen-lower-edge ⟹ S < Hensen-lower-edge.
+  linarith
+
+#check hensen2015_chsh_long_chain
+
 end PhysProof
