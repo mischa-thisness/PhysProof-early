@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-13T08:26:27.518591",
+  "generated": "2026-05-13T08:47:17.671483",
   "stats": {
-    "total": 6,
-    "total_sorry_tokens": 6,
-    "done": 800,
+    "total": 5,
+    "total_sorry_tokens": 5,
+    "done": 801,
     "vacuous": 1,
-    "ready": 3,
+    "ready": 2,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 1,
-        "done": 161,
-        "open_tokens": 1,
-        "done_tokens": 161
+        "open": 0,
+        "done": 162,
+        "open_tokens": 0,
+        "done_tokens": 162
       },
       "2": {
         "open": 0,
@@ -4913,13 +4913,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1828,
+      "line": 1836,
       "name": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -4930,9 +4930,9 @@
       "blocks": [
         "stones_theorem"
       ],
-      "attempts": 6,
-      "last_attempt": "2026-05-11T20:06:34.660246",
-      "last_attempt_notes": "[partial] POSTMORTEM: Helper 2 sorry-free 110 LOC poly-times-geom at r0=(R+radius)/2. Main assembly: 3-way HasSum needs THIRD helper for n*h*t^(n-1)/n! seq n summability at R; mirrors Helper 2 with degree-1 poly instead of 2. Next: write that helper first then compose HasSums",
+      "attempts": 8,
+      "last_attempt": "2026-05-13T08:48:05.095062",
+      "last_attempt_notes": "[success] main-assembly:hasSum-sub-composition: PROVED. Main assembly closed: HasSum.zero_add reindex for shift-evolution; three HasSums combined via HasSum.sub; algebraic simplification of summand; norm_tsum_le_tsum_norm + Helper 1 per-term + tsum_mul_left to extract \u2016h\u2016\u00b2. ~150 LOC. assert_no_sorry guard inserted. Full project build clean (8534 jobs).",
       "tags": [
         "charter-layer-1",
         "nelson-step-2"
@@ -4988,13 +4988,27 @@
           "result": "partial",
           "reason": "Helper 2 sorry-free 110 LOC poly-times-geom at r0=(R+radius)/2. Main assembly: 3-way HasSum needs THIRD helper for n*h*t^(n-1)/n! seq n summability at R; mirrors Helper 2 with degree-1 poly instead of 2. Next: write that helper first then compose HasSums",
           "timestamp": "2026-05-11T20:06:34.660246"
+        },
+        {
+          "session": 450,
+          "strategy": "main-assembly:hasSum-sub-composition",
+          "result": "fail",
+          "reason": "Begin assembly: HasSum b - HasSum a - HasSum f via HasSum.zero_add reindex of shift-expOrbit; per-term algebra to get ((t+h)^n - t^n - n\u00b7h\u00b7t^(n-1))/n!) \u2022 seq n; norm_tsum_le_tsum_norm + Helper 1 + tsum_mul_left for \u2016h\u2016\u00b2.",
+          "timestamp": "2026-05-13T08:38:37.802586"
+        },
+        {
+          "session": 450,
+          "strategy": "main-assembly:hasSum-sub-composition",
+          "result": "success",
+          "reason": "PROVED. Main assembly closed: HasSum.zero_add reindex for shift-evolution; three HasSums combined via HasSum.sub; algebraic simplification of summand; norm_tsum_le_tsum_norm + Helper 1 per-term + tsum_mul_left to extract \u2016h\u2016\u00b2. ~150 LOC. assert_no_sorry guard inserted. Full project build clean (8534 jobs).",
+          "timestamp": "2026-05-13T08:48:05.095062"
         }
       ],
       "proof_kind": "open"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1886,
+      "line": 2082,
       "name": "lemma AnalyticOrbit.hasDerivAt_expOrbit_general",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
@@ -13393,8 +13407,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13430,8 +13443,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13467,8 +13479,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "attempt_history": [
@@ -29471,8 +29482,7 @@
           "reason": "Left conjunct discharged via gapDetectorUnary_correct on empty spec (FiniteSpectrum := List Nat, encodeUnary_nil gives length 0, fuel=1200 suffices). Right conjunct BLOCKED by type-arity mismatch: LocalHiddenVariableModel.correlation : Nat -> Nat -> R, so hypothesis (forall a b, correlation a b = quantumCorrelation_singlet a b) only quantifies over Nat. bells_theorem needs four specific instances at IRRATIONAL angles (0, pi/4), (0, -pi/4), (pi/2, pi/4), (pi/2, -pi/4), which are not in image of Nat coercion. Bridge composition cannot work as stated. Honest closure path (b): restate right conjunct in four-angle form, matching bells_theorem signature. Build clean with sorry.",
           "timestamp": "2026-05-11T19:48:23.662210"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -31309,8 +31319,7 @@
           "reason": "S448 6-stage ladder POSTMORTEM. WHAT I TRIED: All 6 stages of the effort ladder. Stage 0 (statement verification) flagged that isNontrivial gives \u03c6f \u2260 0, hence positive-definite inner product gives 0 < re\u27e8\u03c6f, \u03c6f\u27e9. Stage 1 (Mathlib search) found re_inner_self_pos (Mathlib/Analysis/InnerProductSpace/Basic.lean:341). Stage 2 (direct) drafted a 12-line proof and verified it BUILDS at exit 0 both via standalone probe in canonical project root AND via full module build in the worktree (8311 jobs, zero errors). Per task instructions DO NOT close the sorry \u2014 reverted to sorry-with-tightened-NOTE in worktree. Stages 3-5 N/A given Stage 2 success. Stage 6 verdict: STATEMENT VERIFICATION FAILURE. SPECIFIC LEAN ERRORS: none \u2014 the proof typechecks. WHAT WOULD UNBLOCK: A genuinely-Clay-content strengthening. The named missing piece for genuine witness depth is qft.isNonGaussian (4-point truncated function nonzero, strictly stronger than isNontrivial per WightmanAxioms.lean comments), OR a spectral-measure-tied positivity statement \u27e8\u03c6(f)\u03a9, E_{[\u0394,\u221e)}(P\u2080)\u00b7\u03c6(f)\u03a9\u27e9 > 0 connecting field-map images to the gap energy interval. WHAT NEXT SESSION SHOULD TRY FIRST: STRENGTHEN the statement (one of the three candidates in stage4 log), THEN re-run the ladder against the strengthened version. Do NOT close the current statement as-is \u2014 that would be honest-count fraud disguised as Clay-class progress. The fact that the stated 'strong' companion type-checks honestly in 12 lines is the discovery; honoring s247 honest-companion convention requires strengthening the type signature, not weakening the implicit standard.",
           "timestamp": "2026-05-11T20:04:01.976452"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempts": 0,
@@ -35141,8 +35150,8 @@
         }
       ],
       "axiom_count": 1,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
@@ -45290,8 +45299,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

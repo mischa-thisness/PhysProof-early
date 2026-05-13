@@ -1814,13 +1814,21 @@ private lemma AnalyticOrbit.shifted_first_deriv_summable
       apply mul_le_mul_of_nonneg_right (h_poly_geom_le_C m)
       positivity
 
-/-- **Taylor-2 bound at general `t`** (s439 scaffold; Helpers 1, 2, 3 landed s445, s448).
+/-- **Taylor-2 bound at general `t`** (s439 scaffold; Helpers 1, 2, 3 landed
+    s445, s448; main assembly closed s450).
 
     The Taylor-2 bound `‖expOrbit (t+h) - expOrbit t - h • expOrbit (shift) t‖
     ≤ C · ‖h‖²` for `‖t‖ < o.radius/2` and `‖h‖ < o.radius/4`. The constant
-    `C` is given by `(1/2) · tsum` of the Helper 2 summable series at
-    `R := ‖t‖ + ‖h‖`. Pending: main assembly (composition of Helper 1
-    pointwise bound with Helper 2 + Helper 3 summability).
+    `C` is the tsum of the Helper-2 summable series at `R := ‖t‖ + ‖h‖`,
+    `∑' n, ((n(n-1))/2) · R^(n-2) / n! · ‖o.seq n‖`.
+
+    **Assembly.** Three HasSums:
+    `expOrbit(t+h)`, `expOrbit t`, and `h • (o.shift).expOrbit t`, the last
+    reindexed via `HasSum.zero_add` to `∑' n, ((n·h·t^(n-1))/n!) • seq n`
+    (the `n = 0` term is 0). Their `HasSum.sub` composition equals
+    `∑' n, (((t+h)^n - t^n - n·h·t^(n-1))/n!) • seq n`. Apply
+    `norm_tsum_le_tsum_norm`, dominate term-wise via Helper 1, factor
+    `‖h‖²` via `tsum_mul_left`.
 
     See `cpow_taylor_remainder_pointwise` (Helper 1, s445),
     `taylor_remainder_coeff_summable` (Helper 2, s448 agent), and
@@ -1831,37 +1839,225 @@ lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
     ∃ (C : ℝ), 0 ≤ C ∧
       ‖o.expOrbit (t + h) - o.expOrbit t - h • (o.shift).expOrbit t‖ ≤
         C * ‖h‖ ^ 2 := by
-  sorry
-  -- NOTE: s448 closure status. Helper 1 (`cpow_taylor_remainder_pointwise`,
-  --   pointwise binomial Taylor-2 bound, s445), Helper 2
-  --   (`taylor_remainder_coeff_summable`, degree-2 polynomial × geometric
-  --   summability at R < o.radius, s448 agent), and Helper 3
-  --   (`shifted_first_deriv_summable`, degree-1 sibling for the shift sum,
-  --   s448 inline continuation) are ALL sorry-free above.
-  --
-  -- MAIN ASSEMBLY (PENDING, ~50 LOC per s448 agent estimate after Helper 3
-  -- landed). The three helpers now reduce the assembly to:
-  --   R := ‖t‖ + ‖h‖  (R < o.radius from ht + hh)
-  --   C := ∑' n, ((n(n-1))/2) · R^(n-2) · ‖seq n‖ / n!  (Helper 2)
-  -- Steps:
-  --   (a) Express the LHS difference as a single tsum indexed by n:
-  --       expOrbit(t+h) - expOrbit t - h • shift.expOrbit t
-  --         = ∑' n, (((t+h)^n - t^n - n·h·t^(n-1)) / n!) • seq n
-  --       Combine three HasSums: (t+h)^n / n! • seq n (radius R),
-  --       t^n / n! • seq n (radius ‖t‖), n·h·t^(n-1) / n! • seq n (the
-  --       shift-scaled sum, summable via Helper 3 at R).
-  --   (b) Apply norm_tsum_le_tsum_norm to the combined series.
-  --   (c) Per-term bound via Helper 1 + factorial scaling:
-  --       ‖((t+h)^n - t^n - n·h·t^(n-1)) / n! • seq n‖
-  --         ≤ ‖h‖² · ((n(n-1))/2) · R^(n-2) / n! · ‖seq n‖
-  --   (d) Apply tsum_mul_left to factor ‖h‖² out; remaining tsum is C.
-  --
-  -- Mathlib lemmas needed: `HasSum.add`, `HasSum.sub`, `HasSum.const_smul`,
-  -- `summable_nat_add_iff`, `tsum_eq_zero_add` (peel n=0). See
-  -- `hasDerivAt_expOrbit_general` (~190 LOC below) for a comparable HasSum
-  -- composition pattern. Recommended next-session move: focus on the HasSum
-  -- reindexing in step (a) — Helpers 2 and 3 give the summability witnesses
-  -- needed for the three-way composition to typecheck.
+  -- ── Setup ──────────────────────────────────────────────────────────────
+  set R : ℝ := ‖t‖ + ‖h‖ with hR_def
+  have h_radius_pos := o.radius_pos
+  have h_radius_half_pos : 0 < o.radius / 2 := half_pos o.radius_pos
+  have h_t_nn : (0 : ℝ) ≤ ‖t‖ := norm_nonneg _
+  have h_h_nn : (0 : ℝ) ≤ ‖h‖ := norm_nonneg _
+  have hR_nn : 0 ≤ R := by rw [hR_def]; linarith
+  have hR_lt : R < o.radius := by
+    rw [hR_def]; linarith
+  have h_t_lt_radius : ‖t‖ < o.radius := lt_of_lt_of_le ht (by linarith)
+  have h_th_lt_radius : ‖t + h‖ < o.radius :=
+    lt_of_le_of_lt (norm_add_le t h) hR_lt
+  have h_t_lt_shift_radius : ‖t‖ < (o.shift).radius := by
+    rw [AnalyticOrbit.shift_radius]; exact ht
+  -- Summability of the coefficient series (Helper 2).
+  have h_coef_summable :=
+    o.taylor_remainder_coeff_summable R hR_nn hR_lt
+  -- Define C := ∑' n, ((n(n-1))/2) · R^(n-2) / n! · ‖seq n‖. Nonneg.
+  set C : ℝ := ∑' n : ℕ,
+      (((n * (n - 1) : ℕ) : ℝ) / 2 * R ^ (n - 2)
+        / (Nat.factorial n : ℝ) * ‖o.seq n‖) with hC_def
+  have hC_nn : 0 ≤ C := by
+    rw [hC_def]
+    apply tsum_nonneg
+    intro n
+    have h_fact_pos : (0 : ℝ) < (Nat.factorial n : ℝ) := by
+      exact_mod_cast Nat.factorial_pos n
+    have h_pow_nn : (0 : ℝ) ≤ R ^ (n - 2) := pow_nonneg hR_nn _
+    have h_coef_nn : (0 : ℝ) ≤ ((n * (n - 1) : ℕ) : ℝ) / 2 := by
+      apply div_nonneg
+      · exact_mod_cast Nat.zero_le _
+      · norm_num
+    have h_seq_nn : (0 : ℝ) ≤ ‖o.seq n‖ := norm_nonneg _
+    positivity
+  refine ⟨C, hC_nn, ?_⟩
+  -- ── Three HasSums ──────────────────────────────────────────────────────
+  -- (a) HasSum for (t+h)-evolution.
+  have h_sum_b :
+      HasSum (fun n : ℕ => ((t + h) ^ n / (Nat.factorial n : ℂ)) • o.seq n)
+             (o.expOrbit (t + h)) :=
+    o.hasSum_expOrbit (t + h) h_th_lt_radius
+  -- (b) HasSum for t-evolution.
+  have h_sum_a :
+      HasSum (fun n : ℕ => (t ^ n / (Nat.factorial n : ℂ)) • o.seq n)
+             (o.expOrbit t) :=
+    o.hasSum_expOrbit t h_t_lt_radius
+  -- (c) HasSum for shifted evolution at t.
+  have h_sum_shift_evol :
+      HasSum (fun n : ℕ => (t ^ n / (Nat.factorial n : ℂ)) • (o.shift).seq n)
+             ((o.shift).expOrbit t) :=
+    (o.shift).hasSum_expOrbit t h_t_lt_shift_radius
+  -- Scale by h.
+  have h_sum_h_shift :
+      HasSum (fun n : ℕ =>
+          h • ((t ^ n / (Nat.factorial n : ℂ)) • (o.shift).seq n))
+             (h • (o.shift).expOrbit t) :=
+    h_sum_shift_evol.const_smul h
+  -- Rewrite: h • ((t^n/n!) • o.seq(n+1)) = (h * t^n / n!) • o.seq(n+1).
+  have h_func_eq_g :
+      (fun n : ℕ => h • ((t ^ n / (Nat.factorial n : ℂ)) • (o.shift).seq n))
+        = (fun n : ℕ =>
+            ((h * t ^ n) / (Nat.factorial n : ℂ)) • o.seq (n + 1)) := by
+    funext n
+    rw [AnalyticOrbit.shift_seq, smul_smul]
+    congr 1; ring
+  have h_sum_g :
+      HasSum (fun n : ℕ =>
+          ((h * t ^ n) / (Nat.factorial n : ℂ)) • o.seq (n + 1))
+             (h • (o.shift).expOrbit t) := by
+    rw [← h_func_eq_g]; exact h_sum_h_shift
+  -- ── HasSum for the f-series via HasSum.zero_add ────────────────────────
+  set f : ℕ → H := fun n =>
+    (((n : ℂ) * h * t ^ (n - 1)) / (Nat.factorial n : ℂ)) • o.seq n
+    with hf_def
+  have hf_zero : f 0 = 0 := by
+    show (((0 : ℕ) : ℂ) * h * t ^ ((0 : ℕ) - 1) /
+            (Nat.factorial 0 : ℂ)) • o.seq 0 = 0
+    simp
+  have hf_succ : ∀ n : ℕ, f (n + 1)
+        = ((h * t ^ n) / (Nat.factorial n : ℂ)) • o.seq (n + 1) := by
+    intro n
+    show (((n + 1 : ℕ) : ℂ) * h * t ^ ((n + 1 : ℕ) - 1)
+            / (Nat.factorial (n + 1) : ℂ)) • o.seq (n + 1)
+        = ((h * t ^ n) / (Nat.factorial n : ℂ)) • o.seq (n + 1)
+    congr 1
+    have h_fact_succ : (Nat.factorial (n + 1) : ℂ) =
+        ((n + 1 : ℕ) : ℂ) * (Nat.factorial n : ℂ) := by
+      rw [Nat.factorial_succ]; push_cast; ring
+    have h_n_succ_ne : ((n + 1 : ℕ) : ℂ) ≠ 0 := by
+      exact_mod_cast Nat.succ_ne_zero n
+    have h_fact_ne : (Nat.factorial n : ℂ) ≠ 0 := by
+      exact_mod_cast (Nat.factorial_pos n).ne'
+    rw [Nat.add_sub_cancel, h_fact_succ]
+    field_simp
+  have h_func_eq_f_succ :
+      (fun n : ℕ => ((h * t ^ n) / (Nat.factorial n : ℂ)) • o.seq (n + 1))
+        = (fun n : ℕ => f (n + 1)) := by
+    funext n; rw [hf_succ n]
+  have h_sum_f_succ : HasSum (fun n : ℕ => f (n + 1))
+      (h • (o.shift).expOrbit t) := by
+    rw [← h_func_eq_f_succ]; exact h_sum_g
+  have h_sum_f : HasSum f (h • (o.shift).expOrbit t) := by
+    have := h_sum_f_succ.zero_add
+    rwa [hf_zero, zero_add] at this
+  -- ── Combine into HasSum of the difference series ───────────────────────
+  have h_sum_diff :
+      HasSum (fun n : ℕ =>
+          ((t + h) ^ n / (Nat.factorial n : ℂ)) • o.seq n
+          - (t ^ n / (Nat.factorial n : ℂ)) • o.seq n
+          - f n)
+        (o.expOrbit (t + h) - o.expOrbit t - h • (o.shift).expOrbit t) :=
+    (h_sum_b.sub h_sum_a).sub h_sum_f
+  -- Simplify the summand algebraically.
+  have h_summand_eq : ∀ n : ℕ,
+      ((t + h) ^ n / (Nat.factorial n : ℂ)) • o.seq n
+        - (t ^ n / (Nat.factorial n : ℂ)) • o.seq n - f n
+      = (((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1))
+            / (Nat.factorial n : ℂ)) • o.seq n := by
+    intro n
+    have h_fact_ne : (Nat.factorial n : ℂ) ≠ 0 := by
+      exact_mod_cast (Nat.factorial_pos n).ne'
+    show ((t + h) ^ n / (Nat.factorial n : ℂ)) • o.seq n
+          - (t ^ n / (Nat.factorial n : ℂ)) • o.seq n
+          - (((n : ℂ) * h * t ^ (n - 1)) / (Nat.factorial n : ℂ)) • o.seq n
+        = (((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1))
+              / (Nat.factorial n : ℂ)) • o.seq n
+    rw [← sub_smul, ← sub_smul]
+    congr 1
+    field_simp
+  have h_func_eq_diff :
+      (fun n : ℕ =>
+          ((t + h) ^ n / (Nat.factorial n : ℂ)) • o.seq n
+          - (t ^ n / (Nat.factorial n : ℂ)) • o.seq n
+          - f n)
+        = (fun n : ℕ =>
+          (((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1))
+              / (Nat.factorial n : ℂ)) • o.seq n) := by
+    funext n; rw [h_summand_eq n]
+  have h_sum_diff' :
+      HasSum (fun n : ℕ =>
+          (((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1))
+              / (Nat.factorial n : ℂ)) • o.seq n)
+        (o.expOrbit (t + h) - o.expOrbit t - h • (o.shift).expOrbit t) := by
+    rw [← h_func_eq_diff]; exact h_sum_diff
+  -- ── Per-term norm bound via Helper 1 ───────────────────────────────────
+  have h_per_term_bound : ∀ n : ℕ,
+      ‖(((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1))
+            / (Nat.factorial n : ℂ)) • o.seq n‖
+        ≤ ‖h‖ ^ 2 *
+            (((n * (n - 1) : ℕ) : ℝ) / 2 * R ^ (n - 2)
+              / (Nat.factorial n : ℝ) * ‖o.seq n‖) := by
+    intro n
+    have h_fact_pos : (0 : ℝ) < (Nat.factorial n : ℝ) := by
+      exact_mod_cast Nat.factorial_pos n
+    have h_fact_ne : (Nat.factorial n : ℝ) ≠ 0 := h_fact_pos.ne'
+    have h_seq_nn : (0 : ℝ) ≤ ‖o.seq n‖ := norm_nonneg _
+    have h_helper1 := cpow_taylor_remainder_pointwise t h n
+    -- Rewrite ‖(c / d) • v‖ = ‖c‖ / |d| · ‖v‖.
+    have h_lhs_eq :
+        ‖(((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1))
+              / (Nat.factorial n : ℂ)) • o.seq n‖
+          = ‖(t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1)‖
+              / (Nat.factorial n : ℝ) * ‖o.seq n‖ := by
+      rw [norm_smul, norm_div, RCLike.norm_natCast]
+    rw [h_lhs_eq]
+    -- Bound ‖num‖ ≤ ‖h‖² · (n(n-1)/2) · R^(n-2).
+    have h_R_eq : ‖t‖ + ‖h‖ = R := rfl
+    rw [h_R_eq] at h_helper1
+    -- LHS = ‖num‖ / n! · ‖seq n‖
+    --     ≤ (‖h‖² · (n(n-1)/2) · R^(n-2)) / n! · ‖seq n‖ = RHS.
+    have h_h_pow_nn : (0 : ℝ) ≤ ‖h‖ ^ 2 := by positivity
+    have h_coef_nn : (0 : ℝ) ≤ ((n * (n - 1) : ℕ) : ℝ) := by
+      exact_mod_cast Nat.zero_le _
+    have h_R_pow_nn : (0 : ℝ) ≤ R ^ (n - 2) := pow_nonneg hR_nn _
+    have h_step1 :
+        ‖(t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1)‖
+            / (Nat.factorial n : ℝ)
+          ≤ ‖h‖ ^ 2 * ((n * (n - 1) : ℕ) : ℝ) / 2 * R ^ (n - 2)
+              / (Nat.factorial n : ℝ) := by
+      exact div_le_div_of_nonneg_right h_helper1 h_fact_pos.le
+    calc ‖(t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1)‖
+              / (Nat.factorial n : ℝ) * ‖o.seq n‖
+        ≤ (‖h‖ ^ 2 * ((n * (n - 1) : ℕ) : ℝ) / 2 * R ^ (n - 2)
+              / (Nat.factorial n : ℝ)) * ‖o.seq n‖ :=
+            mul_le_mul_of_nonneg_right h_step1 h_seq_nn
+      _ = ‖h‖ ^ 2 *
+            (((n * (n - 1) : ℕ) : ℝ) / 2 * R ^ (n - 2)
+              / (Nat.factorial n : ℝ) * ‖o.seq n‖) := by ring
+  -- ── Sum the bounds: norm of tsum ≤ ‖h‖² · C ────────────────────────────
+  have h_dom_summable : Summable
+      (fun n : ℕ => ‖h‖ ^ 2 *
+          (((n * (n - 1) : ℕ) : ℝ) / 2 * R ^ (n - 2)
+              / (Nat.factorial n : ℝ) * ‖o.seq n‖)) :=
+    h_coef_summable.mul_left _
+  have h_norm_summable : Summable
+      (fun n : ℕ => ‖(((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1))
+            / (Nat.factorial n : ℂ)) • o.seq n‖) :=
+    Summable.of_nonneg_of_le (fun n => norm_nonneg _) h_per_term_bound
+      h_dom_summable
+  -- ‖HasSum value‖ ≤ ∑' ‖term‖ ≤ ∑' bound = ‖h‖² · C.
+  have h_value_eq :
+      (o.expOrbit (t + h) - o.expOrbit t - h • (o.shift).expOrbit t)
+        = ∑' n : ℕ, (((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1))
+            / (Nat.factorial n : ℂ)) • o.seq n :=
+    h_sum_diff'.tsum_eq.symm
+  rw [h_value_eq]
+  calc ‖∑' n : ℕ,
+            (((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1))
+              / (Nat.factorial n : ℂ)) • o.seq n‖
+      ≤ ∑' n : ℕ, ‖(((t + h) ^ n - t ^ n - (n : ℂ) * h * t ^ (n - 1))
+              / (Nat.factorial n : ℂ)) • o.seq n‖ :=
+          norm_tsum_le_tsum_norm h_norm_summable
+    _ ≤ ∑' n : ℕ, ‖h‖ ^ 2 *
+            (((n * (n - 1) : ℕ) : ℝ) / 2 * R ^ (n - 2)
+              / (Nat.factorial n : ℝ) * ‖o.seq n‖) :=
+          Summable.tsum_le_tsum h_per_term_bound h_norm_summable h_dom_summable
+    _ = ‖h‖ ^ 2 * C := by
+          rw [hC_def, tsum_mul_left]
+    _ = C * ‖h‖ ^ 2 := by ring
 
 /-- **Step 2 (general-`t` derivative): `HasDerivAt o.expOrbit ((o.shift).expOrbit t) t`.**
 
@@ -2037,5 +2233,6 @@ end
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry UnboundedOperator.AnalyticOrbit.hasDerivAt_expOrbit_general
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
 end PhysProof
 -- ============================================================
