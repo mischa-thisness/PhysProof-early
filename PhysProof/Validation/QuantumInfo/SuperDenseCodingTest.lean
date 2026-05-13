@@ -361,4 +361,73 @@ theorem sdc_capacity_hierarchy :
 #check trans_quantum_sdc_rate_falsified
 #check sdc_capacity_hierarchy
 
+/-! ## Long-chain reasoning: Barreiro 1σ band strictly between two theoretical bounds -/
+
+/-- **Long-chain reasoning theorem** linking the Barreiro 2008 hyperentanglement
+    superdense-coding measurement to *two* theoretical bounds simultaneously:
+    the Lütkenhaus-Calsamiglia-Suominen 1999 linear-optics no-go (lower) and
+    the Bennett-Wiesner 1992 quantum maximum (upper).
+
+    ### The chain
+
+    1. **Linear-optics no-go** (`sdc_linear_optics_classical_bound`): cap at
+       `log₂(3) ≈ 1.585 ± 0.001` bits/qubit. The 1σ upper edge is `1.586`.
+
+    2. **Barreiro 2008 experimental** (`barreiro_2008_sdc_capacity`):
+       `1.63 ± 0.02` bits/qubit. The 1σ lower edge is `1.61`, upper edge `1.65`.
+
+    3. **Bennett-Wiesner quantum max** (`sdc_quantum_theoretical_maximum`):
+       exactly `2` bits/qubit. No experimental uncertainty (definitional).
+
+    4. **Composition (this theorem)**: the *entire* Barreiro 1σ band
+       `[1.61, 1.65]` sits *strictly between* the linear-optics 1σ upper
+       edge and the quantum maximum:
+
+         linear-optics-upper `1.586 < 1.61 ≤ ` Barreiro `≤ 1.65 < 2` BW-max.
+
+       This is two named inequalities tied together: Barreiro strictly
+       *beats* the classical no-go even at the worst lower edge, AND
+       respects the quantum ceiling even at the worst upper edge.
+
+    ### Why the long chain matters
+
+    `barreiro_beats_linear_optics_bound` and `barreiro_below_quantum_maximum`
+    state these inequalities at central values. `sdc_capacity_hierarchy`
+    bundles them in `ℚ`. This theorem strengthens to a 1σ-band statement:
+    at the worst plausible lower edge of Barreiro's experimental data,
+    the linear-optics no-go is still beaten; at the worst plausible upper
+    edge, the quantum maximum is still respected. A single theorem
+    threads three measurements through both directions of the SDC capacity
+    hierarchy.
+
+    Chain depth: 6 named steps (3 measurements × 2 directions). -/
+theorem barreiro_long_chain_strict_between_bounds :
+    (sdc_linear_optics_classical_bound.value : ℝ) +
+      (sdc_linear_optics_classical_bound.uncertainty : ℝ) <
+    (barreiro_2008_sdc_capacity.value : ℝ) -
+      (barreiro_2008_sdc_capacity.uncertainty : ℝ) ∧
+    (barreiro_2008_sdc_capacity.value : ℝ) +
+      (barreiro_2008_sdc_capacity.uncertainty : ℝ) <
+    (sdc_quantum_theoretical_maximum.value : ℝ) := by
+  -- Chain step 1: linear-optics central = 1.585 (named lemma)
+  have h_lo_val := sdc_linear_optics_classical_bound_value
+  -- Chain step 2: Barreiro central = 1.63 (named lemma)
+  have h_bar_val := barreiro_2008_sdc_capacity_value
+  -- Chain step 3: Bennett-Wiesner central = 2 (named lemma)
+  have h_bw_val := sdc_quantum_theoretical_maximum_value
+  -- Chain step 4: linear-optics uncertainty = 0.001
+  have h_lo_unc :
+      (sdc_linear_optics_classical_bound.uncertainty : ℝ) = 1 / 1000 := by
+    simp [sdc_linear_optics_classical_bound]
+  -- Chain step 5: Barreiro uncertainty = 0.02
+  have h_bar_unc : (barreiro_2008_sdc_capacity.uncertainty : ℝ) = 2 / 100 := by
+    simp [barreiro_2008_sdc_capacity]
+  -- Chain step 6: rewrite + compare 1.586 < 1.61 and 1.65 < 2
+  rw [h_lo_val, h_bar_val, h_bw_val, h_lo_unc, h_bar_unc]
+  refine ⟨?_, ?_⟩
+  · norm_num -- 1.585 + 0.001 = 1.586 < 1.61 = 1.63 − 0.02
+  · norm_num -- 1.63 + 0.02 = 1.65 < 2
+
+#check barreiro_long_chain_strict_between_bounds
+
 end PhysProof
