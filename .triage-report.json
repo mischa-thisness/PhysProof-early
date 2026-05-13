@@ -1,57 +1,10 @@
 {
-  "generated": "2026-05-13T08:33:30.090062",
-  "total_triaged": 6,
+  "generated": "2026-05-13T10:05:09.875565",
+  "total_triaged": 3,
   "verdicts": {
-    "SUSPICIOUS": 1,
-    "UNKNOWN": 5
+    "UNKNOWN": 3
   },
   "results": [
-    {
-      "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
-      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1828,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 6,
-      "verdict": "SUSPICIOUS",
-      "findings": [
-        {
-          "check": "type_constraint",
-          "verdict": "SUSPICIOUS",
-          "reason": "Unbounded operator theorem without explicit domain condition"
-        }
-      ],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 1
-    },
-    {
-      "name": "it_from_bit_not_LHV_unconditional",
-      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 764,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 3,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 2
-    },
-    {
-      "name": "lattice_to_wightman_unconditional_strong",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1542,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 9,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has completeness condition"
-      ],
-      "blocks_count": 2
-    },
     {
       "name": "is_implies_ought_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",

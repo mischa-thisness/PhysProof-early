@@ -1,43 +1,12 @@
 {
-  "generated": "2026-05-13T08:26:49.095550",
+  "generated": "2026-05-13T10:05:32.684696",
   "stats": {
-    "total": 3,
+    "total": 0,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 3,
+    "valid": 0,
     "duplicate_sets": 0
   },
-  "results": [
-    {
-      "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
-      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1828,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t h : \u2102) (ht : \u2016t\u2016 < o.radius / 2) (hh : \u2016h\u2016 < o.radius / 4) : \u2203 (C : \u211d), 0 \u2264 C \u2227 \u2016o.expOrbit (t + h) - o.expOrbit t - h \u2022 (o.shift).expOrbit t\u2016 \u2264 C * \u2016h\u2016 ^ 2 := by",
-      "goal_state": null
-    },
-    {
-      "name": "it_from_bit_not_LHV_unconditional",
-      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 764,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem it_from_bit_not_LHV_unconditional : (\u2203 spec : FiniteSpectrum, \u2203 prog fuel, bfRunOnInput prog (encodeUnary spec) fuel = some [if hasGap spec then 1 else 0]) \u2227 (\u00ac \u2203 model : LocalHiddenVariableModel, \u2200 a b, model.correlation a b = quantumCorrelation_singlet a b) := by",
-      "goal_state": null
-    },
-    {
-      "name": "lattice_to_wightman_unconditional_strong",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1542,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem lattice_to_wightman_unconditional_strong {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227 -- The 2-point function is strictly positive for some test data, -- excluding the trivial-vacuum placeholder. (\u2203 (alpha : yangMillsFieldContent G) (f :",
-      "goal_state": null
-    }
-  ],
+  "results": [],
   "duplicates": {}
 }

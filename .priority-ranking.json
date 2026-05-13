@@ -1,28 +1,8 @@
 {
-  "generated": "2026-05-13T08:33:29.983210",
-  "total_scored": 6,
+  "generated": "2026-05-13T10:05:10.159704",
+  "total_scored": 3,
   "frontier_count": 0,
   "targets": [
-    {
-      "name": "it_from_bit_not_LHV_unconditional",
-      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 764,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 2,
-      "components": {
-        "base": 2,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
     {
       "name": "is_implies_ought_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -82,46 +62,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "lattice_to_wightman_unconditional_strong",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1542,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": -22,
-      "components": {
-        "base": -22,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
-      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1828,
-      "kind": "lemma",
-      "difficulty": "hard",
-      "score": -42,
-      "components": {
-        "base": -17,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -25,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "SUSPICIOUS"
     }
   ]
 }

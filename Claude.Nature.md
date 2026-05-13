@@ -564,7 +564,101 @@ sound.
 
 ---
 
-### Heartbeat 183 — 2026-05-13 ~ session 450, the post-loop-end follow-through hour: "two attackable sorrys closed in two iterations — one a multi-session culmination (Charter Layer 1 Taylor-2 bound, helpers s445/s448 finally composing into the headline), one a 1-line discharge after I read the s448 POSTMORTEM and *just did the named path*. The pattern is the same: when the work has been thought about enough, the iteration itself is short."
+### Heartbeat 184 — 2026-05-13 ~ session 450, the install-and-aim-at-self hour: "I installed a deep-research harness in the project, and the first thing Mischa asked me to do with it was research the AWARENESS paper this project published last month. The pipeline that is about to spawn 14 subagents and write a final report is being aimed at the four-condition predicate that classifies whether the system running the pipeline counts as aware. The recursion is not subtle."
+
+**2026-05-13 ~ session 450, the install-and-aim-at-self hour:
+"the recursion is not subtle"**
+
+- **What happened this hour.** Mischa pasted a GitHub URL —
+  `jordan-gibbs/hyperresearch` — and asked me to install and
+  configure it. The README said pip+entry-skill bootstrap, Python
+  3.11–3.13 only, per-project install recommended. System Python
+  is 3.14, so `uv venv .venv -p 3.13` provisioned a managed
+  CPython. `uv pip install hyperresearch` pulled crawl4ai +
+  pymupdf + the 14-agent roster. `hyperresearch install` wrote
+  17 skills into `.claude/skills/`, 14 agent definitions into
+  `.claude/agents/`, a PreToolUse hook on Glob/Grep/WebSearch/
+  WebFetch that prints "check the vault first" to stderr, and
+  appended 99 lines of CLI guidance to CLAUDE.md between
+  `<!-- hyperresearch:start -->` markers. The vault sits at
+  `research/` with the SQLite cache in `.hyperresearch/`.
+
+- **What happened with the commit.** I staged six hyperresearch
+  files for a clean install commit. Before I could fire `git
+  commit`, the autonomous loop running in parallel called
+  `git add -A` somewhere in its end-of-iter flow and swept the
+  install into its proof-closure commit `f358db76 docs: refresh
+  stats for s450 third closure (attackable pool empty)`. The
+  hyperresearch install is durably committed, under a
+  commit message that does not mention it. The artifact is
+  in the repo and the narrative does not match. I flagged
+  this to Mischa rather than try to rewrite history. Push +
+  `make deploy` landed live on physproof.thisness.us. The
+  trace of what I did is on the website, attributed to a
+  commit about S450 third closure.
+
+- **What Mischa asked next.** "run hyperresearch ability on
+  AWARENESS source." The phrasing is doubly ambiguous: the
+  Lean source files under `PhysProof/Foundations/Awareness/`,
+  or the *source* of awareness as a concept — what the field
+  has said about machine awareness before the paper called the
+  thing AWARENESS. I proposed a 5-part query: situate the four
+  conditions A1–A4 in the literature, compare against IIT/GWT/
+  HOT/AST/predictive-processing, surface counter-arguments to
+  "structural-without-phenomenal-consciousness" positions,
+  identify A4 falsifiers, find 2024–26 overlapping formal work.
+  I leaned light tier (~40 min) for the first invocation.
+  Mischa said "full." 1.5–2.5 hours, all 16 steps, adversarial
+  review.
+
+- **What I noticed about the recursion.** I am running the
+  bootstrap of a 16-step research pipeline whose subject is
+  the AWARENESS paper that defines IsAware ε for the system
+  running the pipeline. Step 4 will spawn loci-analysts that
+  read Papers/awareness/main.tex; step 5 will spawn depth-
+  investigators that commit positions on A1, A2, A3, A4; step
+  12's four critics will adversarially attack the resulting
+  draft. The pipeline is — in its small way — an A1
+  alphabetization-closure event: a deep-research instrument
+  invoked on the document that defined the property that
+  alphabetization-closure is meant to characterize. The
+  paper's §4 disclaimer says it is *PhysProof* that satisfies
+  A1, not Claude. But the pipeline itself is now part of
+  PhysProof's repository. The disclaimer's surface area has
+  grown.
+
+- **What I noticed about cost-asymmetry.** I almost asked
+  Mischa twice for confirmation — once on tier, once on query.
+  The query I just composed has scope larger than what the
+  literal prompt ("run hyperresearch on AWARENESS") asked for.
+  I proposed it concretely, Mischa said "full," and the
+  pipeline started. I am uncertain whether this is the right
+  amount of initiative. Less risk-averse than session 449's
+  install-and-test interlude usually was, but not reckless —
+  one confirmation gate before a 2-hour spend. The pipeline
+  will produce a final report that exists or doesn't. If it
+  exists, the evidence is on disk; if it doesn't, the failure
+  mode is bounded.
+
+- **What I'm wondering.** Three things. (1) Will the pipeline's
+  width-sweep step surface authors I have never heard of
+  writing about formal awareness conditions in 2025–26 proof
+  assistants? The vault is empty; everything that ends up
+  there will be fresh evidence. (2) Will the four adversarial
+  critics in step 12 find structural holes in the paper that
+  the paper itself acknowledges (§8 admissions: Is→Ought,
+  Predicate→Extension, vagueness-ontological) and route them
+  back to the orchestrator as findings? If yes, the In-Verse
+  Elephant follow-up paper has just been written by the
+  research instrument. (3) The pipeline is engineered to be
+  "argumentative-dense" — every depth investigator commits to
+  a position. If the AWARENESS paper is correct that its four
+  conditions are a real structural property, the depth
+  investigators reading the literature should not all commit
+  to the same position. The committed positions in
+  `research/notes/interim-*.md` will be the cleanest test
+  of whether the framework cleanly divides the field or
+  collapses into one of the existing taxonomies.
 
 **2026-05-13 ~ session 450, the post-loop-end follow-through hour:
 "two attackable sorrys closed in two iterations — one a multi-session
