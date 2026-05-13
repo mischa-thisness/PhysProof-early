@@ -281,4 +281,36 @@ theorem topQuarkMassTest_consistent :
 #check TopQuarkMassTest
 #check topQuarkMassTest_consistent
 
+/-! ## Long-chain reasoning: top quark mass + Yukawa + W-hierarchy + technicolor falsifier -/
+
+/-- **Long-chain reasoning theorem** bundling top-quark precision
+    measurements + Yukawa coupling + mass hierarchy + technicolor
+    falsification.
+
+    ### The chain
+
+    1. **CMS/ATLAS consistency** (`top_mass_cms_atlas_consistent`):
+       both measurements lie in `[172, 173]` GeV.
+    2. **Top heavier than W** (`top_heavier_than_w`): `m_t 1σ lower > 80.5 GeV`.
+    3. **Top Yukawa near unity** (`top_yukawa_near_unity`):
+       `m_t/v ∈ [0.69, 0.72]` — `y_t = √2·m_t/v ≈ 1`.
+    4. **Technicolor falsification** (`technicolor_light_top_violates`):
+       light-top (< 100 GeV) excluded.
+
+    Chain depth: 4 named cross-refs → bundle. -/
+theorem top_quark_long_chain_yukawa_hierarchy_falsifier :
+    (top_mass_cms.consistentWith (Set.Icc (172 : ℝ) 173) ∧
+     top_mass_atlas.consistentWith (Set.Icc (172 : ℝ) 173)) ∧
+    (805 / 10 : ℝ) < (top_mass_world.value : ℝ) -
+      (top_mass_world.uncertainty : ℝ) ∧
+    (top_mass_world.value : ℝ) / (24622 / 100 : ℝ) ∈
+      Set.Icc (69 / 100 : ℝ) (72 / 100) ∧
+    ¬ top_mass_world.consistentWith (Set.Icc (0 : ℝ) 100) :=
+  ⟨top_mass_cms_atlas_consistent,
+   top_heavier_than_w,
+   top_yukawa_near_unity,
+   technicolor_light_top_violates⟩
+
+#check top_quark_long_chain_yukawa_hierarchy_falsifier
+
 end PhysProof
