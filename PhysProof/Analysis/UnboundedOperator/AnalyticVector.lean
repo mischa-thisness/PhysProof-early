@@ -2324,6 +2324,122 @@ lemma AnalyticOrbit.hasDerivAt_kthExpOrbit
     rw [h_eq]
     exact ht
 
+/-! ### Step 4 — closability prerequisites (s452) -/
+
+/-- **Existence of the k-th shifted orbit** (s452).
+
+    For every depth `k`, there exist a basepoint `y : H` and an analytic
+    orbit `ok : AnalyticOrbit T y` such that:
+
+    * `o.kthExpOrbit k = ok.expOrbit` — the k-th iterated derivative
+      function coincides with the evolution of the k-shifted orbit;
+    * `ok.radius = o.radius / 2^k` — the k-shifted radius (half the
+      ambient radius at each shift, applied `k` times).
+
+    Proven by induction on `k`. The base case witnesses with `o` itself
+    (`k = 0`: `kthExpOrbit 0 = o.expOrbit` and `o.radius / 2^0 = o.radius`).
+    The successor case applies the IH to `o.shift` (whose radius is
+    `o.radius / 2`), then rewrites `(o.radius / 2) / 2^k = o.radius / 2^(k+1)`.
+
+    This is the orbit-level extraction used by `norm_kthExpOrbit_le`
+    (the Step-4 norm bound). The existential signature follows the
+    `kthExpOrbit` design: the basepoint of the k-shifted orbit is
+    `o.seq k` (definitionally, by repeated `shift_seq_zero`), but
+    exposing that identification in the type signature would re-introduce
+    the sigma-type dependent recursion that `kthExpOrbit` deliberately
+    avoided. Callers can `obtain` the existential witness.
+
+    Charter Layer 1, Nelson Step 4. -/
+lemma AnalyticOrbit.exists_kth_shift
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : ℕ) :
+    ∃ (y : H) (ok : AnalyticOrbit T y),
+      o.kthExpOrbit k = ok.expOrbit ∧ ok.radius = o.radius / 2 ^ k := by
+  induction k generalizing x o with
+  | zero =>
+    refine ⟨x, o, rfl, ?_⟩
+    simp
+  | succ k ih =>
+    obtain ⟨y, ok, h_eq, h_rad⟩ := ih (o := o.shift)
+    refine ⟨y, ok, ?_, ?_⟩
+    · -- `o.kthExpOrbit (k+1) = (o.shift).kthExpOrbit k = ok.expOrbit`
+      change (o.shift).kthExpOrbit k = ok.expOrbit
+      exact h_eq
+    · -- `ok.radius = (o.shift).radius / 2^k = (o.radius / 2) / 2^k = o.radius / 2^(k+1)`
+      rw [h_rad, AnalyticOrbit.shift_radius, pow_succ]
+      ring
+
+/-- **Step 4 prerequisite: norm bound on `kthExpOrbit`** (s452).
+
+    For every depth `k` and every `t : ℂ` with `‖t‖ < o.radius / 2^k`,
+    there exists a basepoint `y` and an analytic orbit `ok : AnalyticOrbit T y`
+    of radius `o.radius / 2^k` such that
+
+        ‖o.kthExpOrbit k t‖ ≤ ∑' n, ‖ok.seq n‖ · ‖t‖ⁿ / n!
+
+    The existential witness is the k-shifted orbit (`exists_kth_shift`);
+    the inequality is the base norm bound `norm_expOrbit_le` lifted
+    through the equality `o.kthExpOrbit k = ok.expOrbit`. The shifted
+    radius `ok.radius = o.radius / 2^k` ensures the input `t` is still
+    inside the convergence ball, so `norm_expOrbit_le` applies.
+
+    This is the load-bearing inequality for Nelson Step 4 (closability of
+    the candidate `U(t)` on the dense analytic-vector core). The
+    existential form is consistent with `exists_kth_shift`'s avoidance
+    of dependent-recursion sigma types; downstream closability proofs
+    `obtain` the witness and work with `ok`'s seq-level data.
+
+    Charter Layer 1, Nelson Step 4. -/
+lemma AnalyticOrbit.norm_kthExpOrbit_le
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (k : ℕ) (t : ℂ) (ht : ‖t‖ < o.radius / 2 ^ k) :
+    ∃ (y : H) (ok : AnalyticOrbit T y),
+      ok.radius = o.radius / 2 ^ k ∧
+      ‖o.kthExpOrbit k t‖
+        ≤ ∑' n : ℕ, ‖ok.seq n‖ * ‖t‖ ^ n / (Nat.factorial n : ℝ) := by
+  obtain ⟨y, ok, h_eq, h_rad⟩ := o.exists_kth_shift k
+  refine ⟨y, ok, h_rad, ?_⟩
+  -- `‖o.kthExpOrbit k t‖ = ‖ok.expOrbit t‖` via `h_eq`, then `norm_expOrbit_le`.
+  have h_fun_eq : o.kthExpOrbit k t = ok.expOrbit t := by rw [h_eq]
+  rw [h_fun_eq]
+  apply ok.norm_expOrbit_le
+  rw [h_rad]
+  exact ht
+
+/-- **The k-th iterated-derivative function at `t = 0` is the orbit's
+    k-th sequence value** (s452).
+
+    `o.kthExpOrbit k 0 = o.seq k`.
+
+    This is the Taylor-coefficient identity for the analytic-vector
+    evolution: the value of the k-th derivative at the basepoint is
+    the k-th iterate `T^k x` (encoded as `o.seq k`). Direct consequence
+    of `expOrbit_zero` (which gives the basepoint at depth 0) lifted
+    through the `kthExpOrbit` shift recurrence.
+
+    Proven by induction on `k`:
+    * **Base.** `o.kthExpOrbit 0 0 = o.expOrbit 0 = x = o.seq 0`.
+    * **Step.** `o.kthExpOrbit (k+1) 0 = (o.shift).kthExpOrbit k 0`
+      = `(o.shift).seq k` (by IH on `o.shift`) = `o.seq (k+1)` (by
+      `shift_seq`).
+
+    Sanity check for the Nelson Step 4 closability program: the
+    k-shifted orbit's basepoint (existential witness of
+    `exists_kth_shift`) is `o.seq k`, the canonical Taylor coefficient.
+
+    Charter Layer 1, Nelson Step 4 sanity check. -/
+@[simp] lemma AnalyticOrbit.kthExpOrbit_eval_zero
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : ℕ) :
+    o.kthExpOrbit k 0 = o.seq k := by
+  induction k generalizing x o with
+  | zero =>
+    -- `o.kthExpOrbit 0 0 = o.expOrbit 0 = x = o.seq 0`.
+    change o.expOrbit 0 = o.seq 0
+    rw [o.expOrbit_zero, o.seq_zero]
+  | succ k ih =>
+    -- `o.kthExpOrbit (k+1) 0 = (o.shift).kthExpOrbit k 0 = (o.shift).seq k = o.seq (k+1)`.
+    change (o.shift).kthExpOrbit k 0 = o.seq (k + 1)
+    rw [ih (o := o.shift), AnalyticOrbit.shift_seq]
+
 end UnboundedOperator
 
 end PhysProof
@@ -2336,5 +2452,8 @@ namespace PhysProof
 assert_no_sorry UnboundedOperator.AnalyticOrbit.hasDerivAt_expOrbit_general
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
 assert_no_sorry UnboundedOperator.AnalyticOrbit.hasDerivAt_kthExpOrbit
+assert_no_sorry UnboundedOperator.AnalyticOrbit.exists_kth_shift
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_kthExpOrbit_le
+assert_no_sorry UnboundedOperator.AnalyticOrbit.kthExpOrbit_eval_zero
 end PhysProof
 -- ============================================================

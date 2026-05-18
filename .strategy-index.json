@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-13T15:18:16.308729",
+  "generated": "2026-05-17T19:54:11.973428",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -17995,6 +17995,26 @@
       "type": "pattern",
       "context": "kthExpOrbit recursive shift",
       "description": "Pattern: dependent-recursion avoidance via curried output type. shift : AnalyticOrbit T x \u2192 AnalyticOrbit T (o.seq 1) has type-changing basepoint, blocking Nat.iterate. Solution: define f : (o : AnalyticOrbit T x) \u2192 \u2115 \u2192 (\u2102 \u2192 H) by k=0 \u21a6 o.expOrbit, k+1 \u21a6 (o.shift).f k. The output type (\u2102 \u2192 H) is ind"
+    },
+    {
+      "type": "strategy",
+      "context": "session_452",
+      "description": "session 452: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "AnalyticOrbit.norm_kthExpOrbit_le",
+      "description": "Step 4 closability prerequisite: norm bound on kthExpOrbit k t. Plan: prove exists_kth_shift (\u2203 y ok, kthExpOrbit k = ok.expOrbit \u2227 ok.radius = o.radius/2^k) by induction on k via the shift recurrence; then derive norm bound as 1-line corollary via norm_expOrbit_le. ~50-80 LOC est."
+    },
+    {
+      "type": "discovery",
+      "context": "AnalyticOrbit.exists_kth_shift",
+      "description": "Pattern: induction-generalizing-x-o on AnalyticOrbit-recursive constructions. Same shape as hasDerivAt_kthExpOrbit (s451). Base \u27e8x, o, rfl, simp\u27e9; step obtains IH on o.shift and rewrites via shift_radius + pow_succ + ring. Reusable for any kthExpOrbit-style lemma where conclusion depends on the k-sh"
+    },
+    {
+      "type": "pattern",
+      "context": "AnalyticOrbit.norm_kthExpOrbit_le",
+      "description": "Existential-witness-via-shift: when a recursive def avoids sigma-types in the signature, lemmas that need the iterated-shifted-orbit's data state the witness as an existential. exists_kth_shift packages this once; downstream lemmas (here norm bound, future closability bound) obtain and use the witne"
     }
   ],
   "effectiveness": [
@@ -22230,7 +22250,7 @@
     "journal_insights": 2211,
     "successful_attempts": 301,
     "failed_attempts": 21,
-    "activity_events": 5,
+    "activity_events": 9,
     "effectiveness_scored": 281
   },
   "by_module": {
