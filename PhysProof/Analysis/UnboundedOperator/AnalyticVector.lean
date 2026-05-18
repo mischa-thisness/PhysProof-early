@@ -2440,6 +2440,190 @@ lemma AnalyticOrbit.norm_kthExpOrbit_le
     change (o.shift).kthExpOrbit k 0 = o.seq (k + 1)
     rw [ih (o := o.shift), AnalyticOrbit.shift_seq]
 
+/-- **Strong form of `exists_kth_shift`: the k-shifted orbit's seq is
+    explicitly the original seq shifted by `k`** (s452).
+
+    Extends `exists_kth_shift` with the third conjunct
+    `∀ n, ok.seq n = o.seq (n + k)`. The k-times-iterated shift's
+    sequence is `seq (n + k)` at position `n`, since each shift advances
+    the seq index by one.
+
+    Proven by induction on `k`. Base: `o.seq n = o.seq (n + 0)` via
+    `add_zero`. Step: by IH the IH-witness `ok` has
+    `ok.seq n = (o.shift).seq (n + k) = o.seq (n + k + 1) = o.seq (n + (k+1))`
+    (using `shift_seq` definitionally).
+
+    This is the explicit form downstream closability proofs need to
+    expose the orbit's underlying seq data in their bounds. Charter
+    Layer 1, Nelson Step 4. -/
+lemma AnalyticOrbit.exists_kth_shift_strong
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : ℕ) :
+    ∃ (y : H) (ok : AnalyticOrbit T y),
+      o.kthExpOrbit k = ok.expOrbit ∧
+      ok.radius = o.radius / 2 ^ k ∧
+      ∀ n, ok.seq n = o.seq (n + k) := by
+  induction k generalizing x o with
+  | zero =>
+    refine ⟨x, o, rfl, ?_, ?_⟩
+    · simp
+    · intro n; rw [Nat.add_zero]
+  | succ k ih =>
+    obtain ⟨y, ok, h_eq, h_rad, h_seq⟩ := ih (o := o.shift)
+    refine ⟨y, ok, ?_, ?_, ?_⟩
+    · change (o.shift).kthExpOrbit k = ok.expOrbit
+      exact h_eq
+    · rw [h_rad, AnalyticOrbit.shift_radius, pow_succ]
+      ring
+    · intro n
+      -- `ok.seq n = (o.shift).seq (n + k) = o.seq ((n + k) + 1) = o.seq (n + (k+1))`.
+      rw [h_seq n, AnalyticOrbit.shift_seq]
+      rfl
+
+/-- **Finite-N analogue of `norm_expOrbit_le`** (s453, iter 5).
+
+    For every analytic orbit `o`, every `t : ℂ`, and every `N : ℕ`,
+
+        ‖∑ n ∈ range N, (tⁿ/n!) · seq n‖
+            ≤ ∑ n ∈ range N, ‖seq n‖ · ‖t‖ⁿ / n!
+
+    The partial-sum analogue of `norm_expOrbit_le` (which states the
+    `N = ∞` version as a tsum inequality). Direct via `norm_sum_le`
+    plus the same term-wise norm computation
+    `‖(tⁿ/n!) · seq n‖ = ‖seq n‖ · ‖t‖ⁿ / n!`
+    (`norm_smul`, `norm_div`, `norm_pow`, `RCLike.norm_natCast`).
+
+    Holds for every `t : ℂ` — no convergence-radius hypothesis is
+    needed, because the inequality is between finite sums. The
+    `t ↦ partialSum t N` map is Lipschitz with constant
+    `(∑ ‖seq n‖ · 1 / n!)` on `Metric.closedBall 0 1`, etc.; this
+    lemma is the load-bearing pointwise version.
+
+    Charter Layer 1, Nelson Step 4 prerequisite. -/
+lemma AnalyticOrbit.norm_partialSum_le
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (N : ℕ) :
+    ‖∑ n ∈ Finset.range N,
+        (t ^ n / (Nat.factorial n : ℂ)) • o.seq n‖
+      ≤ ∑ n ∈ Finset.range N,
+        ‖o.seq n‖ * ‖t‖ ^ n / (Nat.factorial n : ℝ) := by
+  refine (norm_sum_le _ _).trans ?_
+  apply Finset.sum_le_sum
+  intro n _
+  rw [norm_smul, norm_div, norm_pow, RCLike.norm_natCast]
+  ring_nf
+  rfl
+
+/-- **Partial sums of the `expOrbit` series converge to `expOrbit t`**
+    (s453, iter 4).
+
+    Tendsto-form of `hasSum_expOrbit`: for every `t : ℂ` with
+    `‖t‖ < o.radius`, the partial sums
+    `∑ n ∈ Finset.range N, (t^n / n!) • o.seq n`
+    converge to `o.expOrbit t` as `N → ∞`.
+
+    Direct via `HasSum.tendsto_sum_nat` applied to `hasSum_expOrbit`.
+
+    Step 4 closability arguments express the candidate `U(t)` as a
+    limit of partial sums and analyze the difference; this lemma is
+    the explicit Tendsto-form handle for that analysis. Charter Layer 1,
+    Nelson Step 4 prerequisite. -/
+lemma AnalyticOrbit.tendsto_partialSum_expOrbit
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius) :
+    Filter.Tendsto
+      (fun N : ℕ => ∑ n ∈ Finset.range N,
+        (t ^ n / (Nat.factorial n : ℂ)) • o.seq n)
+      Filter.atTop
+      (nhds (o.expOrbit t)) :=
+  (o.hasSum_expOrbit t ht).tendsto_sum_nat
+
+/-- **The partial-sum approximation error tends to 0** (s453, iter 6).
+
+    For every analytic orbit `o` and every `t : ℂ` with `‖t‖ < o.radius`,
+
+        Tendsto (fun N => ‖o.expOrbit t - partialSum t N‖) atTop (𝓝 0)
+
+    Direct corollary of `tendsto_partialSum_expOrbit`: the partial sums
+    converge to `expOrbit t`, so their distance from `expOrbit t` (the
+    norm of the difference) tends to `0`.
+
+    This is the explicit error-vanishing form Step 4 closability
+    arguments consume when bounding `‖U(t) x - U(t) x_n‖` for analytic
+    vectors `x_n` approaching a general `x ∈ H` in the closability/
+    extension construction. Charter Layer 1, Nelson Step 4 prerequisite. -/
+lemma AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius) :
+    Filter.Tendsto
+      (fun N : ℕ => ‖o.expOrbit t -
+        ∑ n ∈ Finset.range N, (t ^ n / (Nat.factorial n : ℂ)) • o.seq n‖)
+      Filter.atTop
+      (nhds 0) := by
+  -- `partialSum N → expOrbit t` implies `expOrbit t - partialSum N → 0`,
+  -- and norm is continuous at `0`.
+  have h_diff : Filter.Tendsto
+      (fun N : ℕ => o.expOrbit t -
+        ∑ n ∈ Finset.range N, (t ^ n / (Nat.factorial n : ℂ)) • o.seq n)
+      Filter.atTop (nhds 0) := by
+    have := (o.tendsto_partialSum_expOrbit t ht).const_sub (o.expOrbit t)
+    simpa using this
+  simpa using (continuous_norm.tendsto _).comp h_diff
+
+/-- **The k-th derivative function `kthExpOrbit k` is continuous at every
+    `t` inside the `1/2^(k+1)`-radius ball** (s453, iter 3).
+
+    Direct corollary of `hasDerivAt_kthExpOrbit`: a function with a
+    derivative at `t` is continuous at `t`.
+
+    Establishes that the entire `C^∞`-tower of derivatives
+    (`kthExpOrbit 0`, `kthExpOrbit 1`, ...) is continuous on its
+    respective convergence ball. The shrinking radius `o.radius / 2^(k+1)`
+    is the same one used by `hasDerivAt_kthExpOrbit` — each successive
+    derivative loses a factor of 2 in convergence radius.
+
+    Charter Layer 1, Nelson Step 4 prerequisite. -/
+lemma AnalyticOrbit.continuousAt_kthExpOrbit
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (k : ℕ) (t : ℂ) (ht : ‖t‖ < o.radius / 2 ^ (k + 1)) :
+    ContinuousAt (o.kthExpOrbit k) t :=
+  (o.hasDerivAt_kthExpOrbit k t ht).continuousAt
+
+/-- **Step 4 prerequisite: explicit norm bound on `kthExpOrbit`** (s452).
+
+    For every depth `k` and every `t : ℂ` with `‖t‖ < o.radius / 2^k`,
+
+        ‖o.kthExpOrbit k t‖ ≤ ∑' n, ‖o.seq (n + k)‖ · ‖t‖ⁿ / n!
+
+    The RHS is the absolute series of the original orbit's seq shifted
+    by `k` positions — i.e., the natural Taylor-coefficient series for
+    `T^k x` (the basepoint at depth `k`, by `kthExpOrbit_eval_zero`).
+
+    Derived from `exists_kth_shift_strong` + `norm_kthExpOrbit_le`:
+    obtain the explicit witness (with `ok.seq n = o.seq (n+k)`) and
+    rewrite the RHS via `tsum_congr`. The strong-existence form makes
+    this proof a 1-step transformation of the existential bound.
+
+    This explicit form is what downstream closability proofs consume:
+    the bound's RHS depends only on the original orbit's seq data,
+    so it can be combined with operator-norm hypotheses on `T` to
+    produce uniform-in-`k` bounds.
+
+    Charter Layer 1, Nelson Step 4. -/
+lemma AnalyticOrbit.norm_kthExpOrbit_le_explicit
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (k : ℕ) (t : ℂ) (ht : ‖t‖ < o.radius / 2 ^ k) :
+    ‖o.kthExpOrbit k t‖
+        ≤ ∑' n : ℕ, ‖o.seq (n + k)‖ * ‖t‖ ^ n / (Nat.factorial n : ℝ) := by
+  obtain ⟨y, ok, h_eq, h_rad, h_seq⟩ := o.exists_kth_shift_strong k
+  have h_fun_eq : o.kthExpOrbit k t = ok.expOrbit t := by rw [h_eq]
+  rw [h_fun_eq]
+  have h_bound := ok.norm_expOrbit_le t (by rw [h_rad]; exact ht)
+  refine h_bound.trans ?_
+  apply le_of_eq
+  apply tsum_congr
+  intro n
+  rw [h_seq n]
+
 end UnboundedOperator
 
 end PhysProof
@@ -2455,5 +2639,11 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.hasDerivAt_kthExpOrbit
 assert_no_sorry UnboundedOperator.AnalyticOrbit.exists_kth_shift
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_kthExpOrbit_le
 assert_no_sorry UnboundedOperator.AnalyticOrbit.kthExpOrbit_eval_zero
+assert_no_sorry UnboundedOperator.AnalyticOrbit.exists_kth_shift_strong
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_kthExpOrbit_le_explicit
+assert_no_sorry UnboundedOperator.AnalyticOrbit.continuousAt_kthExpOrbit
+assert_no_sorry UnboundedOperator.AnalyticOrbit.tendsto_partialSum_expOrbit
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_partialSum_le
+assert_no_sorry UnboundedOperator.AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum
 end PhysProof
 -- ============================================================

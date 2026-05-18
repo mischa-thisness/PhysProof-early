@@ -7,7 +7,7 @@
     </radialGradient>
     <linearGradient id="envelopeGrad" x1="0%" x2="100%" y1="0%" y2="0%">
       <stop offset="0%"  stop-color="#5fb4e6" stop-opacity="0.0"/>
-      <stop offset="35%" stop-color="#5fb4e6" stop-opacity="0.8"/>
+      <stop offset="35%" stop-color="#5fb4e6" stop-opacity="0.85"/>
       <stop offset="100%" stop-color="#f0c674" stop-opacity="0.95"/>
     </linearGradient>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
@@ -16,96 +16,104 @@
     </filter>
   </defs>
 
-  <!-- Background -->
   <rect width="900" height="300" fill="#080b14"/>
 
-  <!-- ===== Left band: nested convergence balls (the k-shifted orbits) ===== -->
-  <g transform="translate(150,150)">
-    <!-- Concentric balls: radius r, r/2, r/4, r/8 -->
-    <circle r="120" fill="url(#ballGrad)" stroke="#5fb4e6" stroke-opacity="0.35" stroke-width="0.6"/>
-    <circle r="60"  fill="url(#ballGrad)" stroke="#7fc4ec" stroke-opacity="0.45" stroke-width="0.6"/>
-    <circle r="30"  fill="url(#ballGrad)" stroke="#a8d7f0" stroke-opacity="0.6"  stroke-width="0.6"/>
-    <circle r="15"  fill="url(#ballGrad)" stroke="#f0c674" stroke-opacity="0.85" stroke-width="0.8"/>
+  <!-- ===== Header (y=20 to y=44) ===== -->
+  <text x="20" y="22" fill="#e8eef8" font-size="13" font-weight="600">session 452 · Nelson Step 4 prerequisites · charter Layer 1</text>
+  <text x="20" y="38" fill="#9aaec8" font-size="10.5">three sorry-free lemmas on kthExpOrbit · k-shifted-orbit existence · norm bound · Taylor anchor</text>
 
-    <!-- radius labels along a horizontal -->
-    <text x="-120" y="-128" fill="#9aaec8" font-size="10" text-anchor="middle">r</text>
-    <text x="-60"  y="-68"  fill="#9aaec8" font-size="10" text-anchor="middle">r/2</text>
-    <text x="-30"  y="-38"  fill="#a8d7f0" font-size="10" text-anchor="middle">r/4</text>
-    <text x="-15"  y="-21"  fill="#f0c674" font-size="10" text-anchor="middle">r/2ᵏ</text>
+  <!-- divider -->
+  <line x1="20" y1="50" x2="880" y2="50" stroke="#222b3a" stroke-width="0.6"/>
 
-    <!-- orbit dots: seq 0, seq 1, seq 2, seq k (Taylor anchors) -->
-    <circle cx="0" cy="0" r="3.2" fill="#f0c674" filter="url(#glow)"/>
-    <circle cx="22" cy="-8" r="2.6" fill="#a8d7f0"/>
-    <circle cx="-18" cy="14" r="2.4" fill="#7fc4ec"/>
-    <circle cx="-44" cy="-30" r="2.2" fill="#5fb4e6"/>
+  <!-- ===== Three bands occupy y = 60 to y = 240 absolute ===== -->
 
-    <text x="0" y="-138" fill="#cfd9ea" font-size="11" text-anchor="middle">k-shifted orbit · radius halves each shift</text>
+  <!-- LEFT BAND: nested convergence balls (radius halves with each shift) -->
+  <g transform="translate(150,165)">
+    <!-- title above (relative y = -90 → absolute 75) -->
+    <text x="0" y="-92" fill="#cfd9ea" font-size="10.5" text-anchor="middle">nested convergence balls</text>
+    <text x="0" y="-78" fill="#6a7a92" font-size="9" text-anchor="middle">radius halves at each shift</text>
+
+    <!-- balls (centered at relative 0,0 → absolute 150,165) -->
+    <circle r="62" fill="url(#ballGrad)" stroke="#5fb4e6" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle r="40" fill="url(#ballGrad)" stroke="#7fc4ec" stroke-opacity="0.45" stroke-width="0.6"/>
+    <circle r="24" fill="url(#ballGrad)" stroke="#a8d7f0" stroke-opacity="0.6"  stroke-width="0.6"/>
+    <circle r="12" fill="url(#ballGrad)" stroke="#f0c674" stroke-opacity="0.85" stroke-width="0.8"/>
+
+    <!-- center dot (orbit anchor) -->
+    <circle cx="0" cy="0" r="2.8" fill="#f0c674" filter="url(#glow)"/>
+
+    <!-- ring labels along left edge -->
+    <text x="-72" y="44" fill="#9aaec8" font-size="8.5" text-anchor="middle">r</text>
+    <text x="-50" y="44" fill="#9aaec8" font-size="8.5" text-anchor="middle">r/2</text>
+    <text x="-28" y="44" fill="#a8d7f0" font-size="8.5" text-anchor="middle">r/4</text>
+    <text x="0"   y="44" fill="#f0c674" font-size="8.5" text-anchor="middle">r/2ᵏ</text>
+
+    <!-- bottom caption (relative y=80 → absolute 245) -->
+    <text x="0" y="80" fill="#7fc4ec" font-size="9.5" text-anchor="middle">exists_kth_shift</text>
   </g>
 
-  <!-- ===== Center band: norm bound envelope ===== -->
-  <g transform="translate(450,150)">
-    <!-- Axis -->
-    <line x1="-130" y1="60" x2="130" y2="60" stroke="#3a4658" stroke-width="0.5"/>
-    <text x="-130" y="74" fill="#6a7a92" font-size="9">0</text>
-    <text x="130"  y="74" fill="#6a7a92" font-size="9" text-anchor="end">‖t‖ &lt; r/2ᵏ</text>
+  <!-- CENTER BAND: norm bound envelope -->
+  <g transform="translate(450,165)">
+    <!-- title (relative y = -92 → absolute 73) -->
+    <text x="0" y="-92" fill="#cfd9ea" font-size="10.5" text-anchor="middle">norm bound envelope</text>
+    <text x="0" y="-78" fill="#f0c674" font-size="10" text-anchor="middle">‖kthExpOrbit k t‖  ≤  Σ′ ‖oₖ.seq n‖ ‖t‖ⁿ / n!</text>
 
-    <!-- Absolute-series envelope (upper bound) -->
-    <path d="M -130 50 Q -60 35 0 0 Q 60 -35 130 -65"
-          fill="none" stroke="url(#envelopeGrad)" stroke-width="2.2" stroke-linecap="round"/>
-    <text x="135" y="-62" fill="#f0c674" font-size="10">Σ ‖seq n‖ ‖t‖ⁿ / n!</text>
+    <!-- baseline + axes -->
+    <line x1="-120" y1="42" x2="120" y2="42" stroke="#3a4658" stroke-width="0.5"/>
+    <text x="-120" y="56" fill="#6a7a92" font-size="8.5">0</text>
+    <text x="120"  y="56" fill="#6a7a92" font-size="8.5" text-anchor="end">‖t‖ &lt; r/2ᵏ</text>
 
-    <!-- Lower oscillating partial-sum curves (the family ‖kthExpOrbit k t‖) -->
-    <path d="M -130 55 Q -100 50 -70 44 Q -40 39 -10 30 Q 20 18 50 5 Q 80 -10 110 -25 Q 124 -32 130 -36"
-          fill="none" stroke="#7fc4ec" stroke-opacity="0.85" stroke-width="1.1"/>
-    <path d="M -130 56 Q -90 53 -50 48 Q -10 41 30 26 Q 70 8 110 -12 Q 122 -18 130 -22"
-          fill="none" stroke="#a8d7f0" stroke-opacity="0.6" stroke-width="0.9"/>
-    <path d="M -130 57 Q -80 55 -30 51 Q 20 44 70 31 Q 110 19 130 12"
-          fill="none" stroke="#cfd9ea" stroke-opacity="0.45" stroke-width="0.8"/>
+    <!-- envelope (upper bound: absolute series) -->
+    <path d="M -120 36 Q -60 22 0 -8 Q 60 -38 120 -56"
+          fill="none" stroke="url(#envelopeGrad)" stroke-width="2" stroke-linecap="round"/>
 
-    <!-- bound annotation -->
-    <text x="0" y="-90" fill="#cfd9ea" font-size="12" text-anchor="middle">‖o.kthExpOrbit k t‖   ≤   Σ ‖oₖ.seq n‖ · ‖t‖ⁿ / n!</text>
-    <text x="0" y="-72" fill="#6a7a92" font-size="9.5" text-anchor="middle">partial sums envelope-bounded by the absolute series of the k-shifted orbit</text>
+    <!-- family of partial-sum curves (below envelope) -->
+    <path d="M -120 40 Q -90 36 -50 30 Q -10 22 30 8 Q 70 -8 100 -22 Q 115 -28 120 -30"
+          fill="none" stroke="#7fc4ec" stroke-opacity="0.85" stroke-width="1.0"/>
+    <path d="M -120 41 Q -80 38 -30 33 Q 20 25 60 14 Q 100 4 120 -2"
+          fill="none" stroke="#a8d7f0" stroke-opacity="0.55" stroke-width="0.8"/>
+    <path d="M -120 42 Q -60 40 0 36 Q 60 30 120 22"
+          fill="none" stroke="#cfd9ea" stroke-opacity="0.35" stroke-width="0.7"/>
 
-    <!-- bullet for inequality -->
-    <text x="-50" y="92" fill="#7fc4ec" font-size="10">family bounded</text>
-    <text x="55"  y="92" fill="#f0c674" font-size="10">closability prerequisite</text>
+    <!-- bottom caption -->
+    <text x="0" y="80" fill="#7fc4ec" font-size="9.5" text-anchor="middle">norm_kthExpOrbit_le</text>
   </g>
 
-  <!-- ===== Right band: Taylor coefficient anchor ===== -->
-  <g transform="translate(770,150)">
-    <!-- A discrete sequence dotted line: seq 0, seq 1, ..., seq k -->
-    <line x1="-70" y1="20" x2="70" y2="20" stroke="#3a4658" stroke-width="0.5"/>
-    <g fill="#a8d7f0">
-      <circle cx="-60" cy="20" r="3"/>
-      <circle cx="-30" cy="20" r="3"/>
-      <circle cx="0"   cy="20" r="3"/>
-      <circle cx="30"  cy="20" r="3"/>
-      <circle cx="60"  cy="20" r="4" fill="#f0c674" filter="url(#glow)"/>
+  <!-- RIGHT BAND: Taylor coefficient anchor -->
+  <g transform="translate(770,165)">
+    <!-- title -->
+    <text x="0" y="-92" fill="#cfd9ea" font-size="10.5" text-anchor="middle">Taylor anchor at t = 0</text>
+    <text x="0" y="-78" fill="#f0c674" font-size="10" text-anchor="middle">kthExpOrbit k 0 = seq k</text>
+
+    <!-- the function box -->
+    <rect x="-50" y="-55" width="100" height="20" fill="#0f1828" stroke="#f0c674" stroke-opacity="0.55" stroke-width="0.7" rx="3"/>
+    <text x="0" y="-41" fill="#f0c674" font-size="10" text-anchor="middle">kthExpOrbit k</text>
+
+    <!-- arrow from box to seq k -->
+    <path d="M 0 -32 L 0 22" stroke="#f0c674" stroke-width="1.3" fill="none"/>
+    <polygon points="0,26 -4,18 4,18" fill="#f0c674"/>
+
+    <!-- seq line -->
+    <line x1="-70" y1="36" x2="70" y2="36" stroke="#3a4658" stroke-width="0.5"/>
+    <g>
+      <circle cx="-60" cy="36" r="2.6" fill="#a8d7f0"/>
+      <circle cx="-30" cy="36" r="2.6" fill="#a8d7f0"/>
+      <circle cx="0"   cy="36" r="3.4" fill="#f0c674" filter="url(#glow)"/>
+      <circle cx="30"  cy="36" r="2.6" fill="#a8d7f0"/>
+      <circle cx="60"  cy="36" r="2.6" fill="#a8d7f0"/>
     </g>
-    <text x="-60" y="38" fill="#6a7a92" font-size="9" text-anchor="middle">seq 0</text>
-    <text x="-30" y="38" fill="#6a7a92" font-size="9" text-anchor="middle">seq 1</text>
-    <text x="0"   y="38" fill="#6a7a92" font-size="9" text-anchor="middle">…</text>
-    <text x="60"  y="38" fill="#f0c674" font-size="9" text-anchor="middle">seq k</text>
+    <text x="-60" y="50" fill="#6a7a92" font-size="8.5" text-anchor="middle">seq 0</text>
+    <text x="-30" y="50" fill="#6a7a92" font-size="8.5" text-anchor="middle">seq 1</text>
+    <text x="0"   y="50" fill="#f0c674" font-size="8.5" text-anchor="middle">seq k</text>
+    <text x="30"  y="50" fill="#6a7a92" font-size="8.5" text-anchor="middle">seq k+1</text>
+    <text x="60"  y="50" fill="#6a7a92" font-size="8.5" text-anchor="middle">…</text>
 
-    <!-- The descending arrow: kthExpOrbit k 0  =  seq k -->
-    <path d="M 60 -60 L 60 12" stroke="#f0c674" stroke-width="1.4" fill="none"/>
-    <polygon points="60,16 56,8 64,8" fill="#f0c674"/>
-
-    <!-- function label above -->
-    <text x="60" y="-72" fill="#f0c674" font-size="11" text-anchor="middle">kthExpOrbit k</text>
-    <text x="60" y="-86" fill="#cfd9ea" font-size="10" text-anchor="middle">evaluated at t = 0</text>
-
-    <text x="0" y="-110" fill="#cfd9ea" font-size="11" text-anchor="middle">Taylor coefficient</text>
-    <text x="0" y="-94"  fill="#6a7a92" font-size="9"  text-anchor="middle">k-th derivative at basepoint</text>
-
-    <!-- equality -->
-    <text x="0" y="75" fill="#cfd9ea" font-size="12" text-anchor="middle">o.kthExpOrbit k 0 = o.seq k</text>
+    <!-- bottom caption -->
+    <text x="0" y="80" fill="#7fc4ec" font-size="9.5" text-anchor="middle">kthExpOrbit_eval_zero</text>
   </g>
 
-  <!-- ===== Header + footer ===== -->
-  <text x="20" y="24" fill="#e8eef8" font-size="14" font-weight="600">session 452 · Nelson Step 4 prerequisites · charter Layer 1</text>
-  <text x="20" y="40" fill="#9aaec8" font-size="11">three sorry-free lemmas on AnalyticOrbit.kthExpOrbit: existence of the k-shifted orbit · norm bound · Taylor-coefficient identity</text>
-
-  <text x="20" y="285" fill="#6a7a92" font-size="9.5">e^{itT} candidate · closability via shrinking convergence balls · the partial-sum family inherits norm-boundedness from the absolute series of the shifted orbit</text>
-  <text x="880" y="285" fill="#6a7a92" font-size="9.5" text-anchor="end">803 + 3 sorry-free → attackable pool still empty (3 paper-§8 permanent)</text>
+  <!-- ===== Footer (y=265 to y=290) ===== -->
+  <line x1="20" y1="258" x2="880" y2="258" stroke="#222b3a" stroke-width="0.6"/>
+  <text x="20"  y="275" fill="#6a7a92" font-size="9.5">e^{itT} candidate · closability via shrinking balls · partial-sum family inherits the absolute-series bound</text>
+  <text x="20"  y="289" fill="#6a7a92" font-size="9.5">attackable pool still empty (3 paper-§8 permanent) · 803 + 3 sorry-free lemmas</text>
 </svg>

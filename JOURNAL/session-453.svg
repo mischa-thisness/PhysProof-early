@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace, Menlo, Consolas, monospace">
+  <defs>
+    <linearGradient id="windowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"  stop-color="#f0c674" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#f0c674" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#f0c674" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="tailFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5fb4e6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#5fb4e6" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow2" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="900" height="300" fill="#080b14"/>
+
+  <!-- Header -->
+  <text x="20" y="24" fill="#e8eef8" font-size="14" font-weight="600">session 453 · Nelson Step 4 explicit form · ‖kthExpOrbit k t‖ ≤ Σ′ ‖seq(n+k)‖ ‖t‖ⁿ / n!</text>
+  <text x="20" y="40" fill="#9aaec8" font-size="11">two sorry-free lemmas extend s452's existential form to expose the original orbit's seq starting at index k</text>
+
+  <!-- ===== Top: the infinite orbit sequence ===== -->
+  <g transform="translate(0,110)">
+    <!-- Sequence line -->
+    <line x1="60" y1="0" x2="840" y2="0" stroke="#3a4658" stroke-width="0.5"/>
+
+    <!-- Dots: seq 0, 1, 2, ..., k-1, k, k+1, k+2, ... -->
+    <g>
+      <!-- pre-shift dots -->
+      <circle cx="90"  cy="0" r="3" fill="#9aaec8" opacity="0.55"/>
+      <circle cx="150" cy="0" r="3" fill="#9aaec8" opacity="0.55"/>
+      <circle cx="210" cy="0" r="3" fill="#9aaec8" opacity="0.55"/>
+      <circle cx="270" cy="0" r="3" fill="#9aaec8" opacity="0.55"/>
+      <circle cx="330" cy="0" r="3" fill="#9aaec8" opacity="0.55"/>
+      <!-- the shift boundary at index k -->
+      <circle cx="390" cy="0" r="5" fill="#f0c674" filter="url(#glow2)"/>
+      <!-- post-shift highlighted dots: seq k, k+1, k+2, ... -->
+      <circle cx="450" cy="0" r="4" fill="#f0c674"/>
+      <circle cx="510" cy="0" r="4" fill="#f0c674"/>
+      <circle cx="570" cy="0" r="4" fill="#e8b15a"/>
+      <circle cx="630" cy="0" r="3.5" fill="#d49d44"/>
+      <circle cx="690" cy="0" r="3" fill="#b78436"/>
+      <circle cx="750" cy="0" r="2.6" fill="#956b2b"/>
+      <circle cx="810" cy="0" r="2.2" fill="#73531f"/>
+    </g>
+
+    <!-- labels -->
+    <g fill="#6a7a92" font-size="9" text-anchor="middle">
+      <text x="90"  y="20">seq 0</text>
+      <text x="150" y="20">seq 1</text>
+      <text x="210" y="20">seq 2</text>
+      <text x="270" y="20">…</text>
+      <text x="330" y="20">seq k−1</text>
+    </g>
+    <g fill="#f0c674" font-size="10" text-anchor="middle" font-weight="600">
+      <text x="390" y="22">seq k</text>
+      <text x="450" y="22">seq k+1</text>
+      <text x="510" y="22">seq k+2</text>
+      <text x="570" y="22">…</text>
+    </g>
+
+    <!-- the explicit window -->
+    <rect x="378" y="-32" width="450" height="64" fill="url(#windowGrad)" stroke="#f0c674" stroke-opacity="0.55" stroke-width="0.6" rx="3"/>
+    <text x="603" y="-40" fill="#f0c674" font-size="11" text-anchor="middle">the k-shifted seq window — ok.seq n = o.seq (n + k)</text>
+  </g>
+
+  <!-- ===== Lower: the function side ===== -->
+  <g transform="translate(450,205)">
+    <!-- kthExpOrbit k label box -->
+    <rect x="-110" y="-10" width="220" height="30" fill="#0f1828" stroke="#5fb4e6" stroke-opacity="0.6" stroke-width="0.7" rx="4"/>
+    <text x="0" y="9" fill="#cfd9ea" font-size="12" text-anchor="middle">o.kthExpOrbit k t</text>
+
+    <!-- inequality glyph -->
+    <text x="160" y="9" fill="#9aaec8" font-size="14" text-anchor="middle">≤</text>
+
+    <!-- absolute series box -->
+    <rect x="200" y="-10" width="360" height="30" fill="#0f1828" stroke="#f0c674" stroke-opacity="0.6" stroke-width="0.7" rx="4"/>
+    <text x="380" y="9" fill="#f0c674" font-size="11.5" text-anchor="middle">Σ′ₙ  ‖o.seq (n + k)‖ · ‖t‖ⁿ / n!</text>
+
+    <!-- ‖t‖ < r/2^k constraint -->
+    <text x="0" y="40" fill="#6a7a92" font-size="9.5" text-anchor="middle">for every ‖t‖ &lt; o.radius / 2ᵏ</text>
+  </g>
+
+  <!-- ===== Arrow from kthExpOrbit down to the seq window ===== -->
+  <path d="M 450 195 C 480 165 510 140 510 122" stroke="#5fb4e6" stroke-opacity="0.5" stroke-width="0.7" fill="none" stroke-dasharray="2,3"/>
+  <text x="540" y="160" fill="#5fb4e6" font-size="9" opacity="0.85">depth-k derivative</text>
+  <text x="540" y="172" fill="#5fb4e6" font-size="9" opacity="0.85">↔ window from index k</text>
+
+  <!-- left side: the existential refined -->
+  <g transform="translate(140,205)">
+    <text x="0" y="0" fill="#cfd9ea" font-size="11" text-anchor="middle">exists_kth_shift_strong</text>
+    <text x="0" y="16" fill="#9aaec8" font-size="9.5" text-anchor="middle">∃ y ok, equality + radius + seq</text>
+    <text x="0" y="32" fill="#7fc4ec" font-size="9" text-anchor="middle">induction · base via add_zero · step via shift_seq + rfl</text>
+  </g>
+
+  <!-- footer -->
+  <text x="20" y="275" fill="#6a7a92" font-size="9.5">existential witness from s452 now explicit: k-shifted seq is the original seq read from index k onward</text>
+  <text x="20" y="289" fill="#6a7a92" font-size="9.5">5 sorry-free lemmas s452+s453 · charter Layer 1 · attackable pool still empty</text>
+</svg>

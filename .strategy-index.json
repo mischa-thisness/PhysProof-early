@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-17T19:54:11.973428",
+  "generated": "2026-05-17T20:19:49.763051",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -17972,11 +17972,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "pattern",
-      "context": "it_from_bit_not_LHV_unconditional",
-      "description": "Statement Verification Protocol path-(b) reformulation: when an unconditional companion's hypothesis-shape can never match the available no-go theorem (type-arity mismatch), reformulate the conclusion to match what the no-go ACTUALLY proves. Same principle as s394 KraftInequalityHolds + clebschGorda"
-    },
-    {
       "type": "strategy",
       "context": "session_451",
       "description": "session 451: briefing ingested; specific strategy events to follow as work begins"
@@ -18015,6 +18010,66 @@
       "type": "pattern",
       "context": "AnalyticOrbit.norm_kthExpOrbit_le",
       "description": "Existential-witness-via-shift: when a recursive def avoids sigma-types in the signature, lemmas that need the iterated-shifted-orbit's data state the witness as an existential. exists_kth_shift packages this once; downstream lemmas (here norm bound, future closability bound) obtain and use the witne"
+    },
+    {
+      "type": "strategy",
+      "context": "session_453",
+      "description": "session 453: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "AnalyticOrbit.exists_kth_shift_strong",
+      "description": "Plan: add a third conjunct \u2200 n, ok.seq n = o.seq (n+k) by induction. Base: o.seq n = o.seq (n+0) via add_zero. Step: IH gives (o.shift).seq (n+k) = o.shift's underlying seq at n+k = o.seq (n+k+1) = o.seq (n+(k+1)). Then norm_kthExpOrbit_le_explicit applies norm_kthExpOrbit_le + tsum_congr."
+    },
+    {
+      "type": "discovery",
+      "context": "AnalyticOrbit.exists_kth_shift_strong",
+      "description": "After rw [shift_seq], the residual goal o.seq ((n+k)+1) = o.seq (n+(k+1)) needed an explicit rfl \u2014 Lean did NOT close it definitionally without the prompt. Subtle: the rewrite produces ((n+k)+1) shape while the goal expects (n+(k+1)). Same Nat term modulo associativity but rw target is the spine, no"
+    },
+    {
+      "type": "strategy",
+      "context": "session_453",
+      "description": "session 453: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "AnalyticOrbit.continuousAt_expOrbit",
+      "description": "iter 3: add continuity corollaries continuousAt_expOrbit + continuousAt_kthExpOrbit. Direct via HasDerivAt.continuousAt applied to hasDerivAt_expOrbit_general and hasDerivAt_kthExpOrbit. ~6 LOC total. Establishes that the t-curve U(t) is continuous on its convergence ball \u2014 a Stone-reconstruction pr"
+    },
+    {
+      "type": "discovery",
+      "context": "AnalyticOrbit.continuousAt_expOrbit",
+      "description": "Already exists at line 964 with strictly stronger hypothesis (\u2016t\u2016 < o.radius rather than the half-radius bound from hasDerivAt_expOrbit_general). The existing version uses continuousOn_expOrbit_closedBall + closedBall-as-nhd, getting continuity at every t in the full convergence ball. Mine via .cont"
+    },
+    {
+      "type": "strategy",
+      "context": "session_453",
+      "description": "session 453: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "AnalyticOrbit.tendsto_partialSum_expOrbit",
+      "description": "iter 4: explicit partial-sum convergence \u2014 Tendsto (fun N => \u03a3 n \u2208 range N, (t^n/n!) \u2022 seq n) atTop (\ud835\udcdd (expOrbit t)). Direct via (hasSum_expOrbit ...).tendsto_sum_nat. ~3 LOC. Concrete handle for any future closability work that needs to talk about partial sums explicitly."
+    },
+    {
+      "type": "strategy",
+      "context": "session_453",
+      "description": "session 453: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "AnalyticOrbit.norm_partialSum_le",
+      "description": "iter 5: partial-sum norm bound. \u2016\u03a3 n \u2208 range N (t^n/n!) \u2022 seq n\u2016 \u2264 \u03a3 n \u2208 range N \u2016seq n\u2016 |t|^n / n!. Via norm_sum_le + term-wise norm via norm_smul + norm_pow + RCLike.norm_natCast. ~15 LOC."
+    },
+    {
+      "type": "strategy",
+      "context": "session_453",
+      "description": "session 453: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum",
+      "description": "iter 6: error-vanishing form \u2014 Tendsto (fun N => \u2016expOrbit t - partialSum N\u2016) atTop (\ud835\udcdd 0). Direct via tendsto_partialSum_expOrbit + continuity of t \u21a6 expOrbit t - t composed with norm. ~5 LOC."
     }
   ],
   "effectiveness": [
@@ -22250,7 +22305,7 @@
     "journal_insights": 2211,
     "successful_attempts": 301,
     "failed_attempts": 21,
-    "activity_events": 9,
+    "activity_events": 20,
     "effectiveness_scored": 281
   },
   "by_module": {
