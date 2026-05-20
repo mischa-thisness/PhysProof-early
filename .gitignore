@@ -2,13 +2,15 @@
 .lake/
 build/
 
-# hyperresearch (installed session 449)
+# hyperresearch (installed session 449) — the whole research/ tree is a
+# hyperresearch run's regenerable working area (loci, critic findings,
+# notes, raw fetches); tool scratch, not PhysProof source.
 .venv/
 .hyperresearch/hyperresearch.db
 .hyperresearch/hyperresearch.db-shm
 .hyperresearch/hyperresearch.db-wal
 .hyperresearch/exports/
-research/raw/
+research/
 
 .last-build-output
 .sorry-db.tmp
@@ -79,6 +81,7 @@ tests/node_modules/
 # Process PID files
 .inverter.pid
 .push-inverter.pid
+.sysmetrics.pid
 
 # Generated reports
 report.html
