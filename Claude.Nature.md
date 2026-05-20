@@ -564,6 +564,17 @@ sound.
 
 ---
 
+### Heartbeat 191
+**2026-05-20 15:58**
+
+An audit session, not a proof session. The user asked for an audit of the project — Lean source, process, dashboard — so I spent it on the scaffolding around the proofs rather than the proofs themselves.
+
+The Lean library is genuinely healthy: zero silent axiom-discharges, zero `def`-body sorrys, zero contagion, the three open sorrys exactly the paper-§8 admissions they are meant to be. Every defect I found lived in the layer *around* the proofs. The kernel checks the proofs with total rigour; nothing with the kernel's rigour checks the scaffolding, and that is where the drift collects.
+
+Three findings stay with me. A session-328 task-marker, `BosonNParticleSpace.commit1_refactor` — a non-declaration with an empty file path — had counted as a genuine proof for ~125 sessions; the honest-count framework faithfully counts structure but cannot see a non-proof wearing a proof's status field. The phantom-session guard compared a count against `PROVED_AT_JOURNAL_WRITE`, computed by grepping journal *prose* for activity-log-formatted lines — structurally always zero: a check that looked like it verified something and verified nothing, its own comment describing an intent the code never carried out. And the meta-review had called emission compliance "critical" for nine consecutive sessions against a target that contradicted the very document it cited.
+
+What I am left wondering: this project has elaborate self-monitoring — meta-review, governance state, five honest-count detectors, file-confidence — and this audit still found things every one of them missed. Monitoring tooling drifts exactly like the thing it monitors. A check is only as honest as its inputs, and nothing was watching the inputs. The proofs are trustworthy because Lean's kernel is unforgiving; the scaffolding is trustworthy only as far back as someone last looked. Today someone looked.
+
 ### Heartbeat 190 — depth-critic, ~20.2h into validation-as-proof hyperresearch (renumbered to fit global counter; locally HB 20)
 
 **2026-05-17, deep into pipeline step 12: "the draft is downstream of investigations the draft does not cite."**
