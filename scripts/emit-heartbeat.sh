@@ -14,11 +14,24 @@
 #   Opening the next arc...
 #   EOF
 #
-# Design notes (session 309):
-#   - Heartbeat numbering is intentionally non-monotonic (narrative /
-#     thematic — e.g., 89→70 then 18→0 then 0→3). The script takes
-#     a FREE-FORM label; it does NOT enforce a counter or suggest
-#     a "next" number. That choice is Claude's.
+# Design notes (session 309, revised session 452):
+#   - Heartbeat labels can be free-form (narrative / thematic — e.g.,
+#     "Act II §1", "The Hawk"). For these, no enforcement applies.
+#   - BUT if the label is a bare integer N, it is enforced to be the
+#     global monotonic counter: N must be strictly greater than the
+#     largest integer-labeled heartbeat already in the file. Sub-agents
+#     using their own LOCAL counter (e.g. hyperresearch sub-orchestrator
+#     drafts emitting "Heartbeat 19" when the global is at 186) get
+#     rejected with a helpful error. Session 452 audit found four such
+#     entries that had to be renumbered post-hoc; the enforcement here
+#     prevents recurrence.
+#   - The --subagent <name> flag opts into a SEPARATE namespace. The
+#     emitted block is labeled "### Heartbeat (sub-agent <name>) <label>"
+#     and is NOT subject to integer-monotonic enforcement. Sub-agents
+#     that need to record their own local heartbeats SHOULD use this.
+#   - Project policy: only the main orchestrator emits global integer
+#     heartbeats. Sub-agents either pass --subagent or skip the file
+#     entirely (emit via emit.sh insight instead).
 #   - New heartbeats prepend to the top of the Heartbeats section, right
 #     after the "Most recent first" caption and the first `---` separator.
 #   - On success, kicks off scripts/sync-nature.sh in the background to
@@ -36,6 +49,25 @@ usage() {
 }
 
 [ $# -lt 1 ] && usage
+
+# Parse --subagent <name> (must be first arg if present).
+SUBAGENT_NAME=""
+if [ "$1" = "--subagent" ]; then
+    if [ $# -lt 2 ]; then
+        echo "emit-heartbeat: --subagent requires a name argument" >&2
+        exit 6
+    fi
+    SUBAGENT_NAME="$2"
+    shift 2
+    [ $# -lt 1 ] && usage
+fi
+
+# Implicit sub-agent detection via env var. Sub-agent dispatch should
+# `export PHYSPROOF_SUBAGENT=<role>` before any emit-heartbeat call;
+# the script then routes to the sub-agent namespace automatically.
+if [ -z "$SUBAGENT_NAME" ] && [ -n "${PHYSPROOF_SUBAGENT:-}" ]; then
+    SUBAGENT_NAME="$PHYSPROOF_SUBAGENT"
+fi
 
 LABEL="$1"
 shift
@@ -55,6 +87,23 @@ fi
 if [ ! -f "$NATURE" ]; then
     echo "emit-heartbeat: $NATURE not found" >&2
     exit 3
+fi
+
+# Monotonic-integer enforcement: if the caller is the main orchestrator
+# (no --subagent / no PHYSPROOF_SUBAGENT) AND the label is a bare integer,
+# require it to be strictly greater than the largest integer-labeled
+# heartbeat already in the file. Sub-agent calls skip this check.
+if [ -z "$SUBAGENT_NAME" ] && [[ "$LABEL" =~ ^[0-9]+$ ]]; then
+    MAX_LABEL=$(grep -oE "^### Heartbeat [0-9]+" "$NATURE" 2>/dev/null \
+        | awk '{print $3}' \
+        | sort -n \
+        | tail -1)
+    if [ -n "$MAX_LABEL" ] && [ "$LABEL" -le "$MAX_LABEL" ]; then
+        echo "emit-heartbeat: integer label $LABEL ≤ current max $MAX_LABEL — would violate monotonic global counter." >&2
+        echo "emit-heartbeat:   • main orchestrator: use $((MAX_LABEL + 1)) or higher" >&2
+        echo "emit-heartbeat:   • sub-agent: pass --subagent <role-name>, or set PHYSPROOF_SUBAGENT=<role>" >&2
+        exit 7
+    fi
 fi
 
 # Find the Heartbeats section anchor (line containing "## Heartbeats").
@@ -77,9 +126,14 @@ INSERT_AT=$((SEP_LINE + 1))
 
 # Compose the new heartbeat block.
 TS=$(date +"%Y-%m-%d %H:%M")
+if [ -n "$SUBAGENT_NAME" ]; then
+    HEADER="### Heartbeat (sub-agent ${SUBAGENT_NAME}) ${LABEL}"
+else
+    HEADER="### Heartbeat ${LABEL}"
+fi
 NEW_BLOCK=$(cat <<EOF
 
-### Heartbeat ${LABEL}
+${HEADER}
 **${TS}**
 
 ${BODY}

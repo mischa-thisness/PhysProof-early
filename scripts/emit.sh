@@ -332,6 +332,20 @@ TARGET="${2:-}"
 MESSAGE="${3:-}"
 DEPTH="${4:-2}"
 
+# Sub-agent namespace prefix (session 452): when emit.sh is invoked from a
+# sub-agent (hyperresearch sub-orchestrator, deep-research agent, etc.), the
+# sub-agent's wrapper should `export PHYSPROOF_SUBAGENT=<role-name>`. Insight-
+# style events with targets that look like sub-agent local counters (e.g.
+# `heartbeat_19`) then get auto-prefixed to `subagent:<role>/<target>` so
+# the dashboard de-dupes them away from the global namespace. Skips events
+# already in the namespace and skips when target is empty.
+if [ -n "${PHYSPROOF_SUBAGENT:-}" ] && [ -n "$TARGET" ]; then
+    case "$TARGET" in
+        subagent:*) ;;  # already namespaced — keep as is
+        *) TARGET="subagent:${PHYSPROOF_SUBAGENT}/${TARGET}" ;;
+    esac
+fi
+
 # Channel routing: gauge events → metrics, everything else → activity
 case "$EVENT_TYPE" in
     context|limits|sysmetrics|vitals|inverter) CHANNEL="metrics" ;;
