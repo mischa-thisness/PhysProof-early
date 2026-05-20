@@ -100,6 +100,33 @@ to 33.6%. **The drop is a credibility upgrade.** A scanner that claims
 71.1% coverage on phantom edges is less trustworthy than one that
 claims 33.6% on real edges.
 
+## The bound only tightens
+
+A consistency bound, once committed, is a pre-registered claim — the width
+PhysProof is willing to defend for that measurement. The validation-as-proof
+methodology distinguishes *calibration* (a bound drawn to enclose a known
+measurement) from *validation* (a bound the measurement is tested against),
+and that distinction collapses the moment a bound can be retroactively
+*widened* to accommodate a new PDG/CODATA release that no longer fits — that
+is calibration dressed as validation. `scripts/check-bound-widening.py` makes
+the move structurally impossible: it compares every `consistentWith (Set.Icc
+lo hi)` interval and every `theory_bound: "[lo, hi]"` YAML field across a
+commit and fails when an endpoint relaxes (`new_lo < old_lo` or `new_hi >
+old_hi`). Tightening a bound, adding a new one, and removing one all pass;
+only widening fails — and a *changed* bound whose endpoint is not a rational
+literal fails loudly rather than being skipped, since an unverifiable bound
+cannot be waved through. Adjusting a bound on a new, not-yet-committed
+benchmark is an addition and passes (the "if the bound is too tight — widen
+it" advice below applies at authoring time); the ratchet binds only bounds
+already in git history. The check runs as a `.git/hooks/pre-commit` gate and
+as `make check-bounds` (wired into `make integrity`); a genuinely intentional
+relaxation is committed with `SKIP_BOUND_CHECK=1`. This is the first of the
+three architectural enhancements named in the methodology report's conclusion
+— the structural instantiation of Putnam's verificationist exit — and it
+converts calibration-mode TestablePredictions into validation-mode ones for
+every new-release cycle: a measurement that drifts out of a frozen bound now
+fails the build instead of being quietly accommodated.
+
 ## What qualifies as a PhysProof benchmark
 
 Not everything experimental belongs in `Validation/`. The bar:

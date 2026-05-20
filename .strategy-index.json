@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-17T20:19:49.763051",
+  "generated": "2026-05-18T15:54:19.835589",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -15710,6 +15710,147 @@
       "sorry_refs": [
         "change"
       ]
+    },
+    {
+      "description": "**Six small composable lemmas in one autonomous-loop session.** Each",
+      "session": 452,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Avoiding sigma types at the value level (s451 carry-forward).** Iter 1's",
+      "session": 452,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**First-try closures on iters 5 and 6.** Both followed clean patterns \u2014",
+      "session": 452,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't (and was bypassed).**",
+      "session": 452,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Iter 2's `congr 1 ; omega` was wrong.** First draft used",
+      "session": 452,
+      "heading": "What worked",
+      "sorry_refs": [
+        "congr 1 ; omega"
+      ]
+    },
+    {
+      "description": "**Iter 3's `continuousAt_expOrbit` was a duplicate.** First draft",
+      "session": 452,
+      "heading": "What worked",
+      "sorry_refs": [
+        "continuousAt_expOrbit"
+      ]
+    },
+    {
+      "description": "**Iter 4's `\ud835\udcdd` notation.** First draft used `\ud835\udcdd (o.expOrbit t)`,",
+      "session": 452,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\ud835\udcdd",
+        "\ud835\udcdd (o.expOrbit t)"
+      ]
+    },
+    {
+      "description": "**Errors encountered.**",
+      "session": 452,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Iter 2 build: \"No goals to be solved\" at the `omega` line (fixed).",
+      "session": 452,
+      "heading": "What worked",
+      "sorry_refs": [
+        "omega"
+      ]
+    },
+    {
+      "description": "Iter 3 build: \"PhysProof.UnboundedOperator.AnalyticOrbit.continuousAt_expOrbit",
+      "session": 452,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Iter 4 build: \"Unknown identifier `\ud835\udcdd`\" (fixed by `nhds`).",
+      "session": 452,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\ud835\udcdd",
+        "nhds"
+      ]
+    },
+    {
+      "description": "**The seq-identity step needs explicit `rfl`.** After",
+      "session": 452,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rfl"
+      ]
+    },
+    {
+      "description": "**Existential-witness-via-shift packaging.** When a recursive def avoids",
+      "session": 452,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Strong existence form for tsum congruence.** Iter 2's",
+      "session": 452,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Single-line `.continuousAt` and `.tendsto_sum_nat` corollaries.**",
+      "session": 452,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        ".continuousAt",
+        ".tendsto_sum_nat"
+      ]
+    },
+    {
+      "description": "**Sorry-free additions don't move the open-sorry counter.** Nine new",
+      "session": 452,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The phantom-session guard correctly trapped my entire loop into one",
+      "session": 452,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The same guard punishes the right pattern.** If sorry-free additions",
+      "session": 452,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*had* counted toward `NEW_PROOFS`, the guard would have correctly",
+      "session": 452,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "NEW_PROOFS"
+      ]
+    },
+    {
+      "description": "**`HasDerivAt.continuousAt` gives weaker continuity than",
+      "session": 452,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "HasDerivAt.continuousAt"
+      ]
     }
   ],
   "successful_strategies": [
@@ -17971,61 +18112,6 @@
     }
   ],
   "activity_strategies": [
-    {
-      "type": "strategy",
-      "context": "session_451",
-      "description": "session 451: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "AnalyticOrbit.kthExpOrbit",
-      "description": "Nelson Step 3 attempt: define recursive kthExpOrbit (k=0 \u2192 expOrbit, k+1 \u2192 o.shift.kthExpOrbit k), then prove HasDerivAt by induction on k composing hasDerivAt_expOrbit_general with shift_radius arithmetic. The s443 second-derivative lemma is the k=1 case \u2014 generalize the pattern. Direct closure att"
-    },
-    {
-      "type": "discovery",
-      "context": "AnalyticOrbit.kthExpOrbit",
-      "description": "Recursive function definition with type-stable output (\u2115 \u2192 \u2102 \u2192 H) avoids the sigma-type dependent recursion that the iterated-shift basepoint would otherwise force. Pattern reusable: when iterating a dependent operation (here .shift : AnalyticOrbit T x \u2192 AnalyticOrbit T (o.seq 1)), define the downst"
-    },
-    {
-      "type": "pattern",
-      "context": "kthExpOrbit recursive shift",
-      "description": "Pattern: dependent-recursion avoidance via curried output type. shift : AnalyticOrbit T x \u2192 AnalyticOrbit T (o.seq 1) has type-changing basepoint, blocking Nat.iterate. Solution: define f : (o : AnalyticOrbit T x) \u2192 \u2115 \u2192 (\u2102 \u2192 H) by k=0 \u21a6 o.expOrbit, k+1 \u21a6 (o.shift).f k. The output type (\u2102 \u2192 H) is ind"
-    },
-    {
-      "type": "strategy",
-      "context": "session_452",
-      "description": "session 452: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "AnalyticOrbit.norm_kthExpOrbit_le",
-      "description": "Step 4 closability prerequisite: norm bound on kthExpOrbit k t. Plan: prove exists_kth_shift (\u2203 y ok, kthExpOrbit k = ok.expOrbit \u2227 ok.radius = o.radius/2^k) by induction on k via the shift recurrence; then derive norm bound as 1-line corollary via norm_expOrbit_le. ~50-80 LOC est."
-    },
-    {
-      "type": "discovery",
-      "context": "AnalyticOrbit.exists_kth_shift",
-      "description": "Pattern: induction-generalizing-x-o on AnalyticOrbit-recursive constructions. Same shape as hasDerivAt_kthExpOrbit (s451). Base \u27e8x, o, rfl, simp\u27e9; step obtains IH on o.shift and rewrites via shift_radius + pow_succ + ring. Reusable for any kthExpOrbit-style lemma where conclusion depends on the k-sh"
-    },
-    {
-      "type": "pattern",
-      "context": "AnalyticOrbit.norm_kthExpOrbit_le",
-      "description": "Existential-witness-via-shift: when a recursive def avoids sigma-types in the signature, lemmas that need the iterated-shifted-orbit's data state the witness as an existential. exists_kth_shift packages this once; downstream lemmas (here norm bound, future closability bound) obtain and use the witne"
-    },
-    {
-      "type": "strategy",
-      "context": "session_453",
-      "description": "session 453: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "AnalyticOrbit.exists_kth_shift_strong",
-      "description": "Plan: add a third conjunct \u2200 n, ok.seq n = o.seq (n+k) by induction. Base: o.seq n = o.seq (n+0) via add_zero. Step: IH gives (o.shift).seq (n+k) = o.shift's underlying seq at n+k = o.seq (n+k+1) = o.seq (n+(k+1)). Then norm_kthExpOrbit_le_explicit applies norm_kthExpOrbit_le + tsum_congr."
-    },
-    {
-      "type": "discovery",
-      "context": "AnalyticOrbit.exists_kth_shift_strong",
-      "description": "After rw [shift_seq], the residual goal o.seq ((n+k)+1) = o.seq (n+(k+1)) needed an explicit rfl \u2014 Lean did NOT close it definitionally without the prompt. Subtle: the rewrite produces ((n+k)+1) shape while the goal expects (n+(k+1)). Same Nat term modulo associativity but rw target is the spine, no"
-    },
     {
       "type": "strategy",
       "context": "session_453",
@@ -22302,10 +22388,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2211,
+    "journal_insights": 2231,
     "successful_attempts": 301,
     "failed_attempts": 21,
-    "activity_events": 20,
+    "activity_events": 9,
     "effectiveness_scored": 281
   },
   "by_module": {

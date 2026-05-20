@@ -13,6 +13,8 @@
 .PHONY: audit-scripts audit-state-paths
 # Session 310+ autonomous governance layer
 .PHONY: governance governance-full proposals directive-audit meta-review heartbeat-signals
+# Validation bound-widening guard (validation-as-proof methodology)
+.PHONY: check-bounds
 
 help:
 	@echo "PhysProof Commands"
@@ -42,7 +44,8 @@ help:
 	@echo ""
 	@echo "  Integrity"
 	@echo "  ─────────────────────────────────────────────────────────────"
-	@echo "  make integrity         Run ALL 23 standalone checks"
+	@echo "  make integrity         Run ALL 24 standalone checks"
+	@echo "  make check-bounds      Fail if a validation bound widened across a commit"
 	@echo "  make vacuous           Detect vacuous declarations (UPDATE=1 to tag DB)"
 	@echo "  make lint              Run env_linters + compile custom linter"
 	@echo "    Individual: audit contagion deps sig-drift sorry-docs csimp"
@@ -274,15 +277,21 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness nolint-audit
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness nolint-audit check-bounds
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
 	@echo ""
-	@echo "Full integrity suite complete (23 standalone checks + axiom trace in session)."
+	@echo "Full integrity suite complete (24 standalone checks + axiom trace in session)."
 
 nolint-audit:
 	@bash scripts/nolint-audit.sh --check
+
+# Bound-widening guard: fails when a Validation TestablePrediction interval
+# bound is relaxed across a commit (validation-as-proof methodology, §2.B).
+# Compares HEAD against the staged index; also wired into .git/hooks/pre-commit.
+check-bounds:
+	@python3 scripts/check-bound-widening.py
 
 vacuous:
 ifdef UPDATE
