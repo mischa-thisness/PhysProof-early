@@ -381,8 +381,25 @@ PROTOCOL
         # between iterations, rather than a silent jump from session_end to
         # next session_start. The MSG argument already carries the
         # iteration summary Claude wrote in the resume invocation.
+        #
+        # Emission-floor enforcement (2026-05-20 audit): tally the manual
+        # cognitive events the just-closed iteration emitted (excluding
+        # retro: backfill and subagent: events) and fold the count into the
+        # calibration event. Chronic under-emission — on the order of one
+        # manual event per session — had drawn 9 consecutive "critical"
+        # meta-reviews without being surfaced where the loop could see it.
+        # Now every cycle carries the count, and a sub-floor iteration also
+        # prints a console warning. Informational only: never blocks the
+        # loop (run-until-tokens-exhaust, charter s397).
+        EMIT_FLOOR=10
+        ITER_MANUAL=$(awk '/^\[.*\] session_start/{c=0;next} /^\[[0-9:]*\] (strategy|discovery|pivot|stuck|connection|pattern|insight|explain|milestone|calibration|counterexample) \| / && $0 !~ /\| (retro:|subagent:)/ {c++} END{print c+0}' JOURNAL/activity.log 2>/dev/null || echo 0)
         bash scripts/emit.sh calibration "loop_iter_${ITER}" \
-            "[auto] iteration $LOOP_ITERATION closed: $MSG" 1 2>/dev/null || true
+            "[auto] iteration $LOOP_ITERATION closed (${ITER_MANUAL:-0} manual cognitive events, floor ${EMIT_FLOOR}): $MSG" 1 2>/dev/null || true
+        if [ "${ITER_MANUAL:-0}" -lt "$EMIT_FLOOR" ]; then
+            echo "  ⚠ Emission floor: iteration $LOOP_ITERATION emitted only ${ITER_MANUAL:-0}/${EMIT_FLOOR} manual cognitive events."
+            echo "    The live feed is the project's externally-visible reasoning trace —"
+            echo "    emit more next iteration (strategy / discovery / insight / pivot / ...)."
+        fi
 
         # Reset countdown — informational only (never stops the loop).
         # The 5h window's "remaining minutes" is a refresh countdown, not

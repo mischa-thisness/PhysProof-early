@@ -64,11 +64,14 @@ BANNED_PHRASES = [
     ("stuck", "needs cited error message + line number"),
 ]
 
-# Compliance targets from CLAUDE.md Emission Protocol
+# Compliance targets — CLAUDE.md Emission Protocol (s310): "15 manual
+# activity + 3 thinking + 1 SVG per session". 2026-05-20 audit: thinking
+# and svg here were 10 and 3, contradicting CLAUDE.md and guaranteeing a
+# permanent fail; corrected to match the documented target.
 COMPLIANCE_TARGETS = {
     "manual_activity": 15,
-    "thinking": 10,
-    "svg": 3,
+    "thinking": 3,
+    "svg": 1,
 }
 
 
