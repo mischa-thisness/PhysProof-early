@@ -12,11 +12,9 @@ research/raw/
 
 .last-build-output
 .sorry-db.tmp
-.kernel-sorry-db
 .audit-db.tmp
 .narratives-db
 .narratives-db.tmp
-.references-db
 .references-db.tmp
 .sorry-scan-errors
 .session-briefing.md
@@ -48,8 +46,6 @@ __pycache__/
 .last-build-output.target
 *.pre-upgrade
 .dashboard-fix-prompt.md
-.emit-stats-done
-.sysmetrics.pid
 .emit-queue
 .emit-cascade-tmp
 .claude/gsd-file-manifest.json
@@ -65,12 +61,14 @@ tests/node_modules/
 .audit-cache.json
 .paradigm-data.json
 
-# Generated databases (tracked content, not secrets — but cause repo bloat)
-.sorry-db
-.papers-db
-.signature-registry
-.contagion-db
-.kernel-sorry-db
+# Generated databases — TRACKED, uniformly with the other regenerated state
+# files (.audit-db, .proof-metrics-db, the *-report.json set, etc).
+# 2026-05-20 audit: the prior "Generated databases" ignore block listed
+# .sorry-db / .papers-db / .signature-registry / .contagion-db /
+# .kernel-sorry-db / .references-db while their same-character siblings
+# were tracked. For already-tracked files (.sorry-db) the ignore was a
+# no-op that only made `git status` misreport them; the rest are now
+# tracked too so fresh clones carry dashboard data. Accept the churn.
 
 # Session state (transient, per-session)
 .session-loop-state.json
@@ -80,6 +78,7 @@ tests/node_modules/
 
 # Process PID files
 .inverter.pid
+.push-inverter.pid
 
 # Generated reports
 report.html
