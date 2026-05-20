@@ -53,14 +53,27 @@ PREV_NUM=$((SESSION_NUM - 1))
 PREV_JOURNAL="JOURNAL/session-$(printf '%03d' "$PREV_NUM").md"
 if [ -f "$PREV_JOURNAL" ] && grep -q 'Auto-generated: yes' "$PREV_JOURNAL" 2>/dev/null; then
     JOURNAL_AGE=$(( $(date +%s) - $(stat -c%Y "$PREV_JOURNAL" 2>/dev/null || echo 0) ))
-    # Also check no real proof work since — count `proved` events newer than the journal
-    PROVED_SINCE=$(grep -c '^\[.*\] proved' JOURNAL/activity.log 2>/dev/null || echo 0)
-    PROVED_AT_JOURNAL_WRITE=$(grep -c '^\[.*\] proved' "$PREV_JOURNAL" 2>/dev/null || echo 0)
-    if [ "$JOURNAL_AGE" -lt 600 ] && [ "$PROVED_SINCE" -le "$PROVED_AT_JOURNAL_WRITE" ]; then
-        echo "  ⚠ Phantom-session guard: previous session $PREV_NUM is a fresh auto-stub (age: ${JOURNAL_AGE}s, no new proofs). Reusing session number $PREV_NUM."
+    # Did the previous session do real work? git is the reliable signal:
+    # a loop iteration commits its work — including sorry-free lemma
+    # additions that close no `.sorry-db` sorry — while a true phantom
+    # (the 237/245 pattern) commits nothing. Count commits newer than the
+    # previous journal's mtime.
+    #
+    # Until the 2026-05-20 audit this instead grepped the journal *markdown*
+    # for activity-log-formatted `proved` lines (`PROVED_AT_JOURNAL_WRITE`) —
+    # a value that is structurally always 0, since journals are prose. The
+    # guard therefore reused the session number whenever activity.log
+    # momentarily held 0 `proved` events, so an autonomous loop iteration
+    # that landed only sorry-free lemmas was misread as a phantom and had
+    # its number reused — orphaning that iteration's session SVG.
+    PREV_JOURNAL_MTIME=$(stat -c%Y "$PREV_JOURNAL" 2>/dev/null || echo 0)
+    COMMITS_SINCE_JOURNAL=$(git log --format=%ct 2>/dev/null \
+        | awk -v t="$PREV_JOURNAL_MTIME" 'BEGIN{n=0} $1>t{n++} END{print n}')
+    if [ "$JOURNAL_AGE" -lt 600 ] && [ "${COMMITS_SINCE_JOURNAL:-0}" -eq 0 ]; then
+        echo "  ⚠ Phantom-session guard: previous session $PREV_NUM is a fresh auto-stub (age: ${JOURNAL_AGE}s, 0 commits since). Reusing session number $PREV_NUM."
         SESSION_NUM=$PREV_NUM
         # Emit so the dashboard records the reuse
-        bash scripts/emit.sh pipeline_step "session_$(printf '%03d' "$PREV_NUM")" "phantom-guard: reusing session $PREV_NUM (previous stub was only ${JOURNAL_AGE}s old)" 2>/dev/null || true
+        bash scripts/emit.sh pipeline_step "session_$(printf '%03d' "$PREV_NUM")" "phantom-guard: reusing session $PREV_NUM (fresh stub, ${JOURNAL_AGE}s old, 0 commits since)" 2>/dev/null || true
     fi
 fi
 
