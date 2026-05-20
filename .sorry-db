@@ -80,43 +80,6 @@
   },
   "sorrys": [
     {
-      "name": "BosonNParticleSpace.commit1_refactor",
-      "file": "",
-      "line": 0,
-      "status": "done",
-      "difficulty": "unknown",
-      "kind": "orphan",
-      "attempt_history": [
-        {
-          "session": 328,
-          "strategy": "verification:read blueprint + HilbertTensorProduct.lean + current FockSpace.lean structure",
-          "result": "partial",
-          "reason": "context loaded; identified harness file as additional rename target beyond blueprint scope",
-          "timestamp": "2026-04-25T18:42:51.638025"
-        },
-        {
-          "session": 328,
-          "strategy": "direct: rename 184 sites in FockSpace.lean + 29 in harness via sed; insert public BosonNParticleSpace + 4 inferInstanceAs + Fermion analogue via Python; full build green 8525/8525 jobs",
-          "result": "success",
-          "reason": "tree green; new public types coexist with renamed Alg orphans; +2 done (open 5->5 due to Alg sorrys remaining unchanged); 0 cascade; no axioms; no sorrys added",
-          "timestamp": "2026-04-25T18:52:42.380104"
-        },
-        {
-          "session": 328,
-          "strategy": "verification: #print axioms confirms new public BosonNParticleSpace.instCompleteSpace and FermionNParticleSpace.instCompleteSpace depend on propext + Classical.choice + Quot.sound + (pre-existing Mathlib-debt axioms), but NOT sorryAx. The orphan *Alg.instCompleteSpace sorrys retain sorryAx. Kernel confirms the architectural separation.",
-          "result": "success",
-          "reason": "kernel-checked: new public types are sorryAx-free; orphan Alg sorrys retain sorryAx but are isolated (no consumers in Commit 1)",
-          "timestamp": "2026-04-25T18:54:57.968782"
-        }
-      ],
-      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
-      "attempts": 3,
-      "last_attempt": "2026-04-25T18:54:57.968782",
-      "last_attempt_notes": "[success] verification: #print axioms confirms new public BosonNParticleSpace.instCompleteSpace and FermionNParticleSpace.instCompleteSpace depend on propext + Classical.choice + Quot.sound + (pre-existing Mathlib-debt axioms), but NOT sorryAx. The orphan *Alg.instCompleteSpace sorrys retain sorryAx. Kernel confirms the architectural separation.: kernel-checked: new public types are sorryAx-free; orphan Alg sorrys retain sorryAx but are isolated (no consumers in Commit 1)",
-      "sorry_count": 0,
-      "proof_kind": "genuine"
-    },
-    {
       "attempt_history": [
         {
           "reason": "",

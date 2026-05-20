@@ -156,6 +156,14 @@ def main():
     }
     bucketed = {k: [] for k in counts}
     for entry in db.get("sorrys", []):
+        # Orphan task-markers (kind=="orphan", no source declaration — created
+        # by `attempt-log --allow-orphan`) are not proofs and must never
+        # inflate the headline count. 2026-05-20 audit: one such stub
+        # (BosonNParticleSpace.commit1_refactor) had counted as `genuine`
+        # since session 328, putting headline_done one above .sorry-db's
+        # own stats.done rollup.
+        if entry.get("kind") == "orphan":
+            continue
         kind = classify(entry)
         entry["proof_kind"] = kind
         if kind in counts:
@@ -195,6 +203,16 @@ def main():
             "genuine": "default: proof does actual work (or at least typechecks without the above red flags)",
         },
     }
+
+    # Consistency guard (2026-05-20 audit): the classified headline_done
+    # (count of done-status declarations) must agree with .sorry-db's own
+    # stats.done rollup. Divergence means the stats block is stale or an
+    # orphan slipped in — surface it loudly rather than publish silently.
+    stats_done = db.get("stats", {}).get("done")
+    if stats_done is not None and stats_done != summary["headline_done"]:
+        print(f"WARNING: .sorry-db stats.done ({stats_done}) != classified "
+              f"headline_done ({summary['headline_done']}) — stats block stale "
+              f"or orphan present; re-run sorry-scan.sh", file=sys.stderr)
 
     with open(SUMMARY_PATH, "w") as fh:
         json.dump(summary, fh, indent=2)
