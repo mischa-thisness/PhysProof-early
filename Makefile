@@ -516,6 +516,13 @@ sync-nature:
 deploy:
 	@bash scripts/deploy-dashboard.sh
 
+# Data-only dashboard refresh (no code rebuild). `make deploy` pushes code
+# + data; `make sync` pushes only the regenerated state / journals / db
+# files. Added 2026-05-20 audit — there was no one-liner for a data resync.
+.PHONY: sync
+sync:
+	@bash scripts/push-dashboard.sh
+
 paradigm-data:
 	@echo "Extracting paradigm data..."
 	@python3 scripts/extract-paradigm-data.py
