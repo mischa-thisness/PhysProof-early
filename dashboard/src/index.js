@@ -16,6 +16,7 @@ import { BOOTSTRAP_PAPER_HTML, BOOTSTRAP_FIGURES } from './assets/bootstrap-pape
 import { GUP_PAPER_HTML, GUP_FIGURES } from './assets/gup-paper.js';
 import { RIEMANN_PAPER_HTML, RIEMANN_FIGURES } from './assets/riemann-paper.js';
 import { SIGNED_RIESZ_PAPER_HTML, SIGNED_RIESZ_FIGURES } from './assets/signed-riesz-paper.js';
+import { VALIDATION_AS_PROOF_PAPER_HTML } from './assets/validation-as-proof-paper.js';
 
 function escapeHtml(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -379,6 +380,17 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // Methodology paper: Validation as Proof (Papers/validation-as-proof/)
+      // Sibling to the awareness and in-verse papers; the validation-as-proof survey.
+      if (path === "/validation-as-proof" || path === "/validation-as-proof/") {
+        return new Response(VALIDATION_AS_PROOF_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
           })
         });
       }

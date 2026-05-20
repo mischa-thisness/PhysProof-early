@@ -13,6 +13,8 @@ url: https://en.wikipedia.org/wiki/Falsifiability
 integrity: 100
 findings: 0
 contagion: 0
+links:
+  - Validation as Proof (methodology paper) | /validation-as-proof | paper
 ---
 # TestablePrediction: Generic Theory-vs-Experiment Pattern
 

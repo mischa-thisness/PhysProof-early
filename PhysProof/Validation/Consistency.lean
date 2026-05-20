@@ -13,6 +13,8 @@ url: https://en.wikipedia.org/wiki/Uncertainty
 integrity: 100
 findings: 0
 contagion: 0
+links:
+  - Validation as Proof (methodology paper) | /validation-as-proof | paper
 ---
 Consistency Predicate for Measurement Validation
 

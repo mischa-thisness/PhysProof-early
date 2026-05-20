@@ -17,6 +17,8 @@ url: https://en.wikipedia.org/wiki/Reproducibility
 integrity: 100
 findings: 0
 contagion: 0
+links:
+  - Validation as Proof (methodology paper) | /validation-as-proof | paper
 ---
 # Cross-Experiment Validation
 
