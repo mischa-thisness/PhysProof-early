@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6fd3e0"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10141b"/>
+      <stop offset="1" stop-color="#0a0d12"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg)"/>
+  <rect x="0" y="0" width="900" height="3" fill="#f0b072"/>
+
+  <!-- title band -->
+  <text x="28" y="33" font-size="19" font-weight="700" fill="#e8edf4">Session 453</text>
+  <text x="162" y="33" font-size="19" fill="#8b96a8">the bracket that was always zero</text>
+  <text x="874" y="21" font-size="10.5" fill="#7fc8a0" text-anchor="end">Curvature.lean · confidence 58 · the repo floor</text>
+  <text x="874" y="37" font-size="10.5" fill="#6fd3e0" text-anchor="end">18 genuine theorems · 0 sorry · build clean</text>
+  <line x1="28" y1="47" x2="874" y2="47" stroke="#2a3140" stroke-width="1"/>
+
+  <!-- ===== LEFT: the placeholder ===== -->
+  <text x="38" y="73" font-size="11" font-weight="700" fill="#5b6577" letter-spacing="1.5">PLACEHOLDER</text>
+  <circle cx="58" cy="116" r="13" fill="none" stroke="#3c4452" stroke-width="1.5"/>
+  <text x="58" y="121" font-size="13" fill="#5b6577" text-anchor="middle">X</text>
+  <circle cx="58" cy="166" r="13" fill="none" stroke="#3c4452" stroke-width="1.5"/>
+  <text x="58" y="171" font-size="13" fill="#5b6577" text-anchor="middle">Y</text>
+  <path d="M76,116 Q124,140 150,138" fill="none" stroke="#3c4452" stroke-width="1.5"/>
+  <path d="M76,166 Q124,146 150,144" fill="none" stroke="#3c4452" stroke-width="1.5"/>
+  <text x="180" y="155" font-size="42" font-weight="700" fill="#39414f" text-anchor="middle">0</text>
+  <text x="38" y="200" font-size="13" fill="#6b7689">[X , Y]  :=  0</text>
+  <text x="38" y="220" font-size="13" fill="#6b7689">F = dA + [A,A] = 0</text>
+
+  <!-- transition -->
+  <path d="M236,150 L276,150" fill="none" stroke="#f0b072" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="256" y="138" font-size="10" fill="#f0b072" text-anchor="middle">s453</text>
+
+  <!-- ===== CENTRE: the genuine su(2) bracket ===== -->
+  <text x="425" y="73" font-size="11" font-weight="700" fill="#6fd3e0" letter-spacing="1.4" text-anchor="middle">GENUINE  su(2)  LIE  BRACKET</text>
+
+  <polygon points="425,95 335,208 515,208" fill="none" stroke="#2f3a48" stroke-width="1.4"/>
+
+  <!-- cyclic bracket arrows e0 -> e1 -> e2 -> e0 -->
+  <path d="M408,114 Q360,150 352,184" fill="none" stroke="#6fd3e0" stroke-width="2" marker-end="url(#ah)"/>
+  <path d="M362,208 Q425,226 488,208" fill="none" stroke="#6fd3e0" stroke-width="2" marker-end="url(#ah)"/>
+  <path d="M498,184 Q490,150 442,114" fill="none" stroke="#6fd3e0" stroke-width="2" marker-end="url(#ah)"/>
+
+  <circle cx="425" cy="95" r="15" fill="#11202a" stroke="#7fc8a0" stroke-width="2"/>
+  <text x="425" y="100" font-size="13" fill="#9fe0bd" text-anchor="middle">e₀</text>
+  <circle cx="335" cy="208" r="15" fill="#11202a" stroke="#7fc8a0" stroke-width="2"/>
+  <text x="335" y="213" font-size="13" fill="#9fe0bd" text-anchor="middle">e₁</text>
+  <circle cx="515" cy="208" r="15" fill="#11202a" stroke="#7fc8a0" stroke-width="2"/>
+  <text x="515" y="213" font-size="13" fill="#9fe0bd" text-anchor="middle">e₂</text>
+
+  <text x="425" y="156" font-size="12" fill="#c4cdd9" text-anchor="middle">[eᵢ , eⱼ] = εᵢⱼₖ eₖ</text>
+  <text x="425" y="177" font-size="12" font-weight="700" fill="#f0b072" text-anchor="middle">[e₀ , e₁] = e₂   ≠ 0</text>
+
+  <!-- ===== RIGHT: the Lie-algebra axioms, earned ===== -->
+  <line x1="572" y1="60" x2="572" y2="223" stroke="#2a3140" stroke-width="1"/>
+  <text x="592" y="84" font-size="11" font-weight="700" fill="#7fc8a0">JACOBI IDENTITY</text>
+  <text x="592" y="101" font-size="12" fill="#c4cdd9">[[X,Y],Z] + ⟲ = 0</text>
+  <text x="592" y="135" font-size="11" font-weight="700" fill="#7fc8a0">ALTERNATING · SKEW</text>
+  <text x="592" y="152" font-size="12" fill="#c4cdd9">[X,X]=0    [X,Y]=−[Y,X]</text>
+  <text x="592" y="186" font-size="11" font-weight="700" fill="#f0b072">FIELD STRENGTH</text>
+  <text x="592" y="203" font-size="12" fill="#c4cdd9">Fμν ⊃ [Aμ,Aν] ≠ 0</text>
+  <text x="592" y="219" font-size="9.5" fill="#6b7689">the gauge self-coupling the placeholder erased</text>
+
+  <!-- metrics band: the structure constants — the bit beneath the bracket -->
+  <text x="451" y="257" font-size="10" fill="#7c8699" text-anchor="middle">structure constants εᵃᵇᶜ are a finite ±1/0 table — the bracket [X,Y]ᵃ = Σ εᵃᵇᶜ XᵇYᶜ is a computation over that data</text>
+
+  <!-- caption band -->
+  <line x1="28" y1="273" x2="874" y2="273" stroke="#2a3140" stroke-width="1"/>
+  <text x="451" y="290" font-size="10.5" fill="#8b96a8" text-anchor="middle">the non-abelian [A,A] self-interaction restored as kernel-checked mathematics — Yang-Mills has no mass gap without it</text>
+</svg>

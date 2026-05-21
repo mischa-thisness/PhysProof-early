@@ -304,8 +304,16 @@ structure LieAlgValued2Form
     For matrix Lie algebras, [X, Y] = XY - YX (matrix commutator).
     This placeholder returns zero (consistent with the abelian/U(1) case).
 
-    TODO: Replace with genuine bracket once LieAlgebraOf G is upgraded to use
-    Mathlib's LieAlgebra typeclass with proper structure constants. -/
+    Session 453: the genuine non-abelian bracket is now available below as
+    `GaugeLieAlgebra.bracketSC` (structure-constant form, with bilinearity /
+    alternating / skew proven) and `GaugeLieAlgebra.su2Bracket` (the `su(2)`
+    instance, with the Jacobi identity `su2_jacobi` and a proven *non-zero*
+    commutator `su2Bracket_ne_zero`). Wiring the genuine bracket into
+    `CurvatureForm` additionally requires the exterior-derivative `dω` term —
+    see the `GaugeLieAlgebra` section's honest scope note.
+
+    TODO: Replace this placeholder with `GaugeLieAlgebra.bracketSC` once
+    `LieAlgebraOf G` is re-typed onto `Fin n → ℝ` carrying structure constants. -/
 def LieAlgebraOf.bracket {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] (_X _Y : LieAlgebraOf G) : LieAlgebraOf G :=
   LieAlgebraOf.zero G
@@ -868,6 +876,244 @@ theorem yangMills_topological_bound
   -- REFERENCE: Atiyah-Hitchin-Singer 1978; Donaldson & Kronheimer, Ch. 2
   simp only [secondChernNumber, yangMillsActionBundle, Int.cast_zero, abs_zero, mul_zero, le_refl]
 
+/-!
+### Genuine non-abelian structure-constant Lie bracket (session 453)
+
+The `LieAlgebraOf.bracket` above is a deliberate placeholder returning zero — honest
+for the abelian/U(1) case but content-free for non-abelian gauge groups, where the
+`[A, A]` self-interaction term of the field strength `F = dA + [A, A]` is precisely
+what makes Yang-Mills theory non-trivial (gluon self-coupling, confinement).
+
+This section builds the **genuine** non-abelian Lie bracket as honest, kernel-checked,
+finite-dimensional mathematics. A Lie algebra of dimension `n` is presented by its
+structure constants `f a b c` in a fixed basis `{e_a}`, with
+`[e_b, e_c] = Σ_a f a b c • e_a`. The bracket of arbitrary elements is the bilinear
+extension. We prove additivity, the alternating property `[X,X] = 0`, and skew
+symmetry `[X,Y] = -[Y,X]` generically from antisymmetry of the structure constants,
+then instantiate the genuine `su(2)` algebra (the weak-force gauge algebra, `≅ so(3)`)
+via the Levi-Civita symbol and prove its Jacobi identity and a *non-zero* bracket
+`[e₀, e₁] = e₂` — the explicit refutation of "the bracket is always zero".
+
+**Honest scope note.** This section provides the genuine bracket. `CurvatureForm`
+above still uses the placeholder zero bracket: wiring the genuine bracket into the
+curvature requires *also* the exterior-derivative term `dω` — without it the
+`CurvatureForm.is_horizontal` theorem genuinely fails (it currently holds only
+because `F ≡ 0`). That wiring is Charter-layer work (the in-house exterior derivative
+on 𝔤-valued forms). This section is the first genuine brick: the non-abelian bracket
+the curvature's `[A,A]` term will eventually consume.
+
+REFERENCE: Kobayashi & Nomizu, Vol. I, Ch. II (structure equation);
+           Nakahara §10.3 (`F^a = dA^a + f^{abc} A^b ∧ A^c`).
+-/
+
+namespace GaugeLieAlgebra
+
+variable {n : ℕ}
+
+/-- Structure constants of an `n`-dimensional Lie algebra in a fixed basis:
+    `f a b c` is the `e_a`-coefficient of `[e_b, e_c]`, so
+    `[e_b, e_c] = Σ_a f a b c • e_a`. -/
+abbrev StructureConstants (n : ℕ) : Type := Fin n → Fin n → Fin n → ℝ
+
+/-- The genuine non-abelian Lie bracket determined by structure constants `f`.
+    An element of the Lie algebra is a coordinate tuple `X : Fin n → ℝ`, and
+      `[X, Y]^a = Σ_b Σ_c f a b c · X^b · Y^c`.
+    This is the bilinear extension of `[e_b, e_c] = Σ_a f a b c • e_a`. Unlike the
+    `LieAlgebraOf.bracket` placeholder, this returns genuinely non-zero values
+    whenever `f` and the inputs are non-trivial (see `su2Bracket_e0_e1`). -/
+def bracketSC (f : StructureConstants n) (X Y : Fin n → ℝ) : Fin n → ℝ :=
+  fun a => ∑ b : Fin n, ∑ c : Fin n, f a b c * X b * Y c
+
+/-- The structure-constant bracket is additive in its left argument. -/
+theorem bracketSC_add_left (f : StructureConstants n) (X₁ X₂ Y : Fin n → ℝ) :
+    bracketSC f (X₁ + X₂) Y = bracketSC f X₁ Y + bracketSC f X₂ Y := by
+  funext a
+  simp only [bracketSC, Pi.add_apply]
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  ring
+
+/-- The structure-constant bracket is additive in its right argument. -/
+theorem bracketSC_add_right (f : StructureConstants n) (X Y₁ Y₂ : Fin n → ℝ) :
+    bracketSC f X (Y₁ + Y₂) = bracketSC f X Y₁ + bracketSC f X Y₂ := by
+  funext a
+  simp only [bracketSC, Pi.add_apply]
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  ring
+
+/-- The structure-constant bracket is homogeneous in its left argument. -/
+theorem bracketSC_smul_left (f : StructureConstants n) (r : ℝ) (X Y : Fin n → ℝ) :
+    bracketSC f (r • X) Y = r • bracketSC f X Y := by
+  funext a
+  simp only [bracketSC, Pi.smul_apply, smul_eq_mul]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  ring
+
+/-- Structure constants are *bracket-antisymmetric* if swapping the two algebra
+    slots negates: `f a b c = - f a c b`. This is the structure-constant form of
+    the antisymmetry `[e_b, e_c] = -[e_c, e_b]` of a Lie bracket. -/
+def IsAntisym (f : StructureConstants n) : Prop :=
+  ∀ a b c, f a b c = - f a c b
+
+/-- For bracket-antisymmetric structure constants the bracket is **alternating**:
+    `[X, X] = 0`. One of the two defining Lie-algebra axioms. The proof is the
+    genuine argument: pairing the `(b,c)` term with the `(c,b)` term, the
+    antisymmetry of `f` and commutativity of the scalar product `X^b X^c` make
+    each pair cancel. -/
+theorem bracketSC_self (f : StructureConstants n) (hf : IsAntisym f) (X : Fin n → ℝ) :
+    bracketSC f X X = 0 := by
+  funext a
+  simp only [bracketSC, Pi.zero_apply]
+  have hcomm : (∑ b : Fin n, ∑ c : Fin n, f a b c * X b * X c)
+             = ∑ b : Fin n, ∑ c : Fin n, f a c b * X c * X b := Finset.sum_comm
+  have hpair : (∑ b : Fin n, ∑ c : Fin n, f a b c * X b * X c)
+             + (∑ b : Fin n, ∑ c : Fin n, f a b c * X b * X c) = 0 := by
+    nth_rewrite 2 [hcomm]
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_eq_zero fun b _ => ?_
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_eq_zero fun c _ => ?_
+    rw [hf a c b]; ring
+  linarith [hpair]
+
+/-- For bracket-antisymmetric structure constants the bracket is **skew**:
+    `[X, Y] = -[Y, X]`. Together with `bracketSC_self` this is the full
+    antisymmetry of a Lie bracket. -/
+theorem bracketSC_skew (f : StructureConstants n) (hf : IsAntisym f) (X Y : Fin n → ℝ) :
+    bracketSC f X Y = - bracketSC f Y X := by
+  funext a
+  simp only [bracketSC, Pi.neg_apply]
+  have hcomm : (∑ b : Fin n, ∑ c : Fin n, f a b c * Y b * X c)
+             = ∑ b : Fin n, ∑ c : Fin n, f a c b * Y c * X b := Finset.sum_comm
+  have hpair : (∑ b : Fin n, ∑ c : Fin n, f a b c * X b * Y c)
+             + (∑ b : Fin n, ∑ c : Fin n, f a b c * Y b * X c) = 0 := by
+    rw [hcomm, ← Finset.sum_add_distrib]
+    refine Finset.sum_eq_zero fun b _ => ?_
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_eq_zero fun c _ => ?_
+    rw [hf a c b]; ring
+  linarith [hpair]
+
+/-! #### The genuine `su(2)` Lie algebra (Levi-Civita structure constants)
+
+`su(2) ≅ so(3)` is the gauge algebra of the weak interaction. Its structure
+constants are the Levi-Civita symbol `εⁱʲᵏ`, and the commutation relations
+`[Tᵢ, Tⱼ] = εᵢⱼₖ Tₖ` are the genuine non-abelian content that the
+`LieAlgebraOf.bracket` placeholder collapses to zero. -/
+
+/-- The Levi-Civita symbol on `Fin 3`, written as a polynomial in the index casts:
+    `ε i j k = ((j - i)(k - j)(k - i)) / 2`. Evaluated on `{0,1,2}` this is `+1` on
+    cyclic permutations of `(0,1,2)`, `-1` on anticyclic ones, `0` on any repeated
+    index — the genuine structure constants of `su(2)`. The polynomial presentation
+    makes the antisymmetry a `ring` identity. -/
+noncomputable def epsilon : StructureConstants 3 :=
+  fun i j k => (((j : ℝ) - (i : ℝ)) * ((k : ℝ) - (j : ℝ)) * ((k : ℝ) - (i : ℝ))) / 2
+
+/-- The Levi-Civita structure constants are bracket-antisymmetric. With the
+    polynomial presentation this is a pure `ring` identity — no case analysis. -/
+theorem epsilon_isAntisym : IsAntisym epsilon := by
+  intro a b c
+  simp only [epsilon]
+  ring
+
+/-- The genuine **`su(2)` Lie bracket**: the structure-constant bracket for the
+    Levi-Civita symbol. -/
+noncomputable def su2Bracket (X Y : Fin 3 → ℝ) : Fin 3 → ℝ := bracketSC epsilon X Y
+
+/-- The `su(2)` bracket is alternating: `[X, X] = 0`. -/
+theorem su2Bracket_self (X : Fin 3 → ℝ) : su2Bracket X X = 0 :=
+  bracketSC_self epsilon epsilon_isAntisym X
+
+/-- The `su(2)` bracket is skew: `[X, Y] = -[Y, X]`. -/
+theorem su2Bracket_skew (X Y : Fin 3 → ℝ) : su2Bracket X Y = - su2Bracket Y X :=
+  bracketSC_skew epsilon epsilon_isAntisym X Y
+
+/-- Basis vector `e i` of the `su(2)` coordinate space (`1` in slot `i`, `0` else). -/
+def e (i : Fin 3) : Fin 3 → ℝ := Pi.single i 1
+
+/-- **Non-zero bracket** `[e₀, e₁] = e₂` — the `su(2)` commutation relation
+    `[T₀, T₁] = T₂`. This is the explicit refutation of the "bracket is always
+    zero" placeholder. -/
+theorem su2Bracket_e0_e1 : su2Bracket (e 0) (e 1) = e 2 := by
+  funext a
+  fin_cases a <;>
+    simp [su2Bracket, bracketSC, e, epsilon, Fin.sum_univ_three, Pi.single_apply] <;>
+    norm_num
+
+/-- The `su(2)` bracket is genuinely **non-zero** — directly contradicting the
+    `LieAlgebraOf.bracket` placeholder, which returns `0` for every input. -/
+theorem su2Bracket_ne_zero : su2Bracket (e 0) (e 1) ≠ 0 := by
+  rw [su2Bracket_e0_e1]
+  intro h
+  have h2 : e 2 2 = (0 : Fin 3 → ℝ) 2 := by rw [h]
+  simp [e, Pi.single_apply] at h2
+
+/-- **The Jacobi identity for `su(2)`** — the second defining Lie-algebra axiom:
+    `[[X,Y],Z] + [[Y,Z],X] + [[Z,X],Y] = 0`. Proved genuinely by full expansion of
+    the structure-constant bracket over `Fin 3` followed by the `ring` decision
+    procedure on the resulting polynomial identity in the nine real components.
+    Together with `su2Bracket_self` and `su2Bracket_skew`, this confirms
+    `su2Bracket` is a genuine Lie bracket. -/
+theorem su2_jacobi (X Y Z : Fin 3 → ℝ) :
+    su2Bracket (su2Bracket X Y) Z
+      + su2Bracket (su2Bracket Y Z) X
+      + su2Bracket (su2Bracket Z X) Y = 0 := by
+  funext a
+  fin_cases a <;>
+    simp only [su2Bracket, bracketSC, epsilon, Fin.sum_univ_three, Pi.add_apply,
+               Pi.zero_apply] <;>
+    norm_num <;>
+    ring
+
+/-! #### The non-abelian field-strength bracket term
+
+For an `su(2)` gauge potential `A` — four spacetime components `A_μ`, each a
+Lie-algebra element — the Yang-Mills field strength is
+`F_μν = ∂_μ A_ν - ∂_ν A_μ + [A_μ, A_ν]`. The genuine bracket above supplies the
+`[A_μ, A_ν]` self-interaction term — exactly the term the abelian placeholder
+`CurvatureForm` erases. (The `∂` term still needs the in-house exterior derivative
+on 𝔤-valued forms — Charter-layer; see the `GaugeLieAlgebra` honest scope note.) -/
+
+/-- The Lie-bracket term `[A_μ, A_ν]` of the `su(2)` Yang-Mills field strength,
+    for a gauge potential `A : Fin 4 → Fin 3 → ℝ` (four spacetime components, each
+    `su(2)`-valued). This is the genuine non-abelian self-interaction term. -/
+noncomputable def fieldStrengthBracket (A : Fin 4 → Fin 3 → ℝ) (μ ν : Fin 4) :
+    Fin 3 → ℝ :=
+  su2Bracket (A μ) (A ν)
+
+/-- The field-strength bracket term is antisymmetric in the spacetime indices:
+    `[A_μ, A_ν] = -[A_ν, A_μ]` — the genuine analogue of `F_μν = -F_νμ`. -/
+theorem fieldStrengthBracket_antisymm (A : Fin 4 → Fin 3 → ℝ) (μ ν : Fin 4) :
+    fieldStrengthBracket A μ ν = - fieldStrengthBracket A ν μ :=
+  su2Bracket_skew (A μ) (A ν)
+
+/-- The diagonal field-strength bracket term vanishes: `[A_μ, A_μ] = 0`. -/
+theorem fieldStrengthBracket_diag (A : Fin 4 → Fin 3 → ℝ) (μ : Fin 4) :
+    fieldStrengthBracket A μ μ = 0 :=
+  su2Bracket_self (A μ)
+
+/-- For a genuinely non-abelian gauge potential the field-strength bracket term is
+    **non-zero** — the W-boson self-interaction that the abelian placeholder erases.
+    Here `A` points along `e₀` in spacetime direction `0` and along `e₁` in
+    direction `1`, giving `[A₀, A₁] = [e₀, e₁] = e₂ ≠ 0`. -/
+theorem fieldStrengthBracket_ne_zero :
+    fieldStrengthBracket (fun μ => if μ = 0 then e 0 else e 1) 0 1 ≠ 0 := by
+  have h : fieldStrengthBracket (fun μ => if μ = 0 then e 0 else e 1) 0 1
+         = su2Bracket (e 0) (e 1) := by
+    simp [fieldStrengthBracket]
+  rw [h]
+  exact su2Bracket_ne_zero
+
+end GaugeLieAlgebra
+
 end PhysProof
 
 -- ============================================================
@@ -892,4 +1138,22 @@ assert_no_sorry localFieldStrength_eq_dA_plus_AwedgeA
 assert_no_sorry secondChernNumber
 assert_no_sorry yangMills_topological_bound
 end PhysProof
+-- ============================================================
+-- Manual guards: genuine su(2) Lie bracket (session 453)
+namespace PhysProof.GaugeLieAlgebra
+assert_no_sorry bracketSC_add_left
+assert_no_sorry bracketSC_add_right
+assert_no_sorry bracketSC_smul_left
+assert_no_sorry bracketSC_self
+assert_no_sorry bracketSC_skew
+assert_no_sorry epsilon_isAntisym
+assert_no_sorry su2Bracket_self
+assert_no_sorry su2Bracket_skew
+assert_no_sorry su2Bracket_e0_e1
+assert_no_sorry su2Bracket_ne_zero
+assert_no_sorry su2_jacobi
+assert_no_sorry fieldStrengthBracket_antisymm
+assert_no_sorry fieldStrengthBracket_diag
+assert_no_sorry fieldStrengthBracket_ne_zero
+end PhysProof.GaugeLieAlgebra
 -- ============================================================
