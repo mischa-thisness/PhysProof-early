@@ -1013,6 +1013,17 @@ theorem bracketSC_skew (f : StructureConstants n) (hf : IsAntisym f) (X Y : Fin 
     rw [hf a c b]; ring
   linarith [hpair]
 
+/-- Structure constants satisfy the **Jacobi condition** when, for every quadruple
+    of indices, the cyclic sum of paired contractions vanishes:
+    `∑ₚ (f a p k · f p i j + f a p i · f p j k + f a p j · f p k i) = 0`.
+    This is exactly the structure-constant identity that forces `bracketSC f` to
+    obey the Lie-algebra Jacobi identity — the cyclic double bracket
+    `[[X,Y],Z] + [[Y,Z],X] + [[Z,X],Y]` collapses to `∑ᵢⱼₖ XᵢYⱼZₖ` times this sum.
+    `su2_satisfiesJacobi` exhibits `su(2)`'s Levi-Civita constants as a witness. -/
+def SatisfiesJacobi (f : StructureConstants n) : Prop :=
+  ∀ a i j k : Fin n,
+    ∑ p : Fin n, (f a p k * f p i j + f a p i * f p j k + f a p j * f p k i) = 0
+
 /-! #### The genuine `su(2)` Lie algebra (Levi-Civita structure constants)
 
 `su(2) ≅ so(3)` is the gauge algebra of the weak interaction. Its structure
@@ -1034,6 +1045,16 @@ theorem epsilon_isAntisym : IsAntisym epsilon := by
   intro a b c
   simp only [epsilon]
   ring
+
+/-- The Levi-Civita structure constants satisfy the Jacobi condition — `su(2)`'s
+    `εⁱʲᵏ` is a genuine Lie-algebra structure-constant system, verified by
+    exhausting all `3⁴` index quadruples over `Fin 3`. (`su2_jacobi` proves the
+    bracket-level Jacobi identity directly; this is the structure-constant-level
+    statement, the form a generic `bracketSC` Jacobi theorem would consume.) -/
+theorem su2_satisfiesJacobi : SatisfiesJacobi epsilon := by
+  intro a i j k
+  fin_cases a <;> fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp only [epsilon, Fin.sum_univ_three] <;> norm_num
 
 /-- The genuine **`su(2)` Lie bracket**: the structure-constant bracket for the
     Levi-Civita symbol. -/
@@ -1225,6 +1246,7 @@ assert_no_sorry su2Bracket_ne_zero
 assert_no_sorry su2_jacobi
 assert_no_sorry bracketSC_smul_right
 assert_no_sorry su2_leibniz
+assert_no_sorry su2_satisfiesJacobi
 assert_no_sorry fieldStrengthBracket_antisymm
 assert_no_sorry fieldStrengthBracket_diag
 assert_no_sorry fieldStrengthBracket_ne_zero
