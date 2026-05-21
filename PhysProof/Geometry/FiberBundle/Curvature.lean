@@ -957,6 +957,17 @@ theorem bracketSC_smul_left (f : StructureConstants n) (r : ℝ) (X Y : Fin n �
   refine Finset.sum_congr rfl fun c _ => ?_
   ring
 
+/-- The structure-constant bracket is homogeneous in its right argument. -/
+theorem bracketSC_smul_right (f : StructureConstants n) (r : ℝ) (X Y : Fin n → ℝ) :
+    bracketSC f X (r • Y) = r • bracketSC f X Y := by
+  funext a
+  simp only [bracketSC, Pi.smul_apply, smul_eq_mul]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  ring
+
 /-- Structure constants are *bracket-antisymmetric* if swapping the two algebra
     slots negates: `f a b c = - f a c b`. This is the structure-constant form of
     the antisymmetry `[e_b, e_c] = -[e_c, e_b]` of a Lie bracket. -/
@@ -1073,6 +1084,21 @@ theorem su2_jacobi (X Y Z : Fin 3 → ℝ) :
     norm_num <;>
     ring
 
+/-- **The Leibniz identity for `su(2)`** — the Jacobi identity in the form
+    `[X,[Y,Z]] = [[X,Y],Z] + [Y,[X,Z]]` that Mathlib's `LieRing` typeclass uses
+    (`leibniz_lie`). Equivalent to `su2_jacobi` given skew-symmetry; proved
+    directly here by full `Fin 3` expansion + `ring`, the same shape as
+    `su2_jacobi`. -/
+theorem su2_leibniz (X Y Z : Fin 3 → ℝ) :
+    su2Bracket X (su2Bracket Y Z)
+      = su2Bracket (su2Bracket X Y) Z + su2Bracket Y (su2Bracket X Z) := by
+  funext a
+  fin_cases a <;>
+    simp only [su2Bracket, bracketSC, epsilon, Fin.sum_univ_three, Pi.add_apply,
+               Pi.zero_apply] <;>
+    norm_num <;>
+    ring
+
 /-! #### The non-abelian field-strength bracket term
 
 For an `su(2)` gauge potential `A` — four spacetime components `A_μ`, each a
@@ -1111,6 +1137,51 @@ theorem fieldStrengthBracket_ne_zero :
     simp [fieldStrengthBracket]
   rw [h]
   exact su2Bracket_ne_zero
+
+/-! #### `su(2)` as a Mathlib `LieAlgebra` (session 454)
+
+The theorems above prove `su2Bracket` satisfies every Lie-algebra axiom. This block
+bundles them into Mathlib's `LieRing` / `LieAlgebra` typeclasses, so `su(2)` becomes
+a first-class Lie algebra carrying the `⁅·,·⁆` notation and the whole Mathlib
+Lie-theory API. A dedicated type synonym `Su2` is required: `Fin 3 → ℝ` already
+carries the *abelian* `LieRing` (the commutator of the commutative ring ℝ, applied
+pointwise), and the genuine non-abelian bracket cannot share that carrier. -/
+
+/-- The `su(2)` Lie-algebra carrier — a type synonym for `Fin 3 → ℝ` that holds the
+    genuine non-abelian bracket rather than the inherited abelian one. -/
+def Su2 : Type := Fin 3 → ℝ
+
+namespace Su2
+
+instance : AddCommGroup Su2 := inferInstanceAs (AddCommGroup (Fin 3 → ℝ))
+
+noncomputable instance : Module ℝ Su2 := inferInstanceAs (Module ℝ (Fin 3 → ℝ))
+
+/-- The genuine non-abelian `su(2)` bracket, as a `Bracket` instance — this is
+    `su2Bracket`, NOT the abelian commutator `Fin 3 → ℝ` would otherwise carry. -/
+noncomputable instance : Bracket Su2 Su2 := ⟨su2Bracket⟩
+
+/-- `su(2)` is a Lie ring: the genuine `su2Bracket`, with the four `LieRing`
+    axioms discharged by the structure-constant theorems above
+    (`bracketSC_add_left` / `_right`, `su2Bracket_self`, `su2_leibniz`). -/
+noncomputable instance instLieRing : LieRing Su2 where
+  add_lie := bracketSC_add_left epsilon
+  lie_add := bracketSC_add_right epsilon
+  lie_self := su2Bracket_self
+  leibniz_lie := su2_leibniz
+
+/-- `su(2)` is a Lie algebra over ℝ: the bracket is ℝ-bilinear, with `lie_smul`
+    discharged by `bracketSC_smul_right`. -/
+noncomputable instance instLieAlgebra : LieAlgebra ℝ Su2 where
+  lie_smul := bracketSC_smul_right epsilon
+
+/-- Sanity check: the `LieRing` / `LieAlgebra` instances above carry the genuine
+    non-abelian `su2Bracket` — not the abelian commutator `Fin 3 → ℝ` would
+    otherwise supply. (`instLieRing` and `instLieAlgebra` compiling is itself the
+    proof that `su(2)` is a `LieAlgebra ℝ`.) -/
+example : (Bracket.bracket : Su2 → Su2 → Su2) = su2Bracket := rfl
+
+end Su2
 
 end GaugeLieAlgebra
 
@@ -1152,6 +1223,8 @@ assert_no_sorry su2Bracket_skew
 assert_no_sorry su2Bracket_e0_e1
 assert_no_sorry su2Bracket_ne_zero
 assert_no_sorry su2_jacobi
+assert_no_sorry bracketSC_smul_right
+assert_no_sorry su2_leibniz
 assert_no_sorry fieldStrengthBracket_antisymm
 assert_no_sorry fieldStrengthBracket_diag
 assert_no_sorry fieldStrengthBracket_ne_zero
