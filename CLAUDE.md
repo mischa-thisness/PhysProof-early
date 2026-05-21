@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-20T18:57:45-06:00 -->
+<!-- Last updated: 2026-05-20T19:23:02-06:00 -->
 
 ## Current Project State
 
@@ -747,13 +747,14 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       453 sessions
+       454 sessions
 
 ### Next Priority
-- Build the in-house exterior derivative `dω` on 𝔤-valued forms, then wire
-  `bracketSC` into a non-placeholder `CurvatureForm` (and re-prove `is_horizontal`
-  genuinely). Charter-layer.
-- Re-type `LieAlgebraOf G` onto `Fin n → ℝ` carrying structure constants, so the
-  generic `bracketSC` becomes *the* bracket rather than a parallel layer.
-- Optionally bundle `su2Bracket` as a Mathlib `LieRing` / `LieAlgebra ℝ` instance on
-  a dedicated `Su2` wrapper type (avoids instance conflict on `Fin 3 → ℝ`
+- Layer 1 spectral theorem — retire `spectral_theorem_axiom` (multi-session charter
+  construction; the build-queue #1 item).
+- `Connection.lean` (confidence 64) — still charter-layer placeholder.
+- The exterior derivative `dω` on 𝔤-valued forms — the brick needed to wire
+  `su2Bracket` into a non-placeholder `CurvatureForm`.
+- Generalise: `bracketSC` over `su(3)` (Gell-Mann constants) — the QCD gauge algebra
+  — would be the natural next instance, though `su(3)` Jacobi-by-`ring` over `Fin 8`
+  

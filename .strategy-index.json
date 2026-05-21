@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-20T18:57:23.490464",
+  "generated": "2026-05-20T19:22:41.077356",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -15890,6 +15890,55 @@
       "sorry_refs": [
         "Fin n"
       ]
+    },
+    {
+      "description": "**Worked.** `su2_leibniz` by the same `funext; fin_cases; simp only; norm_num; ring`",
+      "session": 454,
+      "heading": "What worked",
+      "sorry_refs": [
+        "su2_leibniz",
+        "funext; fin_cases; simp only; norm_num; ring"
+      ]
+    },
+    {
+      "description": "**Didn't (then did).** The `LieRing Su2` instance fought the construction syntax",
+      "session": 454,
+      "heading": "What worked",
+      "sorry_refs": [
+        "LieRing Su2"
+      ]
+    },
+    {
+      "description": "**Mathlib `LieRing` instance pattern.** To put a non-abelian `LieRing` on a carrier:",
+      "session": 454,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "LieRing",
+        "LieRing"
+      ]
+    },
+    {
+      "description": "*not* try to spread parents via `{ ... with }` or `__ :=`; that misfires. (Confirmed",
+      "session": 454,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "{ ... with }",
+        "__ :="
+      ]
+    },
+    {
+      "description": "**Type-synonym carrier for a conflicting typeclass.** `Fin 3 \u2192 \u211d` already carries",
+      "session": 454,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Fin 3 \u2192 \u211d"
+      ]
+    },
+    {
+      "description": "*integrated* that content into Mathlib's typeclass hierarchy. The integration proved",
+      "session": 454,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -18138,29 +18187,19 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_453",
-      "description": "session 453: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "confidence-frontier",
-      "description": "s453 plan: re-rate GrandUnification+MassGapFromLattice (stale s448 bottom-5, interventions completed post-rating), then attack Curvature/Connection placeholder-geometry frontier"
-    },
-    {
-      "type": "strategy",
-      "context": "curvature",
-      "description": "attacking the confidence-58 frontier. Full CurvatureForm de-placeholder needs the exterior derivative d\u03c9 (charter-layer: a genuine bracket alone breaks is_horizontal). Honest in-session attack: build the genuine structure-constant Lie bracket the placeholder zeroes \u2014 su(2) with Jacobi + non-zero wit"
-    },
-    {
-      "type": "discovery",
-      "context": "curvature",
-      "description": "learned: \u2190 Finset.sum_neg_distrib misfires inside nested sum_congr; the robust pattern for antisymmetric-sum-vanishes is nth_rewrite + Finset.sum_add_distrib + Finset.sum_eq_zero pairing"
-    },
-    {
       "type": "discovery",
       "context": "retro:curvature",
       "description": "[auto] Key lemma -- referenced by 37 other sorrys in strategies or blockers"
+    },
+    {
+      "type": "strategy",
+      "context": "session_454",
+      "description": "session 454: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral-reconstruction",
+      "description": "iteration 2 \u2014 regime PROOF/riemann, 0 attackable sorrys. Recon: charter build-queue + the recurring 'Layer 1 spectral reconstruction T=\u222b\u03bbdE' carry-forward (riemann-relevant: feeds berry_keating_spectral_bridge)"
     }
   ],
   "effectiveness": [
@@ -22367,10 +22406,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2236,
+    "journal_insights": 2242,
     "successful_attempts": 299,
     "failed_attempts": 21,
-    "activity_events": 5,
+    "activity_events": 3,
     "effectiveness_scored": 279
   },
   "by_module": {
