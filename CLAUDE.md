@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-20T19:23:02-06:00 -->
+<!-- Last updated: 2026-05-20T19:54:19-06:00 -->
 
 ## Current Project State
 
@@ -747,14 +747,16 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       454 sessions
+       455 sessions
 
 ### Next Priority
-- Layer 1 spectral theorem — retire `spectral_theorem_axiom` (multi-session charter
-  construction; the build-queue #1 item).
-- `Connection.lean` (confidence 64) — still charter-layer placeholder.
-- The exterior derivative `dω` on 𝔤-valued forms — the brick needed to wire
-  `su2Bracket` into a non-placeholder `CurvatureForm`.
-- Generalise: `bracketSC` over `su(3)` (Gell-Mann constants) — the QCD gauge algebra
-  — would be the natural next instance, though `su(3)` Jacobi-by-`ring` over `Fin 8`
-  
+- **Iteration 4:** the generic `bracketSC_jacobi_of_satisfiesJacobi` capstone —
+  the quadruple-sum reindexing. HARD; may span iterations.
+- Then the Layer-1 spectral theorem; the `dω` exterior derivative; su(3).
+
+### Predictions for next session
+
+- `bracketSC_jacobi_of_satisfiesJacobi`: HARD — ~120 LOC. Two viable routes: direct
+  quadruple-`Finset.sum` reindexing, or basis-reduction (trilinearity →
+  `bracketSC f (e i) (e j) = fun a => f a i j`). The basis route needs a
+  `bracketSC`-pushes-th

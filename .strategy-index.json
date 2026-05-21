@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-20T19:22:41.077356",
+  "generated": "2026-05-20T19:53:57.645454",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -15939,6 +15939,30 @@
       "session": 454,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked.** Defining `SatisfiesJacobi` in the *matched form* \u2014 the exact shape the",
+      "session": 455,
+      "heading": "What worked",
+      "sorry_refs": [
+        "SatisfiesJacobi"
+      ]
+    },
+    {
+      "description": "**Define the predicate in the form the consumer needs.** `SatisfiesJacobi` could",
+      "session": 455,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "SatisfiesJacobi"
+      ]
+    },
+    {
+      "description": "*produced* form means the generic theorem applies it by `rw`, with no",
+      "session": 455,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rw"
+      ]
     }
   ],
   "successful_strategies": [
@@ -18200,6 +18224,16 @@
       "type": "strategy",
       "context": "spectral-reconstruction",
       "description": "iteration 2 \u2014 regime PROOF/riemann, 0 attackable sorrys. Recon: charter build-queue + the recurring 'Layer 1 spectral reconstruction T=\u222b\u03bbdE' carry-forward (riemann-relevant: feeds berry_keating_spectral_bridge)"
+    },
+    {
+      "type": "strategy",
+      "context": "session_455",
+      "description": "session 455: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "gauge-lie-algebra",
+      "description": "iteration 3 \u2014 generic structure-constant Jacobi: SatisfiesJacobi predicate + bracketSC_jacobi_of_satisfiesJacobi (the framework capstone \u2014 makes GaugeLieAlgebra mint a Lie algebra from any valid structure constants, not just su(2) by hand-expansion)"
     }
   ],
   "effectiveness": [
@@ -22406,10 +22440,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2242,
+    "journal_insights": 2245,
     "successful_attempts": 299,
     "failed_attempts": 21,
-    "activity_events": 3,
+    "activity_events": 5,
     "effectiveness_scored": 279
   },
   "by_module": {

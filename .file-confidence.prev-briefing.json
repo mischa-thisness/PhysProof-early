@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-05-20T22:54:53Z",
+  "generated_utc": "2026-05-21T01:08:13Z",
   "session": 448,
   "rubric_version": 1,
   "files": {
@@ -5863,11 +5863,11 @@
       "justification": "1683 LOC. The connection formalism is built on a TangentData placeholder framework (coords-only tangent vectors, no actual smooth manifolds). ConnectionForm structure with reproduces_fundamental + equivariance, horizontal_vertical_split (278) proved by linearity + reproduction-axiom argument, horizontalLift (365) defined by naive lift + vertical projection. Parallel transport via L2-axiom-chained horizontalLift_ode_existence/uniqueness (Picard-Lindel\u00f6f retirement plan). pathVelocity_coords_property (s398) retired by inline witness \u2014 net axiom delta documented in iter-18 retirement note. holonomyGroup_one_mem (1625) is a real proof using freeness. Score reflects: real proofs + Kobayashi-Nomizu citations + named retirement plans, but the underlying tangent-vector framework is placeholder-level so the actual smooth-manifold content stays declared rather than fully witnessed."
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean": {
-      "confidence": 58,
-      "summary": "Curvature 2-form + Bianchi + Bogomolny bound; all theorems honest but discharged via placeholder framework where bracket/derivative/secondChern are zero",
+      "confidence": 64,
+      "summary": "Curvature 2-form + Bianchi + Bogomolny (placeholder, bracket/derivative/secondChern zero) NOW PAIRED WITH a genuine non-abelian su(2) Lie-bracket section (s453): bracketSC + Jacobi + non-zero commutator + [A,A] field-strength term.",
       "axes": {
         "honest_count": {
-          "genuine": 16,
+          "genuine": 30,
           "specified": 0,
           "axiom_discharged": 1,
           "vacuous": 0
@@ -5883,13 +5883,13 @@
             "level": "L2"
           }
         ],
-        "statement_integrity": "pass with finding",
+        "statement_integrity": "pass with finding - the placeholder CurvatureForm finding remains; the s453 GaugeLieAlgebra section is clean and genuine",
         "contagion": "clean",
-        "physical_realism": "finding (placeholder framework loses physical content)",
-        "witness_depth": "declared-only at all topological/dynamical content",
+        "physical_realism": "partial - the s453 GaugeLieAlgebra section restores genuine non-abelian physical content (su2_jacobi, su2Bracket_ne_zero [e0,e1]=e2, fieldStrengthBracket [A,A] term) alongside the still-placeholder CurvatureForm",
+        "witness_depth": "mixed - the GaugeLieAlgebra section is full-witness genuine non-abelian mathematics; CurvatureForm / secondChernNumber / yangMillsActionBundle remain declared-only placeholder (needs the in-house exterior derivative dw)",
         "documentation": "pass"
       },
-      "justification": "895 LOC. CurvatureForm built from F(u,v) = [\u03c9(u),\u03c9(v)] without d\u03c9 term (TODO documented inline). LieAlgebraOf.bracket placeholder always returns zero, so CurvatureForm.is_horizontal, .equivariant, localFieldStrength_eq_dA_plus_AwedgeA are all true but their content collapses (the 'choose dA = zero' inhabits the existential trivially). bianchi_identity_bundle reduces to 'covariantExteriorDerivative := zero'. secondChernNumber := 0 ('flat connection on trivial bundle has c\u2082 = 0'); yangMills_topological_bound becomes 0 \u2264 0. Each theorem carries an honest in-source comment naming the placeholder reason, and full Mathlib retirement paths to differential-form / Chern-Weil infrastructure. The honesty is intact \u2014 the witness depth is the issue. Kobayashi-Nomizu II.5 + Atiyah-Hitchin-Singer 1978 + Donaldson-Kronheimer + Milnor-Stasheff cited."
+      "justification": "s454 re-rate (baseline s448=58, +6). Session 453 added the PhysProof.GaugeLieAlgebra section: 18 sorry-free declarations (14 genuine theorems) building a genuine non-abelian structure-constant Lie bracket - bracketSC with bilinearity, IsAntisym, alternating [X,X]=0, skew [X,Y]=-[Y,X]; the su(2) instance via the Levi-Civita symbol with su2_jacobi (the Jacobi identity), su2Bracket_ne_zero proving [e0,e1]=e2 != 0; and fieldStrengthBracket, the genuine [A,A] Yang-Mills self-interaction term. This directly answers the s448 physical_realism finding ('placeholder framework loses physical content') for the new section: there is now genuine non-abelian content in the file, kernel-checked. honest_count.genuine 16 -> 30. Capped at 64 (not higher) because the headline CurvatureForm / bianchi_identity_bundle / secondChernNumber / yangMills_topological_bound are UNCHANGED placeholder-zero - the curvature proper still collapses, and wiring the genuine bracket in needs the exterior-derivative dw term (a genuine bracket alone breaks CurvatureForm.is_horizontal, which holds only because F=0). The file is honest: genuine content placed beside the placeholder, the seam explicitly marked in the GaugeLieAlgebra docstring."
     },
     "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean": {
       "confidence": 80,
