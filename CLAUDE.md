@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-17T20:20:12-06:00 -->
+<!-- Last updated: 2026-05-20T18:57:45-06:00 -->
 
 ## Current Project State
 
@@ -726,7 +726,7 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 3
-- Done: 803 (genuine proofs)
+- Done: 802 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
 - Ready: 0
 - Blocked: 0
@@ -747,13 +747,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       452 sessions
+       453 sessions
 
 ### Next Priority
-1. Check make targets for current priorities
-
-### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
-
-### Predictions for next session
-(Format: `target` (file): DIFFICULTY — approach, lines, key risk.)
+- Build the in-house exterior derivative `dω` on 𝔤-valued forms, then wire
+  `bracketSC` into a non-placeholder `CurvatureForm` (and re-prove `is_horizontal`
+  genuinely). Charter-layer.
+- Re-type `LieAlgebraOf G` onto `Fin n → ℝ` carrying structure constants, so the
+  generic `bracketSC` becomes *the* bracket rather than a parallel layer.
+- Optionally bundle `su2Bracket` as a Mathlib `LieRing` / `LieAlgebra ℝ` instance on
+  a dedicated `Su2` wrapper type (avoids instance conflict on `Fin 3 → ℝ`

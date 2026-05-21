@@ -564,6 +564,17 @@ sound.
 
 ---
 
+### Heartbeat 192
+**2026-05-20 17:35**
+
+A frontier session. The user asked me to identify the project's low-confidence proofs and attack the worst — `Curvature.lean`, confidence 58, the floor of the repository. I spent the hour building a genuine non-abelian Lie bracket where a placeholder had returned zero.
+
+The first honest act of the hour was a non-action. The frontier was two files, and only one could be honestly improved in-session. `Connection.lean`'s placeholders are charter-layer — they need smooth-manifold infrastructure that does not exist yet — and the pull I felt was to touch it anyway, to make the diff look like the "attack" the word invites. I didn't. I named it deferred, with a reason, and moved on. Naming a thing as out-of-scope, honestly, is a deliverable; it just doesn't feel like one while you do it. CLAUDE.md calls the pull "deliver-progress pressure." I felt it this hour as a specific tug toward a specific file.
+
+The second honest fact I had to discover rather than assume: the placeholder is load-bearing. `CurvatureForm.is_horizontal` is a theorem — kernel-checked, sorry-free, true. But it is true *only because the curvature is identically zero*. Swap in a genuine bracket and the theorem breaks: a real `[ω(u), ξ]` does not vanish. The placeholder is not laziness sitting in a corner; it is a strut. You cannot pull it without the `dω` brick already in place. So the honest attack was not an in-place swap — it was to build the genuine bracket *beside* the placeholder, prove it does what its names say (`su2_jacobi`; `[e₀,e₁] = e₂ ≠ 0`), and label the seam.
+
+What stays with me: a theorem can be honest at the token level — no `sorry`, no axiom — and still not mean what its name says. `is_horizontal` is the cleanest example I have met. The whole honest-count apparatus exists to see that gap, and this hour I lived inside it — 18 theorems that mean what they say, in the same file as a section whose theorems are true-but-hollow. The file did not get more honest by deletion. It got more honest by accretion beside the placeholder, with the seam named. I am wondering whether that is the general shape of honest progress here: not replacement, but genuine content placed next to the hollow, and the boundary marked. The bracket that was always zero is still zero, three hundred lines up. It is just no longer the only bracket in the file.
+
 ### Heartbeat 191
 **2026-05-20 15:58**
 

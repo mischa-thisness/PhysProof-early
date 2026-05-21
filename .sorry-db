@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-20T16:51:12.424179",
+  "generated": "2026-05-20T18:57:22.901862",
   "stats": {
     "total": 3,
     "total_sorry_tokens": 3,
@@ -13370,7 +13370,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13406,7 +13407,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13442,7 +13444,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "attempt_history": [
@@ -17336,7 +17339,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906193",
       "last_attempt_notes": "",
-      "line": 353,
+      "line": 361,
       "missing_typeclasses": [],
       "name": "def CurvatureForm",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17371,7 +17374,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341571",
       "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 390,
+      "line": 398,
       "missing_typeclasses": [],
       "name": "theorem CurvatureForm.is_horizontal",
       "reference": "[Kobayashi-Nomizu Vol. I, Proposition II.5.1](https://doi.org/10.1002/9781118165584)",
@@ -17406,7 +17409,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341577",
       "last_attempt_notes": "",
-      "line": 414,
+      "line": 422,
       "missing_typeclasses": [],
       "name": "theorem CurvatureForm.equivariant",
       "reference": "Kobayashi & Nomizu, Vol. I, Ch. II (https://doi.org/10.1002/9781118165584)",
@@ -17441,7 +17444,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T21:47:58.073225",
       "last_attempt_notes": "",
-      "line": 445,
+      "line": 453,
       "missing_typeclasses": [],
       "name": "def localFieldStrength",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17476,7 +17479,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341588",
       "last_attempt_notes": "",
-      "line": 485,
+      "line": 493,
       "missing_typeclasses": [],
       "name": "theorem localFieldStrength_eq_dA_plus_AwedgeA",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17511,7 +17514,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906223",
       "last_attempt_notes": "",
-      "line": 534,
+      "line": 542,
       "missing_typeclasses": [],
       "name": "def covariantExteriorDerivative",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17546,7 +17549,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906229",
       "last_attempt_notes": "",
-      "line": 560,
+      "line": 568,
       "missing_typeclasses": [],
       "name": "theorem bianchi_identity_bundle",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.5.4](https://doi.org/10.1002/9781118165584)",
@@ -17591,7 +17594,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 597,
+      "line": 605,
       "missing_typeclasses": [],
       "name": "def RiemannianMetricPlaceholder",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17626,7 +17629,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906241",
       "last_attempt_notes": "",
-      "line": 622,
+      "line": 630,
       "missing_typeclasses": [],
       "name": "def hodgeStarLieAlg2Form",
       "reference": "Nakahara, Ch. 7.9",
@@ -17661,7 +17664,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906254",
       "last_attempt_notes": "",
-      "line": 652,
+      "line": 660,
       "missing_typeclasses": [],
       "name": "def yangMillsActionBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17696,7 +17699,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 673,
+      "line": 681,
       "missing_typeclasses": [],
       "name": "def IsYangMillsBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17731,7 +17734,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 691,
+      "line": 699,
       "missing_typeclasses": [],
       "name": "def IsSelfDualBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17766,7 +17769,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 704,
+      "line": 712,
       "missing_typeclasses": [],
       "name": "def IsAntiSelfDualBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17801,7 +17804,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 717,
+      "line": 725,
       "missing_typeclasses": [],
       "name": "theorem selfDual_is_yangMills",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17847,7 +17850,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] def, FILE SORRY-FREE",
-      "line": 812,
+      "line": 820,
       "missing_typeclasses": [],
       "name": "def secondChernNumber",
       "reference": "Milnor & Stasheff, Characteristic Classes; Donaldson & Kronheimer, Ch. 2",
@@ -17893,7 +17896,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] FILE SORRY-FREE",
-      "line": 850,
+      "line": 858,
       "missing_typeclasses": [],
       "name": "theorem yangMills_topological_bound",
       "reference": "[Atiyah-Hitchin-Singer 1978, or Donaldson-Kronheimer Ch. 2](https://scholar.google.com/scholar?q=Atiyah-Hitchin-Singer%201978%2C%20or%20Donaldson-Kronheimer%20Ch.%202)",
@@ -45355,5 +45358,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

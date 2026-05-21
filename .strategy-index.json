@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-18T15:54:19.835589",
+  "generated": "2026-05-20T18:57:23.490464",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -15851,23 +15851,48 @@
       "sorry_refs": [
         "HasDerivAt.continuousAt"
       ]
+    },
+    {
+      "description": "**Worked.** The generic-then-concrete structure \u2014 a generic structure-constant",
+      "session": 453,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't.** The first proof of `bracketSC_self`/`bracketSC_skew` used",
+      "session": 453,
+      "heading": "What worked",
+      "sorry_refs": [
+        "bracketSC_self",
+        "bracketSC_skew"
+      ]
+    },
+    {
+      "description": "**Antisymmetric double sum vanishes.** To prove `\u03a3_b \u03a3_c g b c = 0` when",
+      "session": 453,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u03a3_b \u03a3_c g b c = 0"
+      ]
+    },
+    {
+      "description": "**Polynomial Levi-Civita.** Writing `\u03b5 i j k = ((j-i)(k-j)(k-i))/2` makes the",
+      "session": 453,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u03b5 i j k = ((j-i)(k-j)(k-i))/2"
+      ]
+    },
+    {
+      "description": "**Concrete Lie identity over `Fin n`.** A bracket identity (e.g. Jacobi) becomes",
+      "session": 453,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Fin n"
+      ]
     }
   ],
   "successful_strategies": [
-    {
-      "sorry": "BosonNParticleSpace.commit1_refactor",
-      "module": "",
-      "session": 328,
-      "strategy": "direct: rename 184 sites in FockSpace.lean + 29 in harness via sed; insert public BosonNParticleSpace + 4 inferInstanceAs + Fermion analogue via Python; full build green 8525/8525 jobs",
-      "difficulty": "unknown"
-    },
-    {
-      "sorry": "BosonNParticleSpace.commit1_refactor",
-      "module": "",
-      "session": 328,
-      "strategy": "verification: #print axioms confirms new public BosonNParticleSpace.instCompleteSpace and FermionNParticleSpace.instCompleteSpace depend on propext + Classical.choice + Quot.sound + (pre-existing Math",
-      "difficulty": "unknown"
-    },
     {
       "sorry": "liealgebra_simple",
       "module": "Algebra/LieGroup/CompactSimple",
@@ -18119,43 +18144,23 @@
     },
     {
       "type": "strategy",
-      "context": "AnalyticOrbit.continuousAt_expOrbit",
-      "description": "iter 3: add continuity corollaries continuousAt_expOrbit + continuousAt_kthExpOrbit. Direct via HasDerivAt.continuousAt applied to hasDerivAt_expOrbit_general and hasDerivAt_kthExpOrbit. ~6 LOC total. Establishes that the t-curve U(t) is continuous on its convergence ball \u2014 a Stone-reconstruction pr"
+      "context": "confidence-frontier",
+      "description": "s453 plan: re-rate GrandUnification+MassGapFromLattice (stale s448 bottom-5, interventions completed post-rating), then attack Curvature/Connection placeholder-geometry frontier"
+    },
+    {
+      "type": "strategy",
+      "context": "curvature",
+      "description": "attacking the confidence-58 frontier. Full CurvatureForm de-placeholder needs the exterior derivative d\u03c9 (charter-layer: a genuine bracket alone breaks is_horizontal). Honest in-session attack: build the genuine structure-constant Lie bracket the placeholder zeroes \u2014 su(2) with Jacobi + non-zero wit"
     },
     {
       "type": "discovery",
-      "context": "AnalyticOrbit.continuousAt_expOrbit",
-      "description": "Already exists at line 964 with strictly stronger hypothesis (\u2016t\u2016 < o.radius rather than the half-radius bound from hasDerivAt_expOrbit_general). The existing version uses continuousOn_expOrbit_closedBall + closedBall-as-nhd, getting continuity at every t in the full convergence ball. Mine via .cont"
+      "context": "curvature",
+      "description": "learned: \u2190 Finset.sum_neg_distrib misfires inside nested sum_congr; the robust pattern for antisymmetric-sum-vanishes is nth_rewrite + Finset.sum_add_distrib + Finset.sum_eq_zero pairing"
     },
     {
-      "type": "strategy",
-      "context": "session_453",
-      "description": "session 453: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "AnalyticOrbit.tendsto_partialSum_expOrbit",
-      "description": "iter 4: explicit partial-sum convergence \u2014 Tendsto (fun N => \u03a3 n \u2208 range N, (t^n/n!) \u2022 seq n) atTop (\ud835\udcdd (expOrbit t)). Direct via (hasSum_expOrbit ...).tendsto_sum_nat. ~3 LOC. Concrete handle for any future closability work that needs to talk about partial sums explicitly."
-    },
-    {
-      "type": "strategy",
-      "context": "session_453",
-      "description": "session 453: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "AnalyticOrbit.norm_partialSum_le",
-      "description": "iter 5: partial-sum norm bound. \u2016\u03a3 n \u2208 range N (t^n/n!) \u2022 seq n\u2016 \u2264 \u03a3 n \u2208 range N \u2016seq n\u2016 |t|^n / n!. Via norm_sum_le + term-wise norm via norm_smul + norm_pow + RCLike.norm_natCast. ~15 LOC."
-    },
-    {
-      "type": "strategy",
-      "context": "session_453",
-      "description": "session 453: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum",
-      "description": "iter 6: error-vanishing form \u2014 Tendsto (fun N => \u2016expOrbit t - partialSum N\u2016) atTop (\ud835\udcdd 0). Direct via tendsto_partialSum_expOrbit + continuity of t \u21a6 expOrbit t - t composed with norm. ~5 LOC."
+      "type": "discovery",
+      "context": "retro:curvature",
+      "description": "[auto] Key lemma -- referenced by 37 other sorrys in strategies or blockers"
     }
   ],
   "effectiveness": [
@@ -18396,32 +18401,6 @@
       ],
       "sessions": [
         347
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "direct: rename 184 sites in fockspace.lean + 29 in harness via sed; insert publi",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.729,
-      "composite": 0.892,
-      "modules": [],
-      "sessions": [
-        328
-      ],
-      "verdict": "RECOMMENDED"
-    },
-    {
-      "strategy": "verification: #print axioms confirms new public bosonnparticlespace.instcomplete",
-      "win_rate": 1.0,
-      "successes": 1,
-      "failures": 0,
-      "recency": 0.729,
-      "composite": 0.892,
-      "modules": [],
-      "sessions": [
-        328
       ],
       "verdict": "RECOMMENDED"
     },
@@ -22388,11 +22367,11 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2231,
-    "successful_attempts": 301,
+    "journal_insights": 2236,
+    "successful_attempts": 299,
     "failed_attempts": 21,
-    "activity_events": 9,
-    "effectiveness_scored": 281
+    "activity_events": 5,
+    "effectiveness_scored": 279
   },
   "by_module": {
     "Algebra/LieGroup": {
