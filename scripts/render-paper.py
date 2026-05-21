@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """render-paper.py — render a Markdown research paper as a styled standalone HTML page.
 
-Converts a PhysProof markdown paper (e.g. research/notes/final_report_*.md) into a
+Converts a PhysProof markdown paper (e.g. Papers/validation-as-proof/validation-as-proof.md) into a
 self-contained, print-friendly HTML document: academic typography, a sticky table
 of contents with scroll-spy, a clean table treatment, and a references section
 with hanging indents. No external assets, no web fonts, no third-party
@@ -305,7 +305,7 @@ def extract_description(md_lines):
 
 
 # ── Assembly ──────────────────────────────────────────────────
-def render_paper(md_text, eyebrow, date):
+def render_paper(md_text, eyebrow, date, source_label):
     lines = md_text.split("\n")
     title_line = next((l for l in lines if l.startswith("# ")), "# Untitled")
     full_title = title_line[2:].strip()
@@ -353,7 +353,7 @@ def render_paper(md_text, eyebrow, date):
         f"{body_html}\n"
         "<footer>\n"
         f"<p>{esc(eyebrow)} — rendered from "
-        "<code>research/notes/final_report_validation-as-proof.md</code>.</p>\n"
+        f"<code>{esc(source_label)}</code>.</p>\n"
         '<p><a href="https://physproof.thisness.us">physproof.thisness.us</a></p>\n'
         "</footer>\n"
         "</article>\n</div>\n"
@@ -380,7 +380,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
 
     md_text = src.read_text(encoding="utf-8")
-    html_text = render_paper(md_text, args.eyebrow, args.date)
+    html_text = render_paper(md_text, args.eyebrow, args.date, args.input)
     out.write_text(html_text, encoding="utf-8")
 
     words = len(re.findall(r"\S+", md_text))
