@@ -1748,6 +1748,36 @@ theorem gellMannMatrix_bracket_eq (b c : Fin 8) :
   · exact gmmBracketSlice6 c
   · exact gmmBracketSlice7 c
 
+/-- **The eight Gell-Mann matrices are ℂ-linearly independent.** They form a
+    basis of the traceless `3×3` complex matrices. Proved by extracting eight
+    distinguishing entries — `(0,1)`/`(1,0)` separate `λ₁, λ₂`; `(0,2)`/`(2,0)`
+    separate `λ₄, λ₅`; `(1,2)`/`(2,1)` separate `λ₆, λ₇`; the diagonal
+    `(0,0)`/`(1,1)` separate `λ₃` and the rescaled `√3·λ₈` — and solving the
+    resulting linear system after a real/imaginary split.
+
+    The ℂ-coefficient form (rather than ℝ) is the one the next brick needs: the
+    bridge theorem `gellMannMatrix_bracket_eq` casts its structure constants to
+    `ℂ`, so the Jacobi transfer expresses its coefficient vanishing as ℂ-linear
+    independence of the generators. ℂ-on-ℂ scalar multiplication is plain
+    multiplication (`smul_eq_mul`), which sidesteps the scoped-vs-canonical
+    `SMul ℝ ℂ` instance ambiguity that an ℝ-coefficient statement would meet. -/
+theorem gellMannMatrix_linearIndependent : LinearIndependent ℂ gellMannMatrix := by
+  rw [Fintype.linearIndependent_iff]
+  intro c hc
+  rw [← Matrix.ext_iff] at hc
+  have e01 := hc 0 1
+  have e10 := hc 1 0
+  have e02 := hc 0 2
+  have e20 := hc 2 0
+  have e12 := hc 1 2
+  have e21 := hc 2 1
+  have e00 := hc 0 0
+  have e11 := hc 1 1
+  simp [gellMannMatrix, Matrix.sum_apply, Matrix.smul_apply, Fin.sum_univ_eight,
+        smul_eq_mul, Complex.ext_iff] at e01 e10 e02 e20 e12 e21 e00 e11
+  intro a
+  fin_cases a <;> (apply Complex.ext <;> simp_all <;> linarith)
+
 end GaugeLieAlgebra
 
 end PhysProof
@@ -1809,6 +1839,7 @@ assert_no_sorry gellMannMatrix_I_smul_skewHermitian
 assert_no_sorry gellMannMatrix_bracket_0_1
 assert_no_sorry gellMannMatrix_bracket_3_4
 assert_no_sorry gellMannMatrix_bracket_eq
+assert_no_sorry gellMannMatrix_linearIndependent
 assert_no_sorry fieldStrengthBracket_antisymm
 assert_no_sorry fieldStrengthBracket_diag
 assert_no_sorry fieldStrengthBracket_ne_zero
