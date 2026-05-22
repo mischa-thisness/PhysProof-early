@@ -1455,86 +1455,14 @@ theorem gellMann_bracket_e0_e1 : bracketSC gellMann (e8 0) (e8 1) = e8 2 := by
     simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
     norm_num
 
-/-- The Jacobi condition for `gellMann` at a fixed output index `a` — one slice
-    of `SatisfiesJacobi gellMann`. The slices are proved per-`a` (eight lemmas of
-    `8³ = 512` cases each) rather than as a single `8⁴ = 4096`-case cascade,
-    which exceeds Lean's per-declaration heartbeat budget. -/
-private def jacAt (a : Fin 8) : Prop :=
-  ∀ i j k : Fin 8, ∑ p : Fin 8,
-    (gellMann a p k * gellMann p i j + gellMann a p i * gellMann p j k
-      + gellMann a p j * gellMann p k i) = 0
+/-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra ℝ`
 
-set_option maxHeartbeats 2000000 in
-private theorem jacAt0 : jacAt 0 := by
-  intro i j k
-  fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
-
-set_option maxHeartbeats 2000000 in
-private theorem jacAt1 : jacAt 1 := by
-  intro i j k
-  fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
-
-set_option maxHeartbeats 2000000 in
-private theorem jacAt2 : jacAt 2 := by
-  intro i j k
-  fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
-
-set_option maxHeartbeats 2000000 in
-private theorem jacAt3 : jacAt 3 := by
-  intro i j k
-  fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
-
-set_option maxHeartbeats 2000000 in
-private theorem jacAt4 : jacAt 4 := by
-  intro i j k
-  fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
-
-set_option maxHeartbeats 2000000 in
-private theorem jacAt5 : jacAt 5 := by
-  intro i j k
-  fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
-
-set_option maxHeartbeats 2000000 in
-private theorem jacAt6 : jacAt 6 := by
-  intro i j k
-  fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
-
-set_option maxHeartbeats 2000000 in
-private theorem jacAt7 : jacAt 7 := by
-  intro i j k
-  fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
-
-/-- **The `su(3)` structure constants satisfy the Jacobi condition.** Assembled
-    from the eight per-`a` slices `jacAt0 … jacAt7`, each verified by exhausting
-    its `8³ = 512` index triples. With `gellMann_isAntisym` this certifies the
-    Gell-Mann table is a genuine Lie-algebra structure-constant system. -/
-theorem gellMann_satisfiesJacobi : SatisfiesJacobi gellMann := by
-  intro a i j k
-  fin_cases a <;>
-    first
-      | exact jacAt0 i j k | exact jacAt1 i j k | exact jacAt2 i j k
-      | exact jacAt3 i j k | exact jacAt4 i j k | exact jacAt5 i j k
-      | exact jacAt6 i j k | exact jacAt7 i j k
-
-/-- **`su(3)` as a valid structure-constant table** — the Gell-Mann table bundled
-    with its antisymmetry and Jacobi proofs. -/
-noncomputable def su3ValidSC : ValidSC 8 :=
-  ⟨gellMann, gellMann_isAntisym, gellMann_satisfiesJacobi⟩
-
-/-- **The QCD gauge algebra `su(3)` as a Mathlib `LieAlgebra ℝ`.** Obtained purely
-    by instance resolution through the generic `ValidSC` machine: the
-    structure-constant table, once shown antisymmetric and Jacobi-satisfying,
-    mints the full Lie-algebra structure. The eight gluon generators of the
-    strong interaction, as a kernel-checked Lie algebra. -/
-noncomputable example : LieAlgebra ℝ su3ValidSC.Carrier := inferInstance
+The proof of `gellMann_satisfiesJacobi` lives in the `Brick 3` section below
+(after the matrix-commutator bridge), where it transfers the matrix
+commutator's free Jacobi identity onto the structure constants — see
+`gellMann_satisfiesJacobi` near the end of `namespace GaugeLieAlgebra`. The
+`su3ValidSC` bundling and the `LieAlgebra ℝ` instance witness also live
+there, alongside the matrix-route proof that feeds them. -/
 
 /-! #### The `su(3)` matrix-commutator bridge — Gell-Mann generators as matrices
 
@@ -1777,6 +1705,143 @@ theorem gellMannMatrix_linearIndependent : LinearIndependent ℂ gellMannMatrix 
         smul_eq_mul, Complex.ext_iff] at e01 e10 e02 e20 e12 e21 e00 e11
   intro a
   fin_cases a <;> (apply Complex.ext <;> simp_all <;> linarith)
+
+/-! #### Brick 3 — Jacobi via the matrix bridge
+
+The matrix algebra `Matrix (Fin 3) (Fin 3) ℂ` inherits the Jacobi identity
+from Mathlib's `LieAlgebra.ofAssociativeAlgebra` instance. Together with the
+matrix-commutator bridge (`gellMannMatrix_bracket_eq`) and the linear
+independence of the eight Gell-Mann matrices, this transfers the matrix
+Jacobi onto the `gellMann` structure-constant table — proving
+`SatisfiesJacobi gellMann` *structurally*, without any case-bash over `8⁴`
+index quadruples (or even `8³` triples).
+
+The transfer is a four-step composition:
+* `gMM_doubleBracket` expands `⁅⁅λ_b, λ_c⁆, λ_d⁆` via the bridge applied
+  twice, into `(2i)² · ∑ a (∑ p, g(apd) · g(pbc)) · λ_a`.
+* `gMM_jacobi` is the matrix Jacobi identity in the `⁅⁅·,·⁆,·⁆` cyclic form,
+  derived from Mathlib's `lie_jacobi` and `lie_skew`.
+* `gMM_jacobi_expand` combines the three cyclic terms into a single
+  `(2i)² · ∑ a (jacSumC a i j k) · λ_a = 0`.
+* The capstone applies `gellMannMatrix_linearIndependent` to extract
+  per-`a` coefficient vanishing, divides out `(2i)² ≠ 0`, and casts the
+  resulting `ℂ` identity back to `ℝ`. -/
+
+/-- The double-bracket of three Gell-Mann matrices, expanded via the bridge
+    applied twice. Each cyclic term of the matrix Jacobi takes this form. -/
+private theorem gMM_doubleBracket (b c d : Fin 8) :
+    ⁅⁅gellMannMatrix b, gellMannMatrix c⁆, gellMannMatrix d⁆
+    = (2 * Complex.I) ^ 2 • ∑ a : Fin 8,
+        (∑ p : Fin 8, (gellMann a p d : ℂ) * (gellMann p b c : ℂ))
+          • gellMannMatrix a := by
+  rw [gellMannMatrix_bracket_eq b c, smul_lie, sum_lie]
+  simp_rw [smul_lie, gellMannMatrix_bracket_eq]
+  simp_rw [smul_comm (↑(gellMann _ b c) : ℂ) (2 * Complex.I)]
+  rw [← Finset.smul_sum]
+  rw [show (2 * Complex.I) ^ 2 = (2 * Complex.I) * (2 * Complex.I) by ring]
+  rw [← SemigroupAction.mul_smul (2 * Complex.I) (2 * Complex.I)]
+  congr 1
+  simp_rw [Finset.smul_sum, smul_smul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [← Finset.sum_smul]
+  congr 1
+  refine Finset.sum_congr rfl fun p _ => ?_
+  ring
+
+/-- The matrix Jacobi identity at three Gell-Mann matrices in the `⁅⁅·,·⁆,·⁆`
+    cyclic form. Derived from Mathlib's `lie_jacobi` (the `⁅·,⁅·,·⁆⁆` form) by
+    applying `lie_skew` to each outer bracket and rebalancing with `abel`. -/
+private theorem gMM_jacobi (i j k : Fin 8) :
+    ⁅⁅gellMannMatrix i, gellMannMatrix j⁆, gellMannMatrix k⁆
+    + ⁅⁅gellMannMatrix j, gellMannMatrix k⁆, gellMannMatrix i⁆
+    + ⁅⁅gellMannMatrix k, gellMannMatrix i⁆, gellMannMatrix j⁆ = 0 := by
+  have h := lie_jacobi (gellMannMatrix i) (gellMannMatrix j) (gellMannMatrix k)
+  rw [show ⁅⁅gellMannMatrix i, gellMannMatrix j⁆, gellMannMatrix k⁆
+        = -⁅gellMannMatrix k, ⁅gellMannMatrix i, gellMannMatrix j⁆⁆ from by
+        rw [← lie_skew],
+      show ⁅⁅gellMannMatrix j, gellMannMatrix k⁆, gellMannMatrix i⁆
+        = -⁅gellMannMatrix i, ⁅gellMannMatrix j, gellMannMatrix k⁆⁆ from by
+        rw [← lie_skew],
+      show ⁅⁅gellMannMatrix k, gellMannMatrix i⁆, gellMannMatrix j⁆
+        = -⁅gellMannMatrix j, ⁅gellMannMatrix k, gellMannMatrix i⁆⁆ from by
+        rw [← lie_skew]]
+  linear_combination (norm := abel) -h
+
+/-- The structure-constant Jacobi sum at `(a, i, j, k)`, cast to `ℂ`. This is
+    the inner coefficient that surfaces when the three cyclic double-brackets
+    of the matrix Jacobi are expanded via `gMM_doubleBracket` and combined. -/
+private noncomputable def jacSumC (a i j k : Fin 8) : ℂ :=
+  ∑ p : Fin 8,
+    ((gellMann a p k : ℂ) * (gellMann p i j : ℂ)
+      + (gellMann a p i : ℂ) * (gellMann p j k : ℂ)
+      + (gellMann a p j : ℂ) * (gellMann p k i : ℂ))
+
+/-- The matrix Jacobi identity `⁅⁅·,·⁆,·⁆ + cyc = 0` rewritten via the bridge:
+    the three cyclic terms combine into a single sum over `a` of `jacSumC`
+    times `λ_a`, scaled by `(2i)²`. This is the form that meets linear
+    independence in the capstone. -/
+private theorem gMM_jacobi_expand (i j k : Fin 8) :
+    (2 * Complex.I) ^ 2 • ∑ a : Fin 8, jacSumC a i j k • gellMannMatrix a = 0 := by
+  have hjac := gMM_jacobi i j k
+  rw [gMM_doubleBracket i j k, gMM_doubleBracket j k i, gMM_doubleBracket k i j]
+    at hjac
+  rw [← smul_add, ← smul_add, ← Finset.sum_add_distrib,
+      ← Finset.sum_add_distrib] at hjac
+  convert hjac using 2
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [← add_smul, ← add_smul]
+  congr 1
+  simp [jacSumC, Finset.sum_add_distrib]
+
+/-- **The `su(3)` structure constants satisfy the Jacobi condition** — derived
+    structurally from the matrix-commutator bridge rather than by exhausting
+    `8⁴` index quadruples.
+
+    The proof is a four-step composition: the matrix Jacobi (free on
+    `Matrix (Fin 3) (Fin 3) ℂ`, inherited from `LieAlgebra.ofAssociativeAlgebra`)
+    expands via the bridge twice (`gMM_doubleBracket × 3`, combined in
+    `gMM_jacobi_expand`) into `(2i)² · ∑_a (jacSumC a i j k) · λ_a = 0`. Linear
+    independence of the eight `gellMannMatrix` (`gellMannMatrix_linearIndependent`)
+    extracts per-`a` coefficient vanishing; `(2i)² ≠ 0` divides out; and
+    `Complex.ofReal` casts the resulting `ℂ`-identity back to `ℝ` — exactly the
+    `SatisfiesJacobi gellMann` form.
+
+    With `gellMann_isAntisym` this certifies the Gell-Mann table is a genuine
+    Lie-algebra structure-constant system. The earlier eight `8³`-case slices
+    (`jacAt0 … jacAt7`) are retired in favour of this structural route. -/
+theorem gellMann_satisfiesJacobi : SatisfiesJacobi gellMann := by
+  intro a i j k
+  have hjac := gMM_jacobi_expand i j k
+  rw [Finset.smul_sum] at hjac
+  simp_rw [smul_smul] at hjac
+  -- Apply linear independence to extract the (2i)² · jacSumC coefficient.
+  have hLI := Fintype.linearIndependent_iff.mp gellMannMatrix_linearIndependent
+    (fun a => (2 * Complex.I) ^ 2 * jacSumC a i j k) hjac a
+  have h2I_ne : ((2 * Complex.I) ^ 2 : ℂ) ≠ 0 := by simp [Complex.ext_iff]
+  have hC : jacSumC a i j k = 0 :=
+    (mul_eq_zero.mp hLI).resolve_left h2I_ne
+  -- Cast the ℂ-valued vanishing back to ℝ via `push_cast`.
+  have hReal : ((∑ p, (gellMann a p k * gellMann p i j
+                       + gellMann a p i * gellMann p j k
+                       + gellMann a p j * gellMann p k i) : ℝ) : ℂ) = 0 := by
+    push_cast
+    convert hC using 1
+  exact_mod_cast hReal
+
+/-- **`su(3)` as a valid structure-constant table** — the Gell-Mann table
+    bundled with its antisymmetry and (matrix-derived) Jacobi proofs. -/
+noncomputable def su3ValidSC : ValidSC 8 :=
+  ⟨gellMann, gellMann_isAntisym, gellMann_satisfiesJacobi⟩
+
+/-- **The QCD gauge algebra `su(3)` as a Mathlib `LieAlgebra ℝ`.** Obtained
+    purely by instance resolution through the generic `ValidSC` machine: the
+    structure-constant table, once shown antisymmetric and Jacobi-satisfying,
+    mints the full Lie-algebra structure. The eight gluon generators of the
+    strong interaction, as a kernel-checked Lie algebra — with the Jacobi
+    identity flowing structurally from the matrix commutator rather than from
+    a heartbeat-budgeted case-bash. -/
+noncomputable example : LieAlgebra ℝ su3ValidSC.Carrier := inferInstance
 
 end GaugeLieAlgebra
 
