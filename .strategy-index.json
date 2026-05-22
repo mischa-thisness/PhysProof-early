@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-22T09:59:47.130795",
+  "generated": "2026-05-22T10:26:49.679815",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16014,6 +16014,45 @@
         "linear_combination (monomial) * hjac",
         "(i,j,k)"
       ]
+    },
+    {
+      "description": "**Worked.** The `ValidSC` structure design. Bundling the table with its two",
+      "session": 457,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ValidSC"
+      ]
+    },
+    {
+      "description": "**Didn't.** The first design \u2014 `def lieAlgebra` taking the two proofs as",
+      "session": 457,
+      "heading": "What worked",
+      "sorry_refs": [
+        "def lieAlgebra"
+      ]
+    },
+    {
+      "description": "**Bundle data + proofs into a `structure` to make dependent instances",
+      "session": 457,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "structure"
+      ]
+    },
+    {
+      "description": "**`linear_combination` works over `Fin n \u2192 \u211d`.** The function type is a",
+      "session": 457,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "linear_combination",
+        "Fin n \u2192 \u211d"
+      ]
+    },
+    {
+      "description": "*describes* an interface and one that *is* one.",
+      "session": 457,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -18262,41 +18301,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "retro:curvature",
-      "description": "[auto] Key lemma -- referenced by 37 other sorrys in strategies or blockers"
-    },
-    {
-      "type": "strategy",
-      "context": "session_454",
-      "description": "session 454: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral-reconstruction",
-      "description": "iteration 2 \u2014 regime PROOF/riemann, 0 attackable sorrys. Recon: charter build-queue + the recurring 'Layer 1 spectral reconstruction T=\u222b\u03bbdE' carry-forward (riemann-relevant: feeds berry_keating_spectral_bridge)"
-    },
-    {
-      "type": "strategy",
-      "context": "session_455",
-      "description": "session 455: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "gauge-lie-algebra",
-      "description": "iteration 3 \u2014 generic structure-constant Jacobi: SatisfiesJacobi predicate + bracketSC_jacobi_of_satisfiesJacobi (the framework capstone \u2014 makes GaugeLieAlgebra mint a Lie algebra from any valid structure constants, not just su(2) by hand-expansion)"
-    },
-    {
-      "type": "strategy",
-      "context": "session_456",
-      "description": "session 456: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "gauge-lie-algebra",
-      "description": "iteration 4 \u2014 proving the generic capstone bracketSC_jacobi_of_satisfiesJacobi: expand the 3 cyclic double-brackets to quadruple sums, reorder to a common X\u1d62Y\u2c7cZ\u2096 basis, factor, apply SatisfiesJacobi pointwise \u2192 0"
-    },
-    {
       "type": "strategy",
       "context": "session456_iter4",
       "description": "Generic Jacobi capstone bracketSC_jacobi_of_satisfiesJacobi. Plan: helper bracketSC_double_expand (quadruple-sum expand) + nested-sum reindex. Found Finset.sum_comm_cycle in Mathlib \u2014 the 3-fold cyclic reindex the plan needs."
@@ -18305,6 +18309,16 @@
       "type": "pattern",
       "context": "rewrite-under-Finset.sum-binder",
       "description": "conv => ext fails on Finset.sum (it is an application, not a lambda: 'function or arrow expected'). Use rw [show LHS=RHS from Finset.sum_congr rfl fun _ _ => h] \u2014 the show ascription resolves the inner lemma's metavariables."
+    },
+    {
+      "type": "strategy",
+      "context": "session_457",
+      "description": "session 457: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session457_iter5",
+      "description": "0 attackable sorrys \u2014 charter construction. Extend the closed GaugeLieAlgebra arc: prove generic bracketSC_leibniz (last generic Lie axiom) from the s456 Jacobi capstone, then SCCarrier.lieRing/lieAlgebra defs \u2014 any valid structure-constant table mints a Mathlib LieAlgebra."
     }
   ],
   "effectiveness": [
@@ -22511,10 +22525,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2251,
+    "journal_insights": 2256,
     "successful_attempts": 299,
     "failed_attempts": 21,
-    "activity_events": 9,
+    "activity_events": 4,
     "effectiveness_scored": 279
   },
   "by_module": {

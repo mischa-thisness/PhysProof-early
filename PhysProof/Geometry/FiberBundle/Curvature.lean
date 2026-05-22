@@ -968,6 +968,14 @@ theorem bracketSC_smul_right (f : StructureConstants n) (r : ℝ) (X Y : Fin n �
   refine Finset.sum_congr rfl fun c _ => ?_
   ring
 
+/-- The structure-constant bracket negates with its left argument:
+    `[-X, Y] = -[X, Y]`. The `r = -1` instance of `bracketSC_smul_left`. -/
+theorem bracketSC_neg_left (f : StructureConstants n) (X Y : Fin n → ℝ) :
+    bracketSC f (-X) Y = - bracketSC f X Y := by
+  have h := bracketSC_smul_left f (-1) X Y
+  simp only [neg_one_smul] at h
+  exact h
+
 /-- Structure constants are *bracket-antisymmetric* if swapping the two algebra
     slots negates: `f a b c = - f a c b`. This is the structure-constant form of
     the antisymmetry `[e_b, e_c] = -[e_c, e_b]` of a Lie bracket. -/
@@ -1133,6 +1141,27 @@ theorem bracketSC_jacobi_of_satisfiesJacobi (f : StructureConstants n)
     exact hf a i j k
   linear_combination (X i * Y j * Z k) * hjac
 
+/-- **The Leibniz identity for `bracketSC`** — the Jacobi identity in the form
+    Mathlib's `LieRing` typeclass consumes (`leibniz_lie`):
+    `[X,[Y,Z]] = [[X,Y],Z] + [Y,[X,Z]]`. Derived generically from
+    `bracketSC_jacobi_of_satisfiesJacobi` together with the skew-symmetry
+    `bracketSC_skew` and `bracketSC_neg_left`. With the additivity lemmas and
+    `bracketSC_self` it discharges every `LieRing` axiom — see `SCCarrier.lieRing`. -/
+theorem bracketSC_leibniz (f : StructureConstants n) (ha : IsAntisym f)
+    (hf : SatisfiesJacobi f) (X Y Z : Fin n → ℝ) :
+    bracketSC f X (bracketSC f Y Z)
+      = bracketSC f (bracketSC f X Y) Z + bracketSC f Y (bracketSC f X Z) := by
+  have hjac := bracketSC_jacobi_of_satisfiesJacobi f hf X Y Z
+  have h1 : bracketSC f X (bracketSC f Y Z)
+          = - bracketSC f (bracketSC f Y Z) X :=
+    bracketSC_skew f ha X (bracketSC f Y Z)
+  have h2 : bracketSC f (bracketSC f Z X) Y
+          = bracketSC f Y (bracketSC f X Z) := by
+    rw [bracketSC_skew f ha Z X, bracketSC_neg_left,
+        bracketSC_skew f ha (bracketSC f X Z) Y, neg_neg]
+  rw [h1, ← h2]
+  linear_combination -hjac
+
 /-- The genuine **`su(2)` Lie bracket**: the structure-constant bracket for the
     Levi-Civita symbol. -/
 noncomputable def su2Bracket (X Y : Fin 3 → ℝ) : Fin 3 → ℝ := bracketSC epsilon X Y
@@ -1281,6 +1310,79 @@ example : (Bracket.bracket : Su2 → Su2 → Su2) = su2Bracket := rfl
 
 end Su2
 
+/-! #### Generic Lie algebra from any structure-constant table (session 457)
+
+`Su2` above bundles *one* structure-constant table (`epsilon`) into Mathlib's
+`LieRing` / `LieAlgebra`. The generic Jacobi capstone
+`bracketSC_jacobi_of_satisfiesJacobi` and the generic Leibniz identity
+`bracketSC_leibniz` make the bundling itself generic: *any* bracket-antisymmetric
+`f` satisfying `SatisfiesJacobi` mints a Mathlib Lie algebra. This is the payoff
+the s455 journal named — the predicate `SatisfiesJacobi` is the complete
+interface between a structure-constant table and a Lie algebra.
+
+`ValidSC` bundles a table with its two proofs, so the Lie-algebra structure on
+the carrier is carried by genuine `instance`s — the proofs travel inside the
+bundle, leaving no free hypotheses. A dedicated carrier `ValidSC.Carrier` is
+required for the same reason `Su2` is: `Fin n → ℝ` already carries the *abelian*
+`LieRing`, and the genuine bracket cannot share that carrier. -/
+
+/-- A **valid structure-constant table**: a table `f` bundled with proofs that it
+    is bracket-antisymmetric and satisfies the Jacobi condition. Bundling the
+    proofs lets the Lie-algebra structure on the carrier be genuine `instance`s. -/
+structure ValidSC (n : ℕ) where
+  /-- The structure-constant table. -/
+  f : StructureConstants n
+  /-- The table is bracket-antisymmetric: `f a b c = - f a c b`. -/
+  antisym : IsAntisym f
+  /-- The table satisfies the structure-constant Jacobi condition. -/
+  jacobi : SatisfiesJacobi f
+
+namespace ValidSC
+
+/-- The Lie-algebra carrier of a valid structure-constant table — a type synonym
+    for `Fin n → ℝ` holding the genuine non-abelian `bracketSC v.f`. -/
+def Carrier {n : ℕ} (_v : ValidSC n) : Type := Fin n → ℝ
+
+instance {n : ℕ} (v : ValidSC n) : AddCommGroup v.Carrier :=
+  inferInstanceAs (AddCommGroup (Fin n → ℝ))
+
+noncomputable instance {n : ℕ} (v : ValidSC n) : Module ℝ v.Carrier :=
+  inferInstanceAs (Module ℝ (Fin n → ℝ))
+
+/-- The bracket on `v.Carrier` is the genuine structure-constant bracket
+    `bracketSC v.f`, NOT the abelian commutator `Fin n → ℝ` would otherwise carry. -/
+instance {n : ℕ} (v : ValidSC n) : Bracket v.Carrier v.Carrier :=
+  ⟨bracketSC v.f⟩
+
+/-- **Any valid structure-constant table is a Lie ring.** Every `LieRing` axiom is
+    discharged by a generic `bracketSC_*` lemma (`bracketSC_add_left`/`_right`,
+    `bracketSC_self`, `bracketSC_leibniz`). The bundled proofs `antisym` and
+    `jacobi` are exactly the structure-constant interface; this instance is the
+    proof the interface is sufficient. -/
+noncomputable instance instLieRing {n : ℕ} (v : ValidSC n) : LieRing v.Carrier where
+  add_lie := bracketSC_add_left v.f
+  lie_add := bracketSC_add_right v.f
+  lie_self := bracketSC_self v.f v.antisym
+  leibniz_lie := bracketSC_leibniz v.f v.antisym v.jacobi
+
+/-- **... and a Lie algebra over ℝ.** The bracket is ℝ-bilinear (`lie_smul` via
+    `bracketSC_smul_right`), completing `v.Carrier` as a Mathlib `LieAlgebra ℝ`. -/
+noncomputable instance instLieAlgebra {n : ℕ} (v : ValidSC n) :
+    LieAlgebra ℝ v.Carrier where
+  lie_smul := bracketSC_smul_right v.f
+
+end ValidSC
+
+/-- `su(2)` as a valid structure-constant table: the Levi-Civita `epsilon` with
+    its antisymmetry and Jacobi proofs. -/
+noncomputable def su2ValidSC : ValidSC 3 :=
+  ⟨epsilon, epsilon_isAntisym, su2_satisfiesJacobi⟩
+
+/-- Sanity check: `su(2)` recovered through the generic construction. Its carrier
+    is a `LieAlgebra ℝ` purely by instance resolution — the same `su(2)` as `Su2`,
+    obtained from the generic `ValidSC` machine rather than hand-built instances. -/
+noncomputable example : LieAlgebra ℝ su2ValidSC.Carrier := inferInstance
+
 end GaugeLieAlgebra
 
 end PhysProof
@@ -1327,6 +1429,10 @@ assert_no_sorry su2_satisfiesJacobi
 assert_no_sorry sum_reindex4
 assert_no_sorry bracketSC_double_expand
 assert_no_sorry bracketSC_jacobi_of_satisfiesJacobi
+assert_no_sorry bracketSC_neg_left
+assert_no_sorry bracketSC_leibniz
+assert_no_sorry ValidSC.instLieRing
+assert_no_sorry ValidSC.instLieAlgebra
 assert_no_sorry fieldStrengthBracket_antisymm
 assert_no_sorry fieldStrengthBracket_diag
 assert_no_sorry fieldStrengthBracket_ne_zero

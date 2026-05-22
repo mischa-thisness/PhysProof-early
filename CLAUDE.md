@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-22T10:00:08-06:00 -->
+<!-- Last updated: 2026-05-22T10:27:11-06:00 -->
 
 ## Current Project State
 
@@ -747,17 +747,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       456 sessions
+       457 sessions
 
 ### Next Priority
-- **su(3)** — instantiate `bracketSC` with the Gell-Mann structure constants
-  `f^{abc}` and prove `SatisfiesJacobi`. See Open questions for the case-count
-  concern.
+- **su(3) via `ValidSC`.** Build `gellMann : StructureConstants 8` (the Gell-Mann
+  structure constants), prove `IsAntisym gellMann` and `SatisfiesJacobi gellMann`,
+  and `⟨gellMann, _, _⟩ : ValidSC 8` is the QCD gauge algebra — `LieRing` and
+  `LieAlgebra` for free. **The value of this iteration:** su(3) is now reduced to
+  exactly two proofs; the Lie-algebra structure is automatic.
 - The Layer-1 unbounded-operator spectral theorem (build-queue #1).
-- The `dω` exterior derivative on 𝔤-valued forms — the brick that, with the
-  genuine bracket, would let `CurvatureForm` carry real content.
-
-### Predictions for next session
-
-- **su(3) `SatisfiesJacobi`**: the `su2_satisfiesJacobi` route was an 81-case
-  `fin_case
+- The `dω` exterior derivative on 𝔤-valued fo

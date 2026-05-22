@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b96a8"/>
+    </marker>
+    <linearGradient id="bg7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10141b"/>
+      <stop offset="1" stop-color="#0a0d12"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg7)"/>
+  <rect x="0" y="0" width="900" height="3" fill="#7fc8a0"/>
+
+  <text x="28" y="33" font-size="19" font-weight="700" fill="#e8edf4">Session 457</text>
+  <text x="170" y="33" font-size="19" fill="#8b96a8">the generic Lie algebra</text>
+  <text x="874" y="21" font-size="10.5" fill="#7fc8a0" text-anchor="end">iteration 5 · GaugeLieAlgebra framework</text>
+  <text x="874" y="37" font-size="10.5" fill="#6fd3e0" text-anchor="end">ValidSC ⊢ any valid table → LieAlgebra ℝ · build clean</text>
+  <line x1="28" y1="47" x2="874" y2="47" stroke="#2a3140" stroke-width="1"/>
+
+  <!-- LEFT: the last generic Lie axiom -->
+  <text x="34" y="72" font-size="11" font-weight="700" fill="#6fd3e0" letter-spacing="0.8">THE LAST GENERIC LIE AXIOM</text>
+  <text x="46" y="97" font-size="9.5" fill="#7c8699" font-family="monospace">bracketSC_leibniz —</text>
+  <text x="48" y="126" font-size="14" fill="#c4cdd9" font-family="monospace">[<tspan fill="#6fd3e0">X</tspan>,[<tspan fill="#f0b072">Y</tspan>,<tspan fill="#7fc8a0">Z</tspan>]]</text>
+  <text x="66" y="152" font-size="14" fill="#c4cdd9" font-family="monospace">=  [[<tspan fill="#6fd3e0">X</tspan>,<tspan fill="#f0b072">Y</tspan>],<tspan fill="#7fc8a0">Z</tspan>]</text>
+  <text x="66" y="176" font-size="14" fill="#c4cdd9" font-family="monospace">+  [<tspan fill="#f0b072">Y</tspan>,[<tspan fill="#6fd3e0">X</tspan>,<tspan fill="#7fc8a0">Z</tspan>]]</text>
+  <text x="46" y="202" font-size="9.5" fill="#6b7689">the Jacobi identity in Mathlib `LieRing` form —</text>
+  <text x="46" y="215" font-size="9.5" fill="#6b7689">derived generically from the s456 capstone</text>
+
+  <!-- CENTRE: the ValidSC bundle -->
+  <text x="468" y="72" font-size="11" font-weight="700" fill="#8b96a8" letter-spacing="0.8" text-anchor="middle">ANY VALID TABLE → LIE ALGEBRA</text>
+
+  <rect x="378" y="84" width="180" height="66" rx="6" fill="#11202a" stroke="#6fd3e0" stroke-width="1.5"/>
+  <text x="468" y="101" font-size="11" font-weight="700" fill="#9fd9e8" text-anchor="middle" font-family="monospace">structure ValidSC</text>
+  <text x="392" y="117" font-size="8.5" fill="#c4cdd9" font-family="monospace">f       : StructureConstants n</text>
+  <text x="392" y="130" font-size="8.5" fill="#c4cdd9" font-family="monospace">antisym : IsAntisym f</text>
+  <text x="392" y="143" font-size="8.5" fill="#c4cdd9" font-family="monospace">jacobi  : SatisfiesJacobi f</text>
+
+  <line x1="468" y1="150" x2="468" y2="166" stroke="#8b96a8" stroke-width="1.5" marker-end="url(#a7)"/>
+
+  <rect x="366" y="168" width="204" height="38" rx="6" fill="#11241a" stroke="#7fc8a0" stroke-width="1.5"/>
+  <text x="468" y="184" font-size="10" font-weight="700" fill="#9fe0bd" text-anchor="middle" font-family="monospace">instLieRing · instLieAlgebra ℝ</text>
+  <text x="468" y="197" font-size="8.5" fill="#8b96a8" text-anchor="middle">v.Carrier is a Mathlib Lie algebra — genuine instances</text>
+
+  <!-- RIGHT: the arc closes -->
+  <line x1="600" y1="58" x2="600" y2="222" stroke="#2a3140" stroke-width="1"/>
+  <text x="742" y="72" font-size="11" font-weight="700" fill="#7fc8a0" letter-spacing="0.8" text-anchor="middle">THE ARC CLOSES — s455→457</text>
+
+  <circle cx="630" cy="95" r="4" fill="none" stroke="#5a6475" stroke-width="1.6"/>
+  <text x="644" y="92" font-size="10" fill="#8b96a8">s455 — the predicate</text>
+  <text x="644" y="105" font-size="9" fill="#5a6475" font-family="monospace">SatisfiesJacobi</text>
+
+  <circle cx="630" cy="127" r="4" fill="none" stroke="#5a6475" stroke-width="1.6"/>
+  <text x="644" y="124" font-size="10" fill="#8b96a8">s456 — the generic capstone</text>
+  <text x="644" y="137" font-size="9" fill="#5a6475" font-family="monospace">bracketSC_jacobi_of_satisfiesJacobi</text>
+
+  <rect x="612" y="150" width="256" height="34" rx="6" fill="#11241a" stroke="#7fc8a0" stroke-width="1.8"/>
+  <circle cx="630" cy="167" r="4" fill="#7fc8a0"/>
+  <text x="644" y="164" font-size="10" font-weight="700" fill="#9fe0bd">s457 — generic Leibniz + ValidSC</text>
+  <text x="644" y="177" font-size="9" fill="#c4cdd9" font-family="monospace">su2ValidSC.Carrier : LieAlgebra ℝ ✓</text>
+
+  <text x="742" y="219" font-size="9.5" fill="#6b7689" text-anchor="middle">the interface is load-bearing — `inferInstance` finds 𝔤</text>
+
+  <!-- metrics -->
+  <line x1="28" y1="240" x2="874" y2="240" stroke="#2a3140" stroke-width="1"/>
+  <text x="451" y="259" font-size="10" fill="#7c8699" text-anchor="middle">7 new declarations · sorry-free · axiom-clean (propext / Classical.choice / Quot.sound) · build clean 8534 jobs · arc s455–457 closed</text>
+
+  <!-- caption -->
+  <line x1="28" y1="273" x2="874" y2="273" stroke="#2a3140" stroke-width="1"/>
+  <text x="451" y="290" font-size="10.5" fill="#8b96a8" text-anchor="middle">iteration 5 — a predicate that described an interface now is one; su(3) is reduced to a table plus two proofs</text>
+</svg>
