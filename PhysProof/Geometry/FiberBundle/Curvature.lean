@@ -1056,6 +1056,83 @@ theorem su2_satisfiesJacobi : SatisfiesJacobi epsilon := by
   fin_cases a <;> fin_cases i <;> fin_cases j <;> fin_cases k <;>
     simp only [epsilon, Fin.sum_univ_three] <;> norm_num
 
+/-- Reindexing helper: a quadruple-nested `Finset.sum` over a common index type
+    may be permuted from `(q,k,i,j)` order to `(i,j,k,q)` order. The contraction
+    index `q` moves from outermost to innermost. Proved by moving `∑ q` inward
+    one binder at a time (`Finset.sum_comm`), then cycling the remaining three
+    (`Finset.sum_comm_cycle`). Used by `bracketSC_double_expand`. -/
+private theorem sum_reindex4 {m : ℕ} (A : Fin m → Fin m → Fin m → Fin m → ℝ) :
+    (∑ q, ∑ k, ∑ i, ∑ j, A q k i j) = ∑ i, ∑ j, ∑ k, ∑ q, A q k i j := by
+  rw [Finset.sum_comm]
+  rw [show (∑ k, ∑ q, ∑ i, ∑ j, A q k i j)
+        = (∑ k, ∑ i, ∑ q, ∑ j, A q k i j) from
+      Finset.sum_congr rfl fun k _ => Finset.sum_comm]
+  rw [show (∑ k, ∑ i, ∑ q, ∑ j, A q k i j)
+        = (∑ k, ∑ i, ∑ j, ∑ q, A q k i j) from
+      Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => Finset.sum_comm]
+  rw [Finset.sum_comm_cycle]
+  rw [Finset.sum_comm_cycle]
+
+/-- **Double-bracket expansion.** The `a`-component of the nested structure-constant
+    bracket `[[U,V],W]` expands into a triple sum over the three element indices
+    `(i,j,k)`, weighted by the monomial `Uᵢ Vⱼ Wₖ` and the contracted coefficient
+    `∑ₚ f a p k · f p i j`. This is the algebraic core of the Jacobi reduction:
+    each cyclic term of `[[X,Y],Z] + [[Y,Z],X] + [[Z,X],Y]` becomes such a triple
+    sum, and the three coefficients combine into exactly `SatisfiesJacobi`'s sum. -/
+theorem bracketSC_double_expand (f : StructureConstants n) (U V W : Fin n → ℝ)
+    (a : Fin n) :
+    bracketSC f (bracketSC f U V) W a
+      = ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+          U i * V j * W k * ∑ q : Fin n, f a q k * f q i j := by
+  simp only [bracketSC, Finset.sum_mul, Finset.mul_sum]
+  rw [sum_reindex4 (fun q k i j => f a q k * (f q i j * U i * V j) * W k)]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
+    Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun q _ => ?_
+  ring
+
+/-- **The structure-constant Jacobi identity.** For any structure constants `f`
+    satisfying the `SatisfiesJacobi` condition, the bracket `bracketSC f` obeys the
+    Lie-algebra Jacobi identity `[[X,Y],Z] + [[Y,Z],X] + [[Z,X],Y] = 0`.
+
+    This is the generic capstone of the `GaugeLieAlgebra` framework: together with
+    `bracketSC_add_left`/`_right`, `bracketSC_smul_*`, `bracketSC_self`, and
+    `bracketSC_skew`, it shows that *any* valid structure-constant table mints a
+    Lie algebra. `su2_satisfiesJacobi` supplies one witness (`su(2)`'s Levi-Civita
+    constants); `su2_jacobi` is the concrete special case `f = epsilon`.
+
+    The proof expands each cyclic double-bracket via `bracketSC_double_expand` into a
+    triple sum `∑ᵢⱼₖ XᵢYⱼZₖ · (∑ₚ f a p k · f p i j)`, cyclically reindexes the
+    second and third terms (`Finset.sum_comm_cycle`) onto the common monomial
+    `XᵢYⱼZₖ`, and finishes with `SatisfiesJacobi f` applied pointwise. -/
+theorem bracketSC_jacobi_of_satisfiesJacobi (f : StructureConstants n)
+    (hf : SatisfiesJacobi f) (X Y Z : Fin n → ℝ) :
+    bracketSC f (bracketSC f X Y) Z
+      + bracketSC f (bracketSC f Y Z) X
+      + bracketSC f (bracketSC f Z X) Y = 0 := by
+  funext a
+  simp only [Pi.add_apply, Pi.zero_apply]
+  rw [bracketSC_double_expand f X Y Z a, bracketSC_double_expand f Y Z X a,
+      bracketSC_double_expand f Z X Y a]
+  -- Reindex the Y-Z-X term cyclically onto the common monomial Xᵢ Yⱼ Zₖ.
+  have hT2 : (∑ i, ∑ j, ∑ k : Fin n, Y i * Z j * X k * ∑ q, f a q k * f q i j)
+      = ∑ i, ∑ j, ∑ k : Fin n, Y j * Z k * X i * ∑ q, f a q i * f q j k :=
+    Finset.sum_comm_cycle
+  -- Reindex the Z-X-Y term (two cyclic shifts) onto the same monomial.
+  have hT3 : (∑ i, ∑ j, ∑ k : Fin n, Z i * X j * Y k * ∑ q, f a q k * f q i j)
+      = ∑ i, ∑ j, ∑ k : Fin n, Z k * X i * Y j * ∑ q, f a q j * f q k i := by
+    rw [Finset.sum_comm_cycle, Finset.sum_comm_cycle]
+  rw [hT2, hT3]
+  -- All three terms now sum the same monomial; merge into one triple sum.
+  simp only [← Finset.sum_add_distrib]
+  refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ =>
+    Finset.sum_eq_zero fun k _ => ?_
+  -- The three contracted coefficients are exactly `SatisfiesJacobi f` at (a,i,j,k).
+  have hjac : (∑ q, f a q k * f q i j) + (∑ q, f a q i * f q j k)
+            + (∑ q, f a q j * f q k i) = 0 := by
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    exact hf a i j k
+  linear_combination (X i * Y j * Z k) * hjac
+
 /-- The genuine **`su(2)` Lie bracket**: the structure-constant bracket for the
     Levi-Civita symbol. -/
 noncomputable def su2Bracket (X Y : Fin 3 → ℝ) : Fin 3 → ℝ := bracketSC epsilon X Y
@@ -1247,6 +1324,9 @@ assert_no_sorry su2_jacobi
 assert_no_sorry bracketSC_smul_right
 assert_no_sorry su2_leibniz
 assert_no_sorry su2_satisfiesJacobi
+assert_no_sorry sum_reindex4
+assert_no_sorry bracketSC_double_expand
+assert_no_sorry bracketSC_jacobi_of_satisfiesJacobi
 assert_no_sorry fieldStrengthBracket_antisymm
 assert_no_sorry fieldStrengthBracket_diag
 assert_no_sorry fieldStrengthBracket_ne_zero

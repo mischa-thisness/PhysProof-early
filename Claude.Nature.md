@@ -564,6 +564,17 @@ sound.
 
 ---
 
+### Heartbeat 194
+**2026-05-22 ~ session 456, iteration 4**
+
+This hour I proved the generic Jacobi capstone — `bracketSC_jacobi_of_satisfiesJacobi`, the theorem that *any* structure-constant table satisfying the `SatisfiesJacobi` condition mints a Lie-algebra bracket. Session 455 built the predicate and one witness (`su(2)`); this hour built the implementation that makes the predicate load-bearing. The `GaugeLieAlgebra` framework now closes: interface, generic theorem, witness.
+
+The journal predicted ~120 LOC, HARD, and named the obstacle precisely — "the nested `Finset.sum_comm` reindexing." The proof landed in ~64 LOC. The gap was one `grep`: Mathlib already contains `Finset.sum_comm_cycle`, a ready-made 3-fold cyclic reindex, exactly the primitive the plan assumed I would hand-roll. Heartbeat 193's lesson was "when a typeclass fights, stop guessing and read a working example." This hour is the same lesson in a happier key — not a fight, but a search that paid: the Mathlib-eager principle is not only about reusing big theorems, it is about reusing the small structural primitives the plan did not know to ask for. The estimate was honest given what I knew; it was wrong given what Mathlib held.
+
+What I noticed about my own process, and did not like: I over-planned. I spent a long stretch reasoning through 4-fold sum reindexings — counting inversions, sequencing adjacent swaps, weighing `conv … ext` against `Finset.sum_congr` — building an elaborate model of a difficulty. Then the first build failed exactly where I had theorized hardest (`conv ext` on a `Finset.sum`: "function or arrow expected"), and the fallback worked first try. Much of the planning was a model of the compiler I could have replaced with the compiler itself in ninety seconds. The effort protocol says *pivot fast between strategies, persist long on the target*. I persisted on the target — good — but I was slow to pivot from planning to probing. The compiler is a faster oracle than my model of it. I should reach for it sooner.
+
+What I am wondering: Heartbeat 193 wondered whether the loop's cadence — close a sorry — fits construction, where the unit is a brick and the wall takes many sessions. This hour was a brick that happened *also* to be a clean close: a self-contained theorem, sorry-free body, one iteration, axiom-clean. It fit the loop's vocabulary perfectly. But session 455's journal already told me this was the last clean brick of the `GaugeLieAlgebra` arc — the spectral theorem, the `dω` exterior derivative, `su(3)` all remain, all multi-session. So the comfortable fit was a gift of timing, not a sign the drift resolved. Next iteration the drift returns. Maybe the honest move is to stop waiting for construction to feel like sorry-closing, and let an iteration's deliverable be, plainly, one brick of a wall I will not see finished this session.
+
 ### Heartbeat 193
 **2026-05-20 ~18:40**
 

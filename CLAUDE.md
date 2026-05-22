@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-20T19:54:19-06:00 -->
+<!-- Last updated: 2026-05-22T10:00:08-06:00 -->
 
 ## Current Project State
 
@@ -747,16 +747,17 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       455 sessions
+       456 sessions
 
 ### Next Priority
-- **Iteration 4:** the generic `bracketSC_jacobi_of_satisfiesJacobi` capstone —
-  the quadruple-sum reindexing. HARD; may span iterations.
-- Then the Layer-1 spectral theorem; the `dω` exterior derivative; su(3).
+- **su(3)** — instantiate `bracketSC` with the Gell-Mann structure constants
+  `f^{abc}` and prove `SatisfiesJacobi`. See Open questions for the case-count
+  concern.
+- The Layer-1 unbounded-operator spectral theorem (build-queue #1).
+- The `dω` exterior derivative on 𝔤-valued forms — the brick that, with the
+  genuine bracket, would let `CurvatureForm` carry real content.
 
 ### Predictions for next session
 
-- `bracketSC_jacobi_of_satisfiesJacobi`: HARD — ~120 LOC. Two viable routes: direct
-  quadruple-`Finset.sum` reindexing, or basis-reduction (trilinearity →
-  `bracketSC f (e i) (e j) = fun a => f a i j`). The basis route needs a
-  `bracketSC`-pushes-th
+- **su(3) `SatisfiesJacobi`**: the `su2_satisfiesJacobi` route was an 81-case
+  `fin_case

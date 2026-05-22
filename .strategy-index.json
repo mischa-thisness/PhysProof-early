@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-20T19:53:57.645454",
+  "generated": "2026-05-22T09:59:47.130795",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -15963,6 +15963,57 @@
       "sorry_refs": [
         "rw"
       ]
+    },
+    {
+      "description": "**Worked.** A single `grep` of Mathlib found `Finset.sum_comm_cycle` \u2014 a",
+      "session": 456,
+      "heading": "What worked",
+      "sorry_refs": [
+        "grep",
+        "Finset.sum_comm_cycle"
+      ]
+    },
+    {
+      "description": "**Didn't.** First build attempt used `conv_lhs => ext k; rw [...]` to rewrite",
+      "session": 456,
+      "heading": "What worked",
+      "sorry_refs": [
+        "conv_lhs => ext k; rw [...]"
+      ]
+    },
+    {
+      "description": "**`Finset.sum_comm_cycle` is the 3-fold cyclic reindex.** As an equation on",
+      "session": 456,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Finset.sum_comm_cycle"
+      ]
+    },
+    {
+      "description": "**4-fold reindex pattern** (`sum_reindex4`): to permute a quadruple sum, move",
+      "session": 456,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "sum_reindex4"
+      ]
+    },
+    {
+      "description": "**Rewriting under a `Finset.sum` binder without `conv`:**",
+      "session": 456,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Finset.sum",
+        "conv"
+      ]
+    },
+    {
+      "description": "**`linear_combination (monomial) * hjac`** closes the per-`(i,j,k)` summand",
+      "session": 456,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "linear_combination (monomial) * hjac",
+        "(i,j,k)"
+      ]
     }
   ],
   "successful_strategies": [
@@ -18234,6 +18285,26 @@
       "type": "strategy",
       "context": "gauge-lie-algebra",
       "description": "iteration 3 \u2014 generic structure-constant Jacobi: SatisfiesJacobi predicate + bracketSC_jacobi_of_satisfiesJacobi (the framework capstone \u2014 makes GaugeLieAlgebra mint a Lie algebra from any valid structure constants, not just su(2) by hand-expansion)"
+    },
+    {
+      "type": "strategy",
+      "context": "session_456",
+      "description": "session 456: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "gauge-lie-algebra",
+      "description": "iteration 4 \u2014 proving the generic capstone bracketSC_jacobi_of_satisfiesJacobi: expand the 3 cyclic double-brackets to quadruple sums, reorder to a common X\u1d62Y\u2c7cZ\u2096 basis, factor, apply SatisfiesJacobi pointwise \u2192 0"
+    },
+    {
+      "type": "strategy",
+      "context": "session456_iter4",
+      "description": "Generic Jacobi capstone bracketSC_jacobi_of_satisfiesJacobi. Plan: helper bracketSC_double_expand (quadruple-sum expand) + nested-sum reindex. Found Finset.sum_comm_cycle in Mathlib \u2014 the 3-fold cyclic reindex the plan needs."
+    },
+    {
+      "type": "pattern",
+      "context": "rewrite-under-Finset.sum-binder",
+      "description": "conv => ext fails on Finset.sum (it is an application, not a lambda: 'function or arrow expected'). Use rw [show LHS=RHS from Finset.sum_congr rfl fun _ _ => h] \u2014 the show ascription resolves the inner lemma's metavariables."
     }
   ],
   "effectiveness": [
@@ -22440,10 +22511,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2245,
+    "journal_insights": 2251,
     "successful_attempts": 299,
     "failed_attempts": 21,
-    "activity_events": 5,
+    "activity_events": 9,
     "effectiveness_scored": 279
   },
   "by_module": {
