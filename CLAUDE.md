@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-22T11:49:08-06:00 -->
+<!-- Last updated: 2026-05-22T15:01:50-06:00 -->
 
 ## Current Project State
 
@@ -747,13 +747,18 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       460 sessions
+       462 sessions
 
 ### Next Priority
-With the doc-freshness signal resolved, the regime is now **LAND** — 0
-attackable sorrys, 0 housekeeping signals. The next iteration redirects to
-charter build-queue work (`docs/YANG-MILLS-CONSTRUCTION.md` §3): the
-build-queue #1 item is the Layer-1 unbounded-operator spectral theorem
-(multi-session). Other named candidates: the `dω` exterior derivative on
-𝔤-valued forms; the matrix-commutator bridge for su(3) (would retire the
-session-459 case-bash build-time tax).
+### Previous predictions
+
+Session 461 predicted brick 2 as MEDIUM ~150-250 LOC, with the key risk named
+as "the rescaled-basis bookkeeping." That risk did *not* materialise — the
+rescaling cancels cleanly (both `gellMann` and `gellMannMatrix` use the same
+`#7 = √3·λ₈`). The unforeseen cost was the i² leaf closer. Prediction
+directionally correct, risk mis-located.
+
+### Predictions for next session
+
+- **Brick 3** (`Curvature.lean`, new): re-derive `gellMann_satisfiesJacobi`
+  from the matrix Jaco

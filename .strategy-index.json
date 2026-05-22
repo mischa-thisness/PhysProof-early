@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-22T11:48:46.986083",
+  "generated": "2026-05-22T15:01:28.287616",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16156,6 +16156,103 @@
       "sorry_refs": [
         "decide"
       ]
+    },
+    {
+      "description": "**Worked: the probe-first discipline.** Before touching the slow-building",
+      "session": 461,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work first time: docstring before a command modifier.** The transplant",
+      "session": 461,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Considered and rejected:** retiring `weighted_stepFun_L2_convergence` this",
+      "session": 461,
+      "heading": "What worked",
+      "sorry_refs": [
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "description": "**Lie algebra by realisation, not by exhaustion.** To equip a finite Lie",
+      "session": 461,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Probe file as a fast API oracle.** When extending a slow-building file with",
+      "session": 461,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced precision on.** The physics literature calls the eight",
+      "session": 461,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was revealing.** The same proof obligation \u2014 the Jacobi identity for",
+      "session": 461,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The i\u00b2 problem \u2014 what didn't work, twice.** The bridge proof reduces, per",
+      "session": 462,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What worked: re/im decomposition.** The fix that landed: close each leaf",
+      "session": 462,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Monolith vs per-`b` \u2014 what didn't work.** I first wrote the bridge as one",
+      "session": 462,
+      "heading": "What worked",
+      "sorry_refs": [
+        "b"
+      ]
+    },
+    {
+      "description": "**A process bug worth naming.** I twice misread a probe build as passing when",
+      "session": 462,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Re/im decomposition closes concrete \u2102-equalities.** When a goal is an",
+      "session": 462,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Per-slice splitting for context-sensitive heartbeat budgets.** A large",
+      "session": 462,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced precision on.** `ring` and `i\u00b2 = -1` is a clean example",
+      "session": 462,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "ring",
+        "i\u00b2 = -1"
+      ]
+    },
+    {
+      "description": "**(b) What was revealing.** The bridge theorem is, in the honest-count sense,",
+      "session": 462,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -18452,6 +18549,56 @@
       "type": "strategy",
       "context": "session_460",
       "description": "session 460: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_461",
+      "description": "session 461: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "weighted_stepFun_L2_convergence",
+      "description": "selected charter build-queue #1: Layer 1 (PVM/spectral theorem). Probing the named Tier-0 axiom + its consumers to find the iteration-sized piece."
+    },
+    {
+      "type": "strategy",
+      "context": "gellMannMatrix",
+      "description": "selected: su(3) matrix-commutator bridge, first brick. Define the 8 Gell-Mann generators as concrete 3x3 complex matrices. Charter Layer 6; heartbeat-197's named path; retires the s459 8x512-case Jacobi build tax (eventually). Fresh construction, no import-graph friction."
+    },
+    {
+      "type": "discovery",
+      "context": "gellMannMatrix",
+      "description": "probe result: approach fully validated. !![...] literals + match-on-Fin-8 compile; Mathlib's LieRing+LieAlgebra-of-associative-ring give Matrix (Fin 3) (Fin 3) \u2102 a free Lie algebra (Jacobi free); commutator = bracket by rfl; Hermitian via ext+fin_cases+simp[conjTranspose_apply]. Only error was a doc"
+    },
+    {
+      "type": "discovery",
+      "context": "gellMannMatrix",
+      "description": "all 6 proof forms validated warning-clean in the probe: Matrix (Fin 3) (Fin 3) \u2102 is a free LieAlgebra \u211d; Hermitian/traceless/skew-Hermitian/2 sanity commutators all close by fin_cases + simp. Transplanting into Curvature.lean now."
+    },
+    {
+      "type": "pattern",
+      "context": "gellMannMatrix",
+      "description": "pattern: Matrix (Fin n) (Fin n) \u2102 is a free LieAlgebra \u211d via Mathlib's LieAlgebra.ofAssociativeAlgebra \u2014 the matrix commutator gives Jacobi with ZERO case analysis. Realising a Lie algebra as matrices imports Jacobi for free; the structure-constant route pays 8x512 cases for the same fact."
+    },
+    {
+      "type": "strategy",
+      "context": "session_462",
+      "description": "session 462: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "gellMannMatrix_bracket_eq",
+      "description": "iteration 2 / brick 2: the bridge theorem. \u2045gellMannMatrix b, gellMannMatrix c\u2046 = (2i)\u00b7\u2211\u2090 gellMann a b c \u2022 gellMannMatrix a \u2014 the verified identification of the matrix commutators with the s458 structure-constant table. Probe-first against the committed Curvature.lean, monolith or per-b split."
+    },
+    {
+      "type": "discovery",
+      "context": "gellMannMatrix_bracket_eq",
+      "description": "diagnosis: Complex.I_sq is reported UNUSED \u2014 simp never produces a bare I^2 for it to rewrite; ring_nf collects I\u00b7I into I^2 only AFTER simp, then ring fails (I^2=-1 is not a ring identity). Fix: route the leaf equalities through Complex.ext_iff \u2014 decompose to re/im, where I never squares (I.re=0, I"
+    },
+    {
+      "type": "discovery",
+      "context": "gellMannMatrix_bracket_eq",
+      "description": "fix validated: the Complex.ext_iff closer builds the I\u00b2-heavy b=1 slice clean (lake exit 0, Build completed). Routing leaf equalities through re/im parts sidesteps I\u00b2 entirely. Building Curvature.lean with all 8 slices."
     }
   ],
   "effectiveness": [
@@ -22658,10 +22805,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2268,
+    "journal_insights": 2283,
     "successful_attempts": 299,
     "failed_attempts": 21,
-    "activity_events": 10,
+    "activity_events": 20,
     "effectiveness_scored": 279
   },
   "by_module": {

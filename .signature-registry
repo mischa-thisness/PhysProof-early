@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-20T16:25:53.721615",
+  "generated": "2026-05-22T14:00:11.450977",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -16320,150 +16320,549 @@
     },
     "LieAlgebraOf.bracket": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 309,
+      "line": 317,
       "kind": "def",
       "signature": "def LieAlgebraOf.bracket {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (_X _Y : LieAlgebraOf G) : LieAlgebraOf G",
       "hash": "bcb2f70b5ac7b9d9"
     },
     "LieAlgValued2Form.zero": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 314,
+      "line": 322,
       "kind": "def",
       "signature": "def LieAlgValued2Form.zero (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (P : Type*) [TopologicalSpace P] : LieAlgValued2Form G P",
       "hash": "38bc48cdb5f3cd2c"
     },
     "CurvatureForm": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 353,
+      "line": 361,
       "kind": "def",
       "signature": "def CurvatureForm {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) : LieAlgValued2Form G P where apply",
       "hash": "595abef583638d6c"
     },
     "CurvatureForm.is_horizontal": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 390,
+      "line": 398,
       "kind": "theorem",
       "signature": "theorem CurvatureForm.is_horizontal {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (p : P) (u : TangentData P) (v : TangentData P) (hv : v \u2208 ConnectionForm.verticalSpace (PB",
       "hash": "85ca0cabf3c50070"
     },
     "CurvatureForm.equivariant": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 414,
+      "line": 422,
       "kind": "theorem",
       "signature": "theorem CurvatureForm.equivariant {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g : G) (p : P) (u v : TangentData P) : (CurvatureForm PB \u03c9).apply (g \u2022 p) \u27e8g \u2022 p, u.coords\u27e9 \u27e8g \u2022 p, v.coords\u27e9 = adjointAction G g\u207b\u00b9 ((CurvatureForm PB \u03c9).apply p u v)",
       "hash": "fa84e51827929205"
     },
     "localFieldStrength": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 445,
+      "line": 453,
       "kind": "def",
       "signature": "noncomputable def localFieldStrength {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (U : Set M) (\u03c3 : PrincipalBundle.LocalSection PB U) : LieAlgValued2Form G M",
       "hash": "7340bdf0b004d170"
     },
     "localFieldStrength_eq_dA_plus_AwedgeA": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 485,
+      "line": 493,
       "kind": "theorem",
       "signature": "theorem localFieldStrength_eq_dA_plus_AwedgeA {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (U : Set M) (\u03c3 : PrincipalBundle.LocalSection PB U) : \u2203 (dA : M \u2192 TangentData M \u2192 TangentData M \u2192 LieAlgebraOf G), \u2200 (x : M) (hx : x \u2208 U) (u v : TangentData M), (localFieldStrength PB \u03c9 U \u03c3).apply x u v = dA x u v + LieAlgebraOf.bracket ((ConnectionForm.loc",
       "hash": "eb57e148c6b21454"
     },
     "covariantExteriorDerivative": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 534,
+      "line": 542,
       "kind": "def",
       "signature": "def covariantExteriorDerivative {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (_\u03c9 : ConnectionForm G P M PB) (_\u03b1 : LieAlgValued2Form G P) : LieAlgValued2Form G P",
       "hash": "35988e43e4454d43"
     },
     "bianchi_identity_bundle": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 560,
+      "line": 568,
       "kind": "theorem",
       "signature": "theorem bianchi_identity_bundle {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) : covariantExteriorDerivative PB \u03c9 (CurvatureForm PB \u03c9) = LieAlgValued2Form.zero G P",
       "hash": "9d6739bc3afe4ce9"
     },
     "RiemannianMetricPlaceholder": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 597,
+      "line": 605,
       "kind": "def",
       "signature": "def RiemannianMetricPlaceholder (_M : Type*) : Type := (\u2115 \u2192 \u211d) \u2192 (\u2115 \u2192 \u211d) \u2192 \u211d /",
       "hash": "bba049958bff4de3"
     },
     "KillingFormPlaceholder": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 603,
+      "line": 611,
       "kind": "def",
       "signature": "def KillingFormPlaceholder (_G : Type*) [Group _G] [TopologicalSpace _G] [IsTopologicalGroup _G] : Type",
       "hash": "312cb9577d758c7e"
     },
     "hodgeStarLieAlg2Form": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 622,
+      "line": 630,
       "kind": "def",
       "signature": "def hodgeStarLieAlg2Form {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (_PB : PrincipalBundle G P M) (_g_metric : RiemannianMetricPlaceholder M) : LieAlgValued2Form G P \u2192 LieAlgValued2Form G P",
       "hash": "b8243d3d9f81f07f"
     },
     "yangMillsActionBundle": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 652,
+      "line": 660,
       "kind": "def",
       "signature": "def yangMillsActionBundle {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (_g_metric : RiemannianMetricPlaceholder M) (_killingForm : KillingFormPlaceholder G) (_\u03c9 : ConnectionForm G P M PB) : \u211d",
       "hash": "89b7445eb031d3d3"
     },
     "IsYangMillsBundle": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 673,
+      "line": 681,
       "kind": "def",
       "signature": "def IsYangMillsBundle {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianMetricPlaceholder M) (_killingForm : KillingFormPlaceholder G) : Prop",
       "hash": "28c8e6801515ddd6"
     },
     "IsSelfDualBundle": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 691,
+      "line": 699,
       "kind": "def",
       "signature": "def IsSelfDualBundle {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianMetricPlaceholder M) : Prop",
       "hash": "30eb2d58a7308f7d"
     },
     "IsAntiSelfDualBundle": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 704,
+      "line": 712,
       "kind": "def",
       "signature": "def IsAntiSelfDualBundle {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianMetricPlaceholder M) : Prop",
       "hash": "ed1609470cecb220"
     },
     "selfDual_is_yangMills": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 717,
+      "line": 725,
       "kind": "theorem",
       "signature": "theorem selfDual_is_yangMills {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G) (_hsd : IsSelfDualBundle PB \u03c9 g_metric) : IsYangMillsBundle PB \u03c9 g_metric killingForm",
       "hash": "26dd78fdd974aa6a"
     },
     "antiSelfDual_is_yangMills": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 740,
+      "line": 748,
       "kind": "theorem",
       "signature": "theorem antiSelfDual_is_yangMills {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G) (_hasd : IsAntiSelfDualBundle PB \u03c9 g_metric) : IsYangMillsBundle PB \u03c9 g_metric killingForm",
       "hash": "bcbc41f980763499"
     },
     "yangMillsAction_nonneg": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 766,
+      "line": 774,
       "kind": "theorem",
       "signature": "theorem yangMillsAction_nonneg {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G) (\u03c9 : ConnectionForm G P M PB) : 0 \u2264 yangMillsActionBundle PB g_metric killingForm \u03c9",
       "hash": "fbe9fecc3c5bb5f4"
     },
     "secondChernNumber": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 812,
+      "line": 820,
       "kind": "def",
       "signature": "def secondChernNumber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (_PB : PrincipalBundle G P M) (_\u03c9 : ConnectionForm G P M _PB) (_g_metric : RiemannianMetricPlaceholder M) (_killingForm : KillingFormPlaceholder G) : \u2124",
       "hash": "c0a0da2053bc61b8"
     },
     "yangMills_topological_bound": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 850,
+      "line": 858,
       "kind": "theorem",
       "signature": "theorem yangMills_topological_bound {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G) : 8 * Real.pi ^ 2 * |(secondChernNumber PB \u03c9 g_metric killingForm : \u2124)| \u2264 yangMillsActionBundle PB g_metric killingForm \u03c9",
       "hash": "172158d6987921fa"
+    },
+    "StructureConstants": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 916,
+      "kind": "abbrev",
+      "signature": "abbrev StructureConstants (n : \u2115) : Type := Fin n \u2192 Fin n \u2192 Fin n \u2192 \u211d /",
+      "hash": "1797d06fb8e0036e"
+    },
+    "bracketSC": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 924,
+      "kind": "def",
+      "signature": "def bracketSC (f : StructureConstants n) (X Y : Fin n \u2192 \u211d) : Fin n \u2192 \u211d := fun a => \u2211 b : Fin n, \u2211 c : Fin n, f a b c * X b * Y c /",
+      "hash": "eabd72c3d6b4795c"
+    },
+    "bracketSC_add_left": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 928,
+      "kind": "theorem",
+      "signature": "theorem bracketSC_add_left (f : StructureConstants n) (X\u2081 X\u2082 Y : Fin n \u2192 \u211d) : bracketSC f (X\u2081 + X\u2082) Y = bracketSC f X\u2081 Y + bracketSC f X\u2082 Y",
+      "hash": "079b776c4e6cd1de"
+    },
+    "bracketSC_add_right": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 939,
+      "kind": "theorem",
+      "signature": "theorem bracketSC_add_right (f : StructureConstants n) (X Y\u2081 Y\u2082 : Fin n \u2192 \u211d) : bracketSC f X (Y\u2081 + Y\u2082) = bracketSC f X Y\u2081 + bracketSC f X Y\u2082",
+      "hash": "237ecf8b643560ea"
+    },
+    "bracketSC_smul_left": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 950,
+      "kind": "theorem",
+      "signature": "theorem bracketSC_smul_left (f : StructureConstants n) (r : \u211d) (X Y : Fin n \u2192 \u211d) : bracketSC f (r \u2022 X) Y = r \u2022 bracketSC f X Y",
+      "hash": "a1efdbd83c5a1056"
+    },
+    "bracketSC_smul_right": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 961,
+      "kind": "theorem",
+      "signature": "theorem bracketSC_smul_right (f : StructureConstants n) (r : \u211d) (X Y : Fin n \u2192 \u211d) : bracketSC f X (r \u2022 Y) = r \u2022 bracketSC f X Y",
+      "hash": "cb6bcf3ef3315ab4"
+    },
+    "bracketSC_neg_left": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 973,
+      "kind": "theorem",
+      "signature": "theorem bracketSC_neg_left (f : StructureConstants n) (X Y : Fin n \u2192 \u211d) : bracketSC f (-X) Y = - bracketSC f X Y",
+      "hash": "069524a885b2b503"
+    },
+    "IsAntisym": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 982,
+      "kind": "def",
+      "signature": "def IsAntisym (f : StructureConstants n) : Prop := \u2200 a b c, f a b c = - f a c b /",
+      "hash": "caee340c36ee2352"
+    },
+    "bracketSC_self": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 990,
+      "kind": "theorem",
+      "signature": "theorem bracketSC_self (f : StructureConstants n) (hf : IsAntisym f) (X : Fin n \u2192 \u211d) : bracketSC f X X = 0",
+      "hash": "1742ab94e1930da0"
+    },
+    "bracketSC_skew": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1009,
+      "kind": "theorem",
+      "signature": "theorem bracketSC_skew (f : StructureConstants n) (hf : IsAntisym f) (X Y : Fin n \u2192 \u211d) : bracketSC f X Y = - bracketSC f Y X",
+      "hash": "0e5e6e54ad207381"
+    },
+    "SatisfiesJacobi": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1031,
+      "kind": "def",
+      "signature": "def SatisfiesJacobi (f : StructureConstants n) : Prop := \u2200 a i j k : Fin n, \u2211 p : Fin n, (f a p k * f p i j + f a p i * f p j k + f a p j * f p k i) = 0 /-! #### The genuine `su(2)` Lie algebra (Levi-Civita structure constants) `su(2) \u2245 so(3)` is the gauge algebra of the weak interaction. Its structure constants are the Levi-Civita symbol `\u03b5\u2071\u02b2\u1d4f`, and the commutation relations `[T\u1d62, T\u2c7c] = \u03b5\u1d62\u2c7c\u2096 T\u2096` are the genuine non-abelian content that the `LieAlgebraOf.bracket` placeholder collapses to zero. -",
+      "hash": "6f42f06246cd5203"
+    },
+    "epsilon": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1047,
+      "kind": "def",
+      "signature": "noncomputable def epsilon : StructureConstants 3 := fun i j k => (((j : \u211d) - (i : \u211d)) * ((k : \u211d) - (j : \u211d)) * ((k : \u211d) - (i : \u211d))) / 2 /",
+      "hash": "b7c56c916f690db5"
+    },
+    "epsilon_isAntisym": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1052,
+      "kind": "theorem",
+      "signature": "theorem epsilon_isAntisym : IsAntisym epsilon := by intro a b c simp only [epsilon] ring /",
+      "hash": "ff58e2c0d03e4563"
+    },
+    "su2_satisfiesJacobi": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1062,
+      "kind": "theorem",
+      "signature": "theorem su2_satisfiesJacobi : SatisfiesJacobi epsilon := by intro a i j k fin_cases a <;> fin_cases i <;> fin_cases j <;> fin_cases k <;> simp only [epsilon, Fin.sum_univ_three] <;> norm_num /",
+      "hash": "f8cc170fc3403a64"
+    },
+    "bracketSC_double_expand": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1090,
+      "kind": "theorem",
+      "signature": "theorem bracketSC_double_expand (f : StructureConstants n) (U V W : Fin n \u2192 \u211d) (a : Fin n) : bracketSC f (bracketSC f U V) W a = \u2211 i : Fin n, \u2211 j : Fin n, \u2211 k : Fin n, U i * V j * W k * \u2211 q : Fin n, f a q k * f q i j",
+      "hash": "55f4f58b233fca9e"
+    },
+    "bracketSC_jacobi_of_satisfiesJacobi": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1115,
+      "kind": "theorem",
+      "signature": "theorem bracketSC_jacobi_of_satisfiesJacobi (f : StructureConstants n) (hf : SatisfiesJacobi f) (X Y Z : Fin n \u2192 \u211d) : bracketSC f (bracketSC f X Y) Z + bracketSC f (bracketSC f Y Z) X + bracketSC f (bracketSC f Z X) Y = 0",
+      "hash": "34a9e5db408150f0"
+    },
+    "bracketSC_leibniz": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1150,
+      "kind": "theorem",
+      "signature": "theorem bracketSC_leibniz (f : StructureConstants n) (ha : IsAntisym f) (hf : SatisfiesJacobi f) (X Y Z : Fin n \u2192 \u211d) : bracketSC f X (bracketSC f Y Z) = bracketSC f (bracketSC f X Y) Z + bracketSC f Y (bracketSC f X Z)",
+      "hash": "426480869b5e0243"
+    },
+    "su2Bracket": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1167,
+      "kind": "def",
+      "signature": "noncomputable def su2Bracket (X Y : Fin 3 \u2192 \u211d) : Fin 3 \u2192 \u211d := bracketSC epsilon X Y /",
+      "hash": "ba772f2faf983271"
+    },
+    "su2Bracket_self": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1170,
+      "kind": "theorem",
+      "signature": "theorem su2Bracket_self (X : Fin 3 \u2192 \u211d) : su2Bracket X X = 0 := bracketSC_self epsilon epsilon_isAntisym X /",
+      "hash": "aba6ae348ed58ff3"
+    },
+    "su2Bracket_skew": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1174,
+      "kind": "theorem",
+      "signature": "theorem su2Bracket_skew (X Y : Fin 3 \u2192 \u211d) : su2Bracket X Y = - su2Bracket Y X := bracketSC_skew epsilon epsilon_isAntisym X Y /",
+      "hash": "319d248ee12da906"
+    },
+    "e": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1178,
+      "kind": "def",
+      "signature": "def e (i : Fin 3) : Fin 3 \u2192 \u211d := Pi.single i 1 /",
+      "hash": "3a4a14b1a6ad0125"
+    },
+    "su2Bracket_e0_e1": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1183,
+      "kind": "theorem",
+      "signature": "theorem su2Bracket_e0_e1 : su2Bracket (e 0) (e 1) = e 2 := by funext a fin_cases a <;> simp [su2Bracket, bracketSC, e, epsilon, Fin.sum_univ_three, Pi.single_apply] <;> norm_num /",
+      "hash": "bb01faefca7f38b1"
+    },
+    "su2Bracket_ne_zero": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1191,
+      "kind": "theorem",
+      "signature": "theorem su2Bracket_ne_zero : su2Bracket (e 0) (e 1) \u2260 0 := by rw [su2Bracket_e0_e1] intro h have h2 : e 2 2 = (0 : Fin 3 \u2192 \u211d) 2",
+      "hash": "7806fd1e89d3f19a"
+    },
+    "su2_jacobi": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1203,
+      "kind": "theorem",
+      "signature": "theorem su2_jacobi (X Y Z : Fin 3 \u2192 \u211d) : su2Bracket (su2Bracket X Y) Z + su2Bracket (su2Bracket Y Z) X + su2Bracket (su2Bracket Z X) Y = 0",
+      "hash": "55838fa33e2e6080"
+    },
+    "su2_leibniz": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1219,
+      "kind": "theorem",
+      "signature": "theorem su2_leibniz (X Y Z : Fin 3 \u2192 \u211d) : su2Bracket X (su2Bracket Y Z) = su2Bracket (su2Bracket X Y) Z + su2Bracket Y (su2Bracket X Z)",
+      "hash": "a8bce4b4a4fec3eb"
+    },
+    "fieldStrengthBracket": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1241,
+      "kind": "def",
+      "signature": "noncomputable def fieldStrengthBracket (A : Fin 4 \u2192 Fin 3 \u2192 \u211d) (\u03bc \u03bd : Fin 4) : Fin 3 \u2192 \u211d",
+      "hash": "999535e7db0001f4"
+    },
+    "fieldStrengthBracket_antisymm": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1247,
+      "kind": "theorem",
+      "signature": "theorem fieldStrengthBracket_antisymm (A : Fin 4 \u2192 Fin 3 \u2192 \u211d) (\u03bc \u03bd : Fin 4) : fieldStrengthBracket A \u03bc \u03bd = - fieldStrengthBracket A \u03bd \u03bc",
+      "hash": "3738e17846e72837"
+    },
+    "fieldStrengthBracket_diag": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1252,
+      "kind": "theorem",
+      "signature": "theorem fieldStrengthBracket_diag (A : Fin 4 \u2192 Fin 3 \u2192 \u211d) (\u03bc : Fin 4) : fieldStrengthBracket A \u03bc \u03bc = 0",
+      "hash": "8676677c10a40e4a"
+    },
+    "fieldStrengthBracket_ne_zero": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1260,
+      "kind": "theorem",
+      "signature": "theorem fieldStrengthBracket_ne_zero : fieldStrengthBracket (fun \u03bc => if \u03bc = 0 then e 0 else e 1) 0 1 \u2260 0",
+      "hash": "f2380707faa72ded"
+    },
+    "Su2": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1279,
+      "kind": "def",
+      "signature": "def Su2 : Type := Fin 3 \u2192 \u211d",
+      "hash": "14fb4fdf65cd50f2"
+    },
+    "instLieRing": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1362,
+      "kind": "instance",
+      "signature": "noncomputable instance instLieRing {n : \u2115} (v : ValidSC n) : LieRing v.Carrier where add_lie",
+      "hash": "7b4c3e9e07bfa656"
+    },
+    "instLieAlgebra": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1370,
+      "kind": "instance",
+      "signature": "noncomputable instance instLieAlgebra {n : \u2115} (v : ValidSC n) : LieAlgebra \u211d v.Carrier where lie_smul",
+      "hash": "63d1ead25d677a67"
+    },
+    "ValidSC": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1332,
+      "kind": "structure",
+      "signature": "structure ValidSC (n : \u2115) where /",
+      "hash": "2d1986b6d29c08d0"
+    },
+    "Carrier": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1344,
+      "kind": "def",
+      "signature": "def Carrier {n : \u2115} (_v : ValidSC n) : Type := Fin n \u2192 \u211d instance {n : \u2115} (v : ValidSC n) : AddCommGroup v.Carrier",
+      "hash": "0c1d4b68fc2ecaa6"
+    },
+    "su2ValidSC": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1378,
+      "kind": "def",
+      "signature": "noncomputable def su2ValidSC : ValidSC 3 := \u27e8epsilon, epsilon_isAntisym, su2_satisfiesJacobi\u27e9 /",
+      "hash": "91bd6d5583fa6a9a"
+    },
+    "gm3raw": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1413,
+      "kind": "def",
+      "signature": "noncomputable def gm3raw : Fin 8 \u2192 Fin 8 \u2192 Fin 8 \u2192 \u211d := fun a b c => match a with | 0 => if (b, c) = (1, 2) then 1 else if (b, c) = (3, 6) then 1 / 2 else if (b, c) = (4, 5) then -1 / 2 else 0 | 1 => if (b, c) = (0, 2) then -1 else if (b, c) = (3, 5) then 1 / 2 else if (b, c) = (4, 6) then 1 / 2 else 0 | 2 => if (b, c) = (0, 1) then 1 else if (b, c) = (3, 4) then 1 / 2 else if (b, c) = (5, 6) then -1 / 2 else 0 | 3 => if (b, c) = (0, 6) then -1 / 2 else if (b, c) = (1, 5) then -1 / 2 else if (b,",
+      "hash": "96472fc31cdda303"
+    },
+    "gellMann": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1434,
+      "kind": "def",
+      "signature": "noncomputable def gellMann : StructureConstants 8 := fun a b c => gm3raw a b c - gm3raw a c b /",
+      "hash": "8469d223822d38f0"
+    },
+    "gellMann_isAntisym": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1440,
+      "kind": "theorem",
+      "signature": "theorem gellMann_isAntisym : IsAntisym gellMann := by intro a b c simp only [gellMann] ring /",
+      "hash": "d4072becb6a7b761"
+    },
+    "e8": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1447,
+      "kind": "def",
+      "signature": "def e8 (i : Fin 8) : Fin 8 \u2192 \u211d := Pi.single i 1 /",
+      "hash": "b19d4e2477a5917f"
+    },
+    "gellMann_bracket_e0_e1": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1452,
+      "kind": "theorem",
+      "signature": "theorem gellMann_bracket_e0_e1 : bracketSC gellMann (e8 0) (e8 1) = e8 2 := by funext a fin_cases a <;> simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;> norm_num /",
+      "hash": "107f59782141771b"
+    },
+    "jacAt": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1462,
+      "kind": "def",
+      "signature": "private def jacAt (a : Fin 8) : Prop := \u2200 i j k : Fin 8, \u2211 p : Fin 8, (gellMann a p k * gellMann p i j + gellMann a p i * gellMann p j k + gellMann a p j * gellMann p k i) = 0 set_option maxHeartbeats 2000000 in private theorem jacAt0 : jacAt 0",
+      "hash": "a7172bd1e3ea0e30"
+    },
+    "jacAt0": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1468,
+      "kind": "theorem",
+      "signature": "private theorem jacAt0 : jacAt 0 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt1 : jacAt 1",
+      "hash": "0b9cebdfab44b1dd"
+    },
+    "jacAt1": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1474,
+      "kind": "theorem",
+      "signature": "private theorem jacAt1 : jacAt 1 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt2 : jacAt 2",
+      "hash": "01fd283da56b6315"
+    },
+    "jacAt2": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1480,
+      "kind": "theorem",
+      "signature": "private theorem jacAt2 : jacAt 2 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt3 : jacAt 3",
+      "hash": "7126c317e97da6a3"
+    },
+    "jacAt3": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1486,
+      "kind": "theorem",
+      "signature": "private theorem jacAt3 : jacAt 3 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt4 : jacAt 4",
+      "hash": "0868a86958e7994f"
+    },
+    "jacAt4": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1492,
+      "kind": "theorem",
+      "signature": "private theorem jacAt4 : jacAt 4 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt5 : jacAt 5",
+      "hash": "a44988d59f1ce928"
+    },
+    "jacAt5": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1498,
+      "kind": "theorem",
+      "signature": "private theorem jacAt5 : jacAt 5 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt6 : jacAt 6",
+      "hash": "904b80fb4022b741"
+    },
+    "jacAt6": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1504,
+      "kind": "theorem",
+      "signature": "private theorem jacAt6 : jacAt 6 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt7 : jacAt 7",
+      "hash": "29dc0a6796ff5f1b"
+    },
+    "jacAt7": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1510,
+      "kind": "theorem",
+      "signature": "private theorem jacAt7 : jacAt 7 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num /",
+      "hash": "94502f552e331854"
+    },
+    "gellMann_satisfiesJacobi": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1519,
+      "kind": "theorem",
+      "signature": "theorem gellMann_satisfiesJacobi : SatisfiesJacobi gellMann := by intro a i j k fin_cases a <;> first | exact jacAt0 i j k | exact jacAt1 i j k | exact jacAt2 i j k | exact jacAt3 i j k | exact jacAt4 i j k | exact jacAt5 i j k | exact jacAt6 i j k | exact jacAt7 i j k /",
+      "hash": "a7714a174167650d"
+    },
+    "su3ValidSC": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1529,
+      "kind": "def",
+      "signature": "noncomputable def su3ValidSC : ValidSC 8 := \u27e8gellMann, gellMann_isAntisym, gellMann_satisfiesJacobi\u27e9 /",
+      "hash": "f85cfe6c686f7ef8"
+    },
+    "gellMannMatrix": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1570,
+      "kind": "def",
+      "signature": "noncomputable def gellMannMatrix : Fin 8 \u2192 Matrix (Fin 3) (Fin 3) \u2102 | 0 => !![0, 1, 0; 1, 0, 0; 0, 0, 0] | 1 => !![0, -Complex.I, 0; Complex.I, 0, 0; 0, 0, 0] | 2 => !![1, 0, 0; 0, -1, 0; 0, 0, 0] | 3 => !![0, 0, 1; 0, 0, 0; 1, 0, 0] | 4 => !![0, 0, -Complex.I; 0, 0, 0; Complex.I, 0, 0] | 5 => !![0, 0, 0; 0, 0, 1; 0, 1, 0] | 6 => !![0, 0, 0; 0, 0, -Complex.I; 0, Complex.I, 0] | 7 => !![1, 0, 0; 0, 1, 0; 0, 0, -2] open Matrix in /",
+      "hash": "19c11767680a387a"
+    },
+    "gellMannMatrix_isHermitian": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1583,
+      "kind": "theorem",
+      "signature": "theorem gellMannMatrix_isHermitian (a : Fin 8) : (gellMannMatrix a)\u1d34 = gellMannMatrix a",
+      "hash": "eb11c4f49a1c2bf7"
+    },
+    "gellMannMatrix_traceless": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1592,
+      "kind": "theorem",
+      "signature": "theorem gellMannMatrix_traceless (a : Fin 8) : (gellMannMatrix a).trace = 0",
+      "hash": "790000eea16d51d6"
+    },
+    "gellMannMatrix_I_smul_skewHermitian": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1602,
+      "kind": "theorem",
+      "signature": "theorem gellMannMatrix_I_smul_skewHermitian (a : Fin 8) : (Complex.I \u2022 gellMannMatrix a)\u1d34 = -(Complex.I \u2022 gellMannMatrix a)",
+      "hash": "f1cc1c800ac464e4"
+    },
+    "gellMannMatrix_bracket_0_1": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1619,
+      "kind": "theorem",
+      "signature": "theorem gellMannMatrix_bracket_0_1 : \u2045gellMannMatrix 0, gellMannMatrix 1\u2046 = (2 * Complex.I) \u2022 gellMannMatrix 2",
+      "hash": "4030ceaadbb13289"
+    },
+    "gellMannMatrix_bracket_3_4": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1631,
+      "kind": "theorem",
+      "signature": "theorem gellMannMatrix_bracket_3_4 : \u2045gellMannMatrix 3, gellMannMatrix 4\u2046 = Complex.I \u2022 gellMannMatrix 2 + Complex.I \u2022 gellMannMatrix 7",
+      "hash": "159e322865ba6889"
     },
     "gaugeSetoid": {
       "file": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
@@ -27030,98 +27429,98 @@
     },
     "awareness_A1_witness_length": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 167,
+      "line": 169,
       "kind": "def",
       "signature": "def awareness_A1_witness_length : Measurement where experimentName",
       "hash": "19f0fc6827ca86d2"
     },
     "awareness_A2_temperature": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 187,
+      "line": 189,
       "kind": "def",
       "signature": "def awareness_A2_temperature : Measurement where experimentName",
       "hash": "37981bdf4da331d2"
     },
     "awareness_A3_classifier_buckets": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 207,
+      "line": 209,
       "kind": "def",
       "signature": "def awareness_A3_classifier_buckets : Measurement where experimentName",
       "hash": "a077253ec27b8704"
     },
     "awareness_A4_error_budget": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 227,
+      "line": 229,
       "kind": "def",
       "signature": "def awareness_A4_error_budget : Measurement where experimentName",
       "hash": "0f2c97299b3bf6b0"
     },
     "awareness_A1_length_nonneg": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 242,
+      "line": 244,
       "kind": "theorem",
       "signature": "theorem awareness_A1_length_nonneg : (0 : \u211d) \u2264 (awareness_A1_witness_length.value : \u211d)",
       "hash": "8d9dbb357e726ca3"
     },
     "awareness_A2_temperature_positive": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 249,
+      "line": 251,
       "kind": "theorem",
       "signature": "theorem awareness_A2_temperature_positive : (0 : \u211d) < (awareness_A2_temperature.value : \u211d)",
       "hash": "21ce4ddcf83b468e"
     },
     "awareness_A3_buckets_ge_one": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 256,
+      "line": 258,
       "kind": "theorem",
       "signature": "theorem awareness_A3_buckets_ge_one : (1 : \u211d) \u2264 (awareness_A3_classifier_buckets.value : \u211d)",
       "hash": "2100ec5b96081888"
     },
     "awareness_A4_budget_within_cap": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 262,
+      "line": 264,
       "kind": "theorem",
       "signature": "theorem awareness_A4_budget_within_cap : (awareness_A4_error_budget.value : \u211d) \u2264 10",
       "hash": "fd26f24562d534aa"
     },
     "awarenessA1Test_consistent": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 309,
+      "line": 311,
       "kind": "theorem",
       "signature": "theorem awarenessA1Test_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "0b6a97bf129a2095"
     },
     "awarenessA2Test_consistent": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 315,
+      "line": 317,
       "kind": "theorem",
       "signature": "theorem awarenessA2Test_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "fb2a86dba2557751"
     },
     "awarenessA3Test_consistent": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 321,
+      "line": 323,
       "kind": "theorem",
       "signature": "theorem awarenessA3Test_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "403802890752e377"
     },
     "awarenessA4Test_consistent": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 327,
+      "line": 329,
       "kind": "theorem",
       "signature": "theorem awarenessA4Test_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "3aca835b38490d71"
     },
     "awareness_witness_remains_isAware": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 338,
+      "line": 340,
       "kind": "theorem",
       "signature": "theorem awareness_witness_remains_isAware : Awareness.PhysicalAwareSystem.IsAware Awareness.physproofSystem 0.03",
       "hash": "4cac7f20cbfd2249"
     },
     "awareness_long_chain_all_conditions_at_1sigma": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
-      "line": 400,
+      "line": 402,
       "kind": "theorem",
       "signature": "theorem awareness_long_chain_all_conditions_at_1sigma : (0 : \u211d) \u2264 (awareness_A1_witness_length.value : \u211d) + (awareness_A1_witness_length.uncertainty : \u211d) \u2227 (0 : \u211d) < (awareness_A2_temperature.value : \u211d) - (awareness_A2_temperature.uncertainty : \u211d) \u2227 (1 : \u211d) \u2264 (awareness_A3_classifier_buckets.value : \u211d) - (awareness_A3_classifier_buckets.uncertainty : \u211d) \u2227 (awareness_A4_error_budget.value : \u211d) + (awareness_A4_error_budget.uncertainty : \u211d) \u2264 10",
       "hash": "54401e484ef012f6"
@@ -27905,70 +28304,70 @@
     },
     "Measurement.consistentWith": {
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 95,
+      "line": 97,
       "kind": "def",
       "signature": "noncomputable def Measurement.consistentWith (m : Measurement) (bound : Set \u211d) : Prop := m.interval \u2286 bound /",
       "hash": "b17f859075a9bbd8"
     },
     "Measurement.consistentWith_Icc_iff": {
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 116,
+      "line": 118,
       "kind": "theorem",
       "signature": "theorem Measurement.consistentWith_Icc_iff (m : Measurement) (lo hi : \u211d) : m.consistentWith (Set.Icc lo hi) \u2194 lo \u2264 (m.value : \u211d) - m.uncertainty \u2227 (m.value : \u211d) + m.uncertainty \u2264 hi",
       "hash": "7be3ff53b218d8e9"
     },
     "Measurement.consistentWith_Icc": {
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 125,
+      "line": 127,
       "kind": "theorem",
       "signature": "theorem Measurement.consistentWith_Icc (m : Measurement) (lo hi : \u211d) (hlo : lo \u2264 (m.value : \u211d) - m.uncertainty) (hhi : (m.value : \u211d) + m.uncertainty \u2264 hi) : m.consistentWith (Set.Icc lo hi)",
       "hash": "9fef43275abb071f"
     },
     "Measurement.consistentWith_mono": {
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 133,
+      "line": 135,
       "kind": "theorem",
       "signature": "theorem Measurement.consistentWith_mono {m : Measurement} {B1 B2 : Set \u211d} (h : m.consistentWith B1) (hsub : B1 \u2286 B2) : m.consistentWith B2",
       "hash": "15fb92da4af60078"
     },
     "Measurement.disjointFrom": {
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 151,
+      "line": 153,
       "kind": "def",
       "signature": "noncomputable def Measurement.disjointFrom (m\u2081 m\u2082 : Measurement) : Prop := Disjoint m\u2081.interval m\u2082.interval /",
       "hash": "2431e560dd60da77"
     },
     "Measurement.disjointFrom_of_upper_lt_lower": {
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 159,
+      "line": 161,
       "kind": "theorem",
       "signature": "theorem Measurement.disjointFrom_of_upper_lt_lower (m\u2081 m\u2082 : Measurement) (h : (m\u2081.value : \u211d) + m\u2081.uncertainty < (m\u2082.value : \u211d) - m\u2082.uncertainty) : m\u2081.disjointFrom m\u2082",
       "hash": "39f98bc79b587d0f"
     },
     "Measurement.disjointFrom_of_upper_lt_lower'": {
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 169,
+      "line": 171,
       "kind": "theorem",
       "signature": "theorem Measurement.disjointFrom_of_upper_lt_lower' (m\u2081 m\u2082 : Measurement) (h : (m\u2082.value : \u211d) + m\u2082.uncertainty < (m\u2081.value : \u211d) - m\u2081.uncertainty) : m\u2081.disjointFrom m\u2082",
       "hash": "ddd2184629f69a6d"
     },
     "Measurement.no_common_value_of_disjoint": {
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 180,
+      "line": 182,
       "kind": "theorem",
       "signature": "theorem Measurement.no_common_value_of_disjoint (m\u2081 m\u2082 : Measurement) (hd : m\u2081.disjointFrom m\u2082) : \u00ac\u2203 x : \u211d, x \u2208 m\u2081.interval \u2227 x \u2208 m\u2082.interval",
       "hash": "879647cb1164e0de"
     },
     "testMeasurement": {
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 201,
+      "line": 203,
       "kind": "def",
       "signature": "private def testMeasurement : Measurement where experimentName",
       "hash": "43bcdc20f6474eb6"
     },
     "precisionMeasurement": {
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 226,
+      "line": 228,
       "kind": "def",
       "signature": "private def precisionMeasurement : Measurement where experimentName",
       "hash": "0e24a3641c1b6eed"
@@ -28535,63 +28934,63 @@
     },
     "Measurement.intervals_overlap": {
       "file": "PhysProof/Validation/CrossValidation.lean",
-      "line": 102,
+      "line": 104,
       "kind": "theorem",
       "signature": "theorem Measurement.intervals_overlap (m\u2081 m\u2082 : Measurement) (h : (m\u2081.value : \u211d) - m\u2081.uncertainty \u2264 (m\u2082.value : \u211d) + m\u2082.uncertainty) (h' : (m\u2082.value : \u211d) - m\u2082.uncertainty \u2264 (m\u2081.value : \u211d) + m\u2081.uncertainty) : \u2203 x : \u211d, x \u2208 m\u2081.interval \u2227 x \u2208 m\u2082.interval",
       "hash": "185606c17dbca336"
     },
     "bell_hensen_giustina_overlap": {
       "file": "PhysProof/Validation/CrossValidation.lean",
-      "line": 118,
+      "line": 120,
       "kind": "theorem",
       "signature": "theorem bell_hensen_giustina_overlap : \u2203 x : \u211d, x \u2208 hensen2015.interval \u2227 x \u2208 giustina2015.interval",
       "hash": "834b79c7eca980fd"
     },
     "bell_hensen_shalm_overlap": {
       "file": "PhysProof/Validation/CrossValidation.lean",
-      "line": 126,
+      "line": 128,
       "kind": "theorem",
       "signature": "theorem bell_hensen_shalm_overlap : \u2203 x : \u211d, x \u2208 hensen2015.interval \u2227 x \u2208 shalm2015.interval",
       "hash": "01c242a980bd005a"
     },
     "bell_giustina_shalm_overlap": {
       "file": "PhysProof/Validation/CrossValidation.lean",
-      "line": 134,
+      "line": 136,
       "kind": "theorem",
       "signature": "theorem bell_giustina_shalm_overlap : \u2203 x : \u211d, x \u2208 giustina2015.interval \u2227 x \u2208 shalm2015.interval",
       "hash": "33ba87bc940e40ee"
     },
     "bell_2015_pairwise_consistent": {
       "file": "PhysProof/Validation/CrossValidation.lean",
-      "line": 142,
+      "line": 144,
       "kind": "theorem",
       "signature": "theorem bell_2015_pairwise_consistent : (\u2203 x : \u211d, x \u2208 hensen2015.interval \u2227 x \u2208 giustina2015.interval) \u2227 (\u2203 x : \u211d, x \u2208 hensen2015.interval \u2227 x \u2208 shalm2015.interval) \u2227 (\u2203 x : \u211d, x \u2208 giustina2015.interval \u2227 x \u2208 shalm2015.interval)",
       "hash": "00899448b25cc8e0"
     },
     "w_z_distinct_particles": {
       "file": "PhysProof/Validation/CrossValidation.lean",
-      "line": 153,
+      "line": 155,
       "kind": "theorem",
       "signature": "theorem w_z_distinct_particles : w_boson_mass_cms.disjointFrom z_boson_mass_pdg",
       "hash": "c4ade411aa8f2ba9"
     },
     "alpha_s_running_fully_resolved": {
       "file": "PhysProof/Validation/CrossValidation.lean",
-      "line": 162,
+      "line": 164,
       "kind": "theorem",
       "signature": "theorem alpha_s_running_fully_resolved : alpha_s_1tev.disjointFrom alpha_s_mz \u2227 alpha_s_mz.disjointFrom alpha_s_tau",
       "hash": "2858830e1f7bad60"
     },
     "glueball_spectrum_resolved": {
       "file": "PhysProof/Validation/CrossValidation.lean",
-      "line": 172,
+      "line": 174,
       "kind": "theorem",
       "signature": "theorem glueball_spectrum_resolved : glueball_0pp.disjointFrom glueball_2pp \u2227 glueball_2pp.disjointFrom glueball_0mp",
       "hash": "8c0717be19d20b4a"
     },
     "crossvalidation_long_chain_4_domain_meta_witness": {
       "file": "PhysProof/Validation/CrossValidation.lean",
-      "line": 232,
+      "line": 234,
       "kind": "theorem",
       "signature": "theorem crossvalidation_long_chain_4_domain_meta_witness : ((\u2203 x : \u211d, x \u2208 hensen2015.interval \u2227 x \u2208 giustina2015.interval) \u2227 (\u2203 x : \u211d, x \u2208 hensen2015.interval \u2227 x \u2208 shalm2015.interval) \u2227 (\u2203 x : \u211d, x \u2208 giustina2015.interval \u2227 x \u2208 shalm2015.interval)) \u2227 w_boson_mass_cms.disjointFrom z_boson_mass_pdg \u2227 (alpha_s_1tev.disjointFrom alpha_s_mz \u2227 alpha_s_mz.disjointFrom alpha_s_tau) \u2227 (glueball_0pp.disjointFrom glueball_2pp \u2227 glueball_2pp.disjointFrom glueball_0mp)",
       "hash": "2657c6c9ec488322"
@@ -28626,49 +29025,49 @@
     },
     "Measurement.falsifies": {
       "file": "PhysProof/Validation/Falsifiability.lean",
-      "line": 104,
+      "line": 106,
       "kind": "theorem",
       "signature": "theorem Measurement.falsifies {m : Measurement} {T : Prop} {bound : Set \u211d} (hTheory : T \u2192 m.consistentWith bound) (hViolation : \u00ac (m.consistentWith bound)) : \u00ac T",
       "hash": "4bdf6b763e02e52e"
     },
     "Measurement.falsifies'": {
       "file": "PhysProof/Validation/Falsifiability.lean",
-      "line": 113,
+      "line": 115,
       "kind": "theorem",
       "signature": "theorem Measurement.falsifies' {m : Measurement} {T : Prop} {bound : Set \u211d} (hTheory : T \u2192 m.interval \u2286 bound) (hViolation : \u00ac (m.interval \u2286 bound)) : \u00ac T",
       "hash": "b233eaff7fdb0a85"
     },
     "toyMeasurement": {
       "file": "PhysProof/Validation/TestablePrediction.lean",
-      "line": 163,
+      "line": 165,
       "kind": "def",
       "signature": "private def toyMeasurement : Measurement where experimentName",
       "hash": "86b9175e568720b1"
     },
     "toy_violates": {
       "file": "PhysProof/Validation/Falsifiability.lean",
-      "line": 140,
+      "line": 142,
       "kind": "theorem",
       "signature": "private theorem toy_violates : \u00ac (toyMeasurement.consistentWith (Set.Icc (0 : \u211d) 2))",
       "hash": "b59f0a3a15e53fbe"
     },
     "constant": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 132,
+      "line": 134,
       "kind": "structure",
       "signature": "structure constant for shift detection.",
       "hash": "b08c3fe4d40c8b3f"
     },
     "alpha_inverse_codata2022": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 194,
+      "line": 196,
       "kind": "def",
       "signature": "def alpha_inverse_codata2022 : Measurement where experimentName",
       "hash": "e0aa12da79fd308c"
     },
     "alpha_inverse_codata2018": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 207,
+      "line": 209,
       "kind": "def",
       "signature": "def alpha_inverse_codata2018 : Measurement where experimentName",
       "hash": "2a63e3731a19a318"
@@ -28682,91 +29081,91 @@
     },
     "sin2_theta_w": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 236,
+      "line": 238,
       "kind": "def",
       "signature": "def sin2_theta_w : Measurement where experimentName",
       "hash": "b78598c427c9cff6"
     },
     "proton_electron_mass_ratio": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 251,
+      "line": 253,
       "kind": "def",
       "signature": "def proton_electron_mass_ratio : Measurement where experimentName",
       "hash": "9a25f1781f9dff49"
     },
     "rydberg_constant": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 264,
+      "line": 266,
       "kind": "def",
       "signature": "def rydberg_constant : Measurement where experimentName",
       "hash": "13708c44e451ac70"
     },
     "gravitational_constant_scaled": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 280,
+      "line": 282,
       "kind": "def",
       "signature": "def gravitational_constant_scaled : Measurement where experimentName",
       "hash": "6fce94f70ddd906f"
     },
     "proton_charge_radius": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 294,
+      "line": 296,
       "kind": "def",
       "signature": "def proton_charge_radius : Measurement where experimentName",
       "hash": "2db40597fbba1e6f"
     },
     "alpha_inverse_2022_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 306,
+      "line": 308,
       "kind": "theorem",
       "signature": "theorem alpha_inverse_2022_consistent : alpha_inverse_codata2022.consistentWith (Set.Icc 137 (13704/100))",
       "hash": "b2df7f4af35d9522"
     },
     "alpha_s_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 312,
+      "line": 314,
       "kind": "theorem",
       "signature": "theorem alpha_s_consistent : alpha_s_mz.consistentWith (Set.Icc (10/100) (13/100))",
       "hash": "0cdbc77a9fe2edaa"
     },
     "sin2_theta_w_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 318,
+      "line": 320,
       "kind": "theorem",
       "signature": "theorem sin2_theta_w_consistent : sin2_theta_w.consistentWith (Set.Icc (22/100) (24/100))",
       "hash": "82d214f8dc21d34d"
     },
     "mass_ratio_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 324,
+      "line": 326,
       "kind": "theorem",
       "signature": "theorem mass_ratio_consistent : proton_electron_mass_ratio.consistentWith (Set.Icc 1836 1837)",
       "hash": "96cf96c91e2d5196"
     },
     "rydberg_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 330,
+      "line": 332,
       "kind": "theorem",
       "signature": "theorem rydberg_consistent : rydberg_constant.consistentWith (Set.Icc 10973731 10973732)",
       "hash": "2e57abcb0c95c25b"
     },
     "gravitational_constant_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 336,
+      "line": 338,
       "kind": "theorem",
       "signature": "theorem gravitational_constant_consistent : gravitational_constant_scaled.consistentWith (Set.Icc (667/100) (668/100))",
       "hash": "e9ebc092989a5ab7"
     },
     "alpha_codata_shift_detected": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 354,
+      "line": 356,
       "kind": "theorem",
       "signature": "theorem alpha_codata_shift_detected : alpha_inverse_codata2018.disjointFrom alpha_inverse_codata2022",
       "hash": "25630f5a62981768"
     },
     "codata2022_long_chain_3_constant_1sigma_witness": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 411,
+      "line": 413,
       "kind": "theorem",
       "signature": "theorem codata2022_long_chain_3_constant_1sigma_witness : (alpha_inverse_codata2022.value : \u211d) + (alpha_inverse_codata2022.uncertainty : \u211d) \u2264 (137036 / 1000 : \u211d) \u2227 (proton_electron_mass_ratio.value : \u211d) + (proton_electron_mass_ratio.uncertainty : \u211d) \u2264 (1836153 / 1000 : \u211d) \u2227 alpha_inverse_codata2018.disjointFrom alpha_inverse_codata2022",
       "hash": "bc89091bb7d03831"
@@ -29151,140 +29550,140 @@
     },
     "Measurement": {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 121,
+      "line": 123,
       "kind": "structure",
       "signature": "structure Measurement where /",
       "hash": "968e0befe493241d"
     },
     "Measurement.interval": {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 149,
+      "line": 151,
       "kind": "def",
       "signature": "noncomputable def Measurement.interval (m : Measurement) : Set \u211d := Set.Icc ((m.value : \u211d) - m.uncertainty) ((m.value : \u211d) + m.uncertainty) /",
       "hash": "bfaa8a7a5adac833"
     },
     "Measurement.interval_nonempty": {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 156,
+      "line": 158,
       "kind": "theorem",
       "signature": "theorem Measurement.interval_nonempty (m : Measurement) : (m.value : \u211d) - m.uncertainty \u2264 (m.value : \u211d) + m.uncertainty",
       "hash": "c9fdacfc81afcdbc"
     },
     "Measurement.value_mem_interval": {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 162,
+      "line": 164,
       "kind": "theorem",
       "signature": "theorem Measurement.value_mem_interval (m : Measurement) : (m.value : \u211d) \u2208 m.interval",
       "hash": "68adbe364fdfd857"
     },
     "Measurement.addValues": {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 180,
+      "line": 182,
       "kind": "def",
       "signature": "def Measurement.addValues (m1 m2 : Measurement) : Measurement where experimentName",
       "hash": "bac6d7262cdc2c9d"
     },
     "Measurement.addValues_interval_contains": {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 196,
+      "line": 198,
       "kind": "theorem",
       "signature": "theorem Measurement.addValues_interval_contains (m1 m2 : Measurement) (x : \u211d) (y : \u211d) (hx : x \u2208 m1.interval) (hy : y \u2208 m2.interval) : x + y \u2208 (m1.addValues m2).interval",
       "hash": "8737d4123716a616"
     },
     "Measurement.scaleValue": {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 212,
+      "line": 214,
       "kind": "def",
       "signature": "def Measurement.scaleValue (q : \u211a) (m : Measurement) : Measurement where experimentName",
       "hash": "9fcacf220b50b395"
     },
     "Measurement.scaleValue_interval_contains": {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 227,
+      "line": 229,
       "kind": "theorem",
       "signature": "theorem Measurement.scaleValue_interval_contains (q : \u211a) (m : Measurement) (x : \u211d) (hx : x \u2208 m.interval) : (q : \u211d) * x \u2208 (Measurement.scaleValue q m).interval",
       "hash": "5db2df645df80f3c"
     },
     "Measurement.subValues": {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 264,
+      "line": 266,
       "kind": "def",
       "signature": "def Measurement.subValues (m1 m2 : Measurement) : Measurement where experimentName",
       "hash": "80c67b3dd8392a14"
     },
     "Measurement.subValues_interval_contains": {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 278,
+      "line": 280,
       "kind": "theorem",
       "signature": "theorem Measurement.subValues_interval_contains (m1 m2 : Measurement) (x : \u211d) (y : \u211d) (hx : x \u2208 m1.interval) (hy : y \u2208 m2.interval) : x - y \u2208 (m1.subValues m2).interval",
       "hash": "e127019e2a857b74"
     },
     "z_mass_mutant": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 130,
+      "line": 132,
       "kind": "def",
       "signature": "def z_mass_mutant : Measurement where experimentName",
       "hash": "44524bbbde3e2c1d"
     },
     "z_mass_mutant_rejected": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 141,
+      "line": 143,
       "kind": "theorem",
       "signature": "theorem z_mass_mutant_rejected : \u00ac (z_mass_mutant.consistentWith (Set.Icc 88 95))",
       "hash": "181a9e31b17178ea"
     },
     "alpha_inverse_mutant": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 154,
+      "line": 156,
       "kind": "def",
       "signature": "def alpha_inverse_mutant : Measurement where experimentName",
       "hash": "14982491a41baf9c"
     },
     "alpha_mutant_rejected": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 168,
+      "line": 170,
       "kind": "theorem",
       "signature": "theorem alpha_mutant_rejected : \u00ac (alpha_inverse_mutant.consistentWith (Set.Icc ((137035999156 : \u211d) / 1000000000) ((137035999198 : \u211d) / 1000000000)))",
       "hash": "f5558ddbae503573"
     },
     "proton_mass_gev_mutant": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 187,
+      "line": 189,
       "kind": "def",
       "signature": "def proton_mass_gev_mutant : Measurement where experimentName",
       "hash": "702c77bab99b449a"
     },
     "proton_unit_mutant_rejected": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 198,
+      "line": 200,
       "kind": "theorem",
       "signature": "theorem proton_unit_mutant_rejected : \u00ac (proton_mass_gev_mutant.consistentWith (Set.Icc (8/10) (12/10)))",
       "hash": "2ee73ec5bf3dc882"
     },
     "electron_mass_negative": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 210,
+      "line": 212,
       "kind": "def",
       "signature": "def electron_mass_negative : Measurement where experimentName",
       "hash": "0453e84a246ed945"
     },
     "negative_electron_rejected": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 221,
+      "line": 223,
       "kind": "theorem",
       "signature": "theorem negative_electron_rejected : \u00ac (electron_mass_negative.consistentWith (Set.Icc (1/10) 1))",
       "hash": "916a0e5dc9043a72"
     },
     "alpha_s_5sigma_high": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 234,
+      "line": 236,
       "kind": "def",
       "signature": "def alpha_s_5sigma_high : Measurement where experimentName",
       "hash": "b06edb674eb27126"
     },
     "alpha_s_5sigma_still_passes": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 246,
+      "line": 248,
       "kind": "theorem",
       "signature": "theorem alpha_s_5sigma_still_passes : alpha_s_5sigma_high.consistentWith (Set.Icc (10/100) (13/100))",
       "hash": "28f48734555338df"
@@ -30712,224 +31111,224 @@
     },
     "z_boson_mass": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 276,
+      "line": 278,
       "kind": "def",
       "signature": "def z_boson_mass : Measurement where experimentName",
       "hash": "35003ffc91fa04fb"
     },
     "z_boson_width": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 290,
+      "line": 292,
       "kind": "def",
       "signature": "def z_boson_width : Measurement where experimentName",
       "hash": "e747b5ff2f0a04f1"
     },
     "electron_mass_mev": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 305,
+      "line": 307,
       "kind": "def",
       "signature": "def electron_mass_mev : Measurement where experimentName",
       "hash": "b07b05f7f592a7a1"
     },
     "muon_mass_mev": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 318,
+      "line": 320,
       "kind": "def",
       "signature": "def muon_mass_mev : Measurement where experimentName",
       "hash": "cfbcd12cd3dba183"
     },
     "tau_lepton_mass": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 331,
+      "line": 333,
       "kind": "def",
       "signature": "def tau_lepton_mass : Measurement where experimentName",
       "hash": "b791b902147bec2e"
     },
     "proton_mass_mev": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 347,
+      "line": 349,
       "kind": "def",
       "signature": "def proton_mass_mev : Measurement where experimentName",
       "hash": "06b9f95e213704a5"
     },
     "neutron_mass_mev": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 360,
+      "line": 362,
       "kind": "def",
       "signature": "def neutron_mass_mev : Measurement where experimentName",
       "hash": "56f4c1f4295a5c3e"
     },
     "pion_charged_mass": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 375,
+      "line": 377,
       "kind": "def",
       "signature": "def pion_charged_mass : Measurement where experimentName",
       "hash": "bc54d500be6e8501"
     },
     "pion_neutral_mass": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 388,
+      "line": 390,
       "kind": "def",
       "signature": "def pion_neutral_mass : Measurement where experimentName",
       "hash": "1b7e63f020313303"
     },
     "kaon_charged_mass": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 401,
+      "line": 403,
       "kind": "def",
       "signature": "def kaon_charged_mass : Measurement where experimentName",
       "hash": "236eb7466fbcee52"
     },
     "jpsi_mass": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 414,
+      "line": 416,
       "kind": "def",
       "signature": "def jpsi_mass : Measurement where experimentName",
       "hash": "7f25a789f5ba9899"
     },
     "upsilon_mass": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 427,
+      "line": 429,
       "kind": "def",
       "signature": "def upsilon_mass : Measurement where experimentName",
       "hash": "c44a8204438b86fc"
     },
     "neutron_lifetime": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 442,
+      "line": 444,
       "kind": "def",
       "signature": "def neutron_lifetime : Measurement where experimentName",
       "hash": "552ba2305d9ba10b"
     },
     "muon_lifetime_us": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 455,
+      "line": 457,
       "kind": "def",
       "signature": "def muon_lifetime_us : Measurement where experimentName",
       "hash": "269429270f67d97a"
     },
     "z_boson_mass_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 467,
+      "line": 469,
       "kind": "theorem",
       "signature": "theorem z_boson_mass_consistent : z_boson_mass.consistentWith (Set.Icc 88 95)",
       "hash": "59a4848e8674667a"
     },
     "z_boson_width_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 473,
+      "line": 475,
       "kind": "theorem",
       "signature": "theorem z_boson_width_consistent : z_boson_width.consistentWith (Set.Icc 2 3)",
       "hash": "3a5590d1082ceeba"
     },
     "electron_mass_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 479,
+      "line": 481,
       "kind": "theorem",
       "signature": "theorem electron_mass_consistent : electron_mass_mev.consistentWith (Set.Icc (1/10) 1)",
       "hash": "3367b5f7519463bf"
     },
     "muon_mass_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 485,
+      "line": 487,
       "kind": "theorem",
       "signature": "theorem muon_mass_consistent : muon_mass_mev.consistentWith (Set.Icc 100 120)",
       "hash": "8da83d7a2f5255a6"
     },
     "tau_mass_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 491,
+      "line": 493,
       "kind": "theorem",
       "signature": "theorem tau_mass_consistent : tau_lepton_mass.consistentWith (Set.Icc 1700 1900)",
       "hash": "a2a99d1882d2bbf0"
     },
     "proton_mass_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 497,
+      "line": 499,
       "kind": "theorem",
       "signature": "theorem proton_mass_consistent : proton_mass_mev.consistentWith (Set.Icc 900 980)",
       "hash": "89b1f9668f2b38a5"
     },
     "neutron_mass_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 503,
+      "line": 505,
       "kind": "theorem",
       "signature": "theorem neutron_mass_consistent : neutron_mass_mev.consistentWith (Set.Icc 900 980)",
       "hash": "827c96de7ffef5a5"
     },
     "pion_charged_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 509,
+      "line": 511,
       "kind": "theorem",
       "signature": "theorem pion_charged_consistent : pion_charged_mass.consistentWith (Set.Icc 130 150)",
       "hash": "860a088d15d986e0"
     },
     "pion_neutral_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 515,
+      "line": 517,
       "kind": "theorem",
       "signature": "theorem pion_neutral_consistent : pion_neutral_mass.consistentWith (Set.Icc 130 145)",
       "hash": "89fb7389bad93590"
     },
     "kaon_mass_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 521,
+      "line": 523,
       "kind": "theorem",
       "signature": "theorem kaon_mass_consistent : kaon_charged_mass.consistentWith (Set.Icc 480 510)",
       "hash": "bcc609bd915fa936"
     },
     "jpsi_mass_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 527,
+      "line": 529,
       "kind": "theorem",
       "signature": "theorem jpsi_mass_consistent : jpsi_mass.consistentWith (Set.Icc 3000 3200)",
       "hash": "d083de5b121de32e"
     },
     "upsilon_mass_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 533,
+      "line": 535,
       "kind": "theorem",
       "signature": "theorem upsilon_mass_consistent : upsilon_mass.consistentWith (Set.Icc 9300 9600)",
       "hash": "f1189d8d91107680"
     },
     "neutron_lifetime_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 539,
+      "line": 541,
       "kind": "theorem",
       "signature": "theorem neutron_lifetime_consistent : neutron_lifetime.consistentWith (Set.Icc 870 890)",
       "hash": "c41551217c8e6c05"
     },
     "muon_lifetime_consistent": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 545,
+      "line": 547,
       "kind": "theorem",
       "signature": "theorem muon_lifetime_consistent : muon_lifetime_us.consistentWith (Set.Icc 2 (5/2))",
       "hash": "0990fec313ee62da"
     },
     "neutron_heavier_than_proton": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 556,
+      "line": 558,
       "kind": "theorem",
       "signature": "theorem neutron_heavier_than_proton : (proton_mass_mev.value : \u211d) + proton_mass_mev.uncertainty < (neutron_mass_mev.value : \u211d) - neutron_mass_mev.uncertainty",
       "hash": "e8481133186b98f9"
     },
     "pion_mass_splitting": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 564,
+      "line": 566,
       "kind": "theorem",
       "signature": "theorem pion_mass_splitting : (pion_neutral_mass.value : \u211d) + pion_neutral_mass.uncertainty < (pion_charged_mass.value : \u211d) - pion_charged_mass.uncertainty",
       "hash": "96424a4ca65020b5"
     },
     "lepton_mass_hierarchy": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 572,
+      "line": 574,
       "kind": "theorem",
       "signature": "theorem lepton_mass_hierarchy : (electron_mass_mev.value : \u211d) + electron_mass_mev.uncertainty < (muon_mass_mev.value : \u211d) - muon_mass_mev.uncertainty \u2227 (muon_mass_mev.value : \u211d) + muon_mass_mev.uncertainty < (tau_lepton_mass.value : \u211d) - tau_lepton_mass.uncertainty",
       "hash": "8cb078f35f63c5e7"
     },
     "pdg2024_mass_hierarchy_long_chain_1sigma": {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "line": 641,
+      "line": 643,
       "kind": "theorem",
       "signature": "theorem pdg2024_mass_hierarchy_long_chain_1sigma : (proton_mass_mev.value : \u211d) + (proton_mass_mev.uncertainty : \u211d) < (neutron_mass_mev.value : \u211d) - (neutron_mass_mev.uncertainty : \u211d) \u2227 (pion_neutral_mass.value : \u211d) + (pion_neutral_mass.uncertainty : \u211d) < (pion_charged_mass.value : \u211d) - (pion_charged_mass.uncertainty : \u211d) \u2227 (electron_mass_mev.value : \u211d) + (electron_mass_mev.uncertainty : \u211d) < (muon_mass_mev.value : \u211d) - (muon_mass_mev.uncertainty : \u211d) \u2227 (muon_mass_mev.value : \u211d) + (muon_mass_mev.",
       "hash": "d266a7e411e3caba"
@@ -32518,21 +32917,21 @@
     },
     "TestablePrediction": {
       "file": "PhysProof/Validation/TestablePrediction.lean",
-      "line": 112,
+      "line": 114,
       "kind": "class",
       "signature": "class TestablePrediction (alpha : Type*) where /",
       "hash": "bb0b35a04867c1b3"
     },
     "TestablePrediction.isConsistent": {
       "file": "PhysProof/Validation/TestablePrediction.lean",
-      "line": 128,
+      "line": 130,
       "kind": "def",
       "signature": "noncomputable def TestablePrediction.isConsistent {alpha : Type*} [inst : TestablePrediction alpha] : Prop",
       "hash": "6e737420a8529945"
     },
     "TestablePrediction.falsify": {
       "file": "PhysProof/Validation/TestablePrediction.lean",
-      "line": 143,
+      "line": 145,
       "kind": "theorem",
       "signature": "theorem TestablePrediction.falsify {alpha : Type*} [inst : TestablePrediction alpha] {T : Prop} (hTheory : T \u2192 TestablePrediction.isConsistent (alpha",
       "hash": "ae2bbd90d3e2f637"
