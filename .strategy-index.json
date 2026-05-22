@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-22T15:32:27.817277",
+  "generated": "2026-05-22T17:49:31.607353",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18590,6 +18590,21 @@
       "type": "discovery",
       "context": "gellMannMatrix_linearIndependent",
       "description": "reformulated to the \u2102-version: LinearIndependent \u2102 gellMannMatrix builds clean. \u2102-on-\u2102 smul is smul_eq_mul (no scoped-vs-canonical SMul \u211d \u2102 ambiguity), and the bridge theorem casts coefficients to \u2102 anyway \u2014 so the \u2102-version is what brick 3b needs. Probe: lake exit 0."
+    },
+    {
+      "type": "strategy",
+      "context": "gellMann_satisfiesJacobi",
+      "description": "selected: brick 3b \u2014 the Jacobi transfer + jacAt retirement. Bridge (brick 2) + \u2102-linear independence (brick 3a) are in place. Path: expand \u2045\u2045\u03bb_i,\u03bb_j\u2046,\u03bb_k\u2046+cyc twice via gellMannMatrix_bracket_eq, then apply gellMannMatrix_linearIndependent to extract per-coefficient vanishing, finally Complex.ofRea"
+    },
+    {
+      "type": "discovery",
+      "context": "gellMann_satisfiesJacobi",
+      "description": "learned: linear_combination (norm := abel) -h closes the matrix Jacobi form transfer. Matrix is not commutative, but for purely additive identities, abel (rather than ring) is the right normalizer. Reusable for any Lie-algebra Jacobi rearrangement."
+    },
+    {
+      "type": "strategy",
+      "context": "gellMann_satisfiesJacobi",
+      "description": "transplant plan: (1) delete jacAt + jacAt0..jacAt7 + old gellMann_satisfiesJacobi + su3ValidSC + LieAlgebra example. (2) After gellMannMatrix_linearIndependent, add gMM_doubleBracket helper, gMM_jacobi helper, jacSumC def, gMM_jacobi_expand helper, new gellMann_satisfiesJacobi (matrix transfer + lin"
     }
   ],
   "effectiveness": [
@@ -22799,7 +22814,7 @@
     "journal_insights": 2290,
     "successful_attempts": 299,
     "failed_attempts": 21,
-    "activity_events": 9,
+    "activity_events": 12,
     "effectiveness_scored": 279
   },
   "by_module": {
