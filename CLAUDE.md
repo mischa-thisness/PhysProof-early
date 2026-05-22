@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-22T10:27:11-06:00 -->
+<!-- Last updated: 2026-05-22T11:06:59-06:00 -->
 
 ## Current Project State
 
@@ -747,13 +747,16 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       457 sessions
+       458 sessions
 
 ### Next Priority
-- **su(3) via `ValidSC`.** Build `gellMann : StructureConstants 8` (the Gell-Mann
-  structure constants), prove `IsAntisym gellMann` and `SatisfiesJacobi gellMann`,
-  and `⟨gellMann, _, _⟩ : ValidSC 8` is the QCD gauge algebra — `LieRing` and
-  `LieAlgebra` for free. **The value of this iteration:** su(3) is now reduced to
-  exactly two proofs; the Lie-algebra structure is automatic.
-- The Layer-1 unbounded-operator spectral theorem (build-queue #1).
-- The `dω` exterior derivative on 𝔤-valued fo
+- **Iteration 7 — su(3) brick 2.** Prove `SatisfiesJacobi gellMann`. First
+  attempt: `decide`-over-ℚ (define a ℚ-valued cast of the table, decide the
+  rational Jacobi identity by one kernel computation, transfer to ℝ). Then
+  `su3ValidSC : ValidSC 8 := ⟨gellMann, gellMann_isAntisym, gellMann_satisfiesJacobi⟩`
+  — and `su3ValidSC.Carrier` is the QCD gauge algebra as a Mathlib `LieAlgebra ℝ`,
+  by instance resolution.
+
+### Predictions for next session
+
+- `SatisfiesJacobi gellMann` via `decide`-o

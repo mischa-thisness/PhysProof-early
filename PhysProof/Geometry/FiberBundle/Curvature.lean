@@ -1383,6 +1383,100 @@ noncomputable def su2ValidSC : ValidSC 3 :=
     obtained from the generic `ValidSC` machine rather than hand-built instances. -/
 noncomputable example : LieAlgebra ℝ su2ValidSC.Carrier := inferInstance
 
+/-! #### The genuine `su(3)` Lie algebra — the QCD gauge algebra (session 458)
+
+`su(3)` is the gauge algebra of the strong interaction: the eight gluons are its
+generators. In the standard Gell-Mann basis its structure constants are the
+totally antisymmetric `f^{abc}` with `f¹²³ = 1`, `f¹⁴⁷ = f²⁴⁶ = f²⁵⁷ = f³⁴⁵ = ½`,
+`f¹⁵⁶ = f³⁶⁷ = -½`, `f⁴⁵⁸ = f⁶⁷⁸ = √3/2`.
+
+**Rational basis.** To keep the formalised table free of irrationals — so the
+Jacobi identity is decided by pure rational arithmetic — the eighth basis vector
+`e₇` (the `T₈` direction, 0-indexed) is rescaled by `√3`. This is a basis change:
+it leaves the Lie algebra `su(3)` *unchanged*, and clears every `√3`. In the
+rescaled basis the index-7 constants are `±1/2` (where `7` is the output index,
+the original `√3/2` divided by `√3`) and `±3/2` (where `7` is a bracket-slot
+index, the original `√3/2` multiplied by `√3`). All other constants are
+unchanged. The result is a genuine `su(3)` structure-constant table over ℚ ⊂ ℝ.
+
+The table is built by antisymmetrising a "half table" `gm3raw` (one entry per
+bracket-slot pair) via `gellMann a b c = gm3raw a b c - gm3raw a c b`, which
+makes `IsAntisym gellMann` a one-line `ring` identity. Combined with
+`SatisfiesJacobi`, `gellMann` instantiates the generic `ValidSC` machine — the
+QCD gauge algebra as a Mathlib `LieAlgebra ℝ`. -/
+
+/-- The upper-triangular half of the `su(3)` structure-constant table: each
+    nonzero `f a b c` recorded once, at the `b < c` ordering. The full table
+    `gellMann` antisymmetrises this in the bracket slots. Indices are 0-based
+    (Lean index `k` ↔ physics Gell-Mann generator `k+1`); the eighth generator
+    is rescaled by `√3` so every entry is rational (see the section note). -/
+noncomputable def gm3raw : Fin 8 → Fin 8 → Fin 8 → ℝ := fun a b c =>
+  if (a, b, c) = (0, 1, 2) then 1 else
+  if (a, b, c) = (1, 0, 2) then -1 else
+  if (a, b, c) = (2, 0, 1) then 1 else
+  if (a, b, c) = (0, 3, 6) then 1 / 2 else
+  if (a, b, c) = (3, 0, 6) then -1 / 2 else
+  if (a, b, c) = (6, 0, 3) then 1 / 2 else
+  if (a, b, c) = (0, 4, 5) then -1 / 2 else
+  if (a, b, c) = (4, 0, 5) then 1 / 2 else
+  if (a, b, c) = (5, 0, 4) then -1 / 2 else
+  if (a, b, c) = (1, 3, 5) then 1 / 2 else
+  if (a, b, c) = (3, 1, 5) then -1 / 2 else
+  if (a, b, c) = (5, 1, 3) then 1 / 2 else
+  if (a, b, c) = (1, 4, 6) then 1 / 2 else
+  if (a, b, c) = (4, 1, 6) then -1 / 2 else
+  if (a, b, c) = (6, 1, 4) then 1 / 2 else
+  if (a, b, c) = (2, 3, 4) then 1 / 2 else
+  if (a, b, c) = (3, 2, 4) then -1 / 2 else
+  if (a, b, c) = (4, 2, 3) then 1 / 2 else
+  if (a, b, c) = (2, 5, 6) then -1 / 2 else
+  if (a, b, c) = (5, 2, 6) then 1 / 2 else
+  if (a, b, c) = (6, 2, 5) then -1 / 2 else
+  if (a, b, c) = (3, 4, 7) then 3 / 2 else
+  if (a, b, c) = (4, 3, 7) then -3 / 2 else
+  if (a, b, c) = (7, 3, 4) then 1 / 2 else
+  if (a, b, c) = (5, 6, 7) then 3 / 2 else
+  if (a, b, c) = (6, 5, 7) then -3 / 2 else
+  if (a, b, c) = (7, 5, 6) then 1 / 2 else
+  0
+
+/-- The **`su(3)` structure constants** — the Gell-Mann table in the rational
+    rescaled-`e₇` basis — recovered from the half table `gm3raw` by
+    antisymmetrising in the two bracket slots. -/
+noncomputable def gellMann : StructureConstants 8 := fun a b c =>
+  gm3raw a b c - gm3raw a c b
+
+/-- The `su(3)` structure constants are bracket-antisymmetric. Immediate from the
+    `g a b c - g a c b` antisymmetrised form — a one-line `ring` identity, no
+    case analysis. -/
+theorem gellMann_isAntisym : IsAntisym gellMann := by
+  intro a b c
+  simp only [gellMann]
+  ring
+
+/-- Basis vector `e8 i` of the `su(3)` coordinate space (`1` in slot `i`, `0`
+    elsewhere). -/
+def e8 (i : Fin 8) : Fin 8 → ℝ := Pi.single i 1
+
+/-- **`su(3)` commutation relation** `[T₁, T₂] = T₃` (0-indexed `[e₀, e₁] = e₂`)
+    — a concrete check that `gellMann` reproduces the Gell-Mann brackets and so
+    the structure-constant table is correctly transcribed. -/
+theorem gellMann_bracket_e0_e1 : bracketSC gellMann (e8 0) (e8 1) = e8 2 := by
+  funext a
+  fin_cases a <;>
+    simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
+    norm_num
+
+-- NOTE (session 458): `gellMann_satisfiesJacobi : SatisfiesJacobi gellMann` is the
+-- next brick of the su(3) arc. The monolithic `fin_cases a <;> fin_cases i <;>
+-- fin_cases j <;> fin_cases k` (8⁴ = 4096 cases) exceeds Lean's per-declaration
+-- heartbeat budget (deterministic timeout at whnf, 500000 heartbeats). Iteration 7
+-- approach: prove a ℚ-valued Jacobi identity by `decide` (a single kernel
+-- computation, no case explosion) on a ℚ-cast of the table, then transfer to ℝ
+-- via the `Rat.cast` ring homomorphism. Fallback: split into 8 per-`a` lemmas
+-- (512 cases each, within budget). The rational rescaled-`e₇` basis above is
+-- chosen precisely to keep that proof pure rational arithmetic.
+
 end GaugeLieAlgebra
 
 end PhysProof
@@ -1433,6 +1527,8 @@ assert_no_sorry bracketSC_neg_left
 assert_no_sorry bracketSC_leibniz
 assert_no_sorry ValidSC.instLieRing
 assert_no_sorry ValidSC.instLieAlgebra
+assert_no_sorry gellMann_isAntisym
+assert_no_sorry gellMann_bracket_e0_e1
 assert_no_sorry fieldStrengthBracket_antisymm
 assert_no_sorry fieldStrengthBracket_diag
 assert_no_sorry fieldStrengthBracket_ne_zero

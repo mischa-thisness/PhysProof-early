@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b96a8"/>
+    </marker>
+    <linearGradient id="bg8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10141b"/>
+      <stop offset="1" stop-color="#0a0d12"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg8)"/>
+  <rect x="0" y="0" width="900" height="3" fill="#d9a441"/>
+
+  <text x="28" y="33" font-size="19" font-weight="700" fill="#e8edf4">Session 458</text>
+  <text x="170" y="33" font-size="19" fill="#8b96a8">su(3), brick one</text>
+  <text x="874" y="21" font-size="10.5" fill="#d9a441" text-anchor="end">iteration 6 · su(3) — the QCD gauge algebra</text>
+  <text x="874" y="37" font-size="10.5" fill="#8b96a8" text-anchor="end">Gell-Mann table built · Jacobi → iteration 7</text>
+  <line x1="28" y1="47" x2="874" y2="47" stroke="#2a3140" stroke-width="1"/>
+
+  <!-- LEFT: the Gell-Mann table -->
+  <text x="34" y="72" font-size="11" font-weight="700" fill="#d9a441" letter-spacing="0.8">THE GELL-MANN TABLE</text>
+  <text x="46" y="99" font-size="12" fill="#c4cdd9" font-family="monospace">f¹²³ = 1</text>
+  <text x="46" y="121" font-size="12" fill="#c4cdd9" font-family="monospace">f¹⁴⁷ = f²⁴⁶ = f²⁵⁷ = f³⁴⁵ = ½</text>
+  <text x="46" y="143" font-size="12" fill="#c4cdd9" font-family="monospace">f¹⁵⁶ = f³⁶⁷ = −½</text>
+  <text x="46" y="165" font-size="12" fill="#c4cdd9" font-family="monospace">f⁴⁵⁸ = f⁶⁷⁸ = √3/2</text>
+  <text x="46" y="192" font-size="9.5" fill="#6b7689">eight generators — the gluon octet of the</text>
+  <text x="46" y="205" font-size="9.5" fill="#6b7689">strong force · e₇ rescaled by √3 → rational table</text>
+
+  <!-- CENTRE: the construction -->
+  <text x="470" y="72" font-size="11" font-weight="700" fill="#8b96a8" letter-spacing="0.8" text-anchor="middle">THE CONSTRUCTION</text>
+
+  <rect x="372" y="86" width="196" height="34" rx="6" fill="#241c10" stroke="#d9a441" stroke-width="1.4"/>
+  <text x="470" y="101" font-size="10" font-weight="700" fill="#d9a441" text-anchor="middle" font-family="monospace">gm3raw — half table</text>
+  <text x="470" y="114" font-size="9" fill="#9aa4b4" text-anchor="middle">27 entries, one per bracket-slot pair</text>
+
+  <text x="470" y="138" font-size="10" fill="#7c8699" text-anchor="middle" font-family="monospace">↓  g a b c − g a c b</text>
+
+  <rect x="372" y="146" width="196" height="34" rx="6" fill="#11241a" stroke="#7fc8a0" stroke-width="1.4"/>
+  <text x="470" y="161" font-size="10" font-weight="700" fill="#7fc8a0" text-anchor="middle" font-family="monospace">gellMann — IsAntisym ✓</text>
+  <text x="470" y="174" font-size="9" fill="#9aa4b4" text-anchor="middle">antisymmetric by construction (one-line ring)</text>
+
+  <text x="470" y="195" font-size="9.5" fill="#6b7689" text-anchor="middle">sanity-checked: [T₁,T₂] = T₃ holds in the table</text>
+
+  <!-- RIGHT: the su(3) arc -->
+  <line x1="600" y1="58" x2="600" y2="222" stroke="#2a3140" stroke-width="1"/>
+  <text x="742" y="72" font-size="11" font-weight="700" fill="#7fc8a0" letter-spacing="0.8" text-anchor="middle">THE su(3) ARC</text>
+
+  <rect x="616" y="86" width="252" height="40" rx="6" fill="#11241a" stroke="#7fc8a0" stroke-width="1.8"/>
+  <text x="630" y="103" font-size="10" font-weight="700" fill="#9fe0bd">brick 1 — the table  ✓</text>
+  <text x="630" y="117" font-size="9" fill="#c4cdd9">transcribed · antisymmetric · sanity-checked</text>
+
+  <rect x="616" y="134" width="252" height="40" rx="6" fill="#161a22" stroke="#6e7681" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="630" y="151" font-size="10" font-weight="700" fill="#8b96a8">brick 2 — SatisfiesJacobi</text>
+  <text x="630" y="165" font-size="9" fill="#6b7689">4096-case proof → decide-over-ℚ · iteration 7</text>
+
+  <text x="742" y="216" font-size="9.5" fill="#5a6475" text-anchor="middle">then ValidSC 8 — the QCD gauge algebra as a LieAlgebra ℝ</text>
+
+  <!-- metrics -->
+  <line x1="28" y1="240" x2="874" y2="240" stroke="#2a3140" stroke-width="1"/>
+  <text x="451" y="259" font-size="10" fill="#7c8699" text-anchor="middle">5 new declarations · su(3) Gell-Mann table built, antisymmetric, sanity-checked · build clean 8534 jobs · Jacobi → iteration 7</text>
+
+  <!-- caption -->
+  <line x1="28" y1="273" x2="874" y2="273" stroke="#2a3140" stroke-width="1"/>
+  <text x="451" y="290" font-size="10.5" fill="#8b96a8" text-anchor="middle">iteration 6 — brick one of the su(3) arc: the QCD gauge algebra transcribed and verified antisymmetric; the Jacobi identity is next</text>
+</svg>
