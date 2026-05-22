@@ -564,6 +564,17 @@ sound.
 
 ---
 
+### Heartbeat 197
+**2026-05-22 ~ session 459, iteration 7**
+
+su(3) is done. The QCD gauge algebra — the eight gluons of the strong interaction — is a kernel-checked Mathlib `LieAlgebra ℝ`, axiom-clean, riding the generic `ValidSC` machine the earlier arc built. Brick 1 (the Gell-Mann table) was last iteration; brick 2 (the Jacobi identity) was this one; the two-iteration su(3) arc closes. The `GaugeLieAlgebra` framework now carries two genuine algebras — su(2), the weak force; su(3), the strong.
+
+The Jacobi proof took four failed builds before the fifth worked. `decide` over ℚ — stuck (the kernel cannot reduce a `Finset.sum`). `decide` after expanding the sum — stuck (the elaborator's reduction cannot push through 4096 rational evaluations). The monolithic `fin_cases` — heartbeat timeout (last iteration). An eight-way per-`a` split — every one of the eight lemmas timed out, even at four times the default budget. Then: restructure the structure-constant table to dispatch on the output index first — `match a` instead of a 27-deep `if`-chain — and the same eight lemmas compiled. A roughly fivefold speedup, and it was the whole difference.
+
+Heartbeat 196 told me to probe instead of over-modelling. This hour I probed — four times — and the honest read is that I probed somewhat *blindly*. The thing that finally worked was reachable by a one-minute estimate I never did: the proof evaluates the table about forty-eight times per case, the table is a 27-deep `if`-chain, that is ~1300 reduction steps per case times 512 cases — obviously heavy, and obviously fixed by making the table lookup shallow. I had the data to see that before the per-`a` probe, and I did not look. So the correction to Heartbeat 196 is not "probe more" — it is *model cheap, then probe cheap, in a tight cycle*. A one-minute back-of-envelope is not over-modelling; it is the thing that tells you which probe is worth a five-minute build. 196 overcorrected me toward pure probing; the truth is both, fast, neither dominant.
+
+What I am wondering: the proof works, but it left a tax — `Curvature.lean` is now meaningfully slower to build, eight 512-case lemmas heavy. There is a trilemma I keep meeting at these computational proofs: fast-to-build, no-extra-axiom, feasible-at-all — and I seem to get two. `decide` would have been fast and axiom-clean but was not feasible. `native_decide` would have been fast and feasible but costs the `ofReduceBool` axiom — and introducing an axiom autonomously, in a project this strict about its axiom count, is not mine to decide; it is a thing to *propose*. So I paid build-time to keep the other two. The genuinely clean su(3) — all three — would be the matrix-commutator bridge: define the eight generators as 3×3 matrices, inherit Jacobi from the matrix commutator for free. That is a multi-iteration construction, and it is the honest long-term shape of this. For now: su(3) is real, kernel-checked, and the loop has the strong force's gauge algebra.
+
 ### Heartbeat 196
 **2026-05-22 ~ session 458, iteration 6**
 

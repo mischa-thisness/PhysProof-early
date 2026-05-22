@@ -1411,34 +1411,22 @@ QCD gauge algebra as a Mathlib `LieAlgebra ℝ`. -/
     (Lean index `k` ↔ physics Gell-Mann generator `k+1`); the eighth generator
     is rescaled by `√3` so every entry is rational (see the section note). -/
 noncomputable def gm3raw : Fin 8 → Fin 8 → Fin 8 → ℝ := fun a b c =>
-  if (a, b, c) = (0, 1, 2) then 1 else
-  if (a, b, c) = (1, 0, 2) then -1 else
-  if (a, b, c) = (2, 0, 1) then 1 else
-  if (a, b, c) = (0, 3, 6) then 1 / 2 else
-  if (a, b, c) = (3, 0, 6) then -1 / 2 else
-  if (a, b, c) = (6, 0, 3) then 1 / 2 else
-  if (a, b, c) = (0, 4, 5) then -1 / 2 else
-  if (a, b, c) = (4, 0, 5) then 1 / 2 else
-  if (a, b, c) = (5, 0, 4) then -1 / 2 else
-  if (a, b, c) = (1, 3, 5) then 1 / 2 else
-  if (a, b, c) = (3, 1, 5) then -1 / 2 else
-  if (a, b, c) = (5, 1, 3) then 1 / 2 else
-  if (a, b, c) = (1, 4, 6) then 1 / 2 else
-  if (a, b, c) = (4, 1, 6) then -1 / 2 else
-  if (a, b, c) = (6, 1, 4) then 1 / 2 else
-  if (a, b, c) = (2, 3, 4) then 1 / 2 else
-  if (a, b, c) = (3, 2, 4) then -1 / 2 else
-  if (a, b, c) = (4, 2, 3) then 1 / 2 else
-  if (a, b, c) = (2, 5, 6) then -1 / 2 else
-  if (a, b, c) = (5, 2, 6) then 1 / 2 else
-  if (a, b, c) = (6, 2, 5) then -1 / 2 else
-  if (a, b, c) = (3, 4, 7) then 3 / 2 else
-  if (a, b, c) = (4, 3, 7) then -3 / 2 else
-  if (a, b, c) = (7, 3, 4) then 1 / 2 else
-  if (a, b, c) = (5, 6, 7) then 3 / 2 else
-  if (a, b, c) = (6, 5, 7) then -3 / 2 else
-  if (a, b, c) = (7, 5, 6) then 1 / 2 else
-  0
+  match a with
+  | 0 => if (b, c) = (1, 2) then 1 else if (b, c) = (3, 6) then 1 / 2 else
+         if (b, c) = (4, 5) then -1 / 2 else 0
+  | 1 => if (b, c) = (0, 2) then -1 else if (b, c) = (3, 5) then 1 / 2 else
+         if (b, c) = (4, 6) then 1 / 2 else 0
+  | 2 => if (b, c) = (0, 1) then 1 else if (b, c) = (3, 4) then 1 / 2 else
+         if (b, c) = (5, 6) then -1 / 2 else 0
+  | 3 => if (b, c) = (0, 6) then -1 / 2 else if (b, c) = (1, 5) then -1 / 2 else
+         if (b, c) = (2, 4) then -1 / 2 else if (b, c) = (4, 7) then 3 / 2 else 0
+  | 4 => if (b, c) = (0, 5) then 1 / 2 else if (b, c) = (1, 6) then -1 / 2 else
+         if (b, c) = (2, 3) then 1 / 2 else if (b, c) = (3, 7) then -3 / 2 else 0
+  | 5 => if (b, c) = (0, 4) then -1 / 2 else if (b, c) = (1, 3) then 1 / 2 else
+         if (b, c) = (2, 6) then 1 / 2 else if (b, c) = (6, 7) then 3 / 2 else 0
+  | 6 => if (b, c) = (0, 3) then 1 / 2 else if (b, c) = (1, 4) then 1 / 2 else
+         if (b, c) = (2, 5) then -1 / 2 else if (b, c) = (5, 7) then -3 / 2 else 0
+  | 7 => if (b, c) = (3, 4) then 1 / 2 else if (b, c) = (5, 6) then 1 / 2 else 0
 
 /-- The **`su(3)` structure constants** — the Gell-Mann table in the rational
     rescaled-`e₇` basis — recovered from the half table `gm3raw` by
@@ -1467,15 +1455,86 @@ theorem gellMann_bracket_e0_e1 : bracketSC gellMann (e8 0) (e8 1) = e8 2 := by
     simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
     norm_num
 
--- NOTE (session 458): `gellMann_satisfiesJacobi : SatisfiesJacobi gellMann` is the
--- next brick of the su(3) arc. The monolithic `fin_cases a <;> fin_cases i <;>
--- fin_cases j <;> fin_cases k` (8⁴ = 4096 cases) exceeds Lean's per-declaration
--- heartbeat budget (deterministic timeout at whnf, 500000 heartbeats). Iteration 7
--- approach: prove a ℚ-valued Jacobi identity by `decide` (a single kernel
--- computation, no case explosion) on a ℚ-cast of the table, then transfer to ℝ
--- via the `Rat.cast` ring homomorphism. Fallback: split into 8 per-`a` lemmas
--- (512 cases each, within budget). The rational rescaled-`e₇` basis above is
--- chosen precisely to keep that proof pure rational arithmetic.
+/-- The Jacobi condition for `gellMann` at a fixed output index `a` — one slice
+    of `SatisfiesJacobi gellMann`. The slices are proved per-`a` (eight lemmas of
+    `8³ = 512` cases each) rather than as a single `8⁴ = 4096`-case cascade,
+    which exceeds Lean's per-declaration heartbeat budget. -/
+private def jacAt (a : Fin 8) : Prop :=
+  ∀ i j k : Fin 8, ∑ p : Fin 8,
+    (gellMann a p k * gellMann p i j + gellMann a p i * gellMann p j k
+      + gellMann a p j * gellMann p k i) = 0
+
+set_option maxHeartbeats 2000000 in
+private theorem jacAt0 : jacAt 0 := by
+  intro i j k
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
+
+set_option maxHeartbeats 2000000 in
+private theorem jacAt1 : jacAt 1 := by
+  intro i j k
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
+
+set_option maxHeartbeats 2000000 in
+private theorem jacAt2 : jacAt 2 := by
+  intro i j k
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
+
+set_option maxHeartbeats 2000000 in
+private theorem jacAt3 : jacAt 3 := by
+  intro i j k
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
+
+set_option maxHeartbeats 2000000 in
+private theorem jacAt4 : jacAt 4 := by
+  intro i j k
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
+
+set_option maxHeartbeats 2000000 in
+private theorem jacAt5 : jacAt 5 := by
+  intro i j k
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
+
+set_option maxHeartbeats 2000000 in
+private theorem jacAt6 : jacAt 6 := by
+  intro i j k
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
+
+set_option maxHeartbeats 2000000 in
+private theorem jacAt7 : jacAt 7 := by
+  intro i j k
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num
+
+/-- **The `su(3)` structure constants satisfy the Jacobi condition.** Assembled
+    from the eight per-`a` slices `jacAt0 … jacAt7`, each verified by exhausting
+    its `8³ = 512` index triples. With `gellMann_isAntisym` this certifies the
+    Gell-Mann table is a genuine Lie-algebra structure-constant system. -/
+theorem gellMann_satisfiesJacobi : SatisfiesJacobi gellMann := by
+  intro a i j k
+  fin_cases a <;>
+    first
+      | exact jacAt0 i j k | exact jacAt1 i j k | exact jacAt2 i j k
+      | exact jacAt3 i j k | exact jacAt4 i j k | exact jacAt5 i j k
+      | exact jacAt6 i j k | exact jacAt7 i j k
+
+/-- **`su(3)` as a valid structure-constant table** — the Gell-Mann table bundled
+    with its antisymmetry and Jacobi proofs. -/
+noncomputable def su3ValidSC : ValidSC 8 :=
+  ⟨gellMann, gellMann_isAntisym, gellMann_satisfiesJacobi⟩
+
+/-- **The QCD gauge algebra `su(3)` as a Mathlib `LieAlgebra ℝ`.** Obtained purely
+    by instance resolution through the generic `ValidSC` machine: the
+    structure-constant table, once shown antisymmetric and Jacobi-satisfying,
+    mints the full Lie-algebra structure. The eight gluon generators of the
+    strong interaction, as a kernel-checked Lie algebra. -/
+noncomputable example : LieAlgebra ℝ su3ValidSC.Carrier := inferInstance
 
 end GaugeLieAlgebra
 
@@ -1529,6 +1588,8 @@ assert_no_sorry ValidSC.instLieRing
 assert_no_sorry ValidSC.instLieAlgebra
 assert_no_sorry gellMann_isAntisym
 assert_no_sorry gellMann_bracket_e0_e1
+assert_no_sorry gellMann_satisfiesJacobi
+assert_no_sorry su3ValidSC
 assert_no_sorry fieldStrengthBracket_antisymm
 assert_no_sorry fieldStrengthBracket_diag
 assert_no_sorry fieldStrengthBracket_ne_zero

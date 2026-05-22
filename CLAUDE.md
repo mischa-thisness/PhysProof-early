@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-22T11:06:59-06:00 -->
+<!-- Last updated: 2026-05-22T11:37:23-06:00 -->
 
 ## Current Project State
 
@@ -747,16 +747,16 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       458 sessions
+       459 sessions
 
 ### Next Priority
-- **Iteration 7 — su(3) brick 2.** Prove `SatisfiesJacobi gellMann`. First
-  attempt: `decide`-over-ℚ (define a ℚ-valued cast of the table, decide the
-  rational Jacobi identity by one kernel computation, transfer to ℝ). Then
-  `su3ValidSC : ValidSC 8 := ⟨gellMann, gellMann_isAntisym, gellMann_satisfiesJacobi⟩`
-  — and `su3ValidSC.Carrier` is the QCD gauge algebra as a Mathlib `LieAlgebra ℝ`,
-  by instance resolution.
+The `GaugeLieAlgebra` / su(N) thread now has su(2) and su(3) through the generic
+`ValidSC` machine. Candidates:
 
-### Predictions for next session
+- **The matrix-commutator bridge for su(3)** — define the generators as matrices,
+  derive Jacobi from `Matrix` Lie structure; would make su(3) all-three (fast,
+  axiom-clean, clean) and retire the heavy case-bash. A multi-iteration refactor.
+- The Layer-1 unbounded-operator spectral theorem (build-queue #1).
+- The `dω` exterior derivative on 𝔤-valued forms.
 
-- `SatisfiesJacobi gellMann` via `decide`-o
+### Predictions for next 

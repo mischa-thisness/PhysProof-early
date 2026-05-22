@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-22T11:06:37.694229",
+  "generated": "2026-05-22T11:37:01.037933",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16084,6 +16084,78 @@
       "session": 458,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**`decide` over \u211a** \u2014 stuck. The kernel cannot reduce a `Finset.sum`",
+      "session": 459,
+      "heading": "What worked",
+      "sorry_refs": [
+        "decide",
+        "Finset.sum"
+      ]
+    },
+    {
+      "description": "**`decide` after `Fin.sum_univ_eight`** \u2014 stuck. With the sum expanded, the",
+      "session": 459,
+      "heading": "What worked",
+      "sorry_refs": [
+        "decide",
+        "Fin.sum_univ_eight"
+      ]
+    },
+    {
+      "description": "**Monolithic `fin_cases` (4096 cases)** \u2014 heartbeat timeout (session 458).",
+      "session": 459,
+      "heading": "What worked",
+      "sorry_refs": [
+        "fin_cases"
+      ]
+    },
+    {
+      "description": "**Eight-way per-`a` split, with the flat 27-`if` `gm3raw`** \u2014 every one of the",
+      "session": 459,
+      "heading": "What worked",
+      "sorry_refs": [
+        "a",
+        "if",
+        "gm3raw"
+      ]
+    },
+    {
+      "description": "**Per-`a` split, with `gm3raw` restructured to `match a`** \u2014 compiled. \u2713",
+      "session": 459,
+      "heading": "What worked",
+      "sorry_refs": [
+        "a",
+        "gm3raw",
+        "match a"
+      ]
+    },
+    {
+      "description": "**Output-index dispatch for table lookup.** A deep `if`-chain `def` evaluated",
+      "session": 459,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "if",
+        "def"
+      ]
+    },
+    {
+      "description": "**`decide` cannot reduce `Finset.sum`.** For a decidable finite identity that",
+      "session": 459,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "decide",
+        "Finset.sum"
+      ]
+    },
+    {
+      "description": "*feasible-at-all* \u2014 and one tends to get two. `decide` would have been fast and",
+      "session": 459,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "decide"
+      ]
     }
   ],
   "successful_strategies": [
@@ -18332,11 +18404,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session456_iter4",
-      "description": "Generic Jacobi capstone bracketSC_jacobi_of_satisfiesJacobi. Plan: helper bracketSC_double_expand (quadruple-sum expand) + nested-sum reindex. Found Finset.sum_comm_cycle in Mathlib \u2014 the 3-fold cyclic reindex the plan needs."
-    },
-    {
       "type": "pattern",
       "context": "rewrite-under-Finset.sum-binder",
       "description": "conv => ext fails on Finset.sum (it is an application, not a lambda: 'function or arrow expected'). Use rw [show LHS=RHS from Finset.sum_congr rfl fun _ _ => h] \u2014 the show ascription resolves the inner lemma's metavariables."
@@ -18365,6 +18432,21 @@
       "type": "discovery",
       "context": "gellMann",
       "description": "su(3) Gell-Mann structure-constant table built \u2014 27-entry table in a rational rescaled-e\u2087 basis (e\u2087 scaled by \u221a3 clears all irrational entries; the Lie algebra is unchanged). IsAntisym via the g - g\u1d40 antisymmetrisation (one-line ring). Sanity-checked: [T\u2081,T\u2082]=T\u2083 verified."
+    },
+    {
+      "type": "strategy",
+      "context": "session_459",
+      "description": "session 459: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session459_iter7",
+      "description": "su(3) brick 2: SatisfiesJacobi gellMann. Per HB 196 \u2014 probe empirically first. Plan: gm3rawQ (\u211a table) + gellMannQ, prove the rational Jacobi by decide (one kernel computation, no 4096-case explosion), transfer to \u211d via Rat.cast ring hom. Probing decide before committing the restructure."
+    },
+    {
+      "type": "pattern",
+      "context": "match-dispatch-table-eval",
+      "description": "A 27-deep if-chain evaluated ~48x per proof case exceeded the heartbeat budget at 512 cases. Restructuring gm3raw to match on the first index (O(1) branch dispatch, then \u22644 ifs) gave ~5x speedup \u2014 the difference between exceeds-budget and compiles. Lookup-table encoding matters for case-bash proof c"
     }
   ],
   "effectiveness": [
@@ -22571,10 +22653,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2260,
+    "journal_insights": 2268,
     "successful_attempts": 299,
     "failed_attempts": 21,
-    "activity_events": 7,
+    "activity_events": 9,
     "effectiveness_scored": 279
   },
   "by_module": {
