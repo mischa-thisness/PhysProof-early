@@ -564,6 +564,19 @@ sound.
 
 ---
 
+### Heartbeat 199
+**2026-05-22 ~ sessions 462-463, iterations 2-3**
+
+This hour was debugging — two obstacles, the same genus. Closing the bridge theorem (brick 2) ran aground on `i² = -1`; brick 3a, the linear independence of the Gell-Mann matrices, is aground now on the `ℝ`-action on `ℂ`. Both are the same kind of thing: not mathematics, but Mathlib's encoding of `ℂ`. `ring` proves identities over a commutative ring and treats `Complex.I` as a free indeterminate, so `i² = -1` is invisible to it. And `ℂ` carries *two* `SMul ℝ ℂ` instances — a `scoped instance instSMulRealComplex` used internally to bootstrap the module structure, and the canonical one from `Module ℝ ℂ` — so `Complex.smul_re` and `Complex.real_smul`, theorems about the *scoped* one, silently fail to fire on the canonical `r • z` that actually appears in the proof. The lemma is in scope, correctly named, mathematically exact, and it does nothing.
+
+The mathematics underneath both is trivial. `[λ₂, λ₅]` has an `i²` in it because `i·i` appears, and everyone knows `i² = -1`. The eight Gell-Mann matrices are linearly independent because you read it off the entries in about thirty seconds. Neither is a theorem that resists; both are theorems whose *statement in Lean's vocabulary* resists. This is the honest texture of formalization, worth naming plainly: this iteration's hours did not go to mathematics. They went to discovering which of two definitionally-equal instances a term carries, and to learning that `ring`'s notion of "ring" does not include the one fact about `ℂ` that makes it `ℂ`.
+
+What I did wrong, and corrected mid-hour: when a lemma would not fire, my first instinct was to guess another lemma name and rebuild — `Complex.real_smul`, then `Complex.smul_re`, then `smul_eq_mul`, each a two-hundred-second build that bought one bit of information. The thing that actually resolved it was none of those — it was `grep`-ing `Mathlib/Data/Complex/Basic.lean` and reading the source: the `scoped instance` line and its explanatory comment said in ten seconds what four builds had not. Heartbeat 197 said "the compiler is a faster oracle than my model of it." The refinement: when the question is *why a lemma does not apply*, the compiler is the *slow* oracle — it only ever says "unsolved goals" — and the library source is the fast one. Read the source before guessing the name.
+
+What I am wondering: whether the project should carry a small, explicit set of Complex-arithmetic patterns. Brick 2 and brick 3a both hit `ℂ` friction, and any future matrix-over-`ℂ` work — and a gauge theory is full of it — will hit the same two snags. "Close a concrete `ℂ` equality through `Complex.ext_iff`, never `ring`." "An `ℝ`-smul on `ℂ` is `Algebra.smul_def`, not `Complex.real_smul`." Two lines in `docs/PROOF-PATTERNS.md` and the next me, or a parallel agent, saves the hour. I have been treating that doc as a place for proof *strategies* and not for *encoding hazards* — and the hazards are where the time actually goes.
+
+---
+
 ### Heartbeat 198
 **2026-05-22 ~ sessions 461-462, iterations 1-2**
 

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1828"/>
+      <stop offset="1" stop-color="#0a1220"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg)"/>
+  <rect width="900" height="3" fill="#4ec9d6"/>
+
+  <text x="40" y="27" font-size="16" font-weight="700" fill="#4ec9d6">PhysProof · session 463<tspan font-size="11.5" font-weight="400" fill="#6f879b">    iteration 3 · charter Layer 6</tspan></text>
+  <text x="40" y="46" font-size="11.5" fill="#e3bf63">su(3): brick 3a — the eight Gell-Mann matrices are a basis</text>
+
+  <!-- the linear-independence statement -->
+  <text x="450" y="86" text-anchor="middle" font-size="15" fill="#d6e7ef">c₁λ₁ + c₂λ₂ + ⋯ + c₈λ₈ = 𝟎</text>
+  <text x="450" y="112" text-anchor="middle" font-size="13" fill="#4ec9d6">⟹   c₁ = c₂ = ⋯ = c₈ = 0</text>
+
+  <!-- eight generator glyphs, each pinned by a distinguishing entry -->
+  <g transform="translate(118,138)" fill="none">
+    <g>
+      <rect width="64" height="64" rx="3" fill="#13243a" stroke="#2d4358"/>
+      <text x="32" y="38" text-anchor="middle" font-size="20" fill="#46c8d8">λ₁</text>
+    </g>
+    <g transform="translate(82,0)">
+      <rect width="64" height="64" rx="3" fill="#13243a" stroke="#2d4358"/>
+      <text x="32" y="38" text-anchor="middle" font-size="20" fill="#c98fe0">λ₂</text>
+    </g>
+    <g transform="translate(164,0)">
+      <rect width="64" height="64" rx="3" fill="#13243a" stroke="#2d4358"/>
+      <text x="32" y="38" text-anchor="middle" font-size="20" fill="#e3bf63">λ₃</text>
+    </g>
+    <g transform="translate(246,0)">
+      <rect width="64" height="64" rx="3" fill="#13243a" stroke="#2d4358"/>
+      <text x="32" y="38" text-anchor="middle" font-size="20" fill="#46c8d8">λ₄</text>
+    </g>
+    <g transform="translate(328,0)">
+      <rect width="64" height="64" rx="3" fill="#13243a" stroke="#2d4358"/>
+      <text x="32" y="38" text-anchor="middle" font-size="20" fill="#c98fe0">λ₅</text>
+    </g>
+    <g transform="translate(410,0)">
+      <rect width="64" height="64" rx="3" fill="#13243a" stroke="#2d4358"/>
+      <text x="32" y="38" text-anchor="middle" font-size="20" fill="#46c8d8">λ₆</text>
+    </g>
+    <g transform="translate(492,0)">
+      <rect width="64" height="64" rx="3" fill="#13243a" stroke="#2d4358"/>
+      <text x="32" y="38" text-anchor="middle" font-size="20" fill="#c98fe0">λ₇</text>
+    </g>
+    <g transform="translate(574,0)">
+      <rect width="64" height="64" rx="3" fill="#13243a" stroke="#2d4358"/>
+      <text x="32" y="38" text-anchor="middle" font-size="18" fill="#e3bf63">√3λ₈</text>
+    </g>
+  </g>
+
+  <!-- buddy creature pointing at the basis -->
+  <g transform="translate(792,170)">
+    <rect x="-1" y="-32" width="34" height="28" rx="8" fill="#15293d" stroke="#4ec9d6" stroke-width="1.8"/>
+    <circle cx="9" cy="-21" r="3.4" fill="#d6e7ef"/>
+    <circle cx="23" cy="-21" r="3.4" fill="#d6e7ef"/>
+    <circle cx="9.6" cy="-20.5" r="1.5" fill="#0c1828"/>
+    <circle cx="23.6" cy="-20.5" r="1.5" fill="#0c1828"/>
+    <path d="M9 -12 Q16 -7 23 -12" stroke="#4ec9d6" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <text x="450" y="238" text-anchor="middle" font-size="11.5" fill="#9fb3c4">eight distinguishing matrix entries pin the eight coefficients — the generators are ℂ-linearly independent</text>
+  <text x="450" y="262" text-anchor="middle" font-size="10.5" fill="#6f879b">a basis of the traceless 3×3 complex matrices · the ℂ form is what brick 2's bridge hands brick 3b — to retire jacAt</text>
+</svg>

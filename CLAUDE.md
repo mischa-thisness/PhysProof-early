@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-22T15:01:50-06:00 -->
+<!-- Last updated: 2026-05-22T15:32:49-06:00 -->
 
 ## Current Project State
 
@@ -747,18 +747,18 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       462 sessions
+       463 sessions
 
 ### Next Priority
 ### Previous predictions
 
-Session 461 predicted brick 2 as MEDIUM ~150-250 LOC, with the key risk named
-as "the rescaled-basis bookkeeping." That risk did *not* materialise — the
-rescaling cancels cleanly (both `gellMann` and `gellMannMatrix` use the same
-`#7 = √3·λ₈`). The unforeseen cost was the i² leaf closer. Prediction
-directionally correct, risk mis-located.
+Session 462 predicted MEDIUM ~60-120 LOC with the risk in the linear-system
+solving. Both predictions were off in revealing ways: the proof itself was
+30 LOC, but the *path* to it ran through a Mathlib-instance swamp that
+forced a reformulation. Risk mis-located again, this time in the encoding
+not the mathematics.
 
 ### Predictions for next session
 
-- **Brick 3** (`Curvature.lean`, new): re-derive `gellMann_satisfiesJacobi`
-  from the matrix Jaco
+- **Brick 3b** — the Jacobi transfer + `jacAt` retirement (`Curvature.lean`,
+  new). Estimate MEDIUM-HARD, ~100-180 LOC. T
