@@ -281,7 +281,7 @@ All 20 flagged conditional-form capstones have companions as of session 247.
 
 ## Proof Patterns
 
-Five reusable patterns (monotone-bounded → Cauchy, sorry proof-irrelevance, structure extensionality via `mk.injEq`, indicator truncation for dense domains, BF determinism for frame conditions) live in **[docs/PROOF-PATTERNS.md](docs/PROOF-PATTERNS.md)**. Consult before reinventing.
+Five reusable patterns (monotone-bounded → Cauchy, sorry proof-irrelevance, structure extensionality via `mk.injEq`, indicator truncation for dense domains, BF determinism for frame conditions) plus four ℂ/Matrix encoding hazards (`Complex.ext_iff` for `i²` leaves · scoped vs canonical `SMul ℝ ℂ` · `linear_combination (norm := abel)` for non-`CommRing` · disambiguating `mul_smul`) live in **[docs/PROOF-PATTERNS.md](docs/PROOF-PATTERNS.md)**. Consult before reinventing.
 
 ## Parallel Session Scaling
 
