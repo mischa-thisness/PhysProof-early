@@ -1635,6 +1635,119 @@ theorem gellMannMatrix_bracket_3_4 :
   fin_cases i <;> fin_cases j <;>
     simp [gellMannMatrix, Ring.lie_def] <;> ring
 
+/-- One per-`b` slice of the matrix-commutator bridge: for a fixed first
+    generator `gellMannMatrix b`, the commutator with every `gellMannMatrix c`
+    is the `gellMann`-weighted sum. The bridge is split into eight per-`b`
+    slices (each an `8 × 9`-case entrywise exhaustion) rather than a single
+    64-pair declaration — the monolithic proof's heartbeat cost is
+    context-sensitive and rides the per-declaration budget, whereas each slice
+    sits comfortably inside it. Mirrors the `jacAt0 … jacAt7` split. -/
+private def gmmBracketSlice (b : Fin 8) : Prop :=
+  ∀ c : Fin 8, ⁅gellMannMatrix b, gellMannMatrix c⁆
+    = (2 * Complex.I) • ∑ a : Fin 8, (gellMann a b c : ℂ) • gellMannMatrix a
+
+set_option maxHeartbeats 3000000 in
+-- A per-`b` slice is a 72-leaf entrywise case-bash; raised above the default.
+private theorem gmmBracketSlice0 : gmmBracketSlice 0 := by
+  intro c
+  fin_cases c <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight,
+            Matrix.smul_apply, Complex.ext_iff] <;> norm_num)
+
+set_option maxHeartbeats 3000000 in
+-- A per-`b` slice is a 72-leaf entrywise case-bash; raised above the default.
+private theorem gmmBracketSlice1 : gmmBracketSlice 1 := by
+  intro c
+  fin_cases c <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight,
+            Matrix.smul_apply, Complex.ext_iff] <;> norm_num)
+
+set_option maxHeartbeats 3000000 in
+-- A per-`b` slice is a 72-leaf entrywise case-bash; raised above the default.
+private theorem gmmBracketSlice2 : gmmBracketSlice 2 := by
+  intro c
+  fin_cases c <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight,
+            Matrix.smul_apply, Complex.ext_iff] <;> norm_num)
+
+set_option maxHeartbeats 3000000 in
+-- A per-`b` slice is a 72-leaf entrywise case-bash; raised above the default.
+private theorem gmmBracketSlice3 : gmmBracketSlice 3 := by
+  intro c
+  fin_cases c <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight,
+            Matrix.smul_apply, Complex.ext_iff] <;> norm_num)
+
+set_option maxHeartbeats 3000000 in
+-- A per-`b` slice is a 72-leaf entrywise case-bash; raised above the default.
+private theorem gmmBracketSlice4 : gmmBracketSlice 4 := by
+  intro c
+  fin_cases c <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight,
+            Matrix.smul_apply, Complex.ext_iff] <;> norm_num)
+
+set_option maxHeartbeats 3000000 in
+-- A per-`b` slice is a 72-leaf entrywise case-bash; raised above the default.
+private theorem gmmBracketSlice5 : gmmBracketSlice 5 := by
+  intro c
+  fin_cases c <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight,
+            Matrix.smul_apply, Complex.ext_iff] <;> norm_num)
+
+set_option maxHeartbeats 3000000 in
+-- A per-`b` slice is a 72-leaf entrywise case-bash; raised above the default.
+private theorem gmmBracketSlice6 : gmmBracketSlice 6 := by
+  intro c
+  fin_cases c <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight,
+            Matrix.smul_apply, Complex.ext_iff] <;> norm_num)
+
+set_option maxHeartbeats 3000000 in
+-- A per-`b` slice is a 72-leaf entrywise case-bash; raised above the default.
+private theorem gmmBracketSlice7 : gmmBracketSlice 7 := by
+  intro c
+  fin_cases c <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight,
+            Matrix.smul_apply, Complex.ext_iff] <;> norm_num)
+
+/-- **The su(3) matrix-commutator bridge.** The commutator of two Gell-Mann
+    matrices is exactly the structure-constant combination recorded by the
+    `gellMann` table:  `⁅λ_b, λ_c⁆ = 2i · ∑ₐ (gellMann a b c) · λ_a`.  This is
+    the verified identification of the project's two su(3) presentations — the
+    concrete `3×3` matrix commutator built in this section, and the abstract
+    structure-constant bracket `bracketSC gellMann` of the section above. The
+    rescaled basis (`#7 = √3·λ₈`) is shared by both sides, so it cancels.
+
+    Assembled from the eight per-`b` slices `gmmBracketSlice0 … gmmBracketSlice7`,
+    each a `8 × 9`-case entrywise exhaustion; `Complex.I_sq` (`i² = -1`)
+    discharges the `i²` that surfaces wherever the commutator pairs two
+    imaginary generators, or the `2i` prefactor meets an imaginary `λ_a`.
+
+    With this bridge plus linear independence of the eight `gellMannMatrix`,
+    the next brick re-derives `gellMann_satisfiesJacobi` from the matrix
+    commutator's free Jacobi identity — retiring the eight 512-case `jacAt`
+    slices and their build cost. -/
+theorem gellMannMatrix_bracket_eq (b c : Fin 8) :
+    ⁅gellMannMatrix b, gellMannMatrix c⁆
+      = (2 * Complex.I) • ∑ a : Fin 8, (gellMann a b c : ℂ) • gellMannMatrix a := by
+  fin_cases b
+  · exact gmmBracketSlice0 c
+  · exact gmmBracketSlice1 c
+  · exact gmmBracketSlice2 c
+  · exact gmmBracketSlice3 c
+  · exact gmmBracketSlice4 c
+  · exact gmmBracketSlice5 c
+  · exact gmmBracketSlice6 c
+  · exact gmmBracketSlice7 c
+
 end GaugeLieAlgebra
 
 end PhysProof
@@ -1695,6 +1808,7 @@ assert_no_sorry gellMannMatrix_traceless
 assert_no_sorry gellMannMatrix_I_smul_skewHermitian
 assert_no_sorry gellMannMatrix_bracket_0_1
 assert_no_sorry gellMannMatrix_bracket_3_4
+assert_no_sorry gellMannMatrix_bracket_eq
 assert_no_sorry fieldStrengthBracket_antisymm
 assert_no_sorry fieldStrengthBracket_diag
 assert_no_sorry fieldStrengthBracket_ne_zero
