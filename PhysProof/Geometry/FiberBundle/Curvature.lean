@@ -1536,6 +1536,105 @@ noncomputable def su3ValidSC : ValidSC 8 :=
     strong interaction, as a kernel-checked Lie algebra. -/
 noncomputable example : LieAlgebra ℝ su3ValidSC.Carrier := inferInstance
 
+/-! #### The `su(3)` matrix-commutator bridge — Gell-Mann generators as matrices
+
+The structure-constant route above proves `gellMann_satisfiesJacobi` by
+exhausting `8³ = 512` index triples per output index — eight
+`maxHeartbeats 2000000` slices `jacAt0 … jacAt7`. That is honest and
+kernel-checked, but it carries a real build-time cost.
+
+This section opens the alternative. Realise the eight Gell-Mann generators as
+concrete `3 × 3` complex matrices. `Matrix (Fin 3) (Fin 3) ℂ` is an associative
+algebra, so Mathlib's `LieAlgebra.ofAssociativeAlgebra` instance makes it a Lie
+algebra under the commutator `⁅A, B⁆ = A * B - B * A` — with the Jacobi
+identity **inherited for free**, no case analysis at all. The physical `su(3)`
+is the real Lie subalgebra of skew-Hermitian traceless matrices; each
+`Complex.I • λₐ` lands inside it (`gellMannMatrix_I_smul_skewHermitian`).
+
+**Rescaled basis.** As with `gellMann`, the eighth generator is `√3 · λ₈`
+rather than `λ₈`. This clears the `1` over `√3` from `λ₈`'s diagonal: every
+matrix entry then lies in `{0, ±1, ±2, ±i}`. It is the same basis change that
+makes `gellMann` rational, and leaves the Lie algebra `su(3)` unchanged.
+
+This is brick one of the bridge: the matrices, their Hermitian and traceless
+structure, the skew-Hermitian witness, and the free Lie algebra. The bridge
+theorem — `⁅gellMannMatrix a, gellMannMatrix b⁆` expanded against the
+`gellMann` structure constants, transporting `gellMann_satisfiesJacobi` onto
+the matrix commutator and retiring the 512-case slices — is the next brick. -/
+
+/-- The eight **Gell-Mann matrices**: the `su(3)` generators realised as
+    concrete `3 × 3` complex matrices, in the rescaled basis
+    (`gellMannMatrix 7 = √3 · λ₈`, the diagonal matrix with entries `1, 1, -2`,
+    so every entry lies in `{0, ±1, ±2, ±i}`). 0-indexed — `gellMannMatrix k`
+    is the physics generator `λ` with subscript `k + 1`. -/
+noncomputable def gellMannMatrix : Fin 8 → Matrix (Fin 3) (Fin 3) ℂ
+  | 0 => !![0, 1, 0; 1, 0, 0; 0, 0, 0]
+  | 1 => !![0, -Complex.I, 0; Complex.I, 0, 0; 0, 0, 0]
+  | 2 => !![1, 0, 0; 0, -1, 0; 0, 0, 0]
+  | 3 => !![0, 0, 1; 0, 0, 0; 1, 0, 0]
+  | 4 => !![0, 0, -Complex.I; 0, 0, 0; Complex.I, 0, 0]
+  | 5 => !![0, 0, 0; 0, 0, 1; 0, 1, 0]
+  | 6 => !![0, 0, 0; 0, 0, -Complex.I; 0, Complex.I, 0]
+  | 7 => !![1, 0, 0; 0, 1, 0; 0, 0, -2]
+
+open Matrix in
+/-- The Gell-Mann matrices are **Hermitian** (`λₐᴴ = λₐ`) — verified entrywise
+    across all eight generators and all `3 × 3` positions. -/
+theorem gellMannMatrix_isHermitian (a : Fin 8) :
+    (gellMannMatrix a)ᴴ = gellMannMatrix a := by
+  fin_cases a <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [gellMannMatrix, Matrix.conjTranspose_apply])
+
+set_option linter.unnecessarySeqFocus false in
+/-- The Gell-Mann matrices are **traceless** (`tr λₐ = 0`), including the
+    rescaled `gellMannMatrix 7`, the diagonal `1, 1, -2`. -/
+theorem gellMannMatrix_traceless (a : Fin 8) :
+    (gellMannMatrix a).trace = 0 := by
+  fin_cases a <;> simp [gellMannMatrix, Matrix.trace_fin_three] <;> norm_num
+
+open Matrix in
+/-- **Each `i · λₐ` is a genuine `su(3)` element.** `su(3)` is the real Lie
+    algebra of skew-Hermitian traceless `3 × 3` complex matrices; multiplying a
+    Hermitian generator by `i` produces a skew-Hermitian one. With
+    `gellMannMatrix_traceless` this exhibits every `Complex.I • gellMannMatrix a`
+    as a point of `su(3)`. -/
+theorem gellMannMatrix_I_smul_skewHermitian (a : Fin 8) :
+    (Complex.I • gellMannMatrix a)ᴴ = -(Complex.I • gellMannMatrix a) := by
+  fin_cases a <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [gellMannMatrix, Matrix.conjTranspose_apply])
+
+/-- **The `3 × 3` complex matrices form a Lie algebra over ℝ** under the
+    commutator `⁅A, B⁆ = A * B - B * A`. The Jacobi identity is inherited from
+    Mathlib's `LieAlgebra.ofAssociativeAlgebra` — no `8⁴`-case exhaustion. This
+    is the structural payoff of the matrix route: the genuine `su(3)` sits
+    inside this as the skew-Hermitian traceless Lie subalgebra. -/
+noncomputable example : LieAlgebra ℝ (Matrix (Fin 3) (Fin 3) ℂ) := inferInstance
+
+/-- Sanity check: **`[λ₁, λ₂] = 2i λ₃`** — 0-indexed,
+    `⁅gellMannMatrix 0, gellMannMatrix 1⁆ = 2i · gellMannMatrix 2`. The matrix
+    commutator reproduces the first Gell-Mann bracket relation; the matrix
+    analogue of `gellMann_bracket_e0_e1`. -/
+theorem gellMannMatrix_bracket_0_1 :
+    ⁅gellMannMatrix 0, gellMannMatrix 1⁆
+      = (2 * Complex.I) • gellMannMatrix 2 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [gellMannMatrix, Ring.lie_def, Matrix.smul_apply] <;> ring
+
+set_option linter.unnecessarySeqFocus false in
+/-- Sanity check: **`[λ₄, λ₅] = i(λ₃ + √3 λ₈)`**. In the rescaled basis
+    `√3 · λ₈` is `gellMannMatrix 7`, so this reads
+    `⁅gellMannMatrix 3, gellMannMatrix 4⁆ = i · gellMannMatrix 2 + i · gellMannMatrix 7`
+    — a bracket that exercises the rescaled eighth generator. -/
+theorem gellMannMatrix_bracket_3_4 :
+    ⁅gellMannMatrix 3, gellMannMatrix 4⁆
+      = Complex.I • gellMannMatrix 2 + Complex.I • gellMannMatrix 7 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [gellMannMatrix, Ring.lie_def] <;> ring
+
 end GaugeLieAlgebra
 
 end PhysProof
@@ -1590,6 +1689,12 @@ assert_no_sorry gellMann_isAntisym
 assert_no_sorry gellMann_bracket_e0_e1
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
+assert_no_sorry gellMannMatrix
+assert_no_sorry gellMannMatrix_isHermitian
+assert_no_sorry gellMannMatrix_traceless
+assert_no_sorry gellMannMatrix_I_smul_skewHermitian
+assert_no_sorry gellMannMatrix_bracket_0_1
+assert_no_sorry gellMannMatrix_bracket_3_4
 assert_no_sorry fieldStrengthBracket_antisymm
 assert_no_sorry fieldStrengthBracket_diag
 assert_no_sorry fieldStrengthBracket_ne_zero
