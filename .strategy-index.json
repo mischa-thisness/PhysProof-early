@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-22T11:37:01.037933",
+  "generated": "2026-05-22T11:48:46.986083",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18447,6 +18447,11 @@
       "type": "pattern",
       "context": "match-dispatch-table-eval",
       "description": "A 27-deep if-chain evaluated ~48x per proof case exceeded the heartbeat budget at 512 cases. Restructuring gm3raw to match on the first index (O(1) branch dispatch, then \u22644 ifs) gave ~5x speedup \u2014 the difference between exceeds-budget and compiles. Lookup-table encoding matters for case-bash proof c"
+    },
+    {
+      "type": "strategy",
+      "context": "session_460",
+      "description": "session 460: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -22656,7 +22661,7 @@
     "journal_insights": 2268,
     "successful_attempts": 299,
     "failed_attempts": 21,
-    "activity_events": 9,
+    "activity_events": 10,
     "effectiveness_scored": 279
   },
   "by_module": {
