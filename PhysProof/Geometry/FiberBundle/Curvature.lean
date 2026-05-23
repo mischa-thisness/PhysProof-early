@@ -1578,6 +1578,30 @@ theorem gellMann_isospin_subalgebra_closed (i j : Fin 8)
   simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
   norm_num
 
+/-- **Extended isospin closure** — strengthens `gellMann_isospin_subalgebra_closed`
+    from basis elements to arbitrary linear combinations. For any two elements
+    `X, Y : Fin 8 → ℝ` whose non-isospin components (indices 3–7) vanish, the
+    bracket `[X, Y]` also has vanishing non-isospin components.
+
+    This is the *full* statement that `span(e₀, e₁, e₂)` is closed under
+    `bracketSC gellMann` — the isospin subalgebra is a genuine Lie subalgebra
+    of su(3), not just on basis vectors. Together with bracketSC bilinearity
+    (`bracketSC_add_left/_right`, `bracketSC_smul_left/_right`) this gives
+    the full `Submodule`-style closure that future representation-theory work
+    will consume. -/
+theorem gellMann_isospin_subspace_closed (X Y : Fin 8 → ℝ)
+    (hX3 : X 3 = 0) (hX4 : X 4 = 0) (hX5 : X 5 = 0)
+    (hX6 : X 6 = 0) (hX7 : X 7 = 0)
+    (hY3 : Y 3 = 0) (hY4 : Y 4 = 0) (hY5 : Y 5 = 0)
+    (hY6 : Y 6 = 0) (hY7 : Y 7 = 0)
+    (a : Fin 8) (ha : 3 ≤ (a : ℕ)) :
+    bracketSC gellMann X Y a = 0 := by
+  fin_cases a
+  all_goals first
+    | (exfalso; revert ha; decide)
+    | simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+            hX3, hX4, hX5, hX6, hX7, hY3, hY4, hY5, hY6, hY7]
+
 /-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra ℝ`
 
 The proof of `gellMann_satisfiesJacobi` lives in the `Brick 3` section below
@@ -2103,6 +2127,7 @@ assert_no_sorry gellMann_bracket_e4_e7
 assert_no_sorry gellMann_cartan_commutes
 assert_no_sorry gellMann_cartan_maximality
 assert_no_sorry gellMann_isospin_subalgebra_closed
+assert_no_sorry gellMann_isospin_subspace_closed
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
 assert_no_sorry gellMannMatrix
