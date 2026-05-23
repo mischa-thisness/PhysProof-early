@@ -1488,6 +1488,23 @@ theorem gellMann_bracket_e3_e4 :
     simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
     norm_num
 
+/-- **`su(3)` commutation relation involving the rescaled eighth generator**
+    `[T₅, √3·T₈] = (3/2)·T₄` (0-indexed `[e₄, e₇] = (3/2)·e₃`).
+
+    In Gell-Mann's original basis, `[λ₅, λ₈] = -i(√3/2) λ₄`. The PhysProof
+    rescaled basis stores `√3·λ₈` as `e₇`, so multiplying through by `√3`
+    gives `[λ₅, √3·λ₈] = -i·(3/2) λ₄`, i.e. `f^{587} = 3/2` in absolute
+    value. Exercises `gm3raw 3 4 7 = 3/2` — the largest single half-table
+    entry — and certifies that the rescaling convention is correctly
+    transcribed across the V-spin / U-spin double-Cartan structure. -/
+theorem gellMann_bracket_e4_e7 :
+    bracketSC gellMann (e8 4) (e8 7) =
+      (fun a => if a = 3 then (3 / 2 : ℝ) else 0) := by
+  funext a
+  fin_cases a <;>
+    simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
+    norm_num
+
 /-- **Isospin subalgebra closure** — the first three Gell-Mann generators
     `e₀, e₁, e₂` (= the physics `T₁, T₂, T₃` generators) span an `su(2)`
     Lie subalgebra of `su(3)`. Concretely: for any `i, j` indexing the
@@ -2030,6 +2047,7 @@ assert_no_sorry gellMann_bracket_e0_e1
 assert_no_sorry gellMann_bracket_e0_e2
 assert_no_sorry gellMann_bracket_e1_e2
 assert_no_sorry gellMann_bracket_e3_e4
+assert_no_sorry gellMann_bracket_e4_e7
 assert_no_sorry gellMann_isospin_subalgebra_closed
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
