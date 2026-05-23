@@ -12635,47 +12635,6 @@ function renderAxiomSimulatorView() {
   });
 }
 
-// ---- F11: Claude's mood corner widget ------------------------------------
-// Small floating chip (graph view only, dismissible) reading regime + last
-// session vibe. The project tracks affect explicitly; surfacing a tiny
-// emotional reading turns that data into texture.
-var MOOD_DISMISS_KEY = 'physproof.mood.dismissed.session';
-function renderClaudeMood() {
-  if (currentView !== 'graph') return;
-  var existing = document.getElementById('claude-mood-chip');
-  var sessions = (appData && appData.sessions) || [];
-  var latest = sessions[sessions.length - 1] || {};
-  var sid = latest.session_id || latest.id || '?';
-  try {
-    if (localStorage.getItem(MOOD_DISMISS_KEY) === String(sid)) {
-      if (existing) existing.remove();
-      return;
-    }
-  } catch (_) {}
-  var regime = (appData && appData.sessionVitals && appData.sessionVitals.regime) || 'PROOF';
-  var faces = {
-    PROOF: { emoji: '\\u270d\\ufe0f', mood: 'focused', tip: 'Working a sorry — attackable pool non-empty.', color: 'var(--green)' },
-    HOUSEKEEPING: { emoji: '\\ud83e\\uddf9', mood: 'tidying', tip: 'Tooling/audit work; landing soon.', color: 'var(--cyan)' },
-    LAND: { emoji: '\\ud83d\\udecc', mood: 'resting', tip: 'No attackable sorrys; honest landing.', color: 'var(--purple)' }
-  };
-  var f = faces[regime] || faces.PROOF;
-  var html = '<div id="claude-mood-chip" role="status" style="position:fixed;top:8px;right:14px;z-index:80;background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + f.color + ';border-radius:14px;padding:4px 10px 4px 8px;font-size:10px;color:var(--text2);box-shadow:0 1px 3px rgba(0,0,0,0.15);display:flex;align-items:center;gap:6px;font-family:inherit" title="' + esc(f.tip) + '">'
-    + '<span style="font-size:13px">' + f.emoji + '</span>'
-    + '<span>regime: <strong style="color:' + f.color + '">' + esc(regime) + '</strong> \\u00b7 ' + esc(f.mood) + '</span>'
-    + '<button id="claude-mood-dismiss" aria-label="Dismiss mood" style="background:none;border:0;color:var(--text3);cursor:pointer;font-size:11px;padding:0 0 0 4px;line-height:1">\\u00d7</button>'
-    + '</div>';
-  if (existing) existing.outerHTML = html;
-  else document.body.insertAdjacentHTML('beforeend', html);
-  var dismissBtn = document.getElementById('claude-mood-dismiss');
-  if (dismissBtn) {
-    dismissBtn.addEventListener('click', function() {
-      try { localStorage.setItem(MOOD_DISMISS_KEY, String(sid)); } catch (_) {}
-      var chip = document.getElementById('claude-mood-chip');
-      if (chip) chip.remove();
-    });
-  }
-}
-
 // ---- F3: Living Lighthouse rotating hero (graph view top) ----------------
 var _lighthouseIdx = 0;
 function renderLighthouse() {
@@ -15574,8 +15533,6 @@ function renderCurrentView() {
   if (currentView !== 'graph') {
     var stale = document.getElementById('welcome-card');
     if (stale) stale.remove();
-    var moodStale = document.getElementById('claude-mood-chip');
-    if (moodStale) moodStale.remove();
   }
   if (currentView === 'graph') {
     // Remove any stale "living-lighthouse" hero panel that may have been
@@ -15588,7 +15545,6 @@ function renderCurrentView() {
       window._lighthouseTimer = null;
     }
     renderGraphView();
-    if (typeof renderClaudeMood === 'function') renderClaudeMood();
   } else if (currentView === 'live') {
     renderLiveView();
   } else if (currentView === 'sorrys') {
