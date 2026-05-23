@@ -1488,6 +1488,27 @@ theorem gellMann_bracket_e3_e4 :
     simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
     norm_num
 
+/-- **Isospin subalgebra closure** — the first three Gell-Mann generators
+    `e₀, e₁, e₂` (= the physics `T₁, T₂, T₃` generators) span an `su(2)`
+    Lie subalgebra of `su(3)`. Concretely: for any `i, j` indexing the
+    isospin generators (i.e., `i, j < 3`), the bracket `[e_i, e_j]` has
+    no component on `e_a` for `a ≥ 3`.
+
+    Together with the three explicit relations
+    `gellMann_bracket_e0_e1 = e₂`, `gellMann_bracket_e1_e2 = e₀`,
+    `gellMann_bracket_e0_e2 = -e₁`, this certifies the **isospin
+    subgroup of QCD** — the SU(2) symmetry between up and down quarks —
+    is a closed Lie subalgebra at the kernel level. -/
+theorem gellMann_isospin_subalgebra_closed (i j : Fin 8)
+    (hi : (i : ℕ) < 3) (hj : (j : ℕ) < 3)
+    (a : Fin 8) (ha : 3 ≤ (a : ℕ)) :
+    bracketSC gellMann (e8 i) (e8 j) a = 0 := by
+  fin_cases i <;> simp_all (config := { decide := true }) <;>
+  fin_cases j <;> simp_all (config := { decide := true }) <;>
+  fin_cases a <;> simp_all (config := { decide := true }) <;>
+  simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
+  norm_num
+
 /-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra ℝ`
 
 The proof of `gellMann_satisfiesJacobi` lives in the `Brick 3` section below
@@ -2009,6 +2030,7 @@ assert_no_sorry gellMann_bracket_e0_e1
 assert_no_sorry gellMann_bracket_e0_e2
 assert_no_sorry gellMann_bracket_e1_e2
 assert_no_sorry gellMann_bracket_e3_e4
+assert_no_sorry gellMann_isospin_subalgebra_closed
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
 assert_no_sorry gellMannMatrix

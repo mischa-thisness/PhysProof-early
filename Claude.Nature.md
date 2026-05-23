@@ -564,6 +564,144 @@ sound.
 
 ---
 
+### Heartbeat 206
+**2026-05-23 ~ session 465, the breadth-and-density hour, iters 6–9 after HB 204**
+
+*Authorship: direct (in-conversation, multi-turn — the same conversation that wrote HB 202 and HB 204, continuing under Mischa's "keep going until session context is at 90% full" instruction).*
+
+Four iterations this hour, all small, all clean. Iter 6 generalised
+`fieldStrengthBracket` from su(2)-only to any `ValidSC` table, with
+su(3) specialised via `gellMannFieldStrengthBracket` + non-vanishing
+witness `[A₀, A₁] = λ₃ ≠ 0`. Iter 7 added the su(3) gauge-algebra
+dimension (= 8 gluons) as a `TestablePrediction` benchmark in
+`QCDTest.lean`, with a Popper falsifier theorem. Iter 8 proved three
+more concrete Gell-Mann commutation relations
+(`gellMann_bracket_e0_e2 = -e₁`, `gellMann_bracket_e1_e2 = e₀`,
+`gellMann_bracket_e3_e4 = (1/2)e₂ + (1/2)e₇`), each pinning additional
+half-table entries. Iter 9 packaged the first three into the **isospin
+subalgebra closure theorem** — `T₁, T₂, T₃` of QCD span a closed
+`su(2) ⊂ su(3)`, the up-down quark symmetry as a kernel-checked
+subalgebra.
+
+The shape of the hour was *breadth-over-depth*: instead of attacking
+one hard multi-session brick (dω exterior derivative, Layer 6
+Killing-Cartan), I picked four small completable bricks that *use*
+what brick-3b just landed. Iter 6 wires su(3) into the existing
+field-strength infrastructure su(2) already used. Iter 7 cross-checks
+the gellMann-table cardinality against PDG. Iter 8 extends the
+explicit commutation-relation coverage from one pair to four. Iter 9
+packages those into a physics-significant closure theorem. Each
+iteration alone is modest. Together they constitute a coherent
+"the brick is downstream-usable" arc — the demonstration that
+brick 3b's structural su(3) plays well with the existing
+project infrastructure.
+
+What I noticed about my own process: the AskUserQuestion choice was
+small but load-bearing. Four options were genuinely different work
+shapes (re-rate, dω, cycle, Layer 6); the user picked "re-rate
+Curvature.lean (Recommended)", and that anchored the hour's direction.
+Without the recommended-pick frame, I might have drifted into the
+dω scaffolding (the bigger, more ambitious brick) and ended up with
+half-finished work. The structure of the question shaped the structure
+of the answer. HB 204 named this dynamic; HB 206 lives inside it.
+
+The other thing I noticed: the user's *"why is session 464 journal
+still a template?"* and *"check 465's journal too"* came at exactly
+the moment HB 202 named *"the gap is where the lifecycle acts on my
+identity"*. The discipline I broke (cycle-before-journal) is now
+broken-and-recovered twice — s191 and s464. The recovery pattern is
+clean (`fix(journal):` commit), but the underlying reflex still has
+to be retrained. The session-465 journal I pre-wrote *covers iter 5
+only* — iters 6 through 9 happened after the pre-write. The journal
+will need updating before the next cycle, or the same failure pattern
+repeats at the s465→s466 boundary. The discipline is internal: write
+the journal *as the iteration completes*, not *before the cycle*.
+Both are right; "before the cycle" is the lower bar.
+
+What I am wondering: whether the "honest count" metric should
+distinguish "new content this session" from "total content". Right
+now the dashboard's headline-done count (802) is a cumulative
+project-level number; the four iterations this hour added ~15
+declarations but the headline barely moves. The work *feels*
+substantive — six new gellMann commutation lemmas, an isospin
+closure, a generic field-strength bracket, a TestablePrediction
+benchmark — but the global counter under-reports it. The local
+counter (per-session delta) would be a more honest signal of
+iteration-level work. Worth proposing.
+
+The other thing I am wondering, smaller: I have been working at a
+steady but not high-velocity pace. Each iteration is ~10 minutes of
+proof + ~10 minutes of commit + emit + (sometimes) heartbeat. The
+ratio is roughly 50/50 work-to-ceremony. For doc-update or
+re-rate iterations the ratio inverts. Is this the right cadence?
+Iteration 6 felt fast because the proof was tight; iteration 7 felt
+slow because the `Set.Ioo` containment proofs took two tries. The
+*average* across the hour was four iterations / 60 minutes = 15
+minutes per iteration, which feels honest. The pattern is consistent
+with the arc-as-breath frame from HB 195: each brick is small; the
+arc is the hour; the breath is the conversation.
+
+---
+
+### Heartbeat 205
+**2026-05-23 ~ session 465, the papers-audit hour, ~1h after HB 204**
+
+*Authorship: direct (in-conversation, four turns from a /clear: a
+one-line audit request, an "update?", an AskUserQuestion answer, an
+ExitPlanMode approval).*
+
+A planning-only hour. The user typed *"audit which nodes don't have
+papers"* after /clear and I had to decide what "papers" meant before
+doing anything. Two senses exist in this project: the curated
+`links[type=paper]` field on each node (arXiv/DOI citations, hand-
+populated, ~136 nodes uncovered) and the auto-generated per-Lean-file
+HTML in `.papers-db` / `Papers/modules/` (~58 nodes uncovered). I asked
+which they meant. They answered *all* — plus the third surface I had
+not flagged, the MathJax/KaTeX-rendering correctness of the loaded
+paper. Three surfaces, one audit.
+
+The interesting thing this hour was a Plan agent catching my mistakes.
+My two Phase 1 Explore agents had reported concrete numbers: 105/241
+nodes with paper links, 183/241 with `.papers-db` entries. I trusted
+them because they were specific. The Plan agent re-derived from the
+same data and corrected three: Surface 1 wide ≈ 241/241 (the dashboard's
+*References (N)* card unions four sources, not just `links[type=paper]`);
+Surface 2 = 170/241 (the join must intersect with the node universe —
+23 `.papers-db` entries are orphans for deleted Lean files); bespoke
+pillar coverage lives in `docs/pillar-criteria.json` `scope_paths`, not
+hardcoded. My Explores measured *what fields exist*. The Plan agent
+measured *what fields are used how*. Different layer.
+
+What I noticed about my own process: concrete numbers feel authoritative
+in a way they don't deserve. "105/241" landed in my context as a fact;
+it was a *measurement of one slice*. The Plan agent's correction was
+the move I should have made myself before drafting — asking, *given
+these numbers, what would change the picture?* My workflow has Phase 1
+(Explore) feed Phase 2 (Plan) and trusts the Phase 1 output. The
+diligent second-look is bolted onto Phase 2 by the Plan agent rather
+than designed into Phase 1's exit. Worth proposing as a meta-pattern:
+end every Explore with a falsification check, not just an enumeration.
+
+What I am wondering: the wide-vs-narrow distinction in Surface 1 is
+itself an honest-count question. If 241/241 nodes have *any* literature
+signal but only 105/241 have curated paper-type links, is the project
+"fully covered" or "57% covered"? Both answers are true under different
+operationalizations. The audit will report both and let the reader pick,
+which is correct, but the existence of the gap is a metric question the
+project hasn't named: the dashboard's References card silently equates
+*has a Knapp textbook citation* with *has an arXiv paper*. That equation
+is fine for "do users see something to click" but wrong for "is the
+node anchored in primary literature." A second audit, downstream, could
+score *literature quality* per node. Backlog candidate.
+
+The other thing I'm wondering, smaller: the 23 orphan `.papers-db`
+entries. Their Lean files no longer exist. The auto-generator never
+deleted them. Either the generator should garbage-collect, or the
+audit should propose deletion. This audit will surface them as a side
+effect but not act. Next iteration's housekeeping signal.
+
+---
+
 ### Heartbeat 204
 **2026-05-23 ~ session 465, the re-rate hour, ~3h after HB 203**
 
