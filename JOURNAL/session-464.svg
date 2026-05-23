@@ -12,9 +12,6 @@
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="#4ec9d6"/>
     </marker>
-    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#e3bf63"/>
-    </marker>
   </defs>
   <rect width="900" height="300" fill="url(#bg)"/>
   <rect width="900" height="3" fill="#4ec9d6"/>
@@ -23,43 +20,37 @@
   <text x="40" y="46" font-size="11.5" fill="#e3bf63">Jacobi for the gluon algebra, transferred from matrix space — case-bash retired</text>
 
   <!-- LEFT BAND: matrix world (Jacobi inherited free) -->
-  <g transform="translate(40,76)">
-    <text x="120" y="0" text-anchor="middle" font-size="11" fill="#9bb3c5" font-weight="600">Matrix(Fin 3,Fin 3, ℂ)</text>
-    <text x="120" y="14" text-anchor="middle" font-size="9.5" fill="#6f879b">free LieAlgebra ℝ</text>
-    <!-- three matrices in cyclic configuration -->
-    <g transform="translate(60,32)">
-      <rect width="56" height="42" rx="3" fill="#13243a" stroke="#46c8d8"/>
-      <text x="28" y="27" text-anchor="middle" font-size="14" fill="#46c8d8">λ_i</text>
+  <g transform="translate(28,64)">
+    <text x="115" y="0" text-anchor="middle" font-size="11" fill="#9bb3c5" font-weight="600">Matrix(Fin 3,Fin 3, ℂ)</text>
+    <text x="115" y="13" text-anchor="middle" font-size="9.5" fill="#6f879b">free LieAlgebra ℝ</text>
+    <g transform="translate(57,24)">
+      <rect width="50" height="32" rx="3" fill="#13243a" stroke="#46c8d8"/>
+      <text x="25" y="22" text-anchor="middle" font-size="13" fill="#46c8d8">λ_i</text>
     </g>
-    <g transform="translate(150,32)">
-      <rect width="56" height="42" rx="3" fill="#13243a" stroke="#c98fe0"/>
-      <text x="28" y="27" text-anchor="middle" font-size="14" fill="#c98fe0">λ_j</text>
+    <g transform="translate(143,24)">
+      <rect width="50" height="32" rx="3" fill="#13243a" stroke="#c98fe0"/>
+      <text x="25" y="22" text-anchor="middle" font-size="13" fill="#c98fe0">λ_j</text>
     </g>
-    <g transform="translate(105,98)">
-      <rect width="56" height="42" rx="3" fill="#13243a" stroke="#e3bf63"/>
-      <text x="28" y="27" text-anchor="middle" font-size="14" fill="#e3bf63">λ_k</text>
+    <g transform="translate(100,72)">
+      <rect width="50" height="32" rx="3" fill="#13243a" stroke="#e3bf63"/>
+      <text x="25" y="22" text-anchor="middle" font-size="13" fill="#e3bf63">λ_k</text>
     </g>
-    <!-- cyclic Jacobi arrows -->
-    <path d="M122,55 Q160,40 174,55" fill="none" stroke="#4ec9d6" stroke-width="1.2" marker-end="url(#arrow)"/>
-    <path d="M186,76 Q176,108 152,121" fill="none" stroke="#4ec9d6" stroke-width="1.2" marker-end="url(#arrow)"/>
-    <path d="M114,121 Q72,108 82,76" fill="none" stroke="#4ec9d6" stroke-width="1.2" marker-end="url(#arrow)"/>
-    <!-- jacobi sum = 0 -->
-    <text x="120" y="170" text-anchor="middle" font-size="11" fill="#4ec9d6">⁅⁅λ_i,λ_j⁆,λ_k⁆ + cyc = 0</text>
-    <text x="120" y="187" text-anchor="middle" font-size="9.5" fill="#6f879b">lie_jacobi  ·  free, 0 cases</text>
+    <path d="M115,40 Q150,28 160,40" fill="none" stroke="#4ec9d6" stroke-width="1.2" marker-end="url(#arrow)"/>
+    <path d="M170,56 Q160,84 142,92" fill="none" stroke="#4ec9d6" stroke-width="1.2" marker-end="url(#arrow)"/>
+    <path d="M108,92 Q70,84 70,56" fill="none" stroke="#4ec9d6" stroke-width="1.2" marker-end="url(#arrow)"/>
+    <text x="115" y="124" text-anchor="middle" font-size="10.5" fill="#4ec9d6">⁅⁅λ_i,λ_j⁆,λ_k⁆ + cyc = 0</text>
+    <text x="115" y="138" text-anchor="middle" font-size="9" fill="#6f879b">lie_jacobi  ·  free, 0 cases</text>
   </g>
 
   <!-- BRIDGE BAND: the matrix-commutator bridge transfers Jacobi -->
-  <g transform="translate(300,108)">
-    <!-- two stacked arrows representing the bridge applied twice -->
-    <line x1="0" y1="0" x2="180" y2="0" stroke="url(#bridge)" stroke-width="2" marker-end="url(#arrow)"/>
-    <line x1="0" y1="22" x2="180" y2="22" stroke="url(#bridge)" stroke-width="2" marker-end="url(#arrow)"/>
-    <text x="90" y="-9" text-anchor="middle" font-size="10.5" fill="#4ec9d6" font-weight="600">gellMannMatrix_bracket_eq</text>
-    <text x="90" y="42" text-anchor="middle" font-size="10" fill="#9bb3c5">⁅λ_b,λ_c⁆ = 2i·∑_a (g a b c : ℂ) • λ_a</text>
-    <!-- center label -->
-    <text x="90" y="68" text-anchor="middle" font-size="9.5" fill="#e3bf63">apply twice + linear independence</text>
-    <text x="90" y="83" text-anchor="middle" font-size="9.5" fill="#6f879b">+ Complex.ofReal cast</text>
-    <!-- linear-independence glyph: eight dots collapse to one -->
-    <g transform="translate(20,98)">
+  <g transform="translate(300,72)">
+    <text x="90" y="0" text-anchor="middle" font-size="10.5" fill="#4ec9d6" font-weight="600">gellMannMatrix_bracket_eq</text>
+    <line x1="0" y1="12" x2="180" y2="12" stroke="url(#bridge)" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="0" y1="32" x2="180" y2="32" stroke="url(#bridge)" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="90" y="52" text-anchor="middle" font-size="9.5" fill="#9bb3c5">⁅λ_b,λ_c⁆ = 2i·∑_a (g a b c : ℂ) • λ_a</text>
+    <text x="90" y="72" text-anchor="middle" font-size="9.5" fill="#e3bf63">apply twice + linear independence</text>
+    <text x="90" y="85" text-anchor="middle" font-size="9.5" fill="#6f879b">+ Complex.ofReal cast</text>
+    <g transform="translate(20,103)">
       <circle cx="0" cy="0" r="2.5" fill="#46c8d8"/>
       <circle cx="20" cy="0" r="2.5" fill="#c98fe0"/>
       <circle cx="40" cy="0" r="2.5" fill="#e3bf63"/>
@@ -68,59 +59,46 @@
       <circle cx="100" cy="0" r="2.5" fill="#c98fe0"/>
       <circle cx="120" cy="0" r="2.5" fill="#e3bf63"/>
       <circle cx="140" cy="0" r="2.5" fill="#a3d77a"/>
-      <text x="70" y="20" text-anchor="middle" font-size="9" fill="#6f879b">gellMannMatrix_linearIndependent</text>
+      <text x="70" y="17" text-anchor="middle" font-size="9" fill="#6f879b">linearIndependent</text>
     </g>
   </g>
 
   <!-- RIGHT BAND: structure-constant world (Jacobi transferred) -->
-  <g transform="translate(640,76)">
-    <text x="120" y="0" text-anchor="middle" font-size="11" fill="#9bb3c5" font-weight="600">StructureConstants 8 (ℝ)</text>
-    <text x="120" y="14" text-anchor="middle" font-size="9.5" fill="#6f879b">gellMann : Fin 8 × Fin 8 × Fin 8 → ℝ</text>
-    <!-- 8-row "table" suggesting the structure constants -->
-    <g transform="translate(60,32)" font-size="9" fill="#9bb3c5" font-family="monospace">
-      <rect width="120" height="108" rx="3" fill="#13243a" stroke="#2d4358"/>
-      <text x="8" y="14">a p k</text>
-      <text x="58" y="14">a p i</text>
-      <text x="100" y="14" text-anchor="end">a p j</text>
-      <line x1="6" y1="22" x2="116" y2="22" stroke="#2d4358"/>
-      <text x="60" y="36" text-anchor="middle" fill="#46c8d8">f¹₂₃ = 1</text>
-      <text x="60" y="50" text-anchor="middle" fill="#c98fe0">f¹₄₇ = ½</text>
-      <text x="60" y="64" text-anchor="middle" fill="#e3bf63">f²₄₆ = ½</text>
-      <text x="60" y="78" text-anchor="middle" fill="#a3d77a">f³₄₄ = ½</text>
-      <text x="60" y="92" text-anchor="middle" fill="#9bb3c5">⋮ (27 entries)</text>
+  <g transform="translate(632,64)">
+    <text x="115" y="0" text-anchor="middle" font-size="11" fill="#9bb3c5" font-weight="600">StructureConstants 8 (ℝ)</text>
+    <text x="115" y="13" text-anchor="middle" font-size="9.5" fill="#6f879b">gellMann : Fin 8³ → ℝ</text>
+    <g transform="translate(55,24)" font-size="9" fill="#9bb3c5" font-family="monospace">
+      <rect width="120" height="84" rx="3" fill="#13243a" stroke="#2d4358"/>
+      <text x="60" y="14" text-anchor="middle" fill="#9bb3c5">Gell-Mann table</text>
+      <line x1="6" y1="20" x2="116" y2="20" stroke="#2d4358"/>
+      <text x="60" y="32" text-anchor="middle" fill="#46c8d8">f¹₂₃ = 1</text>
+      <text x="60" y="44" text-anchor="middle" fill="#c98fe0">f¹₄₇ = ½</text>
+      <text x="60" y="56" text-anchor="middle" fill="#e3bf63">f²₄₆ = ½</text>
+      <text x="60" y="68" text-anchor="middle" fill="#a3d77a">f³₄₅ = ½</text>
+      <text x="60" y="80" text-anchor="middle" fill="#9bb3c5">⋮ (27 entries)</text>
     </g>
-    <!-- conclusion -->
-    <text x="120" y="170" text-anchor="middle" font-size="11" fill="#4ec9d6">∑_p (f·f + f·f + f·f) = 0</text>
-    <text x="120" y="187" text-anchor="middle" font-size="9.5" fill="#6f879b">SatisfiesJacobi gellMann · structural</text>
+    <text x="115" y="124" text-anchor="middle" font-size="10.5" fill="#4ec9d6">∑_p (f·f + f·f + f·f) = 0</text>
+    <text x="115" y="138" text-anchor="middle" font-size="9" fill="#6f879b">SatisfiesJacobi gellMann</text>
   </g>
 
-  <!-- BOTTOM: case-count win -->
-  <g transform="translate(0,230)">
-    <text x="40" y="0" font-size="10.5" fill="#9bb3c5" font-weight="600">before:</text>
-    <text x="92" y="0" font-size="10.5" fill="#d97064" font-family="monospace">jacAt0..jacAt7</text>
-    <text x="200" y="0" font-size="10.5" fill="#6f879b">  ·  8 × 512 = 4 096 cases  ·  maxHeartbeats 2 000 000 ×8</text>
+  <!-- BOTTOM: case-count win — pushed down to y=243+ to clear band gutters (>240) -->
+  <g transform="translate(0,250)">
+    <text x="40" y="0" font-size="10.5" fill="#9bb3c5" font-weight="600">before</text>
+    <text x="86" y="0" font-size="10.5" fill="#d97064" font-family="monospace">jacAt0..jacAt7</text>
+    <text x="194" y="0" font-size="10" fill="#6f879b">8×512=4096 cases · maxHeartbeats 2000000 ×8</text>
 
-    <text x="40" y="20" font-size="10.5" fill="#9bb3c5" font-weight="600">after:</text>
-    <text x="92" y="20" font-size="10.5" fill="#46c8d8" font-family="monospace">gMM_jacobi_expand</text>
-    <text x="222" y="20" font-size="10.5" fill="#6f879b">  ·  0 cases  ·  lie_jacobi inherited free</text>
+    <text x="40" y="18" font-size="10.5" fill="#9bb3c5" font-weight="600">after</text>
+    <text x="86" y="18" font-size="10.5" fill="#46c8d8" font-family="monospace">gMM_jacobi_expand</text>
+    <text x="218" y="18" font-size="10" fill="#6f879b">0 cases · lie_jacobi inherited free</text>
 
-    <!-- the bit/computation hook: case-count compression -->
-    <g transform="translate(560,8)">
-      <text x="0" y="0" font-size="10" fill="#e3bf63">4096</text>
-      <text x="30" y="0" font-size="10" fill="#9bb3c5">cases</text>
-      <line x1="65" y1="-4" x2="130" y2="-4" stroke="#e3bf63" stroke-width="1.2" marker-end="url(#arrowAmber)"/>
-      <text x="135" y="0" font-size="10" fill="#46c8d8">0</text>
-      <text x="148" y="0" font-size="10" fill="#9bb3c5">cases  ·  ≈12 bits of computation deleted</text>
+    <!-- inheritance buddy, fully separated from labels -->
+    <g transform="translate(820,9)">
+      <circle cx="0" cy="0" r="14" fill="#13243a" stroke="#4ec9d6" stroke-width="1.2"/>
+      <text x="0" y="4" text-anchor="middle" font-size="11" fill="#4ec9d6">𝔰𝔲(3)</text>
+      <text x="42" y="4" font-size="9" fill="#6f879b">for free</text>
     </g>
-  </g>
-
-  <!-- buddy: a small "inheritance" glyph — child algebra carrying a torch from parent -->
-  <g transform="translate(835,255)">
-    <circle cx="0" cy="0" r="12" fill="#13243a" stroke="#4ec9d6" stroke-width="1.2"/>
-    <text x="0" y="4" text-anchor="middle" font-size="11" fill="#4ec9d6">𝔰𝔲(3)</text>
-    <text x="0" y="22" text-anchor="middle" font-size="8" fill="#6f879b">for free</text>
   </g>
 
   <!-- footer -->
-  <text x="40" y="288" font-size="9" fill="#3f5868">brick 3b: ⁅⁅·,·⁆,·⁆ + cyc = 0  via  lie_jacobi → lie_skew → bridge × 2 → linear independence → ofReal cast  ·  ~80 LOC structural · 50 LOC case-bash retired</text>
+  <text x="40" y="293" font-size="9" fill="#3f5868">brick 3b: lie_jacobi → lie_skew → bridge × 2 → linear independence → ofReal cast  ·  +145 LOC structural · -80 LOC case-bash</text>
 </svg>
