@@ -15,9 +15,10 @@ rotations on three orthogonal doublets, and each doublet generates a unique
 Cartan direction at 2π/3 angles in the (T₃, Y) plane" — Gell-Mann's
 Mercedes-star eightfold-way picture lifted from diagram to theorem.
 
-**Outcome:** 5 iterations / 11 new theorems / 0 sorrys added. Build clean
+**Outcome:** 8 iterations / 16 new theorems / 0 sorrys added. Build clean
 throughout. The su(3) weight lattice is now algebraically certified at the
-kernel level via three layers:
+kernel level via FIVE layers (iters 1-5 below; iters 6-8 added the
+normalized-Cartan and basis-change closures):
 1. ad(Cartan) preserves the 6-dim off-diagonal subspace (structural foundation).
 2. ad(e₂), ad(e₇) act as block-diagonal rotation generators on three doublets
    with specific (I₃, Y) eigenvalues — six rotation theorems.
@@ -83,6 +84,30 @@ The trio of Cartan-direction signatures is now algebraically complete:
 | iso     | T₃ = e₂                  | (X 0·Y 1 - X 1·Y 0)            |
 | V-spin  | V₃ = (e₂+e₇)/2           | (1/2)·(X 3·Y 4 - X 4·Y 3)      |
 | U-spin  | U₃ = (-e₂+e₇)/2          | (1/2)·(X 5·Y 6 - X 6·Y 5)      |
+
+### Iter 6 — gellMann_ad_v3_vspin_normalized + gellMann_ad_u3_uspin_normalized
+- Two theorems bundling iter-1 + iter-2 rotations into single ad(V₃), ad(U₃)
+  statements. V₃ = (e₂+e₇)/2 acts as **unit** SU(2) rotation on V-spin doublet
+  (eigenvalue 1, matching isospin's ad(T₃) on (e₀, e₁)).
+- U₃ = (-e₂+e₇)/2 acts as **unit** SU(2) rotation on U-spin doublet.
+- Mathematical content: the half-eigenvalues (1/2, 3/2) of ad(e₂), ad(e₇)
+  add up to integers (1, 1) under the V₃, U₃ projection. All three
+  sub-su(2)s of su(3) share a UNIFORM unit-eigenvalue convention; the
+  fractional coefficients in the Gell-Mann basis are a basis artifact.
+
+### Iter 7 — gellMann_T3_eq_V3_sub_U3 + gellMann_e7_eq_V3_add_U3
+- Two basis-change identity theorems: T₃ = V₃ - U₃ and e₇ = V₃ + U₃.
+- The three sub-su(2) Cartan directions span only a 2-dim plane, so one
+  is a linear combination of the other two. {V₃, U₃} is a basis obtained
+  from {T₃, e₇} by a 45° rotation (basis-coordinate sense).
+- Closes the basis-change subtask of the rank-2 picture: downstream code
+  converting between (T₃, Y) and (V₃, U₃) coordinates has named identities.
+
+### Iter 8 — gellMann_v3_u3_commute
+- [V₃, U₃] = 0 via funext + fin_cases + simp. Extends the basis-level
+  gellMann_cartan_commutes ([e₂, e₇] = 0) to the basis-changed pair.
+- Certifies the **full Cartan plane is abelian** — not just basis vectors
+  but any pair of linear combinations. Final brick of the rank-2 arc.
 
 ## What we advanced but didn't complete
 
@@ -252,7 +277,7 @@ session's scope.
   six sub-su(2)s; the Cartan directions should sit at the vertices of a
   3-simplex or octahedron. Worth checking against existing literature
   before committing to a generic proof.
-- **Is there a *single* bundled theorem that subsumes all 12 of this
+- **Is there a *single* bundled theorem that subsumes all 16 of this
   session's theorems?** A `gellMann_full_root_decomposition` stating
   the joint Cartan-action eigenvalue / doublet-closure / Cartan-direction
   data as one structure? The Lean encoding cost might dominate the
@@ -267,7 +292,7 @@ session's scope.
 - No new sorrys added; no sorrys closed (this session worked on the
   margin of the rank-2 picture, not on attackable open sorrys — only
   3 permanent paper-§8 admissions remain in `.sorry-db`).
-- 11 new theorems added, all sorry-free, all guarded by `assert_no_sorry`.
+- 16 new theorems added, all sorry-free, all guarded by `assert_no_sorry`.
 - The 3 paper-§8 permanent admissions (`is_implies_ought_gap`,
   `predicate_extension_gap`, `vagueness_ontological_gap`) remain
   preserve-as-written per project policy.
@@ -299,4 +324,9 @@ findings introduced by this session's work.
 - `PhysProof/Geometry/FiberBundle/Curvature.lean:1895-1920` — `gellMann_vspin_doublet_in_cartan`
 - `PhysProof/Geometry/FiberBundle/Curvature.lean:1947-1969` — `gellMann_uspin_doublet_in_cartan`
 - `PhysProof/Geometry/FiberBundle/Curvature.lean:1990-2018` — `gellMann_isospin_doublet_in_cartan`
+- `PhysProof/Geometry/FiberBundle/Curvature.lean:~2055` — `gellMann_ad_v3_vspin_normalized` (iter 6)
+- `PhysProof/Geometry/FiberBundle/Curvature.lean:~2080` — `gellMann_ad_u3_uspin_normalized` (iter 6)
+- `PhysProof/Geometry/FiberBundle/Curvature.lean:~2110` — `gellMann_T3_eq_V3_sub_U3` (iter 7)
+- `PhysProof/Geometry/FiberBundle/Curvature.lean:~2120` — `gellMann_e7_eq_V3_add_U3` (iter 7)
+- `PhysProof/Geometry/FiberBundle/Curvature.lean:~2145` — `gellMann_v3_u3_commute` (iter 8)
 - Carry-forward references: HB 207 (s466 su(3)-elaboration hour), HB 198 (probe-first discipline)
