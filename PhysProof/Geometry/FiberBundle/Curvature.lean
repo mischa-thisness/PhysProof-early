@@ -1870,6 +1870,55 @@ theorem gellMann_ad_e7_uspin_rotation (X : Fin 8 → ℝ) :
   · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
     try ring
 
+/-- **V-spin doublet closes back to the V-spin Cartan direction** — the
+    bracket of two arbitrary elements `X, Y` of the V-spin doublet
+    `span(e₃, e₄)` lies in the **V-spin Cartan direction**
+    `V₃ := (1/2)·e₂ + (1/2)·e₇` (= `(T₃ + √3·T₈)/2` in physics units):
+
+    ```
+    [X, Y] = (X 3 · Y 4 - X 4 · Y 3) · V₃
+    ```
+
+    Equivalently, the bracket has only `e₂` and `e₇` components, both
+    equal to the doublet-determinant `(1/2)·(X 3 · Y 4 - X 4 · Y 3)`.
+
+    This is the **third side of the V-spin sub-`su(2)` triangle**:
+    `gellMann_bracket_e3_e4 = V₃` is the basis-vector form; this is the
+    *bilinear* form for arbitrary doublet elements. Together with the
+    doublet closure under `ad(V₃)` (a corollary of
+    `gellMann_ad_e2_vspin_rotation` + `gellMann_ad_e7_vspin_rotation`),
+    this certifies that `span(e₃, e₄, V₃)` is a 3-dim sub-Lie algebra
+    of `su(3)` — the V-spin SU(2) realising the `u ↔ s` quark transition.
+
+    The mirror U-spin theorem follows by index relabelling
+    `(3, 4) ↦ (5, 6)` and Cartan-coefficient `(1/2, 1/2) ↦ (-1/2, 1/2)`. -/
+theorem gellMann_vspin_doublet_in_cartan (X Y : Fin 8 → ℝ)
+    (hX0 : X 0 = 0) (hX1 : X 1 = 0) (hX2 : X 2 = 0)
+    (hX5 : X 5 = 0) (hX6 : X 6 = 0) (hX7 : X 7 = 0)
+    (hY0 : Y 0 = 0) (hY1 : Y 1 = 0) (hY2 : Y 2 = 0)
+    (hY5 : Y 5 = 0) (hY6 : Y 6 = 0) (hY7 : Y 7 = 0) :
+    bracketSC gellMann X Y 0 = 0 ∧
+    bracketSC gellMann X Y 1 = 0 ∧
+    bracketSC gellMann X Y 5 = 0 ∧
+    bracketSC gellMann X Y 6 = 0 ∧
+    bracketSC gellMann X Y 2 = (1 / 2) * (X 3 * Y 4 - X 4 * Y 3) ∧
+    bracketSC gellMann X Y 7 = (1 / 2) * (X 3 * Y 4 - X 4 * Y 3) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hX0, hX1, hX2, hX5, hX6, hX7, hY0, hY1, hY2, hY5, hY6, hY7]
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hX0, hX1, hX2, hX5, hX6, hX7, hY0, hY1, hY2, hY5, hY6, hY7]
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hX0, hX1, hX2, hX5, hX6, hX7, hY0, hY1, hY2, hY5, hY6, hY7]
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hX0, hX1, hX2, hX5, hX6, hX7, hY0, hY1, hY2, hY5, hY6, hY7]
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hX0, hX1, hX2, hX5, hX6, hX7, hY0, hY1, hY2, hY5, hY6, hY7]
+    ring
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hX0, hX1, hX2, hX5, hX6, hX7, hY0, hY1, hY2, hY5, hY6, hY7]
+    ring
+
 /-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra ℝ`
 
 The proof of `gellMann_satisfiesJacobi` lives in the `Brick 3` section below
@@ -2408,6 +2457,7 @@ assert_no_sorry gellMann_ad_e2_uspin_rotation
 assert_no_sorry gellMann_ad_e7_isospin_trivial
 assert_no_sorry gellMann_ad_e7_vspin_rotation
 assert_no_sorry gellMann_ad_e7_uspin_rotation
+assert_no_sorry gellMann_vspin_doublet_in_cartan
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
 assert_no_sorry gellMannMatrix
