@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-22T17:49:31.607353",
+  "generated": "2026-05-22T18:01:53.114095",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18547,51 +18547,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "gellMannMatrix",
-      "description": "all 6 proof forms validated warning-clean in the probe: Matrix (Fin 3) (Fin 3) \u2102 is a free LieAlgebra \u211d; Hermitian/traceless/skew-Hermitian/2 sanity commutators all close by fin_cases + simp. Transplanting into Curvature.lean now."
-    },
-    {
-      "type": "pattern",
-      "context": "gellMannMatrix",
-      "description": "pattern: Matrix (Fin n) (Fin n) \u2102 is a free LieAlgebra \u211d via Mathlib's LieAlgebra.ofAssociativeAlgebra \u2014 the matrix commutator gives Jacobi with ZERO case analysis. Realising a Lie algebra as matrices imports Jacobi for free; the structure-constant route pays 8x512 cases for the same fact."
-    },
-    {
-      "type": "strategy",
-      "context": "session_462",
-      "description": "session 462: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "gellMannMatrix_bracket_eq",
-      "description": "iteration 2 / brick 2: the bridge theorem. \u2045gellMannMatrix b, gellMannMatrix c\u2046 = (2i)\u00b7\u2211\u2090 gellMann a b c \u2022 gellMannMatrix a \u2014 the verified identification of the matrix commutators with the s458 structure-constant table. Probe-first against the committed Curvature.lean, monolith or per-b split."
-    },
-    {
-      "type": "discovery",
-      "context": "gellMannMatrix_bracket_eq",
-      "description": "diagnosis: Complex.I_sq is reported UNUSED \u2014 simp never produces a bare I^2 for it to rewrite; ring_nf collects I\u00b7I into I^2 only AFTER simp, then ring fails (I^2=-1 is not a ring identity). Fix: route the leaf equalities through Complex.ext_iff \u2014 decompose to re/im, where I never squares (I.re=0, I"
-    },
-    {
-      "type": "discovery",
-      "context": "gellMannMatrix_bracket_eq",
-      "description": "fix validated: the Complex.ext_iff closer builds the I\u00b2-heavy b=1 slice clean (lake exit 0, Build completed). Routing leaf equalities through re/im parts sidesteps I\u00b2 entirely. Building Curvature.lean with all 8 slices."
-    },
-    {
-      "type": "strategy",
-      "context": "session_463",
-      "description": "session 463: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "gellMannMatrix_linearIndependent",
-      "description": "iteration 3 / brick 3a: prove the 8 Gell-Mann matrices are \u211d-linearly independent. Route: Fintype.linearIndependent_iff \u2192 entry extraction (5 distinguishing entries: (0,1),(0,2),(1,2),(0,0),(1,1)) \u2192 re/im decomposition \u2192 solve the linear system. Prerequisite for brick 3b's Jacobi transfer."
-    },
-    {
-      "type": "discovery",
-      "context": "gellMannMatrix_linearIndependent",
-      "description": "reformulated to the \u2102-version: LinearIndependent \u2102 gellMannMatrix builds clean. \u2102-on-\u2102 smul is smul_eq_mul (no scoped-vs-canonical SMul \u211d \u2102 ambiguity), and the bridge theorem casts coefficients to \u2102 anyway \u2014 so the \u2102-version is what brick 3b needs. Probe: lake exit 0."
-    },
-    {
       "type": "strategy",
       "context": "gellMann_satisfiesJacobi",
       "description": "selected: brick 3b \u2014 the Jacobi transfer + jacAt retirement. Bridge (brick 2) + \u2102-linear independence (brick 3a) are in place. Path: expand \u2045\u2045\u03bb_i,\u03bb_j\u2046,\u03bb_k\u2046+cyc twice via gellMannMatrix_bracket_eq, then apply gellMannMatrix_linearIndependent to extract per-coefficient vanishing, finally Complex.ofRea"
@@ -18605,6 +18560,21 @@
       "type": "strategy",
       "context": "gellMann_satisfiesJacobi",
       "description": "transplant plan: (1) delete jacAt + jacAt0..jacAt7 + old gellMann_satisfiesJacobi + su3ValidSC + LieAlgebra example. (2) After gellMannMatrix_linearIndependent, add gMM_doubleBracket helper, gMM_jacobi helper, jacSumC def, gMM_jacobi_expand helper, new gellMann_satisfiesJacobi (matrix transfer + lin"
+    },
+    {
+      "type": "strategy",
+      "context": "session_465",
+      "description": "session 465: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "proof-patterns",
+      "description": "selected: iteration 5 \u2014 honor heartbeat 199's directive. Document the four \u2102/Matrix encoding hazards from the brick-2/3a/3b arc in docs/PROOF-PATTERNS.md. Concrete, completable, high-leverage (~30 LOC of doc that saves hours of the next \u2102-on-Matrix iteration). Hazards: (1) Complex.ext_iff for i\u00b2-hea"
+    },
+    {
+      "type": "pattern",
+      "context": "proof-patterns",
+      "description": "captured: the meta-pattern that the heartbeat itself flagged \u2014 docs/PROOF-PATTERNS.md should hold encoding hazards (where the maths is trivial but the Lean term is treacherous), not just proof strategies. The hazards are where the time actually goes."
     }
   ],
   "effectiveness": [
@@ -22814,7 +22784,7 @@
     "journal_insights": 2290,
     "successful_attempts": 299,
     "failed_attempts": 21,
-    "activity_events": 12,
+    "activity_events": 6,
     "effectiveness_scored": 279
   },
   "by_module": {

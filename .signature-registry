@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-22T14:00:11.450977",
+  "generated": "2026-05-22T18:02:20.893855",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -16742,127 +16742,162 @@
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
       "line": 1452,
       "kind": "theorem",
-      "signature": "theorem gellMann_bracket_e0_e1 : bracketSC gellMann (e8 0) (e8 1) = e8 2 := by funext a fin_cases a <;> simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;> norm_num /",
-      "hash": "107f59782141771b"
-    },
-    "jacAt": {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1462,
-      "kind": "def",
-      "signature": "private def jacAt (a : Fin 8) : Prop := \u2200 i j k : Fin 8, \u2211 p : Fin 8, (gellMann a p k * gellMann p i j + gellMann a p i * gellMann p j k + gellMann a p j * gellMann p k i) = 0 set_option maxHeartbeats 2000000 in private theorem jacAt0 : jacAt 0",
-      "hash": "a7172bd1e3ea0e30"
-    },
-    "jacAt0": {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1468,
-      "kind": "theorem",
-      "signature": "private theorem jacAt0 : jacAt 0 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt1 : jacAt 1",
-      "hash": "0b9cebdfab44b1dd"
-    },
-    "jacAt1": {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1474,
-      "kind": "theorem",
-      "signature": "private theorem jacAt1 : jacAt 1 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt2 : jacAt 2",
-      "hash": "01fd283da56b6315"
-    },
-    "jacAt2": {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1480,
-      "kind": "theorem",
-      "signature": "private theorem jacAt2 : jacAt 2 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt3 : jacAt 3",
-      "hash": "7126c317e97da6a3"
-    },
-    "jacAt3": {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1486,
-      "kind": "theorem",
-      "signature": "private theorem jacAt3 : jacAt 3 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt4 : jacAt 4",
-      "hash": "0868a86958e7994f"
-    },
-    "jacAt4": {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1492,
-      "kind": "theorem",
-      "signature": "private theorem jacAt4 : jacAt 4 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt5 : jacAt 5",
-      "hash": "a44988d59f1ce928"
-    },
-    "jacAt5": {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1498,
-      "kind": "theorem",
-      "signature": "private theorem jacAt5 : jacAt 5 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt6 : jacAt 6",
-      "hash": "904b80fb4022b741"
-    },
-    "jacAt6": {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1504,
-      "kind": "theorem",
-      "signature": "private theorem jacAt6 : jacAt 6 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num set_option maxHeartbeats 2000000 in private theorem jacAt7 : jacAt 7",
-      "hash": "29dc0a6796ff5f1b"
-    },
-    "jacAt7": {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1510,
-      "kind": "theorem",
-      "signature": "private theorem jacAt7 : jacAt 7 := by intro i j k fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [gellMann, gm3raw, Fin.sum_univ_eight] <;> norm_num /",
-      "hash": "94502f552e331854"
-    },
-    "gellMann_satisfiesJacobi": {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1519,
-      "kind": "theorem",
-      "signature": "theorem gellMann_satisfiesJacobi : SatisfiesJacobi gellMann := by intro a i j k fin_cases a <;> first | exact jacAt0 i j k | exact jacAt1 i j k | exact jacAt2 i j k | exact jacAt3 i j k | exact jacAt4 i j k | exact jacAt5 i j k | exact jacAt6 i j k | exact jacAt7 i j k /",
-      "hash": "a7714a174167650d"
-    },
-    "su3ValidSC": {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1529,
-      "kind": "def",
-      "signature": "noncomputable def su3ValidSC : ValidSC 8 := \u27e8gellMann, gellMann_isAntisym, gellMann_satisfiesJacobi\u27e9 /",
-      "hash": "f85cfe6c686f7ef8"
+      "signature": "theorem gellMann_bracket_e0_e1 : bracketSC gellMann (e8 0) (e8 1) = e8 2 := by funext a fin_cases a <;> simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;> norm_num /-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra \u211d` The proof of `gellMann_satisfiesJacobi` lives in the `Brick 3` section below (after the matrix-commutator bridge), where it transfers the matrix commutator's free Jacobi identity onto the structure constants \u2014 see `gellMann_satisfiesJacobi`",
+      "hash": "fe655f5e9a254304"
     },
     "gellMannMatrix": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1570,
+      "line": 1498,
       "kind": "def",
       "signature": "noncomputable def gellMannMatrix : Fin 8 \u2192 Matrix (Fin 3) (Fin 3) \u2102 | 0 => !![0, 1, 0; 1, 0, 0; 0, 0, 0] | 1 => !![0, -Complex.I, 0; Complex.I, 0, 0; 0, 0, 0] | 2 => !![1, 0, 0; 0, -1, 0; 0, 0, 0] | 3 => !![0, 0, 1; 0, 0, 0; 1, 0, 0] | 4 => !![0, 0, -Complex.I; 0, 0, 0; Complex.I, 0, 0] | 5 => !![0, 0, 0; 0, 0, 1; 0, 1, 0] | 6 => !![0, 0, 0; 0, 0, -Complex.I; 0, Complex.I, 0] | 7 => !![1, 0, 0; 0, 1, 0; 0, 0, -2] open Matrix in /",
       "hash": "19c11767680a387a"
     },
     "gellMannMatrix_isHermitian": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1583,
+      "line": 1511,
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_isHermitian (a : Fin 8) : (gellMannMatrix a)\u1d34 = gellMannMatrix a",
       "hash": "eb11c4f49a1c2bf7"
     },
     "gellMannMatrix_traceless": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1592,
+      "line": 1520,
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_traceless (a : Fin 8) : (gellMannMatrix a).trace = 0",
       "hash": "790000eea16d51d6"
     },
     "gellMannMatrix_I_smul_skewHermitian": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1602,
+      "line": 1530,
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_I_smul_skewHermitian (a : Fin 8) : (Complex.I \u2022 gellMannMatrix a)\u1d34 = -(Complex.I \u2022 gellMannMatrix a)",
       "hash": "f1cc1c800ac464e4"
     },
     "gellMannMatrix_bracket_0_1": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1619,
+      "line": 1547,
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_bracket_0_1 : \u2045gellMannMatrix 0, gellMannMatrix 1\u2046 = (2 * Complex.I) \u2022 gellMannMatrix 2",
       "hash": "4030ceaadbb13289"
     },
     "gellMannMatrix_bracket_3_4": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1631,
+      "line": 1559,
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_bracket_3_4 : \u2045gellMannMatrix 3, gellMannMatrix 4\u2046 = Complex.I \u2022 gellMannMatrix 2 + Complex.I \u2022 gellMannMatrix 7",
       "hash": "159e322865ba6889"
+    },
+    "gmmBracketSlice": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1573,
+      "kind": "def",
+      "signature": "private def gmmBracketSlice (b : Fin 8) : Prop := \u2200 c : Fin 8, \u2045gellMannMatrix b, gellMannMatrix c\u2046 = (2 * Complex.I) \u2022 \u2211 a : Fin 8, (gellMann a b c : \u2102) \u2022 gellMannMatrix a set_option maxHeartbeats 3000000 in",
+      "hash": "365c9a2f64aa2f6a"
+    },
+    "gmmBracketSlice0": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1579,
+      "kind": "theorem",
+      "signature": "private theorem gmmBracketSlice0 : gmmBracketSlice 0 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
+      "hash": "a795ce1f39046acc"
+    },
+    "gmmBracketSlice1": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1588,
+      "kind": "theorem",
+      "signature": "private theorem gmmBracketSlice1 : gmmBracketSlice 1 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
+      "hash": "a5d49f2ba21c2c8b"
+    },
+    "gmmBracketSlice2": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1597,
+      "kind": "theorem",
+      "signature": "private theorem gmmBracketSlice2 : gmmBracketSlice 2 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
+      "hash": "38ac4c36bb28f221"
+    },
+    "gmmBracketSlice3": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1606,
+      "kind": "theorem",
+      "signature": "private theorem gmmBracketSlice3 : gmmBracketSlice 3 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
+      "hash": "0ba79f14a17dc7d1"
+    },
+    "gmmBracketSlice4": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1615,
+      "kind": "theorem",
+      "signature": "private theorem gmmBracketSlice4 : gmmBracketSlice 4 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
+      "hash": "232c55c537b3b9a2"
+    },
+    "gmmBracketSlice5": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1624,
+      "kind": "theorem",
+      "signature": "private theorem gmmBracketSlice5 : gmmBracketSlice 5 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
+      "hash": "6940c2e7fc7ae207"
+    },
+    "gmmBracketSlice6": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1633,
+      "kind": "theorem",
+      "signature": "private theorem gmmBracketSlice6 : gmmBracketSlice 6 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
+      "hash": "04d0a0abc9c5165b"
+    },
+    "gmmBracketSlice7": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1642,
+      "kind": "theorem",
+      "signature": "private theorem gmmBracketSlice7 : gmmBracketSlice 7 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) /",
+      "hash": "5d818b530a521dd9"
+    },
+    "gellMannMatrix_bracket_eq": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1666,
+      "kind": "theorem",
+      "signature": "theorem gellMannMatrix_bracket_eq (b c : Fin 8) : \u2045gellMannMatrix b, gellMannMatrix c\u2046 = (2 * Complex.I) \u2022 \u2211 a : Fin 8, (gellMann a b c : \u2102) \u2022 gellMannMatrix a",
+      "hash": "593f707907d6cfab"
+    },
+    "gellMannMatrix_linearIndependent": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1692,
+      "kind": "theorem",
+      "signature": "theorem gellMannMatrix_linearIndependent : LinearIndependent \u2102 gellMannMatrix := by rw [Fintype.linearIndependent_iff] intro c hc rw [\u2190 Matrix.ext_iff] at hc have e01",
+      "hash": "3459eb1544febbc6"
+    },
+    "gMM_doubleBracket": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1732,
+      "kind": "theorem",
+      "signature": "private theorem gMM_doubleBracket (b c d : Fin 8) : \u2045\u2045gellMannMatrix b, gellMannMatrix c\u2046, gellMannMatrix d\u2046 = (2 * Complex.I) ^ 2 \u2022 \u2211 a : Fin 8, (\u2211 p : Fin 8, (gellMann a p d : \u2102) * (gellMann p b c : \u2102)) \u2022 gellMannMatrix a",
+      "hash": "684e19e31bf1b7b2"
+    },
+    "gMM_jacobi": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1755,
+      "kind": "theorem",
+      "signature": "private theorem gMM_jacobi (i j k : Fin 8) : \u2045\u2045gellMannMatrix i, gellMannMatrix j\u2046, gellMannMatrix k\u2046 + \u2045\u2045gellMannMatrix j, gellMannMatrix k\u2046, gellMannMatrix i\u2046 + \u2045\u2045gellMannMatrix k, gellMannMatrix i\u2046, gellMannMatrix j\u2046 = 0",
+      "hash": "bff8950c33d3d45c"
+    },
+    "gMM_jacobi_expand": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1784,
+      "kind": "theorem",
+      "signature": "private theorem gMM_jacobi_expand (i j k : Fin 8) : (2 * Complex.I) ^ 2 \u2022 \u2211 a : Fin 8, jacSumC a i j k \u2022 gellMannMatrix a = 0",
+      "hash": "6dcd8aaeddabad7d"
+    },
+    "gellMann_satisfiesJacobi": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1813,
+      "kind": "theorem",
+      "signature": "theorem gellMann_satisfiesJacobi : SatisfiesJacobi gellMann := by intro a i j k have hjac",
+      "hash": "569fcc3f55fdfcdd"
+    },
+    "su3ValidSC": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1834,
+      "kind": "def",
+      "signature": "noncomputable def su3ValidSC : ValidSC 8 := \u27e8gellMann, gellMann_isAntisym, gellMann_satisfiesJacobi\u27e9 /",
+      "hash": "f85cfe6c686f7ef8"
     },
     "gaugeSetoid": {
       "file": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
