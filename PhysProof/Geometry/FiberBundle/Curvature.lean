@@ -1531,6 +1531,32 @@ theorem gellMann_bracket_e6_e7 :
     simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
     norm_num
 
+/-- **U-spin Cartan-valued commutator** — the dual to `gellMann_bracket_e3_e4`.
+
+    `[T₆, T₇] = i·(√3·T₈ - T₃)/2` in Gell-Mann's original basis; with
+    `e₇ = √3·λ₈` and `e₂ = T₃` the rescaling clears `√3`:
+    `[e₅, e₆] = -(1/2)·e₂ + (1/2)·e₇`.
+
+    This is the algebraic content of U-spin being a *conjugate* sub-`su(2)`
+    of `su(3)`: V-spin's `[e₃, e₄]` and U-spin's `[e₅, e₆]` produce the
+    SAME Cartan direction `(1/2)·e₇` but OPPOSITE `T₃`-eigenstate signs.
+    Geometrically: the three sub-`su(2)`s of `su(3)` (isospin, V-spin,
+    U-spin) sit inside the `(I₃, Y)` Cartan plane at angles differing by
+    `2π/3` — the Mercedes-star arrangement that produces the three
+    pairs of charged quark transitions in QCD.
+
+    Together with the existing `gellMann_bracket_e0_e1 = e₂` (isospin)
+    and `gellMann_bracket_e3_e4 = (1/2)·e₂ + (1/2)·e₇` (V-spin), this
+    closes the triple of Cartan-valued brackets from the three
+    off-diagonal doublets. -/
+theorem gellMann_bracket_e5_e6 :
+    bracketSC gellMann (e8 5) (e8 6) =
+      (fun a => if a = 2 then (-(1 / 2) : ℝ) else if a = 7 then (1 / 2 : ℝ) else 0) := by
+  funext a
+  fin_cases a <;>
+    simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
+    norm_num
+
 /-- **`su(3)` commutation relation involving the rescaled eighth generator**
     `[T₅, √3·T₈] = (3/2)·T₄` (0-indexed `[e₄, e₇] = (3/2)·e₃`).
 
@@ -1671,6 +1697,103 @@ theorem gellMann_isospin_subspace_closed (X Y : Fin 8 → ℝ)
     | (exfalso; revert ha; decide)
     | simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
             hX3, hX4, hX5, hX6, hX7, hY3, hY4, hY5, hY6, hY7]
+
+/-- **Cartan-action preserves the off-diagonal subspace** — for ANY element
+    `H` of the `su(3)` Cartan (i.e., `H` with off-diagonal coefficients
+    `H 0 = H 1 = H 3 = H 4 = H 5 = H 6 = 0`) and ANY element `X : Fin 8 → ℝ`,
+    the bracket `[H, X]` has vanishing Cartan components:
+    `[H, X] 2 = 0` and `[H, X] 7 = 0`.
+
+    Equivalently: `ad(H)` for `H ∈ span(e₂, e₇)` maps `su(3)` into the
+    6-dimensional off-diagonal subspace `span(e₀, e₁, e₃, e₄, e₅, e₆)`.
+
+    This is the structural dual of `gellMann_cartan_maximality`:
+    - **Maximality** says the *input* X that commutes with `e₂` must be Cartan.
+    - **This theorem** says the *output* of `ad(H)` for Cartan H is never Cartan.
+
+    Together the two theorems carve `su(3)` into the direct-sum decomposition
+    `h ⊕ h⊥` where `h = span(e₂, e₇)` is the Cartan and `h⊥` the off-diagonal
+    6-space. The latter is the disjoint union of the three root-space doublets
+    `(e₀, e₁)` (isospin), `(e₃, e₄)` (V-spin), `(e₅, e₆)` (U-spin), each
+    invariant under `ad(h)` — the foundation of the root-space decomposition
+    `su(3) = h ⊕ ⨁_α g_α`.
+
+    Proof: the structure-constant table `gm3raw` has `f^{2 i j} = 0` and
+    `f^{7 i j} = 0` for every off-diagonal pair `(i, j)` ∈ {0,1,3,4,5,6}² —
+    a direct property of the Gell-Mann basis. `simp` with the table
+    definitions and the off-diagonal hypotheses closes both components. -/
+theorem gellMann_ad_cartan_preserves_offdiagonal (H X : Fin 8 → ℝ)
+    (hH0 : H 0 = 0) (hH1 : H 1 = 0) (hH3 : H 3 = 0)
+    (hH4 : H 4 = 0) (hH5 : H 5 = 0) (hH6 : H 6 = 0) :
+    bracketSC gellMann H X 2 = 0 ∧ bracketSC gellMann H X 7 = 0 := by
+  refine ⟨?_, ?_⟩
+  all_goals
+    simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hH0, hH1, hH3, hH4, hH5, hH6]
+
+/-- **`ad(e₂)` on the isospin doublet `(e₀, e₁)`** — the bracket of the
+    isospin Cartan element `e₂` (= `T₃`) with an arbitrary `X : Fin 8 → ℝ`
+    has its `(0, 1)` components depending *only* on the corresponding `X 1`
+    and `X 0` of the input — with the standard 2D rotation matrix:
+
+    ```
+    [e₂, X] 0 = -X 1     [e₂, X] 1 = X 0
+    ```
+
+    The remaining six components of `X` (Cartan `X 2, X 7` and the V-spin /
+    U-spin doublet components `X 3, …, X 6`) contribute nothing to the
+    isospin output. This is the **block-diagonal structure** of `ad(e₂)`
+    in the doublet decomposition — the foundation for the eigenvalue
+    splitting of `(e₀ ± i·e₁)` as `±i` root vectors. -/
+theorem gellMann_ad_e2_isospin_rotation (X : Fin 8 → ℝ) :
+    bracketSC gellMann (e8 2) X 0 = -X 1 ∧
+    bracketSC gellMann (e8 2) X 1 = X 0 := by
+  refine ⟨?_, ?_⟩
+  · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
+  · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
+
+/-- **`ad(e₂)` on the V-spin doublet `(e₃, e₄)`** — the bracket of `e₂`
+    (= `T₃`) with `X` has its `(3, 4)` components depending only on the
+    corresponding `X 4`, `X 3` — with a **half-rotation**:
+
+    ```
+    [e₂, X] 3 = -(1/2)·X 4     [e₂, X] 4 = (1/2)·X 3
+    ```
+
+    The half-eigenvalue `±i/2` (compared to isospin's `±i`) is the
+    standard `(I₃, Y)` quantum-number assignment in the `(3, 4) = (T₄, T₅)`
+    sector. The two quark transitions parametrised here are
+    `u ↔ s` (in V-spin) — see the `(I₃, Y)` octet diagram. -/
+theorem gellMann_ad_e2_vspin_rotation (X : Fin 8 → ℝ) :
+    bracketSC gellMann (e8 2) X 3 = -(1 / 2) * X 4 ∧
+    bracketSC gellMann (e8 2) X 4 = (1 / 2) * X 3 := by
+  refine ⟨?_, ?_⟩
+  · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
+    ring
+  · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
+
+/-- **`ad(e₂)` on the U-spin doublet `(e₅, e₆)`** — the bracket of `e₂`
+    with `X` has its `(5, 6)` components with a **REVERSED-sign
+    half-rotation** relative to V-spin:
+
+    ```
+    [e₂, X] 5 = (1/2)·X 6     [e₂, X] 6 = -(1/2)·X 5
+    ```
+
+    The sign flip relative to `gellMann_ad_e2_vspin_rotation` is the
+    *conjugacy* of U-spin and V-spin: U-spin `T₃`-eigenvalue is `-1/2`
+    on the `(e₅, e₆)` pair, mirror-image of V-spin's `+1/2` on `(e₃, e₄)`.
+    Together with `gellMann_bracket_e5_e6 = -(1/2)·e₂ + (1/2)·e₇` (the
+    Cartan partner) this completes the algebraic statement that U-spin
+    is the "T₃-conjugate" sub-`su(2)` of `su(3)` — the `d ↔ s` partner
+    of V-spin's `u ↔ s`. -/
+theorem gellMann_ad_e2_uspin_rotation (X : Fin 8 → ℝ) :
+    bracketSC gellMann (e8 2) X 5 = (1 / 2) * X 6 ∧
+    bracketSC gellMann (e8 2) X 6 = -(1 / 2) * X 5 := by
+  refine ⟨?_, ?_⟩
+  · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
+  · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
+    ring
 
 /-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra ℝ`
 
@@ -2197,11 +2320,16 @@ assert_no_sorry gellMann_bracket_e3_e7
 assert_no_sorry gellMann_bracket_e4_e7
 assert_no_sorry gellMann_bracket_e5_e7
 assert_no_sorry gellMann_bracket_e6_e7
+assert_no_sorry gellMann_bracket_e5_e6
 assert_no_sorry gellMann_cartan_commutes
 assert_no_sorry gellMann_cartan_maximality
 assert_no_sorry gellMann_centralizer_of_e7
 assert_no_sorry gellMann_isospin_subalgebra_closed
 assert_no_sorry gellMann_isospin_subspace_closed
+assert_no_sorry gellMann_ad_cartan_preserves_offdiagonal
+assert_no_sorry gellMann_ad_e2_isospin_rotation
+assert_no_sorry gellMann_ad_e2_vspin_rotation
+assert_no_sorry gellMann_ad_e2_uspin_rotation
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
 assert_no_sorry gellMannMatrix
