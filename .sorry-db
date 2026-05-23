@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-22T18:02:20.593982",
+  "generated": "2026-05-23T15:44:40.045080",
   "stats": {
     "total": 3,
     "total_sorry_tokens": 3,
@@ -34046,7 +34046,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] QCD validation",
-      "line": 151,
+      "line": 164,
       "missing_typeclasses": [],
       "name": "theorem proton_mass_supports_gap",
       "reference": "",
@@ -44749,7 +44749,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
-      "body": "/- @experiment\n- name: strong_coupling_mz\n  display_name: \"Strong coupling alpha_s(M_Z) (PDG 2024)\"\n  lean_def: strong_coupling_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 0.5)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_mass_pdg\n  display_name: \"Proton mass m_p (PDG 2024)\"\n  lean_def: proton_mass_pdg\n  value: 938.272088\n  uncertainty: 0.000006\n  unit: \"MeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass gap\"\n  pass: true\n  reference: \"PDG 2024 world average\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
+      "body": "/- @experiment\n- name: strong_coupling_mz\n  display_name: \"Strong coupling alpha_s(M_Z) (PDG 2024)\"\n  lean_def: strong_coupling_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 0.5)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_mass_pdg\n  display_name: \"Proton mass m_p (PDG 2024)\"\n  lean_def: proton_mass_pdg\n  value: 938.272088\n  uncertainty: 0.000006\n  unit: \"MeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass gap\"\n  pass: true\n  reference: \"PDG 2024 world average\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: su3_gauge_dimension\n  display_name: \"Dimension of su(3) gauge algebra (number of gluons)\"\n  lean_def: su3_gauge_dimension\n  value: 8\n  uncertainty: 0\n  unit: \"dimensionless (generator count)\"\n  theory_bound: \"(7, 9)\"\n  theory_bound_name: \"Eight gluons of QCD's SU(3) gauge group\"\n  pass: true\n  reference: \"Gell-Mann, Phys. Rev. 125, 1067 (1962); PDG 2024 QCD review\"\n  doi: \"10.1103/PhysRev.125.1067\"\n  year: 1962\n  lab: \"Theoretical (group structure)\"",
       "id": "qcd_test",
       "label": "QCD & Mass Gap Validation",
       "domain": "particle_physics",
@@ -45358,5 +45358,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

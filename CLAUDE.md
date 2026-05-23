@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-22T18:44:53-06:00 -->
+<!-- Last updated: 2026-05-23T15:45:02-06:00 -->
 
 ## Current Project State
 
@@ -747,15 +747,18 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       464 sessions
+       465 sessions
 
 ### Next Priority
 ### Previous predictions
 
-Session 463 predicted brick 3b at MEDIUM-HARD, ~100-180 LOC, with risk
-in "the index relabelling between what the Jacobi expansion gives and
-what `SatisfiesJacobi` states is a Finset.sum manipulation that's
-mechanical but easy to get wrong." **Both halves landed correctly:**
-MEDIUM (slightly easier than the upper bound), 145 LOC (smack in the
-middle of the predicted range), and the risk was real but absorbed by
-naming `jacSumC` / `jacSumR` so the proof never manipulated
+The session-464 journal predicted "dω exterior derivative" as the next
+brick. None of this session's iterations attempted it — instead, four
+smaller bricks landed downstream of brick-3b. That choice is defensible:
+each small brick is itself a deliverable, and the dω scaffold is
+multi-iteration work better fitted to a fresh start.
+
+### Predictions for next session
+
+- **dω exterior derivative on 𝔤-valued forms** (charter Layer 7,
+  multi-iteration). Discrete-index prototy

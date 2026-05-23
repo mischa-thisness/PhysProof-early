@@ -4,7 +4,7 @@
 
 .PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality retro knowledge-query auto-calibrate axiom-matrix conditional-form
 # Aliases (backward compat)
-.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md build-queue
+.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md build-queue papers-coverage papers-render-check papers-audit
 # Session 247 honest-count tooling
 .PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso
 # Session 248 effort protocol
@@ -666,6 +666,10 @@ research: ; @echo "Enriching references from scholarly APIs..." && python3 scrip
 research-stats: ; @python3 scripts/enrich-references.py --stats
 narratives: ; @echo "Generating AI narratives..." && python3 scripts/generate-narratives.py
 papers: ; @echo "Generating mathematical papers..." && python3 scripts/generate-papers.py
+papers-coverage: ; @python3 scripts/papers-coverage-audit.py
+papers-render-check: ; @echo "Running KaTeX render audit (~12-17 min)..." && node tests/papers-render-audit.js
+papers-audit: papers-coverage papers-render-check
+	@python3 scripts/papers-coverage-audit.py   # re-run to merge render results into JSON
 diagrams: ; @bash scripts/push-diagrams.sh
 vacuous-update: ; @python3 scripts/detect-vacuous.py --update-db || true
 monitor: ; @python3 scripts/emit-sysmetrics.py --interval 5

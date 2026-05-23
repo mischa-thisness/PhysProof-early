@@ -480,6 +480,24 @@ def s_papers_index() -> str:
     return run_helper("papers-index.py", "--summary", timeout=30)
 
 
+def s_papers_coverage() -> str:
+    """Cross-surface papers-coverage audit (session 465).
+
+    Per-node × three surfaces:
+      1) literature citations (`node.links[type=paper]` narrow vs the
+         dashboard's wide union),
+      2) modal paper popup (`.papers-db` entry OR bespoke pillar coverage
+         via `docs/pillar-criteria.json` `scope_paths`),
+      3) KaTeX render correctness (static well-formedness always; dynamic
+         render check opt-in via `make papers-render-check`).
+
+    Lives in AWARENESS rather than REFERENCE: this is a gap signal
+    (what's missing), not a lookup. The full per-paper list is in
+    `.papers-coverage-audit.json`; the human-readable report is at
+    `reports/papers-coverage-YYYYMMDD.md`."""
+    return run_helper("papers-coverage-audit.py", "--summary", timeout=15)
+
+
 def s_strategy_cards() -> str:
     return run_helper("strategy-card.py")
 
@@ -1662,6 +1680,10 @@ def compose() -> str:
     # to DIRECTIVES.md Active section over last 10 sessions. Drift signals
     # only in brief mode — full report in .directive-audit.json.
     awareness_blocks.append(("Directive-drift audit (last 10 sessions)", s_directive_audit()))
+    # Session 465: cross-surface papers-coverage audit. Gap signal in three
+    # dimensions (literature / modal / render) so missing-paper triage
+    # surfaces in the briefing the same way build/sorry/integrity gaps do.
+    awareness_blocks.append(("Papers coverage (3 surfaces: literature · modal · render)", s_papers_coverage()))
 
     # ── INVESTIGATIVE layer ────────────────────────────────────────────────
     emit("briefing", target_id, "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)")
