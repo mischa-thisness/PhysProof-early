@@ -22,9 +22,13 @@ journal *before any iteration begins*, in keeping with session 465's
 hard-earned narrow-the-gap discipline (HB 202). The journal will be
 updated as further iterations land.
 
-**Outcome (planned):** Iteration 13 ships `gellMann_cartan_commutes`.
-Further iterations (if any) extend the Cartan certification (rank-2
-witness, simultaneous-eigenvector lemma) or take on the dω brick.
+**Outcome:** 3 iterations shipped. Iter 13 ships `gellMann_cartan_commutes`
+(commutativity); iter 14 ships `gellMann_cartan_maximality` (any X
+commuting with `e₂` lies in `span(e₂, e₇)`); iter 15 ships the
+`Submodule`-style extended isospin closure. The pair iter 13 + iter 14
+constitutes the **rank-2 certification** of su(3) at the kernel level;
+iter 15 strengthens the iter-9 basis-only closure to arbitrary linear
+combinations. Three new sorry-free theorems + 3 assert_no_sorry guards.
 
 ## What we proved
 
@@ -33,6 +37,18 @@ witness, simultaneous-eigenvector lemma) or take on the dω brick.
   — the two diagonal generators of `su(3)` commute.
 - Proof template: `funext a + fin_cases a + simp [bracketSC, gellMann,
   gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] + norm_num`.
+
+### Iter 15 — `gellMann_isospin_subspace_closed`
+- Strengthens iter 9's `gellMann_isospin_subalgebra_closed` from basis
+  elements to arbitrary linear combinations.
+- Statement: any `X, Y : Fin 8 → ℝ` with `X 3 = X 4 = ⋯ = X 7 = 0` and
+  similarly for `Y` produces a bracket `[X, Y]` with vanishing
+  non-isospin components.
+- Closes the *full* `Submodule`-style isospin subalgebra closure
+  statement that future representation-theory work will consume.
+- Proof: `fin_cases a` + `first (exfalso; revert ha; decide)` for the
+  `a < 3` branches + `simp` with all 10 vanishing hypotheses for the
+  `a ≥ 3` branches. ~12 LOC.
 
 ### Iter 14 — `gellMann_cartan_maximality`
 - `gellMann_cartan_maximality (X : Fin 8 → ℝ) (h : bracketSC gellMann
@@ -211,3 +227,7 @@ Total: 1 .lean file modified, 1 journal file created.
   strong statement (commuting with `e₂` alone forces `X` into the
   Cartan) reflects the fact that `ad(e₂)` has non-zero eigenvalues on
   all six off-Cartan generators.
+- iter 15: `gellMann_isospin_subspace_closed` proved — the full
+  `Submodule`-style isospin closure: any X, Y with vanishing
+  non-isospin components produce a bracket with vanishing non-isospin
+  components. Strengthens iter 9 (which was on basis vectors).
