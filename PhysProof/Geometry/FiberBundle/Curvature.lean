@@ -1455,6 +1455,39 @@ theorem gellMann_bracket_e0_e1 : bracketSC gellMann (e8 0) (e8 1) = e8 2 := by
     simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
     norm_num
 
+/-- **`su(3)` commutation relation** `[T₁, T₃] = -T₂` (0-indexed
+    `[e₀, e₂] = -e₁`) — exercises the negative half-table entry
+    `gm3raw 1 0 2 = -1`. Pins the second generator's role as the
+    output of `[T₁, T₃]`. -/
+theorem gellMann_bracket_e0_e2 : bracketSC gellMann (e8 0) (e8 2) = -e8 1 := by
+  funext a
+  fin_cases a <;>
+    simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
+    norm_num
+
+/-- **`su(3)` commutation relation** `[T₂, T₃] = T₁` (0-indexed
+    `[e₁, e₂] = e₀`) — the cyclic partner of `[e₀, e₁] = e₂`. Together
+    these two relations establish the `T₁/T₂/T₃` triple as an `su(2)`
+    subalgebra of `su(3)` (the "isospin subgroup"). -/
+theorem gellMann_bracket_e1_e2 : bracketSC gellMann (e8 1) (e8 2) = e8 0 := by
+  funext a
+  fin_cases a <;>
+    simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
+    norm_num
+
+/-- **`su(3)` non-zero "U-spin" commutator** — the rescaled-basis form
+    of `[λ₄, λ₅] = i·(λ₃ + √3 λ₈)`. With `e₇ = √3·λ₈` the rescaled basis
+    clears `√3`: `[e₃, e₄] = (1/2)·e₂ + (1/2)·e₇`. Exercises three
+    half-table entries (`gm3raw 2 3 4 = 1/2`, `gm3raw 7 3 4 = 1/2`) and
+    verifies the U-spin / V-spin double-Cartan structure of `su(3)`. -/
+theorem gellMann_bracket_e3_e4 :
+    bracketSC gellMann (e8 3) (e8 4) =
+      (fun a => if a = 2 then (1 / 2 : ℝ) else if a = 7 then (1 / 2 : ℝ) else 0) := by
+  funext a
+  fin_cases a <;>
+    simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
+    norm_num
+
 /-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra ℝ`
 
 The proof of `gellMann_satisfiesJacobi` lives in the `Brick 3` section below
@@ -1973,6 +2006,9 @@ assert_no_sorry ValidSC.instLieRing
 assert_no_sorry ValidSC.instLieAlgebra
 assert_no_sorry gellMann_isAntisym
 assert_no_sorry gellMann_bracket_e0_e1
+assert_no_sorry gellMann_bracket_e0_e2
+assert_no_sorry gellMann_bracket_e1_e2
+assert_no_sorry gellMann_bracket_e3_e4
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
 assert_no_sorry gellMannMatrix
