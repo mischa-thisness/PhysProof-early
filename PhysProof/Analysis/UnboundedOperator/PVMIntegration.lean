@@ -18,6 +18,8 @@ links:
   - Borel functional calculus (Wikipedia) | https://en.wikipedia.org/wiki/Borel_functional_calculus | wiki
   - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
   - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Westerbaan 2020: The Functional Calculus Approach to the Spectral Theorem | https://arxiv.org/abs/2003.06130 | paper
+  - Goldbring 2024: A short nonstandard proof of the Spectral Theorem for unbounded self-adjoint operators | https://arxiv.org/abs/2407.16136 | paper
 ---
 # PVM Integration Infrastructure
 

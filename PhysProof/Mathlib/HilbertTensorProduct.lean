@@ -14,6 +14,7 @@ links:
   - Tensor product of Hilbert spaces (Wikipedia) | https://en.wikipedia.org/wiki/Tensor_product_of_Hilbert_spaces | wiki
   - Reed Simon Vol II | https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics | book
   - UniformSpace.Completion (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/UniformSpace/Completion.html | doc
+  - Bohm 2023: Beyond trace class — tensor products of Hilbert spaces and operator ideals in quantum physics | https://arxiv.org/abs/2308.04627 | paper
 ---
 # Hilbert Tensor Product Module
 

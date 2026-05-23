@@ -10,6 +10,9 @@ relevance: The BF gap detector works on finite spectra. Neural networks extend t
 diffRationale: Structures are easy. The UAT and IBP connection theorems are hard — they depend on NeuralVerification.lean's sorry'd universal_approximation_scalar and end-to-end IBP propagation.
 ref: Cybenko, Approximation by Superpositions of a Sigmoidal Function (1989)
 url: https://en.wikipedia.org/wiki/Universal_approximation_theorem
+links:
+  - Cybenko 1989: Approximation by superpositions of a sigmoidal function | https://doi.org/10.1007/BF02551274 | paper
+  - Wang 2025: A note on Cybenko's Universal Approximation Theorem | https://arxiv.org/abs/2508.18893 | paper
 integrity: 100
 findings: 0
 contagion: 0

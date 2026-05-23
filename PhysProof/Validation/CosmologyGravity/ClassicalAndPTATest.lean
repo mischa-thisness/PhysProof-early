@@ -11,6 +11,10 @@ relevance: Mercury's 43"/century anomalous perihelion precession was one of GR's
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems, each closed by norm_num after unfolding. No sorrys, no axiom dependencies beyond the kernel.
 ref: Park et al. (2017), Agazie et al. (NANOGrav 2023), Abbott et al. (LIGO-Virgo 2017)
 url: https://doi.org/10.3847/1538-3881/aa5be2
+links:
+  - Park et al. 2017: Precession of Mercury's Perihelion from Ranging to the MESSENGER Spacecraft | https://doi.org/10.3847/1538-3881/aa5be2 | paper
+  - Agazie et al. (NANOGrav) 2023: The NANOGrav 15-year Data Set: Evidence for a Gravitational-Wave Background | https://arxiv.org/abs/2306.16213 | paper
+  - Abbott et al. (LIGO-Virgo) 2017: GW170817 — Observation of Gravitational Waves from a Binary Neutron Star Inspiral | https://arxiv.org/abs/1710.05832 | paper
 integrity: 100
 findings: 0
 contagion: 0

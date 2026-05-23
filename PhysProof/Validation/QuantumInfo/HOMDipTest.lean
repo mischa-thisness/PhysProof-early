@@ -10,6 +10,9 @@ desc: Hong-Ou-Mandel dip visibility — the canonical two-photon bunching experi
 relevance: Two indistinguishable photons entering opposite ports of a 50:50 beam splitter always exit the same port — a pure quantum interference effect with no classical analogue. The coincidence dip visibility V = 1 minus 2 P(coincidence)/P(classical) satisfies V = 1 for perfectly indistinguishable photons (quantum), V ≤ 1/2 for any classical (distinguishable) light. The 1987 HOM experiment first observed V ≥ 0.83; modern on-chip silicon photonics reach V > 0.995. This file formalizes both endpoints plus the classical falsifier, bridging PhysProof's quantum-information benchmark to the photon-interferometry physics that underpins linear-optics quantum computing.
 ref: Hong, Ou & Mandel (1987), Fearn & Loudon (1987), Lang et al. (2022)
 url: https://en.wikipedia.org/wiki/Hong%E2%80%93Ou%E2%80%93Mandel_effect
+links:
+  - Hong, Ou & Mandel 1987: Measurement of subpicosecond time intervals between two photons by interference | https://doi.org/10.1103/PhysRevLett.59.2044 | paper
+  - Branczyk 2017: Hong-Ou-Mandel Interference (tutorial) | https://arxiv.org/abs/1711.00080 | paper
 integrity: 100
 findings: 0
 contagion: 0

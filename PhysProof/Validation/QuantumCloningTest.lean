@@ -11,6 +11,10 @@ relevance: The no-cloning theorem (Wootters & Zurek; Dieks; 1982) is one of quan
 diffRationale: Four Measurement structures + four TestablePrediction instances + four consistency theorems + two cross-bound theorems (universal 5/6 ≥ universal 7/9 ordering, no-cloning falsifier rejecting F = 1 universal cloning). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since cloning fidelity is a dimensionless probability ratio.
 ref: Wootters & Zurek Nature 299 (1982); Bužek & Hillery PRA 54 (1996); Werner PRA 58 (1998); Lamas-Linares et al. Science 296 (2002); Cummins et al. PRL 88 (2002); Sciarrino & De Martini PRA 72 (2005)
 url: https://doi.org/10.1126/science.1068972
+links:
+  - Wootters & Zurek 1982: A single quantum cannot be cloned | https://doi.org/10.1038/299802a0 | paper
+  - Buzek & Hillery 1996: Quantum copying — beyond the no-cloning theorem | https://doi.org/10.1103/PhysRevA.54.1844 | paper
+  - Lamas-Linares et al. 2002: Experimental quantum cloning of single photons | https://arxiv.org/abs/quant-ph/0205149 | paper
 integrity: 100
 findings: 0
 contagion: 0

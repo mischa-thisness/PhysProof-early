@@ -13,6 +13,8 @@ url: https://en.wikipedia.org/wiki/Special_orthogonal_group
 links:
   - Wikipedia: Special orthogonal group | https://en.wikipedia.org/wiki/Special_orthogonal_group | wikipedia
   - Hall, Lie Groups, Lie Algebras, and Representations | https://doi.org/10.1007/978-3-319-13467-3 | textbook
+  - Hall 2003: An Elementary Introduction to Groups and Representations | https://arxiv.org/abs/math-ph/0005032 | paper
+  - Pfeifer 2002: Quantum spin coverings and statistics | https://arxiv.org/abs/math/0208088 | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -14,6 +14,7 @@ links:
   - Wikipedia: Rotation group SO(3) | https://en.wikipedia.org/wiki/Rotation_group_SO(3) | wikipedia
   - Wikipedia: Givens rotation | https://en.wikipedia.org/wiki/Givens_rotation | wikipedia
   - Mathlib: SpecialOrthogonalGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/SpecialLinearGroup.html | mathlib
+  - Mostow 1958: Some new decomposition theorems for semisimple groups | https://doi.org/10.1090/memo/0014 | paper
 integrity: 48
 findings: 5
 contagion: 3

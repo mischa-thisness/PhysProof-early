@@ -20,6 +20,7 @@ links:
   - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
   - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
   - Mathlib: ConvexOn | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Convex/Function.html | mathlib
+  - Cortes Haupt 2016: Mathematical Methods of Classical Physics | https://arxiv.org/abs/1612.03100 | paper
 integrity: 100
 findings: 0
 contagion: 0

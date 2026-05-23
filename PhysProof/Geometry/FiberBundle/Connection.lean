@@ -20,6 +20,8 @@ links:
   - Mathlib: CotangentBundle | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/MFDeriv/Basic.html | mathlib
   - Kobayashi & Nomizu, Foundations of Differential Geometry | https://www.wiley.com/en-us/Foundations+of+Differential+Geometry,+Volume+1-p-9780471157335 | textbook
   - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
+  - Marle 2014: The works of Charles Ehresmann on connections -- Cartan connections to connections on fibre bundles | https://arxiv.org/abs/1401.8272 | paper
+  - Yang & Mills 1954: Conservation of Isotopic Spin and Isotopic Gauge Invariance | https://doi.org/10.1103/PhysRev.96.191 | paper
 integrity: 85
 findings: 1
 contagion: 0

@@ -20,6 +20,8 @@ links:
   - Mathlib: InnerProductSpace.Projection.Submodule | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Projection/Submodule.html | mathlib
   - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
   - Kato, *Perturbation Theory for Linear Operators* | https://doi.org/10.1007/978-3-642-66282-9 | source
+  - Goldbring 2021: A nonstandard proof of the spectral theorem for unbounded self-adjoint operators | https://arxiv.org/abs/2104.01949 | paper
+  - Leinfelder 2017: A second look at A Geometric Proof of the Spectral Theorem for Unbounded Self-Adjoint Operators | https://arxiv.org/abs/1712.07988 | paper
 integrity: 100
 findings: 0
 contagion: 0

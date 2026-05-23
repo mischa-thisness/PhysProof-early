@@ -11,6 +11,10 @@ relevance: The holographic principle — that a region's information content is 
 diffRationale: One Lean structure `BekensteinBoussoTriangle` collecting three side Measurements by reference + three accessor rfl lemmas + one structural consistency theorem tying the three regimes (saturation-ratio equals 1, which is the horizon-side identity that makes the other two inequalities into bounds on the same geometric constant) + one dimensional-distinctness witness (all three sides are Dimension.dimensionless after log10 / ratio normalization) + one positivity sanity. Zero sorrys, zero new axioms. Imports both existing validation files; establishes Foundations/Holography as the holographic-bounds home directory.
 ref: Bekenstein Phys Rev D 7 (1973); Hawking CMP 43 (1975); Bousso JHEP 9907 (1999); Flanagan-Marolf-Wald PRD 62 (2000)
 url: https://arxiv.org/abs/hep-th/9905177
+links:
+  - Bekenstein 1973: Black holes and entropy | https://doi.org/10.1103/PhysRevD.7.2333 | paper
+  - Bousso 1999: A covariant entropy conjecture | https://arxiv.org/abs/hep-th/9905177 | paper
+  - Flanagan, Marolf, Wald 2000: Proof of classical versions of the Bousso entropy bound and of the GSL | https://doi.org/10.1103/PhysRevD.62.084035 | paper
 integrity: 100
 findings: 0
 contagion: 0

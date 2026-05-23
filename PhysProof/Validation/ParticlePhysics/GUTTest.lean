@@ -10,6 +10,9 @@ desc: Validates GUT candidates against proton decay limits and the weak mixing a
 relevance: Any Grand Unified Theory (SU(5), SO(10), etc.) must explain why the proton
   hasn't decayed yet. This file encodes the Super-Kamiokande lower bound on proton
   lifetime as a formal constraint that any valid GUT must satisfy.
+links:
+  - Super-Kamiokande 2014: Search for Proton Decay via p → νK+ using 260 kiloton·year data of Super-Kamiokande | https://arxiv.org/abs/1408.1195 | paper
+  - Murayama & Pierce 2002: Not Even Decoupling Can Save Minimal Supersymmetric SU(5) | https://arxiv.org/abs/hep-ph/0108104 | paper
 ---
 /- @experiment
 - name: proton_lifetime_limit

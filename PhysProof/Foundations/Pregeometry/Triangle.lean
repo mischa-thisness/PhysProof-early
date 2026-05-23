@@ -11,6 +11,10 @@ relevance: A consistent pattern has emerged across three distinct physics famili
 diffRationale: Three existing-Measurement accessors via a new Triangle structure, a canonical instance, three accessor rfls, one dimensional-types witness, one all-positive sanity theorem, one discreteness-unity commentary theorem tying the three minima together (all three are ≥ 1 in their natural units — discrete minima are always at least 1 quantum). All proofs close by rfl or simp + norm_num. Zero sorrys, zero axioms. Imports the three existing Validation/ files. Domain override in @dashboard specifies quantum_gravity.
 ref: Benincasa & Dowker PRL 104 (2010); Rovelli & Smolin PRD 52 (1995); Ashtekar & Lewandowski CQG 21 (2004)
 url: https://doi.org/10.1103/PhysRevLett.104.181301
+links:
+  - Benincasa & Dowker 2010: The scalar curvature of a causal set | https://doi.org/10.1103/PhysRevLett.104.181301 | paper
+  - Rovelli & Smolin 1995: Discreteness of area and volume in quantum gravity | https://arxiv.org/abs/gr-qc/9411005 | paper
+  - Ashtekar & Lewandowski 2004: Background independent quantum gravity — a status report | https://arxiv.org/abs/gr-qc/0404018 | paper
 integrity: 100
 findings: 0
 contagion: 0

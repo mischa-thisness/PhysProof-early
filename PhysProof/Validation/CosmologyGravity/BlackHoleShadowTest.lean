@@ -11,6 +11,10 @@ relevance: The Event Horizon Telescope (EHT) is a global mm-VLBI network that im
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (M87 < Sgr A ring diameter in μas despite ~1600× mass ratio; Kerr coefficient inside canonical [5, 6] band) + one Popper-style falsifier (M87* ring diameter > 100 μas invalidates Kerr). All numeric facts are rational literals (42/1 ± 3/1 for M87; 518/10 ± 23/10 for Sgr A; 5196/1000 ± 5/1000 for Kerr); containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless for the μas measurements (angular diameter is technically dimensionless as a ratio, via Dimension.dimensionless) and for the Kerr coefficient (GM/c² ratio). Domain override via @dashboard YAML specifies cosmology_gravity (filename prefix "BlackHole" doesn't match prefix rules; closest match is ["BlackHole"] which is not in DOMAIN_RULES).
 ref: EHT Collaboration ApJL 875 (2019); EHT Collaboration ApJL 930 (2022); Bardeen 1973 in Black Holes (Les Houches)
 url: https://doi.org/10.3847/2041-8213/ab0ec7
+links:
+  - EHT Collaboration 2019: First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole | https://arxiv.org/abs/1906.11238 | paper
+  - EHT Collaboration 2019: First M87 EHT Results. VI. The Shadow and Mass of the Central Black Hole | https://arxiv.org/abs/1906.11243 | paper
+  - EHT Collaboration 2022: First Sagittarius A* EHT Results. I. The Shadow of the Supermassive Black Hole | https://arxiv.org/abs/2311.08680 | paper
 integrity: 100
 findings: 0
 contagion: 0

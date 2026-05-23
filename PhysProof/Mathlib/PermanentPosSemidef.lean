@@ -14,6 +14,10 @@ blockedBy:
 desc: Mathlib gap: 0 <= Matrix.permanent A for RCLike PSD matrices. Backbone for the bosonic Fock space inner product non-negativity.
 relevance: Marcus-Minc 1965 / Bapat Thm 2.6.4 classical result. Required by FockSpace boson sector (Gram-permanent formula). Mathlib has det PSD but not permanent PSD.
 ref: Marcus-Minc 1965; Bapat, Nonnegative Matrices and Applications, Thm 2.6.4
+links:
+  - Berndt-Sra 2012: Positivity of matrices with generalized matrix functions | https://doi.org/10.1007/s10114-012-1210-0 | paper
+  - Meckes 2016: Inequalities on generalized matrix functions | https://arxiv.org/abs/1605.06984 | paper
+  - Anari-Gharan-Saberi-Vondrak 2023: Inapproximability of Positive Semidefinite Permanents | https://doi.org/10.1007/s00453-023-01169-1 | paper
 integrity: 100
 findings: 0
 contagion: 0

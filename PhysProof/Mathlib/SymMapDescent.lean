@@ -19,6 +19,8 @@ url: https://en.wikipedia.org/wiki/Symmetric_tensor
 links:
   - Symmetric tensor power (Wikipedia) | https://en.wikipedia.org/wiki/Symmetric_tensor | wiki
   - PiTensorProduct (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/PiTensorProduct.html | mathlib
+  - Lewin 2011: Geometric methods for nonlinear many-body quantum systems (bosonic Fock construction) | https://arxiv.org/abs/1103.3456 | paper
+  - Guichardet 1972 / Penneys: Symmetric Hilbert spaces arising from species of structures | https://arxiv.org/abs/math-ph/0007005 | paper
 ---
 # SymMap Descent (injective)
 

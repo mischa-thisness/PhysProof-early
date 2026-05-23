@@ -22,6 +22,7 @@ links:
   - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
   - Mathlib: Spectrum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Spectrum.html | mathlib
   - Mathlib: IsSelfAdjoint | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Adjoint.html | mathlib
+  - Duncan Janssen 2024: Von Neumann's 1927 Trilogy on the Foundations of Quantum Mechanics | https://arxiv.org/abs/2406.02149 | paper
 integrity: 100
 findings: 0
 contagion: 0

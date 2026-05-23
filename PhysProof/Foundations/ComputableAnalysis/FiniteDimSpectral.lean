@@ -10,6 +10,9 @@ relevance: Eigenvalues of Hermitian matrices ARE computable (roots of the charac
 diffRationale: Structure definitions are easy. The computableEigenvalues sorry is hard — requires polynomial root isolation (Sturm's theorem). The truncation bound requires Courant-Fischer min-max.
 ref: Yap, Fundamental Problems of Algorithmic Algebra (2000)
 url: https://en.wikipedia.org/wiki/Eigenvalue_algorithm
+links:
+  - Solmaz-Yorganciouglu 2026: Certified Real Eigenvalue Location | https://arxiv.org/abs/2601.14491 | paper
+  - Rehman-Ipsen 2011: La Budde's Method for Computing Characteristic Polynomials | https://arxiv.org/abs/1104.3769 | paper
 integrity: 100
 findings: 0
 contagion: 0

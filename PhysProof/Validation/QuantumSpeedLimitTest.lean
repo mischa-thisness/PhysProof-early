@@ -11,6 +11,9 @@ relevance: Quantum mechanics places hard lower bounds on how fast any physical s
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two identity theorems (MT = ML coefficient; MT × Lloyd = 1) + one Popper-style falsifier (τ·ΔE < πℏ/2 violates MT). All numeric facts are rational approximations to π/2 = 15708/10000 and 2/π = 6366/10000 to 5-digit accuracy; containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all three observables are dimensionless coefficients in natural (ℏ = 1) units. Domain override via @dashboard YAML specifies information_theory (filename prefix would fall back to "other").
 ref: Mandelstam-Tamm Izv. Akad. Nauk SSSR Ser. Fiz. 9 (1945); Margolus-Levitin Physica D 120 (1998); Lloyd Nature 406 (2000)
 url: https://doi.org/10.1038/35023282
+links:
+  - Margolus & Levitin 1998: The maximum speed of dynamical evolution | https://arxiv.org/abs/quant-ph/9710043 | paper
+  - Lloyd 2000: Ultimate physical limits to computation | https://arxiv.org/abs/quant-ph/9908043 | paper
 integrity: 100
 findings: 0
 contagion: 0

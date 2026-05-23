@@ -19,6 +19,7 @@ links:
   - Mathlib: EuclideanSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/PiL2.html | mathlib
   - Mathlib: LinearIndependent | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/LinearIndependent.html | mathlib
   - Ashcroft & Mermin, Solid State Physics | https://en.wikipedia.org/wiki/Ashcroft_and_Mermin | edu
+  - Allen 2011: A Brief Introduction to Band Structure in Three Dimensions | https://arxiv.org/abs/1105.0220 | paper
 integrity: 100
 findings: 0
 contagion: 0

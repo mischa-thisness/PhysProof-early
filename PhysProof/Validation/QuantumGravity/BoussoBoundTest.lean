@@ -11,6 +11,10 @@ relevance: Bousso's covariant entropy bound (1999) generalizes Bekenstein's orig
 diffRationale: Four Measurement structures + four TestablePrediction instances + four consistency theorems + one theoretical saturation witness (Schwarzschild S_BH = A/4) + one Popper-style falsifier (any entropy > cosmic horizon bound would falsify Bousso). All numeric facts are rational literals in log10-of-ratio form (entropy and area span 100+ orders of magnitude; log10 keeps rationals tractable). Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless (log10 ratios are dimensionless by construction). Domain override via @dashboard YAML specifies quantum_gravity, extending the domain from 20 to 21 entries.
 ref: Bousso JHEP 9907 (1999); Egan-Lineweaver ApJ 710 (2010); Bekenstein Phys Rev D 7 (1973); Hawking CMP 43 (1975)
 url: https://doi.org/10.1088/0004-637X/710/2/1825
+links:
+  - Bousso 1999: A Covariant Entropy Conjecture | https://arxiv.org/abs/hep-th/9905177 | paper
+  - Egan-Lineweaver 2010: A Larger Estimate of the Entropy of the Universe | https://arxiv.org/abs/0909.3983 | paper
+  - Flanagan-Marolf-Wald 2000: Proof of Classical Versions of the Bousso Entropy Bound | https://arxiv.org/abs/hep-th/9908070 | paper
 integrity: 100
 findings: 0
 contagion: 0

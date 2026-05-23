@@ -11,6 +11,9 @@ relevance: Five textbook-grade condensed-matter benchmarks fill historical ancho
 diffRationale: Five Measurement structures + five TestablePrediction instances + five consistency theorems + one helium-vs-niobium temperature-disjointness theorem + one BKT-vs-classical falsifier. All numeric facts are rational inequalities closed by `norm_num`. No new axioms, no sorrys. Explicit `domain: condensed_matter` YAML override for the extractor (prefix "CondensedMatterClassics" is not in DOMAIN_RULES).
 ref: Donnelly & Barenghi, J. Phys. Chem. Ref. Data 27, 1217 (1998); von Klitzing et al., PRL 45, 494 (1980); Martin, Can. J. Phys. 38, 17 (1960); Bishop & Reppy, PRL 40, 1727 (1978); Tinkham, Introduction to Superconductivity (Dover, 2nd ed., 2004)
 url: https://doi.org/10.1063/1.556028
+links:
+  - von Klitzing Dorda Pepper 1980: New Method for High-Accuracy Determination of the Fine-Structure Constant Based on Quantized Hall Resistance | https://doi.org/10.1103/PhysRevLett.45.494 | paper
+  - Bishop Reppy 1980: Study of the superfluid transition in two-dimensional 4He films | https://doi.org/10.1103/PhysRevB.22.5171 | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -1,0 +1,284 @@
+[
+  {
+    "id": "representations",
+    "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+    "label": "Representations",
+    "desc": "Lie group representations: adjoint, fundamental, and their decomposition",
+    "relevance": "Yang-Mills fields transform in the adjoint representation of the gauge group. Matter fields transform in fundamental representations. The Yang-Mills action uses the Killing form (from the adjoint representation) to define ||F||^2.",
+    "ref": "Hall, Lie Groups, Lie Algebras, and Representations, Ch. 4-7",
+    "existing_link_types": [
+      "mathlib",
+      "nlab",
+      "textbook",
+      "wikipedia"
+    ]
+  },
+  {
+    "id": "tempered_dist",
+    "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
+    "label": "Tempered Distributions",
+    "desc": "Continuous linear functionals on Schwartz space; includes Dirac delta",
+    "relevance": "Quantum fields in the Wightman framework are operator-valued tempered distributions: maps from S(R^n) to operators on Hilbert space. The Wightman axioms require fields to be tempered so their Fourier transforms exist.",
+    "ref": "Reed & Simon Vol. I, Ch. V",
+    "existing_link_types": [
+      "book",
+      "mathlib",
+      "nlab",
+      "wiki"
+    ]
+  },
+  {
+    "id": "pvm_integration",
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "label": "PVM Integration",
+    "desc": "PVM-based integration infrastructure -- functional calculus via step approximation for projection-valued measures",
+    "relevance": "Defines integralBounded and integralUnbounded for PVMs, enabling the spectral functional calculus. The bounded integral is constructed as the limit of step approximations; the unbounded integral extends to measurable f via domain truncation. This is the computational engine behind the spectral theor",
+    "ref": "Reed & Simon Vol. I, Ch. VII",
+    "existing_link_types": [
+      "source",
+      "wiki"
+    ]
+  },
+  {
+    "id": "spectrum",
+    "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+    "label": "Spectrum",
+    "desc": "Resolvent set and spectral decomposition for unbounded operators",
+    "relevance": "The mass gap is defined spectrally: \u0394 > 0 means the Hamiltonian's spectrum is {0} \u222a [\u0394, \u221e). The resolvent set, spectral decomposition into point/continuous/residual spectrum, and reality of the spectrum for self-adjoint operators are all prerequisites for the millennium problem statement.",
+    "ref": "Reed & Simon Vol. I, Thm VII.11",
+    "existing_link_types": [
+      "mathlib",
+      "source",
+      "wiki"
+    ]
+  },
+  {
+    "id": "cellular_automata",
+    "file": "PhysProof/Foundations/CellularAutomata.lean",
+    "label": "Cellular Automata",
+    "desc": "Zuse's computational substrate \u2014 deterministic cellular automata with reversibility and information conservation",
+    "relevance": "Formalizes Zuse's \"Rechnender Raum\" (1969) \u2014 the universe as a cellular automaton. Reversible CAs conserve information, connecting to Landauer's principle and the Digital Physics Bootstrap.",
+    "ref": "Zuse (1969), Fredkin (1992), Wolfram (2002)",
+    "existing_link_types": [
+      "wiki"
+    ]
+  },
+  {
+    "id": "neural_gap_detection",
+    "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+    "label": "Neural Gap Detection Bridge",
+    "desc": "Unconditional construction of a ReLU MLP approximating the spectral gap on bounded Hermitian matrices \u2014 composes the multivariate UAT with Weyl's eigenvalue perturbation theorem (Mathlib-debt axiom)",
+    "relevance": "Closes `neural_extends_bf_gap_detection_unconditional` by composing (a) the session-250 multivariate UAT for ReLU MLPs on compact domains of \u211d\u207f with (b) a new principled Mathlib-debt axiom `hermitian_eigenvalues\u2080_continuous` (Weyl 1912 / Bhatia Thm VI.2.1). The target function is the symmetrization ",
+    "ref": "Weyl (1912); Bhatia, Matrix Analysis, Thm VI.2.1; Cybenko (1989)",
+    "existing_link_types": []
+  },
+  {
+    "id": "bekenstein_bousso_triangle",
+    "file": "PhysProof/Foundations/Holography/BekensteinBousso.lean",
+    "label": "Bekenstein-Bousso Holographic Triangle",
+    "desc": "Structural module formalising the three regimes of the holographic entropy bound as a type-level Triangle. Vertex 1 \u2014 Bekenstein 1973 weak-gravity bound S \u2264 2\u03c0RE, exemplified by EHT BH masses (SgrA* and M87*). Vertex 2 \u2014 Bousso 1999 covariant bound S \u2264 A/(4G\u210f) on any light-sheet, exemplified by the Egan-Lineweaver 2010 universe-entropy-budget. Vertex 3 \u2014 Schwarzschild-horizon saturation S_BH = A/4 (the canonical Bousso-maximal light-sheet). The three vertices witness the same geometric constant 1/4 (horizon-area-to-entropy) from three different regimes; this file makes that unity visible as a single Triangle structure, exactly parallel to the session-272 InformationThermodynamics Triangle (Landauer/Szilard/MT) pattern.",
+    "relevance": "The holographic principle \u2014 that a region's information content is bounded by its boundary area rather than its volume \u2014 has three distinct formalizations that converge on the same geometric constant. Bekenstein (1973) gave the first version, restricted to weakly-gravitating systems in asymptoticall",
+    "ref": "Bekenstein Phys Rev D 7 (1973); Hawking CMP 43 (1975); Bousso JHEP 9907 (1999); Flanagan-Marolf-Wald PRD 62 (2000)",
+    "existing_link_types": []
+  },
+  {
+    "id": "bf_gap_correctness",
+    "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+    "label": "Gap Correctness",
+    "desc": "Sorry'd theorems asserting the BF programs correctly compute hasGap: the formal connection between executable BF code and boolean specification",
+    "relevance": "The correctness theorems are the formal bridge between \"the BF program outputs 1\" and \"hasGap returns true.\"",
+    "ref": "Standard program verification technique",
+    "existing_link_types": [
+      "mathlib",
+      "wiki"
+    ]
+  },
+  {
+    "id": "gap_corr_structure_scan_checks",
+    "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+    "label": "BF Gap Correctness -- Scan Body Checks",
+    "desc": "25 native_decide checks on the Brainfuck scan-body (cell10, full state, tape, wide tape across (c8, c9) cases) plus extraction theorems and loop infrastructure.",
+    "relevance": "Final compile-cost shard. Exhaustively verifies the scan-body's effect on all tape cells over all (c8, c9) configurations, then packages the verification as reusable extraction theorems.",
+    "ref": "GapDetector.lean lines 484-504",
+    "existing_link_types": []
+  },
+  {
+    "id": "phys_constants",
+    "file": "PhysProof/Foundations/PhysicalConstants.lean",
+    "label": "Physical Constants",
+    "desc": "Fundamental constants (hbar, c, G) as typed physical quantities with dimensional safety",
+    "relevance": "Natural units (hbar=c=1) simplify QFT calculations. Typed constants prevent dimensional errors in the Yang-Mills Lagrangian and mass gap definition.",
+    "ref": "CODATA fundamental constants",
+    "existing_link_types": [
+      "lean",
+      "wiki"
+    ]
+  },
+  {
+    "id": "curvature",
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "label": "Curvature 2-Form",
+    "desc": "Curvature F = d\u03c9 + \u03c9\u2227\u03c9 as a Lie-algebra-valued 2-form, Bianchi identity d_\u03c9 F = 0",
+    "relevance": "The Yang-Mills field strength F_A = dA + A\u2227A is the curvature of the connection. The Yang-Mills action is S[A] = \u222b Tr(F\u2227\u22c6F). The Bianchi identity d_A F = 0 is one of the Yang-Mills equations (the topological one).",
+    "ref": "Kobayashi & Nomizu, Vol. I, Ch. II",
+    "existing_link_types": [
+      "nlab",
+      "textbook",
+      "wikipedia"
+    ]
+  },
+  {
+    "id": "linter",
+    "file": "PhysProof/Linter.lean",
+    "label": "PhysProof Compile-Time Linters",
+    "desc": "Three compile-time linters -- vacuousDecl, sorryInDef, barePropField -- that catch fraud patterns the token-counting sorry scanner cannot see.",
+    "relevance": "The integrity layer. vacuousDecl catches True-typed conclusions; sorryInDef catches silent axiom contagion via \"def ... := sorry\"; barePropField catches structure fields typed as bare Prop.",
+    "ref": "detect-vacuous.py, axiom-contagion.py, vacuous-axiom-audit.py",
+    "existing_link_types": []
+  },
+  {
+    "id": "sym_map_descent",
+    "file": "PhysProof/Mathlib/SymMapDescent.lean",
+    "label": "SymMap Descent (injective)",
+    "desc": "Linear inverse to elemMap : \u2a02[\u2102] (Fin n), h \u2192\u2097 IterTensor \u2102 h n; from this, descent of symMap to Sym[\u2102]^n h is injective without the session-233 Mathlib-debt axiom.",
+    "relevance": "Retires symMap_descent_injective by constructing piTensorOfIter as the recursive left inverse to elemMap, then proving symMap = elemMap \u2218 avg and mk'(avg a) = (n!) \u2022 mk' a.",
+    "ref": "Reed & Simon Vol. II, Ch. X.7",
+    "existing_link_types": [
+      "mathlib",
+      "wiki"
+    ]
+  },
+  {
+    "id": "noether",
+    "file": "PhysProof/Physics/Classical/Noether.lean",
+    "label": "Noether's Theorem",
+    "desc": "Continuous symmetries of the action yield conserved currents and charges",
+    "relevance": "Gauge invariance (the symmetry of Yang-Mills theory) produces conserved color charges via Noether's theorem. Energy-momentum conservation comes from spacetime translation invariance. These conservation laws constrain the mass gap.",
+    "ref": "Noether, Nachr. d. K\u00f6nig. Gesellsch. d. Wiss. zu G\u00f6ttingen (1918)",
+    "existing_link_types": [
+      "mathlib",
+      "textbook",
+      "wiki"
+    ]
+  },
+  {
+    "id": "short_distance",
+    "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+    "label": "Short-Distance Agreement",
+    "desc": "Match perturbative predictions",
+    "relevance": "",
+    "ref": "Jaffe & Witten",
+    "existing_link_types": []
+  },
+  {
+    "id": "fockspace_continuity_harness",
+    "file": "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
+    "label": "FockSpace Continuity Harness (legacy \u2014 content migrated to FockSpace.lean s329)",
+    "desc": "Step 1+2 of the FockSpace refactor (docs/FOCKSPACE-BLUEPRINT.md). The boundedness theorems and CLM upgrades live in FockSpace.lean since session 329 (Commit 2 of prop-2026-04-25-003) so that creationH/annihilationH (Hilbert-completion lifts) can be defined inline. This file is retained for backward compatibility; its contents are now thin aliases.",
+    "relevance": "All harness names (creationComponent_bounded, annihilationComponent_bounded, creationComponentL, annihilationComponentL, creation_bounded_of_annihilation_bounded, annihilation_bounded_of_creation_bounded) are re-exported from this file as aliases.",
+    "ref": "Reed & Simon Vol. II, Ch. X.7",
+    "existing_link_types": [
+      "code",
+      "doc"
+    ]
+  },
+  {
+    "id": "casimir_qhe_test",
+    "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+    "label": "Casimir Effect & Quantum Hall Validation",
+    "desc": "Casimir effect (vacuum energy) and quantum Hall effect (exact quantization)",
+    "relevance": "The Casimir effect (Lamoreaux, PRL 78, 1997) directly measures vacuum energy",
+    "ref": "Lamoreaux, PRL 78, 5 (1997); Decca et al. (2003); von Klitzing (1980)",
+    "existing_link_types": []
+  },
+  {
+    "id": "josephson_test",
+    "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+    "label": "Josephson Effect Validation",
+    "desc": "Josephson constant K_J = 2e/h and the AC Josephson effect \u2014 the condensed-matter input to the SI 2019 redefinition of the volt",
+    "relevance": "The Josephson relation V = h f / (2e) links a macroscopic voltage to a microwave frequency via two fundamental constants, with no unknown material parameter. Since the SI 2019 redefinition K_J = 2e/h is an exact number, so every Josephson voltage standard IS a derivation of the volt. The 1988 CGPM r",
+    "ref": "Josephson (1962), Shapiro (1963), Deaver-Fairbank (1961)",
+    "existing_link_types": []
+  },
+  {
+    "id": "classical_and_pta_test",
+    "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+    "label": "Classical GR + Pulsar Timing Array Tests",
+    "desc": "Three independent tests of strong-field GR \u2014 Mercury perihelion precession (Le Verrier-Einstein), NANOGrav 15-year stochastic gravitational-wave background (2023 detection), and the GW170817 binary neutron star chirp mass.",
+    "relevance": "Mercury's 43\"/century anomalous perihelion precession was one of GR's first three classical tests (Einstein 1915); modern radar ranging has driven the precision to milli-arcsecond level (Park et al. 2017). The NANOGrav 15-year data release (Agazie et al. 2023) reported the first evidence for a Helli",
+    "ref": "Park et al. (2017), Agazie et al. (NANOGrav 2023), Abbott et al. (LIGO-Virgo 2017)",
+    "existing_link_types": []
+  },
+  {
+    "id": "information_engine_test",
+    "file": "PhysProof/Validation/InformationEngineTest.lean",
+    "label": "Information Engines \u2014 Maxwell's Demon & Szilard's Bound",
+    "desc": "Three Maxwell-demon / information-to-energy benchmarks confronting the Szilard 1929 / Sagawa-Ueda 2010 theoretical bound W_ext \u2264 kT ln 2 per bit of mutual information with experimental data \u2014 Toyabe 2010 colloidal Brownian info engine (W \u2248 0.28 kT), Koski 2014 single-electron Maxwell demon (W \u2248 0.30 kT), plus the theoretical Szilard saturation value ln 2 \u2248 0.693 kT. Complements LandauerTest (bit erasure cost; opposite direction).",
+    "relevance": "Information and thermodynamics are linked by the Landauer-Bennett principle \u2014 erasing one bit costs at least kT ln 2 of energy. The *reverse direction* \u2014 extracting energy from information \u2014 is bounded above by the same quantity: a Szilard engine (1929) extracting heat from a single bit of knowledge",
+    "ref": "Szilard Z. Phys. 53 (1929); Toyabe et al. Nature Phys. 6 (2010); Koski et al. PRL 113 (2014); Sagawa-Ueda PRL 104 (2010)",
+    "existing_link_types": []
+  },
+  {
+    "id": "bell_test",
+    "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+    "label": "Bell Test Showcase",
+    "desc": "Four Bell test experiments formally proved consistent with QM and violating LHV",
+    "relevance": "The first connection between PhysProof's formal proofs and real experimental data. Four loophole-free Bell test experiments (Hensen 2015, Aspect 1982, Giustina 2015, Shalm 2015) are encoded as Measurement definitions and formally proved consistent with quantum mechanics (Tsirelson bound S <= 2*sqrt(",
+    "ref": "Hensen et al. (2015), Aspect et al. (1982), Giustina et al. (2015), Shalm et al. (2015)",
+    "existing_link_types": []
+  },
+  {
+    "id": "gut_test",
+    "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+    "label": "GUT & Symmetry Breaking Validation",
+    "desc": "Validates GUT candidates against proton decay limits and the weak mixing angle.",
+    "relevance": "Any Grand Unified Theory (SU(5), SO(10), etc.) must explain why the proton",
+    "ref": "",
+    "existing_link_types": []
+  },
+  {
+    "id": "neutrino_test",
+    "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+    "label": "Neutrino Mass & LEP Validation",
+    "desc": "KATRIN neutrino mass bound and LEP generation count \u2014 GUT constraints",
+    "relevance": "The KATRIN upper bound m_\u03bd < 0.45 eV (Nature Physics, 2024) constrains the",
+    "ref": "KATRIN, Nature Physics (2024); LEP EWWG",
+    "existing_link_types": []
+  },
+  {
+    "id": "wboson_test",
+    "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+    "label": "W Boson Mass Validation",
+    "desc": "CMS W boson mass measurement \u2014 electroweak precision test",
+    "relevance": "The W boson mass m_W = 80.3602 \u00b1 0.0099 GeV (CMS 2024) is a precision",
+    "ref": "CMS Collaboration, arXiv:2412.13872 (2024), submitted to Nature",
+    "existing_link_types": []
+  },
+  {
+    "id": "immirzi_barbero_test",
+    "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+    "label": "Immirzi-Barbero \u03b3 \u2014 LQG Derivation-Method Disagreement",
+    "desc": "Two published values for the Immirzi-Barbero parameter \u03b3 (Dreyer 2003 and Meissner 2004) with disjoint uncertainty bands, exposing the LQG derivation-method disagreement as a mutual-inconsistency theorem. ABCK 1998 retained as historical precursor in the docstring only.",
+    "relevance": "The Immirzi-Barbero parameter \u03b3 is a free dimensionless constant of Loop Quantum Gravity, fixed externally by demanding that the LQG micro-counting reproduce the Bekenstein-Hawking entropy S = A / (4 \u2113_P\u00b2) for Schwarzschild horizons. Two canonical modern derivations \u2014 Dreyer (2003, from asymptotic q",
+    "ref": "Dreyer PRL 90 081301 (2003); Meissner CQG 21 5245 (2004); Domagala-Lewandowski CQG 21 5233 (2004); Ashtekar-Baez-Corichi-Krasnov PRL 80 904 (1998) cited historically",
+    "existing_link_types": []
+  },
+  {
+    "id": "hbt_coherence_test",
+    "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+    "label": "Hanbury Brown-Twiss \u2014 g\u00b2(0) Photon Statistics Benchmarks",
+    "desc": "Three Hanbury Brown-Twiss g\u00b2(0) coherence-function benchmarks distinguishing thermal, coherent, and non-classical light \u2014 thermal bunching g\u00b2(0) = 2 (Glauber 1963 chaotic-light definition), coherent Poisson g\u00b2(0) = 1 (coherent-state / laser), and Beveratos et al. 2002 N-V center antibunching g\u00b2(0) \u2248 0.07 \u00b1 0.02 (single-photon emitter benchmark). Plus a Popper-style falsifier: any measurement with g\u00b2(0) < 0 violates quantum mechanics.",
+    "relevance": "The second-order coherence function g\u207d\u00b2\u207e(\u03c4) is the fundamental diagnostic for distinguishing classical from non-classical light sources. Evaluated at zero delay, g\u00b2(0) = \u27e8:n\u0302(t) n\u0302(t):\u27e9 / \u27e8n\u0302(t)\u27e9\u00b2 takes three canonical values: (i) g\u00b2(0) = 2 for thermal/chaotic light (photon bunching \u2014 arrival times ",
+    "ref": "Glauber Phys. Rev. 130 (1963); Hanbury Brown & Twiss Nature 177 (1956); Kimble et al. PRL 39 (1977); Beveratos et al. PRL 89 (2002)",
+    "existing_link_types": []
+  },
+  {
+    "id": "quantum_speed_limit_test",
+    "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+    "label": "Quantum Speed Limits \u2014 Mandelstam-Tamm, Margolus-Levitin, Lloyd",
+    "desc": "Three fundamental information-theoretic quantum-speed-limit bounds as dimensionless rational coefficients \u2014 Mandelstam-Tamm (1945) lower bound \u03c4 \u00d7 \u0394E \u2265 \u03c0\u210f/2, Margolus-Levitin (1998) lower bound \u03c4 \u00d7 <E> \u2265 \u03c0\u210f/2, and Lloyd (2000) ultimate computational ceiling ops/(E\u00b7\u03c4) \u2264 2/(\u03c0\u210f) for the maximum number of orthogonal state transitions per unit energy-time. All three bounds are saturated by specific physical systems; the falsifier states that \u03c4 \u00d7 \u0394E < \u03c0\u210f/2 would violate MT.",
+    "relevance": "Quantum mechanics places hard lower bounds on how fast any physical system can evolve. The Mandelstam-Tamm inequality \u03c4 \u2265 \u03c0\u210f/(2\u0394E) was the first: no quantum state can orthogonalize in time less than \u03c0/(2\u0394E) where \u0394E is the energy variance. Margolus-Levitin later proved a complementary bound \u03c4 \u2265 \u03c0\u210f/(",
+    "ref": "Mandelstam-Tamm Izv. Akad. Nauk SSSR Ser. Fiz. 9 (1945); Margolus-Levitin Physica D 120 (1998); Lloyd Nature 406 (2000)",
+    "existing_link_types": []
+  }
+]

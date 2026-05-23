@@ -14,6 +14,8 @@ relevance: The CMB temperature T = 2.7255 ± 0.0006 K (Planck 2018) constrains t
   and the problem of time formalized in WheelerDeWitt.lean.
 ref: Planck Collaboration, A&A 641, A6 (2020)
 url: https://doi.org/10.1051/0004-6361/201833910
+links:
+  - Planck Collaboration 2020: Planck 2018 results. VI. Cosmological parameters | https://arxiv.org/abs/1807.06209 | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -11,6 +11,10 @@ relevance: Lloyd's 2000 ultimate-laptop synthesis rides on the Margolus-Levitin 
 diffRationale: One Foundations module importing `Axioms.MathLibDebt` and re-exporting the structural ML inequality + four derived theorems (dimensionless form, positivity, Lloyd-ceiling derivation, action-product positivity). All consume the named axiom; no new axioms introduced beyond the one declared in MathLibDebt.lean. Pairs with the s391 `UltimateLaptop.lean` synthesis module to close the structural-numeric-empirical loop on Lloyd 2000. Domain `information_theory`.
 ref: Margolus-Levitin Physica D 120 (1998); Lloyd Nature 406 (2000); Reed-Simon VIII.8
 url: https://arxiv.org/abs/quant-ph/9710043
+links:
+  - Margolus & Levitin 1998: The maximum speed of dynamical evolution | https://arxiv.org/abs/quant-ph/9710043 | paper
+  - Lloyd 2000: Ultimate physical limits to computation | https://arxiv.org/abs/quant-ph/9908043 | paper
+  - Deffner & Campbell 2017: Quantum speed limits — from Heisenberg's uncertainty principle to optimal quantum control | https://doi.org/10.1088/1751-8121/aa86c6 | paper
 integrity: 100
 findings: 0
 contagion: 0

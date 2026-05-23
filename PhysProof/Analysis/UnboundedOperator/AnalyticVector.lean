@@ -16,6 +16,8 @@ links:
   - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. II | https://doi.org/10.1016/B978-0-12-585002-5.X5001-8 | source
   - Nelson, *Analytic vectors*, Annals of Mathematics 70 (1959), 572-615 | https://doi.org/10.2307/1970331 | source
   - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
+  - Flato Simon Snellman Sternheimer 1972: Simple facts about analytic vectors and integrability | https://www.numdam.org/item/ASENS_1972_4_5_3_423_0/ | paper
+  - Goodman 1969: Analytic and entire vectors for representations of Lie groups | https://doi.org/10.1090/S0002-9947-1969-0238988-9 | paper
 integrity: 100
 findings: 0
 contagion: 0

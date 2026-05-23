@@ -11,6 +11,10 @@ relevance: The Immirzi-Barbero parameter γ is a free dimensionless constant of 
 diffRationale: Two Measurement structures + two TestablePrediction instances + two consistency theorems + one disjoint-bands falsifier theorem. All numeric facts are rational inequalities closed by `norm_num`. No new axiom dependencies beyond the kernel; domain: quantum_gravity.
 ref: Dreyer PRL 90 081301 (2003); Meissner CQG 21 5245 (2004); Domagala-Lewandowski CQG 21 5233 (2004); Ashtekar-Baez-Corichi-Krasnov PRL 80 904 (1998) cited historically
 url: https://arxiv.org/abs/gr-qc/0211076
+links:
+  - Dreyer 2003: Quasinormal Modes, the Area Spectrum, and Black Hole Entropy | https://arxiv.org/abs/gr-qc/0211076 | paper
+  - Meissner 2004: Black hole entropy in Loop Quantum Gravity | https://arxiv.org/abs/gr-qc/0407052 | paper
+  - Ashtekar, Baez, Corichi, Krasnov 1998: Quantum Geometry and Black Hole Entropy | https://arxiv.org/abs/gr-qc/9710007 | paper
 integrity: 100
 findings: 0
 contagion: 0

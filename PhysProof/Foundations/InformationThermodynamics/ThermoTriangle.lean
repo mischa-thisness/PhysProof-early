@@ -11,6 +11,10 @@ relevance: PhysProof's validation arc across sessions 262-272 produced a large c
 diffRationale: One Lean structure `InformationThermodynamicTriangle` collecting the three side measurements by reference + three accessor lemmas + one numeric parity theorem between Jun 2014 and the Szilard ceiling (normalized to kT ln 2 units) + one structural theorem asserting the three sides carry distinct physical dimensions. All numeric facts close by norm_num after simp unfolding. Zero sorrys, zero new axioms. Imports the three existing validation files. Domain override specifies information_theory.
 ref: Landauer IBM J. Res. Dev. 5 (1961); Szilard Z. Phys. 53 (1929); Mandelstam-Tamm 1945
 url: https://doi.org/10.1147/rd.53.0183
+links:
+  - Landauer 1961: Irreversibility and Heat Generation in the Computing Process | https://doi.org/10.1147/rd.53.0183 | paper
+  - Deffner Campbell 2017: Quantum speed limits: from Heisenberg's uncertainty principle to optimal quantum control | https://arxiv.org/abs/1705.08023 | paper
+  - Parrondo Horowitz Sagawa 2015: Thermodynamics of information | https://doi.org/10.1038/nphys3230 | paper
 integrity: 100
 findings: 0
 contagion: 0

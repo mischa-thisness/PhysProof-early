@@ -11,6 +11,9 @@ relevance: Black holes are the most information-dense objects in nature -- they 
 diffRationale: Easy. Saturation proof is pure ring arithmetic. Per-measurement proofs are mechanical norm_num. Zero sorrys expected.
 ref: Bekenstein (1973), Hawking (1975), EHT Collaboration (2019, 2022)
 url: https://en.wikipedia.org/wiki/Black_hole_thermodynamics
+links:
+  - Bekenstein 1973: Black Holes and Entropy | https://doi.org/10.1103/PhysRevD.7.2333 | paper
+  - Hawking 1975: Particle creation by black holes | https://doi.org/10.1007/BF02345020 | paper
 integrity: 100
 findings: 0
 contagion: 0

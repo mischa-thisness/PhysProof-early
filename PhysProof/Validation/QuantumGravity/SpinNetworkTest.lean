@@ -11,6 +11,9 @@ relevance: Session 254 proved `areaSpectrum_discrete` — the Loop Quantum Gravi
 diffRationale: Three Measurement structures + three consistency theorems + three TestablePrediction instances. All values derive either from exact integer formulas in `Foundations/Pregeometry/SpinNetwork.lean` or published LQG literature. No new axiom dependencies beyond the kernel.
 ref: Rovelli & Smolin (1995), Ashtekar & Lewandowski (1997), Meissner (2004), session 254 journal
 url: https://arxiv.org/abs/gr-qc/0407052
+links:
+  - Rovelli-Smolin 1995: Discreteness of area and volume in quantum gravity | https://arxiv.org/abs/gr-qc/9411005 | paper
+  - Ashtekar-Lewandowski 1997: Quantum Theory of Gravity I -- Area Operators | https://arxiv.org/abs/gr-qc/9602046 | paper
 integrity: 100
 findings: 0
 contagion: 0

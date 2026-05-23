@@ -13,6 +13,8 @@ relevance: The W boson mass m_W = 80.3602 ± 0.0099 GeV (CMS 2024) is a precisio
   breaking pattern. The relation m_W = m_Z cos θ_W is a key prediction of the SM.
 ref: CMS Collaboration, arXiv:2412.13872 (2024), submitted to Nature
 url: https://arxiv.org/abs/2412.13872
+links:
+  - CMS Collaboration 2024: High-precision measurement of the W boson mass with the CMS experiment | https://arxiv.org/abs/2412.13872 | paper
 integrity: 100
 findings: 0
 contagion: 0

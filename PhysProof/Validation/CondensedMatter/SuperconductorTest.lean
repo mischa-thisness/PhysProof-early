@@ -10,6 +10,9 @@ desc: BCS gap ratio and critical temperatures — quantum macroscopic coherence
 relevance: The BCS universal gap ratio 2Δ/kT_c = 3.528 is one of the most successful predictions in condensed matter physics, analogous to the Tsirelson bound in quantum information. High-Tc superconductors (YBCO at 92 K) falsify simple BCS limits, demonstrating that quantum coherence persists to surprisingly high temperatures. Connects to our condensed matter validation suite.
 ref: BCS (1957), Townsend & Sutton (1961), Wu et al. (1987)
 url: https://en.wikipedia.org/wiki/BCS_theory
+links:
+  - Bardeen, Cooper & Schrieffer 1957: Theory of superconductivity | https://doi.org/10.1103/PhysRev.108.1175 | paper
+  - Wu et al. 1987: Superconductivity at 93 K in a new mixed-phase Y-Ba-Cu-O compound system at ambient pressure | https://doi.org/10.1103/PhysRevLett.58.908 | paper
 integrity: 100
 findings: 0
 contagion: 0

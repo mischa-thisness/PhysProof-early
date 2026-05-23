@@ -14,6 +14,10 @@ relevance: The Casimir effect (Lamoreaux, PRL 78, 1997) directly measures vacuum
   Both connect to the topological aspects of BandGap.lean and BlochTheory.lean.
 ref: Lamoreaux, PRL 78, 5 (1997); Decca et al. (2003); von Klitzing (1980)
 url: https://doi.org/10.1103/PhysRevLett.78.5
+links:
+  - Lamoreaux 1997: Demonstration of the Casimir Force in the 0.6 to 6 μm Range | https://doi.org/10.1103/PhysRevLett.78.5 | paper
+  - Decca et al. 2003: Measurement of the Casimir Force between Dissimilar Metals | https://arxiv.org/abs/quant-ph/0306136 | paper
+  - von Klitzing, Dorda, Pepper 1980: New Method for High-Accuracy Determination of α via Quantized Hall Resistance | https://doi.org/10.1103/PhysRevLett.45.494 | paper
 integrity: 100
 findings: 0
 contagion: 0

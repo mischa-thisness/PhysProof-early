@@ -8,6 +8,9 @@ blockedBy: leandojo_audit
 desc: Mass gap is finite
 ref: Jaffe & Witten
 url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+links:
+  - Douglas 2009: Mass in Quantum Yang-Mills Theory (Comment on a Clay Millennium Problem) | https://arxiv.org/abs/0911.1013 | paper
+  - Mosaffa 2025: A Constructive Proof of Existence and Mass Gap for Pure SU(3) Yang-Mills in 4D | https://arxiv.org/abs/2506.00284 | paper
 ---
 -/
 

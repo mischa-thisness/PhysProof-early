@@ -20,6 +20,7 @@ links:
   - Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations* | https://doi.org/10.1007/b97696 | source
   - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. II | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
   - nLab: one-parameter semigroup | https://ncatlab.org/nlab/show/one-parameter+semigroup | edu
+  - Hardt 2024: A generation theorem for perturbations of strongly continuous semigroups by unbounded operators | https://arxiv.org/abs/2405.06812 | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -11,6 +11,8 @@ relevance: Lloyd's 2000 *Nature* paper unified three previously distinct results
 diffRationale: One Lean structure `UltimateLaptop` with mass / volume / ops-per-second-ceiling / bit-capacity-ceiling fields (all `ℚ` since rational arithmetic suffices for the ~10⁵⁰ rational coefficients used here) + one canonical instance for the 1 kg / 1 L laptop + one black-hole-computer instance + four numeric theorems witnessing the Lloyd ceiling, the bit-capacity bound, the equality of speed ceilings between liter and Schwarzschild instances, and positivity. Then a connection theorem to the existing `canonicalTetrahedron` showing the Lloyd 2/π coefficient is one of its sides. Zero sorrys, zero new axioms; all numeric facts close by `norm_num`. Imports `ThermoTriangle` and the QSL validation file. Domain override `information_theory`.
 ref: Lloyd Nature 406 (2000); Margolus-Levitin Physica D 120 (1998); Mandelstam-Tamm 1945; Bekenstein PRD 7 (1973)
 url: https://arxiv.org/abs/quant-ph/9908043
+links:
+  - Lloyd 2000: Ultimate physical limits to computation | https://arxiv.org/abs/quant-ph/9908043 | paper
 integrity: 100
 findings: 0
 contagion: 0

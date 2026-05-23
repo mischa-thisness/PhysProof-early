@@ -8,6 +8,19 @@ blockedBy: leandojo_audit
 desc: OPE with finite coefficients
 ref: Wilson (1969)
 url: https://en.wikipedia.org/wiki/Operator_product_expansion
+links:
+  - Jaffe & Witten 2000: Quantum Yang-Mills Theory (Clay Millennium Problem statement) | https://link.springer.com/chapter/10.1007/3-540-30434-7_6 | paper
+  - Nachtergaele-Sims 2006: Lieb-Robinson Bounds and the Exponential Clustering Theorem | https://arxiv.org/abs/math-ph/0506030 | paper
+  - Brandao-Horodecki 2012: Exponential Decay of Correlations Implies Area Law | https://arxiv.org/abs/1206.2947 | paper
+  - Rehren 2004: QFT Lectures on AdS-CFT (Wightman framework section) | https://arxiv.org/abs/hep-th/0411086 | paper
+  - Hollands & Wald 2008: Axiomatic quantum field theory in curved spacetime | https://arxiv.org/abs/0803.2003 | paper
+  - Hollands-Wald 2008: The OPE for Perturbative Quantum Field Theory in Curved Spacetime | https://doi.org/10.1007/s00220-007-0230-6 | paper
+  - Hollands-Kopper 2011: The operator product expansion converges in perturbative field theory | https://arxiv.org/abs/1105.3375 | paper
+  - Holland-Hollands 2023: The Operator Product Expansion in Quantum Field Theory | https://arxiv.org/abs/2312.01096 | paper
+  - Jaffe & Witten: Quantum Yang-Mills Theory (Clay Problem Description) | https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf | paper
+  - Douglas: Report on the Status of the Yang-Mills Millennium Prize Problem | https://www.claymath.org/library/annual_report/douglas_quantum_yang_mills.pdf | paper
+  - Hollands Wald 2005: Conservation of the stress tensor in perturbative interacting quantum field theory in curved spacetimes | https://arxiv.org/abs/gr-qc/0404074 | paper
+  - Moretti 2003: Comments on the Stress-Energy Tensor Operator in Curved Spacetime | https://arxiv.org/abs/gr-qc/0109048 | paper
 ---
 -/
 

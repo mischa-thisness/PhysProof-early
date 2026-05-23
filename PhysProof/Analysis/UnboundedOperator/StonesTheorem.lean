@@ -25,6 +25,8 @@ links:
   - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
   - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
   - Hall, *Quantum Theory for Mathematicians* | https://link.springer.com/book/10.1007/978-1-4614-7116-5 | textbook
+  - Stone 1932: On one-parameter unitary groups in Hilbert space | https://doi.org/10.2307/1968538 | paper
+  - Diaz-Caro & Garcia-Perez 2002: On generalized Stone's Theorem | https://arxiv.org/abs/math/0205252 | paper
 ---
 # Stone's Theorem: Self-Adjoint Operators and Unitary Groups
 

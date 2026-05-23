@@ -19,6 +19,8 @@ links:
   - Streater & Wightman, PCT Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | book
   - Reed & Simon Vol. II | https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness | book
   - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | book
+  - Schroer 2009: Wightman vacuum expectation values of quantum fields | https://arxiv.org/abs/0705.2949 | paper
+  - Hollands & Wald 2008: Axiomatic quantum field theory in curved spacetime | https://arxiv.org/abs/0803.2003 | paper
 integrity: 100
 findings: 0
 contagion: 0

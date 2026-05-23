@@ -10,6 +10,9 @@ desc: CKM matrix elements and Jarlskog invariant — CP violation and matter-ant
 relevance: CP violation is necessary for baryogenesis (explaining why there is more matter than antimatter). The CKM matrix parametrizes flavor mixing in the Standard Model; its unitarity is a precision test of three-generation structure. The Jarlskog invariant J > 0 is the necessary and sufficient condition for CP violation, connecting to discrete symmetry formalization.
 ref: PDG 2024, Cabibbo (1963), Kobayashi-Maskawa (1973)
 url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf
+links:
+  - Cabibbo 1963: Unitary Symmetry and Leptonic Decays | https://doi.org/10.1103/PhysRevLett.10.531 | paper
+  - Sirlin Pich 2023: First determination of the Jarlskog invariant of CP violation from the moduli of the CKM matrix elements | https://arxiv.org/abs/2309.07656 | paper
 integrity: 100
 findings: 0
 contagion: 0

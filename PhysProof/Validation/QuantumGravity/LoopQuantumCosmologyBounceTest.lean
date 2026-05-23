@@ -11,6 +11,9 @@ relevance: Loop Quantum Cosmology replaces the classical Big Bang singularity wi
 diffRationale: Three Measurement definitions + three TestablePrediction instances + three consistency theorems + one falsifier. All values are rational literal measurements of published central values; consistency proofs close under norm_num. Uses Dimension.dimensionless for all three entries (density ratio, area-gap/ℓ_P² ratio, bounce identity). Zero sorrys, zero new axioms.
 ref: Ashtekar-Pawlowski-Singh PRL 96 (2006); Ashtekar-Singh CQG 28 (2011); Ashtekar-Lewandowski CQG 21 (2004)
 url: https://doi.org/10.1103/PhysRevLett.96.141301
+links:
+  - Ashtekar, Pawlowski & Singh 2006: Quantum nature of the big bang | https://doi.org/10.1103/PhysRevLett.96.141301 | paper
+  - Ashtekar & Singh 2011: Loop quantum cosmology — a status report | https://doi.org/10.1088/0264-9381/28/21/213001 | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -14,6 +14,9 @@ relevance: The lightest glueball at 1.71 GeV IS the mass gap our theorem predict
   pseudoscalar (0-+), and string tension measurements.
 ref: Morningstar & Peardon (1999), Chen et al. (2006), Bali (2000)
 url: https://arxiv.org/abs/hep-lat/9901004
+links:
+  - Morningstar & Peardon 1999: Glueball spectrum from an anisotropic lattice study | https://doi.org/10.1103/PhysRevD.60.034509 | paper
+  - Chen et al. 2006: Glueball spectrum and matrix elements on anisotropic lattices | https://doi.org/10.1103/PhysRevD.73.014516 | paper
 integrity: 100
 findings: 0
 contagion: 0

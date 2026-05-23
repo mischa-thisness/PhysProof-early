@@ -11,6 +11,10 @@ relevance: BellTest.lean showed each 2015 Bell test sits inside the Tsirelson bo
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency proofs + three falsifier theorems, all closed by norm_num on rational arithmetic.
 ref: Hensen et al. (2015), Shalm et al. (2015), Giustina et al. (2015), CHSH (1969)
 url: https://en.wikipedia.org/wiki/Loophole-free_Bell_test
+links:
+  - Hensen et al. 2015: Loophole-free Bell inequality violation using electron spins separated by 1.3 km | https://arxiv.org/abs/1508.05949 | paper
+  - Shalm et al. 2015: Strong loophole-free test of local realism | https://doi.org/10.1103/PhysRevLett.115.250402 | paper
+  - Giustina et al. 2015: Significant-loophole-free test of Bell's theorem with entangled photons | https://arxiv.org/abs/1511.03190 | paper
 integrity: 100
 findings: 0
 contagion: 0

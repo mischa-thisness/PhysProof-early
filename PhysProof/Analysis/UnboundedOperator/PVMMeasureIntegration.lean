@@ -8,6 +8,9 @@ blockedBy: spectral_measure
 desc: Bridge lemmas linking scalarPVMMeasure with Mathlib's lintegral; base cases for indicator and simple-function integration
 relevance: The existing PVM integration machinery (integralBounded, stepApprox) is stated in terms of projection-valued norms. Mathlib's ext_of_forall_integral_eq_of_IsFiniteMeasure is the finishing step for measure uniqueness — but it needs the PVM side rewritten as ∫⁻ f d(scalarPVMMeasure). This file provides the base cases (indicator, simple functions) needed to bridge the two languages.
 diffRationale: Direct application of Mathlib's lintegral_indicator_one and lintegral_finset_sum. The only subtlety is the (fun _ => 1) vs Pi.one_def reconciliation, handled by simp.
+links:
+  - Westra 2008: Spectral Theorem for self-adjoint operators via PVM integration | https://arxiv.org/abs/0807.3437 | paper
+  - Colbrook-Horning-Townsend 2020: Computing spectral measures of self-adjoint operators | https://arxiv.org/abs/2006.01766 | paper
 integrity: 100
 findings: 0
 contagion: 0

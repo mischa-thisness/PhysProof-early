@@ -14,6 +14,8 @@ relevance: Yin et al. (Science 356, 2017) demonstrated quantum teleportation wit
   operational probabilities in quantum communication protocols.
 ref: Yin et al., Science 356, 1140-1144 (2017); Ren et al. (2017)
 url: https://doi.org/10.1126/science.aan3211
+links:
+  - Ren et al. 2017: Ground-to-satellite quantum teleportation | https://arxiv.org/abs/1707.00934 | paper
 integrity: 100
 findings: 0
 contagion: 0

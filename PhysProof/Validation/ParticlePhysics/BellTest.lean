@@ -11,6 +11,10 @@ relevance: The first connection between PhysProof's formal proofs and real exper
 diffRationale: Easy. All proofs are mechanical applications of two generic lemmas with norm_num discharge. Research-verified patterns.
 ref: Hensen et al. (2015), Aspect et al. (1982), Giustina et al. (2015), Shalm et al. (2015)
 url: https://en.wikipedia.org/wiki/Bell_test
+links:
+  - Hensen et al. 2015: Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km | https://arxiv.org/abs/1508.05949 | paper
+  - Giustina et al. 2015: Significant-loophole-free test of Bell's theorem with entangled photons | https://arxiv.org/abs/1511.03190 | paper
+  - Shalm et al. 2015: A strong loophole-free test of local realism | https://arxiv.org/abs/1511.03189 | paper
 integrity: 100
 findings: 0
 contagion: 0

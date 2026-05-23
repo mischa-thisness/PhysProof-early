@@ -10,6 +10,8 @@ desc: Top quark mass from CMS and ATLAS — heaviest fundamental particle with Y
 relevance: The top quark mass m_t = 172.57 ± 0.29 GeV is the heaviest fundamental particle, with a Yukawa coupling y_t ≈ 1 suggesting a special role in electroweak symmetry breaking. Its mass is a critical input for vacuum stability analysis and GUT predictions. CMS and ATLAS independent measurements agree, demonstrating experimental reproducibility.
 ref: CMS (2024), ATLAS (2024), PDG 2024
 url: https://doi.org/10.1103/PhysRevLett.132.252001
+links:
+  - ATLAS-CMS Combination 2024: Combination of top quark mass measurements at 7 and 8 TeV | https://arxiv.org/abs/2402.08713 | paper
 integrity: 100
 findings: 0
 contagion: 0

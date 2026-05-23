@@ -11,6 +11,10 @@ relevance: Hawking (1971 Phys Rev Lett 26:1344) proved that the total surface ar
 diffRationale: Two new Measurement defs (initial primary + initial secondary, both LIGO-Virgo 2016) + three existing-Measurement accessors + one mass-squared area-theorem inequality (62.2² > 36² + 29² closes by norm_num on rational literals) + one structural witness theorem tying final mass + initial sum + energy radiated into a single consistency statement (via norm_num). All proofs close by push_cast + norm_num. Zero sorrys, zero axioms. Imports GravitationalWaveTest (for gw150914_final_mass, gw150914_energy_radiated). Uses Dimension.mass_ consistently.
 ref: Hawking Phys Rev Lett 26 (1971); LIGO-Virgo PRL 116 (2016); Isi-Farr-Giesler-Chatziioannou PRL 124 (2020)
 url: https://doi.org/10.1103/PhysRevLett.26.1344
+links:
+  - Chrusciel-Delay-Galloway-Howard 2000: Regularity of Horizons and the Area Theorem | https://arxiv.org/abs/gr-qc/0001003 | paper
+  - Isi-Farr-Giesler-Chatziioannou-Vitale 2020: Testing the Black-Hole Area Law with GW150914 | https://arxiv.org/abs/2012.04486 | paper
+  - LIGO-Virgo 2016: GW150914 First results from binary black hole coalescence search | https://arxiv.org/abs/1602.03839 | paper
 integrity: 100
 findings: 0
 contagion: 0

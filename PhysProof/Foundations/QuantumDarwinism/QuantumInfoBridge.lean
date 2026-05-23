@@ -21,6 +21,7 @@ links:
   - CPTP maps (Wikipedia) | https://en.wikipedia.org/wiki/Quantum_channel | wiki
   - Strong subadditivity | https://en.wikipedia.org/wiki/Strong_subadditivity_of_quantum_entropy | wiki
   - Quantum relative entropy | https://en.wikipedia.org/wiki/Quantum_relative_entropy | wiki
+  - Abramsky Coecke 2004: A categorical semantics of quantum protocols | https://arxiv.org/abs/quant-ph/0402130 | paper
 integrity: 100
 findings: 0
 contagion: 0

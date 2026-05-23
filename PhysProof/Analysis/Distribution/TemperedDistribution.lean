@@ -20,6 +20,7 @@ links:
   - Rudin, Functional Analysis | https://doi.org/10.1007/978-3-642-61497-2 | book
   - Hormander, Analysis of Linear PDOs | https://doi.org/10.1007/978-3-642-61497-2 | book
   - Fourier transform (Wikipedia) | https://en.wikipedia.org/wiki/Fourier_transform | wiki
+  - Doll 2025: Formalizing Schwartz functions and tempered distributions | https://arxiv.org/abs/2510.24060 | paper
 integrity: 100
 findings: 0
 contagion: 0

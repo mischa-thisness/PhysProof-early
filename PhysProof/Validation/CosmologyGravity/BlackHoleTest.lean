@@ -10,6 +10,9 @@ desc: EHT black hole shadow measurements for M87* and Sgr A* — tests of strong
 relevance: The Event Horizon Telescope images of M87* (2019) and Sgr A* (2022) provide direct tests of general relativity in the strong-field regime. Shadow diameters agree with GR predictions to ~10%, confirming the Kerr metric near supermassive black holes. These are the closest we can get to observing the event horizon directly.
 ref: EHT Collaboration, ApJL 875 (2019); ApJL 930 (2022)
 url: https://doi.org/10.3847/2041-8213/ab0ec7
+links:
+  - Event Horizon Telescope Collab. 2019: First M87 Event Horizon Telescope Results I. The Shadow | https://arxiv.org/abs/1906.11238 | paper
+  - Event Horizon Telescope Collab. 2022: First Sagittarius A* EHT Results I. The Shadow of the Supermassive Black Hole | https://arxiv.org/abs/2311.08680 | paper
 integrity: 100
 findings: 0
 contagion: 0

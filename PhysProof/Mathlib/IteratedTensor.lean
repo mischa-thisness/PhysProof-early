@@ -14,6 +14,8 @@ blockedBy: ulift_inner_product
 desc: n-fold iterated tensor product h^(⊗n) of an inner product space with itself, equipped with the induced InnerProductSpace structure via `Nat.rec` over a bundled TensorWithIPS carrier.
 relevance: Plugs a concrete Mathlib gap. Mathlib has PiTensorProduct but no InnerProductSpace instance; TensorProduct.InnerProductSpace only bi-tensors at a time. This recursive construction is the upstream prerequisite for the Fock space symmetric/exterior powers.
 ref: Reed & Simon Vol. II, Ch. X.7
+links:
+  - Attal Joye 2007: Approximation via toy Fock space - the vacuum-adapted viewpoint | https://arxiv.org/abs/math/0703632 | paper
 integrity: 100
 findings: 0
 contagion: 0

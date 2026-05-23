@@ -11,6 +11,9 @@ relevance: The 2019 redefinition of the SI base units fixed the elementary charg
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + one strong-coupling BCS falsifier + one Josephson-vs-strong-field disjointness theorem. All numeric facts are rational inequalities closed by norm_num. No new axioms, no sorrys. Explicit `domain: condensed_matter` YAML override for the extractor.
 ref: CODATA 2022; Bardeen-Cooper-Schrieffer Phys. Rev. 108, 1175 (1957); Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10; 2019 SI redefinition (BIPM)
 url: https://physics.nist.gov/cuu/Constants/
+links:
+  - Bardeen, Cooper & Schrieffer 1957: Theory of superconductivity | https://doi.org/10.1103/PhysRev.108.1175 | paper
+  - Tiesinga et al. 2024: CODATA recommended values of the fundamental physical constants — 2022 | https://arxiv.org/abs/2409.03787 | paper
 integrity: 100
 findings: 0
 contagion: 0

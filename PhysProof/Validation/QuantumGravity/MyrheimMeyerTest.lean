@@ -11,6 +11,9 @@ relevance: Myrheim (1978, CERN preprint) and Meyer (1988 PhD) showed that for a 
 diffRationale: Two rational Measurement structures plus an inversion-bound Measurement plus one falsifier theorem, each closed by `norm_num`. No sorrys, no new axiom dependencies beyond the kernel.
 ref: Myrheim (1978, CERN-TH-2538), Meyer (1988 PhD thesis), Bombelli-Henson-Sorkin (2009), Reid (2003), Surya (2019)
 url: https://arxiv.org/abs/gr-qc/0605006
+links:
+  - Reid 2003: Manifold dimension of a causal set — tests in conformally flat spacetimes | https://arxiv.org/abs/gr-qc/0207103 | paper
+  - Eichhorn-Mizera-Surya 2017: Echoes of Asymptotic Silence in Causal Set Quantum Gravity | https://arxiv.org/abs/1703.08454 | paper
 integrity: 100
 findings: 0
 contagion: 0

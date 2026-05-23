@@ -1,0 +1,271 @@
+[
+  {
+    "id": "so_connectivity",
+    "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "label": "SO(n) Connectivity & Simplicity",
+    "desc": "SO(n) path-connectivity via Givens rotations and SO(3) simplicity proof",
+    "relevance": "SO(n) connectivity and SO(3) simplicity are key ingredients for the CompactSimpleLieGroup instances needed by the Yang-Mills mass gap theorem.",
+    "ref": "Br\u00f6cker & tom Dieck, Representations of Compact Lie Groups, Ch. I",
+    "existing_link_types": [
+      "mathlib",
+      "wikipedia"
+    ]
+  },
+  {
+    "id": "adjoint",
+    "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+    "label": "Adjoint & Self-Adjoint",
+    "desc": "Self-adjointness ensures real eigenvalues and spectral decomposition; symmetric \u2260 self-adjoint for unbounded ops",
+    "relevance": "Self-adjointness of the Hamiltonian is the fundamental requirement for both the spectral theorem (needed to define the mass gap) and Stone's theorem (needed for unitary time evolution). The distinction between symmetric and self-adjoint is critical: only self-adjoint operators generate unitary group",
+    "ref": "Reed & Simon Vol. II, Ch. X",
+    "existing_link_types": [
+      "edu",
+      "mathlib",
+      "source",
+      "wiki"
+    ]
+  },
+  {
+    "id": "pvm_measure_integration",
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean",
+    "label": "PVM Measure Integration Bridge",
+    "desc": "Bridge lemmas linking scalarPVMMeasure with Mathlib's lintegral; base cases for indicator and simple-function integration",
+    "relevance": "The existing PVM integration machinery (integralBounded, stepApprox) is stated in terms of projection-valued norms. Mathlib's ext_of_forall_integral_eq_of_IsFiniteMeasure is the finishing step for measure uniqueness \u2014 but it needs the PVM side rewritten as \u222b\u207b f d(scalarPVMMeasure). This file provide",
+    "ref": "Reed & Simon Vol. I, Thm VII.2",
+    "existing_link_types": []
+  },
+  {
+    "id": "stones_thm",
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "label": "Stone's Theorem",
+    "desc": "Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}",
+    "relevance": "Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.",
+    "ref": "Reed & Simon Vol. I, Thm VIII.7",
+    "existing_link_types": [
+      "edu",
+      "mathlib",
+      "source",
+      "textbook",
+      "wiki"
+    ]
+  },
+  {
+    "id": "certified_approx",
+    "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+    "label": "Certified Approximation",
+    "desc": "Rational value + error radius + proof certificate \u2014 the currency of computable physics predictions",
+    "relevance": "Every physical prediction is a CertifiedApprox \u2014 a rational number a computer can output, together with a machine-checked proof that it approximates the true value within a known radius. This makes \"good enough for predictions\" formally precise.",
+    "ref": "Tucker, Validated Numerics (2011)",
+    "existing_link_types": []
+  },
+  {
+    "id": "prediction_equiv",
+    "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+    "label": "Prediction Equivalence",
+    "desc": "Every physical prediction is computable \u2014 the capstone theorem connecting discrete computation to continuous physics",
+    "relevance": "THE main theorem of the Computable Physics infrastructure. States that for any finite-dimensional physical system, every measurement prediction can be computed to arbitrary precision by a concrete program (ultimately a BF program). Classical.choice is unnecessary for predictions.",
+    "ref": "Wheeler, \"It from Bit\" in Sakharov Memorial Lectures on Physics (1990)",
+    "existing_link_types": []
+  },
+  {
+    "id": "margolus_levitin_foundations",
+    "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+    "label": "Margolus-Levitin Bound (Structural)",
+    "desc": "Foundations-level promotion of the Margolus-Levitin 1998 quantum-speed-limit theorem, previously anchored only as a dimensionless saturation coefficient (15708/10000 \u2248 \u03c0/2) in `QuantumSpeedLimitTest.lean`. Defines an abstract `OrthogonalizingEvolution` carrier with mean-energy and orthogonalization-time fields, then discharges the structural inequality `E\u00b7\u03c4 \u2265 \u03c0\u00b7\u210f/2` via the principled `margolus_levitin_action_lower_bound_axiom` declared in `MathLibDebt.lean`. Provides the dimensionless form `(E\u00b7\u03c4)/\u210f \u2265 \u03c0/2` (matching the Validation file's coefficient), a positivity sanity, and a derivation of the Lloyd ops-ceiling `ops/(E\u00b7\u03c4/\u210f) \u2264 2/\u03c0` from the dimensionless ML bound. The axiom names a precise Mathlib gap (Stone's theorem + spectral functional calculus for unbounded self-adjoint Hamiltonians) with a 50-80 line estimated retirement once that infrastructure lands.",
+    "relevance": "Lloyd's 2000 ultimate-laptop synthesis rides on the Margolus-Levitin theorem as one of three premises. The Validation file `QuantumSpeedLimitTest.lean` (s271) anchors the ML *coefficient* (`15708/10000` for the dimensionless `(E\u00b7\u03c4)/\u210f` ratio) but does not state the *inequality* \u2014 that step requires a",
+    "ref": "Margolus-Levitin Physica D 120 (1998); Lloyd Nature 406 (2000); Reed-Simon VIII.8",
+    "existing_link_types": []
+  },
+  {
+    "id": "gap_corr_computation",
+    "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+    "label": "BF Gap Correctness -- Computation Backbone",
+    "desc": "Computationally expensive native_decide checks and BF execution infrastructure for the bitmap gap-detector correctness proof. Split out from GapCorrectness so edits elsewhere do not trigger 25 min native_decide rebuilds.",
+    "relevance": "One of three sibling modules underpinning bf_gap_correctness. Establishes fuel monotonicity, BF composition, scan-loop step-throughs, UInt8 bit-manipulation, bitmap encoding lemmas, and the 256-byte exhaustive native_decide checks.",
+    "ref": "GapDetector.lean lines 484-504",
+    "existing_link_types": []
+  },
+  {
+    "id": "hardware_in_the_loop",
+    "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
+    "label": "Hardware-in-the-Loop Verification",
+    "desc": "Bridge between abstract BF computation and physical hardware execution.",
+    "relevance": "Closes the loop in Wheeler's \"It from Bit\" \u2014 if the abstract BF gap detector",
+    "ref": "",
+    "existing_link_types": []
+  },
+  {
+    "id": "pregeometry_discrete_minimum_triangle",
+    "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+    "label": "Pregeometry Triangle \u2014 Discrete-Minimum Discretizations",
+    "desc": "Third Triangle family in PhysProof's structural-foundations catalogue. Three approaches to discretized spacetime \u2014 causal sets (Benincasa-Dowker 2010), spin networks (Rovelli-Smolin 1995 / Meissner 2004), and loop quantum cosmology (Ashtekar-Lewandowski 2004 / Bojowald 2001) \u2014 each characterized by a minimum quantum. The causal-set side uses the BD 2-chain action (= 6); the spin-network side uses the minimum non-zero spin label (= 1, i.e. spin \u00bd); the LQC-bounce side uses the area gap in Planck units (\u2248 5.17). Parallels session-272's InformationThermodynamics/Triangle and session-276's Holography/BekensteinBousso. Pattern: three existing Validation/ Measurements + structure + canonical instance + accessor rfls + positivity + dimensional types + structural unity commentary.",
+    "relevance": "A consistent pattern has emerged across three distinct physics families \u2014 information-thermodynamic (Landauer / Szilard / Mandelstam-Tamm, session 272), holographic (Bekenstein / Bekenstein-Hawking / Bousso, session 276), and now pregeometric (causal-set / spin-network / LQC-bounce). Each family has",
+    "ref": "Benincasa & Dowker PRL 104 (2010); Rovelli & Smolin PRD 52 (1995); Ashtekar & Lewandowski CQG 21 (2004)",
+    "existing_link_types": []
+  },
+  {
+    "id": "gauge_quotient",
+    "file": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+    "label": "Gauge Quotient Space",
+    "desc": "Configuration space A/G as quotient of connections by gauge transformations.",
+    "relevance": "The physical configuration space of Yang-Mills theory is A/G \u2014 connections",
+    "ref": "",
+    "existing_link_types": []
+  },
+  {
+    "id": "hilbert_tensor_product",
+    "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
+    "label": "Hilbert Tensor Product (n-Particle Sector Completion)",
+    "desc": "Hilbert tensor product via UniformSpace.Completion \u2014 the correct Hilbert-space structure for n-particle FockSpace sectors (Reed-Simon Vol. II, Ch. X.7). Supersedes the algebraic Sym[\u2102]^n h / \u22c0[\u2102]^n h used by the current BosonNParticleSpace / FermionNParticleSpace.",
+    "relevance": "Provides infrastructure for the two open sorrys at FockSpace.lean:1418 and :2113. Generic: given any type with a UniformSpace instance (provided downstream by FockSpace via its InnerProductSpace.Core structure), UniformSpace.Completion yields CompleteSpace via inferInstance \u2014 no axioms required.",
+    "ref": "Reed & Simon Vol. II, Ch. X.7",
+    "existing_link_types": [
+      "book",
+      "doc",
+      "wiki"
+    ]
+  },
+  {
+    "id": "ulift_inner_product",
+    "file": "PhysProof/Mathlib/ULiftInnerProduct.lean",
+    "label": "Inner Product on ULift",
+    "desc": "Missing InnerProductSpace instance on ULift E. Mathlib has ULift.module and ULift.normedSpace but not the inner-product lift.",
+    "relevance": "Required for universe-polymorphic use of inner-product constructions, notably the iterated tensor product in PhysProofs Fock space bridge. Trivial universe bookkeeping.",
+    "ref": "Mathlib.Analysis.InnerProductSpace.Basic",
+    "existing_link_types": []
+  },
+  {
+    "id": "ym_equations",
+    "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+    "label": "Yang-Mills Equations",
+    "desc": "d_A star F_A = 0 -- the Euler-Lagrange equations for the Yang-Mills action",
+    "relevance": "The Yang-Mills equations are the equations of motion for gauge fields. Classical solutions (instantons, monopoles) provide non-perturbative information about the quantum theory.",
+    "ref": "Yang & Mills, Phys. Rev. 96 (1954)",
+    "existing_link_types": [
+      "mathlib",
+      "textbook",
+      "wiki"
+    ]
+  },
+  {
+    "id": "local_op_assign",
+    "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+    "label": "Local Operator Map",
+    "desc": "Gauge-invariant polynomials to operators",
+    "relevance": "",
+    "ref": "Jaffe & Witten",
+    "existing_link_types": []
+  },
+  {
+    "id": "harmonic_osc",
+    "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+    "label": "Harmonic Oscillator",
+    "desc": "Creation/annihilation operators, Fock space for a single mode, number operator spectrum",
+    "relevance": "The harmonic oscillator is the building block of free field theory. Each momentum mode of a free field IS a harmonic oscillator. The Fock space of a free field is the tensor product of oscillator Fock spaces.",
+    "ref": "Sakurai, Modern Quantum Mechanics, Ch. 2",
+    "existing_link_types": [
+      "mathlib",
+      "textbook",
+      "wiki"
+    ]
+  },
+  {
+    "id": "condensed_matter_benchmarks_test",
+    "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+    "label": "Condensed-Matter Benchmarks \u2014 Josephson, von Klitzing, BCS",
+    "desc": "Three condensed-matter benchmarks: the Josephson constant K_J and von Klitzing constant R_K (both exact by 2019 SI redefinition) and the BCS weak-coupling ratio 2\u0394/k_B T_c for tin and aluminum, with a falsifier for strong-coupling superconductors.",
+    "relevance": "The 2019 redefinition of the SI base units fixed the elementary charge e, giving K_J \u2261 2e/h = 483597.8484 GHz/V and R_K \u2261 h/e\u00b2 = 25812.80745 \u03a9 as exact by definition. These are the two most precise condensed-matter constants known: any theory predicting K_J \u2260 2e/h or R_K \u2260 h/e\u00b2 (at any precision) is",
+    "ref": "CODATA 2022; Bardeen-Cooper-Schrieffer Phys. Rev. 108, 1175 (1957); Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10; 2019 SI redefinition (BIPM)",
+    "existing_link_types": []
+  },
+  {
+    "id": "superconductor_test",
+    "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+    "label": "Superconductor BCS Validation",
+    "desc": "BCS gap ratio and critical temperatures \u2014 quantum macroscopic coherence",
+    "relevance": "The BCS universal gap ratio 2\u0394/kT_c = 3.528 is one of the most successful predictions in condensed matter physics, analogous to the Tsirelson bound in quantum information. High-Tc superconductors (YBCO at 92 K) falsify simple BCS limits, demonstrating that quantum coherence persists to surprisingly ",
+    "ref": "BCS (1957), Townsend & Sutton (1961), Wu et al. (1987)",
+    "existing_link_types": []
+  },
+  {
+    "id": "gravitational_wave_test",
+    "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+    "label": "Gravitational Wave Validation",
+    "desc": "LIGO/Virgo gravitational wave detections \u2014 Poincar\u00e9 invariance validated",
+    "relevance": "GW150914 (LIGO, PRL 116, 2016) confirmed gravitational waves travel at",
+    "ref": "LIGO & Virgo, PRL 116, 061102 (2016); Abbott et al., PRL 119, 161101 (2017)",
+    "existing_link_types": []
+  },
+  {
+    "id": "information_theory_benchmarks_test",
+    "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+    "label": "Information-Theory Benchmarks \u2014 Shannon, Holevo, QKD",
+    "desc": "Three benchmark information-theoretic bounds confronted with experimental data \u2014 Shannon-Hartley capacity vs V.92 modem throughput, Holevo classical-capacity bound saturated by a qubit, and the Lo-Chau / Shor-Preskill QKD secure-key-rate bound confronted with the Micius satellite (Liao et al. 2017).",
+    "relevance": "Information theory is the middle layer of PhysProof's architecture \u2014 it bridges Yang-Mills (top) and computation (bottom) via the Wheeler \"It from Bit\" thesis. This file publishes three canonical bounds that separate sharp information-theoretic predictions from observed experimental performance. Sha",
+    "ref": "Shannon Bell Syst. Tech. J. 27 (1948); Holevo Probl. Inf. Transm. 9 (1973); Shor & Preskill PRL 85 (2000); Liao et al. Nature 549 (2017)",
+    "existing_link_types": []
+  },
+  {
+    "id": "chsh_loophole_free_test",
+    "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+    "label": "Loophole-Free CHSH Benchmarks",
+    "desc": "Three 2015 loophole-free CHSH experiments encoded as TestablePredictions that S > 2 (LHV-falsification side of the Bell inequality), complementing BellTest.lean (which tests the Tsirelson side).",
+    "relevance": "BellTest.lean showed each 2015 Bell test sits inside the Tsirelson bound [0, 2*sqrt(2)]. This file adds the complementary empirical content: the published central-minus-one-sigma S-value exceeds the LHV bound 2 by a margin that no local hidden variable theory can reproduce. Hensen (NV centers, Delft",
+    "ref": "Hensen et al. (2015), Shalm et al. (2015), Giustina et al. (2015), CHSH (1969)",
+    "existing_link_types": []
+  },
+  {
+    "id": "glueball_test",
+    "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+    "label": "Glueball Mass Gap Validation",
+    "desc": "Lattice QCD glueball mass spectrum \u2014 the mass gap made physical",
+    "relevance": "The lightest glueball at 1.71 GeV IS the mass gap our theorem predicts exists.",
+    "ref": "Morningstar & Peardon (1999), Chen et al. (2006), Bali (2000)",
+    "existing_link_types": []
+  },
+  {
+    "id": "qcd_test",
+    "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+    "label": "QCD & Mass Gap Validation",
+    "desc": "Validates the strong coupling constant and proton mass against theoretical predictions.",
+    "relevance": "The proton mass is the physical manifestation of the Yang-Mills mass gap \u2014 99%",
+    "ref": "",
+    "existing_link_types": []
+  },
+  {
+    "id": "quantum_cloning_test",
+    "file": "PhysProof/Validation/QuantumCloningTest.lean",
+    "label": "Quantum Cloning Bounds \u2014 Bu\u017eek-Hillery, Werner, Sciarrino",
+    "desc": "Four optimal-quantum-cloning fidelity benchmarks confronting the Bu\u017eek-Hillery 1996 / Werner 1998 universal-cloning theoretical ceiling F_univ(1->2) = 5/6 \u2248 0.8333 and F_univ(1->3) = 7/9 \u2248 0.7778 with three experimental realizations \u2014 Lamas-Linares 2002 single-photon parametric down-conversion (F = 0.81 \u00b1 0.01), Cummins 2002 NMR three-qubit cloning (F_meas = 5/6 \u00b1 0.01 saturating the bound), and Sciarrino 2004 1->3 phase-covariant cloner (F_cov = 0.833 vs F_univ(1->3) = 7/9 \u2248 0.778). The no-cloning theorem (Wootters-Zurek-Dieks 1982) forbids exact cloning of arbitrary quantum states; the Bu\u017eek-Hillery cloner gives the optimal *approximate* fidelity that any universal cloning machine can achieve.",
+    "relevance": "The no-cloning theorem (Wootters & Zurek; Dieks; 1982) is one of quantum mechanics' deepest information-theoretic results \u2014 it forbids any unitary operation that perfectly copies an unknown quantum state, and is the bedrock that secures BB84 quantum key distribution. Bu\u017eek and Hillery (1996) derived",
+    "ref": "Wootters & Zurek Nature 299 (1982); Bu\u017eek & Hillery PRA 54 (1996); Werner PRA 58 (1998); Lamas-Linares et al. Science 296 (2002); Cummins et al. PRL 88 (2002); Sciarrino & De Martini PRA 72 (2005)",
+    "existing_link_types": []
+  },
+  {
+    "id": "loop_quantum_cosmology_bounce_test",
+    "file": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
+    "label": "Loop Quantum Cosmology \u2014 Bounce Critical Density & Area Gap",
+    "desc": "Three LQC benchmarks: the critical-density ratio \u03c1_c / \u03c1_Planck \u2248 0.41 at the quantum bounce (Ashtekar-Pawlowski-Singh 2006), the minimum-area gap \u0394 / \u2113_P\u00b2 \u2248 5.17 derived from the Barbero-Immirzi parameter (\u03b3 \u00b7 4\u221a3 \u03c0 with \u03b3 = 0.2375), and the exact bounce-identity \u03c1 / \u03c1_c = 1 at the moment of recollapse. Plus a Popper-style falsifier: LQC fails if the critical density can reach the Planck density (\u03c1_c / \u03c1_Planck \u2265 1).",
+    "relevance": "Loop Quantum Cosmology replaces the classical Big Bang singularity with a quantum bounce. The modified Friedmann equation H\u00b2 = (8\u03c0G/3) \u03c1 (1 - \u03c1/\u03c1_c) drives the universe through a finite-volume minimum at \u03c1 = \u03c1_c before re-expanding. Ashtekar-Pawlowski-Singh (PRL 96, 141301, 2006) derived the critica",
+    "ref": "Ashtekar-Pawlowski-Singh PRL 96 (2006); Ashtekar-Singh CQG 28 (2011); Ashtekar-Lewandowski CQG 21 (2004)",
+    "existing_link_types": []
+  },
+  {
+    "id": "hom_dip_test",
+    "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+    "label": "Hong-Ou-Mandel Two-Photon Interference",
+    "desc": "Hong-Ou-Mandel dip visibility \u2014 the canonical two-photon bunching experiment that witnesses bosonic indistinguishability",
+    "relevance": "Two indistinguishable photons entering opposite ports of a 50:50 beam splitter always exit the same port \u2014 a pure quantum interference effect with no classical analogue. The coincidence dip visibility V = 1 minus 2 P(coincidence)/P(classical) satisfies V = 1 for perfectly indistinguishable photons (",
+    "ref": "Hong, Ou & Mandel (1987), Fearn & Loudon (1987), Lang et al. (2022)",
+    "existing_link_types": []
+  },
+  {
+    "id": "ultimate_laptop_test",
+    "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+    "label": "Ultimate Laptop Test \u2014 Moore's Law Trajectory vs Lloyd Ceiling",
+    "desc": "Empirical validation arc for Lloyd's 2000 ultimate-laptop bound. Three Measurement structures encoding the historical Moore's-law trajectory \u2014 a 2003 commodity laptop at ~3 \u00d7 10\u2079 ops/sec, a 2025 Apple M4 Max chip at ~1.5 \u00d7 10\u00b9\u00b3 ops/sec, and the Lloyd 2000 theoretical ceiling at 5.4258 \u00d7 10\u2075\u2070 ops/sec for 1 kg / 1 L \u2014 together with a TestablePrediction instance witnessing that *every* measured device sits below the ceiling, plus a Popper-style falsifier stating that any device measured above 5.5 \u00d7 10\u2075\u2070 ops/sec/kg would falsify the Margolus-Levitin / Lloyd derivation. The 40-orders-of-magnitude gap is Lloyd's headline observation that contemporary computers operate ~10\u2074\u2070 times below the physical ceiling.",
+    "relevance": "Lloyd's 2000 *Nature* paper made the abstract Margolus-Levitin and Bekenstein bounds operationally meaningful by computing the explicit numerical ceiling for a 1 kg laptop: ~10\u2075\u2070 ops/sec on ~10\u00b3\u00b9 bits, with current technology ~40 orders of magnitude below. Until session 391 the project anchored Lloy",
+    "ref": "Lloyd Nature 406 (2000); Moore Electronics 38 (1965); Apple M4 Max benchmarks 2024-2025",
+    "existing_link_types": []
+  }
+]

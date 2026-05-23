@@ -14,6 +14,9 @@ relevance: Bérut et al. (Nature 483, 2012) directly measured the kT ln 2 energy
   computation has an irreducible thermodynamic cost.
 ref: Bérut et al., Nature 483, 187-189 (2012); Jun et al. (2014)
 url: https://doi.org/10.1038/nature10872
+links:
+  - Landauer 1961: Irreversibility and Heat Generation in the Computing Process | https://doi.org/10.1147/rd.53.0183 | paper
+  - Berut et al. 2012: Experimental verification of Landauer's principle linking information and thermodynamics | https://doi.org/10.1038/nature10872 | paper
 integrity: 100
 findings: 0
 contagion: 0

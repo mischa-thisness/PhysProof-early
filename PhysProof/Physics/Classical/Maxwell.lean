@@ -20,6 +20,8 @@ links:
   - Bleecker, Gauge Theory and Variational Principles | https://store.doverpublications.com/products/9780486445465 | textbook
   - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
   - Mathlib: Circle (U(1)) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Complex/Circle.html | mathlib
+  - Yang & Mills 1954: Conservation of Isotopic Spin and Isotopic Gauge Invariance | https://doi.org/10.1103/PhysRev.96.191 | paper
+  - Marateck 2012 (AMS Notices): Yang-Mills and Beyond | https://www.ams.org/notices/201206/rtx120600802p.pdf | paper
 integrity: 100
 findings: 0
 contagion: 0

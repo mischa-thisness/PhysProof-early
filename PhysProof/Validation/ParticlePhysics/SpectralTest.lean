@@ -11,6 +11,8 @@ relevance: The hydrogen atom is the simplest quantum system and the Rydberg form
 diffRationale: Easy. All proofs are either norm_num, ring, or mechanical interval containment. Zero sorrys expected.
 ref: Parthey et al. (2011), CODATA 2018
 url: https://en.wikipedia.org/wiki/Rydberg_formula
+links:
+  - Parthey et al. 2011: Improved Measurement of the Hydrogen 1S-2S Transition Frequency | https://arxiv.org/abs/1107.3101 | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -11,6 +11,9 @@ relevance: Lloyd's 2000 *Nature* paper made the abstract Margolus-Levitin and Be
 diffRationale: Three Measurement structures (commodity 2003 laptop, Apple M4 Max 2025, Lloyd theoretical ceiling) + one TestablePrediction instance for the trajectory + one consistency theorem witnessing the trajectory lies entirely below the ceiling + one strict-inequality theorem comparing Apple M4 Max to the Lloyd ceiling + one Popper-style falsifier. All numeric facts close by `norm_num` over rational arithmetic (Lloyd ceiling is `54258 × 10⁴⁶`, Moore-law values are `3 × 10⁹` and `15 × 10¹²` — well within rational range). Zero sorrys, zero new axioms. Imports `TestablePrediction`. Domain override: `information_theory`.
 ref: Lloyd Nature 406 (2000); Moore Electronics 38 (1965); Apple M4 Max benchmarks 2024-2025
 url: https://arxiv.org/abs/quant-ph/9908043
+links:
+  - Lloyd 2000: Ultimate physical limits to computation | https://arxiv.org/abs/quant-ph/9908043 | paper
+  - Margolus & Levitin 1998: The maximum speed of dynamical evolution | https://arxiv.org/abs/quant-ph/9710043 | paper
 integrity: 100
 findings: 0
 contagion: 0

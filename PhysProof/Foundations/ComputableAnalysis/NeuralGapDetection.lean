@@ -9,6 +9,8 @@ desc: Unconditional construction of a ReLU MLP approximating the spectral gap on
 relevance: Closes `neural_extends_bf_gap_detection_unconditional` by composing (a) the session-250 multivariate UAT for ReLU MLPs on compact domains of ℝⁿ with (b) a new principled Mathlib-debt axiom `hermitian_eigenvalues₀_continuous` (Weyl 1912 / Bhatia Thm VI.2.1). The target function is the symmetrization `v ↦ spectralGapMatrix ((unflatten v + unflatten v ᵀ) / 2)`, continuous on the compact cube `[-R, R]^(n*n)` and equal to `spectralGapMatrix H` on the Hermitian submanifold.
 ref: Weyl (1912); Bhatia, Matrix Analysis, Thm VI.2.1; Cybenko (1989)
 url: https://en.wikipedia.org/wiki/Weyl%27s_inequality
+links:
+  - Cybenko 1989: Approximation by superpositions of a sigmoidal function | https://doi.org/10.1007/BF02551274 | paper
 integrity: 100
 findings: 0
 contagion: 0

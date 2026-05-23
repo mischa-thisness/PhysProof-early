@@ -11,6 +11,10 @@ relevance: Information and thermodynamics are linked by the Landauer-Bennett pri
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (efficiency ordering and second-law check) + one Popper-style falsifier (W/kT > ln 2 violates Szilard). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all observables are dimensionless ratios (work per thermal energy kT). Domain override via @dashboard YAML uses `information_theory` — file prefix "InformationEngine" does not match the prefix-based classifier so the override is mandatory.
 ref: Szilard Z. Phys. 53 (1929); Toyabe et al. Nature Phys. 6 (2010); Koski et al. PRL 113 (2014); Sagawa-Ueda PRL 104 (2010)
 url: https://doi.org/10.1038/nphys1821
+links:
+  - Toyabe et al. 2010: Experimental demonstration of information-to-energy conversion and validation of the generalized Jarzynski equality | https://arxiv.org/abs/1009.5287 | paper
+  - Sagawa & Ueda 2010: Generalized Jarzynski Equality under Nonequilibrium Feedback Control | https://arxiv.org/abs/0907.4914 | paper
+  - Koski et al. 2014: Experimental realization of a Szilard engine with a single electron | https://arxiv.org/abs/1402.5907 | paper
 integrity: 100
 findings: 0
 contagion: 0

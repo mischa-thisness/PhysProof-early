@@ -11,6 +11,10 @@ relevance: Extends MyrheimMeyerTest.lean (d=2, d=4) to higher dimensions d=5, d=
 diffRationale: Three rational Measurement structures + three TestablePrediction instances + three consistency theorems + three pairwise-disjoint-bands falsifier theorems. All numeric facts are rational inequalities closed by `norm_num` or `linarith`. No new axiom dependencies beyond the kernel.
 ref: Myrheim (1978, CERN-TH-2538), Meyer (1988 PhD thesis MIT), Reid (2003 PRD 67, 024034), Bombelli-Henson-Sorkin (2009 Mod.Phys.Lett.A 24, 2579), Surya (2019 Living Rev. Relativ. 22, 5)
 url: https://arxiv.org/abs/gr-qc/0605006
+links:
+  - Reid 2003: Manifold dimension of a causal set: Tests in conformally flat spacetimes | https://arxiv.org/abs/gr-qc/0207103 | paper
+  - Surya 2019: The causal set approach to quantum gravity | https://arxiv.org/abs/1903.11544 | paper
+  - Eichhorn Mizera Surya 2017: Manifold Properties from Causal Sets using Chains | https://arxiv.org/abs/2007.03835 | paper
 integrity: 100
 findings: 0
 contagion: 0

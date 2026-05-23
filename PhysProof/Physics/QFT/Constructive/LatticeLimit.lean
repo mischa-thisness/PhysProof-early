@@ -10,6 +10,9 @@ relevance: The central technical challenge of the constructive QFT approach to Y
   proving that the spectral gap of the transfer matrix persists as the lattice spacing
   vanishes. This connects the computable lattice theory (where gap existence can be
   numerically verified) to the continuum Wightman theory (where the Millennium Prize lives).
+links:
+  - Mosaffa 2025: A Constructive Proof of Existence and Mass Gap for Pure SU(3) Yang-Mills in 4D | https://arxiv.org/abs/2506.00284 | paper
+  - Magnen-Rivasseau-Senorh 2014: Renormalized Four Dimensional Gauge Invariant Quantum Yang-Mills Theory and Mass Gap | https://arxiv.org/abs/1406.4177 | paper
 ---
 # Lattice Mass Gap Survives the Continuum Limit
 

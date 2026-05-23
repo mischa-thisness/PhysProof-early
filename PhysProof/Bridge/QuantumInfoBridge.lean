@@ -16,6 +16,8 @@ links:
   - Area law (Wikipedia) | https://en.wikipedia.org/wiki/Area_law_(quantum_physics) | wiki
   - Petz recovery map | https://en.wikipedia.org/wiki/Petz_recovery_map | wiki
   - Reed & Simon Vol. I | https://www.sciencedirect.com/book/9780125850013/functional-analysis | book
+  - Beneduci 2015: Positive operator valued measures and Feller Markov kernels | https://arxiv.org/abs/1510.02655 | paper
+  - Heinosaari-Jivulescu-Nechita 2019: Random positive operator valued measures | https://arxiv.org/abs/1902.04751 | paper
 ---
 # PVM-POVM Bridge
 

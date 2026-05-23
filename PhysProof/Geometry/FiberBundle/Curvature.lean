@@ -20,6 +20,7 @@ links:
   - Kobayashi & Nomizu, Foundations of Differential Geometry | https://www.wiley.com/en-us/Foundations+of+Differential+Geometry,+Volume+1-p-9780471157335 | textbook
   - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
   - Donaldson & Kronheimer, Geometry of Four-Manifolds | https://doi.org/10.1093/oso/9780198535539.001.0001 | textbook
+  - Nomizu/Hano 1964: Review of Foundations of Differential Geometry (Kobayashi-Nomizu) | https://projecteuclid.org/journals/bulletin-of-the-american-mathematical-society/volume-70/issue-2/Review--Shoshichi-Kobayashi-and-Katsumi-Nomizu-Foundations-of-differential/bams/1183525933.full | paper
 integrity: 73
 findings: 2
 contagion: 2

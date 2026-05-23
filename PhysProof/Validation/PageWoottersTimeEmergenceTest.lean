@@ -11,6 +11,10 @@ relevance: Page and Wootters (1983 Phys. Rev. D 27, 2885) proposed that time in 
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (external < 1; internal ≤ 1) + one Popper-style falsifier (V_ext < 0.2 violates Page-Wootters QM prediction). All numeric facts are rational literals (85/100 ± 10/100 for Moreva external; 95/100 ± 5/100 for internal; 1 ± 0 for QM ceiling); containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout (visibilities and fidelities are dimensionless). Domain override via @dashboard YAML specifies information_theory.
 ref: Page-Wootters Phys. Rev. D 27 (1983); Moreva et al. Phys. Rev. A 89 (2014); Rovelli Class. Quantum Grav. 8 (1991)
 url: https://doi.org/10.1103/PhysRevA.89.052122
+links:
+  - Moreva-Brida-Gramegna-Giovannetti-Maccone-Genovese 2014: Time from quantum entanglement — an experimental illustration | https://arxiv.org/abs/1310.4691 | paper
+  - Giovannetti-Lloyd-Maccone 2015: Quantum time | https://doi.org/10.1103/PhysRevD.92.045033 | paper
+  - Moreva et al. 2015: Time as an emergent property of quantum mechanics — experimental approach | https://arxiv.org/abs/1502.03264 | paper
 integrity: 100
 findings: 0
 contagion: 0

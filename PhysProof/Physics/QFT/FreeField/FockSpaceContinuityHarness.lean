@@ -14,6 +14,7 @@ links:
   - FockSpace blueprint | docs/FOCKSPACE-BLUEPRINT.md | doc
   - HilbertTensorProduct module | PhysProof/Mathlib/HilbertTensorProduct.lean | code
   - UniformSpace.Completion.map (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/UniformSpace/Completion.html | doc
+  - Lewin 2011: Convergence of Infinite Series in Bosonic Second Quantization | https://arxiv.org/abs/1103.3456 | paper
 ---
 # FockSpace Continuity Harness — Migrated
 

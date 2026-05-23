@@ -14,6 +14,9 @@ relevance: Asymptotic freedom (α_s → 0 at high energy) is the defining proper
   requires the coupling to grow, which is the flip side of asymptotic freedom.
 ref: CMS Collaboration, Eur. Phys. J. C 75, 186 (2015); ATLAS (2024)
 url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf
+links:
+  - CMS Collaboration 2013: Ratio of inclusive 3-jet to 2-jet cross section and αS in TeV range | https://arxiv.org/abs/1304.7498 | paper
+  - CMS 2025: Determination of the strong coupling and its running from inclusive jet production | https://arxiv.org/abs/2412.16665 | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -23,6 +23,8 @@ links:
   - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
   - Baez & Muniain, *Gauge Fields, Knots and Gravity* | https://doi.org/10.1142/2324 | textbook
   - Nakahara, *Geometry, Topology and Physics* | https://en.wikipedia.org/wiki/Geometry,_Topology_and_Physics | textbook
+  - Yang & Mills 1954: Conservation of isotopic spin and isotopic gauge invariance | https://doi.org/10.1103/PhysRev.96.191 | paper
+  - Jaffe & Witten 2006: Quantum Yang-Mills theory (Clay Millennium Problem) | https://arxiv.org/abs/0911.1013 | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -20,6 +20,7 @@ links:
   - nLab: Adjoint representation | https://ncatlab.org/nlab/show/adjoint+representation | nlab
   - Mathlib: Representation | https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Basic.html | mathlib
   - Hall, Lie Groups, Lie Algebras, and Representations | https://doi.org/10.1007/978-3-319-13467-3 | textbook
+  - Hall 2000: An Elementary Introduction to Groups and Representations | https://arxiv.org/abs/math-ph/0005032 | paper
 integrity: 90
 findings: 1
 contagion: 0

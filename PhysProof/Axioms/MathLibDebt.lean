@@ -16,6 +16,7 @@ links:
   - Symmetric power (Wikipedia) | https://en.wikipedia.org/wiki/Symmetric_power | wiki
   - Exterior algebra (Wikipedia) | https://en.wikipedia.org/wiki/Exterior_algebra | wiki
   - Reed & Simon Vol. II | https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness | book
+  - The mathlib Community 2019: The Lean Mathematical Library | https://arxiv.org/abs/1910.09336 | paper
 ---
 # In-House Build Queue (Registry)
 

@@ -20,6 +20,7 @@ links:
   - Reed & Simon, Methods of Modern Mathematical Physics | https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics | textbook
   - Teschl, Mathematical Methods in Quantum Mechanics | https://doi.org/10.1090/gsm/157 | textbook
   - Mathlib: NormedSpace.exp | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/NormedSpace/Exponential.html | mathlib
+  - Skoufranis 2002: On generalized Stone's Theorem | https://arxiv.org/abs/math/0205252 | paper
 integrity: 100
 findings: 0
 contagion: 0

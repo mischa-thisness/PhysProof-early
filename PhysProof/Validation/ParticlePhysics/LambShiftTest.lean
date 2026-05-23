@@ -10,6 +10,8 @@ desc: Classic proof of QED radiative corrections -- hydrogen 2S-2P energy splitt
 relevance: The Lamb shift (Lundeen & Pipkin 1981) measures the 2S_{1/2} - 2P_{1/2} energy splitting in hydrogen at 1057.845 +- 0.009 MHz. This nonzero shift, first observed by Lamb and Retherford in 1947, was the experimental impetus for renormalized QED. The Dirac equation predicts zero splitting (2S and 2P are degenerate), so the measured shift directly falsifies naive Dirac theory and validates QED radiative corrections (vacuum polarization + electron self-energy).
 ref: Lundeen & Pipkin (1981), Eides et al. (2001)
 url: https://doi.org/10.1103/PhysRevLett.46.232
+links:
+  - Pachucki 1994: The Lamb Shift of Hydrogen and Low-Energy Tests of QED | https://arxiv.org/abs/hep-ph/9411356 | paper
 integrity: 100
 findings: 0
 contagion: 0

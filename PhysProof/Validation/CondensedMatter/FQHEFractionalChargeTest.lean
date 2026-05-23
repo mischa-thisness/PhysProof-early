@@ -11,6 +11,10 @@ relevance: The fractional quantum Hall effect (FQHE) was discovered by Tsui-Stö
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (Dolev < de Picciotto, both < 1) + one Popper-style falsifier (outside [0.25, 0.40] for ν=1/3 violates Laughlin). All numeric facts are rational literals (33/100 ± 2/100 for de Picciotto; 25/100 ± 2/100 for Dolev; 333/1000 ± 1/1000 for Laughlin's 1/3); containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout (charge ratios e*/e are dimensionless). Domain override via @dashboard YAML specifies condensed_matter (filename prefix "FQHE" doesn't match the ["Casimir", "Superconductor"] prefix rule).
 ref: Laughlin PRL 50 (1983); de Picciotto et al. Nature 389 (1997); Dolev et al. Nature 452 (2008); Tsui-Störmer-Gossard PRL 48 (1982)
 url: https://doi.org/10.1038/38241
+links:
+  - de Picciotto-Reznikov-Heiblum-Umansky-Bunin-Mahalu 1997: Direct Observation of a Fractional Charge | https://arxiv.org/abs/cond-mat/9707289 | paper
+  - Saminadayar-Glattli-Jin-Etienne 1997: Observation of the e/3 Fractionally Charged Laughlin Quasiparticles | https://arxiv.org/abs/cond-mat/9706307 | paper
+  - Dolev-Heiblum-Umansky-Stern-Mahalu 2008: Observation of quarter electron charge at nu=5/2 | https://arxiv.org/abs/0802.0930 | paper
 integrity: 100
 findings: 0
 contagion: 0

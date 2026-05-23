@@ -1,0 +1,277 @@
+[
+  {
+    "id": "matrix_lie",
+    "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+    "label": "Matrix Lie Groups",
+    "desc": "SU(n) as a matrix Lie group with smooth manifold structure",
+    "relevance": "The gauge group of Yang-Mills theory is a compact simple Lie group. SU(3) for QCD, SU(2) x U(1) for electroweak. Matrix Lie groups provide the concrete representations needed for the Yang-Mills action.",
+    "ref": "Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1-3",
+    "existing_link_types": [
+      "mathlib",
+      "nlab",
+      "textbook",
+      "wikipedia"
+    ]
+  },
+  {
+    "id": "schwartz",
+    "file": "PhysProof/Analysis/Distribution/SchwartzSpace.lean",
+    "label": "Schwartz Space",
+    "desc": "Rapidly decreasing smooth functions; natural domain for Fourier transforms",
+    "relevance": "Schwartz space S(R^n) is the test function space for tempered distributions. Quantum fields in the Wightman axioms are operator-valued tempered distributions taking Schwartz functions as inputs.",
+    "ref": "Rudin, Functional Analysis Ch. 7",
+    "existing_link_types": [
+      "book",
+      "mathlib",
+      "nlab",
+      "wiki"
+    ]
+  },
+  {
+    "id": "hille_yosida",
+    "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
+    "label": "Hille-Yosida Theorem",
+    "desc": "The Hille-Yosida generation theorem and Lumer-Phillips theorem for contraction semigroups",
+    "relevance": "The Hille-Yosida theorem characterizes which operators generate C\u2080-contraction semigroups via resolvent conditions. The Lumer-Phillips theorem gives a practical characterization via dissipativity. Essential for constructive QFT.",
+    "ref": "Pazy, Semigroups of Linear Operators, Ch. 1",
+    "existing_link_types": [
+      "source",
+      "wiki"
+    ]
+  },
+  {
+    "id": "spectral_thm",
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "label": "Spectral Theorem",
+    "desc": "T = \u222b \u03bb dE(\u03bb) \u2014 the spectral theorem for unbounded self-adjoint operators",
+    "relevance": "THE central theorem. Without it, the mass gap of the Yang-Mills Hamiltonian cannot be rigorously defined. Every physical observable's measurement theory rests on this theorem.",
+    "ref": "Reed & Simon Vol. I, Thm VIII.4",
+    "existing_link_types": [
+      "edu",
+      "mathlib",
+      "source",
+      "textbook",
+      "wiki"
+    ]
+  },
+  {
+    "id": "computable_hydrogen",
+    "file": "PhysProof/Computable/HydrogenSpectrum.lean",
+    "label": "Computable Hydrogen Spectrum",
+    "desc": "Computable hydrogen energy levels, harmonic oscillator spectrum, and particle-in-a-box.",
+    "relevance": "Formal physics is not just about proofs -- it should compute predictions. This file",
+    "ref": "Griffiths, Introduction to Quantum Mechanics, Ch. 4",
+    "existing_link_types": []
+  },
+  {
+    "id": "neural_approx",
+    "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+    "label": "Neural Approximation",
+    "desc": "Neural networks as certified function approximators \u2014 extending the BF gap detector from discrete to continuous spectra",
+    "relevance": "The BF gap detector works on finite spectra. Neural networks extend this to continuous spectra with certified error bounds. This bridges Layer 1 (discrete computation) to Layer 3 (continuous spectral theory) via learnable function approximation.",
+    "ref": "Cybenko, Approximation by Superpositions of a Sigmoidal Function (1989)",
+    "existing_link_types": []
+  },
+  {
+    "id": "hawking_area_theorem_gw250114",
+    "file": "PhysProof/Foundations/Holography/AreaTheoremGW250114.lean",
+    "label": "Hawking Area Theorem \u2014 GW250114 witness (LIGO 2025)",
+    "desc": "Second observational witness of Hawking's 1971 area theorem, via the GW250114 binary-black-hole merger (LIGO 2025; arXiv:2509.08054). Where Foundations/Holography/AreaTheorem.lean (s276-278) used GW150914's mass-squared form (62.2\u00b2 > 36\u00b2 + 29\u00b2), this module uses GW250114's *direct* horizon-area measurements: A_initial \u2248 240,000 km\u00b2, A_final \u2248 400,000 km\u00b2. The area-theorem inequality A_final \u2265 A_initial closes by norm_num on the rational literals. SNR ~80 \u2014 clearest gravitational-wave signal ever recorded. First confident black-hole spectroscopy (two QNM modes), Kerr-uniqueness consistent.",
+    "relevance": "GW250114 (LIGO Hanford + Livingston, 14 January 2025) was detected with a network matched-filter SNR of 80, the highest of any compact-binary signal to date. The improved instrumental sensitivity over the past decade allowed the LIGO-Virgo-KAGRA collaboration to extract horizon areas before and afte",
+    "ref": "Hawking PRL 26 (1971); LIGO-Virgo-KAGRA Phys. Rev. Lett. (2025), arXiv:2509.08054",
+    "existing_link_types": []
+  },
+  {
+    "id": "bf_compiler",
+    "file": "PhysProof/Foundations/ItFromBit/Compiler.lean",
+    "label": "BF Compiler",
+    "desc": "Compilation of register machine instructions to Brainfuck, including \\",
+    "relevance": "The compiler is the bridge between the register machine model \\",
+    "ref": "Boehm (1964); Mueller (1993), BF Turing completeness",
+    "existing_link_types": [
+      "wiki"
+    ]
+  },
+  {
+    "id": "gap_corr_structure_native",
+    "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+    "label": "BF Gap Correctness -- native_decide Heavy",
+    "desc": "The slow-to-compile half of the bitmap correctness proof. Holds all native_decide verification proofs and BF input-insensitivity infrastructure.",
+    "relevance": "Isolates the expensive native_decide proofs so edits to the active proof targets do not trigger 25 min rebuilds.",
+    "ref": "GapDetector.lean lines 484-504",
+    "existing_link_types": []
+  },
+  {
+    "id": "bf_turing_complete",
+    "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+    "label": "Turing Completeness",
+    "desc": "Simulation infrastructure and proofs establishing BF as a \\",
+    "relevance": "Turing completeness means BF can simulate any computation -- \\",
+    "ref": "Boehm (1964); Mueller (1993), BF Turing completeness",
+    "existing_link_types": [
+      "wiki"
+    ]
+  },
+  {
+    "id": "connection",
+    "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+    "label": "Connections",
+    "desc": "Ehresmann connections as Lie-algebra-valued 1-forms on principal bundles",
+    "relevance": "The Yang-Mills gauge field IS a connection on a principal bundle. The connection 1-form \u03c9 satisfies equivariance R_g*\u03c9 = Ad(g\u207b\u00b9)\u2218\u03c9 and reproduces fundamental vector fields. The Yang-Mills action is defined in terms of the connection's curvature.",
+    "ref": "Kobayashi & Nomizu, Vol. I, Ch. II",
+    "existing_link_types": [
+      "mathlib",
+      "nlab",
+      "textbook",
+      "wikipedia"
+    ]
+  },
+  {
+    "id": "interactive_explore",
+    "file": "PhysProof/Interactive/Explore.lean",
+    "label": "Interactive Explorer",
+    "desc": "Interactive guided exploration of PhysProof -- type-directed physics queries, computable demonstrations, and validation examples",
+    "relevance": "The primary entry point for anyone wanting to interact with PhysProof. Demonstrates",
+    "ref": "PhysProof documentation",
+    "existing_link_types": []
+  },
+  {
+    "id": "schur_hadamard",
+    "file": "PhysProof/Mathlib/SchurHadamard.lean",
+    "label": "Schur Product Theorem (Hadamard)",
+    "desc": "Verbatim backport of Mathlib PR #37297 (Schur product theorem for Hadamard product). PhysProof is pinned to v4.30.0-rc1 which predates the PR.",
+    "relevance": "Matrix.PosSemidef.hadamard, Matrix.PosDef.hadamard, and the Kronecker-sandwich rewrites (dotProduct_hadamard_mulVec_eq_kronecker). Will be deleted when PhysProof upgrades past PR #37297.",
+    "ref": "Schur 1911; Mathlib PR #37297 by TJHeeringa",
+    "existing_link_types": []
+  },
+  {
+    "id": "maxwell",
+    "file": "PhysProof/Physics/Classical/Maxwell.lean",
+    "label": "Maxwell / U(1) Gauge",
+    "desc": "Maxwell's equations as U(1) Yang-Mills theory -- the simplest gauge theory",
+    "relevance": "Maxwell's equations are Yang-Mills with gauge group U(1). This is the validation case: if our framework can't reproduce classical electromagnetism, it can't handle non-abelian gauge theories. Also historically important -- Yang-Mills generalizes Maxwell.",
+    "ref": "Jackson, Classical Electrodynamics, Ch. 6",
+    "existing_link_types": [
+      "mathlib",
+      "textbook",
+      "wiki"
+    ]
+  },
+  {
+    "id": "ope",
+    "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+    "label": "Operator Product Expansion",
+    "desc": "OPE with finite coefficients",
+    "relevance": "",
+    "ref": "Wilson (1969)",
+    "existing_link_types": []
+  },
+  {
+    "id": "lattice_limit",
+    "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+    "label": "Lattice Mass Gap Limit",
+    "desc": "The lattice mass gap survives the continuum limit a \u2192 0.",
+    "relevance": "The central technical challenge of the constructive QFT approach to Yang-Mills:",
+    "ref": "",
+    "existing_link_types": []
+  },
+  {
+    "id": "finite_mass",
+    "file": "PhysProof/Targets/YangMillsMassGap.lean",
+    "label": "Finite Mass (m < \u221e)",
+    "desc": "Mass gap is finite",
+    "relevance": "",
+    "ref": "Jaffe & Witten",
+    "existing_link_types": []
+  },
+  {
+    "id": "graphene_qhe_test",
+    "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+    "label": "Graphene Half-Integer Quantum Hall Effect",
+    "desc": "Monolayer graphene anomalous quantum Hall sequence \u03c3_xy = 4(N + 1/2)\u00b7e\u00b2/h. Plateaus at filling factors \u03bd = \u00b12, \u00b16, \u00b110, ... (Novoselov et al. 2005, Zhang et al. 2005). Falsifier rejects conventional \u03bd=1 integer QHE for monolayer graphene.",
+    "relevance": "In 2005 two independent groups (Novoselov et al., Zhang et al., both Nature 438) reported a quantum Hall sequence in monolayer graphene that differs qualitatively from the integer QHE: plateaus occur at \u03bd = \u00b14(N + 1/2) = \u00b12, \u00b16, \u00b110, \u00b114, ..., never at integer \u03bd \u2264 1. The factor-4 degeneracy comes fr",
+    "ref": "Novoselov et al., Nature 438, 197 (2005); Zhang et al., Nature 438, 201 (2005); CODATA 2022",
+    "existing_link_types": []
+  },
+  {
+    "id": "cmb_test",
+    "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+    "label": "CMB & Cosmological Validation",
+    "desc": "Planck satellite CMB temperature and cosmological constant measurements",
+    "relevance": "The CMB temperature T = 2.7255 \u00b1 0.0006 K (Planck 2018) constrains the",
+    "ref": "Planck Collaboration, A&A 641, A6 (2020)",
+    "existing_link_types": []
+  },
+  {
+    "id": "heisenberg_metrology_test",
+    "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+    "label": "Heisenberg-Limit Metrology \u2014 NOON-State Phase Estimation",
+    "desc": "Four quantum-metrology benchmarks confronting the Heisenberg-limit phase-estimation bound \u0394\u03c6_HL = 1/N (Giovannetti-Lloyd-Maccone 2004) with experimental NOON-state interferometry \u2014 the standard quantum limit ratio \u0394\u03c6_SQL/\u0394\u03c6_HL = \u221aN at fixed N, the Mitchell 2004 N=3 three-photon NOON-state interference visibility (super-resolution), the Nagata 2007 N=4 four-entangled-photon phase sensitivity exceeding SQL, and the theoretical N=4 Heisenberg-to-SQL ratio 1/2. Pairs with QuantumSpeedLimitTest (Mandelstam-Tamm) and QuantumCloningTest (Bu\u017eek-Hillery) to round out the information-theoretic precision-bound triad.",
+    "relevance": "Quantum metrology asks how precisely a parameter (such as a phase shift \u03c6) can be estimated using N probes. Without entanglement, the standard quantum limit (SQL) gives \u0394\u03c6_SQL \u2265 1/\u221aN \u2014 the central-limit-theorem scaling for N independent measurements. With entanglement, the Heisenberg limit (HL) is \u0394",
+    "ref": "Giovannetti-Lloyd-Maccone Science 306 (2004); Mitchell-Lundeen-Steinberg Nature 429 (2004); Nagata et al. Science 316 (2007); Higgins et al. Nature 450 (2007)",
+    "existing_link_types": []
+  },
+  {
+    "id": "asymptotic_freedom_test",
+    "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+    "label": "Asymptotic Freedom Validation",
+    "desc": "Running of \u03b1_s from 1.78 GeV to 1 TeV \u2014 asymptotic freedom confirmed by LHC",
+    "relevance": "Asymptotic freedom (\u03b1_s \u2192 0 at high energy) is the defining property of",
+    "ref": "CMS Collaboration, Eur. Phys. J. C 75, 186 (2015); ATLAS (2024)",
+    "existing_link_types": []
+  },
+  {
+    "id": "electron_gminus2_test",
+    "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+    "label": "Electron g-2 Precision Test",
+    "desc": "Most precise test in physics -- electron anomalous magnetic moment agrees with QED to 13 significant figures",
+    "relevance": "The electron g-2 measurement (Fan et al. 2023) agrees with QED to 0.13 ppt, making it the most precise test of any physical theory. The slight tension between measurement and theory may indicate new physics beyond the Standard Model, or a discrepancy in the fine-structure constant from different ato",
+    "ref": "Fan et al. (2023), Aoyama et al. (2019)",
+    "existing_link_types": []
+  },
+  {
+    "id": "muon_gminus2_test",
+    "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+    "label": "Muon g-2 Anomaly",
+    "desc": "Muon anomalous magnetic moment -- 5\u03c3 tension between Fermilab measurement and SM prediction",
+    "relevance": "The muon g-2 anomaly (Fermilab 2023) shows a 5\u03c3 discrepancy with the Standard Model prediction, potentially indicating new physics beyond the SM. The measurement tests loop-level QFT predictions at the ~0.4 ppm level, probing virtual contributions from all SM particles and possibly undiscovered ones",
+    "ref": "Fermilab Muon g-2 Collaboration (2023), Aoyama et al. (2020)",
+    "existing_link_types": []
+  },
+  {
+    "id": "top_quark_test",
+    "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+    "label": "Top Quark Mass Validation",
+    "desc": "Top quark mass from CMS and ATLAS \u2014 heaviest fundamental particle with Yukawa \u2248 1",
+    "relevance": "The top quark mass m_t = 172.57 \u00b1 0.29 GeV is the heaviest fundamental particle, with a Yukawa coupling y_t \u2248 1 suggesting a special role in electroweak symmetry breaking. Its mass is a critical input for vacuum stability analysis and GUT predictions. CMS and ATLAS independent measurements agree, de",
+    "ref": "CMS (2024), ATLAS (2024), PDG 2024",
+    "existing_link_types": []
+  },
+  {
+    "id": "bousso_bound_test",
+    "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+    "label": "Bousso Covariant Entropy Bound \u2014 Egan-Lineweaver 2010",
+    "desc": "Four benchmarks testing the Bousso covariant entropy bound (Bousso 1999 JHEP 9907:004) against the observable-universe entropy budget of Egan & Lineweaver 2010 (ApJ 710:1825). The universe's total entropy \u2248 3.1e104 k_B nats (dominated by supermassive black holes at ~99.3%), and the Bousso bound at the cosmic event horizon \u2248 2.6e122 k_B. The ratio \u2248 1.2e-18 shows the observable universe sits 18 orders of magnitude below the covariant entropy ceiling. Plus a structural witness that Schwarzschild black holes saturate the Bousso bound exactly (S_BH = A/4).",
+    "relevance": "Bousso's covariant entropy bound (1999) generalizes Bekenstein's original 1973 entropy bound to arbitrary spacetimes via null hypersurfaces (light-sheets). The conjecture \u2014 now a theorem under the null energy condition (Flanagan, Marolf, Wald 2000) \u2014 is that on any light-sheet L with initial cross-s",
+    "ref": "Bousso JHEP 9907 (1999); Egan-Lineweaver ApJ 710 (2010); Bekenstein Phys Rev D 7 (1973); Hawking CMP 43 (1975)",
+    "existing_link_types": []
+  },
+  {
+    "id": "spin_network_test",
+    "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+    "label": "LQG Spin Network \u2014 Area Quantization Self-Measurement",
+    "desc": "Numeric self-measurements exposing the minimal-spin content of session 254's `areaSpectrum_discrete` theorem and the Barbero-Immirzi parameter from black-hole entropy matching.",
+    "relevance": "Session 254 proved `areaSpectrum_discrete` \u2014 the Loop Quantum Gravity prediction that every nonzero area eigenvalue on a spin-network state lies above the area gap `A_gap = 8\u03c0 \u03b3 \u2113_P\u00b2 \u221a(3/4)` from the minimum-spin-1/2 edge. This file publishes the discrete integer content of that proof (minimum nonze",
+    "ref": "Rovelli & Smolin (1995), Ashtekar & Lewandowski (1997), Meissner (2004), session 254 journal",
+    "existing_link_types": []
+  },
+  {
+    "id": "teleportation_test",
+    "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+    "label": "Quantum Teleportation Validation",
+    "desc": "Pan group 1400km teleportation \u2014 Born rule probabilities validated operationally",
+    "relevance": "Yin et al. (Science 356, 2017) demonstrated quantum teleportation with",
+    "ref": "Yin et al., Science 356, 1140-1144 (2017); Ren et al. (2017)",
+    "existing_link_types": []
+  }
+]

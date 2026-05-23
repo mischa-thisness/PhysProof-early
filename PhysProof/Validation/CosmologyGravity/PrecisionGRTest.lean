@@ -11,6 +11,9 @@ relevance: General Relativity passes precision tests at the 10^-5 level in the s
 diffRationale: Four Measurement structures + four TestablePrediction instances + four consistency theorems, each closed by norm_num after unfolding. No sorrys, no axiom dependencies beyond the kernel.
 ref: Will (2014), Bertotti et al. (2003), Williams et al. (2012), Weisberg-Huang (2016), Abbott et al. (2017)
 url: https://doi.org/10.12942/lrr-2014-4
+links:
+  - Will 2014: The Confrontation between General Relativity and Experiment | https://arxiv.org/abs/1403.7377 | paper
+  - Williams Turyshev Boggs 2012: Lunar Laser Ranging Tests of the Equivalence Principle | https://arxiv.org/abs/1203.2150 | paper
 integrity: 100
 findings: 0
 contagion: 0

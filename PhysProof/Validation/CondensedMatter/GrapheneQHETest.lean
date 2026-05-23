@@ -11,6 +11,8 @@ relevance: In 2005 two independent groups (Novoselov et al., Zhang et al., both 
 diffRationale: Four Measurement structures + four TestablePrediction instances + four consistency theorems + one "no ν=1 plateau in monolayer graphene" falsifier + one band-disjointness theorem. All numeric facts are rational inequalities closed by norm_num. No new axioms, no sorrys. Explicit `domain: condensed_matter` YAML override for the extractor (prefix "Graphene" is not in DOMAIN_RULES).
 ref: Novoselov et al., Nature 438, 197 (2005); Zhang et al., Nature 438, 201 (2005); CODATA 2022
 url: https://doi.org/10.1038/nature04233
+links:
+  - Zhang-Tan-Stormer-Kim 2005: Experimental Observation of Quantum Hall Effect and Berry's Phase in Graphene | https://arxiv.org/abs/cond-mat/0509355 | paper
 integrity: 100
 findings: 0
 contagion: 0

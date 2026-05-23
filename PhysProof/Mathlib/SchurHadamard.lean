@@ -14,6 +14,8 @@ blockedBy:
 desc: Verbatim backport of Mathlib PR #37297 (Schur product theorem for Hadamard product). PhysProof is pinned to v4.30.0-rc1 which predates the PR.
 relevance: Matrix.PosSemidef.hadamard, Matrix.PosDef.hadamard, and the Kronecker-sandwich rewrites (dotProduct_hadamard_mulVec_eq_kronecker). Will be deleted when PhysProof upgrades past PR #37297.
 ref: Schur 1911; Mathlib PR #37297 by TJHeeringa
+links:
+  - Choudhury-Vishwakarma 2020: Sharp nonzero lower bounds for the Schur product theorem | https://arxiv.org/abs/1910.03537 | paper
 integrity: 100
 findings: 0
 contagion: 0

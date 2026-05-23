@@ -10,6 +10,9 @@ desc: Josephson constant K_J = 2e/h and the AC Josephson effect — the condense
 relevance: The Josephson relation V = h f / (2e) links a macroscopic voltage to a microwave frequency via two fundamental constants, with no unknown material parameter. Since the SI 2019 redefinition K_J = 2e/h is an exact number, so every Josephson voltage standard IS a derivation of the volt. The 1988 CGPM recommendation K_J-90 = 483597.9 +- 0.2 GHz/V is consistent with the modern exact value 483597.848 GHz/V, demonstrating a half-century convergence of metrological precision. Deaver-Fairbank (1961) first observed flux quantization Phi_0 = h/(2e) directly.
 ref: Josephson (1962), Shapiro (1963), Deaver-Fairbank (1961)
 url: https://en.wikipedia.org/wiki/Josephson_effect
+links:
+  - Josephson 1962: Possible new effects in superconductive tunnelling | https://doi.org/10.1016/0031-9163(62)91369-0 | paper
+  - Shapiro 1963: Josephson currents in superconducting tunneling — the effect of microwaves and other observations | https://doi.org/10.1103/PhysRevLett.11.80 | paper
 integrity: 100
 findings: 0
 contagion: 0

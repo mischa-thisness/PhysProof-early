@@ -1,0 +1,278 @@
+[
+  {
+    "id": "special_orthogonal",
+    "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+    "label": "Special Orthogonal Groups",
+    "desc": "SO(n) as a matrix Lie group with the SU(2) to SO(3) double cover",
+    "relevance": "SO(3) = SU(2)/Z_2 describes spatial rotations. The double cover SU(2) -> SO(3) is fundamental for spin in quantum mechanics.",
+    "ref": "Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1-3",
+    "existing_link_types": [
+      "textbook",
+      "wikipedia"
+    ]
+  },
+  {
+    "id": "analytic_vector",
+    "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+    "label": "Analytic Vectors & Nelson's Theorem",
+    "desc": "Nelson's analytic-vector criterion for essential self-adjointness; standard route to verify the Wightman positivity-of-energy axiom for symmetric Hamiltonians defined on a dense core",
+    "relevance": "Nelson's theorem is the textbook route to upgrade a symmetric operator on a convenient dense core (e.g. C\u2080^\u221e, smooth compactly-supported states) to an essentially self-adjoint operator. Without this lift, Stone's theorem does not give unitary time evolution and the spectral theorem cannot be invoked",
+    "ref": "Reed & Simon Vol. II, Thm X.39 (Nelson 1959)",
+    "existing_link_types": [
+      "source",
+      "wiki"
+    ]
+  },
+  {
+    "id": "semigroup",
+    "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
+    "label": "C\u2080-Semigroups",
+    "desc": "Strongly continuous one-parameter semigroups \u2014 core definitions and generator theory",
+    "relevance": "C\u2080-semigroups generalize unitary groups to dissipative systems. Used in constructive QFT for Euclidean (imaginary time) evolution. The Hille-Yosida generation theorem is in HilleYosida.lean.",
+    "ref": "Engel & Nagel, One-Parameter Semigroups, Ch. II",
+    "existing_link_types": [
+      "edu",
+      "mathlib",
+      "source",
+      "wiki"
+    ]
+  },
+  {
+    "id": "mathlib_debt",
+    "file": "PhysProof/Axioms/MathLibDebt.lean",
+    "label": "In-House Build Queue (a.k.a. Mathlib-Debt Registry)",
+    "desc": "Registry of in-house build-queue axioms (Yang-Mills charter). Name preserved for #print axioms continuity.",
+    "relevance": "In-house build queue. Each entry names a PhysProof file + LOC (charter \u00a71).",
+    "ref": "Reed & Simon Vol. II, Ch. X.7; docs/YANG-MILLS-CONSTRUCTION.md (charter, session 397)",
+    "existing_link_types": [
+      "book",
+      "doc",
+      "wiki"
+    ]
+  },
+  {
+    "id": "computable_real",
+    "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+    "label": "Computable Reals",
+    "desc": "Real numbers as programs producing \u211a approximations with certified Cauchy rate \u2014 the foundational type for computable physics",
+    "relevance": "Classical.choice enters physics through \u211d. ComputableReal provides an alternative where every real number IS a computation (a program \u2115 \u2192 \u211a). The single noncomputable crossing point (toReal) makes the boundary between computation and classical math explicit and formal.",
+    "ref": "Weihrauch, Computable Analysis (2000)",
+    "existing_link_types": []
+  },
+  {
+    "id": "convention",
+    "file": "PhysProof/Foundations/Convention.lean",
+    "label": "Conventions",
+    "desc": "Metric signature, index conventions, and Levi-Civita symbol for spacetime",
+    "relevance": "Consistent conventions (mostly-minus vs mostly-plus metric) affect every formula. The Yang-Mills action requires a specific metric signature choice.",
+    "ref": "Peskin & Schroeder, Appendix",
+    "existing_link_types": [
+      "book",
+      "mathlib",
+      "wiki"
+    ]
+  },
+  {
+    "id": "information_thermodynamic_triangle",
+    "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+    "label": "Information-Thermodynamic Triangle \u2014 Landauer / Szilard / Mandelstam-Tamm",
+    "desc": "Structural module formalising the session-271 observation that three information-theoretic bounds in PhysProof \u2014 Landauer (energy per bit erasure), Szilard/Maxwell-demon (work per bit extraction), and Mandelstam-Tamm (time per bit orthogonalization) \u2014 share a common mathematical fixed point. Sides 1 and 2 use the same constant `kT ln 2`; side 3 uses the \u210f-action analog `\u03c0\u210f/(2\u0394E)`. This file imports the three validation modules and proves numeric parity between the Jun 2014 Landauer saturation and the Szilard theoretical ceiling via rational normalization.",
+    "relevance": "PhysProof's validation arc across sessions 262-272 produced a large collection of DOI-backed benchmark files. Three of them \u2014 LandauerTest.lean (session 226), InformationEngineTest.lean (session 271), QuantumSpeedLimitTest.lean (session 271) \u2014 together witness a structural unity: the kT ln 2 / \u03c0\u210f/(2",
+    "ref": "Landauer IBM J. Res. Dev. 5 (1961); Szilard Z. Phys. 53 (1929); Mandelstam-Tamm 1945",
+    "existing_link_types": []
+  },
+  {
+    "id": "gap_corr_frames",
+    "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean",
+    "label": "BF Gap Correctness -- Scan Loop Frames",
+    "desc": "Scan-loop frame-condition proofs. Shows each iteration of the bitmap scan loop only modifies cells at the pointer position, so cells 8, 9, 11 are preserved.",
+    "relevance": "Frame conditions let the main correctness proof combine the scan-loop post-state (cell 10 only) with the initial-state identity on untouched cells.",
+    "ref": "GapDetector.lean lines 484-504",
+    "existing_link_types": []
+  },
+  {
+    "id": "bf_interpreter",
+    "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+    "label": "BF Interpreter",
+    "desc": "Fuel-bounded BF interpreter with soundness proof: every interpreter step corresponds to a formal BFStep derivation",
+    "relevance": "Bridges the gap between executable computation and formal semantics. The soundness proof ensures that #eval demonstrations are logically meaningful, not just empirically correct.",
+    "ref": "Standard interpreter correctness technique",
+    "existing_link_types": [
+      "mathlib",
+      "wiki"
+    ]
+  },
+  {
+    "id": "qd_quantum_info_bridge",
+    "file": "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
+    "label": "QuantumInfo Bridge",
+    "desc": "Bridge between PhysProof's basis-free quantum information types and \\",
+    "relevance": "Lean-QuantumInfo (Timeroot) provides a rich quantum information library \\",
+    "ref": "Timeroot, Lean-QuantumInfo (2024-2026)",
+    "existing_link_types": [
+      "code",
+      "wiki"
+    ]
+  },
+  {
+    "id": "principal_bundle",
+    "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+    "label": "Principal G-Bundles",
+    "desc": "Principal fiber bundles with structure group G and free transitive G-action on fibers",
+    "relevance": "Yang-Mills theory is formulated on a principal G-bundle P \u2192 M. The gauge field (connection) lives on P, and the curvature (field strength) is a geometric object on P. Without principal bundles, the Yang-Mills equations have no geometric meaning.",
+    "ref": "Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I, Ch. I-II",
+    "existing_link_types": [
+      "mathlib",
+      "nlab",
+      "textbook",
+      "wikipedia"
+    ]
+  },
+  {
+    "id": "iterated_tensor",
+    "file": "PhysProof/Mathlib/IteratedTensor.lean",
+    "label": "Iterated Tensor Power (IPS)",
+    "desc": "n-fold iterated tensor product h^(\u2297n) of an inner product space with itself, equipped with the induced InnerProductSpace structure via `Nat.rec` over a bundled TensorWithIPS carrier.",
+    "relevance": "Plugs a concrete Mathlib gap. Mathlib has PiTensorProduct but no InnerProductSpace instance; TensorProduct.InnerProductSpace only bi-tensors at a time. This recursive construction is the upstream prerequisite for the Fock space symmetric/exterior powers.",
+    "ref": "Reed & Simon Vol. II, Ch. X.7",
+    "existing_link_types": []
+  },
+  {
+    "id": "hamiltonian",
+    "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
+    "label": "Hamiltonian Mechanics",
+    "desc": "Legendre transform, Hamilton's equations, and symplectic structure",
+    "relevance": "The Hamiltonian generates time evolution in both classical and quantum mechanics. The Yang-Mills Hamiltonian is the operator whose spectrum defines the mass gap. Canonical quantization starts from Hamiltonian mechanics.",
+    "ref": "Arnold, Mathematical Methods of Classical Mechanics, Ch. 8-9",
+    "existing_link_types": [
+      "mathlib",
+      "textbook",
+      "wiki"
+    ]
+  },
+  {
+    "id": "crystal_lattice",
+    "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
+    "label": "Crystal Lattice",
+    "desc": "Bravais lattice, reciprocal lattice, Brillouin zone, periodic potential",
+    "relevance": "Foundation for all solid-state physics -- periodic structures that produce band gaps",
+    "ref": "Ashcroft & Mermin, Solid State Physics, Ch. 4-5",
+    "existing_link_types": [
+      "edu",
+      "mathlib",
+      "wiki"
+    ]
+  },
+  {
+    "id": "stress_tensor",
+    "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+    "label": "Stress-Energy Tensor",
+    "desc": "Conserved T_uv",
+    "relevance": "",
+    "ref": "Jaffe & Witten",
+    "existing_link_types": []
+  },
+  {
+    "id": "hilbert_qm",
+    "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+    "label": "Hilbert Space QM",
+    "desc": "States as vectors, observables as self-adjoint operators, Born rule for measurement",
+    "relevance": "Quantum mechanics on Hilbert spaces is the foundation of QFT. The Wightman axioms require a Hilbert space with a vacuum vector and a unitary representation of the Poincare group. Understanding QM is prerequisite to understanding QFT.",
+    "ref": "von Neumann, Mathematical Foundations of Quantum Mechanics",
+    "existing_link_types": [
+      "mathlib",
+      "textbook",
+      "wiki"
+    ]
+  },
+  {
+    "id": "condensed_matter_classics_test",
+    "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+    "label": "Condensed-Matter Classics \u2014 Lambda Point, BKT, Debye, Coherence Length",
+    "desc": "Five condensed-matter classics \u2014 superfluid helium-4 lambda transition temperature T_\u03bb = 2.1768 K (Donnelly & Barenghi 1998), the original 1980 von Klitzing quantum-Hall measurement R_K = 25812.8 \u00b1 0.2 \u03a9, the Debye temperature of copper \u03b8_D = 343 K (Martin 1960), the Bishop & Reppy 1978 observation of the Kosterlitz-Thouless universal superfluid-density jump in 2D \u2074He films, and the Pippard/BCS coherence length of aluminum \u03be\u2080 = 1600 nm.",
+    "relevance": "Five textbook-grade condensed-matter benchmarks fill historical anchors that were missing from the domain: (a) Donnelly-Barenghi 1998 J. Phys. Chem. Ref. Data 27 reports the lambda point at saturated vapor pressure as 2.1768 K \u2014 the defining critical temperature of the He-I \u2192 He-II superfluid transi",
+    "ref": "Donnelly & Barenghi, J. Phys. Chem. Ref. Data 27, 1217 (1998); von Klitzing et al., PRL 45, 494 (1980); Martin, Can. J. Phys. 38, 17 (1960); Bishop & Reppy, PRL 40, 1727 (1978); Tinkham, Introduction to Superconductivity (Dover, 2nd ed., 2004)",
+    "existing_link_types": []
+  },
+  {
+    "id": "black_hole_shadow_test",
+    "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+    "label": "Black Hole Shadows \u2014 EHT M87* & Sgr A* vs Kerr Geometry",
+    "desc": "Three black-hole-shadow benchmarks confronting Kerr general relativity with millimeter-VLBI measurements \u2014 Event Horizon Telescope 2019 M87* ring diameter 42 \u00b1 3 \u03bcas, EHT 2022 Sgr A* ring diameter 51.8 \u00b1 2.3 \u03bcas, and the Kerr theoretical shadow coefficient \u221a27 \u2248 5.196 in units of GM/c\u00b2 (Bardeen 1973 for Schwarzschild; slightly spin-dependent for Kerr). Plus a Popper falsifier: any measured diameter > 100 \u03bcas for M87* would invalidate the Kerr-mass-distance triple.",
+    "relevance": "The Event Horizon Telescope (EHT) is a global mm-VLBI network that images the apparent event horizon of supermassive black holes at angular resolutions of ~20 \u03bcas. General relativity predicts a dark \"shadow\" surrounded by a bright photon ring whose angular diameter, for a Kerr black hole of mass M a",
+    "ref": "EHT Collaboration ApJL 875 (2019); EHT Collaboration ApJL 930 (2022); Bardeen 1973 in Black Holes (Les Houches)",
+    "existing_link_types": []
+  },
+  {
+    "id": "precision_gr_test",
+    "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+    "label": "Precision Tests of General Relativity",
+    "desc": "Solar-system PPN parameters, binary-pulsar orbital decay, and the speed of gravitational waves \u2014 four benchmark agreements of measured values with general relativity.",
+    "relevance": "General Relativity passes precision tests at the 10^-5 level in the solar system (PPN \u03b3 and \u03b2 from Cassini Shapiro delay and Lunar Laser Ranging), at the 10^-3 level in binary-pulsar orbital decay (Hulse-Taylor PSR B1913+16), and at the 10^-15 level in the speed of gravitational waves (GW170817 + GR",
+    "ref": "Will (2014), Bertotti et al. (2003), Williams et al. (2012), Weisberg-Huang (2016), Abbott et al. (2017)",
+    "existing_link_types": []
+  },
+  {
+    "id": "landauer_test",
+    "file": "PhysProof/Validation/LandauerTest.lean",
+    "label": "Landauer Erasure Validation",
+    "desc": "Experimental verification of Landauer's principle \u2014 bits cost energy",
+    "relevance": "B\u00e9rut et al. (Nature 483, 2012) directly measured the kT ln 2 energy cost",
+    "ref": "B\u00e9rut et al., Nature 483, 187-189 (2012); Jun et al. (2014)",
+    "existing_link_types": []
+  },
+  {
+    "id": "cp_violation_test",
+    "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+    "label": "CP Violation & CKM Matrix",
+    "desc": "CKM matrix elements and Jarlskog invariant \u2014 CP violation and matter-antimatter asymmetry",
+    "relevance": "CP violation is necessary for baryogenesis (explaining why there is more matter than antimatter). The CKM matrix parametrizes flavor mixing in the Standard Model; its unitarity is a precision test of three-generation structure. The Jarlskog invariant J > 0 is the necessary and sufficient condition f",
+    "ref": "PDG 2024, Cabibbo (1963), Kobayashi-Maskawa (1973)",
+    "existing_link_types": []
+  },
+  {
+    "id": "higgs_test",
+    "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+    "label": "Higgs Boson Mass Validation",
+    "desc": "ATLAS+CMS combined Higgs boson mass measurement from CERN LHC",
+    "relevance": "The Higgs boson mass m_H = 125.25 \u00b1 0.17 GeV (ATLAS+CMS combined, Nature 607,",
+    "ref": "ATLAS & CMS Collaborations, Nature 607, 52-59 (2022)",
+    "existing_link_types": []
+  },
+  {
+    "id": "quark_mass_test",
+    "file": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
+    "label": "Quark Mass Spectrum",
+    "desc": "PDG quark masses \u2014 mass hierarchy and isospin breaking ratios",
+    "relevance": "The quark mass hierarchy (m_u < m_d < m_s << m_c < m_b) is a fundamental input to QCD and the mass gap problem. The light quark masses determine the pion mass via chiral perturbation theory, while the up-down mass difference drives isospin breaking. The non-zero up quark mass rules out the classic s",
+    "ref": "PDG 2024, Workman et al.",
+    "existing_link_types": []
+  },
+  {
+    "id": "bekenstein_test",
+    "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+    "label": "Bekenstein Test",
+    "desc": "Bekenstein bound validation with Sgr A* and M87* black hole entropy data",
+    "relevance": "Black holes are the most information-dense objects in nature -- they exactly saturate the Bekenstein bound S = 2*pi*R*E. This file encodes EHT mass measurements for Sgr A* and M87*, defines the Bekenstein-Hawking entropy formula S_BH = 4*pi*M^2, and proves that Schwarzschild black holes saturate the",
+    "ref": "Bekenstein (1973), Hawking (1975), EHT Collaboration (2019, 2022)",
+    "existing_link_types": []
+  },
+  {
+    "id": "myrheim_meyer_high_dim_test",
+    "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+    "label": "Myrheim-Meyer Chain Ratio \u2014 High-Dimensional Extension (d=5,6,7)",
+    "desc": "Rational closed-form values of the Myrheim-Meyer chain-abundance ratio f(d) for a causal set sprinkled into d-dimensional Minkowski, extended to d=5, d=6, d=7 as benchmark entries, plus a triple-band-disjointness falsifier excluding dimension-ambiguity.",
+    "relevance": "Extends MyrheimMeyerTest.lean (d=2, d=4) to higher dimensions d=5, d=6, d=7. The Myrheim-Meyer ratio f(d) = \u0393(d+1)\u00b7\u0393(d-1) / (4\u00b7\u0393(2d-1)) is the causal-set dimension estimator derived by Myrheim (CERN-TH-2538, 1978) and Meyer (PhD thesis, 1988). This file publishes f(5) = 1/224, f(6) = 1/840, and f(7)",
+    "ref": "Myrheim (1978, CERN-TH-2538), Meyer (1988 PhD thesis MIT), Reid (2003 PRD 67, 024034), Bombelli-Henson-Sorkin (2009 Mod.Phys.Lett.A 24, 2579), Surya (2019 Living Rev. Relativ. 22, 5)",
+    "existing_link_types": []
+  },
+  {
+    "id": "quantum_algorithm_benchmarks_test",
+    "file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+    "label": "Quantum-Algorithm Benchmarks \u2014 Grover, Heisenberg, Magic-State",
+    "desc": "Three canonical quantum-algorithm bounds confronted with experimental data \u2014 Grover's (pi/4) sqrt(N/M) iteration count vs the IBM/IonQ 3-qubit Grover realization (Figgatt et al. 2017), Heisenberg-limited phase estimation vs Higgs-Wiseman multipass NOON-state scaling exponent (Higgins et al. 2007), and the Bravyi-Kitaev 15-to-1 magic-state distillation input-fidelity threshold confronted with a superconducting-qubit protocol-validation experiment (Ye et al. 2023).",
+    "relevance": "Quantum algorithms provide three of the cleanest structural predictions in quantum information. Grover's 1996 algorithm proves a quadratic speedup for unstructured search: the optimal number of oracle queries is (pi/4) sqrt(N/M) for M marked items in a database of size N, and Bennett-Bernstein-Brass",
+    "ref": "Grover STOC 1996; Bennett-Bernstein-Brassard-Vazirani SIAM J. Comput. 26 (1997); Figgatt et al. Nature Comms 8 (2017); Higgins et al. Nature 450 (2007); Bravyi-Kitaev PRA 71 (2005); Ye et al. Nature 616 (2023)",
+    "existing_link_types": []
+  }
+]

@@ -10,6 +10,9 @@ desc: PDG quark masses — mass hierarchy and isospin breaking ratios
 relevance: The quark mass hierarchy (m_u < m_d < m_s << m_c < m_b) is a fundamental input to QCD and the mass gap problem. The light quark masses determine the pion mass via chiral perturbation theory, while the up-down mass difference drives isospin breaking. The non-zero up quark mass rules out the classic strong CP solution.
 ref: PDG 2024, Workman et al.
 url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-quark-masses.pdf
+links:
+  - Antonelli Cirigliano et al. 2024: Updated running quark and lepton parameters at various scales | https://arxiv.org/abs/2510.01312 | paper
+  - Pich 2024: Chiral perturbation theory | https://arxiv.org/abs/2410.21912 | paper
 integrity: 100
 findings: 0
 contagion: 0

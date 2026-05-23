@@ -10,6 +10,10 @@ desc: Validates digital spacetime models against Holometer null result and Planc
 relevance: If spacetime is emergent from bits (Wheeler's "It from Bit"), it might exhibit
   noise at the Planck scale. The Fermilab Holometer measured no such noise, constraining
   models where digital spacetime has observable holographic fluctuations.
+links:
+  - Hogan 2009: Holographic Noise in Interferometers | https://arxiv.org/abs/0905.4803 | paper
+  - Chou et al. 2016: The Holometer — An Instrument to Probe Planckian Quantum Geometry | https://arxiv.org/abs/1611.08265 | paper
+  - Chou et al. 2017: Interferometric Constraints on Quantum Geometrical Shear Noise Correlations | https://arxiv.org/abs/1703.08503 | paper
 ---
 /- @experiment
 - name: planck_length_codata

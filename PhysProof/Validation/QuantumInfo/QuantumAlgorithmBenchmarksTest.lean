@@ -11,6 +11,10 @@ relevance: Quantum algorithms provide three of the cleanest structural predictio
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + one falsifier (iteration count strictly below optimum is inconsistent with Grover). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since iteration count, scaling exponent, and fidelity are all dimensionless.
 ref: Grover STOC 1996; Bennett-Bernstein-Brassard-Vazirani SIAM J. Comput. 26 (1997); Figgatt et al. Nature Comms 8 (2017); Higgins et al. Nature 450 (2007); Bravyi-Kitaev PRA 71 (2005); Ye et al. Nature 616 (2023)
 url: https://doi.org/10.1038/s41467-017-01904-7
+links:
+  - Figgatt et al. 2017: Complete 3-Qubit Grover Search on a Programmable Quantum Computer | https://arxiv.org/abs/1703.10535 | paper
+  - Higgins et al. 2007: Entanglement-free Heisenberg-limited phase estimation | https://arxiv.org/abs/0709.2996 | paper
+  - Bennett Bernstein Brassard Vazirani 1997: Strengths and Weaknesses of Quantum Computing | https://arxiv.org/abs/quant-ph/9701001 | paper
 integrity: 100
 findings: 0
 contagion: 0

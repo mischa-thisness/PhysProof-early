@@ -10,6 +10,9 @@ relevance: Every physical prediction is a CertifiedApprox — a rational number 
 diffRationale: Structure definition and basic operations are straightforward. Error propagation uses only the triangle inequality. The mul operation requires auxiliary bounds.
 ref: Tucker, Validated Numerics (2011)
 url: https://en.wikipedia.org/wiki/Validated_numerics
+links:
+  - Tucker 2011: Validated Numerics — A Short Introduction to Rigorous Computations | https://www.jstor.org/stable/j.ctvcm4g18 | book
+  - Immler 2018: A verified ODE solver and the Lorenz attractor | https://doi.org/10.1007/s10817-017-9448-y | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -20,6 +20,7 @@ links:
   - Folland, Quantum Field Theory | https://bookstore.ams.org/surv-149 | textbook
   - Mathlib: Lp spaces | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Function/LpSpace.html | mathlib
   - Mathlib: Deriv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/Deriv/Basic.html | mathlib
+  - Geloun-Hounkonnou 2012: The Dirac factorization method and the harmonic oscillator | https://arxiv.org/abs/1203.2526 | paper
 integrity: 100
 findings: 0
 contagion: 0

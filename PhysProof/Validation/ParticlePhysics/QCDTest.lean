@@ -10,6 +10,9 @@ desc: Validates the strong coupling constant and proton mass against theoretical
 relevance: The proton mass is the physical manifestation of the Yang-Mills mass gap — 99%
   of its mass comes from QCD binding energy (the gap), not quark masses. This file
   formalizes PDG 2024 measurements and their consistency with a positive spectral gap.
+links:
+  - Workman et al. (Particle Data Group) 2024: Review of particle physics | https://doi.org/10.1103/PhysRevD.110.030001 | paper
+  - d'Enterria et al. 2024: The strong coupling constant — state of the art and the decade ahead | https://arxiv.org/abs/2404.13618 | paper
 ---
 /- @experiment
 - name: strong_coupling_mz

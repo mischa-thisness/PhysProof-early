@@ -17,6 +17,8 @@ links:
   - Reversible cellular automaton (Wikipedia) | https://en.wikipedia.org/wiki/Reversible_cellular_automaton | wiki
   - Digital physics (Wikipedia) | https://en.wikipedia.org/wiki/Digital_physics | wiki
   - Conservation of information (Wikipedia) | https://en.wikipedia.org/wiki/Unitarity_(physics) | wiki
+  - Zuse 1969: Rechnender Raum (Calculating Space) | https://doi.org/10.1007/978-3-663-02723-2 | paper
+  - Zuse 1982: The computing universe | https://doi.org/10.1007/BF02650187 | paper
 integrity: 100
 findings: 0
 contagion: 0

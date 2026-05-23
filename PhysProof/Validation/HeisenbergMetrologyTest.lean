@@ -11,6 +11,9 @@ relevance: Quantum metrology asks how precisely a parameter (such as a phase shi
 diffRationale: Four Measurement structures + four TestablePrediction instances + four consistency theorems + two cross-bound theorems (HL < SQL ordering at fixed N, sub-SQL phase-sensitivity scaling) + one Popper-style falsifier (Δφ < Heisenberg limit violates GLM 2004). All numeric facts are rational approximations: 1/√4 = 1/2 exact, √3 ≈ 1.7321 to 4-digit precision (sci → SQL/HL ratio at N=3), and reported visibilities/sensitivities. Containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all observables are dimensionless ratios (visibility, sensitivity multiple).
 ref: Giovannetti-Lloyd-Maccone Science 306 (2004); Mitchell-Lundeen-Steinberg Nature 429 (2004); Nagata et al. Science 316 (2007); Higgins et al. Nature 450 (2007)
 url: https://doi.org/10.1126/science.1104149
+links:
+  - Nagata-Okamoto-OBrien-Sasaki-Takeuchi 2007: Beating Standard Quantum Limit with Four Entangled Photons | https://arxiv.org/abs/0708.1385 | paper
+  - Higgins-Berry-Bartlett-Wiseman-Pryde 2007: Entanglement-free Heisenberg-limited phase estimation | https://arxiv.org/abs/0709.2996 | paper
 integrity: 100
 findings: 0
 contagion: 0

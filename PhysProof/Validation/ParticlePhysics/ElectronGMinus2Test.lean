@@ -10,6 +10,9 @@ desc: Most precise test in physics -- electron anomalous magnetic moment agrees 
 relevance: The electron g-2 measurement (Fan et al. 2023) agrees with QED to 0.13 ppt, making it the most precise test of any physical theory. The slight tension between measurement and theory may indicate new physics beyond the Standard Model, or a discrepancy in the fine-structure constant from different atomic species.
 ref: Fan et al. (2023), Aoyama et al. (2019)
 url: https://doi.org/10.1103/PhysRevLett.130.071801
+links:
+  - Fan-Myers-Sukra-Gabrielse 2023: Measurement of the Electron Magnetic Moment | https://arxiv.org/abs/2209.13084 | paper
+  - Aoyama-Hayakawa-Kinoshita-Nio 2012: Tenth-Order QED Contribution to the Electron g-2 | https://arxiv.org/abs/1205.5368 | paper
 integrity: 100
 findings: 0
 contagion: 0

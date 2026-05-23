@@ -20,6 +20,8 @@ links:
   - Hormander, Analysis of Linear PDOs | https://doi.org/10.1007/978-3-642-61497-2 | book
   - Rudin, Functional Analysis | https://doi.org/10.1007/978-3-642-61497-2 | book
   - Distribution (mathematics) (Wikipedia) | https://en.wikipedia.org/wiki/Distribution_(mathematics) | wiki
+  - Doll 2025: Formalizing Schwartz Functions and Tempered Distributions | https://arxiv.org/abs/2510.24060 | paper
+  - Bahouri-Fermanian-Gallagher: Tempered distributions and Fourier transform on the Heisenberg group | https://www.numdam.org/articles/10.5802/ahl.1/ | paper
 integrity: 100
 findings: 0
 contagion: 0

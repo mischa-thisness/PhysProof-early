@@ -19,6 +19,8 @@ links:
   - Mathlib: FiberBundle | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Basic.html | mathlib
   - Kobayashi & Nomizu, Foundations of Differential Geometry | https://www.wiley.com/en-us/Foundations+of+Differential+Geometry,+Volume+1-p-9780471157335 | textbook
   - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
+  - Marsh 2016: Mathematics for Physics — Gauge Theories on Principal Bundles | https://arxiv.org/abs/hep-th/0611201 | paper
+  - Catren 2014: Geometric foundations of classical Yang–Mills theory | https://arxiv.org/abs/physics/0005051 | paper
 integrity: 100
 findings: 0
 contagion: 0

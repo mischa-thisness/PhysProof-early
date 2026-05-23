@@ -20,6 +20,8 @@ links:
   - Olver, Applications of Lie Groups to Differential Equations | https://doi.org/10.1007/978-1-4684-0274-2 | textbook
   - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
   - Mathlib: Deriv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/Deriv/Basic.html | mathlib
+  - Bowman & Kosmann-Schwarzbach 2010: The Noether Theorems: Invariance and Conservation Laws in the 20th Century | https://doi.org/10.1007/978-0-387-87868-3 | paper
+  - Brown 2020: Do symmetries 'explain' conservation laws? The modern converse | https://arxiv.org/abs/2010.10909 | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -21,6 +21,8 @@ links:
   - Mathlib: MulAction | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Defs.html | mathlib
   - Kobayashi & Nomizu, Foundations of Differential Geometry | https://www.wiley.com/en-us/Foundations+of+Differential+Geometry,+Volume+1-p-9780471157335 | textbook
   - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
+  - Weatherall 2014: Fiber bundles, Yang-Mills theory, and general relativity | https://arxiv.org/abs/1411.3281 | paper
+  - Catren 2008: Geometric foundations of classical Yang-Mills theory | https://arxiv.org/abs/0807.4222 | paper
 integrity: 100
 findings: 0
 contagion: 0

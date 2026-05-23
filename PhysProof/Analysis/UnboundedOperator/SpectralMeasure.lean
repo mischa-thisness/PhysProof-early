@@ -24,6 +24,8 @@ links:
   - nLab: spectral theorem | https://ncatlab.org/nlab/show/spectral+theorem | edu
   - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
   - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
+  - Colbrook-Horning-Townsend 2020: Computing spectral measures of self-adjoint operators | https://arxiv.org/abs/2006.01766 | paper
+  - Berezansky-Kondratiev 2025: The projection spectral theorem and quasi-free states | https://arxiv.org/abs/2508.19147 | paper
 ---
 # Projection-Valued Measures and Spectral Measures
 

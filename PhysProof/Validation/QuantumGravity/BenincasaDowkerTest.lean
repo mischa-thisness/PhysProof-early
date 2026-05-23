@@ -11,6 +11,10 @@ relevance: Session 254 closed `bdAction_2d_chain_example` with a kernel-verified
 diffRationale: Four Measurement structures + four consistency theorems + four TestablePrediction instances. All values derive from exact integer coefficients in `PhysProof.Foundations.Pregeometry.BenincasaDowkerAction`. No sorrys, no axiom dependencies beyond the kernel.
 ref: Benincasa & Dowker (2010), Surya (2019), session 254 journal
 url: https://arxiv.org/abs/1001.2725
+links:
+  - Benincasa-Dowker 2010: The Scalar Curvature of a Causal Set | https://arxiv.org/abs/1001.2725 | paper
+  - Glaser 2014: A closed form expression for the causal set d'Alembertian | https://arxiv.org/abs/1311.1701 | paper
+  - Cunningham-Krioukov 2025: Benincasa-Dowker causal set actions by quantum counting | https://arxiv.org/abs/2505.22217 | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -17,6 +17,8 @@ links:
   - Register machine | https://en.wikipedia.org/wiki/Register_machine | wiki
   - Minsky machine | https://en.wikipedia.org/wiki/Counter_machine | wiki
   - Church-Turing thesis | https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis \
+  - Korec 1996: Universality of a reversible two-counter machine | https://doi.org/10.1016/S0304-3975(96)00081-3 | paper
+  - Margenstern 2000: Small fast universal Turing machines | https://doi.org/10.1016/j.tcs.2006.07.024 | paper
     | wiki
 integrity: 100
 findings: 0

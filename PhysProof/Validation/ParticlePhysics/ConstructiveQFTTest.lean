@@ -9,6 +9,9 @@ blockedBy: cluster_expansion, renormalization_group, yangmills_2d
 desc: Compile-time validation of constructive QFT pipeline against known values from Eriksson's Master Map audit (viXra:2602.0117v2). Verifies that abstract theorems instantiated on physical parameters produce correct results.
 relevance: The Eriksson programme mechanically verifies 29 sub-claims of a constructive 4D SU(N) Yang-Mills proof chain using Python numerical tests. This file does the equivalent in Lean — compile-time verified internal consistency checks. Every example that compiles is a certified check.
 ref: Eriksson, viXra:2602.0117v2
+links:
+  - Jacobsen 2025: A Constructive Proof of Existence and Mass Gap for Pure SU(3) Yang-Mills in 4D | https://arxiv.org/abs/2506.00284 | paper
+  - Dynin 2014: Renormalized Four Dimensional Quantum Yang-Mills Theory and Mass Gap | https://arxiv.org/abs/1406.4177 | paper
 ---
 /- @experiment
 - name: beta_coefficient_su2

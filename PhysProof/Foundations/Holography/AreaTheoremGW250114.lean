@@ -11,6 +11,9 @@ relevance: GW250114 (LIGO Hanford + Livingston, 14 January 2025) was detected wi
 diffRationale: Two new Measurements (gw250114_initial_total_area and gw250114_final_area, both in `Validation/CosmologyGravity/GravitationalWaveTest.lean`) accessed via short value/positivity theorems plus the area-law inequality (400000 > 240000 closes by norm_num) plus a ratio theorem (A_final / A_initial > 1) plus a Popper falsifier. All proofs close by norm_num / push_cast / linarith. Zero sorrys, zero new axioms. Imports the existing GravitationalWaveTest module.
 ref: Hawking PRL 26 (1971); LIGO-Virgo-KAGRA Phys. Rev. Lett. (2025), arXiv:2509.08054
 url: https://arxiv.org/abs/2509.08054
+links:
+  - LIGO-Virgo-KAGRA 2025: GW250114 -- testing Hawking's area law and the Kerr nature of black holes | https://arxiv.org/abs/2509.08054 | paper
+  - LVK 2025: Potential science with GW250114 -- the loudest binary black hole merger detected to date | https://arxiv.org/abs/2507.08789 | paper
 integrity: 100
 findings: 0
 contagion: 0

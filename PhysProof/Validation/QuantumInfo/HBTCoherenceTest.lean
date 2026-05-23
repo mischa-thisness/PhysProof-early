@@ -11,6 +11,10 @@ relevance: The second-order coherence function g⁽²⁾(τ) is the fundamental 
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (single-photon < coherent < thermal; all three >= 0) + one Popper-style falsifier (g²(0) < 0 impossible). All numeric facts are rational literals (2, 1, 7/100 with 2/100 uncertainty); containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout (g² is a normalized correlation, dimensionless by construction). Domain override via @dashboard YAML specifies quantum_info (filename prefix "HBT" doesn't match prefix rules).
 ref: Glauber Phys. Rev. 130 (1963); Hanbury Brown & Twiss Nature 177 (1956); Kimble et al. PRL 39 (1977); Beveratos et al. PRL 89 (2002)
 url: https://doi.org/10.1103/PhysRevLett.89.187901
+links:
+  - Glauber 1963: The Quantum Theory of Optical Coherence | https://doi.org/10.1103/PhysRev.130.2529 | paper
+  - Hanbury Brown & Twiss 1956: Correlation between Photons in two Coherent Beams of Light | https://doi.org/10.1038/177027a0 | paper
+  - Beveratos et al. 2001: Nonclassical radiation from diamond nanocrystals | https://arxiv.org/abs/quant-ph/0104028 | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -16,6 +16,7 @@ links:
   - Resolvent formalism (Wikipedia) | https://en.wikipedia.org/wiki/Resolvent_formalism | wiki
   - Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations* | https://doi.org/10.1007/b97696 | source
   - Pazy, *Semigroups of Linear Operators and Applications to PDEs* | https://doi.org/10.1007/978-1-4612-5561-1 | source
+  - Budde-Farkas 2022: A Lumer-Phillips type generation theorem for bi-continuous semigroups | https://arxiv.org/abs/2202.10730 | paper
 integrity: 100
 findings: 0
 contagion: 0

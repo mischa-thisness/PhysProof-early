@@ -14,6 +14,9 @@ relevance: GW150914 (LIGO, PRL 116, 2016) confirmed gravitational waves travel a
   connecting to Bekenstein bound.
 ref: LIGO & Virgo, PRL 116, 061102 (2016); Abbott et al., PRL 119, 161101 (2017)
 url: https://doi.org/10.1103/PhysRevLett.116.061102
+links:
+  - Abbott et al. (LIGO/Virgo) 2016: Observation of gravitational waves from a binary black hole merger (GW150914) | https://arxiv.org/abs/1602.03837 | paper
+  - Abbott et al. (LIGO/Virgo) 2017: GW170817 — observation of gravitational waves from a binary neutron star inspiral | https://doi.org/10.1103/PhysRevLett.119.161101 | paper
 integrity: 100
 findings: 0
 contagion: 0

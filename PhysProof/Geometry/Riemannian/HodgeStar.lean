@@ -20,6 +20,8 @@ links:
   - Mathlib: ExteriorAlgebra | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/ExteriorAlgebra/Basic.html | mathlib
   - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
   - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
+  - Schwarz 1981: Invariant Connections and Yang-Mills Solutions | https://www.ams.org/journals/tran/1981-267-01/S0002-9947-1981-0621984-5/ | paper
+  - Sushch 2006: A gauge-invariant discrete analog of the Yang-Mills equations on a double complex | https://arxiv.org/abs/math-ph/0611019 | paper
 integrity: 100
 findings: 0
 contagion: 0

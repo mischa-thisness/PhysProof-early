@@ -10,6 +10,9 @@ desc: Muon anomalous magnetic moment -- 5σ tension between Fermilab measurement
 relevance: The muon g-2 anomaly (Fermilab 2023) shows a 5σ discrepancy with the Standard Model prediction, potentially indicating new physics beyond the SM. The measurement tests loop-level QFT predictions at the ~0.4 ppm level, probing virtual contributions from all SM particles and possibly undiscovered ones.
 ref: Fermilab Muon g-2 Collaboration (2023), Aoyama et al. (2020)
 url: https://doi.org/10.1103/PhysRevLett.131.161802
+links:
+  - Fermilab Muon g-2 2023: Measurement of muon magnetic anomaly a_μ in g-2 experiment at Fermilab | https://arxiv.org/abs/2311.12730 | paper
+  - Fermilab Muon g-2 2025: Run 2/3 measurement of muon anomalous magnetic moment | https://arxiv.org/abs/2506.21219 | paper
 integrity: 100
 findings: 0
 contagion: 0

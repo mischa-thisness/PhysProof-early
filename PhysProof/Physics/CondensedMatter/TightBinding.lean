@@ -19,6 +19,8 @@ links:
   - Mathlib: Matrix.IsHermitian | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Hermitian.html | mathlib
   - Mathlib: ContinuousLinearMap | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Basic.html | mathlib
   - Ashcroft & Mermin, Solid State Physics | https://en.wikipedia.org/wiki/Ashcroft_and_Mermin | edu
+  - Slater & Koster 1954: Simplified LCAO method for the periodic potential problem | https://doi.org/10.1103/PhysRev.94.1498 | paper
+  - Marques-Wirtz-Verstraete 2021: Tight-binding Model in First and Second Quantization | https://doi.org/10.1007/s13538-021-01027-x | paper
 integrity: 100
 findings: 0
 contagion: 0

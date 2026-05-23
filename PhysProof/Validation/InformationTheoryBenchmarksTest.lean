@@ -11,6 +11,10 @@ relevance: Information theory is the middle layer of PhysProof's architecture â€
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + one falsifier (rate > 1 violates Holevo). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since all three observables are ratios or dimensionless bits-per-use.
 ref: Shannon Bell Syst. Tech. J. 27 (1948); Holevo Probl. Inf. Transm. 9 (1973); Shor & Preskill PRL 85 (2000); Liao et al. Nature 549 (2017)
 url: https://doi.org/10.1038/nature23655
+links:
+  - Shannon 1948: A mathematical theory of communication | https://doi.org/10.1002/j.1538-7305.1948.tb01338.x | paper
+  - Shor & Preskill 2000: Simple proof of security of the BB84 quantum key distribution protocol | https://arxiv.org/abs/quant-ph/0003004 | paper
+  - Liao et al. 2017: Satellite-to-ground quantum key distribution (Micius) | https://doi.org/10.1038/nature23655 | paper
 integrity: 100
 findings: 0
 contagion: 0

@@ -20,6 +20,8 @@ links:
   - nLab: unbounded operator | https://ncatlab.org/nlab/show/unbounded+operator | edu
   - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
   - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
+  - Ibort-Marmo-Perez-Pardo 2014: Self-adjoint extensions and symmetries in quantum mechanics | https://arxiv.org/abs/1402.5537 | paper
+  - Goldbring 2024: Short nonstandard proof of the Spectral Theorem for unbounded self-adjoint operators | https://arxiv.org/abs/2407.16136 | paper
 integrity: 100
 findings: 0
 contagion: 0

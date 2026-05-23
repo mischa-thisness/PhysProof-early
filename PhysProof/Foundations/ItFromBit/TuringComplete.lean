@@ -19,6 +19,7 @@ ref: Boehm (1964); Mueller (1993), BF Turing completeness
 url: https://en.wikipedia.org/wiki/Turing_completeness
 links:
   - Turing completeness | https://en.wikipedia.org/wiki/Turing_completeness \
+  - Zenil 2013: Turing Minimalism and the Emergence of Complexity | https://arxiv.org/abs/1401.3613 | paper
     | wiki
   - Register machine | https://en.wikipedia.org/wiki/Register_machine | wiki
   - Church-Turing thesis | https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis \

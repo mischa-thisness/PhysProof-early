@@ -20,6 +20,8 @@ links:
   - Mathlib: IntervalIntegral | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/IntervalIntegral.html | mathlib
   - Mathlib: ContDiff | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/ContDiff/Basic.html | mathlib
   - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - Halder-Paliathanasis-Leach 2018: Noether's Theorem and Symmetry | https://arxiv.org/abs/1812.03682 | paper
+  - Struckmeier 2012: Ultimate generalization of Noether's theorem in Hamiltonian point dynamics | https://arxiv.org/abs/1206.4449 | paper
 integrity: 100
 findings: 0
 contagion: 0

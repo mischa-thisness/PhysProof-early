@@ -13,6 +13,8 @@ relevance: Formal physics is not just about proofs -- it should compute predicti
   oscillator energy levels, and particle-in-a-box spectrum from first principles using rational
   arithmetic. Each computed value is cross-checked against the Validation framework.
 ref: Griffiths, Introduction to Quantum Mechanics, Ch. 4
+links:
+  - Caruso-Oguri 2015: The Hydrogen Atom -- A Review on the Birth of Modern Quantum Mechanics | https://arxiv.org/abs/1501.05894 | paper
 integrity: 100
 findings: 0
 contagion: 0

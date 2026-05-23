@@ -10,6 +10,9 @@ relevance: Classical.choice enters physics through ℝ. ComputableReal provides 
 diffRationale: Structure definition and basic arithmetic are straightforward. The toReal embedding requires CauSeq bridging. Homomorphism lemmas (toReal_add) need CauSeq equivalence class reasoning.
 ref: Weihrauch, Computable Analysis (2000)
 url: https://en.wikipedia.org/wiki/Computable_number
+links:
+  - Brattka Hertling Weihrauch 2008: A Tutorial on Computable Analysis | https://doi.org/10.1007/978-0-387-68546-5_18 | paper
+  - Brattka Pauly 2018: On the algebraic structure of Weihrauch degrees | https://arxiv.org/abs/1604.08348 | paper
 integrity: 100
 findings: 0
 contagion: 0

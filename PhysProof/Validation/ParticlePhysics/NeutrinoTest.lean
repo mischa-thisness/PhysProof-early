@@ -14,6 +14,8 @@ relevance: The KATRIN upper bound m_ν < 0.45 eV (Nature Physics, 2024) constrai
   validating AnomalyCancellation.lean.
 ref: KATRIN, Nature Physics (2024); LEP EWWG
 url: https://www.katrin.kit.edu/
+links:
+  - KATRIN Collaboration 2024: Direct neutrino-mass measurement based on 259 days of KATRIN data | https://arxiv.org/abs/2406.13516 | paper
 integrity: 100
 findings: 0
 contagion: 0

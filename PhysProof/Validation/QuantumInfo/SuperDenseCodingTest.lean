@@ -11,6 +11,9 @@ relevance: Superdense coding (Bennett-Wiesner 1992) is one of the simplest quant
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (Barreiro beats classical bound; quantum max > classical bound) + one Popper-style falsifier (rate > 2 bits/qubit violates QM). All numeric facts are rational literals (Barreiro 163/100 ± 2/100; classical log2(3) ≈ 1585/1000 ± 1/1000 truncation; quantum 2 ± 0); containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout (all three observables are bits-per-qubit rates). Domain override via @dashboard YAML specifies quantum_info (filename prefix "SuperDense" doesn't match the ["Bell", "Teleportation"] prefix rule).
 ref: Bennett & Wiesner PRL 69 (1992); Lütkenhaus et al. PRA 59 (1999); Barreiro et al. Nature Physics 4 (2008)
 url: https://doi.org/10.1038/nphys919
+links:
+  - Bennett-Wiesner 1992: Communication via EPR states (Phys Rev Lett 69, 2881) | https://doi.org/10.1103/PhysRevLett.69.2881 | paper
+  - Barreiro-Wei-Kwiat 2008: Beating the channel capacity limit for linear photonic superdense coding | https://arxiv.org/abs/1009.5128 | paper
 integrity: 100
 findings: 0
 contagion: 0

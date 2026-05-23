@@ -20,6 +20,8 @@ links:
   - Gravitational constant (Wikipedia) | https://en.wikipedia.org/wiki/Gravitational_constant | wiki
   - PhysLean: Digitalizing Physics in Lean 4 | https://physlean.com/ | lean
   - Dimensional analysis (Wikipedia) | https://en.wikipedia.org/wiki/Dimensional_analysis | wiki
+  - Mohr et al. 2024: CODATA Recommended Values of the Fundamental Physical Constants: 2022 | https://arxiv.org/abs/2409.03787 | paper
+  - Mohr et al. 2025: CODATA recommended values of the fundamental physical constants: 2022 (RMP) | https://doi.org/10.1103/RevModPhys.97.025002 | paper
 integrity: 100
 findings: 0
 contagion: 0

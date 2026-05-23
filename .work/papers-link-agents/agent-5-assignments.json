@@ -1,0 +1,278 @@
+[
+  {
+    "id": "ovd",
+    "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+    "label": "Op-Valued Distributions",
+    "desc": "Maps from test functions to operators on Hilbert space; quantum fields are these",
+    "relevance": "Quantum fields ARE operator-valued distributions: for each test function f in S(R^4), the quantum field phi(f) is an unbounded operator on Hilbert space. This is Wightman Axiom W3 and is the mathematical object the entire Yang-Mills problem is about.",
+    "ref": "Streater & Wightman, Ch. 3",
+    "existing_link_types": [
+      "book",
+      "mathlib",
+      "nlab",
+      "wiki"
+    ]
+  },
+  {
+    "id": "unbounded_basic",
+    "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+    "label": "Unbounded Operators",
+    "desc": "Linear operators not defined on the full Hilbert space; foundation of quantum mechanics",
+    "relevance": "Every physically meaningful quantum observable (position, momentum, Hamiltonian) is an unbounded operator. The Yang-Mills Hamiltonian H is unbounded and its spectral properties (mass gap = inf of positive spectrum) cannot even be stated without a rigorous unbounded operator theory.",
+    "ref": "Reed & Simon Vol. I, Ch. VIII",
+    "existing_link_types": [
+      "edu",
+      "mathlib",
+      "source",
+      "wiki"
+    ]
+  },
+  {
+    "id": "spectral_measure",
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+    "label": "Spectral Measures",
+    "desc": "Projection-valued measures for self-adjoint operators; the mathematical foundation for quantum measurement",
+    "relevance": "The spectral measure E of the Hamiltonian H defines quantum measurement: E(S) projects onto states with energy in S. The mass gap condition E((0,\u0394)) = 0 is stated directly in terms of spectral measures. Without PVMs, the mass gap has no precise definition.",
+    "ref": "Reed & Simon Vol. I, Ch. VII",
+    "existing_link_types": [
+      "edu",
+      "mathlib",
+      "source",
+      "wiki"
+    ]
+  },
+  {
+    "id": "pvm_povm_bridge",
+    "file": "PhysProof/Bridge/QuantumInfoBridge.lean",
+    "label": "PVM-POVM Bridge",
+    "desc": "Cross-project bridge connecting PhysProof spectral measures (PVM) to quantum information (POVM), with information-theoretic mass gap bounds",
+    "relevance": "Bridges PhysProof unique spectral theory to quantum info frameworks. InformationMassGap connects Yang-Mills gap to entanglement area laws via exponential correlation decay.",
+    "ref": "Reed & Simon Vol. I; Petz (2003)",
+    "existing_link_types": [
+      "book",
+      "wiki"
+    ]
+  },
+  {
+    "id": "finite_dim_spectral",
+    "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+    "label": "Computable Spectral Theory",
+    "desc": "Computable eigenvalues for rational Hermitian matrices \u2014 spectral theory without Classical.choice",
+    "relevance": "Eigenvalues of Hermitian matrices ARE computable (roots of the characteristic polynomial). This file makes that explicit: RatHermitian matrices have ComputableReal eigenvalues, connecting finite-dimensional spectral theory to the BF gap detector.",
+    "ref": "Yap, Fundamental Problems of Algorithmic Algebra (2000)",
+    "existing_link_types": []
+  },
+  {
+    "id": "hawking_area_theorem",
+    "file": "PhysProof/Foundations/Holography/AreaTheorem.lean",
+    "label": "Hawking Area Theorem \u2014 GW150914 witness",
+    "desc": "Formalisation of Hawking's 1971 area theorem (total event-horizon area of a classical BH spacetime is non-decreasing under the null energy condition) and its observational validation via the GW150914 binary-black-hole merger (LIGO-Virgo 2016; Isi-Farr-Giesler-Chatziioannou 2020). Adds two new Measurements for the initial BH masses (36 and 29 M_sun) alongside the existing final-mass Measurement (62.2 M_sun), then proves by rational arithmetic that 62.2\u00b2 > 36\u00b2 + 29\u00b2 \u2014 the area-theorem inequality in mass-squared form. A second structural module in Foundations/Holography alongside the session-276 BekensteinBoussoTriangle.",
+    "relevance": "Hawking (1971 Phys Rev Lett 26:1344) proved that the total surface area of black-hole event horizons never decreases in any classical general-relativistic spacetime satisfying the weak/null energy condition. This is the \"zeroth law analog\" of BH thermodynamics and the structural foundation of Bekens",
+    "ref": "Hawking Phys Rev Lett 26 (1971); LIGO-Virgo PRL 116 (2016); Isi-Farr-Giesler-Chatziioannou PRL 124 (2020)",
+    "existing_link_types": []
+  },
+  {
+    "id": "ultimate_laptop",
+    "file": "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean",
+    "label": "Ultimate Laptop \u2014 Lloyd 2000 Computational Capacity Synthesis",
+    "desc": "Promotes Seth Lloyd's 2000 Nature synthesis of MT/ML/Bekenstein into a structural Foundations module. The ultimate laptop \u2014 1 kg of matter in 1 L of volume operating at the physical limits of speed and memory \u2014 performs at most 2mc\u00b2/(\u03c0\u210f) \u2248 5.4258 \u00d7 10\u2075\u2070 logical operations per second on at most ~10\u00b3\u00b9 bits of memory. This file builds an `UltimateLaptop` structure carrying mass, volume, ops/sec ceiling, and bit-capacity ceiling, with rational-literal witnesses for the canonical 1 kg / 1 L instance, and proves the Lloyd ceiling is the product `(2/\u03c0) \u00d7 m c\u00b2 / \u210f`. The black-hole-computer limit (computation at the Schwarzschild radius, fully serial) is included as a complementary witness \u2014 same ops/sec ceiling, fewer bits (~3.83 \u00d7 10\u00b9\u2076), and `t_com / t_flip = ln 2 / \u03c0` (saturating Bekenstein).",
+    "relevance": "Lloyd's 2000 *Nature* paper unified three previously distinct results \u2014 the Mandelstam-Tamm and Margolus-Levitin quantum speed limits and the Bekenstein bound on bits-per-volume \u2014 into a single computational-capacity envelope: \"energy limits speed, entropy limits memory.\" Three of those bounds are a",
+    "ref": "Lloyd Nature 406 (2000); Margolus-Levitin Physica D 120 (1998); Mandelstam-Tamm 1945; Bekenstein PRD 7 (1973)",
+    "existing_link_types": []
+  },
+  {
+    "id": "gap_corr_structure",
+    "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+    "label": "BF Gap Correctness -- Active Targets",
+    "desc": "The lightweight algebraic portion of the bitmap correctness proof. Contains only the active sorrys -- scan-body state equality, loop induction, bitmap-canonical-form lemmas.",
+    "relevance": "Where the actual proof work happens. No native_decide proofs here, so edits are cheap. Any remaining open sorrys block bf_gap_correctness.",
+    "ref": "GapDetector.lean lines 484-504",
+    "existing_link_types": []
+  },
+  {
+    "id": "register_machine",
+    "file": "PhysProof/Foundations/ItFromBit/RegisterMachine.lean",
+    "label": "Register Machine",
+    "desc": "Register machine model (Minsky machine) with fuel-bounded execution, \\",
+    "relevance": "Register machines are Turing-equivalent; compiling them to BF \\",
+    "ref": "Boehm (1964); Mueller (1993), BF Turing completeness",
+    "existing_link_types": [
+      "wiki"
+    ]
+  },
+  {
+    "id": "associated_bundle",
+    "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
+    "label": "Associated Bundle",
+    "desc": "Associated vector bundles P x_G F for representing matter fields",
+    "relevance": "Matter fields in Yang-Mills theory are sections of associated bundles. The covariant derivative nabla_A acts on these sections. Quarks live in the fundamental representation bundle P x_{SU(3)} C^3.",
+    "ref": "Kobayashi & Nomizu, Vol. I, Ch. I",
+    "existing_link_types": [
+      "mathlib",
+      "nlab",
+      "textbook",
+      "wikipedia"
+    ]
+  },
+  {
+    "id": "hodge",
+    "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
+    "label": "Hodge Star",
+    "desc": "Hodge dual maps k-forms to (n-k)-forms using the metric; needed for Yang-Mills action",
+    "relevance": "The Hodge star is essential for the Yang-Mills action: S[A] = int Tr(F ^ *F). Without it, the Yang-Mills equations d_A *F = 0 cannot be formulated.",
+    "ref": "Nakahara, Ch. 7.9",
+    "existing_link_types": [
+      "mathlib",
+      "nlab",
+      "textbook",
+      "wikipedia"
+    ]
+  },
+  {
+    "id": "permanent_pos_semidef",
+    "file": "PhysProof/Mathlib/PermanentPosSemidef.lean",
+    "label": "Permanent of Positive-Semidefinite Matrix",
+    "desc": "Mathlib gap: 0 <= Matrix.permanent A for RCLike PSD matrices. Backbone for the bosonic Fock space inner product non-negativity.",
+    "relevance": "Marcus-Minc 1965 / Bapat Thm 2.6.4 classical result. Required by FockSpace boson sector (Gram-permanent formula). Mathlib has det PSD but not permanent PSD.",
+    "ref": "Marcus-Minc 1965; Bapat, Nonnegative Matrices and Applications, Thm 2.6.4",
+    "existing_link_types": []
+  },
+  {
+    "id": "lagrangian",
+    "file": "PhysProof/Physics/Classical/Lagrangian.lean",
+    "label": "Lagrangian Mechanics",
+    "desc": "Action functional, Euler-Lagrange equations, and variational principles",
+    "relevance": "The Lagrangian framework is the language of modern physics. The Yang-Mills action is a Lagrangian, and its Euler-Lagrange equations give the Yang-Mills equations. Noether's theorem connects symmetries to conservation laws.",
+    "ref": "Arnold, Mathematical Methods of Classical Mechanics, Ch. 1-3",
+    "existing_link_types": [
+      "mathlib",
+      "textbook",
+      "wiki"
+    ]
+  },
+  {
+    "id": "tight_binding",
+    "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
+    "label": "Tight Binding",
+    "desc": "Tight-binding Hamiltonian as Hermitian matrix, wraps to UnboundedOperator",
+    "relevance": "Simplest model producing band structure -- bounded operator on C^N with domain=top",
+    "ref": "Ashcroft & Mermin, Solid State Physics, Ch. 10",
+    "existing_link_types": [
+      "edu",
+      "mathlib",
+      "wiki"
+    ]
+  },
+  {
+    "id": "clustering",
+    "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+    "label": "Clustering Property",
+    "desc": "Correlation decay from mass gap",
+    "relevance": "",
+    "ref": "Jaffe & Witten",
+    "existing_link_types": []
+  },
+  {
+    "id": "schrodinger",
+    "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+    "label": "Schrodinger Eq.",
+    "desc": "i hbar d psi/dt = H psi as a consequence of Stone's theorem for unitary time evolution",
+    "relevance": "The Schrodinger equation is Stone's theorem applied to quantum mechanics. The connection H -> U(t) = e^{-iHt} is precisely what Stone's theorem provides. The mass gap controls the exponential decay rate of time-evolved states.",
+    "ref": "Reed & Simon Vol. II, Ch. X",
+    "existing_link_types": [
+      "mathlib",
+      "textbook",
+      "wiki"
+    ]
+  },
+  {
+    "id": "fqhe_fractional_charge_test",
+    "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+    "label": "Fractional Quantum Hall \u2014 Quasiparticle Fractional Charge",
+    "desc": "Three fractional-quantum-Hall-effect quasiparticle-charge benchmarks confronting Laughlin's 1983 prediction that elementary excitations at filling factor \u03bd = 1/(2k+1) carry charge e* = e/(2k+1) \u2014 de Picciotto et al. 1997 Nature 389, 162 shot-noise measurement at \u03bd = 1/3 giving e*/e \u2248 1/3, Dolev et al. 2008 Nature 452, 829 measurement at \u03bd = 5/2 giving e*/e \u2248 1/4 (non-Abelian anyon candidate), and the Laughlin 1983 theoretical fraction 1/3 exactly. Plus a Popper-style falsifier for \u03bd = 1/3: a measured charge ratio outside [0.25, 0.40] would falsify Laughlin's prediction.",
+    "relevance": "The fractional quantum Hall effect (FQHE) was discovered by Tsui-St\u00f6rmer-Gossard in 1982 (Nobel Prize 1998). At strong magnetic fields and low temperatures, a two-dimensional electron gas develops Hall-conductance plateaus at fractional filling factors \u03bd = p/q with q odd (primary series) or q even (",
+    "ref": "Laughlin PRL 50 (1983); de Picciotto et al. Nature 389 (1997); Dolev et al. Nature 452 (2008); Tsui-St\u00f6rmer-Gossard PRL 48 (1982)",
+    "existing_link_types": []
+  },
+  {
+    "id": "black_hole_test",
+    "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+    "label": "Black Hole Shadow Validation",
+    "desc": "EHT black hole shadow measurements for M87* and Sgr A* \u2014 tests of strong-field GR",
+    "relevance": "The Event Horizon Telescope images of M87* (2019) and Sgr A* (2022) provide direct tests of general relativity in the strong-field regime. Shadow diameters agree with GR predictions to ~10%, confirming the Kerr metric near supermassive black holes. These are the closest we can get to observing the e",
+    "ref": "EHT Collaboration, ApJL 875 (2019); ApJL 930 (2022)",
+    "existing_link_types": []
+  },
+  {
+    "id": "digital_test",
+    "file": "PhysProof/Validation/DigitalTest.lean",
+    "label": "Digital Physics & Spacetime Noise",
+    "desc": "Validates digital spacetime models against Holometer null result and Planck length data.",
+    "relevance": "If spacetime is emergent from bits (Wheeler's \"It from Bit\"), it might exhibit",
+    "ref": "",
+    "existing_link_types": []
+  },
+  {
+    "id": "page_wootters_time_emergence_test",
+    "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+    "label": "Page-Wootters Time Emergence \u2014 Moreva 2014",
+    "desc": "Three benchmarks testing the Page-Wootters mechanism (time emerges from entanglement in a static universe) via the Moreva et al. 2014 photonic demonstration \u2014 external-observer visibility V_ext \u2248 0.85 \u00b1 0.10 (interference oscillations as predicted by QM), internal-observer stationarity fidelity F \u2248 0.95 \u00b1 0.05 (post-selected \"universe\" state appears static to an entangled clock), and the theoretical quantum-mechanical maximum V_QM = 1. Plus a Popper falsifier: any external visibility V_ext < 0.2 would falsify the Page-Wootters framework.",
+    "relevance": "Page and Wootters (1983 Phys. Rev. D 27, 2885) proposed that time in a timeless Wheeler-DeWitt universe emerges from correlations between a \"clock\" subsystem and the \"rest\" of the universe. To an internal observer entangled with the clock, the joint state is STATIC (annihilated by the Hamiltonian co",
+    "ref": "Page-Wootters Phys. Rev. D 27 (1983); Moreva et al. Phys. Rev. A 89 (2014); Rovelli Class. Quantum Grav. 8 (1991)",
+    "existing_link_types": []
+  },
+  {
+    "id": "constructive_qft_test",
+    "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+    "label": "Constructive QFT Validation",
+    "desc": "Compile-time validation of constructive QFT pipeline against known values from Eriksson's Master Map audit (viXra:2602.0117v2). Verifies that abstract theorems instantiated on physical parameters produce correct results.",
+    "relevance": "The Eriksson programme mechanically verifies 29 sub-claims of a constructive 4D SU(N) Yang-Mills proof chain using Python numerical tests. This file does the equivalent in Lean \u2014 compile-time verified internal consistency checks. Every example that compiles is a certified check.",
+    "ref": "Eriksson, viXra:2602.0117v2",
+    "existing_link_types": []
+  },
+  {
+    "id": "lamb_shift_test",
+    "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+    "label": "Hydrogen Lamb Shift Validation",
+    "desc": "Classic proof of QED radiative corrections -- hydrogen 2S-2P energy splitting",
+    "relevance": "The Lamb shift (Lundeen & Pipkin 1981) measures the 2S_{1/2} - 2P_{1/2} energy splitting in hydrogen at 1057.845 +- 0.009 MHz. This nonzero shift, first observed by Lamb and Retherford in 1947, was the experimental impetus for renormalized QED. The Dirac equation predicts zero splitting (2S and 2P a",
+    "ref": "Lundeen & Pipkin (1981), Eides et al. (2001)",
+    "existing_link_types": []
+  },
+  {
+    "id": "spectral_test",
+    "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+    "label": "Spectral Test",
+    "desc": "Hydrogen spectral line validation -- Rydberg formula predictions vs CODATA measurements",
+    "relevance": "The hydrogen atom is the simplest quantum system and the Rydberg formula E_n = -R_inf/n^2 is the oldest successful quantum prediction (Bohr 1913). The 1S-2S transition frequency, measured to 15 significant figures by Parthey et al. (2011), is the most precisely measured physical constant. This file ",
+    "ref": "Parthey et al. (2011), CODATA 2018",
+    "existing_link_types": []
+  },
+  {
+    "id": "benincasa_dowker_test",
+    "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+    "label": "Benincasa-Dowker Action \u2014 2-Chain Self-Measurement",
+    "desc": "Numeric self-measurements of the Benincasa-Dowker causal-set action on the minimal 2-element chain in 2D, exposing the discharged combinatorial content of `bdAction_2d_chain_example`.",
+    "relevance": "Session 254 closed `bdAction_2d_chain_example` with a kernel-verified computation that the 2D Benincasa-Dowker action on a 2-element chain causal set equals 6, using the exact coefficients C_0 = 2, C_1 = -8, C_2 = 8 from Benincasa & Dowker (2010), Table I. This file converts that proof's numeric con",
+    "ref": "Benincasa & Dowker (2010), Surya (2019), session 254 journal",
+    "existing_link_types": []
+  },
+  {
+    "id": "myrheim_meyer_test",
+    "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+    "label": "Myrheim-Meyer Dimension Estimator \u2014 Chain Abundance Ratio",
+    "desc": "Rational values of the Myrheim-Meyer chain-abundance ratio f(d) = C_2 / C_1^2 for a causal set sprinkled into d-dimensional Minkowski, exposed as benchmark entries for dimension inference.",
+    "relevance": "Myrheim (1978, CERN preprint) and Meyer (1988 PhD) showed that for a causal set sprinkled into d-dimensional Minkowski spacetime, the ratio of chain abundances f(d) = C_2 / C_1^2 depends ONLY on the ambient spacetime dimension. This is the foundational dimension estimator of causal-set phenomenology",
+    "ref": "Myrheim (1978, CERN-TH-2538), Meyer (1988 PhD thesis), Bombelli-Henson-Sorkin (2009), Reid (2003), Surya (2019)",
+    "existing_link_types": []
+  },
+  {
+    "id": "super_dense_coding_test",
+    "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+    "label": "Superdense Coding \u2014 Channel Capacity Beyond the Classical Limit",
+    "desc": "Three superdense-coding benchmark values testing whether a single qubit + prior entanglement can carry more than 1 classical bit \u2014 Barreiro 2008 (Nature Physics 4, 282) experimental 1.63 \u00b1 0.02 bits/qubit via hyperentanglement-assisted Bell-state measurement, classical linear-optics bound log2(3) \u2248 1.585 bits/qubit (three distinguishable Bell states via beamsplitters), and the quantum theoretical maximum 2 bits/qubit (perfect 4-state Bell-state measurement). Plus a Popper falsifier: any rate > 2 bits/qubit would violate quantum mechanics.",
+    "relevance": "Superdense coding (Bennett-Wiesner 1992) is one of the simplest quantum-information protocols: two shared qubits of entanglement let Alice send 2 classical bits to Bob while physically transmitting only 1 qubit. The trick is that Alice applies one of 4 Pauli operators to her half of a Bell pair, whi",
+    "ref": "Bennett & Wiesner PRL 69 (1992); L\u00fctkenhaus et al. PRA 59 (1999); Barreiro et al. Nature Physics 4 (2008)",
+    "existing_link_types": []
+  }
+]

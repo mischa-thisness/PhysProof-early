@@ -14,6 +14,9 @@ relevance: The Higgs boson mass m_H = 125.25 ± 0.17 GeV (ATLAS+CMS combined, Na
   to W and Z bosons while keeping the photon massless.
 ref: ATLAS & CMS Collaborations, Nature 607, 52-59 (2022)
 url: https://doi.org/10.1038/s41586-022-04893-w
+links:
+  - ATLAS+CMS 2023: Combined measurement of the Higgs boson mass from H to gamma gamma and H to ZZ to 4l decays | https://arxiv.org/abs/2308.04775 | paper
+  - ATLAS+CMS 2015: Combined Measurement of the Higgs Boson Mass in pp Collisions at 7 and 8 TeV | https://arxiv.org/abs/1503.07589 | paper
 integrity: 100
 findings: 0
 contagion: 0

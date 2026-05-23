@@ -10,6 +10,9 @@ relevance: THE main theorem of the Computable Physics infrastructure. States tha
 diffRationale: The bootstrap theorem is provable (uses existing landauerBound_pos). The main prediction theorem depends on the entire chain (ComputableReal → eigenvalues → gap). The Bekenstein connection is direct.
 ref: Wheeler, "It from Bit" in Sakharov Memorial Lectures on Physics (1990)
 url: https://en.wikipedia.org/wiki/Digital_physics
+links:
+  - D'Ariano 2010: Physics as quantum information processing | https://arxiv.org/abs/1012.2597 | paper
+  - Boyle 2022: It from Bit — how does information shape the structures in the universe? | https://arxiv.org/abs/2209.11968 | paper
 integrity: 100
 findings: 0
 contagion: 0
