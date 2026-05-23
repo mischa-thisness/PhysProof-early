@@ -1795,6 +1795,81 @@ theorem gellMann_ad_e2_uspin_rotation (X : Fin 8 → ℝ) :
   · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
     ring
 
+/-! #### `ad(e₇)` — the hypercharge action on the three doublets
+
+The partner picture: `e₇` (= `√3·T₈`, hypercharge in the rescaled basis)
+acts trivially on isospin `(e₀, e₁)` (both have hypercharge `0`) and as
+`(3/2)`-rotations on the V-spin and U-spin doublets (both with the same
+sign, because both pairs lie at the same `|Y|` value but different `I₃`).
+
+Combined with `ad(e₂)`, the joint eigenvalue assignments are:
+
+- isospin   `(e₀, e₁)`: `e₂ ↦ ±1`,    `e₇ ↦ 0`
+- V-spin    `(e₃, e₄)`: `e₂ ↦ ±1/2`,  `e₇ ↦ ±3/2`
+- U-spin    `(e₅, e₆)`: `e₂ ↦ ∓1/2`,  `e₇ ↦ ±3/2`
+
+These six pairs `(I₃, Y)` are exactly the three pairs of opposite roots
+of `su(3)` — the hexagonal weight lattice of Gell-Mann's *eightfold way*. -/
+
+/-- **`ad(e₇)` on the isospin doublet `(e₀, e₁)` is trivial** — the
+    rescaled hypercharge `e₇ = √3·T₈` commutes with both isospin
+    generators (each has hypercharge `Y = 0`).
+
+    This is the non-trivial *zero* part of the rank-2 Cartan action: the
+    isospin doublet sits in the kernel of `ad(e₇)`. Combined with
+    `gellMann_centralizer_of_e7` (which says only `(e₀, e₁, e₂, e₇)`
+    survive `ad(e₇) = 0`), this gives the geometric statement that
+    `ad(e₇)` projects `su(3)` onto the 4-dim V-spin ⊕ U-spin subspace. -/
+theorem gellMann_ad_e7_isospin_trivial (X : Fin 8 → ℝ) :
+    bracketSC gellMann (e8 7) X 0 = 0 ∧
+    bracketSC gellMann (e8 7) X 1 = 0 := by
+  refine ⟨?_, ?_⟩
+  · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
+  · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
+
+/-- **`ad(e₇)` on the V-spin doublet `(e₃, e₄)`** acts as the standard
+    rotation generator with eigenvalue `3/2`:
+
+    ```
+    [e₇, X] 3 = -(3/2)·X 4     [e₇, X] 4 = (3/2)·X 3
+    ```
+
+    Half-integer `3/2` rather than V-spin's `1/2` under `ad(e₂)`: the
+    hypercharge `Y` is normalised so that V-spin (= `u, s` quark pair)
+    sits at `|Y| = 1`, while T₃ assigns `±1/2`. The `(3/2)` factor here
+    incorporates the `√3` rescaling that turns `λ₈` into `e₇`. -/
+theorem gellMann_ad_e7_vspin_rotation (X : Fin 8 → ℝ) :
+    bracketSC gellMann (e8 7) X 3 = -(3 / 2) * X 4 ∧
+    bracketSC gellMann (e8 7) X 4 = (3 / 2) * X 3 := by
+  refine ⟨?_, ?_⟩
+  · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
+    try ring
+  · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
+    try ring
+
+/-- **`ad(e₇)` on the U-spin doublet `(e₅, e₆)`** acts as the standard
+    rotation generator with eigenvalue `3/2` — **same sign as V-spin**,
+    unlike the conjugate sign-flip seen under `ad(e₂)`:
+
+    ```
+    [e₇, X] 5 = -(3/2)·X 6     [e₇, X] 6 = (3/2)·X 5
+    ```
+
+    The sign agreement with V-spin under `e₇` (vs the sign disagreement
+    under `e₂`) is the algebraic content of U-spin and V-spin sharing
+    the same hypercharge magnitude `|Y| = 1` but opposite `I₃` sign.
+    Together with the matching `vspin` theorem, this captures `ad(e₇)`
+    as a `(3/2)`-rotation block-diagonally split across the V/U-spin
+    4-dim plane — the geometric content of `T₈` as the `U(1)_Y` generator. -/
+theorem gellMann_ad_e7_uspin_rotation (X : Fin 8 → ℝ) :
+    bracketSC gellMann (e8 7) X 5 = -(3 / 2) * X 6 ∧
+    bracketSC gellMann (e8 7) X 6 = (3 / 2) * X 5 := by
+  refine ⟨?_, ?_⟩
+  · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
+    try ring
+  · simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply]
+    try ring
+
 /-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra ℝ`
 
 The proof of `gellMann_satisfiesJacobi` lives in the `Brick 3` section below
@@ -2330,6 +2405,9 @@ assert_no_sorry gellMann_ad_cartan_preserves_offdiagonal
 assert_no_sorry gellMann_ad_e2_isospin_rotation
 assert_no_sorry gellMann_ad_e2_vspin_rotation
 assert_no_sorry gellMann_ad_e2_uspin_rotation
+assert_no_sorry gellMann_ad_e7_isospin_trivial
+assert_no_sorry gellMann_ad_e7_vspin_rotation
+assert_no_sorry gellMann_ad_e7_uspin_rotation
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
 assert_no_sorry gellMannMatrix
