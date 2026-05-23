@@ -480,5 +480,6 @@ export const COMPONENT_CSS = `
     left: 8px;
     max-width: none;
   }
+  .project-art { display: none; }
 }
 `;
