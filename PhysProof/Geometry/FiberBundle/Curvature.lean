@@ -1968,6 +1968,61 @@ theorem gellMann_uspin_doublet_in_cartan (X Y : Fin 8 → ℝ)
           hX0, hX1, hX2, hX3, hX4, hX7, hY0, hY1, hY2, hY3, hY4, hY7]
     ring
 
+/-- **Isospin doublet closes back to `T₃ = e₂`** — the bracket of two
+    arbitrary elements `X, Y` of the isospin doublet `span(e₀, e₁)` lies
+    along the **isospin Cartan direction** `T₃ = e₂` (no `e₇` component):
+
+    ```
+    [X, Y] 2 = X 0 · Y 1 - X 1 · Y 0   -- standard SU(2) doublet det
+    [X, Y] 7 = 0                       -- no hypercharge output
+    ```
+
+    The Cartan-direction signature is `T₃ = e₂` alone — at angle 0 in
+    the `(T₃, Y)` Cartan plane. The bracket coefficient is the standard
+    `(1)`-factor (no `(1/2)` rescaling) because isospin is normalised
+    on the "unit hypotenuse" of the rank-2 lattice, while V-spin and
+    U-spin are at `(1/2)` because they involve `√3 · T₈` along the
+    longer axis.
+
+    Together with `gellMann_vspin_doublet_in_cartan` (V₃ = (e₂+e₇)/2)
+    and `gellMann_uspin_doublet_in_cartan` (U₃ = (-e₂+e₇)/2), the
+    **complete trio** of doublet-closure theorems is now in:
+
+    | Doublet | Bracket sits along | Coefficient                |
+    |---------|--------------------|----------------------------|
+    | iso     | `T₃ = e₂`          | `X 0·Y 1 - X 1·Y 0`        |
+    | V-spin  | `V₃ = (e₂+e₇)/2`   | `(1/2)·(X 3·Y 4 - X 4·Y 3)`|
+    | U-spin  | `U₃ = (-e₂+e₇)/2`  | `(1/2)·(X 5·Y 6 - X 6·Y 5)`|
+
+    The three Cartan directions sit at `0°, +60°, -60°` (the 2π/3
+    spacing). Each doublet sits in the kernel of the *orthogonal*
+    Cartan combinations — V-spin doublet has no `T₃`-only output, etc. -/
+theorem gellMann_isospin_doublet_in_cartan (X Y : Fin 8 → ℝ)
+    (hX2 : X 2 = 0) (hX3 : X 3 = 0) (hX4 : X 4 = 0)
+    (hX5 : X 5 = 0) (hX6 : X 6 = 0) (hX7 : X 7 = 0)
+    (hY2 : Y 2 = 0) (hY3 : Y 3 = 0) (hY4 : Y 4 = 0)
+    (hY5 : Y 5 = 0) (hY6 : Y 6 = 0) (hY7 : Y 7 = 0) :
+    bracketSC gellMann X Y 3 = 0 ∧
+    bracketSC gellMann X Y 4 = 0 ∧
+    bracketSC gellMann X Y 5 = 0 ∧
+    bracketSC gellMann X Y 6 = 0 ∧
+    bracketSC gellMann X Y 2 = X 0 * Y 1 - X 1 * Y 0 ∧
+    bracketSC gellMann X Y 7 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hX2, hX3, hX4, hX5, hX6, hX7, hY2, hY3, hY4, hY5, hY6, hY7]
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hX2, hX3, hX4, hX5, hX6, hX7, hY2, hY3, hY4, hY5, hY6, hY7]
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hX2, hX3, hX4, hX5, hX6, hX7, hY2, hY3, hY4, hY5, hY6, hY7]
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hX2, hX3, hX4, hX5, hX6, hX7, hY2, hY3, hY4, hY5, hY6, hY7]
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hX2, hX3, hX4, hX5, hX6, hX7, hY2, hY3, hY4, hY5, hY6, hY7]
+    ring
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
+          hX2, hX3, hX4, hX5, hX6, hX7, hY2, hY3, hY4, hY5, hY6, hY7]
+
 /-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra ℝ`
 
 The proof of `gellMann_satisfiesJacobi` lives in the `Brick 3` section below
@@ -2508,6 +2563,7 @@ assert_no_sorry gellMann_ad_e7_vspin_rotation
 assert_no_sorry gellMann_ad_e7_uspin_rotation
 assert_no_sorry gellMann_vspin_doublet_in_cartan
 assert_no_sorry gellMann_uspin_doublet_in_cartan
+assert_no_sorry gellMann_isospin_doublet_in_cartan
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
 assert_no_sorry gellMannMatrix
