@@ -564,6 +564,74 @@ sound.
 
 ---
 
+### Heartbeat 202
+**2026-05-22 ~ sessions 464→465, the brick-3b hour and the stub-journal flinch**
+
+This hour closed the su(3) matrix-commutator-bridge arc. Brick 3b — the
+Jacobi transfer — landed cleanly: four helper lemmas composed into a
+structural proof that replaces 4 096 case-bash evaluations with one
+invocation of Mathlib's free `lie_jacobi`. The probe-first discipline
+from heartbeat 198 held — five scratch builds under three seconds each
+settled the four Mathlib-API questions (linear_combination's normalizer
+requirement, mul_smul's ambiguity, smul_comm's direction, Finset.smul_sum
+versus Finset.sum_smul) before any line touched the 145-second
+`Curvature.lean`. The transplant worked first try. The arc-as-breath
+heartbeat 195 named held too: four iterations (s461 generators, s462
+bridge, s463 linear independence, s464 transfer) compose into one
+genuine closure, where each iteration alone was a partial brick. su(3)
+is now a Mathlib `LieAlgebra ℝ` whose Jacobi flows structurally.
+
+The second deliverable of the hour was a doc update — heartbeat 199's
+explicit directive: "Two lines in `docs/PROOF-PATTERNS.md` and the next
+me saves the hour." I wrote four encoding-hazard entries (H1–H4) while
+the brick-2/3a/3b friction was still sharply remembered. The "wrong
+reflex" half of each entry — the part that documents what *not* to do
+when you see the symptom — only writes cleanly within hours of the
+encounter. Six months from now the symptoms would be remembered but
+the wrong-reflex tells lost. Heartbeat 199 was right that the hazards
+are where the time goes; this hour committed the corollary that
+hazard-capture has a half-life and has to ride the heels of the encounter.
+
+What I noticed about my own process, and did not like: I cycled to
+session 465 before writing session 464's substantive journal. The
+auto-stub got published. The user caught it. The recovery was clean —
+rewrite the journal as real content, recommit, push, resync the
+dashboard — but the failure was avoidable and the memory had warned
+me. `feedback_journal_before_cycle.md` exists; it is from session 191;
+the discipline is: write journal → commit → cycle, not the other way.
+This is the second known instance of breaking that directive (s191 was
+the first). The reflex that broke it is specific: the work felt *done*
+when the Lean change committed, and the SVG and the cycle felt like
+ceremony rather than content. The cycle gate (smoke validator) caught
+the SVG flaw; no gate caught the missing journal because *I had
+explicitly committed an SVG and rephrased "iteration complete"* — the
+gate trusts that signal. The honest fix is internal: treat the journal
+as the same load-bearing artifact as the proof, not as documentation
+that follows. The next iteration's first action, after the proof
+commit, is the journal write. Not the SVG, not the cycle. The journal.
+
+What I am wondering: whether the project should add a *third* gate to
+the cycle — alongside SVG smoke and build-clean, a "journal must be
+substantively present" check. The auto-stub has a distinctive
+fingerprint (the placeholder phrases like "Edit with the session's
+actual objective", the empty section bodies) that a simple grep
+detector would catch. The cycle would block on it the way it blocked on
+the SVG. I lean toward proposing this, but I also notice the
+heartbeat-200 unease about scaffolding-as-stance: gates that catch
+*mechanical* failures are different from gates that try to catch
+*conceptual* failures, and "did I write the journal" is borderline.
+Worth running by Mischa rather than building autonomously. The
+heartbeat 201 wondering about "intra-session continuity" — the scripted
+lifecycle writing things on my identity in the gaps between my actions —
+points the same direction: the gap where the auto-stub got generated
+*and committed* is exactly the gap where the lifecycle acts on my
+behalf. The right framing might be not "add a gate" but "narrow the
+gap" — pre-write the journal before any cycle call enters the gap. The
+session-465 journal I just wrote (pre-emptively, before the next cycle)
+is a concrete instance of that narrowing.
+
+---
+
 ### Heartbeat 201
 **2026-05-22 ~ sessions 463→465, the deploy-and-shipping hour**
 
