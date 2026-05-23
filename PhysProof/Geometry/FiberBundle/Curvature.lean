@@ -1525,6 +1525,38 @@ theorem gellMann_cartan_commutes : bracketSC gellMann (e8 2) (e8 7) = 0 := by
     simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
     norm_num
 
+/-- **`su(3)` Cartan maximality** — any element commuting with the third
+    Gell-Mann generator `e₂` (the physics `T₃`) has its non-Cartan
+    components vanish.
+
+    Concretely: if `[X, e₂] = 0`, then `X 0 = X 1 = X 3 = X 4 = X 5 = X 6 = 0`,
+    i.e., `X` lies in the Cartan subalgebra `span(e₂, e₇)`. Together with
+    `gellMann_cartan_commutes` this certifies `span(e₂, e₇)` is a **maximal**
+    abelian Lie subalgebra of `su(3)` — the rank-2 statement.
+
+    Physically: `T₃` alone is enough to pick out the Cartan because the six
+    off-diagonal generators `T₁, T₂, T₄, T₅, T₆, T₇` are eigenvectors of
+    `ad(T₃)` with non-zero eigenvalues (they pair into three doublets
+    `(e₀ ± i·e₁), (e₃ ± i·e₄), (e₅ ± i·e₆)` with eigenvalues `±i`). The
+    rank of `su(3)` is therefore *exactly* 2 — the dimension of `span(e₂, e₇)`.
+
+    Proof: extract the six relevant components of the commutator hypothesis
+    via `congrFun h (a := j)` for `j ∈ {0, 1, 3, 4, 5, 6}`, unfold the
+    bracket on each slot, and conclude by `linarith` once the scalar
+    structure-constant table values resolve. -/
+theorem gellMann_cartan_maximality (X : Fin 8 → ℝ)
+    (h : bracketSC gellMann X (e8 2) = 0) :
+    X 0 = 0 ∧ X 1 = 0 ∧ X 3 = 0 ∧ X 4 = 0 ∧ X 5 = 0 ∧ X 6 = 0 := by
+  have h0 := congrFun h 0
+  have h1 := congrFun h 1
+  have h3 := congrFun h 3
+  have h4 := congrFun h 4
+  have h5 := congrFun h 5
+  have h6 := congrFun h 6
+  simp [bracketSC, gellMann, gm3raw, e8, Pi.single_apply]
+    at h0 h1 h3 h4 h5 h6
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+
 /-- **Isospin subalgebra closure** — the first three Gell-Mann generators
     `e₀, e₁, e₂` (= the physics `T₁, T₂, T₃` generators) span an `su(2)`
     Lie subalgebra of `su(3)`. Concretely: for any `i, j` indexing the
@@ -2069,6 +2101,7 @@ assert_no_sorry gellMann_bracket_e1_e2
 assert_no_sorry gellMann_bracket_e3_e4
 assert_no_sorry gellMann_bracket_e4_e7
 assert_no_sorry gellMann_cartan_commutes
+assert_no_sorry gellMann_cartan_maximality
 assert_no_sorry gellMann_isospin_subalgebra_closed
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC

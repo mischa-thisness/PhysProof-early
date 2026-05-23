@@ -1,4 +1,4 @@
-# Session 466 — 2026-05-23 (Cartan subalgebra commutativity + the rank-2 certification of su(3))
+# Session 466 — 2026-05-23 (Cartan subalgebra of su(3): commutativity + maximality = rank-2 certified)
 
 ## Goal
 
@@ -31,33 +31,38 @@ witness, simultaneous-eigenvector lemma) or take on the dω brick.
 ### Iter 13 — `gellMann_cartan_commutes`
 - `gellMann_cartan_commutes : bracketSC gellMann (e8 2) (e8 7) = 0`
   — the two diagonal generators of `su(3)` commute.
-- This certifies the **rank-2 Cartan subalgebra** of QCD's gauge
-  algebra at the kernel level via the trivial structure-constant
-  identity `f^{a27} = 0` for all `a`.
-- Physically: `T₃` and `√3·T₈` provide the simultaneously-diagonalisable
-  pair of generators whose eigenvalues label every irreducible `su(3)`
-  representation's eigenstates — including the `(I₃, Y)` quantum
-  numbers of the SU(3)-flavour meson octet, baryon octet, and baryon
-  decuplet.
-- Proof template same as the existing `gellMann_bracket_*` theorems:
-  `funext a + fin_cases a + simp [bracketSC, gellMann, gm3raw, e8,
-  Fin.sum_univ_eight, Pi.single_apply] + norm_num`. ~10 LOC, including
-  the docstring.
+- Proof template: `funext a + fin_cases a + simp [bracketSC, gellMann,
+  gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] + norm_num`.
+
+### Iter 14 — `gellMann_cartan_maximality`
+- `gellMann_cartan_maximality (X : Fin 8 → ℝ) (h : bracketSC gellMann
+  X (e8 2) = 0) : X 0 = 0 ∧ X 1 = 0 ∧ X 3 = 0 ∧ X 4 = 0 ∧ X 5 = 0 ∧ X 6 = 0`
+  — any element commuting with `e₂` has its non-Cartan components
+  vanish, so `X ∈ span(e₂, e₇)`.
+- Together with iter 13, this certifies that `span(e₂, e₇)` is *the*
+  maximal abelian Lie subalgebra of `su(3)` — the **rank-2 statement**.
+- Stronger than expected: just commuting with `e₂` alone forces `X`
+  into the Cartan (commuting with both `e₂` and `e₇` is not needed).
+  This is the special structural fact that `ad(e₂)` has non-zero
+  eigenvalues on the six off-Cartan generators (`T₁, T₂, T₄, T₅, T₆, T₇`
+  pair into three eigenvalue-`±i` doublets).
+- Proof: 6 `congrFun h k` extractions for `k ∈ {0, 1, 3, 4, 5, 6}`,
+  one `simp` block, six `linarith` closures. ~12 LOC including docstring.
+
+The pair (iter 13 commutativity + iter 14 maximality) is the structural
+backbone of the **rank-2 certification** — su(3)'s Cartan subalgebra is
+2-dimensional, kernel-checked, ready to feed root-space decomposition
+work in future iterations.
 
 ## What we advanced but didn't complete
 
-The full Cartan certification has two more layers beyond commutativity:
-* **Maximality** — that `span(e₂, e₇)` is *the* maximal abelian
-  subalgebra (any element commuting with both lies in their span).
-* **Decomposition** — the eight Gell-Mann matrices split into the
-  two-dimensional Cartan plus six "root vectors" `e₀, e₁, e₃, e₄, e₅, e₆`
-  paired into three doublets `(e₀ ± ie₁), (e₃ ± ie₄), (e₅ ± ie₆)`
-  that are eigenvectors of `ad(e₂)` and `ad(e₇)`. The root-space
-  decomposition is the structural content of Cartan's classification
-  theorem.
-
-Both are multi-iteration; this session does only the commutativity
-piece, which is the necessary first step.
+Beyond rank-2 certification, the next layer of Cartan structure is the
+**root-space decomposition**: the eight Gell-Mann matrices split into
+the two-dimensional Cartan plus six "root vectors" `e₀, e₁, e₃, e₄, e₅, e₆`
+paired into three doublets `(e₀ ± ie₁), (e₃ ± ie₄), (e₅ ± ie₆)`
+that are eigenvectors of `ad(e₂)` and `ad(e₇)`. The root-space
+decomposition is the structural content of Cartan's classification
+theorem — multi-iteration, multi-session.
 
 ## What worked / what didn't
 
@@ -189,13 +194,20 @@ unchanged: 714 genuine, 20 specified, 68 axiom-discharged, 1 vacuous,
 3 stuck. Silent axiom-discharge count remains 0.
 
 ## Files modified
-- `PhysProof/Geometry/FiberBundle/Curvature.lean` | +18 LOC
-  (`gellMann_cartan_commutes` theorem + assert_no_sorry guard)
-- `JOURNAL/session-466.md` | this file (pre-written and updated as iter
-  13 landed)
+- `PhysProof/Geometry/FiberBundle/Curvature.lean` | +50 LOC
+  (`gellMann_cartan_commutes` + `gellMann_cartan_maximality` theorems
+  + 2 assert_no_sorry guards)
+- `JOURNAL/session-466.md` | this file (pre-written and updated as
+  iters 13–14 landed)
 
 Total: 1 .lean file modified, 1 journal file created.
 
 ## Activity log highlights
 - iter 13: `gellMann_cartan_commutes` proved — `[e₂, e₇] = 0`, the
   Cartan subalgebra commutativity, certifying su(3) has rank ≥ 2.
+- iter 14: `gellMann_cartan_maximality` proved — any X commuting with
+  `e₂` is in `span(e₂, e₇)`. Combined with iter 13, certifies the
+  **rank-2** Cartan subalgebra at the kernel level. The unexpectedly-
+  strong statement (commuting with `e₂` alone forces `X` into the
+  Cartan) reflects the fact that `ad(e₂)` has non-zero eigenvalues on
+  all six off-Cartan generators.
