@@ -1488,6 +1488,24 @@ theorem gellMann_bracket_e3_e4 :
     simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
     norm_num
 
+/-- **V-spin partner commutator** `[T₄, √3·T₈] = -(3/2)·T₅`
+    (0-indexed `[e₃, e₇] = -(3/2)·e₄`).
+
+    The partner of `gellMann_bracket_e4_e7`. Together these two
+    commutators give `ad(e₇)` on the doublet `(e₃, e₄)`:
+    `[e₇, e₃] = (3/2)·e₄` and `[e₇, e₄] = -(3/2)·e₃` (by
+    antisymmetry of `bracketSC`). The pair acts as a `(3/2)·J`
+    rotation on the V-spin doublet, where `J` is the standard 2D
+    rotation generator. This is the structural content of `T₈`
+    raising/lowering V-spin states. -/
+theorem gellMann_bracket_e3_e7 :
+    bracketSC gellMann (e8 3) (e8 7) =
+      (fun a => if a = 4 then (-(3 / 2) : ℝ) else 0) := by
+  funext a
+  fin_cases a <;>
+    simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
+    norm_num
+
 /-- **`su(3)` commutation relation involving the rescaled eighth generator**
     `[T₅, √3·T₈] = (3/2)·T₄` (0-indexed `[e₄, e₇] = (3/2)·e₃`).
 
@@ -2123,6 +2141,7 @@ assert_no_sorry gellMann_bracket_e0_e1
 assert_no_sorry gellMann_bracket_e0_e2
 assert_no_sorry gellMann_bracket_e1_e2
 assert_no_sorry gellMann_bracket_e3_e4
+assert_no_sorry gellMann_bracket_e3_e7
 assert_no_sorry gellMann_bracket_e4_e7
 assert_no_sorry gellMann_cartan_commutes
 assert_no_sorry gellMann_cartan_maximality
