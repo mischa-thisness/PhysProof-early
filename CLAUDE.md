@@ -717,7 +717,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-22T17:49:53-06:00 -->
+<!-- Last updated: 2026-05-22T18:44:53-06:00 -->
 
 ## Current Project State
 
@@ -747,18 +747,15 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       463 sessions
+       464 sessions
 
 ### Next Priority
 ### Previous predictions
 
-Session 462 predicted MEDIUM ~60-120 LOC with the risk in the linear-system
-solving. Both predictions were off in revealing ways: the proof itself was
-30 LOC, but the *path* to it ran through a Mathlib-instance swamp that
-forced a reformulation. Risk mis-located again, this time in the encoding
-not the mathematics.
-
-### Predictions for next session
-
-- **Brick 3b** — the Jacobi transfer + `jacAt` retirement (`Curvature.lean`,
-  new). Estimate MEDIUM-HARD, ~100-180 LOC. T
+Session 463 predicted brick 3b at MEDIUM-HARD, ~100-180 LOC, with risk
+in "the index relabelling between what the Jacobi expansion gives and
+what `SatisfiesJacobi` states is a Finset.sum manipulation that's
+mechanical but easy to get wrong." **Both halves landed correctly:**
+MEDIUM (slightly easier than the upper bound), 145 LOC (smack in the
+middle of the predicted range), and the risk was real but absorbed by
+naming `jacSumC` / `jacSumR` so the proof never manipulated
