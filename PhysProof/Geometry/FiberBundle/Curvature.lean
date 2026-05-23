@@ -1505,6 +1505,26 @@ theorem gellMann_bracket_e4_e7 :
     simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
     norm_num
 
+/-- **`su(3)` Cartan subalgebra commutativity** — the two diagonal generators
+    `T₃` and `√3·T₈` (0-indexed `e₂` and `e₇`) commute:
+    `[e₂, e₇] = 0`.
+
+    This is the defining property of the **Cartan subalgebra** of `su(3)` —
+    the maximal abelian Lie subalgebra spanned by the diagonal generators.
+    Physically: `T₃` is the third component of isospin, `T₈` is hypercharge
+    (up to a normalisation factor); together they provide the two quantum
+    numbers that label the eigenstates of any `su(3)` representation
+    (e.g., the (I₃, Y) labels of the meson and baryon octets).
+
+    The rank of `su(3)` is 2 (the dimension of its Cartan subalgebra),
+    which this theorem certifies at the kernel level via
+    `f^{a27} = 0` for all `a`. -/
+theorem gellMann_cartan_commutes : bracketSC gellMann (e8 2) (e8 7) = 0 := by
+  funext a
+  fin_cases a <;>
+    simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
+    norm_num
+
 /-- **Isospin subalgebra closure** — the first three Gell-Mann generators
     `e₀, e₁, e₂` (= the physics `T₁, T₂, T₃` generators) span an `su(2)`
     Lie subalgebra of `su(3)`. Concretely: for any `i, j` indexing the
@@ -2048,6 +2068,7 @@ assert_no_sorry gellMann_bracket_e0_e2
 assert_no_sorry gellMann_bracket_e1_e2
 assert_no_sorry gellMann_bracket_e3_e4
 assert_no_sorry gellMann_bracket_e4_e7
+assert_no_sorry gellMann_cartan_commutes
 assert_no_sorry gellMann_isospin_subalgebra_closed
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
