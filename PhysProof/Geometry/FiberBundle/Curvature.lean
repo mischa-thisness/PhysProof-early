@@ -2089,6 +2089,46 @@ theorem gellMann_ad_u3_uspin_normalized (X : Fin 8 → ℝ) :
   · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight]
     ring
 
+/-- **Cartan basis-change identities** — the three named sub-`su(2)`
+    Cartan directions `T₃ = e₂`, `V₃ = (e₂+e₇)/2`, `U₃ = (-e₂+e₇)/2`
+    span only a 2-dimensional plane (the full Cartan of `su(3)`), so
+    one is a linear combination of the other two:
+
+    ```
+    T₃ = V₃ - U₃          e₇ = V₃ + U₃
+    ```
+
+    Equivalently, `{V₃, U₃}` is a basis of the Cartan plane obtained
+    from `{T₃, e₇}` by a 45° rotation (in the basis-coordinate sense;
+    the *Killing-form* sense is different and requires the trace form).
+
+    This is the structural content of the relation between the three
+    sub-`su(2)` decompositions: V-spin and U-spin together span *exactly*
+    the same Cartan plane that `{T₃, e₇}` spans. The three sub-`su(2)`
+    Cartan generators are not three independent objects; they are three
+    natural choices of "diagonal" for the 2-dim Cartan, each
+    optimised for one of the three sub-`su(2)`s.
+
+    These two `funext`-shaped identities are the bedrock for any
+    downstream "convert between (`T₃`, `Y`) and (`V₃`, `U₃`) coordinates"
+    computation — for example, when re-expressing the QCD eightfold-way
+    octet weight diagram in either basis. -/
+theorem gellMann_T3_eq_V3_sub_U3 :
+    e8 2 = (fun a => if a = 2 then (1/2 : ℝ) else if a = 7 then (1/2 : ℝ) else 0) -
+           (fun a => if a = 2 then (-(1/2) : ℝ) else if a = 7 then (1/2 : ℝ) else 0) := by
+  funext a
+  fin_cases a <;>
+    simp [e8, Pi.single_apply] <;>
+    ring
+
+theorem gellMann_e7_eq_V3_add_U3 :
+    e8 7 = (fun a => if a = 2 then (1/2 : ℝ) else if a = 7 then (1/2 : ℝ) else 0) +
+           (fun a => if a = 2 then (-(1/2) : ℝ) else if a = 7 then (1/2 : ℝ) else 0) := by
+  funext a
+  fin_cases a <;>
+    simp [e8, Pi.single_apply] <;>
+    ring
+
 /-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra ℝ`
 
 The proof of `gellMann_satisfiesJacobi` lives in the `Brick 3` section below
@@ -2632,6 +2672,8 @@ assert_no_sorry gellMann_uspin_doublet_in_cartan
 assert_no_sorry gellMann_isospin_doublet_in_cartan
 assert_no_sorry gellMann_ad_v3_vspin_normalized
 assert_no_sorry gellMann_ad_u3_uspin_normalized
+assert_no_sorry gellMann_T3_eq_V3_sub_U3
+assert_no_sorry gellMann_e7_eq_V3_add_U3
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
 assert_no_sorry gellMannMatrix
