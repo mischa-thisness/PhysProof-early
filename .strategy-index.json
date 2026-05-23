@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-23T16:44:29.071440",
+  "generated": "2026-05-23T17:41:16.460457",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16453,6 +16453,75 @@
       "sorry_refs": [
         "f^{a27} = 0"
       ]
+    },
+    {
+      "description": "**Probe-first discipline (HB 198, 197) held perfectly across all 5",
+      "session": 467,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The \"try ring\" pattern landed cleanly** for the doublet-rotation",
+      "session": 467,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't (initially):** the first probe of ad(e\u2082) on U-spin had",
+      "session": 467,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Long template-literal probe scratchwork** required careful cleanup;",
+      "session": 467,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`simp [structure_constant_defns, Fin.sum_univ_eight, Pi.single_apply]",
+      "session": 467,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`Cartan-direction signature` as a structural invariant** \u2014 each",
+      "session": 467,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Cartan-direction signature"
+      ]
+    },
+    {
+      "description": "**`Output-side closure as the dual of input-side maximality`** \u2014",
+      "session": 467,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Output-side closure as the dual of input-side maximality"
+      ]
+    },
+    {
+      "description": "**The doublet-to-Cartan closures are 6-way conjunctions, not Submodules.**",
+      "session": 467,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`gellMann_ad_e2_*_rotation` theorems are UNCONDITIONAL.** I expected",
+      "session": 467,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "gellMann_ad_e2_*_rotation"
+      ]
+    },
+    {
+      "description": "**`simp` vs `simp; ring` is fragile across the doublet pairs.** Two",
+      "session": 467,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "simp",
+        "simp; ring"
+      ]
     }
   ],
   "successful_strategies": [
@@ -18702,13 +18771,83 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "fieldStrengthBracket",
-      "description": "iteration 6: generalize fieldStrengthBracket to any ValidSC. Currently su(2)-only (defined in s453). Add a generic validSCFieldStrengthBracket + specialize to su(3) via gellMann. Demonstrates that brick 3b's structural su(3) is now usable in physics-side field-strength computations. ~80 LOC."
+      "context": "session_467",
+      "description": "session 467: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "strategy",
-      "context": "session_466",
-      "description": "session 466: briefing ingested; specific strategy events to follow as work begins"
+      "context": "gellMann_centralizer_of_e2",
+      "description": "session 467 arc: extend the su(3) Cartan rank-2 story. Existing centralizer(e\u2087) drops to span(e\u2082,e\u2087,e\u2080,e\u2081); maximality(e\u2082,e\u2087) drops to Cartan. Missing: centralizer of e\u2082 ALONE = Cartan. e\u2082 is REGULAR \u2014 its centralizer alone is the maximal torus. Plan: mirror centralizer_of_e7 by reading off the e2-c"
+    },
+    {
+      "type": "strategy",
+      "context": "gellMann_bracket_e5_e6",
+      "description": "Probe-first: conjecture [e\u2085, e\u2086] = -(1/2)\u00b7e\u2082 + (1/2)\u00b7e\u2087 (U-spin Cartan, sign-flipped vs V-spin's [e\u2083, e\u2084] = (1/2)\u00b7e\u2082 + (1/2)\u00b7e\u2087). The asymmetry encodes that U-spin and V-spin are conjugate sub-su(2)s of su(3) with opposite isospin alignment. Testing in /tmp before transplant."
+    },
+    {
+      "type": "discovery",
+      "context": "gellMann_bracket_e5_e6",
+      "description": "probe confirmed: [e\u2085, e\u2086] = -(1/2)\u00b7e\u2082 + (1/2)\u00b7e\u2087. Sign-flipped on e\u2082 relative to V-spin's [e\u2083, e\u2084] = +(1/2)\u00b7e\u2082 + (1/2)\u00b7e\u2087 \u2014 both span the same Cartan direction (1/2\u00b7e\u2087) but project to OPPOSITE T\u2083-eigenstate signs. This is the algebraic content of U-spin and V-spin being mirror copies. Build clean in"
+    },
+    {
+      "type": "strategy",
+      "context": "gellMann_ad_cartan_preserves_offdiagonal",
+      "description": "Next brick: structural \u2014 prove ad(e\u2082) preserves span(e\u2080..e\u2086 \\ e\u2082) = no Cartan generation from off-diagonal input. Specifically: if X 2 = 0 and X 7 = 0 then [e\u2082, X] 2 = 0 and [e\u2082, X] 7 = 0. This dualizes Cartan maximality and sets up root-space decomposition. Probe-first."
+    },
+    {
+      "type": "pattern",
+      "context": "gellMann_ad_cartan_preserves_offdiagonal",
+      "description": "pattern: 'output-side Cartan closure'. The dual of input-side maximality. ad(H) for H \u2208 h NEVER produces h-valued output \u2014 this is the structural fact that lets su(3) = h \u2295 h\u22a5 split as ad(h)-modules. Reusable for any compact-simple Lie algebra with the same structure-constant pattern."
+    },
+    {
+      "type": "strategy",
+      "context": "gellMann_ad_e7_rotations",
+      "description": "iter 2: mirror picture for ad(e\u2087) (= ad(\u221a3\u00b7T\u2088)). Expected: trivial on isospin (e\u2080,e\u2081), (3/2)-rotation on V-spin (e\u2083,e\u2084), (3/2)-rotation on U-spin (e\u2085,e\u2086). Verify isospin-triviality is NEW content (not subsumed by existing brackets) \u2014 e\u2082 and e\u2087 act on the same three doublets but with different eigenv"
+    },
+    {
+      "type": "discovery",
+      "context": "gellMann_ad_e7_uspin_rotation",
+      "description": "the joint eigenvalue table (I\u2083, Y) emerges cleanly: isospin (\u00b11,0), V-spin (\u00b11/2, \u00b13/2), U-spin (\u22131/2, \u00b13/2). These six pairs are the SIX ROOTS of the su(3) hexagonal weight lattice \u2014 the textbook eightfold-way diagram now algebraically proved at the kernel level."
+    },
+    {
+      "type": "strategy",
+      "context": "gellMann_vspin_doublet_in_cartan",
+      "description": "iter 3: V-spin doublet closure. If X, Y both have only e\u2083, e\u2084 components, then [X, Y] sits in the Cartan span(e\u2082, e\u2087). Specifically [X, Y] = (X 3 \u00b7 Y 4 - X 4 \u00b7 Y 3) \u00b7 ((1/2)\u00b7e\u2082 + (1/2)\u00b7e\u2087). This is the SU(2) doublet-closes-back-to-Cartan brick \u2014 the third side of the V-spin sub-su(2) triangle."
+    },
+    {
+      "type": "strategy",
+      "context": "gellMann_uspin_doublet_in_cartan",
+      "description": "iter 4 (U-spin mirror): bracket of two e\u2085, e\u2086 doublet elements should land along U\u2083 = (-1/2)\u00b7e\u2082 + (1/2)\u00b7e\u2087. The negative sign on e\u2082 encodes that U-spin's T\u2083-eigenvalue is opposite-signed to V-spin. This mirrors the V-spin closure exactly."
+    },
+    {
+      "type": "pattern",
+      "context": "uspin_vspin_mirror",
+      "description": "pattern: 'Cartan-direction signature' \u2014 each sub-su(2) of a simple Lie algebra has a UNIQUE direction in the Cartan it generates from its doublet bracket. The pair {V\u2083, U\u2083} = {(e\u2082+e\u2087)/2, (-e\u2082+e\u2087)/2} is orthogonal; with isospin's T\u2083 = e\u2082 this gives three Cartan directions at 2\u03c0/3 \u2014 Mercedes star. Reu"
+    },
+    {
+      "type": "strategy",
+      "context": "gellMann_isospin_doublet_in_cartan",
+      "description": "iter 5: complete the trio of doublet-closure theorems. Isospin doublet bracket should land along T\u2083 = e\u2082 (no e\u2087 component). Mirror of V-spin/U-spin but with the simpler Cartan-direction signature: just e\u2082."
+    },
+    {
+      "type": "strategy",
+      "context": "gellMann_ad_v3_normalized_su2",
+      "description": "iter 6: bundle iter-1 + iter-2 V-spin rotations into ad(V\u2083) where V\u2083 = (e\u2082+e\u2087)/2. Should give unit SU(2) rotation: ad(V\u2083) X 3 = -X 4, ad(V\u2083) X 4 = X 3. Same normalization as ad(T\u2083)=ad(e\u2082) on isospin. Shows V\u2083 is the normalized V-spin Cartan element."
+    },
+    {
+      "type": "strategy",
+      "context": "gellMann_cartan_relation",
+      "description": "iter 7: the structural relation T\u2083 = V\u2083 - U\u2083 between the three sub-su(2) Cartan directions. Since the Cartan plane is 2-dim and we have 3 named directions, one must be a linear combination of the other two. Specifically (V\u2083 - U\u2083) = ((e\u2082+e\u2087)/2) - ((-e\u2082+e\u2087)/2) = e\u2082 = T\u2083. Tiny but structurally illumina"
+    },
+    {
+      "type": "strategy",
+      "context": "gellMann_v3_u3_commute",
+      "description": "iter 8: [V\u2083, U\u2083] = 0 \u2014 both V\u2083, U\u2083 in Cartan = span(e\u2082, e\u2087), which is abelian by gellMann_cartan_commutes. The bracket vanishes by bilinearity. Small clean brick that lifts Cartan-commutativity from basis elements to arbitrary Cartan elements. Last brick before loop-end."
+    },
+    {
+      "type": "strategy",
+      "context": "session_467",
+      "description": "8 iterations / 16 new theorems / 0 sorrys added / build clean / journal+SVG committed. Closing the autonomous loop cleanly via make loop-end."
     }
   ],
   "effectiveness": [
@@ -22915,10 +23054,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2312,
+    "journal_insights": 2322,
     "successful_attempts": 299,
     "failed_attempts": 21,
-    "activity_events": 2,
+    "activity_events": 16,
     "effectiveness_scored": 279
   },
   "by_module": {

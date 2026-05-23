@@ -13,6 +13,8 @@ blockedBy:
 desc: Three compile-time linters -- vacuousDecl, sorryInDef, barePropField -- that catch fraud patterns the token-counting sorry scanner cannot see.
 relevance: The integrity layer. vacuousDecl catches True-typed conclusions; sorryInDef catches silent axiom contagion via "def ... := sorry"; barePropField catches structure fields typed as bare Prop.
 ref: detect-vacuous.py, axiom-contagion.py, vacuous-axiom-audit.py
+links:
+  - Carneiro 2024: Lean4Lean: Verifying a Typechecker for Lean, in Lean | https://arxiv.org/abs/2403.14064 | paper
 integrity: 100
 findings: 0
 contagion: 0

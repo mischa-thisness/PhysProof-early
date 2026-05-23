@@ -1,23 +1,23 @@
 {
-  "generated": "2026-05-23T16:01:42",
+  "generated": "2026-05-23T17:03:16",
   "node_count": 241,
   "stats": {
     "surface1": {
-      "with_paper_link": 105,
-      "with_textbook_link": 39,
-      "with_arxiv_link": 43,
+      "with_paper_link": 225,
+      "with_textbook_link": 40,
+      "with_arxiv_link": 148,
       "with_ref_string": 235,
       "with_references_db": 231,
       "with_any_literature": 241,
-      "missing_paper_link_only": 136,
+      "missing_paper_link_only": 16,
       "missing_all_literature": 0
     },
     "surface2": {
-      "with_papers_db_entry": 171,
+      "with_papers_db_entry": 205,
       "with_static_html": 170,
       "covered_by_bespoke_pillar": 86,
-      "modal_loadable": 184,
-      "not_loadable": 57
+      "modal_loadable": 218,
+      "not_loadable": 23
     },
     "surface3": {
       "static_wellformed_pass": 168,
@@ -30,44 +30,7 @@
   },
   "missing": {
     "no_paper_link": [
-      "compact_simple",
-      "matrix_lie",
-      "representations",
-      "so_connectivity",
-      "special_orthogonal",
-      "ovd",
-      "schwartz",
-      "tempered_dist",
-      "gaussian",
-      "pvm_bridge",
-      "adjoint",
-      "analytic_vector",
-      "unbounded_basic",
-      "hille_yosida",
-      "pvm_integration",
-      "pvm_measure_integration",
-      "semigroup",
-      "spectral_measure",
-      "spectral_thm",
-      "spectrum",
-      "stones_thm",
-      "mathlib_debt",
-      "pvm_povm_bridge",
-      "computable_hydrogen",
-      "cellular_automata",
-      "certified_approx",
-      "computable_real",
-      "finite_dim_spectral",
-      "neural_approx",
-      "neural_gap_detection",
-      "prediction_equiv",
       "convention",
-      "hawking_area_theorem",
-      "hawking_area_theorem_gw250114",
-      "bekenstein_bousso_triangle",
-      "margolus_levitin_foundations",
-      "information_thermodynamic_triangle",
-      "ultimate_laptop",
       "bf_compiler",
       "bf_gap_correctness",
       "gap_corr_computation",
@@ -76,133 +39,16 @@
       "gap_corr_structure_native",
       "gap_corr_structure_scan_checks",
       "hardware_in_the_loop",
-      "bf_interpreter",
-      "register_machine",
-      "bf_turing_complete",
-      "phys_constants",
-      "pregeometry_discrete_minimum_triangle",
-      "qd_quantum_info_bridge",
-      "associated_bundle",
-      "connection",
-      "curvature",
-      "gauge_quotient",
-      "principal_bundle",
-      "hodge",
       "interactive_explore",
-      "linter",
-      "hilbert_tensor_product",
-      "iterated_tensor",
-      "permanent_pos_semidef",
-      "schur_hadamard",
-      "sym_map_descent",
       "ulift_inner_product",
-      "hamiltonian",
-      "lagrangian",
-      "maxwell",
-      "noether",
       "ym_equations",
-      "crystal_lattice",
-      "tight_binding",
-      "ope",
       "short_distance",
       "local_op_assign",
       "stress_tensor",
-      "clustering",
-      "lattice_limit",
-      "fockspace_continuity_harness",
-      "harmonic_osc",
-      "hilbert_qm",
-      "schrodinger",
-      "finite_mass",
-      "casimir_qhe_test",
-      "condensed_matter_benchmarks_test",
-      "condensed_matter_classics_test",
-      "fqhe_fractional_charge_test",
-      "graphene_qhe_test",
-      "josephson_test",
-      "superconductor_test",
-      "black_hole_shadow_test",
-      "black_hole_test",
-      "cmb_test",
-      "classical_and_pta_test",
-      "gravitational_wave_test",
-      "precision_gr_test",
-      "digital_test",
-      "heisenberg_metrology_test",
-      "information_engine_test",
-      "information_theory_benchmarks_test",
-      "landauer_test",
-      "page_wootters_time_emergence_test",
-      "asymptotic_freedom_test",
-      "bell_test",
-      "chsh_loophole_free_test",
-      "cp_violation_test",
-      "constructive_qft_test",
-      "electron_gminus2_test",
-      "gut_test",
-      "glueball_test",
-      "higgs_test",
-      "lamb_shift_test",
-      "muon_gminus2_test",
-      "neutrino_test",
-      "qcd_test",
-      "quark_mass_test",
-      "spectral_test",
-      "top_quark_test",
-      "wboson_test",
-      "quantum_cloning_test",
-      "bekenstein_test",
-      "benincasa_dowker_test",
-      "bousso_bound_test",
-      "immirzi_barbero_test",
-      "loop_quantum_cosmology_bounce_test",
-      "myrheim_meyer_high_dim_test",
-      "myrheim_meyer_test",
-      "spin_network_test",
-      "hbt_coherence_test",
-      "hom_dip_test",
-      "quantum_algorithm_benchmarks_test",
-      "super_dense_coding_test",
-      "teleportation_test",
-      "quantum_speed_limit_test",
-      "ultimate_laptop_test"
+      "clustering"
     ],
     "no_any_literature": [],
     "no_modal_paper": [
-      "revelephant_bridge",
-      "honest_gaps",
-      "metatheory_lean4lean_adapter",
-      "revelephant_taxonomy",
-      "sheaf_of_sorries",
-      "hilbert_tensor_product",
-      "sym_map_descent",
-      "casimir_qhe_test",
-      "condensed_matter_benchmarks_test",
-      "condensed_matter_classics_test",
-      "fqhe_fractional_charge_test",
-      "graphene_qhe_test",
-      "josephson_test",
-      "superconductor_test",
-      "black_hole_shadow_test",
-      "black_hole_test",
-      "cmb_test",
-      "classical_and_pta_test",
-      "gravitational_wave_test",
-      "precision_gr_test",
-      "heisenberg_metrology_test",
-      "information_engine_test",
-      "information_theory_benchmarks_test",
-      "page_wootters_time_emergence_test",
-      "asymptotic_freedom_test",
-      "bell_test",
-      "chsh_loophole_free_test",
-      "cp_violation_test",
-      "constructive_qft_test",
-      "electron_gminus2_test",
-      "gut_test",
-      "glueball_test",
-      "higgs_test",
-      "lamb_shift_test",
       "muon_gminus2_test",
       "neutrino_test",
       "qcd_test",
@@ -265,9 +111,9 @@
       "label": "Compact Simple Groups",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -292,9 +138,9 @@
       "label": "Matrix Lie Groups",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -319,9 +165,9 @@
       "label": "Representations",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -346,7 +192,7 @@
       "label": "SO(n) Connectivity & Simplicity",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -400,9 +246,9 @@
       "label": "Special Orthogonal Groups",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -427,9 +273,9 @@
       "label": "Op-Valued Distributions",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -454,9 +300,9 @@
       "label": "Schwartz Space",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -481,9 +327,9 @@
       "label": "Tempered Distributions",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -508,9 +354,9 @@
       "label": "Gaussian Measures",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -643,9 +489,9 @@
       "label": "PVM Bridge",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -670,9 +516,9 @@
       "label": "Adjoint & Self-Adjoint",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -697,7 +543,7 @@
       "label": "Analytic Vectors & Nelson's Theorem",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -724,9 +570,9 @@
       "label": "Unbounded Operators",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -751,9 +597,9 @@
       "label": "Hille-Yosida Theorem",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -778,9 +624,9 @@
       "label": "PVM Integration",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -805,9 +651,9 @@
       "label": "PVM Measure Integration Bridge",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -832,9 +678,9 @@
       "label": "C\u2080-Semigroups",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -861,9 +707,9 @@
       "label": "Spectral Measures",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -888,9 +734,9 @@
       "label": "Spectral Theorem",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -915,9 +761,9 @@
       "label": "Spectrum",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -942,9 +788,9 @@
       "label": "Stone's Theorem",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -969,9 +815,9 @@
       "label": "In-House Build Queue (a.k.a. Mathlib-Debt Registry)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -996,9 +842,9 @@
       "label": "PVM-POVM Bridge",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1023,9 +869,9 @@
       "label": "Computable Hydrogen Spectrum",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1212,7 +1058,7 @@
       "label": "Cellular Automata",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -1239,8 +1085,8 @@
       "label": "Certified Approximation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
-        "has_textbook_link": false,
+        "has_paper_link": true,
+        "has_textbook_link": true,
         "has_arxiv_link": false,
         "has_ref_string": true,
         "has_references_db": true,
@@ -1266,9 +1112,9 @@
       "label": "Computable Reals",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1293,9 +1139,9 @@
       "label": "Computable Spectral Theory",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1320,9 +1166,9 @@
       "label": "Neural Approximation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1347,7 +1193,7 @@
       "label": "Neural Gap Detection Bridge",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -1374,9 +1220,9 @@
       "label": "Prediction Equivalence",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1509,9 +1355,9 @@
       "label": "Hawking Area Theorem \u2014 GW150914 witness",
       "pillar": "yang-mills",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1536,9 +1382,9 @@
       "label": "Hawking Area Theorem \u2014 GW250114 witness (LIGO 2025)",
       "pillar": "yang-mills",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1563,9 +1409,9 @@
       "label": "Bekenstein-Bousso Holographic Triangle",
       "pillar": "yang-mills",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1590,9 +1436,9 @@
       "label": "Margolus-Levitin Bound (Structural)",
       "pillar": "yang-mills",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1617,9 +1463,9 @@
       "label": "Information-Thermodynamic Triangle \u2014 Landauer / Szilard / Mandelstam-Tamm",
       "pillar": "yang-mills",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1644,9 +1490,9 @@
       "label": "Ultimate Laptop \u2014 Lloyd 2000 Computational Capacity Synthesis",
       "pillar": "yang-mills",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1941,9 +1787,9 @@
       "label": "BF Interpreter",
       "pillar": "bootstrap",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -1995,7 +1841,7 @@
       "label": "Register Machine",
       "pillar": "bootstrap",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -2022,9 +1868,9 @@
       "label": "Turing Completeness",
       "pillar": "bootstrap",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -2057,10 +1903,10 @@
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -2084,10 +1930,10 @@
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -2111,10 +1957,10 @@
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -2138,10 +1984,10 @@
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -2165,10 +2011,10 @@
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -2240,9 +2086,9 @@
       "label": "Physical Constants",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -2564,9 +2410,9 @@
       "label": "Pregeometry Triangle \u2014 Discrete-Minimum Discretizations",
       "pillar": "yang-mills",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -2753,9 +2599,9 @@
       "label": "QuantumInfo Bridge",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -2888,9 +2734,9 @@
       "label": "Associated Bundle",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -2915,9 +2761,9 @@
       "label": "Connections",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -2942,7 +2788,7 @@
       "label": "Curvature 2-Form",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -2969,9 +2815,9 @@
       "label": "Gauge Quotient Space",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": false,
         "has_references_db": true,
         "any_literature": true
@@ -3023,9 +2869,9 @@
       "label": "Principal G-Bundles",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -3050,9 +2896,9 @@
       "label": "Hodge Star",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -3104,9 +2950,9 @@
       "label": "PhysProof Compile-Time Linters",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -3131,18 +2977,18 @@
       "label": "Hilbert Tensor Product (n-Particle Sector Completion)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": false,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -3158,9 +3004,9 @@
       "label": "Iterated Tensor Power (IPS)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -3185,9 +3031,9 @@
       "label": "Permanent of Positive-Semidefinite Matrix",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -3212,9 +3058,9 @@
       "label": "Schur Product Theorem (Hadamard)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -3239,18 +3085,18 @@
       "label": "SymMap Descent (injective)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -3293,9 +3139,9 @@
       "label": "Hamiltonian Mechanics",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -3320,9 +3166,9 @@
       "label": "Lagrangian Mechanics",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -3347,7 +3193,7 @@
       "label": "Maxwell / U(1) Gauge",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -3374,9 +3220,9 @@
       "label": "Noether's Theorem",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -3403,7 +3249,7 @@
       "surface1": {
         "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -3509,9 +3355,9 @@
       "label": "Crystal Lattice",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -3536,7 +3382,7 @@
       "label": "Tight Binding",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -3914,9 +3760,9 @@
       "label": "Operator Product Expansion",
       "pillar": "yang-mills",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -4238,9 +4084,9 @@
       "label": "Lattice Mass Gap Limit",
       "pillar": "yang-mills",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": false,
         "has_references_db": true,
         "any_literature": true
@@ -4427,9 +4273,9 @@
       "label": "FockSpace Continuity Harness (legacy \u2014 content migrated to FockSpace.lean s329)",
       "pillar": "yang-mills",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": false,
         "any_literature": true
@@ -4589,9 +4435,9 @@
       "label": "Harmonic Oscillator",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -4616,9 +4462,9 @@
       "label": "Hilbert Space QM",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -4670,9 +4516,9 @@
       "label": "Schrodinger Eq.",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": true,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -5075,9 +4921,9 @@
       "label": "Finite Mass (m < \u221e)",
       "pillar": "yang-mills",
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -5156,18 +5002,18 @@
       "label": "Casimir Effect & Quantum Hall Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5183,18 +5029,18 @@
       "label": "Condensed-Matter Benchmarks \u2014 Josephson, von Klitzing, BCS",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5210,7 +5056,7 @@
       "label": "Condensed-Matter Classics \u2014 Lambda Point, BKT, Debye, Coherence Length",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -5218,10 +5064,10 @@
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5237,18 +5083,18 @@
       "label": "Fractional Quantum Hall \u2014 Quasiparticle Fractional Charge",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5264,18 +5110,18 @@
       "label": "Graphene Half-Integer Quantum Hall Effect",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5291,7 +5137,7 @@
       "label": "Josephson Effect Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -5299,10 +5145,10 @@
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5318,7 +5164,7 @@
       "label": "Superconductor BCS Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -5326,10 +5172,10 @@
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5372,18 +5218,18 @@
       "label": "Black Hole Shadows \u2014 EHT M87* & Sgr A* vs Kerr Geometry",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5399,18 +5245,18 @@
       "label": "Black Hole Shadow Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5426,18 +5272,18 @@
       "label": "CMB & Cosmological Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5453,18 +5299,18 @@
       "label": "Classical GR + Pulsar Timing Array Tests",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5480,18 +5326,18 @@
       "label": "Gravitational Wave Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5507,18 +5353,18 @@
       "label": "Precision Tests of General Relativity",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5561,9 +5407,9 @@
       "label": "Digital Physics & Spacetime Noise",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": false,
         "has_references_db": true,
         "any_literature": true
@@ -5642,18 +5488,18 @@
       "label": "Heisenberg-Limit Metrology \u2014 NOON-State Phase Estimation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5669,18 +5515,18 @@
       "label": "Information Engines \u2014 Maxwell's Demon & Szilard's Bound",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5696,18 +5542,18 @@
       "label": "Information-Theory Benchmarks \u2014 Shannon, Holevo, QKD",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5723,7 +5569,7 @@
       "label": "Landauer Erasure Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -5804,18 +5650,18 @@
       "label": "Page-Wootters Time Emergence \u2014 Moreva 2014",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5831,18 +5677,18 @@
       "label": "Asymptotic Freedom Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5858,18 +5704,18 @@
       "label": "Bell Test Showcase",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5885,18 +5731,18 @@
       "label": "Loophole-Free CHSH Benchmarks",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5912,18 +5758,18 @@
       "label": "CP Violation & CKM Matrix",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5939,18 +5785,18 @@
       "label": "Constructive QFT Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5966,18 +5812,18 @@
       "label": "Electron g-2 Precision Test",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -5993,18 +5839,18 @@
       "label": "GUT & Symmetry Breaking Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": false,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -6020,7 +5866,7 @@
       "label": "Glueball Mass Gap Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -6028,10 +5874,10 @@
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -6047,18 +5893,18 @@
       "label": "Higgs Boson Mass Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -6074,18 +5920,18 @@
       "label": "Hydrogen Lamb Shift Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -6101,9 +5947,9 @@
       "label": "Muon g-2 Anomaly",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6128,9 +5974,9 @@
       "label": "Neutrino Mass & LEP Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6155,9 +6001,9 @@
       "label": "QCD & Mass Gap Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": false,
         "has_references_db": true,
         "any_literature": true
@@ -6182,9 +6028,9 @@
       "label": "Quark Mass Spectrum",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6209,9 +6055,9 @@
       "label": "Spectral Test",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6236,9 +6082,9 @@
       "label": "Top Quark Mass Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6263,9 +6109,9 @@
       "label": "W Boson Mass Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6317,9 +6163,9 @@
       "label": "Quantum Cloning Bounds \u2014 Bu\u017eek-Hillery, Werner, Sciarrino",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6344,7 +6190,7 @@
       "label": "Bekenstein Test",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -6371,9 +6217,9 @@
       "label": "Benincasa-Dowker Action \u2014 2-Chain Self-Measurement",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6398,9 +6244,9 @@
       "label": "Bousso Covariant Entropy Bound \u2014 Egan-Lineweaver 2010",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6425,9 +6271,9 @@
       "label": "Immirzi-Barbero \u03b3 \u2014 LQG Derivation-Method Disagreement",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6452,7 +6298,7 @@
       "label": "Loop Quantum Cosmology \u2014 Bounce Critical Density & Area Gap",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
@@ -6479,9 +6325,9 @@
       "label": "Myrheim-Meyer Chain Ratio \u2014 High-Dimensional Extension (d=5,6,7)",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6506,9 +6352,9 @@
       "label": "Myrheim-Meyer Dimension Estimator \u2014 Chain Abundance Ratio",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6533,9 +6379,9 @@
       "label": "LQG Spin Network \u2014 Area Quantization Self-Measurement",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6560,9 +6406,9 @@
       "label": "Hanbury Brown-Twiss \u2014 g\u00b2(0) Photon Statistics Benchmarks",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6587,9 +6433,9 @@
       "label": "Hong-Ou-Mandel Two-Photon Interference",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6614,9 +6460,9 @@
       "label": "Quantum-Algorithm Benchmarks \u2014 Grover, Heisenberg, Magic-State",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6641,9 +6487,9 @@
       "label": "Superdense Coding \u2014 Channel Capacity Beyond the Classical Limit",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6668,9 +6514,9 @@
       "label": "Quantum Teleportation Validation",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6695,9 +6541,9 @@
       "label": "Quantum Speed Limits \u2014 Mandelstam-Tamm, Margolus-Levitin, Lloyd",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
@@ -6749,9 +6595,9 @@
       "label": "Ultimate Laptop Test \u2014 Moore's Law Trajectory vs Lloyd Ceiling",
       "pillar": null,
       "surface1": {
-        "has_paper_link": false,
+        "has_paper_link": true,
         "has_textbook_link": false,
-        "has_arxiv_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true

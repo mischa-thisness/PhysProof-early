@@ -1,14 +1,14 @@
 {
-  "generated": "2026-05-23T22:44:47.920327+00:00",
+  "generated": "2026-05-23T23:41:34.795977+00:00",
   "total_axioms": 167,
   "total_findings": 67,
   "findings": [
     {
       "theorem": "simply_connected",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1228,
+      "line": 1230,
       "axiom": "su_n_simply_connected_axiom",
-      "axiom_location": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1225",
+      "axiom_location": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:1227",
       "proof_preview": "su_n_simply_connected_axiom n _hn"
     },
     {
@@ -30,49 +30,49 @@
     {
       "theorem": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3479,
+      "line": 3481,
       "axiom": "integralBounded_indicatorBdd_tendsto_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3464",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3466",
       "proof_preview": "integralBounded_indicatorBdd_tendsto_axiom E f hf_meas x  private theorem integralDomain_dense (E : ProjectionValuedMeasure H)     (f : \u211d \u2192 "
     },
     {
       "theorem": "spectral_theorem",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2626,
+      "line": 2628,
       "axiom": "spectral_theorem_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2607",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2609",
       "proof_preview": "spectral_theorem_axiom T hsa"
     },
     {
       "theorem": "bisectLimit_is_eigenvalue",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 575,
+      "line": 578,
       "axiom": "bisectLimit_is_eigenvalue_axiom",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:565",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:568",
       "proof_preview": "bisectLimit_is_eigenvalue_axiom H hn i"
     },
     {
       "theorem": "bisectNth_converges_to_ith",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 604,
+      "line": 607,
       "axiom": "bisectNth_converges_to_ith_axiom",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:590",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:593",
       "proof_preview": "bisectNth_converges_to_ith_axiom H hn i eigenvalues_sorted     hsorted hspec hcount"
     },
     {
       "theorem": "truncation_eigenvalue_upper_bound_unconditional",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 878,
+      "line": 881,
       "axiom": "courant_fischer_intermediate_k_axiom",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:838",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:841",
       "proof_preview": "courant_fischer_intermediate_k_axiom T hsa k hk"
     },
     {
       "theorem": "margolus_levitin_action_lower_bound",
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
-      "line": 171,
+      "line": 175,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1310",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1311",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {
@@ -302,9 +302,9 @@
     {
       "theorem": "horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1454,
+      "line": 1456,
       "axiom": "horizontalLift_ode_uniqueness",
-      "axiom_location": "PhysProof/Geometry/FiberBundle/Connection.lean:1303",
+      "axiom_location": "PhysProof/Geometry/FiberBundle/Connection.lean:1305",
       "proof_preview": "by         exact horizontalLift_ode_uniqueness \u03c9 \u03b3 hp\u2081.lift hp\u2082.lift     h_start hp\u2081.covers hp\u2082.covers hp\u2081.is_horizontal hp\u2082.is_horizontal"
     },
     {

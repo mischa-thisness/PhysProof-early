@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-23T16:44:28.593892",
+  "generated": "2026-05-23T17:41:15.910022",
   "stats": {
     "total": 3,
     "total_sorry_tokens": 3,
@@ -1237,7 +1237,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T10:25:25.320810",
       "last_attempt_notes": "",
-      "line": 337,
+      "line": 339,
       "missing_typeclasses": [],
       "name": "instance instGroup",
       "reference": "[Br\u00f6cker-tom Dieck, Theorem III.1.1](https://link.springer.com/book/10.1007/978-3-662-12918-0)",
@@ -1271,7 +1271,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 385,
+      "line": 387,
       "missing_typeclasses": [],
       "name": "instance inst_CompactSpace",
       "reference": "Brocker & tom Dieck, Representations of Compact Lie Groups, Theorem I.1.1 (https://doi.org/10.1007/978-3-662-12918-0)",
@@ -1305,7 +1305,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T20:56:36.624197",
       "last_attempt_notes": "",
-      "line": 445,
+      "line": 447,
       "missing_typeclasses": [],
       "name": "theorem liealgebra_dim",
       "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Prop. 1.22",
@@ -1349,7 +1349,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] spectral theorem, SORRY-FREE",
-      "line": 518,
+      "line": 520,
       "missing_typeclasses": [],
       "name": "def expMap",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -1393,7 +1393,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 85] [fail] blocked by Fintype gap: Mathlib's `directSum_isInternal_of_commute` (joint eigenspace decomposition) needs Fintype on Sigma (i : \u2102\u00d7\u2102) (Fin (finrank V_i)) \u2014 impossible since \u2102\u00d7\u2102 uncountable. Fix: define JointEigenvalues finite subtype.",
-      "line": 652,
+      "line": 654,
       "missing_typeclasses": [],
       "name": "theorem simultaneous_diag_commuting_hermitian",
       "reference": "Horn & Johnson, Matrix Analysis, Thm 2.5.4",
@@ -1438,7 +1438,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] (~100 lines). Hermitian decomposition: U = A_re + I\u00b7A_im where A_re = (U+U*)/2, A_im = I\u00b7(U*-U)/2. Proved A_re\u00b7A_im = A_im\u00b7A_re from unitarity M\u00b7M*=M*\u00b7M. Applied simultaneous_diag_commuting_hermitian, reconstructed eigenvalues f_j = a_j + I\u00b7b_j, proved |f_j|=1 from unitarity. UNBLOCKS expMap_surjective.",
-      "line": 827,
+      "line": 829,
       "missing_typeclasses": [],
       "name": "theorem unitary_diag",
       "reference": "Horn & Johnson, Matrix Analysis, Thm 2.5.4",
@@ -1482,7 +1482,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 55 lines, norm_eq_one_iff + exp_eq_one_iff",
-      "line": 1011,
+      "line": 1013,
       "missing_typeclasses": [],
       "name": "lemma adjust_angles",
       "reference": "Standard complex analysis",
@@ -1516,7 +1516,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T13:04:13.495346",
       "last_attempt_notes": "",
-      "line": 1088,
+      "line": 1090,
       "missing_typeclasses": [],
       "name": "theorem expMap_surjective",
       "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Prop. 2.9",
@@ -1561,7 +1561,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 1190,
+      "line": 1192,
       "missing_typeclasses": [],
       "name": "theorem connected",
       "reference": "[Br\u00f6cker-tom Dieck, Theorem III.1.1](https://link.springer.com/book/10.1007/978-3-662-12918-0)",
@@ -1576,7 +1576,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1228,
+      "line": 1230,
       "name": "theorem simply_connected",
       "kind": "theorem",
       "decl_name": "simply_connected",
@@ -1645,7 +1645,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 57] [success] real proofs!",
-      "line": 1283,
+      "line": 1285,
       "missing_typeclasses": [],
       "name": "theorem pauli_comm_T1_T2",
       "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27",
@@ -1679,7 +1679,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T20:38:27.291830",
       "last_attempt_notes": "",
-      "line": 1289,
+      "line": 1291,
       "missing_typeclasses": [],
       "name": "theorem pauli_comm_T2_T3",
       "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27",
@@ -1713,7 +1713,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:04:56.904105",
       "last_attempt_notes": "",
-      "line": 1306,
+      "line": 1308,
       "missing_typeclasses": [],
       "name": "def killingForm",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -1765,7 +1765,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-27T00:00:00",
       "last_attempt_notes": "[session 113] [success] (from journal)",
-      "line": 1310,
+      "line": 1312,
       "missing_typeclasses": [],
       "name": "theorem killingForm_negative_definite",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -1799,7 +1799,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T11:23:31.872132",
       "last_attempt_notes": "",
-      "line": 1379,
+      "line": 1381,
       "missing_typeclasses": [],
       "name": "theorem det_surjective_onto_U1",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -1833,7 +1833,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T12:51:58.680093",
       "last_attempt_notes": "",
-      "line": 1416,
+      "line": 1418,
       "missing_typeclasses": [],
       "name": "def SU_into_SL",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2155,7 +2155,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681117",
       "last_attempt_notes": "",
-      "line": 211,
+      "line": 212,
       "missing_typeclasses": [],
       "name": "structure LieGroupRep",
       "reference": "",
@@ -2199,7 +2199,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 50] [success] intertwiner between irreducible reps is zero or bijection",
-      "line": 294,
+      "line": 295,
       "missing_typeclasses": [],
       "name": "theorem schurs_lemma",
       "reference": "[Fulton-Harris, \u00a71.1](https://link.springer.com/book/10.1007/978-1-4612-0979-9)",
@@ -2243,7 +2243,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 50] [success] over \u2102, intertwining endomorphism is scalar multiple of identity",
-      "line": 373,
+      "line": 374,
       "missing_typeclasses": [],
       "name": "theorem schurs_lemma_endo",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2287,7 +2287,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 50] [success] AddCommGroup instance for LieAlgebraOf",
-      "line": 469,
+      "line": 470,
       "missing_typeclasses": [],
       "name": "instance lieAlgebraOfAddCommGroup",
       "reference": "",
@@ -2321,7 +2321,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:02:01.768335",
       "last_attempt_notes": "",
-      "line": 564,
+      "line": 565,
       "missing_typeclasses": [],
       "name": "instance lieAlgebraOfModuleC",
       "reference": "",
@@ -2355,7 +2355,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:02:01.768359",
       "last_attempt_notes": "",
-      "line": 621,
+      "line": 622,
       "missing_typeclasses": [],
       "name": "def adjointRep",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2389,7 +2389,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T17:10:04.081771",
       "last_attempt_notes": "",
-      "line": 694,
+      "line": 695,
       "missing_typeclasses": [],
       "name": "def fundamentalRepSU",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2433,7 +2433,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] fundamentalRepSU_irreducible now sorry-free",
-      "line": 762,
+      "line": 763,
       "missing_typeclasses": [],
       "name": "def mkRotationSU",
       "reference": "",
@@ -2477,7 +2477,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 67] [success] (from journal)",
-      "line": 1046,
+      "line": 1047,
       "missing_typeclasses": [],
       "name": "theorem fundamentalRepSU_irreducible",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2511,7 +2511,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T21:35:01.531264",
       "last_attempt_notes": "",
-      "line": 1094,
+      "line": 1095,
       "missing_typeclasses": [],
       "name": "def antiFundamentalRepSU",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2555,7 +2555,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] fixes s081 regression",
-      "line": 1149,
+      "line": 1150,
       "missing_typeclasses": [],
       "name": "theorem character_conj_class",
       "reference": "",
@@ -2570,7 +2570,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1201,
+      "line": 1202,
       "name": "theorem highest_weight_classification",
       "kind": "theorem",
       "decl_name": "highest_weight_classification",
@@ -2641,7 +2641,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 1308,
+      "line": 1309,
       "missing_typeclasses": [],
       "name": "theorem character_orthogonality",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2675,7 +2675,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T10:22:33.271108",
       "last_attempt_notes": "TAUTOLOGICAL: definitional rfl \u2014 DynkinType.dim (.A 2) unfolds to 2*(2+2)=8 by definition. When LieAlgebraOf gets tangent space structure, replace with Module.finrank R (LieAlgebraOf SU(3)) = 8.",
-      "line": 1570,
+      "line": 1571,
       "missing_typeclasses": [],
       "name": "theorem gluonRep_dim",
       "reference": "",
@@ -2715,7 +2715,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-09T20:11:17.378616",
       "last_attempt_notes": "",
-      "line": 2452,
+      "line": 2453,
       "missing_typeclasses": [],
       "name": "lemma sun_center_finite",
       "reference": "",
@@ -2732,7 +2732,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2775,
+      "line": 2776,
       "name": "lemma psu_simple",
       "kind": "lemma",
       "decl_name": "psu_simple",
@@ -2802,7 +2802,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] (from journal)",
-      "line": 3092,
+      "line": 3093,
       "missing_typeclasses": [],
       "name": "instance instCompactSimpleLieGroupSU",
       "reference": "",
@@ -2817,7 +2817,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3156,
+      "line": 3157,
       "name": "lemma son_simple",
       "kind": "lemma",
       "decl_name": "son_simple",
@@ -2885,7 +2885,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] (from journal)",
-      "line": 3175,
+      "line": 3176,
       "missing_typeclasses": [],
       "name": "instance SOSimple",
       "reference": "Montgomery-Zippin, Topological Transformation Groups, Ch. 4",
@@ -3008,7 +3008,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:54:15.027962",
       "last_attempt_notes": "OVD version proved; WightmanAxioms version stuck (needs nuclear theorem)",
-      "line": 210,
+      "line": 212,
       "missing_typeclasses": [],
       "name": "def wightmanFunction",
       "reference": "[Streater & Wightman, Ch. 3](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -3080,7 +3080,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T10:40:09.154156",
       "last_attempt_notes": "",
-      "line": 305,
+      "line": 307,
       "missing_typeclasses": [],
       "name": "def adjoint",
       "reference": "[Streater & Wightman, Ch. 3](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -3113,7 +3113,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T15:34:09.658336",
       "last_attempt_notes": "",
-      "line": 152,
+      "line": 154,
       "missing_typeclasses": [],
       "name": "theorem schwartzSpace_denseRange_toLp",
       "reference": "[Reed & Simon Vol. I, Thm V.13](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -3148,7 +3148,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T14:29:29.887176",
       "last_attempt_notes": "",
-      "line": 181,
+      "line": 182,
       "missing_typeclasses": [],
       "name": "def delta",
       "reference": "[Rudin, Functional Analysis, Ch. 7](https://www.mheducation.com/highered/product/functional-analysis-rudin/M9780070542365.html)",
@@ -3193,7 +3193,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 49] [success] **PROVED!** Schwartz \u00d7 polynomially-bounded is integrable.",
-      "line": 191,
+      "line": 192,
       "missing_typeclasses": [],
       "name": "lemma ofFunction_integrable",
       "reference": "",
@@ -3238,7 +3238,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 49] [success] (from journal)",
-      "line": 232,
+      "line": 233,
       "missing_typeclasses": [],
       "name": "def ofFunction",
       "reference": "[Reed & Simon Vol. I, Thm V.10](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -3273,7 +3273,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T14:29:29.887189",
       "last_attempt_notes": "",
-      "line": 329,
+      "line": 330,
       "missing_typeclasses": [],
       "name": "def deriv",
       "reference": "[Rudin, Functional Analysis, Thm 6.27](https://www.mheducation.com/highered/product/functional-analysis-rudin/M9780070542365.html)",
@@ -4791,7 +4791,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:56:12.899871",
       "last_attempt_notes": "",
-      "line": 199,
+      "line": 200,
       "missing_typeclasses": [],
       "name": "def adjoint",
       "reference": "[Reed & Simon Vol I, Section VIII.2](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -4826,7 +4826,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:56:12.899891",
       "last_attempt_notes": "",
-      "line": 492,
+      "line": 493,
       "missing_typeclasses": [],
       "name": "theorem hellinger_toeplitz",
       "reference": "[Reed & Simon Vol I, Theorem III.12](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -4861,7 +4861,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:56:12.899896",
       "last_attempt_notes": "",
-      "line": 526,
+      "line": 527,
       "missing_typeclasses": [],
       "name": "theorem le_adjoint_adjoint",
       "reference": "[Reed & Simon Vol I, Theorem VIII.1](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -4876,7 +4876,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1836,
+      "line": 1838,
       "name": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
@@ -4971,7 +4971,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2082,
+      "line": 2084,
       "name": "lemma AnalyticOrbit.hasDerivAt_expOrbit_general",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
@@ -5027,7 +5027,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T11:23:31.872169",
       "last_attempt_notes": "",
-      "line": 216,
+      "line": 218,
       "missing_typeclasses": [],
       "name": "theorem ext",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -5125,7 +5125,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T20:50:49.026561",
       "last_attempt_notes": "",
-      "line": 2400,
+      "line": 2402,
       "missing_typeclasses": [],
       "name": "theorem cauchySeq_stepApprox_measurable",
       "reference": "",
@@ -5140,7 +5140,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2508,
+      "line": 2510,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -5193,7 +5193,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 2612,
+      "line": 2614,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -5227,7 +5227,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 2843,
+      "line": 2845,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -5261,7 +5261,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 3104,
+      "line": 3106,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -5295,7 +5295,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 3329,
+      "line": 3331,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -5310,7 +5310,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3479,
+      "line": 3481,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -5373,7 +5373,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T22:13:09.612230",
       "last_attempt_notes": "domain_dense proved via Pazy 1.2.4 approximate identities. 3 sorrys remain in file.",
-      "line": 311,
+      "line": 312,
       "missing_typeclasses": [],
       "name": "def generator",
       "reference": "[Pazy, Theorem 1.2.4](https://scholar.google.com/scholar?q=Pazy%2C%20Theorem%201.2.4)",
@@ -5418,7 +5418,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] FTC",
-      "line": 620,
+      "line": 621,
       "missing_typeclasses": [],
       "name": "theorem semigroup_integral_identity",
       "reference": "Pazy, Theorem 1.2.4 (https://doi.org/10.1007/978-1-4612-5561-1)",
@@ -5462,7 +5462,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 52] [success] (from journal)",
-      "line": 761,
+      "line": 762,
       "missing_typeclasses": [],
       "name": "theorem generator_isClosed",
       "reference": "[Pazy, Theorem 1.2.4](https://scholar.google.com/scholar?q=Pazy%2C%20Theorem%201.2.4)",
@@ -6057,7 +6057,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] ~20 lines. `Set.Ico_disjoint_Ico` + integer case analysis.",
-      "line": 223,
+      "line": 225,
       "missing_typeclasses": [],
       "name": "theorem ico_dyadic_disjoint",
       "reference": "",
@@ -6106,7 +6106,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] ~40 lines. Bessel inequality via self-adjoint+idempotent telescope + Cauchy-Schwarz.",
-      "line": 248,
+      "line": 250,
       "missing_typeclasses": [],
       "name": "theorem sum_norm_sq_proj_le",
       "reference": "",
@@ -6155,7 +6155,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] ~80 lines. Orthogonal scaled projections + Bessel bound. Required `ico_interval_eq` and `stepApprox_apply` helpers.",
-      "line": 367,
+      "line": 369,
       "missing_typeclasses": [],
       "name": "theorem norm_stepApprox_le",
       "reference": "",
@@ -6269,7 +6269,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-      "line": 846,
+      "line": 848,
       "missing_typeclasses": [],
       "name": "theorem sum_norm_sq_proj_mono",
       "reference": "",
@@ -7522,7 +7522,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 762,
+      "line": 764,
       "name": "theorem constructSpectralPVM_domain_scalarMeasure",
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_domain_scalarMeasure",
@@ -7635,7 +7635,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T00:00:00",
       "last_attempt_notes": "[session 157] [success] hypothesis generalization + Finset.sum_congr",
-      "line": 827,
+      "line": 829,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_eq_of_proj_Ico_eq",
       "reference": "",
@@ -7690,7 +7690,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] rfl",
-      "line": 1036,
+      "line": 1038,
       "missing_typeclasses": [],
       "name": "theorem ib_indep",
       "reference": "",
@@ -7737,7 +7737,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] dyadic sample points",
-      "line": 1244,
+      "line": 1246,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_product_eq_h",
       "reference": "",
@@ -7752,7 +7752,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1377,
+      "line": 1379,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
@@ -7851,7 +7851,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T15:04:06.136340",
       "last_attempt_notes": "",
-      "line": 1557,
+      "line": 1559,
       "missing_typeclasses": [],
       "name": "theorem resolvent_integralBounded_agree",
       "reference": "",
@@ -7866,7 +7866,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1715,
+      "line": 1717,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -7941,7 +7941,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2285,
+      "line": 2287,
       "name": "theorem integralBounded_inner_diag_eq_integral",
       "kind": "theorem",
       "decl_name": "integralBounded_inner_diag_eq_integral",
@@ -7979,7 +7979,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2352,
+      "line": 2354,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -8048,7 +8048,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] structure extensionality",
-      "line": 2556,
+      "line": 2558,
       "missing_typeclasses": [],
       "name": "theorem spectralMeasure_unique",
       "reference": "Reed & Simon Vol I, Theorem VIII.6",
@@ -8099,7 +8099,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2626,
+      "line": 2628,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -8171,7 +8171,7 @@
       "known_elaborator_errors": "session 193: or (c) a norm bound `norm_integralBounded_le` (itself sorry'd). Circular dependency web.",
       "last_attempt": "2026-04-14T10:20:01.077866",
       "last_attempt_notes": "[success] cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge: Existing public API already wraps the same root sorry; 4-line proof once discovered",
-      "line": 2727,
+      "line": 2729,
       "missing_typeclasses": [],
       "name": "theorem norm_integralBounded_le",
       "reference": "",
@@ -8220,7 +8220,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 2773,
+      "line": 2775,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "reference": "",
@@ -8235,7 +8235,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2860,
+      "line": 2862,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -8292,7 +8292,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341420",
       "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 2904,
+      "line": 2906,
       "missing_typeclasses": [],
       "name": "theorem functionalCalculus_polynomial",
       "reference": "Reed & Simon Vol I, Theorem VIII.5(d)",
@@ -8339,7 +8339,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 48] [success] via closed graph theorem",
-      "line": 209,
+      "line": 211,
       "missing_typeclasses": [],
       "name": "theorem closed_bijective_boundedInverse",
       "reference": "Reed & Simon Vol I, Theorem III.12",
@@ -8375,7 +8375,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T14:47:56.876310",
       "last_attempt_notes": "Set-theoretic case analysis, 1 narrow sorry for non-closed operators",
-      "line": 282,
+      "line": 284,
       "missing_typeclasses": [],
       "name": "theorem spectrum_eq_union",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -8411,7 +8411,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:47:10.713168",
       "last_attempt_notes": "",
-      "line": 732,
+      "line": 734,
       "missing_typeclasses": [],
       "name": "theorem resolventSet_isOpen",
       "reference": "[Reed & Simon Vol I, Theorem VI.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -8447,7 +8447,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T16:55:12.772135",
       "last_attempt_notes": "",
-      "line": 247,
+      "line": 249,
       "missing_typeclasses": [],
       "name": "def generator",
       "reference": "[Reed & Simon Vol I, Theorem VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -8494,7 +8494,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(t) preserves inner products",
-      "line": 740,
+      "line": 742,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryOp_inner_preserving",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -8541,7 +8541,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(-t) is right inverse",
-      "line": 779,
+      "line": 781,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryOp_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -8588,7 +8588,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] group law U(s+t) = U(s)U(t)",
-      "line": 819,
+      "line": 821,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_map_add",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -8634,7 +8634,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(0) = I",
-      "line": 842,
+      "line": 844,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_map_zero",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -8681,7 +8681,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-01T00:00:00",
       "last_attempt_notes": "[session 121] [success] weak\u2192strong: \u2016U(h)x-x\u2016\u00b2 = 2\u2016x\u2016\u00b2 - 2Re\u27e8x,U(h)x\u27e9 \u2192 0. **PROVED.**",
-      "line": 904,
+      "line": 906,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -8727,7 +8727,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T15:54:17.866058",
       "last_attempt_notes": "[session 75] [success] (from journal)",
-      "line": 1165,
+      "line": 1167,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_inner_continuous",
       "reference": "Reed & Simon Vol. I, Thm VII.2 + VIII.8",
@@ -8742,7 +8742,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1330,
+      "line": 1332,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -8799,7 +8799,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T13:31:01.879983",
       "last_attempt_notes": "",
-      "line": 1430,
+      "line": 1432,
       "missing_typeclasses": [],
       "name": "theorem spectralGenerator_restriction",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -8835,7 +8835,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T16:55:12.772141",
       "last_attempt_notes": "",
-      "line": 1536,
+      "line": 1538,
       "missing_typeclasses": [],
       "name": "theorem stones_theorem_forward",
       "reference": "[Reed & Simon, Methods of Modern Mathematical Physics Vol. I: Functional Analysis](https://scholar.google.com/scholar?q=Reed%20%26%20Simon%2C%20Methods%20of%20Modern%20Mathematical%20Physics%20Vol.%20I%3A%20Functional%20Analysis)",
@@ -8871,7 +8871,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T23:11:26.036160",
       "last_attempt_notes": "",
-      "line": 1573,
+      "line": 1575,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -8918,7 +8918,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] 65 lines. Time-reversal G'(t)=G(-t), Stone quotient t\u207b\u00b9\u2192-(\u2212t)\u207b\u00b9, domain transfer G'.gen = -G.gen.",
-      "line": 1791,
+      "line": 1793,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -8933,7 +8933,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2018,
+      "line": 2020,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -8969,7 +8969,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2587,
+      "line": 2589,
       "name": "theorem stones_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "stones_theorem_unconditional",
@@ -9361,7 +9361,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 91] [success] (from journal)",
-      "line": 155,
+      "line": 158,
       "missing_typeclasses": [],
       "name": "def CertifiedApprox.mulRat",
       "reference": "",
@@ -9407,7 +9407,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 91] [success] (from journal)",
-      "line": 176,
+      "line": 179,
       "missing_typeclasses": [],
       "name": "def CertifiedApprox.mul",
       "reference": "",
@@ -9453,7 +9453,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 91] [success] (from journal)",
-      "line": 248,
+      "line": 251,
       "missing_typeclasses": [],
       "name": "theorem CertifiedApprox.positive_of_certifiesPositive",
       "reference": "",
@@ -9499,7 +9499,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 91] [success] (from journal)",
-      "line": 281,
+      "line": 284,
       "missing_typeclasses": [],
       "name": "def ComputableReal.certify",
       "reference": "",
@@ -9545,7 +9545,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 91] [success] (from journal)",
-      "line": 185,
+      "line": 188,
       "missing_typeclasses": [],
       "name": "def ComputableReal.add",
       "reference": "",
@@ -9581,7 +9581,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T21:21:08.954531",
       "last_attempt_notes": "",
-      "line": 248,
+      "line": 251,
       "missing_typeclasses": [],
       "name": "def ComputableReal.mul",
       "reference": "Weihrauch, Computable Analysis, Theorem 4.3.1",
@@ -9627,7 +9627,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 91] [success] (from journal)",
-      "line": 370,
+      "line": 373,
       "missing_typeclasses": [],
       "name": "def ComputableReal.toReal",
       "reference": "Mathlib.Data.Real.Basic (Real.ofCauchy)",
@@ -9673,7 +9673,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 91] [success] (from journal)",
-      "line": 395,
+      "line": 398,
       "missing_typeclasses": [],
       "name": "theorem ComputableReal.error_bound",
       "reference": "Weihrauch, Computable Analysis, Proposition 4.1.4",
@@ -9720,7 +9720,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] Real.mk_add + subsequence",
-      "line": 416,
+      "line": 419,
       "missing_typeclasses": [],
       "name": "theorem ComputableReal.toReal_add",
       "reference": "Standard real analysis (Rudin, PMA, Thm 3.3)",
@@ -9766,7 +9766,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 91] [success] (from journal)",
-      "line": 464,
+      "line": 467,
       "missing_typeclasses": [],
       "name": "theorem ComputableReal.toReal_neg",
       "reference": "",
@@ -9812,7 +9812,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 91] [success] (from journal)",
-      "line": 474,
+      "line": 477,
       "missing_typeclasses": [],
       "name": "theorem ComputableReal.toReal_fromRat",
       "reference": "",
@@ -9858,7 +9858,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 91] [success] (from journal)",
-      "line": 484,
+      "line": 487,
       "missing_typeclasses": [],
       "name": "theorem ComputableReal.toReal_zero",
       "reference": "",
@@ -9904,7 +9904,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] neg_abs_le + error_bound",
-      "line": 504,
+      "line": 507,
       "missing_typeclasses": [],
       "name": "theorem ComputableReal.toReal_pos_of_eventually_positive",
       "reference": "",
@@ -9949,7 +9949,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 10 lines. ext + simp unfolds conjTranspose, then explicit `show` to align double coercion \u211a\u2192\u211d\u2192\u2102 with Complex.ofReal for conj_ofReal. H.sym gives entry symmetry.",
-      "line": 418,
+      "line": 421,
       "missing_typeclasses": [],
       "name": "theorem RatHermitian.isHermitian",
       "reference": "",
@@ -9984,7 +9984,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T19:29:11.656706",
       "last_attempt_notes": "",
-      "line": 480,
+      "line": 483,
       "missing_typeclasses": [],
       "name": "def RatHermitian.computableEigenvalues",
       "reference": "Yap, Fundamental Problems of Algorithmic Algebra (2000), Ch. 6",
@@ -10044,7 +10044,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 575,
+      "line": 578,
       "name": "theorem bisectLimit_is_eigenvalue",
       "kind": "theorem",
       "decl_name": "bisectLimit_is_eigenvalue",
@@ -10079,7 +10079,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 604,
+      "line": 607,
       "name": "theorem bisectNth_converges_to_ith",
       "kind": "theorem",
       "decl_name": "bisectNth_converges_to_ith",
@@ -10179,7 +10179,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] definition filled as eigs[1] - eigs[0] via ComputableReal.sub. Structurally correct, inherits from computableEigenvalues.",
-      "line": 672,
+      "line": 675,
       "missing_typeclasses": [],
       "name": "def RatHermitian.computableSpectralGap",
       "reference": "",
@@ -10229,7 +10229,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 796,
+      "line": 799,
       "name": "theorem truncation_eigenvalue_upper_bound",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound",
@@ -10267,7 +10267,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 878,
+      "line": 881,
       "name": "theorem truncation_eigenvalue_upper_bound_unconditional",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound_unconditional",
@@ -10325,7 +10325,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 124,
+      "line": 127,
       "name": "theorem universal_approximation_certified",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified",
@@ -10360,7 +10360,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4327,
+      "line": 4330,
       "name": "theorem relu_squaring_of_yarotsky",
       "kind": "theorem",
       "decl_name": "relu_squaring_of_yarotsky",
@@ -10447,7 +10447,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5664,
+      "line": 5667,
       "name": "theorem universal_approximation_certified_unconditional",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified_unconditional",
@@ -10538,7 +10538,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 8 lines. approx_bound is component-wise, abs_le.mp extracts gap_fn \u2265 network - \u03b5 > 2\u03b5 - \u03b5 > 0.",
-      "line": 5876,
+      "line": 5879,
       "missing_typeclasses": [],
       "name": "theorem neural_certified_gap_detection",
       "reference": "",
@@ -10584,7 +10584,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 5 lines. Zero network trivially approximates zero placeholder target function.",
-      "line": 5912,
+      "line": 5915,
       "missing_typeclasses": [],
       "name": "theorem neural_extends_bf_gap_detector",
       "reference": "Hornik, Neural Networks 4 (1991) 251-257",
@@ -10599,7 +10599,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
-      "line": 162,
+      "line": 165,
       "name": "theorem physical_predictions_are_computable",
       "kind": "theorem",
       "decl_name": "physical_predictions_are_computable",
@@ -10815,7 +10815,7 @@
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
-      "line": 171,
+      "line": 175,
       "name": "theorem margolus_levitin_action_lower_bound",
       "kind": "theorem",
       "decl_name": "margolus_levitin_action_lower_bound",
@@ -12571,7 +12571,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] strong induction + bv_omega",
-      "line": 607,
+      "line": 608,
       "missing_typeclasses": [],
       "name": "theorem bfMultiStep_bfMoveL",
       "reference": "",
@@ -12618,7 +12618,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 95] [success] ~300 lines. #1 project priority. Cell-by-cell tracking through 16 code segments. Key: UInt8 subtraction pc-idx\u22600 implies idx\u2260pc via group cancellation.",
-      "line": 1429,
+      "line": 1430,
       "missing_typeclasses": [],
       "name": "theorem dispatchPrefix_nonmatching",
       "reference": "",
@@ -12673,7 +12673,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 95] [success] transitively proved.",
-      "line": 1797,
+      "line": 1798,
       "missing_typeclasses": [],
       "name": "theorem dispatchBlock_nonmatching",
       "reference": "",
@@ -12720,7 +12720,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 95] [success] ~190 lines. When pc==idx, cell 2=0 after bfDec, both loops skip via loop_zero.",
-      "line": 1884,
+      "line": 1885,
       "missing_typeclasses": [],
       "name": "theorem dispatchPrefix_matching",
       "reference": "",
@@ -12767,7 +12767,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 95] [success] ~100 lines. Traces halt instruction body.",
-      "line": 2107,
+      "line": 2108,
       "missing_typeclasses": [],
       "name": "theorem dispatchBlock_matching_halt",
       "reference": "",
@@ -12814,7 +12814,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 95] [success] ~150 lines. Traces inc instruction body. Key: simp [List.append_assoc].",
-      "line": 2302,
+      "line": 2303,
       "missing_typeclasses": [],
       "name": "theorem dispatchBlock_matching_inc",
       "reference": "",
@@ -12862,7 +12862,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 152] [success] BF determinism trick",
-      "line": 2488,
+      "line": 2489,
       "missing_typeclasses": [],
       "name": "theorem dispatchBlock_matching_inc_otherCells",
       "reference": "Standard BF tape preservation argument",
@@ -12917,7 +12917,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] (from journal)",
-      "line": 2515,
+      "line": 2516,
       "missing_typeclasses": [],
       "name": "theorem dispatchBlock_matching_decBranch",
       "reference": "Follows dispatchBlock_matching_inc proof pattern",
@@ -12965,7 +12965,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] determinism trick, 8 lines",
-      "line": 3216,
+      "line": 3217,
       "missing_typeclasses": [],
       "name": "theorem dispatchBlock_matching_decBranch_otherCells",
       "reference": "Standard BF tape preservation argument",
@@ -13029,7 +13029,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] now sorry-free",
-      "line": 3245,
+      "line": 3246,
       "missing_typeclasses": [],
       "name": "theorem processAllDispatchBlocks_dec",
       "reference": "",
@@ -13075,7 +13075,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] completed 5-step chain: bfRight 1 + bfClear + bfRight 3 + bfMoveL 3 + bfLeft 4. Cell 0 preserved because pointer only visits cells 1 and 4 during writes.",
-      "line": 3418,
+      "line": 3419,
       "missing_typeclasses": [],
       "name": "theorem finalization_preserves_cell0",
       "reference": "",
@@ -13138,7 +13138,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] now sorry-free",
-      "line": 3777,
+      "line": 3778,
       "missing_typeclasses": [],
       "name": "theorem singleStepSimulation",
       "reference": "Standard compiler correctness via simulation",
@@ -13185,7 +13185,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 99] [success] **PROVED** (~200 lines). When RM halts via explicit halt instruction, compiled BF halts. Chain: mkBFState \u2192 dispatch blocks \u2192 matching halt \u2192 cell0=0 \u2192 loop exits.",
-      "line": 4131,
+      "line": 4132,
       "missing_typeclasses": [],
       "name": "theorem haltSimulation_of_halt",
       "reference": "Standard compiler correctness",
@@ -13249,7 +13249,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] now sorry-free",
-      "line": 4239,
+      "line": 4240,
       "missing_typeclasses": [],
       "name": "theorem multiStepSimulation",
       "reference": "",
@@ -16040,7 +16040,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 195,
+      "line": 196,
       "missing_typeclasses": [],
       "name": "def densityOperator_equiv_MState",
       "reference": "Reed & Simon Vol I, Section VI.5",
@@ -16406,7 +16406,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 138,
+      "line": 140,
       "missing_typeclasses": [],
       "name": "def AssocTotalSpace",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -16450,7 +16450,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 147,
+      "line": 149,
       "missing_typeclasses": [],
       "name": "def assocProjection",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -16494,7 +16494,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 77] [success] FILE SORRY-FREE",
-      "line": 322,
+      "line": 324,
       "missing_typeclasses": [],
       "name": "theorem sections_equiv_equivariant_maps",
       "reference": "[Kobayashi-Nomizu Vol. I, \u00a7I.5](https://doi.org/10.1002/9781118165584)",
@@ -16538,7 +16538,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 365,
+      "line": 367,
       "missing_typeclasses": [],
       "name": "def AdjointBundle",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -16582,7 +16582,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 399,
+      "line": 401,
       "missing_typeclasses": [],
       "name": "def CovariantDerivativeAssoc",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -16626,7 +16626,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 434,
+      "line": 436,
       "missing_typeclasses": [],
       "name": "def FrameBundle",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -16662,7 +16662,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681312",
       "last_attempt_notes": "",
-      "line": 178,
+      "line": 180,
       "missing_typeclasses": [],
       "name": "structure LieAlgValued1Form",
       "reference": "",
@@ -16698,7 +16698,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:02:01.768713",
       "last_attempt_notes": "",
-      "line": 217,
+      "line": 219,
       "missing_typeclasses": [],
       "name": "def fundamentalVectorField",
       "reference": "[Kobayashi-Nomizu Vol. I, \u00a7I.4](https://doi.org/10.1002/9781118165584)",
@@ -16734,7 +16734,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681320",
       "last_attempt_notes": "",
-      "line": 233,
+      "line": 235,
       "missing_typeclasses": [],
       "name": "structure ConnectionForm",
       "reference": "",
@@ -16770,7 +16770,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:02:01.768722",
       "last_attempt_notes": "",
-      "line": 278,
+      "line": 280,
       "missing_typeclasses": [],
       "name": "theorem horizontal_vertical_split",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.1.1 (https://doi.org/10.1002/9781118165584)",
@@ -16816,7 +16816,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 339,
+      "line": 341,
       "missing_typeclasses": [],
       "name": "def IsFlat",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -16852,7 +16852,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:02:01.768761",
       "last_attempt_notes": "",
-      "line": 365,
+      "line": 367,
       "missing_typeclasses": [],
       "name": "def horizontalLift",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -16898,7 +16898,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 50] [success] (from journal)",
-      "line": 504,
+      "line": 506,
       "missing_typeclasses": [],
       "name": "def localGaugePotential",
       "reference": "[Nakahara \u00a710.3](https://doi.org/10.1201/9781315275826)",
@@ -16934,7 +16934,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T23:11:00.994039",
       "last_attempt_notes": "",
-      "line": 782,
+      "line": 784,
       "missing_typeclasses": [],
       "name": "def pathVelocity",
       "reference": "Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors of curves)",
@@ -16970,7 +16970,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681342",
       "last_attempt_notes": "",
-      "line": 927,
+      "line": 929,
       "missing_typeclasses": [],
       "name": "structure HorizontalPath",
       "reference": "",
@@ -17017,7 +17017,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-11T12:42:48.894123",
       "last_attempt_notes": "[session 78] [success] +5 cascade",
-      "line": 1436,
+      "line": 1438,
       "missing_typeclasses": [],
       "name": "theorem horizontalLift_exists",
       "reference": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1",
@@ -17071,7 +17071,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [fail] (from journal)",
-      "line": 1454,
+      "line": 1456,
       "missing_typeclasses": [],
       "name": "theorem horizontalLift_unique",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -17118,7 +17118,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1485,
+      "line": 1487,
       "missing_typeclasses": [],
       "name": "def parallelTransport",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.3.1](https://doi.org/10.1002/9781118165584)",
@@ -17165,7 +17165,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1538,
+      "line": 1540,
       "missing_typeclasses": [],
       "name": "def holonomy",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17211,7 +17211,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 1566,
+      "line": 1568,
       "missing_typeclasses": [],
       "name": "def holonomyGroup",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17258,7 +17258,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] via constant horizontal path + lift uniqueness",
-      "line": 1587,
+      "line": 1589,
       "missing_typeclasses": [],
       "name": "theorem parallelTransport_const_loop",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -17304,7 +17304,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] constant loop",
-      "line": 1625,
+      "line": 1627,
       "missing_typeclasses": [],
       "name": "theorem holonomyGroup_one_mem",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -17339,7 +17339,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906193",
       "last_attempt_notes": "",
-      "line": 361,
+      "line": 362,
       "missing_typeclasses": [],
       "name": "def CurvatureForm",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17374,7 +17374,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341571",
       "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 398,
+      "line": 399,
       "missing_typeclasses": [],
       "name": "theorem CurvatureForm.is_horizontal",
       "reference": "[Kobayashi-Nomizu Vol. I, Proposition II.5.1](https://doi.org/10.1002/9781118165584)",
@@ -17409,7 +17409,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341577",
       "last_attempt_notes": "",
-      "line": 422,
+      "line": 423,
       "missing_typeclasses": [],
       "name": "theorem CurvatureForm.equivariant",
       "reference": "Kobayashi & Nomizu, Vol. I, Ch. II (https://doi.org/10.1002/9781118165584)",
@@ -17444,7 +17444,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T21:47:58.073225",
       "last_attempt_notes": "",
-      "line": 453,
+      "line": 454,
       "missing_typeclasses": [],
       "name": "def localFieldStrength",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17479,7 +17479,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341588",
       "last_attempt_notes": "",
-      "line": 493,
+      "line": 494,
       "missing_typeclasses": [],
       "name": "theorem localFieldStrength_eq_dA_plus_AwedgeA",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17514,7 +17514,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906223",
       "last_attempt_notes": "",
-      "line": 542,
+      "line": 543,
       "missing_typeclasses": [],
       "name": "def covariantExteriorDerivative",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17549,7 +17549,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906229",
       "last_attempt_notes": "",
-      "line": 568,
+      "line": 569,
       "missing_typeclasses": [],
       "name": "theorem bianchi_identity_bundle",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.5.4](https://doi.org/10.1002/9781118165584)",
@@ -17594,7 +17594,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 605,
+      "line": 606,
       "missing_typeclasses": [],
       "name": "def RiemannianMetricPlaceholder",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17629,7 +17629,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906241",
       "last_attempt_notes": "",
-      "line": 630,
+      "line": 631,
       "missing_typeclasses": [],
       "name": "def hodgeStarLieAlg2Form",
       "reference": "Nakahara, Ch. 7.9",
@@ -17664,7 +17664,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906254",
       "last_attempt_notes": "",
-      "line": 660,
+      "line": 661,
       "missing_typeclasses": [],
       "name": "def yangMillsActionBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17699,7 +17699,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 681,
+      "line": 682,
       "missing_typeclasses": [],
       "name": "def IsYangMillsBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17734,7 +17734,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 699,
+      "line": 700,
       "missing_typeclasses": [],
       "name": "def IsSelfDualBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17769,7 +17769,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 712,
+      "line": 713,
       "missing_typeclasses": [],
       "name": "def IsAntiSelfDualBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17804,7 +17804,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 725,
+      "line": 726,
       "missing_typeclasses": [],
       "name": "theorem selfDual_is_yangMills",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17850,7 +17850,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] def, FILE SORRY-FREE",
-      "line": 820,
+      "line": 821,
       "missing_typeclasses": [],
       "name": "def secondChernNumber",
       "reference": "Milnor & Stasheff, Characteristic Classes; Donaldson & Kronheimer, Ch. 2",
@@ -17896,7 +17896,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] FILE SORRY-FREE",
-      "line": 858,
+      "line": 859,
       "missing_typeclasses": [],
       "name": "theorem yangMills_topological_bound",
       "reference": "[Atiyah-Hitchin-Singer 1978, or Donaldson-Kronheimer Ch. 2](https://scholar.google.com/scholar?q=Atiyah-Hitchin-Singer%201978%2C%20or%20Donaldson-Kronheimer%20Ch.%202)",
@@ -18146,7 +18146,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T15:34:46.728574",
       "last_attempt_notes": "",
-      "line": 222,
+      "line": 224,
       "missing_typeclasses": [],
       "name": "def transitionFunction",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -18182,7 +18182,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:02:01.768912",
       "last_attempt_notes": "",
-      "line": 236,
+      "line": 238,
       "missing_typeclasses": [],
       "name": "theorem transition_cocycle",
       "reference": "[Nakahara, Chapter 9, Section 9.1](https://doi.org/10.1201/9781315275826)",
@@ -18218,7 +18218,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:02:01.768921",
       "last_attempt_notes": "",
-      "line": 300,
+      "line": 302,
       "missing_typeclasses": [],
       "name": "theorem global_section_iff_trivial",
       "reference": "[Husem\u00f6ller, Fiber Bundles, Chapter 4, Theorem 2.4](https://link.springer.com/book/10.1007/978-1-4757-2261-1)",
@@ -18254,7 +18254,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:02:01.768930",
       "last_attempt_notes": "",
-      "line": 433,
+      "line": 435,
       "missing_typeclasses": [],
       "name": "theorem determined_by_function",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -18287,7 +18287,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T11:39:20.567826",
       "last_attempt_notes": "",
-      "line": 270,
+      "line": 272,
       "missing_typeclasses": [],
       "name": "def hodgeStar",
       "reference": "[Warner, Ch. 4, Thm 4.2](https://scholar.google.com/scholar?q=Warner%2C%20Ch.%204%2C%20Thm%204.2)",
@@ -18320,7 +18320,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T20:56:36.624588",
       "last_attempt_notes": "",
-      "line": 325,
+      "line": 327,
       "missing_typeclasses": [],
       "name": "theorem hodgeStar_hodgeStar",
       "reference": "[Nakahara, Eq. (7.171)](https://doi.org/10.1201/9781315275826)",
@@ -18363,7 +18363,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 53] [success] (-1)^4 = 1",
-      "line": 344,
+      "line": 346,
       "missing_typeclasses": [],
       "name": "theorem hodgeStar_squared_2forms_4d",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -18406,7 +18406,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 53] [success] \u22c6d\u22c6 composition",
-      "line": 382,
+      "line": 384,
       "missing_typeclasses": [],
       "name": "def codifferential",
       "reference": "[Reed & Simon Vol. I; Rudin, Functional Analysis](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -18450,7 +18450,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 49] [success] **PROVED!** Supercoercivity + compact ball in finite dimensions.",
-      "line": 168,
+      "line": 169,
       "missing_typeclasses": [],
       "name": "theorem legendreTransform_bddAbove",
       "reference": "Rockafellar, Convex Analysis, Section 7",
@@ -18494,7 +18494,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 49] [success] **PROVED!** Geometric Hahn-Banach separation of strict epigraph.",
-      "line": 214,
+      "line": 215,
       "missing_typeclasses": [],
       "name": "theorem exists_subgradient",
       "reference": "Rockafellar, Convex Analysis, Theorem 23.4",
@@ -18546,7 +18546,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 49] [success] (from journal)",
-      "line": 329,
+      "line": 330,
       "missing_typeclasses": [],
       "name": "theorem legendreTransform_involutive",
       "reference": "[Rockafellar, *Convex Analysis*, Theorem 12.2](https://press.princeton.edu/books/paperback/9780691015866/convex-analysis)",
@@ -18590,7 +18590,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 417,
+      "line": 418,
       "missing_typeclasses": [],
       "name": "def isHamiltonFlow",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -18643,7 +18643,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 95] [success] FILE SORRY-FREE",
-      "line": 434,
+      "line": 435,
       "missing_typeclasses": [],
       "name": "theorem hamilton_eulerLagrange_equiv",
       "reference": "Abraham & Marsden, Foundations of Mechanics, Theorem 3.5.2",
@@ -18687,7 +18687,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 59] [success] (from journal)",
-      "line": 823,
+      "line": 824,
       "missing_typeclasses": [],
       "name": "theorem canonicalSymplecticForm_nondegenerate",
       "reference": "Arnold, Mathematical Methods of Classical Mechanics, Appendix 3",
@@ -18721,7 +18721,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:30:17.051669",
       "last_attempt_notes": "",
-      "line": 853,
+      "line": 854,
       "missing_typeclasses": [],
       "name": "theorem hamiltonian_energy_conservation",
       "reference": "[Abraham & Marsden, Cor 3.2.10](https://americanmathsociety.github.io/chelsea/publications/chel-364/)",
@@ -18765,7 +18765,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 199,
+      "line": 201,
       "missing_typeclasses": [],
       "name": "def isEulerLagrange",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -18799,7 +18799,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T23:02:01.769026",
       "last_attempt_notes": "",
-      "line": 250,
+      "line": 252,
       "missing_typeclasses": [],
       "name": "theorem fundamental_lemma_calculus_of_variations",
       "reference": "[Gelfand & Fomin, Calculus of Variations, Lemma 1, p. 8]",
@@ -18844,7 +18844,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 67] [success] Lagrangian.lean sorry-free!",
-      "line": 442,
+      "line": 444,
       "missing_typeclasses": [],
       "name": "theorem first_variation_formula",
       "reference": "[Gelfand & Fomin, Calculus of Variations, \u00a71.3]",
@@ -18896,7 +18896,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 64] [success] re-proved lost session 063 work",
-      "line": 566,
+      "line": 568,
       "missing_typeclasses": [],
       "name": "theorem first_variation_by_parts",
       "reference": "Mathlib `integral_deriv_mul_eq_sub`, Arnold MMoCM \u00a712",
@@ -18948,7 +18948,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 66] [success] statement fixed",
-      "line": 729,
+      "line": 731,
       "missing_typeclasses": [],
       "name": "theorem action_stationary_iff_eulerLagrange",
       "reference": "[Arnold, MMoCM, Theorem 12.3](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -18982,7 +18982,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T10:58:11.409910",
       "last_attempt_notes": "",
-      "line": 190,
+      "line": 192,
       "missing_typeclasses": [],
       "name": "def maxwellAction",
       "reference": "[Jackson, Classical Electrodynamics; Baez & Muniain, Gauge Fields, Knots and Gravity](https://www.wiley.com/en-us/Classical+Electrodynamics%2C+3rd+Edition-p-9780471309321)",
@@ -19026,7 +19026,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 64] [success] (from journal)",
-      "line": 209,
+      "line": 211,
       "missing_typeclasses": [],
       "name": "theorem maxwellAction_eq_yangMills",
       "reference": "Bleecker, Gauge Theory and Variational Principles, Ch. 2",
@@ -19060,7 +19060,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:30:17.051691",
       "last_attempt_notes": "",
-      "line": 293,
+      "line": 295,
       "missing_typeclasses": [],
       "name": "theorem maxwellBianchi",
       "reference": "[Jackson \u00a711.6](https://www.wiley.com/en-us/Classical+Electrodynamics%2C+3rd+Edition-p-9780471309321)",
@@ -19104,7 +19104,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 45] [success] (from journal)",
-      "line": 408,
+      "line": 410,
       "missing_typeclasses": [],
       "name": "theorem maxwell_3plus1",
       "reference": "[Jackson, Classical Electrodynamics; Baez & Muniain, Gauge Fields, Knots and Gravity](https://www.wiley.com/en-us/Classical+Electrodynamics%2C+3rd+Edition-p-9780471309321)",
@@ -19138,7 +19138,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T11:23:31.872300",
       "last_attempt_notes": "",
-      "line": 446,
+      "line": 448,
       "missing_typeclasses": [],
       "name": "theorem maxwell_gauge_invariance",
       "reference": "[Jackson, Classical Electrodynamics; Baez & Muniain, Gauge Fields, Knots and Gravity](https://www.wiley.com/en-us/Classical+Electrodynamics%2C+3rd+Edition-p-9780471309321)",
@@ -19182,7 +19182,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 181,
+      "line": 183,
       "missing_typeclasses": [],
       "name": "def NoetherCharge",
       "reference": "[Jackson, Classical Electrodynamics; Baez & Muniain, Gauge Fields, Knots and Gravity](https://www.wiley.com/en-us/Classical+Electrodynamics%2C+3rd+Edition-p-9780471309321)",
@@ -19216,7 +19216,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T22:31:08.112171",
       "last_attempt_notes": "",
-      "line": 200,
+      "line": 202,
       "missing_typeclasses": [],
       "name": "theorem noether_conservation",
       "reference": "[Arnold, MMoCM, \u00a722 Theorem 1](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -19260,7 +19260,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 49] [success] **PROVED!** Translation invariance \u2192 dL/dq = 0 \u2192 EL gives dp/dt = 0.",
-      "line": 340,
+      "line": 342,
       "missing_typeclasses": [],
       "name": "theorem translation_symmetry_implies_momentum_conservation",
       "reference": "[Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)",
@@ -19304,7 +19304,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 65] [success] (from journal)",
-      "line": 423,
+      "line": 425,
       "missing_typeclasses": [],
       "name": "theorem rotation_symmetry_implies_angular_momentum_conservation",
       "reference": "[Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)",
@@ -19348,7 +19348,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 39] [success] was open, 2 sorry tokens). Noether.lean now has 1 sorry remaining (`noether_conservation` \u2014 the general theorem).",
-      "line": 669,
+      "line": 671,
       "missing_typeclasses": [],
       "name": "theorem time_translation_implies_energy_conservation",
       "reference": "[Arnold, MMoCM, \u00a722 Example 2](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -19398,7 +19398,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 215,
+      "line": 217,
       "missing_typeclasses": [],
       "name": "def ymLieAlgebra",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -19438,7 +19438,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T18:33:37.716810",
       "last_attempt_notes": "",
-      "line": 287,
+      "line": 289,
       "missing_typeclasses": [],
       "name": "def yangMillsAction",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -19489,7 +19489,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 102] [success] 2 definition sorrys ELIMINATED. Now has actual formula A'_\u03bc = Ad(g)A_\u03bc + \u03c9_\u03bc.",
-      "line": 343,
+      "line": 345,
       "missing_typeclasses": [],
       "name": "def gaugeTransform",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -19529,7 +19529,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-08T22:00:40.894230",
       "last_attempt_notes": "",
-      "line": 362,
+      "line": 364,
       "missing_typeclasses": [],
       "name": "theorem fieldStrength_gauge_covariant",
       "reference": "Bleecker, Ch. 3 Thm 3.3.1; Nakahara, Eq. (11.21)",
@@ -19580,7 +19580,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 102] [success] via pointwise integrand equality + Ad-invariance.",
-      "line": 471,
+      "line": 473,
       "missing_typeclasses": [],
       "name": "theorem yangMillsAction_gauge_invariant",
       "reference": "[Bleecker, Ch. 3 Thm 3.3.1](https://store.doverpublications.com/products/9780486445464)",
@@ -19620,7 +19620,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T20:31:14.746491",
       "last_attempt_notes": "",
-      "line": 639,
+      "line": 641,
       "missing_typeclasses": [],
       "name": "theorem bianchi_identity",
       "reference": "[Bleecker, Ch. 3 \u00a73.3](https://store.doverpublications.com/products/9780486445464)",
@@ -19916,7 +19916,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 28] [success] lattice site position as `\u2211 i, (n i : \u211d) \u2022 L.basis i`",
-      "line": 164,
+      "line": 165,
       "missing_typeclasses": [],
       "name": "def BravaisLattice.position",
       "reference": "[Asb\u00f3th et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)",
@@ -19960,7 +19960,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 45] [success] (from journal)",
-      "line": 196,
+      "line": 197,
       "missing_typeclasses": [],
       "name": "def BravaisLattice.reciprocalBasis",
       "reference": "[Asb\u00f3th et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)",
@@ -20004,7 +20004,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 45] [success] (from journal)",
-      "line": 217,
+      "line": 218,
       "missing_typeclasses": [],
       "name": "def BrillouinZone",
       "reference": "[Asb\u00f3th et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)",
@@ -20049,7 +20049,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 28] [success] SSH model with alternating hoppings t1/t2 and full hermiticity proof via `propext Or.comm` + `Nat.min_comm` + `Complex.conj_ofReal`",
-      "line": 178,
+      "line": 180,
       "missing_typeclasses": [],
       "name": "def sshModel",
       "reference": "[Asb\u00f3th et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)",
@@ -20094,7 +20094,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 28] [success] (from journal)",
-      "line": 208,
+      "line": 210,
       "missing_typeclasses": [],
       "name": "theorem TightBindingHamiltonian.matrix_isHermitian",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -20139,7 +20139,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 28] [success] (from journal)",
-      "line": 221,
+      "line": 223,
       "missing_typeclasses": [],
       "name": "def TightBindingHamiltonian.toCLM",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -20184,7 +20184,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 28] [success] (from journal)",
-      "line": 232,
+      "line": 234,
       "missing_typeclasses": [],
       "name": "def TightBindingHamiltonian.toUnboundedOperator",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -20229,7 +20229,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 40] [success] was open).",
-      "line": 241,
+      "line": 243,
       "missing_typeclasses": [],
       "name": "theorem TightBindingHamiltonian.isSelfAdjoint",
       "reference": "[Reed & Simon Vol. I, Thm VIII.2 (Hellinger-Toeplitz)](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -20274,7 +20274,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 41] [success] was open). TightBinding.lean: 0 sorry's remaining.",
-      "line": 299,
+      "line": 301,
       "missing_typeclasses": [],
       "name": "theorem TightBindingHamiltonian.spectrum_eq_eigenvalues",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -23480,7 +23480,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 314,
+      "line": 327,
       "missing_typeclasses": [],
       "name": "def poincareActTestFn",
       "reference": "Streater & Wightman, PCT, Ch. 3",
@@ -23495,7 +23495,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 442,
+      "line": 455,
       "name": "structure WightmanTheory",
       "kind": "structure",
       "decl_name": "WightmanTheory",
@@ -23585,7 +23585,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 148] [success] encoding fix \u2014 replaced sorry Prop",
-      "line": 693,
+      "line": 706,
       "missing_typeclasses": [],
       "name": "def schwingerDysonCondition",
       "reference": "",
@@ -23638,7 +23638,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T00:00:00",
       "last_attempt_notes": "[session 27] [success] definition-sorry \u2192 real Prop",
-      "line": 751,
+      "line": 764,
       "missing_typeclasses": [],
       "name": "def WightmanTheory.hasClassicalLimit",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -27733,7 +27733,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T17:32:20.649649",
       "last_attempt_notes": "",
-      "line": 248,
+      "line": 249,
       "missing_typeclasses": [],
       "name": "theorem ccr",
       "reference": "[Reed & Simon Vol. I, \u00a7VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -27767,7 +27767,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906756",
       "last_attempt_notes": "",
-      "line": 319,
+      "line": 320,
       "missing_typeclasses": [],
       "name": "def hermiteFunction",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -27811,7 +27811,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 64] [success] (from journal)",
-      "line": 501,
+      "line": 502,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_eigenstate",
       "reference": "[Reed & Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -27856,7 +27856,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] inductive Gaussian bound",
-      "line": 795,
+      "line": 796,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_gaussian_envelope",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Prop. 1.5.1",
@@ -27901,7 +27901,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] products \u03c6_m\u00b7\u03c6_n are integrable. Gaussian envelope bound + integrable_rpow_mul_exp_neg_mul_sq.",
-      "line": 1000,
+      "line": 1001,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_product_integrable",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1",
@@ -27946,7 +27946,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] \u03c6_m\u00b7\u03c6_n' integrable. Same framework via derivative relation.",
-      "line": 1022,
+      "line": 1023,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_deriv_product_integrable",
       "reference": "",
@@ -27991,7 +27991,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] \u03c6_m'\u00b7\u03c6_n integrable. Symmetric case.",
-      "line": 1045,
+      "line": 1046,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_deriv_product_integrable'",
       "reference": "",
@@ -28036,7 +28036,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] x\u00b7\u03c6_m\u00b7\u03c6_n integrable. Extra polynomial power absorbed by Gaussian.",
-      "line": 1068,
+      "line": 1069,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_x_product_integrable",
       "reference": "",
@@ -28081,7 +28081,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] \u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9. Drop conjugation via hermiteFunction_conj (real-valued), simplify I\u00b7(-I\u00b7z)=z, cancel x-weighted product terms, reduce to IBP: \u222b\u03c6_m\u00b7\u03c6_n' = -\u222b\u03c6_m'\u00b7\u03c6_n via Mathlib's integral_mul_deriv_eq_deriv_mul_of_integrable. Introduced 4 leaf sorrys for Hermite function integrability (polynomial \u00d7 Gaussian, all straightforward).",
-      "line": 1121,
+      "line": 1122,
       "missing_typeclasses": [],
       "name": "theorem creation_annihilation_L2_adjoint",
       "reference": "Integration by parts, Mathlib.MeasureTheory.Integral.IntegralEqImproper",
@@ -28126,7 +28126,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 79] [success] (from journal)",
-      "line": 1258,
+      "line": 1259,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_orthonormal",
       "reference": "[Reed & Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -28160,7 +28160,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906769",
       "last_attempt_notes": "",
-      "line": 1321,
+      "line": 1322,
       "missing_typeclasses": [],
       "name": "theorem HO_ground_state_energy",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -28194,7 +28194,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906776",
       "last_attempt_notes": "",
-      "line": 1444,
+      "line": 1445,
       "missing_typeclasses": [],
       "name": "def coherentState",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -28238,7 +28238,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 109] [success] 40 lines. \u222bx\u00b2e^{-x\u00b2}dx = \u221a\u03c0/2 via even symmetry \u2192 half-line \u2192 `integral_rpow_mul_exp_neg_rpow` + `Gamma(3/2) = \u221a\u03c0/2`. Key bridge: `rpow_ofNat`.",
-      "line": 1637,
+      "line": 1638,
       "missing_typeclasses": [],
       "name": "theorem integral_sq_exp_neg_sq",
       "reference": "Standard Gaussian integral identity",
@@ -28298,7 +28298,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] (from journal)",
-      "line": 1691,
+      "line": 1692,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_deriv_L2_sq",
       "reference": "",
@@ -28332,7 +28332,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T17:03:20.044853",
       "last_attempt_notes": "",
-      "line": 2400,
+      "line": 2401,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_agmon_squared",
       "reference": "",
@@ -28366,7 +28366,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T13:08:37.681595",
       "last_attempt_notes": "Refactored: main theorem body closed via helper hermiteFunction_agmon_squared. Pure algebra: sq_le_sq monotonicity + arithmetic that 2\u00b7\u221a((2n+1)/2) \u2264 2\u00b7(n+1) since 2n+1 \u2264 2(n+1)\u00b2. C = \u221a2.",
-      "line": 2442,
+      "line": 2443,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_pointwise_bound",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1, Thm 1.5.2",
@@ -28410,7 +28410,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 106] [success] **PROVED** (18 lines). Comparison test: \u221a(n+1)\u22642^n, bound by (2r)^n/\u221a(n!).",
-      "line": 2553,
+      "line": 2554,
       "missing_typeclasses": [],
       "name": "theorem summable_sqrt_rpow_div_sqrt_factorial",
       "reference": "",
@@ -28444,7 +28444,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T14:26:56.200554",
       "last_attempt_notes": "",
-      "line": 2629,
+      "line": 2630,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_deriv_pointwise_bound",
       "reference": "",
@@ -28478,7 +28478,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T13:34:25.776797",
       "last_attempt_notes": "Refactored: main theorem body closed via helper hermiteFunction_deriv_pointwise_bound. Summability via n+1 \u2264 2^n reduction to summable_rpow_div_sqrt_factorial(2\u2016\u03b1\u2016). Pointwise via deriv_const_mul_field + helper.",
-      "line": 2758,
+      "line": 2759,
       "missing_typeclasses": [],
       "name": "theorem csInnerSeries_deriv_summable_bound",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1",
@@ -28512,7 +28512,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T21:32:48.826619",
       "last_attempt_notes": "",
-      "line": 2957,
+      "line": 2958,
       "missing_typeclasses": [],
       "name": "theorem coherentState_eigenstate",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -28557,7 +28557,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] Robertson uncertainty relation: \u0394A\u00b7\u0394B \u2265 \u00bd|\u27e8\u03c8,[A,B]\u03c8\u27e9|. Full proof via Cauchy-Schwarz on shifted operators.",
-      "line": 303,
+      "line": 304,
       "missing_typeclasses": [],
       "name": "theorem uncertainty_principle",
       "reference": "[Reed & Simon Vol. I, Thm VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -28602,7 +28602,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] exp(-iHt) is unitary via skew-adjointness",
-      "line": 350,
+      "line": 351,
       "missing_typeclasses": [],
       "name": "theorem timeEvolution_unitary",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -28647,7 +28647,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 66] [success] file now sorry-free",
-      "line": 425,
+      "line": 426,
       "missing_typeclasses": [],
       "name": "theorem ehrenfest",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -28849,7 +28849,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] THE Schr\u00f6dinger equation, proved on 4th attempt. Used `hasFDerivAt_exp_smul_const` + `Commute.exp_right`. Also corrected a sign error.",
-      "line": 200,
+      "line": 201,
       "missing_typeclasses": [],
       "name": "theorem schrodinger_equation",
       "reference": "[Reed & Simon Vol. I, Thm VIII.8 Stone's theorem version](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -28884,7 +28884,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:15:04.176521",
       "last_attempt_notes": "",
-      "line": 228,
+      "line": 229,
       "missing_typeclasses": [],
       "name": "theorem schrodinger_unitarity",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -28929,7 +28929,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 57] [success] Mathlib Laplacian",
-      "line": 286,
+      "line": 287,
       "missing_typeclasses": [],
       "name": "def schrodingerWavefunction",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -28974,7 +28974,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 66] [success] (from journal)",
-      "line": 316,
+      "line": 317,
       "missing_typeclasses": [],
       "name": "theorem born_rule_preserved",
       "reference": "[Reed & Simon Vol. II, Thm X.14](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -28989,7 +28989,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 386,
+      "line": 387,
       "name": "theorem hydrogen_hamiltonian_selfadjoint",
       "kind": "theorem",
       "decl_name": "hydrogen_hamiltonian_selfadjoint",
@@ -29024,7 +29024,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 432,
+      "line": 433,
       "name": "theorem hydrogen_hamiltonian_selfadjoint_unconditional",
       "kind": "theorem",
       "decl_name": "hydrogen_hamiltonian_selfadjoint_unconditional",
@@ -33721,7 +33721,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 241,
+      "line": 244,
       "name": "theorem yang_mills_existence_and_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap",
@@ -33762,7 +33762,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 387,
+      "line": 390,
       "name": "theorem yang_mills_existence_and_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap_unconditional",
@@ -33806,7 +33806,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 463,
+      "line": 466,
       "name": "theorem yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_lattice_mass_gap",
@@ -33847,7 +33847,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 499,
+      "line": 502,
       "name": "theorem yang_mills_3d_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap",
@@ -33888,7 +33888,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 529,
+      "line": 532,
       "name": "theorem yang_mills_3d_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap_unconditional",
@@ -33954,7 +33954,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T10:54:16.271025",
       "last_attempt_notes": "proved session 151: exact it_from_bit_bridge with explicit SpectralMeasureSupportsSpectrum hypothesis",
-      "line": 622,
+      "line": 625,
       "missing_typeclasses": [],
       "name": "theorem yang_mills_it_from_bit",
       "reference": "",
@@ -34000,7 +34000,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] GUT falsification",
-      "line": 140,
+      "line": 143,
       "missing_typeclasses": [],
       "name": "theorem su5_minimal_falsified",
       "reference": "",
@@ -34046,7 +34046,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] QCD validation",
-      "line": 164,
+      "line": 167,
       "missing_typeclasses": [],
       "name": "theorem proton_mass_supports_gap",
       "reference": "",
@@ -34207,6 +34207,16 @@
           "title": "Hall, Lie Groups, Lie Algebras, and Representations",
           "url": "https://doi.org/10.1007/978-3-319-13467-3",
           "type": "textbook"
+        },
+        {
+          "title": "Yang & Mills 1954: Conservation of Isotopic Spin and Isotopic Gauge Invariance",
+          "url": "https://doi.org/10.1103/PhysRev.96.191",
+          "type": "paper"
+        },
+        {
+          "title": "Hall 2000: An Elementary Introduction to Groups and Representations",
+          "url": "https://arxiv.org/abs/math-ph/0005032",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -34280,6 +34290,11 @@
           "title": "Hall, Lie Groups, Lie Algebras, and Representations",
           "url": "https://doi.org/10.1007/978-3-319-13467-3",
           "type": "textbook"
+        },
+        {
+          "title": "Hall 2000: An Elementary Introduction to Groups and Representations",
+          "url": "https://arxiv.org/abs/math-ph/0005032",
+          "type": "paper"
         }
       ],
       "axiom_count": 1,
@@ -34324,6 +34339,11 @@
           "title": "Mathlib: SpecialOrthogonalGroup",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/SpecialLinearGroup.html",
           "type": "mathlib"
+        },
+        {
+          "title": "Mostow 1958: Some new decomposition theorems for semisimple groups",
+          "url": "https://doi.org/10.1090/memo/0014",
+          "type": "paper"
         }
       ],
       "axiom_count": 10,
@@ -34400,6 +34420,16 @@
           "title": "Hall, Lie Groups, Lie Algebras, and Representations",
           "url": "https://doi.org/10.1007/978-3-319-13467-3",
           "type": "textbook"
+        },
+        {
+          "title": "Hall 2003: An Elementary Introduction to Groups and Representations",
+          "url": "https://arxiv.org/abs/math-ph/0005032",
+          "type": "paper"
+        },
+        {
+          "title": "Pfeifer 2002: Quantum spin coverings and statistics",
+          "url": "https://arxiv.org/abs/math/0208088",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -34469,6 +34499,16 @@
           "title": "Glimm & Jaffe, Quantum Physics",
           "url": "https://doi.org/10.1007/978-1-4612-4728-9",
           "type": "book"
+        },
+        {
+          "title": "Schroer 2009: Wightman vacuum expectation values of quantum fields",
+          "url": "https://arxiv.org/abs/0705.2949",
+          "type": "paper"
+        },
+        {
+          "title": "Hollands & Wald 2008: Axiomatic quantum field theory in curved spacetime",
+          "url": "https://arxiv.org/abs/0803.2003",
+          "type": "paper"
         }
       ],
       "axiom_count": 1,
@@ -34540,6 +34580,16 @@
           "title": "Distribution (mathematics) (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Distribution_(mathematics)",
           "type": "wiki"
+        },
+        {
+          "title": "Doll 2025: Formalizing Schwartz Functions and Tempered Distributions",
+          "url": "https://arxiv.org/abs/2510.24060",
+          "type": "paper"
+        },
+        {
+          "title": "Bahouri-Fermanian-Gallagher: Tempered distributions and Fourier transform on the Heisenberg group",
+          "url": "https://www.numdam.org/articles/10.5802/ahl.1/",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -34613,6 +34663,11 @@
           "title": "Fourier transform (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Fourier_transform",
           "type": "wiki"
+        },
+        {
+          "title": "Doll 2025: Formalizing Schwartz functions and tempered distributions",
+          "url": "https://arxiv.org/abs/2510.24060",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -35120,6 +35175,11 @@
           "title": "Schm\u00fcdgen, *Unbounded Self-adjoint Operators on Hilbert Space*",
           "url": "https://doi.org/10.1007/978-94-007-4753-1",
           "type": "source"
+        },
+        {
+          "title": "Goldbring 2024: A short nonstandard proof of the Spectral Theorem for unbounded self-adjoint operators",
+          "url": "https://arxiv.org/abs/2407.16136",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -35173,6 +35233,16 @@
           "title": "Schm\u00fcdgen, *Unbounded Self-adjoint Operators on Hilbert Space*",
           "url": "https://doi.org/10.1007/978-94-007-4753-1",
           "type": "source"
+        },
+        {
+          "title": "Flato Simon Snellman Sternheimer 1972: Simple facts about analytic vectors and integrability",
+          "url": "https://www.numdam.org/item/ASENS_1972_4_5_3_423_0/",
+          "type": "paper"
+        },
+        {
+          "title": "Goodman 1969: Analytic and entire vectors for representations of Lie groups",
+          "url": "https://doi.org/10.1090/S0002-9947-1969-0238988-9",
+          "type": "paper"
         }
       ],
       "axiom_count": 1,
@@ -35245,6 +35315,16 @@
           "title": "Schm\u00fcdgen, *Unbounded Self-adjoint Operators on Hilbert Space*",
           "url": "https://doi.org/10.1007/978-94-007-4753-1",
           "type": "source"
+        },
+        {
+          "title": "Ibort-Marmo-Perez-Pardo 2014: Self-adjoint extensions and symmetries in quantum mechanics",
+          "url": "https://arxiv.org/abs/1402.5537",
+          "type": "paper"
+        },
+        {
+          "title": "Goldbring 2024: Short nonstandard proof of the Spectral Theorem for unbounded self-adjoint operators",
+          "url": "https://arxiv.org/abs/2407.16136",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -35296,6 +35376,11 @@
           "title": "Pazy, *Semigroups of Linear Operators and Applications to PDEs*",
           "url": "https://doi.org/10.1007/978-1-4612-5561-1",
           "type": "source"
+        },
+        {
+          "title": "Budde-Farkas 2022: A Lumer-Phillips type generation theorem for bi-continuous semigroups",
+          "url": "https://arxiv.org/abs/2202.10730",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -35339,6 +35424,16 @@
           "title": "Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I",
           "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
           "type": "source"
+        },
+        {
+          "title": "Westerbaan 2020: The Functional Calculus Approach to the Spectral Theorem",
+          "url": "https://arxiv.org/abs/2003.06130",
+          "type": "paper"
+        },
+        {
+          "title": "Goldbring 2024: A short nonstandard proof of the Spectral Theorem for unbounded self-adjoint operators",
+          "url": "https://arxiv.org/abs/2407.16136",
+          "type": "paper"
         }
       ],
       "axiom_count": 1,
@@ -35366,6 +35461,18 @@
       "contagion": "0",
       "auditDate": "2026-04-14",
       "ref": "Reed & Simon Vol. I, Thm VII.2",
+      "links": [
+        {
+          "title": "Westra 2008: Spectral Theorem for self-adjoint operators via PVM integration",
+          "url": "https://arxiv.org/abs/0807.3437",
+          "type": "paper"
+        },
+        {
+          "title": "Colbrook-Horning-Townsend 2020: Computing spectral measures of self-adjoint operators",
+          "url": "https://arxiv.org/abs/2006.01766",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -35435,6 +35542,11 @@
           "title": "nLab: one-parameter semigroup",
           "url": "https://ncatlab.org/nlab/show/one-parameter+semigroup",
           "type": "edu"
+        },
+        {
+          "title": "Hardt 2024: A generation theorem for perturbations of strongly continuous semigroups by unbounded operators",
+          "url": "https://arxiv.org/abs/2405.06812",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -35508,6 +35620,16 @@
           "title": "Schm\u00fcdgen, *Unbounded Self-adjoint Operators on Hilbert Space*",
           "url": "https://doi.org/10.1007/978-94-007-4753-1",
           "type": "source"
+        },
+        {
+          "title": "Colbrook-Horning-Townsend 2020: Computing spectral measures of self-adjoint operators",
+          "url": "https://arxiv.org/abs/2006.01766",
+          "type": "paper"
+        },
+        {
+          "title": "Berezansky-Kondratiev 2025: The projection spectral theorem and quasi-free states",
+          "url": "https://arxiv.org/abs/2508.19147",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -35588,6 +35710,16 @@
           "title": "Hall, *Quantum Theory for Mathematicians*",
           "url": "https://link.springer.com/book/10.1007/978-1-4614-7116-5",
           "type": "textbook"
+        },
+        {
+          "title": "Goldbring 2021: A nonstandard proof of the spectral theorem for unbounded self-adjoint operators",
+          "url": "https://arxiv.org/abs/2104.01949",
+          "type": "paper"
+        },
+        {
+          "title": "Goldbring 2024: A short nonstandard proof of the Spectral Theorem for unbounded self-adjoint operators",
+          "url": "https://arxiv.org/abs/2407.16136",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -35661,6 +35793,16 @@
           "title": "Kato, *Perturbation Theory for Linear Operators*",
           "url": "https://doi.org/10.1007/978-3-642-66282-9",
           "type": "source"
+        },
+        {
+          "title": "Goldbring 2021: A nonstandard proof of the spectral theorem for unbounded self-adjoint operators",
+          "url": "https://arxiv.org/abs/2104.01949",
+          "type": "paper"
+        },
+        {
+          "title": "Leinfelder 2017: A second look at A Geometric Proof of the Spectral Theorem for Unbounded Self-Adjoint Operators",
+          "url": "https://arxiv.org/abs/1712.07988",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -35736,6 +35878,16 @@
           "title": "Hall, *Quantum Theory for Mathematicians*",
           "url": "https://link.springer.com/book/10.1007/978-1-4614-7116-5",
           "type": "textbook"
+        },
+        {
+          "title": "Stone 1932: On one-parameter unitary groups in Hilbert space",
+          "url": "https://doi.org/10.2307/1968538",
+          "type": "paper"
+        },
+        {
+          "title": "Diaz-Caro & Garcia-Perez 2002: On generalized Stone's Theorem",
+          "url": "https://arxiv.org/abs/math/0205252",
+          "type": "paper"
         }
       ],
       "axiom_count": 1,
@@ -35783,6 +35935,11 @@
           "title": "Reed & Simon Vol. II",
           "url": "https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness",
           "type": "book"
+        },
+        {
+          "title": "The mathlib Community 2019: The Lean Mathematical Library",
+          "url": "https://arxiv.org/abs/1910.09336",
+          "type": "paper"
         }
       ],
       "axiom_count": 1,
@@ -35830,6 +35987,16 @@
           "title": "Reed & Simon Vol. I",
           "url": "https://www.sciencedirect.com/book/9780125850013/functional-analysis",
           "type": "book"
+        },
+        {
+          "title": "Beneduci 2015: Positive operator valued measures and Feller Markov kernels",
+          "url": "https://arxiv.org/abs/1510.02655",
+          "type": "paper"
+        },
+        {
+          "title": "Heinosaari-Jivulescu-Nechita 2019: Random positive operator valued measures",
+          "url": "https://arxiv.org/abs/1902.04751",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -35854,6 +36021,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Caruso-Oguri 2015: The Hydrogen Atom -- A Review on the Birth of Modern Quantum Mechanics",
+          "url": "https://arxiv.org/abs/1501.05894",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -36182,6 +36356,16 @@
           "title": "Conservation of information (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Unitarity_(physics)",
           "type": "wiki"
+        },
+        {
+          "title": "Zuse 1969: Rechnender Raum (Calculating Space)",
+          "url": "https://doi.org/10.1007/978-3-663-02723-2",
+          "type": "paper"
+        },
+        {
+          "title": "Zuse 1982: The computing universe",
+          "url": "https://doi.org/10.1007/BF02650187",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -36211,6 +36395,18 @@
       "findings": "0",
       "contagion": "0",
       "auditDate": "2026-03-24",
+      "links": [
+        {
+          "title": "Tucker 2011: Validated Numerics \u2014 A Short Introduction to Rigorous Computations",
+          "url": "https://www.jstor.org/stable/j.ctvcm4g18",
+          "type": "book"
+        },
+        {
+          "title": "Immler 2018: A verified ODE solver and the Lorenz attractor",
+          "url": "https://doi.org/10.1007/s10817-017-9448-y",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -36239,6 +36435,18 @@
       "findings": "0",
       "contagion": "0",
       "auditDate": "2026-03-24",
+      "links": [
+        {
+          "title": "Brattka Hertling Weihrauch 2008: A Tutorial on Computable Analysis",
+          "url": "https://doi.org/10.1007/978-0-387-68546-5_18",
+          "type": "paper"
+        },
+        {
+          "title": "Brattka Pauly 2018: On the algebraic structure of Weihrauch degrees",
+          "url": "https://arxiv.org/abs/1604.08348",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -36266,6 +36474,18 @@
       "findings": "0",
       "contagion": "0",
       "auditDate": "2026-03-24",
+      "links": [
+        {
+          "title": "Solmaz-Yorganciouglu 2026: Certified Real Eigenvalue Location",
+          "url": "https://arxiv.org/abs/2601.14491",
+          "type": "paper"
+        },
+        {
+          "title": "Rehman-Ipsen 2011: La Budde's Method for Computing Characteristic Polynomials",
+          "url": "https://arxiv.org/abs/1104.3769",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
@@ -36293,6 +36513,18 @@
       "findings": "0",
       "contagion": "0",
       "auditDate": "2026-03-24",
+      "links": [
+        {
+          "title": "Cybenko 1989: Approximation by superpositions of a sigmoidal function",
+          "url": "https://doi.org/10.1007/BF02551274",
+          "type": "paper"
+        },
+        {
+          "title": "Wang 2025: A note on Cybenko's Universal Approximation Theorem",
+          "url": "https://arxiv.org/abs/2508.18893",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
@@ -36317,6 +36549,13 @@
       "findings": "0",
       "contagion": "0",
       "auditDate": "2026-04-21",
+      "links": [
+        {
+          "title": "Cybenko 1989: Approximation by superpositions of a sigmoidal function",
+          "url": "https://doi.org/10.1007/BF02551274",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
@@ -36346,6 +36585,18 @@
       "findings": "0",
       "contagion": "0",
       "auditDate": "2026-03-24",
+      "links": [
+        {
+          "title": "D'Ariano 2010: Physics as quantum information processing",
+          "url": "https://arxiv.org/abs/1012.2597",
+          "type": "paper"
+        },
+        {
+          "title": "Boyle 2022: It from Bit \u2014 how does information shape the structures in the universe?",
+          "url": "https://arxiv.org/abs/2209.11968",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -36599,6 +36850,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Chrusciel-Delay-Galloway-Howard 2000: Regularity of Horizons and the Area Theorem",
+          "url": "https://arxiv.org/abs/gr-qc/0001003",
+          "type": "paper"
+        },
+        {
+          "title": "Isi-Farr-Giesler-Chatziioannou-Vitale 2020: Testing the Black-Hole Area Law with GW150914",
+          "url": "https://arxiv.org/abs/2012.04486",
+          "type": "paper"
+        },
+        {
+          "title": "LIGO-Virgo 2016: GW150914 First results from binary black hole coalescence search",
+          "url": "https://arxiv.org/abs/1602.03839",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -36624,6 +36892,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "LIGO-Virgo-KAGRA 2025: GW250114 -- testing Hawking's area law and the Kerr nature of black holes",
+          "url": "https://arxiv.org/abs/2509.08054",
+          "type": "paper"
+        },
+        {
+          "title": "LVK 2025: Potential science with GW250114 -- the loudest binary black hole merger detected to date",
+          "url": "https://arxiv.org/abs/2507.08789",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -36648,6 +36928,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Bekenstein 1973: Black holes and entropy",
+          "url": "https://doi.org/10.1103/PhysRevD.7.2333",
+          "type": "paper"
+        },
+        {
+          "title": "Bousso 1999: A covariant entropy conjecture",
+          "url": "https://arxiv.org/abs/hep-th/9905177",
+          "type": "paper"
+        },
+        {
+          "title": "Flanagan, Marolf, Wald 2000: Proof of classical versions of the Bousso entropy bound and of the GSL",
+          "url": "https://doi.org/10.1103/PhysRevD.62.084035",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -36673,6 +36970,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Margolus & Levitin 1998: The maximum speed of dynamical evolution",
+          "url": "https://arxiv.org/abs/quant-ph/9710043",
+          "type": "paper"
+        },
+        {
+          "title": "Lloyd 2000: Ultimate physical limits to computation",
+          "url": "https://arxiv.org/abs/quant-ph/9908043",
+          "type": "paper"
+        },
+        {
+          "title": "Deffner & Campbell 2017: Quantum speed limits \u2014 from Heisenberg's uncertainty principle to optimal quantum control",
+          "url": "https://doi.org/10.1088/1751-8121/aa86c6",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -36698,6 +37012,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Landauer 1961: Irreversibility and Heat Generation in the Computing Process",
+          "url": "https://doi.org/10.1147/rd.53.0183",
+          "type": "paper"
+        },
+        {
+          "title": "Deffner Campbell 2017: Quantum speed limits: from Heisenberg's uncertainty principle to optimal quantum control",
+          "url": "https://arxiv.org/abs/1705.08023",
+          "type": "paper"
+        },
+        {
+          "title": "Parrondo Horowitz Sagawa 2015: Thermodynamics of information",
+          "url": "https://doi.org/10.1038/nphys3230",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -36723,6 +37054,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Lloyd 2000: Ultimate physical limits to computation",
+          "url": "https://arxiv.org/abs/quant-ph/9908043",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -37160,6 +37498,11 @@
           "title": "Formal verification",
           "url": "https://en.wikipedia.org/wiki/Formal_verification",
           "type": "wiki"
+        },
+        {
+          "title": "Zenil 2014: Turing Minimalism and the Emergence of Complexity",
+          "url": "https://arxiv.org/abs/1401.3613",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -37270,6 +37613,16 @@
           "title": "Minsky machine",
           "url": "https://en.wikipedia.org/wiki/Counter_machine",
           "type": "wiki"
+        },
+        {
+          "title": "Korec 1996: Universality of a reversible two-counter machine",
+          "url": "https://doi.org/10.1016/S0304-3975(96)00081-3",
+          "type": "paper"
+        },
+        {
+          "title": "Margenstern 2000: Small fast universal Turing machines",
+          "url": "https://doi.org/10.1016/j.tcs.2006.07.024",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -37297,6 +37650,11 @@
       "contagion": "0",
       "auditDate": "2026-03-17",
       "links": [
+        {
+          "title": "Zenil 2013: Turing Minimalism and the Emergence of Complexity",
+          "url": "https://arxiv.org/abs/1401.3613",
+          "type": "paper"
+        },
         {
           "title": "Register machine",
           "url": "https://en.wikipedia.org/wiki/Register_machine",
@@ -37704,6 +38062,16 @@
           "title": "Dimensional analysis (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Dimensional_analysis",
           "type": "wiki"
+        },
+        {
+          "title": "Mohr et al. 2024: CODATA Recommended Values of the Fundamental Physical Constants: 2022",
+          "url": "https://arxiv.org/abs/2409.03787",
+          "type": "paper"
+        },
+        {
+          "title": "Mohr et al. 2025: CODATA recommended values of the fundamental physical constants: 2022 (RMP)",
+          "url": "https://doi.org/10.1103/RevModPhys.97.025002",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -38207,6 +38575,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Benincasa & Dowker 2010: The scalar curvature of a causal set",
+          "url": "https://doi.org/10.1103/PhysRevLett.104.181301",
+          "type": "paper"
+        },
+        {
+          "title": "Rovelli & Smolin 1995: Discreteness of area and volume in quantum gravity",
+          "url": "https://arxiv.org/abs/gr-qc/9411005",
+          "type": "paper"
+        },
+        {
+          "title": "Ashtekar & Lewandowski 2004: Background independent quantum gravity \u2014 a status report",
+          "url": "https://arxiv.org/abs/gr-qc/0404018",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -38614,6 +38999,11 @@
           "title": "Quantum relative entropy",
           "url": "https://en.wikipedia.org/wiki/Quantum_relative_entropy",
           "type": "wiki"
+        },
+        {
+          "title": "Abramsky Coecke 2004: A categorical semantics of quantum protocols",
+          "url": "https://arxiv.org/abs/quant-ph/0402130",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -38923,6 +39313,16 @@
           "title": "Nakahara, Geometry, Topology and Physics",
           "url": "https://doi.org/10.1201/9781315275826",
           "type": "textbook"
+        },
+        {
+          "title": "Marsh 2016: Mathematics for Physics \u2014 Gauge Theories on Principal Bundles",
+          "url": "https://arxiv.org/abs/hep-th/0611201",
+          "type": "paper"
+        },
+        {
+          "title": "Catren 2014: Geometric foundations of classical Yang\u2013Mills theory",
+          "url": "https://arxiv.org/abs/physics/0005051",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -38997,6 +39397,16 @@
           "title": "Nakahara, Geometry, Topology and Physics",
           "url": "https://doi.org/10.1201/9781315275826",
           "type": "textbook"
+        },
+        {
+          "title": "Marle 2014: The works of Charles Ehresmann on connections -- Cartan connections to connections on fibre bundles",
+          "url": "https://arxiv.org/abs/1401.8272",
+          "type": "paper"
+        },
+        {
+          "title": "Yang & Mills 1954: Conservation of Isotopic Spin and Isotopic Gauge Invariance",
+          "url": "https://doi.org/10.1103/PhysRev.96.191",
+          "type": "paper"
         }
       ],
       "axiom_count": 3,
@@ -39070,6 +39480,11 @@
           "title": "Donaldson & Kronheimer, Geometry of Four-Manifolds",
           "url": "https://doi.org/10.1093/oso/9780198535539.001.0001",
           "type": "textbook"
+        },
+        {
+          "title": "Nomizu/Hano 1964: Review of Foundations of Differential Geometry (Kobayashi-Nomizu)",
+          "url": "https://projecteuclid.org/journals/bulletin-of-the-american-mathematical-society/volume-70/issue-2/Review--Shoshichi-Kobayashi-and-Katsumi-Nomizu-Foundations-of-differential/bams/1183525933.full",
+          "type": "paper"
         }
       ],
       "axiom_count": 1,
@@ -39089,6 +39504,23 @@
       ],
       "desc": "Configuration space A/G as quotient of connections by gauge transformations.",
       "relevance": "The physical configuration space of Yang-Mills theory is A/G \u2014 connections",
+      "links": [
+        {
+          "title": "Mitter & Viallet 1981: On the bundle of connections and the gauge orbit manifold in Yang-Mills theory",
+          "url": "https://doi.org/10.1007/BF01209307",
+          "type": "paper"
+        },
+        {
+          "title": "Singer 1978: Some remarks on the Gribov ambiguity",
+          "url": "https://doi.org/10.1007/BF01609119",
+          "type": "paper"
+        },
+        {
+          "title": "Rudolph-Schmidt-Volobuev 2002: On a certain stratification of the gauge orbit space",
+          "url": "https://arxiv.org/abs/math-ph/0104026",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -39233,6 +39665,16 @@
           "title": "Nakahara, Geometry, Topology and Physics",
           "url": "https://doi.org/10.1201/9781315275826",
           "type": "textbook"
+        },
+        {
+          "title": "Weatherall 2014: Fiber bundles, Yang-Mills theory, and general relativity",
+          "url": "https://arxiv.org/abs/1411.3281",
+          "type": "paper"
+        },
+        {
+          "title": "Catren 2008: Geometric foundations of classical Yang-Mills theory",
+          "url": "https://arxiv.org/abs/0807.4222",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -39304,6 +39746,16 @@
           "title": "Nakahara, Geometry, Topology and Physics",
           "url": "https://doi.org/10.1201/9781315275826",
           "type": "textbook"
+        },
+        {
+          "title": "Schwarz 1981: Invariant Connections and Yang-Mills Solutions",
+          "url": "https://www.ams.org/journals/tran/1981-267-01/S0002-9947-1981-0621984-5/",
+          "type": "paper"
+        },
+        {
+          "title": "Sushch 2006: A gauge-invariant discrete analog of the Yang-Mills equations on a double complex",
+          "url": "https://arxiv.org/abs/math-ph/0611019",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -39347,6 +39799,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Carneiro 2024: Lean4Lean: Verifying a Typechecker for Lean, in Lean",
+          "url": "https://arxiv.org/abs/2403.14064",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -39382,6 +39841,11 @@
           "title": "UniformSpace.Completion (Mathlib)",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/UniformSpace/Completion.html",
           "type": "doc"
+        },
+        {
+          "title": "Bohm 2023: Beyond trace class \u2014 tensor products of Hilbert spaces and operator ideals in quantum physics",
+          "url": "https://arxiv.org/abs/2308.04627",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -39408,6 +39872,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Attal Joye 2007: Approximation via toy Fock space - the vacuum-adapted viewpoint",
+          "url": "https://arxiv.org/abs/math/0703632",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -39427,6 +39898,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Berndt-Sra 2012: Positivity of matrices with generalized matrix functions",
+          "url": "https://doi.org/10.1007/s10114-012-1210-0",
+          "type": "paper"
+        },
+        {
+          "title": "Meckes 2016: Inequalities on generalized matrix functions",
+          "url": "https://arxiv.org/abs/1605.06984",
+          "type": "paper"
+        },
+        {
+          "title": "Anari-Gharan-Saberi-Vondrak 2023: Inapproximability of Positive Semidefinite Permanents",
+          "url": "https://doi.org/10.1007/s00453-023-01169-1",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -39446,6 +39934,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Choudhury-Vishwakarma 2020: Sharp nonzero lower bounds for the Schur product theorem",
+          "url": "https://arxiv.org/abs/1910.03537",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -39479,6 +39974,16 @@
           "title": "PiTensorProduct (Mathlib)",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/PiTensorProduct.html",
           "type": "mathlib"
+        },
+        {
+          "title": "Lewin 2011: Geometric methods for nonlinear many-body quantum systems (bosonic Fock construction)",
+          "url": "https://arxiv.org/abs/1103.3456",
+          "type": "paper"
+        },
+        {
+          "title": "Guichardet 1972 / Penneys: Symmetric Hilbert spaces arising from species of structures",
+          "url": "https://arxiv.org/abs/math-ph/0007005",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -39569,6 +40074,11 @@
           "title": "Mathlib: ConvexOn",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Convex/Function.html",
           "type": "mathlib"
+        },
+        {
+          "title": "Cortes Haupt 2016: Mathematical Methods of Classical Physics",
+          "url": "https://arxiv.org/abs/1612.03100",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -39641,6 +40151,16 @@
           "title": "Mathlib: InnerProductSpace",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html",
           "type": "mathlib"
+        },
+        {
+          "title": "Halder-Paliathanasis-Leach 2018: Noether's Theorem and Symmetry",
+          "url": "https://arxiv.org/abs/1812.03682",
+          "type": "paper"
+        },
+        {
+          "title": "Struckmeier 2012: Ultimate generalization of Noether's theorem in Hamiltonian point dynamics",
+          "url": "https://arxiv.org/abs/1206.4449",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -39712,6 +40232,16 @@
           "title": "Mathlib: Circle (U(1))",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Complex/Circle.html",
           "type": "mathlib"
+        },
+        {
+          "title": "Yang & Mills 1954: Conservation of Isotopic Spin and Isotopic Gauge Invariance",
+          "url": "https://doi.org/10.1103/PhysRev.96.191",
+          "type": "paper"
+        },
+        {
+          "title": "Marateck 2012 (AMS Notices): Yang-Mills and Beyond",
+          "url": "https://www.ams.org/notices/201206/rtx120600802p.pdf",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -39783,6 +40313,16 @@
           "title": "Mathlib: Deriv",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/Deriv/Basic.html",
           "type": "mathlib"
+        },
+        {
+          "title": "Bowman & Kosmann-Schwarzbach 2010: The Noether Theorems: Invariance and Conservation Laws in the 20th Century",
+          "url": "https://doi.org/10.1007/978-0-387-87868-3",
+          "type": "paper"
+        },
+        {
+          "title": "Brown 2020: Do symmetries 'explain' conservation laws? The modern converse",
+          "url": "https://arxiv.org/abs/2010.10909",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -39870,6 +40410,16 @@
           "title": "Nakahara, *Geometry, Topology and Physics*",
           "url": "https://en.wikipedia.org/wiki/Geometry,_Topology_and_Physics",
           "type": "textbook"
+        },
+        {
+          "title": "Yang & Mills 1954: Conservation of isotopic spin and isotopic gauge invariance",
+          "url": "https://doi.org/10.1103/PhysRev.96.191",
+          "type": "paper"
+        },
+        {
+          "title": "Jaffe & Witten 2006: Quantum Yang-Mills theory (Clay Millennium Problem)",
+          "url": "https://arxiv.org/abs/0911.1013",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -40149,6 +40699,11 @@
           "title": "Ashcroft & Mermin, Solid State Physics",
           "url": "https://en.wikipedia.org/wiki/Ashcroft_and_Mermin",
           "type": "edu"
+        },
+        {
+          "title": "Allen 2011: A Brief Introduction to Band Structure in Three Dimensions",
+          "url": "https://arxiv.org/abs/1105.0220",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -40217,6 +40772,16 @@
           "title": "Ashcroft & Mermin, Solid State Physics",
           "url": "https://en.wikipedia.org/wiki/Ashcroft_and_Mermin",
           "type": "edu"
+        },
+        {
+          "title": "Slater & Koster 1954: Simplified LCAO method for the periodic potential problem",
+          "url": "https://doi.org/10.1103/PhysRev.94.1498",
+          "type": "paper"
+        },
+        {
+          "title": "Marques-Wirtz-Verstraete 2021: Tight-binding Model in First and Second Quantization",
+          "url": "https://doi.org/10.1007/s13538-021-01027-x",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -40979,6 +41544,68 @@
       "desc": "OPE with finite coefficients",
       "ref": "Wilson (1969)",
       "url": "https://en.wikipedia.org/wiki/Operator_product_expansion",
+      "links": [
+        {
+          "title": "Jaffe & Witten 2000: Quantum Yang-Mills Theory (Clay Millennium Problem statement)",
+          "url": "https://link.springer.com/chapter/10.1007/3-540-30434-7_6",
+          "type": "paper"
+        },
+        {
+          "title": "Nachtergaele-Sims 2006: Lieb-Robinson Bounds and the Exponential Clustering Theorem",
+          "url": "https://arxiv.org/abs/math-ph/0506030",
+          "type": "paper"
+        },
+        {
+          "title": "Brandao-Horodecki 2012: Exponential Decay of Correlations Implies Area Law",
+          "url": "https://arxiv.org/abs/1206.2947",
+          "type": "paper"
+        },
+        {
+          "title": "Rehren 2004: QFT Lectures on AdS-CFT (Wightman framework section)",
+          "url": "https://arxiv.org/abs/hep-th/0411086",
+          "type": "paper"
+        },
+        {
+          "title": "Hollands & Wald 2008: Axiomatic quantum field theory in curved spacetime",
+          "url": "https://arxiv.org/abs/0803.2003",
+          "type": "paper"
+        },
+        {
+          "title": "Hollands-Wald 2008: The OPE for Perturbative Quantum Field Theory in Curved Spacetime",
+          "url": "https://doi.org/10.1007/s00220-007-0230-6",
+          "type": "paper"
+        },
+        {
+          "title": "Hollands-Kopper 2011: The operator product expansion converges in perturbative field theory",
+          "url": "https://arxiv.org/abs/1105.3375",
+          "type": "paper"
+        },
+        {
+          "title": "Holland-Hollands 2023: The Operator Product Expansion in Quantum Field Theory",
+          "url": "https://arxiv.org/abs/2312.01096",
+          "type": "paper"
+        },
+        {
+          "title": "Jaffe & Witten: Quantum Yang-Mills Theory (Clay Problem Description)",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "Douglas: Report on the Status of the Yang-Mills Millennium Prize Problem",
+          "url": "https://www.claymath.org/library/annual_report/douglas_quantum_yang_mills.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "Hollands Wald 2005: Conservation of the stress tensor in perturbative interacting quantum field theory in curved spacetimes",
+          "url": "https://arxiv.org/abs/gr-qc/0404074",
+          "type": "paper"
+        },
+        {
+          "title": "Moretti 2003: Comments on the Stress-Energy Tensor Operator in Curved Spacetime",
+          "url": "https://arxiv.org/abs/gr-qc/0109048",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -41552,6 +42179,18 @@
       ],
       "desc": "The lattice mass gap survives the continuum limit a \u2192 0.",
       "relevance": "The central technical challenge of the constructive QFT approach to Yang-Mills:",
+      "links": [
+        {
+          "title": "Mosaffa 2025: A Constructive Proof of Existence and Mass Gap for Pure SU(3) Yang-Mills in 4D",
+          "url": "https://arxiv.org/abs/2506.00284",
+          "type": "paper"
+        },
+        {
+          "title": "Magnen-Rivasseau-Senorh 2014: Renormalized Four Dimensional Gauge Invariant Quantum Yang-Mills Theory and Mass Gap",
+          "url": "https://arxiv.org/abs/1406.4177",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -42014,6 +42653,11 @@
           "title": "UniformSpace.Completion.map (Mathlib)",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/UniformSpace/Completion.html",
           "type": "doc"
+        },
+        {
+          "title": "Lewin 2011: Convergence of Infinite Series in Bosonic Second Quantization",
+          "url": "https://arxiv.org/abs/1103.3456",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -42423,6 +43067,11 @@
           "title": "Mathlib: Deriv",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/Deriv/Basic.html",
           "type": "mathlib"
+        },
+        {
+          "title": "Geloun-Hounkonnou 2012: The Dirac factorization method and the harmonic oscillator",
+          "url": "https://arxiv.org/abs/1203.2526",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -42505,6 +43154,11 @@
           "title": "Mathlib: IsSelfAdjoint",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Adjoint.html",
           "type": "mathlib"
+        },
+        {
+          "title": "Duncan Janssen 2024: Von Neumann's 1927 Trilogy on the Foundations of Quantum Mechanics",
+          "url": "https://arxiv.org/abs/2406.02149",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -42626,6 +43280,11 @@
           "title": "Mathlib: NormedSpace.exp",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/NormedSpace/Exponential.html",
           "type": "mathlib"
+        },
+        {
+          "title": "Skoufranis 2002: On generalized Stone's Theorem",
+          "url": "https://arxiv.org/abs/math/0205252",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -43609,6 +44268,18 @@
       "desc": "Mass gap is finite",
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+      "links": [
+        {
+          "title": "Douglas 2009: Mass in Quantum Yang-Mills Theory (Comment on a Clay Millennium Problem)",
+          "url": "https://arxiv.org/abs/0911.1013",
+          "type": "paper"
+        },
+        {
+          "title": "Mosaffa 2025: A Constructive Proof of Existence and Mass Gap for Pure SU(3) Yang-Mills in 4D",
+          "url": "https://arxiv.org/abs/2506.00284",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
@@ -43765,6 +44436,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Lamoreaux 1997: Demonstration of the Casimir Force in the 0.6 to 6 \u03bcm Range",
+          "url": "https://doi.org/10.1103/PhysRevLett.78.5",
+          "type": "paper"
+        },
+        {
+          "title": "Decca et al. 2003: Measurement of the Casimir Force between Dissimilar Metals",
+          "url": "https://arxiv.org/abs/quant-ph/0306136",
+          "type": "paper"
+        },
+        {
+          "title": "von Klitzing, Dorda, Pepper 1980: New Method for High-Accuracy Determination of \u03b1 via Quantized Hall Resistance",
+          "url": "https://doi.org/10.1103/PhysRevLett.45.494",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -43790,6 +44478,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Bardeen, Cooper & Schrieffer 1957: Theory of superconductivity",
+          "url": "https://doi.org/10.1103/PhysRev.108.1175",
+          "type": "paper"
+        },
+        {
+          "title": "Tiesinga et al. 2024: CODATA recommended values of the fundamental physical constants \u2014 2022",
+          "url": "https://arxiv.org/abs/2409.03787",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -43815,6 +44515,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "von Klitzing Dorda Pepper 1980: New Method for High-Accuracy Determination of the Fine-Structure Constant Based on Quantized Hall Resistance",
+          "url": "https://doi.org/10.1103/PhysRevLett.45.494",
+          "type": "paper"
+        },
+        {
+          "title": "Bishop Reppy 1980: Study of the superfluid transition in two-dimensional 4He films",
+          "url": "https://doi.org/10.1103/PhysRevB.22.5171",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -43838,6 +44550,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "de Picciotto-Reznikov-Heiblum-Umansky-Bunin-Mahalu 1997: Direct Observation of a Fractional Charge",
+          "url": "https://arxiv.org/abs/cond-mat/9707289",
+          "type": "paper"
+        },
+        {
+          "title": "Saminadayar-Glattli-Jin-Etienne 1997: Observation of the e/3 Fractionally Charged Laughlin Quasiparticles",
+          "url": "https://arxiv.org/abs/cond-mat/9706307",
+          "type": "paper"
+        },
+        {
+          "title": "Dolev-Heiblum-Umansky-Stern-Mahalu 2008: Observation of quarter electron charge at nu=5/2",
+          "url": "https://arxiv.org/abs/0802.0930",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -43863,6 +44592,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Zhang-Tan-Stormer-Kim 2005: Experimental Observation of Quantum Hall Effect and Berry's Phase in Graphene",
+          "url": "https://arxiv.org/abs/cond-mat/0509355",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -43891,6 +44627,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Josephson 1962: Possible new effects in superconductive tunnelling",
+          "url": "https://doi.org/10.1016/0031-9163(62)91369-0",
+          "type": "paper"
+        },
+        {
+          "title": "Shapiro 1963: Josephson currents in superconducting tunneling \u2014 the effect of microwaves and other observations",
+          "url": "https://doi.org/10.1103/PhysRevLett.11.80",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -43919,6 +44667,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Bardeen, Cooper & Schrieffer 1957: Theory of superconductivity",
+          "url": "https://doi.org/10.1103/PhysRev.108.1175",
+          "type": "paper"
+        },
+        {
+          "title": "Wu et al. 1987: Superconductivity at 93 K in a new mixed-phase Y-Ba-Cu-O compound system at ambient pressure",
+          "url": "https://doi.org/10.1103/PhysRevLett.58.908",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -43981,6 +44741,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "EHT Collaboration 2019: First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole",
+          "url": "https://arxiv.org/abs/1906.11238",
+          "type": "paper"
+        },
+        {
+          "title": "EHT Collaboration 2019: First M87 EHT Results. VI. The Shadow and Mass of the Central Black Hole",
+          "url": "https://arxiv.org/abs/1906.11243",
+          "type": "paper"
+        },
+        {
+          "title": "EHT Collaboration 2022: First Sagittarius A* EHT Results. I. The Shadow of the Supermassive Black Hole",
+          "url": "https://arxiv.org/abs/2311.08680",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44009,6 +44786,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Event Horizon Telescope Collab. 2019: First M87 Event Horizon Telescope Results I. The Shadow",
+          "url": "https://arxiv.org/abs/1906.11238",
+          "type": "paper"
+        },
+        {
+          "title": "Event Horizon Telescope Collab. 2022: First Sagittarius A* EHT Results I. The Shadow of the Supermassive Black Hole",
+          "url": "https://arxiv.org/abs/2311.08680",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44037,6 +44826,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Planck Collaboration 2020: Planck 2018 results. VI. Cosmological parameters",
+          "url": "https://arxiv.org/abs/1807.06209",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44063,6 +44859,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Park et al. 2017: Precession of Mercury's Perihelion from Ranging to the MESSENGER Spacecraft",
+          "url": "https://doi.org/10.3847/1538-3881/aa5be2",
+          "type": "paper"
+        },
+        {
+          "title": "Agazie et al. (NANOGrav) 2023: The NANOGrav 15-year Data Set: Evidence for a Gravitational-Wave Background",
+          "url": "https://arxiv.org/abs/2306.16213",
+          "type": "paper"
+        },
+        {
+          "title": "Abbott et al. (LIGO-Virgo) 2017: GW170817 \u2014 Observation of Gravitational Waves from a Binary Neutron Star Inspiral",
+          "url": "https://arxiv.org/abs/1710.05832",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44091,6 +44904,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Abbott et al. (LIGO/Virgo) 2016: Observation of gravitational waves from a binary black hole merger (GW150914)",
+          "url": "https://arxiv.org/abs/1602.03837",
+          "type": "paper"
+        },
+        {
+          "title": "Abbott et al. (LIGO/Virgo) 2017: GW170817 \u2014 observation of gravitational waves from a binary neutron star inspiral",
+          "url": "https://doi.org/10.1103/PhysRevLett.119.161101",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44117,6 +44942,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Will 2014: The Confrontation between General Relativity and Experiment",
+          "url": "https://arxiv.org/abs/1403.7377",
+          "type": "paper"
+        },
+        {
+          "title": "Williams Turyshev Boggs 2012: Lunar Laser Ranging Tests of the Equivalence Principle",
+          "url": "https://arxiv.org/abs/1203.2150",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44176,6 +45013,23 @@
       ],
       "desc": "Validates digital spacetime models against Holometer null result and Planck length data.",
       "relevance": "If spacetime is emergent from bits (Wheeler's \"It from Bit\"), it might exhibit",
+      "links": [
+        {
+          "title": "Hogan 2009: Holographic Noise in Interferometers",
+          "url": "https://arxiv.org/abs/0905.4803",
+          "type": "paper"
+        },
+        {
+          "title": "Chou et al. 2016: The Holometer \u2014 An Instrument to Probe Planckian Quantum Geometry",
+          "url": "https://arxiv.org/abs/1611.08265",
+          "type": "paper"
+        },
+        {
+          "title": "Chou et al. 2017: Interferometric Constraints on Quantum Geometrical Shear Noise Correlations",
+          "url": "https://arxiv.org/abs/1703.08503",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44271,6 +45125,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Nagata-Okamoto-OBrien-Sasaki-Takeuchi 2007: Beating Standard Quantum Limit with Four Entangled Photons",
+          "url": "https://arxiv.org/abs/0708.1385",
+          "type": "paper"
+        },
+        {
+          "title": "Higgins-Berry-Bartlett-Wiseman-Pryde 2007: Entanglement-free Heisenberg-limited phase estimation",
+          "url": "https://arxiv.org/abs/0709.2996",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44294,6 +45160,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Toyabe et al. 2010: Experimental demonstration of information-to-energy conversion and validation of the generalized Jarzynski equality",
+          "url": "https://arxiv.org/abs/1009.5287",
+          "type": "paper"
+        },
+        {
+          "title": "Sagawa & Ueda 2010: Generalized Jarzynski Equality under Nonequilibrium Feedback Control",
+          "url": "https://arxiv.org/abs/0907.4914",
+          "type": "paper"
+        },
+        {
+          "title": "Koski et al. 2014: Experimental realization of a Szilard engine with a single electron",
+          "url": "https://arxiv.org/abs/1402.5907",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44317,6 +45200,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Shannon 1948: A mathematical theory of communication",
+          "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+          "type": "paper"
+        },
+        {
+          "title": "Shor & Preskill 2000: Simple proof of security of the BB84 quantum key distribution protocol",
+          "url": "https://arxiv.org/abs/quant-ph/0003004",
+          "type": "paper"
+        },
+        {
+          "title": "Liao et al. 2017: Satellite-to-ground quantum key distribution (Micius)",
+          "url": "https://doi.org/10.1038/nature23655",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44344,6 +45244,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Landauer 1961: Irreversibility and Heat Generation in the Computing Process",
+          "url": "https://doi.org/10.1147/rd.53.0183",
+          "type": "paper"
+        },
+        {
+          "title": "Berut et al. 2012: Experimental verification of Landauer's principle linking information and thermodynamics",
+          "url": "https://doi.org/10.1038/nature10872",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44449,6 +45361,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Moreva-Brida-Gramegna-Giovannetti-Maccone-Genovese 2014: Time from quantum entanglement \u2014 an experimental illustration",
+          "url": "https://arxiv.org/abs/1310.4691",
+          "type": "paper"
+        },
+        {
+          "title": "Giovannetti-Lloyd-Maccone 2015: Quantum time",
+          "url": "https://doi.org/10.1103/PhysRevD.92.045033",
+          "type": "paper"
+        },
+        {
+          "title": "Moreva et al. 2015: Time as an emergent property of quantum mechanics \u2014 experimental approach",
+          "url": "https://arxiv.org/abs/1502.03264",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44477,6 +45406,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "CMS Collaboration 2013: Ratio of inclusive 3-jet to 2-jet cross section and \u03b1S in TeV range",
+          "url": "https://arxiv.org/abs/1304.7498",
+          "type": "paper"
+        },
+        {
+          "title": "CMS 2025: Determination of the strong coupling and its running from inclusive jet production",
+          "url": "https://arxiv.org/abs/2412.16665",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44506,6 +45447,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Hensen et al. 2015: Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km",
+          "url": "https://arxiv.org/abs/1508.05949",
+          "type": "paper"
+        },
+        {
+          "title": "Giustina et al. 2015: Significant-loophole-free test of Bell's theorem with entangled photons",
+          "url": "https://arxiv.org/abs/1511.03190",
+          "type": "paper"
+        },
+        {
+          "title": "Shalm et al. 2015: A strong loophole-free test of local realism",
+          "url": "https://arxiv.org/abs/1511.03189",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44533,6 +45491,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Hensen et al. 2015: Loophole-free Bell inequality violation using electron spins separated by 1.3 km",
+          "url": "https://arxiv.org/abs/1508.05949",
+          "type": "paper"
+        },
+        {
+          "title": "Shalm et al. 2015: Strong loophole-free test of local realism",
+          "url": "https://doi.org/10.1103/PhysRevLett.115.250402",
+          "type": "paper"
+        },
+        {
+          "title": "Giustina et al. 2015: Significant-loophole-free test of Bell's theorem with entangled photons",
+          "url": "https://arxiv.org/abs/1511.03190",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44561,6 +45536,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Cabibbo 1963: Unitary Symmetry and Leptonic Decays",
+          "url": "https://doi.org/10.1103/PhysRevLett.10.531",
+          "type": "paper"
+        },
+        {
+          "title": "Sirlin Pich 2023: First determination of the Jarlskog invariant of CP violation from the moduli of the CKM matrix elements",
+          "url": "https://arxiv.org/abs/2309.07656",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44584,6 +45571,18 @@
       "desc": "Compile-time validation of constructive QFT pipeline against known values from Eriksson's Master Map audit (viXra:2602.0117v2). Verifies that abstract theorems instantiated on physical parameters produce correct results.",
       "relevance": "The Eriksson programme mechanically verifies 29 sub-claims of a constructive 4D SU(N) Yang-Mills proof chain using Python numerical tests. This file does the equivalent in Lean \u2014 compile-time verified internal consistency checks. Every example that compiles is a certified check.",
       "ref": "Eriksson, viXra:2602.0117v2",
+      "links": [
+        {
+          "title": "Jacobsen 2025: A Constructive Proof of Existence and Mass Gap for Pure SU(3) Yang-Mills in 4D",
+          "url": "https://arxiv.org/abs/2506.00284",
+          "type": "paper"
+        },
+        {
+          "title": "Dynin 2014: Renormalized Four Dimensional Quantum Yang-Mills Theory and Mass Gap",
+          "url": "https://arxiv.org/abs/1406.4177",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44612,6 +45611,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Fan-Myers-Sukra-Gabrielse 2023: Measurement of the Electron Magnetic Moment",
+          "url": "https://arxiv.org/abs/2209.13084",
+          "type": "paper"
+        },
+        {
+          "title": "Aoyama-Hayakawa-Kinoshita-Nio 2012: Tenth-Order QED Contribution to the Electron g-2",
+          "url": "https://arxiv.org/abs/1205.5368",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44634,6 +45645,18 @@
       ],
       "desc": "Validates GUT candidates against proton decay limits and the weak mixing angle.",
       "relevance": "Any Grand Unified Theory (SU(5), SO(10), etc.) must explain why the proton",
+      "links": [
+        {
+          "title": "Super-Kamiokande 2014: Search for Proton Decay via p \u2192 \u03bdK+ using 260 kiloton\u00b7year data of Super-Kamiokande",
+          "url": "https://arxiv.org/abs/1408.1195",
+          "type": "paper"
+        },
+        {
+          "title": "Murayama & Pierce 2002: Not Even Decoupling Can Save Minimal Supersymmetric SU(5)",
+          "url": "https://arxiv.org/abs/hep-ph/0108104",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44662,6 +45685,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Morningstar & Peardon 1999: Glueball spectrum from an anisotropic lattice study",
+          "url": "https://doi.org/10.1103/PhysRevD.60.034509",
+          "type": "paper"
+        },
+        {
+          "title": "Chen et al. 2006: Glueball spectrum and matrix elements on anisotropic lattices",
+          "url": "https://doi.org/10.1103/PhysRevD.73.014516",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44689,6 +45724,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "ATLAS+CMS 2023: Combined measurement of the Higgs boson mass from H to gamma gamma and H to ZZ to 4l decays",
+          "url": "https://arxiv.org/abs/2308.04775",
+          "type": "paper"
+        },
+        {
+          "title": "ATLAS+CMS 2015: Combined Measurement of the Higgs Boson Mass in pp Collisions at 7 and 8 TeV",
+          "url": "https://arxiv.org/abs/1503.07589",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44717,6 +45764,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Pachucki 1994: The Lamb Shift of Hydrogen and Low-Energy Tests of QED",
+          "url": "https://arxiv.org/abs/hep-ph/9411356",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44745,6 +45799,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Fermilab Muon g-2 2023: Measurement of muon magnetic anomaly a_\u03bc in g-2 experiment at Fermilab",
+          "url": "https://arxiv.org/abs/2311.12730",
+          "type": "paper"
+        },
+        {
+          "title": "Fermilab Muon g-2 2025: Run 2/3 measurement of muon anomalous magnetic moment",
+          "url": "https://arxiv.org/abs/2506.21219",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44773,6 +45839,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "KATRIN Collaboration 2024: Direct neutrino-mass measurement based on 259 days of KATRIN data",
+          "url": "https://arxiv.org/abs/2406.13516",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44795,6 +45868,18 @@
       ],
       "desc": "Validates the strong coupling constant and proton mass against theoretical predictions.",
       "relevance": "The proton mass is the physical manifestation of the Yang-Mills mass gap \u2014 99%",
+      "links": [
+        {
+          "title": "Workman et al. (Particle Data Group) 2024: Review of particle physics",
+          "url": "https://doi.org/10.1103/PhysRevD.110.030001",
+          "type": "paper"
+        },
+        {
+          "title": "d'Enterria et al. 2024: The strong coupling constant \u2014 state of the art and the decade ahead",
+          "url": "https://arxiv.org/abs/2404.13618",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44822,6 +45907,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Antonelli Cirigliano et al. 2024: Updated running quark and lepton parameters at various scales",
+          "url": "https://arxiv.org/abs/2510.01312",
+          "type": "paper"
+        },
+        {
+          "title": "Pich 2024: Chiral perturbation theory",
+          "url": "https://arxiv.org/abs/2410.21912",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44850,6 +45947,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Parthey et al. 2011: Improved Measurement of the Hydrogen 1S-2S Transition Frequency",
+          "url": "https://arxiv.org/abs/1107.3101",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44877,6 +45981,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "ATLAS-CMS Combination 2024: Combination of top quark mass measurements at 7 and 8 TeV",
+          "url": "https://arxiv.org/abs/2402.08713",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44904,6 +46015,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "CMS Collaboration 2024: High-precision measurement of the W boson mass with the CMS experiment",
+          "url": "https://arxiv.org/abs/2412.13872",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44962,6 +46080,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Wootters & Zurek 1982: A single quantum cannot be cloned",
+          "url": "https://doi.org/10.1038/299802a0",
+          "type": "paper"
+        },
+        {
+          "title": "Buzek & Hillery 1996: Quantum copying \u2014 beyond the no-cloning theorem",
+          "url": "https://doi.org/10.1103/PhysRevA.54.1844",
+          "type": "paper"
+        },
+        {
+          "title": "Lamas-Linares et al. 2002: Experimental quantum cloning of single photons",
+          "url": "https://arxiv.org/abs/quant-ph/0205149",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -44992,6 +46127,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Bekenstein 1973: Black Holes and Entropy",
+          "url": "https://doi.org/10.1103/PhysRevD.7.2333",
+          "type": "paper"
+        },
+        {
+          "title": "Hawking 1975: Particle creation by black holes",
+          "url": "https://doi.org/10.1007/BF02345020",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45017,6 +46164,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Benincasa-Dowker 2010: The Scalar Curvature of a Causal Set",
+          "url": "https://arxiv.org/abs/1001.2725",
+          "type": "paper"
+        },
+        {
+          "title": "Glaser 2014: A closed form expression for the causal set d'Alembertian",
+          "url": "https://arxiv.org/abs/1311.1701",
+          "type": "paper"
+        },
+        {
+          "title": "Cunningham-Krioukov 2025: Benincasa-Dowker causal set actions by quantum counting",
+          "url": "https://arxiv.org/abs/2505.22217",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45040,6 +46204,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Bousso 1999: A Covariant Entropy Conjecture",
+          "url": "https://arxiv.org/abs/hep-th/9905177",
+          "type": "paper"
+        },
+        {
+          "title": "Egan-Lineweaver 2010: A Larger Estimate of the Entropy of the Universe",
+          "url": "https://arxiv.org/abs/0909.3983",
+          "type": "paper"
+        },
+        {
+          "title": "Flanagan-Marolf-Wald 2000: Proof of Classical Versions of the Bousso Entropy Bound",
+          "url": "https://arxiv.org/abs/hep-th/9908070",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45063,6 +46244,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Dreyer 2003: Quasinormal Modes, the Area Spectrum, and Black Hole Entropy",
+          "url": "https://arxiv.org/abs/gr-qc/0211076",
+          "type": "paper"
+        },
+        {
+          "title": "Meissner 2004: Black hole entropy in Loop Quantum Gravity",
+          "url": "https://arxiv.org/abs/gr-qc/0407052",
+          "type": "paper"
+        },
+        {
+          "title": "Ashtekar, Baez, Corichi, Krasnov 1998: Quantum Geometry and Black Hole Entropy",
+          "url": "https://arxiv.org/abs/gr-qc/9710007",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45087,6 +46285,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Ashtekar, Pawlowski & Singh 2006: Quantum nature of the big bang",
+          "url": "https://doi.org/10.1103/PhysRevLett.96.141301",
+          "type": "paper"
+        },
+        {
+          "title": "Ashtekar & Singh 2011: Loop quantum cosmology \u2014 a status report",
+          "url": "https://doi.org/10.1088/0264-9381/28/21/213001",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45110,6 +46320,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Reid 2003: Manifold dimension of a causal set: Tests in conformally flat spacetimes",
+          "url": "https://arxiv.org/abs/gr-qc/0207103",
+          "type": "paper"
+        },
+        {
+          "title": "Surya 2019: The causal set approach to quantum gravity",
+          "url": "https://arxiv.org/abs/1903.11544",
+          "type": "paper"
+        },
+        {
+          "title": "Eichhorn Mizera Surya 2017: Manifold Properties from Causal Sets using Chains",
+          "url": "https://arxiv.org/abs/2007.03835",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45134,6 +46361,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Reid 2003: Manifold dimension of a causal set \u2014 tests in conformally flat spacetimes",
+          "url": "https://arxiv.org/abs/gr-qc/0207103",
+          "type": "paper"
+        },
+        {
+          "title": "Eichhorn-Mizera-Surya 2017: Echoes of Asymptotic Silence in Causal Set Quantum Gravity",
+          "url": "https://arxiv.org/abs/1703.08454",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45159,6 +46398,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Rovelli-Smolin 1995: Discreteness of area and volume in quantum gravity",
+          "url": "https://arxiv.org/abs/gr-qc/9411005",
+          "type": "paper"
+        },
+        {
+          "title": "Ashtekar-Lewandowski 1997: Quantum Theory of Gravity I -- Area Operators",
+          "url": "https://arxiv.org/abs/gr-qc/9602046",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45182,6 +46433,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Glauber 1963: The Quantum Theory of Optical Coherence",
+          "url": "https://doi.org/10.1103/PhysRev.130.2529",
+          "type": "paper"
+        },
+        {
+          "title": "Hanbury Brown & Twiss 1956: Correlation between Photons in two Coherent Beams of Light",
+          "url": "https://doi.org/10.1038/177027a0",
+          "type": "paper"
+        },
+        {
+          "title": "Beveratos et al. 2001: Nonclassical radiation from diamond nanocrystals",
+          "url": "https://arxiv.org/abs/quant-ph/0104028",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45210,6 +46478,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Hong, Ou & Mandel 1987: Measurement of subpicosecond time intervals between two photons by interference",
+          "url": "https://doi.org/10.1103/PhysRevLett.59.2044",
+          "type": "paper"
+        },
+        {
+          "title": "Branczyk 2017: Hong-Ou-Mandel Interference (tutorial)",
+          "url": "https://arxiv.org/abs/1711.00080",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45233,6 +46513,23 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Figgatt et al. 2017: Complete 3-Qubit Grover Search on a Programmable Quantum Computer",
+          "url": "https://arxiv.org/abs/1703.10535",
+          "type": "paper"
+        },
+        {
+          "title": "Higgins et al. 2007: Entanglement-free Heisenberg-limited phase estimation",
+          "url": "https://arxiv.org/abs/0709.2996",
+          "type": "paper"
+        },
+        {
+          "title": "Bennett Bernstein Brassard Vazirani 1997: Strengths and Weaknesses of Quantum Computing",
+          "url": "https://arxiv.org/abs/quant-ph/9701001",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45256,6 +46553,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Bennett-Wiesner 1992: Communication via EPR states (Phys Rev Lett 69, 2881)",
+          "url": "https://doi.org/10.1103/PhysRevLett.69.2881",
+          "type": "paper"
+        },
+        {
+          "title": "Barreiro-Wei-Kwiat 2008: Beating the channel capacity limit for linear photonic superdense coding",
+          "url": "https://arxiv.org/abs/1009.5128",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45283,6 +46592,13 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Ren et al. 2017: Ground-to-satellite quantum teleportation",
+          "url": "https://arxiv.org/abs/1707.00934",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45306,6 +46622,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Margolus & Levitin 1998: The maximum speed of dynamical evolution",
+          "url": "https://arxiv.org/abs/quant-ph/9710043",
+          "type": "paper"
+        },
+        {
+          "title": "Lloyd 2000: Ultimate physical limits to computation",
+          "url": "https://arxiv.org/abs/quant-ph/9908043",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -45384,6 +46712,18 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Lloyd 2000: Ultimate physical limits to computation",
+          "url": "https://arxiv.org/abs/quant-ph/9908043",
+          "type": "paper"
+        },
+        {
+          "title": "Margolus & Levitin 1998: The maximum speed of dynamical evolution",
+          "url": "https://arxiv.org/abs/quant-ph/9710043",
+          "type": "paper"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
