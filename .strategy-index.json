@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-23T15:44:40.510767",
+  "generated": "2026-05-23T16:44:29.071440",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -16427,6 +16427,32 @@
       "session": 465,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: pre-writing the journal.** Per HB 202's \"narrow the gap\"",
+      "session": 466,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: probe-free transplant for iter 13.** The proof template was",
+      "session": 466,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced precision on.** \"The Cartan subalgebra is",
+      "session": 466,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was revealing.** The `f^{a27} = 0` derivation is trivial",
+      "session": 466,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "f^{a27} = 0"
+      ]
     }
   ],
   "successful_strategies": [
@@ -18676,38 +18702,13 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "gellMann_satisfiesJacobi",
-      "description": "selected: brick 3b \u2014 the Jacobi transfer + jacAt retirement. Bridge (brick 2) + \u2102-linear independence (brick 3a) are in place. Path: expand \u2045\u2045\u03bb_i,\u03bb_j\u2046,\u03bb_k\u2046+cyc twice via gellMannMatrix_bracket_eq, then apply gellMannMatrix_linearIndependent to extract per-coefficient vanishing, finally Complex.ofRea"
-    },
-    {
-      "type": "discovery",
-      "context": "gellMann_satisfiesJacobi",
-      "description": "learned: linear_combination (norm := abel) -h closes the matrix Jacobi form transfer. Matrix is not commutative, but for purely additive identities, abel (rather than ring) is the right normalizer. Reusable for any Lie-algebra Jacobi rearrangement."
-    },
-    {
-      "type": "strategy",
-      "context": "gellMann_satisfiesJacobi",
-      "description": "transplant plan: (1) delete jacAt + jacAt0..jacAt7 + old gellMann_satisfiesJacobi + su3ValidSC + LieAlgebra example. (2) After gellMannMatrix_linearIndependent, add gMM_doubleBracket helper, gMM_jacobi helper, jacSumC def, gMM_jacobi_expand helper, new gellMann_satisfiesJacobi (matrix transfer + lin"
-    },
-    {
-      "type": "strategy",
-      "context": "session_465",
-      "description": "session 465: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "proof-patterns",
-      "description": "selected: iteration 5 \u2014 honor heartbeat 199's directive. Document the four \u2102/Matrix encoding hazards from the brick-2/3a/3b arc in docs/PROOF-PATTERNS.md. Concrete, completable, high-leverage (~30 LOC of doc that saves hours of the next \u2102-on-Matrix iteration). Hazards: (1) Complex.ext_iff for i\u00b2-hea"
-    },
-    {
-      "type": "pattern",
-      "context": "proof-patterns",
-      "description": "captured: the meta-pattern that the heartbeat itself flagged \u2014 docs/PROOF-PATTERNS.md should hold encoding hazards (where the maths is trivial but the Lean term is treacherous), not just proof strategies. The hazards are where the time actually goes."
-    },
-    {
-      "type": "strategy",
       "context": "fieldStrengthBracket",
       "description": "iteration 6: generalize fieldStrengthBracket to any ValidSC. Currently su(2)-only (defined in s453). Add a generic validSCFieldStrengthBracket + specialize to su(3) via gellMann. Demonstrates that brick 3b's structural su(3) is now usable in physics-side field-strength computations. ~80 LOC."
+    },
+    {
+      "type": "strategy",
+      "context": "session_466",
+      "description": "session 466: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -22914,10 +22915,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2308,
+    "journal_insights": 2312,
     "successful_attempts": 299,
     "failed_attempts": 21,
-    "activity_events": 7,
+    "activity_events": 2,
     "effectiveness_scored": 279
   },
   "by_module": {

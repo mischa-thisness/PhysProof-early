@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-23T15:50:32",
+  "generated": "2026-05-23T16:01:42",
   "node_count": 241,
   "stats": {
     "surface1": {
@@ -13,15 +13,15 @@
       "missing_all_literature": 0
     },
     "surface2": {
-      "with_papers_db_entry": 170,
+      "with_papers_db_entry": 171,
       "with_static_html": 170,
       "covered_by_bespoke_pillar": 86,
-      "modal_loadable": 183,
-      "not_loadable": 58
+      "modal_loadable": 184,
+      "not_loadable": 57
     },
     "surface3": {
-      "static_wellformed_pass": 166,
-      "static_wellformed_fail": 4,
+      "static_wellformed_pass": 168,
+      "static_wellformed_fail": 2,
       "static_not_applicable": 71,
       "render_pass": 0,
       "render_fail": 0,
@@ -169,7 +169,6 @@
     ],
     "no_any_literature": [],
     "no_modal_paper": [
-      "analytic_vector",
       "revelephant_bridge",
       "honest_gaps",
       "metatheory_lean4lean_adapter",
@@ -230,9 +229,7 @@
     ],
     "static_fail": [
       "semigroup",
-      "metatheory_vexpr",
-      "benincasa_dowker",
-      "dimensional_emergence"
+      "metatheory_vexpr"
     ],
     "render_failures": []
   },
@@ -708,10 +705,10 @@
         "any_literature": true
       },
       "surface2": {
-        "has_papers_db_entry": false,
+        "has_papers_db_entry": true,
         "has_static_html": false,
         "bespoke_pillar": null,
-        "modal_loadable": false
+        "modal_loadable": true
       },
       "surface3": {
         "static_wellformed": null,
@@ -2284,10 +2281,8 @@
         "modal_loadable": true
       },
       "surface3": {
-        "static_wellformed": false,
-        "static_issues": [
-          "\\[ \u2260 \\]: 1 vs 0"
-        ],
+        "static_wellformed": true,
+        "static_issues": [],
         "render_status": "unknown",
         "render_katex_count": null,
         "render_errors": []
@@ -2394,10 +2389,8 @@
         "modal_loadable": true
       },
       "surface3": {
-        "static_wellformed": false,
-        "static_issues": [
-          "\\[ \u2260 \\]: 1 vs 0"
-        ],
+        "static_wellformed": true,
+        "static_issues": [],
         "render_status": "unknown",
         "render_katex_count": null,
         "render_errors": []

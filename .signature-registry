@@ -1,16 +1,16 @@
 {
-  "generated": "2026-05-22T18:02:20.893855",
+  "generated": "2026-05-23T16:44:27.196649",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 220,
+      "line": 222,
       "kind": "class",
       "signature": "class CompactSimpleLieGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop where /",
       "hash": "6b3ac56572a283e6"
     },
     "liealgebra_simple": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 263,
+      "line": 265,
       "kind": "theorem",
       "signature": "theorem liealgebra_simple (G : Type*) [TopologicalSpace G] [Group G] [hG : CompactSimpleLieGroup G] : \u2200 (N : Subgroup G), N.Normal \u2192 IsClosed (N : Set G) \u2192 ConnectedSpace N \u2192 N = \u22a5 \u2228 N = \u22a4",
       "hash": "cbeff67105de677a"
@@ -24,280 +24,280 @@
     },
     "center_isClosed": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 314,
+      "line": 316,
       "kind": "theorem",
       "signature": "theorem center_isClosed (G : Type*) [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [T2Space G] : IsClosed (Subgroup.center G : Set G)",
       "hash": "964a9e2575d4c0e3"
     },
     "center_isCompact": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 324,
+      "line": 326,
       "kind": "theorem",
       "signature": "theorem center_isCompact (G : Type*) [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] : IsCompact (Subgroup.center G : Set G)",
       "hash": "6054415c7e58dd80"
     },
     "center_subgroup_normal": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 333,
+      "line": 335,
       "kind": "theorem",
       "signature": "theorem center_subgroup_normal (G : Type*) [Group G] (H : Subgroup G) (hH : H \u2264 Subgroup.center G) : H.Normal where conj_mem n hn g",
       "hash": "bd5afbc41a6c0dfe"
     },
     "center_totallyDisconnected": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 354,
+      "line": 356,
       "kind": "theorem",
       "signature": "theorem center_totallyDisconnected (G : Type*) [TopologicalSpace G] [Group G] [hG : CompactSimpleLieGroup G] : IsTotallyDisconnected (Subgroup.center G : Set G)",
       "hash": "bc0fee1c370ee3f5"
     },
     "center_finite": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 455,
+      "line": 457,
       "kind": "theorem",
       "signature": "theorem center_finite (G : Type*) [TopologicalSpace G] [Group G] [hG : CompactSimpleLieGroup G] : Set.Finite (Subgroup.center G : Set G)",
       "hash": "99a2e66944824a3d"
     },
     "RootSystem": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 532,
+      "line": 534,
       "kind": "structure",
       "signature": "structure RootSystem (V : Type*) [NormedAddCommGroup V] [InnerProductSpace \u211d V] [DecidableEq V] where /",
       "hash": "435ee9c64f2da461"
     },
     "RootSystem.IsIrreducible": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 550,
+      "line": 552,
       "kind": "def",
       "signature": "def RootSystem.IsIrreducible {V : Type*} [NormedAddCommGroup V] [InnerProductSpace \u211d V] [DecidableEq V] (\u03a6 : RootSystem V) : Prop",
       "hash": "fe4a3ca64c56c35b"
     },
     "DynkinType.rank": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 573,
+      "line": 575,
       "kind": "def",
       "signature": "def DynkinType.rank : DynkinType \u2192 \u2115 | .A n _ => n | .B n _ => n | .C n _ => n | .D n _ => n | .E\u2086 => 6 | .E\u2087 => 7 | .E\u2088 => 8 | .F\u2084 => 4 | .G\u2082 => 2 /",
       "hash": "02502a3c9d54681b"
     },
     "DynkinType.dim": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 591,
+      "line": 593,
       "kind": "def",
       "signature": "def DynkinType.dim : DynkinType \u2192 \u2115 | .A n _ => n * (n + 2) | .B n _ => n * (2 * n + 1) | .C n _ => n * (2 * n + 1) | .D n _ => n * (2 * n - 1) | .E\u2086 => 78 | .E\u2087 => 133 | .E\u2088 => 248 | .F\u2084 => 52 | .G\u2082 => 14 /",
       "hash": "a68531166b966f45"
     },
     "DynkinType.dim_pos": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 603,
+      "line": 605,
       "kind": "theorem",
       "signature": "theorem DynkinType.dim_pos : \u2200 \u03c4 : DynkinType, 0 < \u03c4.dim := by intro \u03c4 cases \u03c4 with | A n h => simp [DynkinType.dim]; positivity | B n h => simp [DynkinType.dim]; positivity | C n h => simp [DynkinType.dim]; positivity | D n h => simp [DynkinType.dim]",
       "hash": "5992f6de10fdc129"
     },
     "HasDynkinType": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 637,
+      "line": 639,
       "kind": "def",
       "signature": "def HasDynkinType (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (\u03c4 : DynkinType) : Prop",
       "hash": "4e43f6f99ec347ab"
     },
     "lieDim": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 702,
+      "line": 704,
       "kind": "def",
       "signature": "noncomputable def lieDim (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2115",
       "hash": "791ca0550448b82a"
     },
     "lieDim_pos": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 715,
+      "line": 717,
       "kind": "theorem",
       "signature": "theorem lieDim_pos (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : 0 < lieDim G",
       "hash": "dbb55df7c880c027"
     },
     "non_abelian_of_injective_hom": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 749,
+      "line": 751,
       "kind": "lemma",
       "signature": "private lemma non_abelian_of_injective_hom {G H : Type*} [Group G] [Group H] (f : G \u2192* H) (hf : Function.Injective f) (hna : \u00ac \u2200 g h : G, g * h = h * g) : \u00ac \u2200 g h : H, g * h = h * g",
       "hash": "be7446354c395c8f"
     },
     "su2_non_abelian": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 759,
+      "line": 761,
       "kind": "lemma",
       "signature": "private lemma su2_non_abelian : \u00ac \u2200 (g h : SpecialUnitaryGroup 2), g * h = h * g",
       "hash": "6e1ecec72615d034"
     },
     "suFinEquiv": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 784,
+      "line": 786,
       "kind": "def",
       "signature": "private def suFinEquiv (n : \u2115) (hn : 2 \u2264 n) : Fin (n - 2) \u2295 Fin 2 \u2243 Fin n := finSumFinEquiv.trans (finCongr (by omega)) /",
       "hash": "adc716a426c396af"
     },
     "suEmbedMatrix_mul": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 794,
+      "line": 796,
       "kind": "lemma",
       "signature": "private lemma suEmbedMatrix_mul (n : \u2115) (hn : 2 \u2264 n) (A B : Matrix (Fin 2) (Fin 2) \u2102) : suEmbedMatrix n hn A * suEmbedMatrix n hn B = suEmbedMatrix n hn (A * B)",
       "hash": "157120ff9ccdb716"
     },
     "suEmbedMatrix_conjTranspose": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 799,
+      "line": 801,
       "kind": "lemma",
       "signature": "private lemma suEmbedMatrix_conjTranspose (n : \u2115) (hn : 2 \u2264 n) (A : Matrix (Fin 2) (Fin 2) \u2102) : (suEmbedMatrix n hn A).conjTranspose = suEmbedMatrix n hn A.conjTranspose",
       "hash": "9945f2203063ffe2"
     },
     "suEmbedMatrix_one": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 805,
+      "line": 807,
       "kind": "lemma",
       "signature": "private lemma suEmbedMatrix_one (n : \u2115) (hn : 2 \u2264 n) : suEmbedMatrix n hn 1 = 1 := by simp only [suEmbedMatrix] have : Matrix.fromBlocks (1 : Matrix (Fin (n-2)) (Fin (n-2)) \u2102) 0 0 (1 : Matrix (Fin 2) (Fin 2) \u2102) = (1 : Matrix (Fin (n-2) \u2295 Fin 2) (Fin (n-2) \u2295 Fin 2) \u2102)",
       "hash": "84141c18a948b653"
     },
     "suEmbed": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 814,
+      "line": 816,
       "kind": "def",
       "signature": "private def suEmbed (n : \u2115) (hn : 2 \u2264 n) (A : SpecialUnitaryGroup 2) : SpecialUnitaryGroup n",
       "hash": "fd38c7104ad7c88a"
     },
     "suEmbedHom": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 823,
+      "line": 825,
       "kind": "def",
       "signature": "private def suEmbedHom (n : \u2115) (hn : 2 \u2264 n) : SpecialUnitaryGroup 2 \u2192* SpecialUnitaryGroup n where toFun",
       "hash": "74dd963971295918"
     },
     "suEmbed_injective": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 830,
+      "line": 832,
       "kind": "lemma",
       "signature": "private lemma suEmbed_injective (n : \u2115) (hn : 2 \u2264 n) : Function.Injective (suEmbed n hn)",
       "hash": "ecad52fd30be2192"
     },
     "su_non_abelian": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 842,
+      "line": 844,
       "kind": "theorem",
       "signature": "theorem su_non_abelian (n : \u2115) (hn : 2 \u2264 n) : \u00ac \u2200 (g h : SpecialUnitaryGroup n), g * h = h * g",
       "hash": "5df44b94e2f92a4c"
     },
     "so3_non_abelian": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 853,
+      "line": 855,
       "kind": "lemma",
       "signature": "private lemma so3_non_abelian : \u00ac \u2200 (g h : SpecialOrthogonalGroup 3), g * h = h * g",
       "hash": "329d63910619fb95"
     },
     "soFinEquiv": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 879,
+      "line": 881,
       "kind": "def",
       "signature": "private def soFinEquiv (n : \u2115) (hn : 3 \u2264 n) : Fin (n - 3) \u2295 Fin 3 \u2243 Fin n := finSumFinEquiv.trans (finCongr (by omega)) /",
       "hash": "1de835886a90deb9"
     },
     "soEmbedMatrix_mul": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 888,
+      "line": 890,
       "kind": "lemma",
       "signature": "private lemma soEmbedMatrix_mul (n : \u2115) (hn : 3 \u2264 n) (A B : Matrix (Fin 3) (Fin 3) \u211d) : soEmbedMatrix n hn A * soEmbedMatrix n hn B = soEmbedMatrix n hn (A * B)",
       "hash": "70324056758dbd2c"
     },
     "soEmbedMatrix_transpose": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 893,
+      "line": 895,
       "kind": "lemma",
       "signature": "private lemma soEmbedMatrix_transpose (n : \u2115) (hn : 3 \u2264 n) (A : Matrix (Fin 3) (Fin 3) \u211d) : (soEmbedMatrix n hn A).transpose = soEmbedMatrix n hn A.transpose",
       "hash": "f8a4c7c0d0b7bac5"
     },
     "soEmbedMatrix_one": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 899,
+      "line": 901,
       "kind": "lemma",
       "signature": "private lemma soEmbedMatrix_one (n : \u2115) (hn : 3 \u2264 n) : soEmbedMatrix n hn 1 = 1 := by simp only [soEmbedMatrix] have : Matrix.fromBlocks (1 : Matrix (Fin (n-3)) (Fin (n-3)) \u211d) 0 0 (1 : Matrix (Fin 3) (Fin 3) \u211d) = (1 : Matrix (Fin (n-3) \u2295 Fin 3) (Fin (n-3) \u2295 Fin 3) \u211d)",
       "hash": "d13bc2ba0211285e"
     },
     "soEmbed": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 908,
+      "line": 910,
       "kind": "def",
       "signature": "private def soEmbed (n : \u2115) (hn : 3 \u2264 n) (A : SpecialOrthogonalGroup 3) : SpecialOrthogonalGroup n",
       "hash": "e480e7ccd74e0a28"
     },
     "soEmbedHom": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 917,
+      "line": 919,
       "kind": "def",
       "signature": "private def soEmbedHom (n : \u2115) (hn : 3 \u2264 n) : SpecialOrthogonalGroup 3 \u2192* SpecialOrthogonalGroup n where toFun",
       "hash": "8b396f92cc83e38f"
     },
     "soEmbed_injective": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 924,
+      "line": 926,
       "kind": "lemma",
       "signature": "private lemma soEmbed_injective (n : \u2115) (hn : 3 \u2264 n) : Function.Injective (soEmbed n hn)",
       "hash": "5db5451712c7ccb5"
     },
     "so_non_abelian": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 936,
+      "line": 938,
       "kind": "theorem",
       "signature": "theorem so_non_abelian (n : \u2115) (hn : 3 \u2264 n) : \u00ac \u2200 (g h : SpecialOrthogonalGroup n), g * h = h * g",
       "hash": "e0e69f3da76f9dbf"
     },
     "givensRotation": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 962,
+      "line": 964,
       "kind": "def",
       "signature": "def givensRotation {n : \u2115} (p q : Fin n) (\u03b8 : \u211d) : Matrix (Fin n) (Fin n) \u211d := fun i j => if i = p \u2227 j = p then Real.cos \u03b8 else if i = p \u2227 j = q then -(Real.sin \u03b8) else if i = q \u2227 j = p then Real.sin \u03b8 else if i = q \u2227 j = q then Real.cos \u03b8 else if i = j then 1 else 0 @[simp]",
       "hash": "2feecc2770081074"
     },
     "givensRotation_zero": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 972,
+      "line": 974,
       "kind": "theorem",
       "signature": "theorem givensRotation_zero {n : \u2115} (p q : Fin n) : givensRotation p q 0 = 1",
       "hash": "27909aa263aeae1b"
     },
     "givensRotation_continuous": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 980,
+      "line": 982,
       "kind": "theorem",
       "signature": "theorem givensRotation_continuous {n : \u2115} (p q : Fin n) : Continuous (givensRotation p q)",
       "hash": "bc69c52a4da59906"
     },
     "finsum_pair": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 987,
+      "line": 989,
       "kind": "lemma",
       "signature": "lemma finsum_pair {n : \u2115} {p q : Fin n} (hpq : p \u2260 q) (f : Fin n \u2192 \u211d) (hrest : \u2200 k, k \u2260 p \u2192 k \u2260 q \u2192 f k = 0) : \u2211 k, f k = f p + f q",
       "hash": "d127ad2f22bd850d"
     },
     "givensRotation_orthogonal": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1005,
+      "line": 1007,
       "kind": "theorem",
       "signature": "theorem givensRotation_orthogonal {n : \u2115} (p q : Fin n) (hpq : p \u2260 q) (\u03b8 : \u211d) : givensRotation p q \u03b8 * (givensRotation p q \u03b8).transpose = 1",
       "hash": "4a182b1425be4ef8"
     },
     "givensRotation_det": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1048,
+      "line": 1050,
       "kind": "theorem",
       "signature": "theorem givensRotation_det {n : \u2115} (p q : Fin n) (_hpq : p \u2260 q) (\u03b8 : \u211d) : (givensRotation p q \u03b8).det = 1",
       "hash": "db9fd20873397b39"
     },
     "givensRotationSO": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1092,
+      "line": 1094,
       "kind": "def",
       "signature": "def givensRotationSO {n : \u2115} (p q : Fin n) (hpq : p \u2260 q) (\u03b8 : \u211d) : SpecialOrthogonalGroup n",
       "hash": "9116e4af59a486d9"
     },
     "givensPath": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1106,
+      "line": 1108,
       "kind": "def",
       "signature": "def givensPath {n : \u2115} (p q : Fin n) (hpq : p \u2260 q) (\u03b8 : \u211d) : Path (\u27e81, by simp [Matrix.transpose_one], by simp\u27e9 : SpecialOrthogonalGroup n) (givensRotationSO p q hpq \u03b8) where toFun t",
       "hash": "9cb13bed9b440b1e"
@@ -1998,154 +1998,154 @@
     },
     "GaussianCharFunctionHolds": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 205,
+      "line": 207,
       "kind": "def",
       "signature": "def GaussianCharFunctionHolds {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] (mean : H) (covariance : H \u2192L[\u211d] H) (measure : Measure H) : Prop",
       "hash": "8d5071998b5e93c0"
     },
     "GaussianCharFunctionHolds.dirac_zero_covariance": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 225,
+      "line": 227,
       "kind": "theorem",
       "signature": "theorem GaussianCharFunctionHolds.dirac_zero_covariance {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] [OpensMeasurableSpace H] (mean : H) : GaussianCharFunctionHolds mean (0 : H \u2192L[\u211d] H) (Measure.dirac mean)",
       "hash": "425bff65238aaa12"
     },
     "GaussianCharFunctionHolds.of_charFun_eq": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 250,
+      "line": 252,
       "kind": "theorem",
       "signature": "theorem GaussianCharFunctionHolds.of_charFun_eq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] (mean : H) (covariance : H \u2192L[\u211d] H) (measure : Measure H) (h : \u2200 \u03be : H, MeasureTheory.charFun measure \u03be = Complex.exp ((@inner \u211d H _ \u03be mean : \u2102) * Complex.I - ((@inner \u211d H _ \u03be (covariance \u03be) : \u2102)) / 2)) : GaussianCharFunctionHolds mean covariance measure",
       "hash": "190bcd203f2df6ec"
     },
     "covarianceMatrix": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 280,
+      "line": 282,
       "kind": "def",
       "signature": "noncomputable def covarianceMatrix {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] {\u03b9 : Type*} [Fintype \u03b9] (b : OrthonormalBasis \u03b9 \u211d H) (cov : H \u2192L[\u211d] H) : Matrix \u03b9 \u03b9 \u211d",
       "hash": "2dff6b85039546a8"
     },
     "covarianceMatrix_isHermitian": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 289,
+      "line": 291,
       "kind": "theorem",
       "signature": "theorem covarianceMatrix_isHermitian {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] {\u03b9 : Type*} [Fintype \u03b9] (b : OrthonormalBasis \u03b9 \u211d H) (cov : H \u2192L[\u211d] H) (hsym : \u2200 x y : H, @inner \u211d H _ x (cov y) = @inner \u211d H _ (cov x) y) : (covarianceMatrix b cov).IsHermitian",
       "hash": "478d59e1ed110de5"
     },
     "covarianceMatrix_posSemidef": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 309,
+      "line": 311,
       "kind": "theorem",
       "signature": "theorem covarianceMatrix_posSemidef {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] {\u03b9 : Type*} [Fintype \u03b9] (b : OrthonormalBasis \u03b9 \u211d H) (cov : H \u2192L[\u211d] H) (hpos : \u2200 x : H, 0 \u2264 @inner \u211d H _ x (cov x)) (hsym : \u2200 x y : H, @inner \u211d H _ x (cov y) = @inner \u211d H _ (cov x) y) : (covarianceMatrix b cov).PosSemidef",
       "hash": "e892227b66db2099"
     },
     "gaussianMeasureOnH": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 359,
+      "line": 361,
       "kind": "def",
       "signature": "noncomputable def gaussianMeasureOnH {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [MeasurableSpace H] {\u03b9 : Type*} [Fintype \u03b9] [DecidableEq \u03b9] (b : OrthonormalBasis \u03b9 \u211d H) (m : EuclideanSpace \u211d \u03b9) (S : Matrix \u03b9 \u03b9 \u211d) : Measure H",
       "hash": "e5a85d642afcb5dc"
     },
     "gaussianMeasureOnH_isProbabilityMeasure": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 369,
+      "line": 371,
       "kind": "instance",
       "signature": "instance gaussianMeasureOnH_isProbabilityMeasure {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [MeasurableSpace H] [BorelSpace H] {\u03b9 : Type*} [Fintype \u03b9] [DecidableEq \u03b9] (b : OrthonormalBasis \u03b9 \u211d H) (m : EuclideanSpace \u211d \u03b9) (S : Matrix \u03b9 \u03b9 \u211d) : IsProbabilityMeasure (gaussianMeasureOnH b m S)",
       "hash": "0038dc7f045a27e2"
     },
     "covarianceMatrix_quadratic_eq": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 384,
+      "line": 386,
       "kind": "theorem",
       "signature": "theorem covarianceMatrix_quadratic_eq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] {\u03b9 : Type*} [Fintype \u03b9] (b : OrthonormalBasis \u03b9 \u211d H) (cov : H \u2192L[\u211d] H) (x : \u03b9 \u2192 \u211d) : star x \u2b1d\u1d65 (covarianceMatrix b cov) *\u1d65 x = @inner \u211d H _ (\u2211 i, x i \u2022 b i) (cov (\u2211 i, x i \u2022 b i))",
       "hash": "24e72854ac8fd924"
     },
     "GaussianCharFunctionHolds.placeholder_unconditional": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 439,
+      "line": 441,
       "kind": "theorem",
       "signature": "theorem GaussianCharFunctionHolds.placeholder_unconditional {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] [BorelSpace H] [FiniteDimensional \u211d H] (mean : H) (covariance : H \u2192L[\u211d] H) (_hpos : \u2200 x : H, 0 \u2264 @inner \u211d H _ x (covariance x)) (_hsym : \u2200 x y : H, @inner \u211d H _ x (covariance y) = @inner \u211d H _ (covariance x) y) : \u2203 measure : Measure H, IsProbabilityMeasure measure \u2227 GaussianCharFunctionHolds mean covariance measure",
       "hash": "2fb11415226213e7"
     },
     "GaussianCharFunctionHolds.placeholder": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 526,
+      "line": 528,
       "kind": "theorem",
       "signature": "theorem GaussianCharFunctionHolds.placeholder {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] (mean : H) (covariance : H \u2192L[\u211d] H) (measure : Measure H) (h_isGaussian_witness : \u2200 \u03be : H, MeasureTheory.charFun measure \u03be = Complex.exp ((@inner \u211d H _ \u03be mean : \u2102) * Complex.I - ((@inner \u211d H _ \u03be (covariance \u03be) : \u2102)) / 2)) : GaussianCharFunctionHolds mean covariance measure",
       "hash": "32c2de14997b16b7"
     },
     "GaussianMeasure": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 544,
+      "line": 546,
       "kind": "structure",
       "signature": "structure GaussianMeasure (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] where /",
       "hash": "706b0529bc4ca352"
     },
     "CameronMartinSpace": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 617,
+      "line": 619,
       "kind": "def",
       "signature": "def CameronMartinSpace {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] (\u03bc : GaussianMeasure H) : Set H",
       "hash": "3b2106dfb9b6c1a3"
     },
     "covariance_mem_cameronMartinSpace": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 623,
+      "line": 625,
       "kind": "theorem",
       "signature": "theorem covariance_mem_cameronMartinSpace {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] (\u03bc : GaussianMeasure H) (k : H) : \u03bc.covariance k \u2208 CameronMartinSpace \u03bc",
       "hash": "7f2686722e98d99d"
     },
     "zero_mem_cameronMartinSpace": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 630,
+      "line": 632,
       "kind": "theorem",
       "signature": "theorem zero_mem_cameronMartinSpace {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] (\u03bc : GaussianMeasure H) : (0 : H) \u2208 CameronMartinSpace \u03bc",
       "hash": "52b93f1d8eb4563d"
     },
     "add_mem_cameronMartinSpace": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 636,
+      "line": 638,
       "kind": "theorem",
       "signature": "theorem add_mem_cameronMartinSpace {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] (\u03bc : GaussianMeasure H) {h\u2081 h\u2082 : H} (hh\u2081 : h\u2081 \u2208 CameronMartinSpace \u03bc) (hh\u2082 : h\u2082 \u2208 CameronMartinSpace \u03bc) : h\u2081 + h\u2082 \u2208 CameronMartinSpace \u03bc",
       "hash": "4569bf351558abe5"
     },
     "smul_mem_cameronMartinSpace": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 646,
+      "line": 648,
       "kind": "theorem",
       "signature": "theorem smul_mem_cameronMartinSpace {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] (\u03bc : GaussianMeasure H) (c : \u211d) {h : H} (hh : h \u2208 CameronMartinSpace \u03bc) : c \u2022 h \u2208 CameronMartinSpace \u03bc",
       "hash": "20afc7e6866c5080"
     },
     "cameronMartinDensity": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 670,
+      "line": 672,
       "kind": "def",
       "signature": "def cameronMartinDensity {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] (\u03bc : GaussianMeasure H) (k : H) : H \u2192 ENNReal",
       "hash": "dae7c6a22a17f57c"
     },
     "cameronMartinDensity_measurable": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 681,
+      "line": 683,
       "kind": "theorem",
       "signature": "theorem cameronMartinDensity_measurable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H] (\u03bc : GaussianMeasure H) (k : H) : Measurable (cameronMartinDensity \u03bc k)",
       "hash": "4132ebeb63a08258"
     },
     "cameronMartinDensity_integral_one": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 700,
+      "line": 702,
       "kind": "theorem",
       "signature": "theorem cameronMartinDensity_integral_one {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] [BorelSpace H] (\u03bc : GaussianMeasure H) (k : H) : \u222b\u207b x, cameronMartinDensity \u03bc k x \u2202\u03bc.measure = 1",
       "hash": "46a932414bd1d0b7"
     },
     "cameron_martin_withDensity": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 799,
+      "line": 801,
       "kind": "theorem",
       "signature": "theorem cameron_martin_withDensity {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] [BorelSpace H] [MeasurableAdd H] (\u03bc : GaussianMeasure H) (k : H) : \u03bc.measure.map (\u00b7 + \u03bc.covariance k) = \u03bc.measure.withDensity (cameronMartinDensity \u03bc k)",
       "hash": "2d34574d57669718"
     },
     "cameron_martin": {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 826,
+      "line": 828,
       "kind": "theorem",
       "signature": "theorem cameron_martin {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] [BorelSpace H] [MeasurableAdd H] (\u03bc : GaussianMeasure H) (h : H) (hh : h \u2208 CameronMartinSpace \u03bc) : \u03bc.measure.map (\u00b7 + h) \u226a \u03bc.measure",
       "hash": "8ff8d523bbd48fea"
@@ -3125,14 +3125,14 @@
     },
     "BoundedSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 188,
+      "line": 190,
       "kind": "structure",
       "signature": "structure BoundedSelfAdjoint (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where /",
       "hash": "714072eaddabb33e"
     },
     "isSelfAdjoint_toClm": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 209,
+      "line": 211,
       "kind": "theorem",
       "signature": "theorem isSelfAdjoint_toClm : IsSelfAdjoint T.toClm := by change star T.toClm = T.toClm ext x apply @ext_inner_right \u2102 H intro y simp only [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_left] exact (T.self_adjoint x y).symm /",
       "hash": "778b4f51192fabc4"
@@ -3146,420 +3146,420 @@
     },
     "spectrum_bounded": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 243,
+      "line": 245,
       "kind": "theorem",
       "signature": "theorem spectrum_bounded [Nontrivial H] : \u2200 z \u2208 spectrum \u2102 T.toClm, \u2016z\u2016 \u2264 \u2016T.toClm\u2016",
       "hash": "f97beb7378fa8042"
     },
     "cfcApply": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 265,
+      "line": 267,
       "kind": "def",
       "signature": "noncomputable def cfcApply (f : \u211d \u2192 \u211d) : BoundedSelfAdjoint H := { toClm",
       "hash": "2b13d4d8766aac04"
     },
     "cfcApply_toClm": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 280,
+      "line": 282,
       "kind": "theorem",
       "signature": "theorem cfcApply_toClm (f : \u211d \u2192 \u211d) : (T.cfcApply f).toClm = cfc (R",
       "hash": "305700f2bbbd671f"
     },
     "cfcApply_id": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 285,
+      "line": 287,
       "kind": "theorem",
       "signature": "theorem cfcApply_id : (T.cfcApply id).toClm = T.toClm := by simp only [cfcApply_toClm] exact cfc_id \u211d T.toClm T.isSelfAdjoint_toClm /",
       "hash": "78ac688818a77f50"
     },
     "cfcApply_const": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 291,
+      "line": 293,
       "kind": "theorem",
       "signature": "theorem cfcApply_const (r : \u211d) : (T.cfcApply (fun _ => r)).toClm = algebraMap \u211d (H \u2192L[\u2102] H) r",
       "hash": "3524547f7824d3e0"
     },
     "cfcApply_mul": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 304,
+      "line": 306,
       "kind": "theorem",
       "signature": "theorem cfcApply_mul (f g : \u211d \u2192 \u211d) (hf : ContinuousOn f (spectrum \u211d T.toClm)) (hg : ContinuousOn g (spectrum \u211d T.toClm)) : (T.cfcApply (fun x => f x * g x)).toClm = (T.cfcApply f).toClm * (T.cfcApply g).toClm",
       "hash": "5df35ed5cdfe5ec0"
     },
     "cfcApply_add": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 313,
+      "line": 315,
       "kind": "theorem",
       "signature": "theorem cfcApply_add (f g : \u211d \u2192 \u211d) (hf : ContinuousOn f (spectrum \u211d T.toClm)) (hg : ContinuousOn g (spectrum \u211d T.toClm)) : (T.cfcApply (fun x => f x + g x)).toClm = (T.cfcApply f).toClm + (T.cfcApply g).toClm",
       "hash": "1f5a4b543d3b182c"
     },
     "cfcApply_spectrum": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 329,
+      "line": 331,
       "kind": "theorem",
       "signature": "theorem cfcApply_spectrum [Nontrivial H] (f : \u211d \u2192 \u211d) (hf : ContinuousOn f (spectrum \u211d T.toClm)) : spectrum \u211d (T.cfcApply f).toClm = f '' (spectrum \u211d T.toClm)",
       "hash": "e78238ed0bd6c607"
     },
     "spectralPVM_exists": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 385,
+      "line": 387,
       "kind": "theorem",
       "signature": "private theorem spectralPVM_exists (T : BoundedSelfAdjoint H) : \u2203 (E : ProjectionValuedMeasure H), \u2200 (x y : H), @inner \u2102 H _ x (T.toClm y) = E.scalarMeasure x y (Set.univ)",
       "hash": "b1de2b1f96fc4163"
     },
     "spectralPVM": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 395,
+      "line": 397,
       "kind": "def",
       "signature": "noncomputable def spectralPVM (T : BoundedSelfAdjoint H) : ProjectionValuedMeasure H",
       "hash": "e9a9b0883f2d266d"
     },
     "bounded_spectral_theorem": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 403,
+      "line": 405,
       "kind": "theorem",
       "signature": "theorem bounded_spectral_theorem (T : BoundedSelfAdjoint H) : \u2200 (x y : H), @inner \u2102 H _ x (T.toClm y) = (spectralPVM T).scalarMeasure x y (Set.univ)",
       "hash": "fbbe035ffc7bf0fa"
     },
     "selfAdjoint_imagUnit_in_resolventSet": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 420,
+      "line": 422,
       "kind": "theorem",
       "signature": "theorem selfAdjoint_imagUnit_in_resolventSet {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : Complex.I \u2208 T.resolventSet",
       "hash": "86f9b6483ab55dc4"
     },
     "resolventAtI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 443,
+      "line": 445,
       "kind": "def",
       "signature": "noncomputable def resolventAtI (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
       "hash": "2042cf9f22088485"
     },
     "selfAdjoint_nonreal_in_resolventSet": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 452,
+      "line": 454,
       "kind": "theorem",
       "signature": "theorem selfAdjoint_nonreal_in_resolventSet {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) {z : \u2102} (hz : z.im \u2260 0) : z \u2208 T.resolventSet",
       "hash": "45b55e35d6b299d8"
     },
     "resolventAtNegI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 459,
+      "line": 461,
       "kind": "def",
       "signature": "noncomputable def resolventAtNegI (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
       "hash": "97095a2b89a685f9"
     },
     "resolventAtI_norm_le_one": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 474,
+      "line": 476,
       "kind": "theorem",
       "signature": "theorem resolventAtI_norm_le_one {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : \u2016resolventAtI T hsa\u2016 \u2264 1",
       "hash": "725dfd2ca3486929"
     },
     "gramResolvent": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 511,
+      "line": 513,
       "kind": "def",
       "signature": "noncomputable def gramResolvent (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
       "hash": "0818e98cdeb74f22"
     },
     "gramResolvent_isSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 518,
+      "line": 520,
       "kind": "theorem",
       "signature": "theorem gramResolvent_isSelfAdjoint {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : IsSelfAdjoint (gramResolvent T hsa)",
       "hash": "206f27ff5dfb0405"
     },
     "gramResolventSA": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 525,
+      "line": 527,
       "kind": "def",
       "signature": "noncomputable def gramResolventSA (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H where toClm",
       "hash": "f6fea2c816c34acf"
     },
     "gramResolvent_norm_le_one": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 539,
+      "line": 541,
       "kind": "theorem",
       "signature": "theorem gramResolvent_norm_le_one {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : \u2016gramResolvent T hsa\u2016 \u2264 1",
       "hash": "61bd52fc1ec48eca"
     },
     "gramResolvent_inner_nonneg": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 554,
+      "line": 556,
       "kind": "theorem",
       "signature": "theorem gramResolvent_inner_nonneg {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : H) : 0 \u2264 RCLike.re (@inner \u2102 H _ x (gramResolvent T hsa x))",
       "hash": "e5f865cd51d0b911"
     },
     "instPartialOrderCLM": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 569,
+      "line": 571,
       "kind": "instance",
       "signature": "noncomputable instance instPartialOrderCLM : PartialOrder (H \u2192L[\u2102] H)",
       "hash": "ce885392358105c2"
     },
     "instStarOrderedRingCLM": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 572,
+      "line": 574,
       "kind": "instance",
       "signature": "noncomputable instance instStarOrderedRingCLM : StarOrderedRing (H \u2192L[\u2102] H)",
       "hash": "1bd263db8dc0b801"
     },
     "gramResolvent_nonneg": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 582,
+      "line": 584,
       "kind": "theorem",
       "signature": "theorem gramResolvent_nonneg {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : 0 \u2264 gramResolvent T hsa",
       "hash": "e55c3a8a86c7dfa9"
     },
     "resolventAtI_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 590,
+      "line": 592,
       "kind": "theorem",
       "signature": "theorem resolventAtI_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : resolventAtI T hsa y \u2208 (T.domain : Set H)",
       "hash": "13ea171d7348c1b8"
     },
     "T_resolventAtI_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 605,
+      "line": 607,
       "kind": "theorem",
       "signature": "theorem T_resolventAtI_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : T.toFun \u27e8resolventAtI T hsa y, resolventAtI_maps_to_domain hsa y\u27e9 = y + Complex.I \u2022 resolventAtI T hsa y",
       "hash": "726ec024cc3c507d"
     },
     "gramSqrt": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 641,
+      "line": 643,
       "kind": "def",
       "signature": "noncomputable def gramSqrt (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
       "hash": "6823c4861eaa7581"
     },
     "gramSqrt_nonneg": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 646,
+      "line": 648,
       "kind": "theorem",
       "signature": "theorem gramSqrt_nonneg {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : 0 \u2264 gramSqrt T hsa",
       "hash": "eb317f503ed75eaa"
     },
     "gramSqrt_isSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 651,
+      "line": 653,
       "kind": "theorem",
       "signature": "theorem gramSqrt_isSelfAdjoint {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : IsSelfAdjoint (gramSqrt T hsa)",
       "hash": "c06f79bf6c0da571"
     },
     "gramSqrt_mul_self": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 656,
+      "line": 658,
       "kind": "theorem",
       "signature": "theorem gramSqrt_mul_self {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa * gramSqrt T hsa = gramResolvent T hsa",
       "hash": "be6751392e3eea83"
     },
     "resolventAtNegI_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 667,
+      "line": 669,
       "kind": "theorem",
       "signature": "theorem resolventAtNegI_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : resolventAtNegI T hsa y \u2208 (T.domain : Set H)",
       "hash": "7a9597934d70cbfc"
     },
     "star_resolventAtI_eq_resolventAtNegI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 686,
+      "line": 688,
       "kind": "theorem",
       "signature": "theorem star_resolventAtI_eq_resolventAtNegI {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : star (resolventAtI T hsa) = resolventAtNegI T hsa",
       "hash": "ddcf8088f9248d6d"
     },
     "gramResolvent_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 744,
+      "line": 746,
       "kind": "theorem",
       "signature": "theorem gramResolvent_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : gramResolvent T hsa y \u2208 (T.domain : Set H)",
       "hash": "b374dbe2c220fb3c"
     },
     "T_gramResolvent_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 758,
+      "line": 760,
       "kind": "theorem",
       "signature": "theorem T_gramResolvent_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : T.toFun \u27e8gramResolvent T hsa y, gramResolvent_maps_to_domain hsa y\u27e9 = resolventAtI T hsa y - Complex.I \u2022 gramResolvent T hsa y",
       "hash": "4ca77e3a031d7d66"
     },
     "gramResolvent_pow_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 817,
+      "line": 819,
       "kind": "theorem",
       "signature": "theorem gramResolvent_pow_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (n : \u2115) (hn : 0 < n) (y : H) : ((gramResolvent T hsa) ^ n) y \u2208 (T.domain : Set H)",
       "hash": "cc99babf50d43ed8"
     },
     "T_comp_gramResolvent_clm": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 833,
+      "line": 835,
       "kind": "def",
       "signature": "noncomputable def T_comp_gramResolvent_clm (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
       "hash": "9ab876f936ac9dd0"
     },
     "T_comp_gramResolvent_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 838,
+      "line": 840,
       "kind": "theorem",
       "signature": "theorem T_comp_gramResolvent_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : T.toFun \u27e8gramResolvent T hsa y, gramResolvent_maps_to_domain hsa y\u27e9 = T_comp_gramResolvent_clm T hsa y",
       "hash": "db08a455dd7e4f23"
     },
     "T_gramResolvent_pow_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 849,
+      "line": 851,
       "kind": "theorem",
       "signature": "theorem T_gramResolvent_pow_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (n : \u2115) (hn : 0 < n) (y : H) : T.toFun \u27e8((gramResolvent T hsa) ^ n) y, gramResolvent_pow_maps_to_domain hsa n hn y\u27e9 = T_comp_gramResolvent_clm T hsa (((gramResolvent T hsa) ^ (n - 1)) y)",
       "hash": "25347bfb4696e1f8"
     },
     "energy_identity": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 874,
+      "line": 876,
       "kind": "theorem",
       "signature": "theorem energy_identity {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : \u2016T.toFun x\u2016 * \u2016T.toFun x\u2016 + \u2016(\u2191x : H)\u2016 * \u2016(\u2191x : H)\u2016 = \u2016T.shiftByScalar Complex.I x\u2016 * \u2016T.shiftByScalar Complex.I x\u2016",
       "hash": "378ac72097fd61e3"
     },
     "gramResolvent_comm_resolventAtI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 930,
+      "line": 932,
       "kind": "theorem",
       "signature": "theorem gramResolvent_comm_resolventAtI {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramResolvent T hsa * resolventAtI T hsa = resolventAtI T hsa * gramResolvent T hsa",
       "hash": "a6bc1577a0cd96d3"
     },
     "gramSqrt_comm_resolventAtI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1008,
+      "line": 1010,
       "kind": "theorem",
       "signature": "theorem gramSqrt_comm_resolventAtI {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa * resolventAtI T hsa = resolventAtI T hsa * gramSqrt T hsa",
       "hash": "dd5212bd0f99b9fb"
     },
     "gramSqrt_comm_gramResolvent": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1024,
+      "line": 1026,
       "kind": "theorem",
       "signature": "theorem gramSqrt_comm_gramResolvent {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa * gramResolvent T hsa = gramResolvent T hsa * gramSqrt T hsa",
       "hash": "b23d0b37d576440d"
     },
     "gramSqrt_gramResolvent_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1039,
+      "line": 1041,
       "kind": "theorem",
       "signature": "theorem gramSqrt_gramResolvent_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : gramSqrt T hsa (gramResolvent T hsa y) \u2208 (T.domain : Set H)",
       "hash": "5518b77fe8106370"
     },
     "T_resolventAtNegI_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1061,
+      "line": 1063,
       "kind": "theorem",
       "signature": "theorem T_resolventAtNegI_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : T.toFun \u27e8resolventAtNegI T hsa y, resolventAtNegI_maps_to_domain hsa y\u27e9 = y - Complex.I \u2022 resolventAtNegI T hsa y",
       "hash": "5759a78383892c73"
     },
     "resolventAtNegI_left_inverse": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1086,
+      "line": 1088,
       "kind": "theorem",
       "signature": "theorem resolventAtNegI_left_inverse {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : resolventAtNegI T hsa (T.shiftByScalar (-Complex.I) x) = (\u2191x : H)",
       "hash": "1d634dc47edee126"
     },
     "resolventAtI_left_inverse": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1105,
+      "line": 1107,
       "kind": "theorem",
       "signature": "theorem resolventAtI_left_inverse {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : resolventAtI T hsa (T.shiftByScalar Complex.I x) = (\u2191x : H)",
       "hash": "b33b88c4ae6c8faa"
     },
     "gramSqrt_maps_domain_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1131,
+      "line": 1133,
       "kind": "theorem",
       "signature": "theorem gramSqrt_maps_domain_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : gramSqrt T hsa (\u2191x : H) \u2208 (T.domain : Set H)",
       "hash": "a33b1b88a118cfb6"
     },
     "gramSqrt_comm_T_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1153,
+      "line": 1155,
       "kind": "theorem",
       "signature": "theorem gramSqrt_comm_T_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : T.toFun \u27e8gramSqrt T hsa (\u2191x : H), gramSqrt_maps_domain_to_domain hsa x\u27e9 = gramSqrt T hsa (T.toFun x)",
       "hash": "ade788c198be6b46"
     },
     "shift_gramSqrt_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1190,
+      "line": 1192,
       "kind": "theorem",
       "signature": "theorem shift_gramSqrt_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : T.shiftByScalar Complex.I \u27e8gramSqrt T hsa (\u2191x : H), gramSqrt_maps_domain_to_domain hsa x\u27e9 = gramSqrt T hsa (T.shiftByScalar Complex.I x)",
       "hash": "ab907efd83db2c70"
     },
     "gramResolvent_shift_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1204,
+      "line": 1206,
       "kind": "theorem",
       "signature": "theorem gramResolvent_shift_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : gramResolvent T hsa (T.shiftByScalar Complex.I x) = resolventAtNegI T hsa (\u2191x : H)",
       "hash": "50c8d0585997e818"
     },
     "inner_shift_resolventAtNegI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1220,
+      "line": 1222,
       "kind": "theorem",
       "signature": "theorem inner_shift_resolventAtNegI {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : @inner \u2102 H _ (T.shiftByScalar Complex.I x) (resolventAtNegI T hsa (\u2191x : H)) = ((\u2016(\u2191x : H)\u2016 : \u211d) * (\u2016(\u2191x : H)\u2016 : \u211d) : \u211d)",
       "hash": "45427fbf8b7700fa"
     },
     "inner_gramSqrt_self": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1240,
+      "line": 1242,
       "kind": "theorem",
       "signature": "theorem inner_gramSqrt_self {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (w : H) : @inner \u2102 H _ (gramSqrt T hsa w) (gramSqrt T hsa w) = @inner \u2102 H _ w (gramResolvent T hsa w)",
       "hash": "b4ce13fb1a99296b"
     },
     "norm_sq_energy_on_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1265,
+      "line": 1267,
       "kind": "theorem",
       "signature": "theorem norm_sq_energy_on_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (v : T.domain) : \u2016T.toFun \u27e8gramSqrt T hsa (\u2191v : H), gramSqrt_maps_domain_to_domain hsa v\u27e9\u2016 * \u2016T.toFun \u27e8gramSqrt T hsa (\u2191v : H), gramSqrt_maps_domain_to_domain hsa v\u27e9\u2016 + \u2016gramSqrt T hsa (\u2191v : H)\u2016 * \u2016gramSqrt T hsa (\u2191v : H)\u2016 = \u2016(\u2191v : H)\u2016 * \u2016(\u2191v : H)\u2016",
       "hash": "99c0b024c531c9d6"
     },
     "norm_T_gramSqrt_le_on_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1294,
+      "line": 1296,
       "kind": "theorem",
       "signature": "theorem norm_T_gramSqrt_le_on_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (v : T.domain) : \u2016T.toFun \u27e8gramSqrt T hsa (\u2191v : H), gramSqrt_maps_domain_to_domain hsa v\u27e9\u2016 \u2264 \u2016(\u2191v : H)\u2016",
       "hash": "f6af78813983848c"
     },
     "gramSqrt_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1331,
+      "line": 1333,
       "kind": "theorem",
       "signature": "theorem gramSqrt_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : gramSqrt T hsa y \u2208 (T.domain : Set H)",
       "hash": "05764b3acd13d8b1"
     },
     "boundedTransformClm": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1440,
+      "line": 1442,
       "kind": "def",
       "signature": "noncomputable def boundedTransformClm (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
       "hash": "83f13bb2e08d744c"
     },
     "gramSqrt_comm_T_on_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1624,
+      "line": 1626,
       "kind": "theorem",
       "signature": "theorem gramSqrt_comm_T_on_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : T.toFun \u27e8gramSqrt T hsa (\u2191x : H), gramSqrt_maps_to_domain hsa (\u2191x)\u27e9 = gramSqrt T hsa (T.toFun x)",
       "hash": "43ae975c4da62aa9"
     },
     "shift_gramSqrt_on_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1689,
+      "line": 1691,
       "kind": "theorem",
       "signature": "theorem shift_gramSqrt_on_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : T.shiftByScalar Complex.I \u27e8gramSqrt T hsa (\u2191x : H), gramSqrt_maps_to_domain hsa (\u2191x)\u27e9 = gramSqrt T hsa (T.shiftByScalar Complex.I x)",
       "hash": "43f0ab04ac979efe"
     },
     "boundedTransformClm_isSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1706,
+      "line": 1708,
       "kind": "theorem",
       "signature": "theorem boundedTransformClm_isSelfAdjoint {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : IsSelfAdjoint (boundedTransformClm T hsa)",
       "hash": "893b0d062c50b061"
     },
     "boundedTransform": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1791,
+      "line": 1793,
       "kind": "def",
       "signature": "noncomputable def boundedTransform (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H where toClm",
       "hash": "de834245ccf9fd6c"
@@ -16742,162 +16742,295 @@
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
       "line": 1452,
       "kind": "theorem",
-      "signature": "theorem gellMann_bracket_e0_e1 : bracketSC gellMann (e8 0) (e8 1) = e8 2 := by funext a fin_cases a <;> simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;> norm_num /-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra \u211d` The proof of `gellMann_satisfiesJacobi` lives in the `Brick 3` section below (after the matrix-commutator bridge), where it transfers the matrix commutator's free Jacobi identity onto the structure constants \u2014 see `gellMann_satisfiesJacobi`",
-      "hash": "fe655f5e9a254304"
+      "signature": "theorem gellMann_bracket_e0_e1 : bracketSC gellMann (e8 0) (e8 1) = e8 2 := by funext a fin_cases a <;> simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;> norm_num /",
+      "hash": "107f59782141771b"
+    },
+    "gellMann_bracket_e0_e2": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1462,
+      "kind": "theorem",
+      "signature": "theorem gellMann_bracket_e0_e2 : bracketSC gellMann (e8 0) (e8 2) = -e8 1 := by funext a fin_cases a <;> simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;> norm_num /",
+      "hash": "01855c1c3878eed3"
+    },
+    "gellMann_bracket_e1_e2": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1472,
+      "kind": "theorem",
+      "signature": "theorem gellMann_bracket_e1_e2 : bracketSC gellMann (e8 1) (e8 2) = e8 0 := by funext a fin_cases a <;> simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;> norm_num /",
+      "hash": "a6cb68b5b6ba3fc5"
+    },
+    "gellMann_bracket_e3_e4": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1483,
+      "kind": "theorem",
+      "signature": "theorem gellMann_bracket_e3_e4 : bracketSC gellMann (e8 3) (e8 4) = (fun a => if a = 2 then (1 / 2 : \u211d) else if a = 7 then (1 / 2 : \u211d) else 0)",
+      "hash": "ede8a8b2ff7d92bd"
+    },
+    "gellMann_bracket_e3_e7": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1501,
+      "kind": "theorem",
+      "signature": "theorem gellMann_bracket_e3_e7 : bracketSC gellMann (e8 3) (e8 7) = (fun a => if a = 4 then (-(3 / 2) : \u211d) else 0)",
+      "hash": "37917315e02e172f"
+    },
+    "gellMann_bracket_e5_e7": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1514,
+      "kind": "theorem",
+      "signature": "theorem gellMann_bracket_e5_e7 : bracketSC gellMann (e8 5) (e8 7) = (fun a => if a = 6 then (-(3 / 2) : \u211d) else 0)",
+      "hash": "4f03a182f768f757"
+    },
+    "gellMann_bracket_e6_e7": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1525,
+      "kind": "theorem",
+      "signature": "theorem gellMann_bracket_e6_e7 : bracketSC gellMann (e8 6) (e8 7) = (fun a => if a = 5 then ((3 / 2) : \u211d) else 0)",
+      "hash": "58c588c9a949a979"
+    },
+    "gellMann_bracket_e4_e7": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1542,
+      "kind": "theorem",
+      "signature": "theorem gellMann_bracket_e4_e7 : bracketSC gellMann (e8 4) (e8 7) = (fun a => if a = 3 then (3 / 2 : \u211d) else 0)",
+      "hash": "1a599cecbaaf5e91"
+    },
+    "gellMann_cartan_commutes": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1564,
+      "kind": "theorem",
+      "signature": "theorem gellMann_cartan_commutes : bracketSC gellMann (e8 2) (e8 7) = 0 := by funext a fin_cases a <;> simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;> norm_num /",
+      "hash": "e17fc093b17d55b1"
+    },
+    "gellMann_cartan_maximality": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1589,
+      "kind": "theorem",
+      "signature": "theorem gellMann_cartan_maximality (X : Fin 8 \u2192 \u211d) (h : bracketSC gellMann X (e8 2) = 0) : X 0 = 0 \u2227 X 1 = 0 \u2227 X 3 = 0 \u2227 X 4 = 0 \u2227 X 5 = 0 \u2227 X 6 = 0",
+      "hash": "4510729c12988ad0"
+    },
+    "gellMann_centralizer_of_e7": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1619,
+      "kind": "theorem",
+      "signature": "theorem gellMann_centralizer_of_e7 (X : Fin 8 \u2192 \u211d) (h : bracketSC gellMann X (e8 7) = 0) : X 3 = 0 \u2227 X 4 = 0 \u2227 X 5 = 0 \u2227 X 6 = 0",
+      "hash": "6467ba24c94455ed"
+    },
+    "gellMann_isospin_subalgebra_closed": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1640,
+      "kind": "theorem",
+      "signature": "theorem gellMann_isospin_subalgebra_closed (i j : Fin 8) (hi : (i : \u2115) < 3) (hj : (j : \u2115) < 3) (a : Fin 8) (ha : 3 \u2264 (a : \u2115)) : bracketSC gellMann (e8 i) (e8 j) a = 0",
+      "hash": "c1491ab2912f8710"
+    },
+    "gellMann_isospin_subspace_closed": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1661,
+      "kind": "theorem",
+      "signature": "theorem gellMann_isospin_subspace_closed (X Y : Fin 8 \u2192 \u211d) (hX3 : X 3 = 0) (hX4 : X 4 = 0) (hX5 : X 5 = 0) (hX6 : X 6 = 0) (hX7 : X 7 = 0) (hY3 : Y 3 = 0) (hY4 : Y 4 = 0) (hY5 : Y 5 = 0) (hY6 : Y 6 = 0) (hY7 : Y 7 = 0) (a : Fin 8) (ha : 3 \u2264 (a : \u2115)) : bracketSC gellMann X Y a = 0",
+      "hash": "179a10e3b974b9c9"
     },
     "gellMannMatrix": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1498,
+      "line": 1714,
       "kind": "def",
       "signature": "noncomputable def gellMannMatrix : Fin 8 \u2192 Matrix (Fin 3) (Fin 3) \u2102 | 0 => !![0, 1, 0; 1, 0, 0; 0, 0, 0] | 1 => !![0, -Complex.I, 0; Complex.I, 0, 0; 0, 0, 0] | 2 => !![1, 0, 0; 0, -1, 0; 0, 0, 0] | 3 => !![0, 0, 1; 0, 0, 0; 1, 0, 0] | 4 => !![0, 0, -Complex.I; 0, 0, 0; Complex.I, 0, 0] | 5 => !![0, 0, 0; 0, 0, 1; 0, 1, 0] | 6 => !![0, 0, 0; 0, 0, -Complex.I; 0, Complex.I, 0] | 7 => !![1, 0, 0; 0, 1, 0; 0, 0, -2] open Matrix in /",
       "hash": "19c11767680a387a"
     },
     "gellMannMatrix_isHermitian": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1511,
+      "line": 1727,
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_isHermitian (a : Fin 8) : (gellMannMatrix a)\u1d34 = gellMannMatrix a",
       "hash": "eb11c4f49a1c2bf7"
     },
     "gellMannMatrix_traceless": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1520,
+      "line": 1736,
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_traceless (a : Fin 8) : (gellMannMatrix a).trace = 0",
       "hash": "790000eea16d51d6"
     },
     "gellMannMatrix_I_smul_skewHermitian": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1530,
+      "line": 1746,
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_I_smul_skewHermitian (a : Fin 8) : (Complex.I \u2022 gellMannMatrix a)\u1d34 = -(Complex.I \u2022 gellMannMatrix a)",
       "hash": "f1cc1c800ac464e4"
     },
     "gellMannMatrix_bracket_0_1": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1547,
+      "line": 1763,
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_bracket_0_1 : \u2045gellMannMatrix 0, gellMannMatrix 1\u2046 = (2 * Complex.I) \u2022 gellMannMatrix 2",
       "hash": "4030ceaadbb13289"
     },
     "gellMannMatrix_bracket_3_4": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1559,
+      "line": 1775,
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_bracket_3_4 : \u2045gellMannMatrix 3, gellMannMatrix 4\u2046 = Complex.I \u2022 gellMannMatrix 2 + Complex.I \u2022 gellMannMatrix 7",
       "hash": "159e322865ba6889"
     },
     "gmmBracketSlice": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1573,
+      "line": 1789,
       "kind": "def",
       "signature": "private def gmmBracketSlice (b : Fin 8) : Prop := \u2200 c : Fin 8, \u2045gellMannMatrix b, gellMannMatrix c\u2046 = (2 * Complex.I) \u2022 \u2211 a : Fin 8, (gellMann a b c : \u2102) \u2022 gellMannMatrix a set_option maxHeartbeats 3000000 in",
       "hash": "365c9a2f64aa2f6a"
     },
     "gmmBracketSlice0": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1579,
+      "line": 1795,
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice0 : gmmBracketSlice 0 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
       "hash": "a795ce1f39046acc"
     },
     "gmmBracketSlice1": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1588,
+      "line": 1804,
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice1 : gmmBracketSlice 1 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
       "hash": "a5d49f2ba21c2c8b"
     },
     "gmmBracketSlice2": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1597,
+      "line": 1813,
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice2 : gmmBracketSlice 2 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
       "hash": "38ac4c36bb28f221"
     },
     "gmmBracketSlice3": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1606,
+      "line": 1822,
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice3 : gmmBracketSlice 3 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
       "hash": "0ba79f14a17dc7d1"
     },
     "gmmBracketSlice4": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1615,
+      "line": 1831,
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice4 : gmmBracketSlice 4 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
       "hash": "232c55c537b3b9a2"
     },
     "gmmBracketSlice5": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1624,
+      "line": 1840,
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice5 : gmmBracketSlice 5 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
       "hash": "6940c2e7fc7ae207"
     },
     "gmmBracketSlice6": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1633,
+      "line": 1849,
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice6 : gmmBracketSlice 6 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
       "hash": "04d0a0abc9c5165b"
     },
     "gmmBracketSlice7": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1642,
+      "line": 1858,
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice7 : gmmBracketSlice 7 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) /",
       "hash": "5d818b530a521dd9"
     },
     "gellMannMatrix_bracket_eq": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1666,
+      "line": 1882,
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_bracket_eq (b c : Fin 8) : \u2045gellMannMatrix b, gellMannMatrix c\u2046 = (2 * Complex.I) \u2022 \u2211 a : Fin 8, (gellMann a b c : \u2102) \u2022 gellMannMatrix a",
       "hash": "593f707907d6cfab"
     },
     "gellMannMatrix_linearIndependent": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1692,
+      "line": 1908,
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_linearIndependent : LinearIndependent \u2102 gellMannMatrix := by rw [Fintype.linearIndependent_iff] intro c hc rw [\u2190 Matrix.ext_iff] at hc have e01",
       "hash": "3459eb1544febbc6"
     },
     "gMM_doubleBracket": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1732,
+      "line": 1948,
       "kind": "theorem",
       "signature": "private theorem gMM_doubleBracket (b c d : Fin 8) : \u2045\u2045gellMannMatrix b, gellMannMatrix c\u2046, gellMannMatrix d\u2046 = (2 * Complex.I) ^ 2 \u2022 \u2211 a : Fin 8, (\u2211 p : Fin 8, (gellMann a p d : \u2102) * (gellMann p b c : \u2102)) \u2022 gellMannMatrix a",
       "hash": "684e19e31bf1b7b2"
     },
     "gMM_jacobi": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1755,
+      "line": 1971,
       "kind": "theorem",
       "signature": "private theorem gMM_jacobi (i j k : Fin 8) : \u2045\u2045gellMannMatrix i, gellMannMatrix j\u2046, gellMannMatrix k\u2046 + \u2045\u2045gellMannMatrix j, gellMannMatrix k\u2046, gellMannMatrix i\u2046 + \u2045\u2045gellMannMatrix k, gellMannMatrix i\u2046, gellMannMatrix j\u2046 = 0",
       "hash": "bff8950c33d3d45c"
     },
     "gMM_jacobi_expand": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1784,
+      "line": 2000,
       "kind": "theorem",
       "signature": "private theorem gMM_jacobi_expand (i j k : Fin 8) : (2 * Complex.I) ^ 2 \u2022 \u2211 a : Fin 8, jacSumC a i j k \u2022 gellMannMatrix a = 0",
       "hash": "6dcd8aaeddabad7d"
     },
     "gellMann_satisfiesJacobi": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1813,
+      "line": 2029,
       "kind": "theorem",
       "signature": "theorem gellMann_satisfiesJacobi : SatisfiesJacobi gellMann := by intro a i j k have hjac",
       "hash": "569fcc3f55fdfcdd"
     },
     "su3ValidSC": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1834,
+      "line": 2050,
       "kind": "def",
       "signature": "noncomputable def su3ValidSC : ValidSC 8 := \u27e8gellMann, gellMann_isAntisym, gellMann_satisfiesJacobi\u27e9 /",
       "hash": "f85cfe6c686f7ef8"
+    },
+    "validSCFieldStrengthBracket": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 2078,
+      "kind": "def",
+      "signature": "noncomputable def validSCFieldStrengthBracket {n : \u2115} (v : ValidSC n) (A : Fin 4 \u2192 Fin n \u2192 \u211d) (\u03bc \u03bd : Fin 4) : Fin n \u2192 \u211d",
+      "hash": "8cc8c3262d64367c"
+    },
+    "validSCFieldStrengthBracket_antisymm": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 2086,
+      "kind": "theorem",
+      "signature": "theorem validSCFieldStrengthBracket_antisymm {n : \u2115} (v : ValidSC n) (A : Fin 4 \u2192 Fin n \u2192 \u211d) (\u03bc \u03bd : Fin 4) : validSCFieldStrengthBracket v A \u03bc \u03bd = - validSCFieldStrengthBracket v A \u03bd \u03bc",
+      "hash": "f96ae9f84628499a"
+    },
+    "validSCFieldStrengthBracket_diag": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 2094,
+      "kind": "theorem",
+      "signature": "theorem validSCFieldStrengthBracket_diag {n : \u2115} (v : ValidSC n) (A : Fin 4 \u2192 Fin n \u2192 \u211d) (\u03bc : Fin 4) : validSCFieldStrengthBracket v A \u03bc \u03bc = 0",
+      "hash": "e09c644c34174e48"
+    },
+    "gellMannFieldStrengthBracket": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 2104,
+      "kind": "def",
+      "signature": "noncomputable def gellMannFieldStrengthBracket (A : Fin 4 \u2192 Fin 8 \u2192 \u211d) (\u03bc \u03bd : Fin 4) : Fin 8 \u2192 \u211d",
+      "hash": "8f6c8e214077e7bd"
+    },
+    "gellMannFieldStrengthBracket_antisymm": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 2109,
+      "kind": "theorem",
+      "signature": "theorem gellMannFieldStrengthBracket_antisymm (A : Fin 4 \u2192 Fin 8 \u2192 \u211d) (\u03bc \u03bd : Fin 4) : gellMannFieldStrengthBracket A \u03bc \u03bd = - gellMannFieldStrengthBracket A \u03bd \u03bc",
+      "hash": "0c07de4cf22151d4"
+    },
+    "gellMannFieldStrengthBracket_diag": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 2116,
+      "kind": "theorem",
+      "signature": "theorem gellMannFieldStrengthBracket_diag (A : Fin 4 \u2192 Fin 8 \u2192 \u211d) (\u03bc : Fin 4) : gellMannFieldStrengthBracket A \u03bc \u03bc = 0",
+      "hash": "9403f973c72ec470"
+    },
+    "gellMannFieldStrengthBracket_ne_zero": {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 2128,
+      "kind": "theorem",
+      "signature": "theorem gellMannFieldStrengthBracket_ne_zero : gellMannFieldStrengthBracket (fun \u03bc => if \u03bc = 0 then e8 0 else e8 1) 0 1 \u2260 0",
+      "hash": "57494743f5050669"
     },
     "gaugeSetoid": {
       "file": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
@@ -30726,31 +30859,59 @@
     },
     "strong_coupling_mz": {
       "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
-      "line": 111,
+      "line": 124,
       "kind": "def",
       "signature": "def strong_coupling_mz : Measurement where experimentName",
       "hash": "76fd32486379e647"
     },
     "proton_mass_pdg": {
       "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
-      "line": 123,
+      "line": 136,
       "kind": "def",
       "signature": "def proton_mass_pdg : Measurement where experimentName",
       "hash": "39002803c12e69db"
     },
     "proton_mass_positive": {
       "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
-      "line": 138,
+      "line": 151,
       "kind": "theorem",
       "signature": "theorem proton_mass_positive : (0 : \u211d) < (proton_mass_pdg.value : \u211d)",
       "hash": "4a70a7f945550b7a"
     },
     "proton_mass_supports_gap": {
       "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
-      "line": 151,
+      "line": 164,
       "kind": "theorem",
       "signature": "theorem proton_mass_supports_gap : TestablePrediction.isConsistent (alpha",
       "hash": "24b2da6d27ac2552"
+    },
+    "su3_gauge_dimension": {
+      "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+      "line": 195,
+      "kind": "def",
+      "signature": "def su3_gauge_dimension : Measurement where experimentName",
+      "hash": "9e894e6a5db5d34f"
+    },
+    "su3_gauge_dimension_kernel_check": {
+      "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+      "line": 208,
+      "kind": "theorem",
+      "signature": "theorem su3_gauge_dimension_kernel_check : su3_gauge_dimension.value = (Fintype.card (Fin 8) : \u211a)",
+      "hash": "da6d06cd542b7809"
+    },
+    "su3_dimension_matches_gauge_algebra": {
+      "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+      "line": 222,
+      "kind": "theorem",
+      "signature": "theorem su3_dimension_matches_gauge_algebra : TestablePrediction.isConsistent (alpha",
+      "hash": "6329e94de92840cb"
+    },
+    "su3_dimension_popper_falsifier": {
+      "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+      "line": 240,
+      "kind": "theorem",
+      "signature": "theorem su3_dimension_popper_falsifier (n : \u2115) (hn : (n : \u211d) \u2209 Set.Ioo (7 : \u211d) 9) : \u00ac (n : \u211d) \u2208 su3_gauge_dimension.interval",
+      "hash": "39e97d1c8c613069"
     },
     "up_quark_mass": {
       "file": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
