@@ -38,6 +38,23 @@ combinations. Three new sorry-free theorems + 3 assert_no_sorry guards.
 - Proof template: `funext a + fin_cases a + simp [bracketSC, gellMann,
   gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] + norm_num`.
 
+### Iter 16 — `gellMann_bracket_e3_e7` (V-spin partner)
+- `[e₃, e₇] = -(3/2)·e₄` — the V-spin partner of iter 12's
+  `gellMann_bracket_e4_e7 = (3/2)·e₃`. Together these show `ad(e₇)`
+  acts on the V-spin doublet `(e₃, e₄)` as a `(3/2)·J` rotation
+  (J = standard 2D rotation generator).
+
+### Iter 17 — U-spin doublet under T₈
+- `gellMann_bracket_e5_e7 : [e₅, e₇] = -(3/2)·e₆`
+- `gellMann_bracket_e6_e7 : [e₆, e₇] = (3/2)·e₅`
+- Together with iters 12 + 16 (V-spin), this gives the complete
+  doublet structure of `ad(e₇)` on the off-Cartan generators:
+  three rotation pairs `(e₀, e₁)` (under e₂), `(e₃, e₄)` (under e₇),
+  `(e₅, e₆)` (under e₇). The eigenvalues are `±i` in the complex
+  extension — the characteristic feature of compact semisimple Lie
+  algebras whose Cartan operators have purely imaginary eigenvalues
+  on the off-Cartan generators.
+
 ### Iter 15 — `gellMann_isospin_subspace_closed`
 - Strengthens iter 9's `gellMann_isospin_subalgebra_closed` from basis
   elements to arbitrary linear combinations.

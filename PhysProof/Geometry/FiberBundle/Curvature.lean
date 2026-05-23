@@ -1506,6 +1506,30 @@ theorem gellMann_bracket_e3_e7 :
     simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
     norm_num
 
+/-- **U-spin doublet commutator (under T₈)** `[T₆, √3·T₈] = -(3/2)·T₇`
+    (0-indexed `[e₅, e₇] = -(3/2)·e₆`). Together with
+    `gellMann_bracket_e6_e7` this gives `ad(e₇)` on the U-spin doublet
+    `(e₅, e₆)` the same `(3/2)·J` rotation structure as V-spin
+    has on `(e₃, e₄)`. -/
+theorem gellMann_bracket_e5_e7 :
+    bracketSC gellMann (e8 5) (e8 7) =
+      (fun a => if a = 6 then (-(3 / 2) : ℝ) else 0) := by
+  funext a
+  fin_cases a <;>
+    simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
+    norm_num
+
+/-- **U-spin doublet partner under T₈** `[T₇, √3·T₈] = (3/2)·T₆`
+    (0-indexed `[e₆, e₇] = (3/2)·e₅`). The partner of
+    `gellMann_bracket_e5_e7`. -/
+theorem gellMann_bracket_e6_e7 :
+    bracketSC gellMann (e8 6) (e8 7) =
+      (fun a => if a = 5 then ((3 / 2) : ℝ) else 0) := by
+  funext a
+  fin_cases a <;>
+    simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;>
+    norm_num
+
 /-- **`su(3)` commutation relation involving the rescaled eighth generator**
     `[T₅, √3·T₈] = (3/2)·T₄` (0-indexed `[e₄, e₇] = (3/2)·e₃`).
 
@@ -2143,6 +2167,8 @@ assert_no_sorry gellMann_bracket_e1_e2
 assert_no_sorry gellMann_bracket_e3_e4
 assert_no_sorry gellMann_bracket_e3_e7
 assert_no_sorry gellMann_bracket_e4_e7
+assert_no_sorry gellMann_bracket_e5_e7
+assert_no_sorry gellMann_bracket_e6_e7
 assert_no_sorry gellMann_cartan_commutes
 assert_no_sorry gellMann_cartan_maximality
 assert_no_sorry gellMann_isospin_subalgebra_closed
