@@ -1843,6 +1843,84 @@ noncomputable def su3ValidSC : ValidSC 8 :=
     a heartbeat-budgeted case-bash. -/
 noncomputable example : LieAlgebra ℝ su3ValidSC.Carrier := inferInstance
 
+/-! #### Generic Yang-Mills field-strength bracket term
+
+The `[A_μ, A_ν]` self-interaction term of the Yang-Mills field strength
+`F_μν = ∂_μ A_ν - ∂_ν A_μ + [A_μ, A_ν]`. The `∂` term still needs the
+in-house exterior derivative on 𝔤-valued forms (charter Layer 7);
+this section provides the `[A_μ, A_ν]` half for *any* `ValidSC` table —
+not just su(2). With both su(2) and su(3) now packaged as `ValidSC`
+witnesses (sessions 457 and 464), the same definition specialises to
+both gauge algebras and is ready to plug into any constructive lattice
+gauge theory build that comes through the `bracketSC` interface. -/
+
+/-- **Generic field-strength bracket term `[A_μ, A_ν]`** for any
+    `ValidSC n` table. For a gauge potential `A : Fin 4 → Fin n → ℝ`
+    (four spacetime components, each a Lie-algebra element of `v.Carrier`),
+    this is the non-abelian self-interaction term that the abelian
+    placeholder `CurvatureForm` erases. -/
+noncomputable def validSCFieldStrengthBracket {n : ℕ} (v : ValidSC n)
+    (A : Fin 4 → Fin n → ℝ) (μ ν : Fin 4) : Fin n → ℝ :=
+  bracketSC v.f (A μ) (A ν)
+
+/-- The generic field-strength bracket term is **antisymmetric** in the
+    spacetime indices: `[A_μ, A_ν] = -[A_ν, A_μ]` — the algebraic analogue
+    of `F_μν = -F_νμ`. Follows from `bracketSC_skew` applied to the
+    bundled antisymmetry proof. -/
+theorem validSCFieldStrengthBracket_antisymm {n : ℕ} (v : ValidSC n)
+    (A : Fin 4 → Fin n → ℝ) (μ ν : Fin 4) :
+    validSCFieldStrengthBracket v A μ ν =
+      - validSCFieldStrengthBracket v A ν μ :=
+  bracketSC_skew v.f v.antisym (A μ) (A ν)
+
+/-- The diagonal generic field-strength bracket term vanishes: `[A_μ, A_μ] = 0`.
+    Follows from `bracketSC_self`. -/
+theorem validSCFieldStrengthBracket_diag {n : ℕ} (v : ValidSC n)
+    (A : Fin 4 → Fin n → ℝ) (μ : Fin 4) :
+    validSCFieldStrengthBracket v A μ μ = 0 :=
+  bracketSC_self v.f v.antisym (A μ)
+
+/-- **The `su(3)` (Gell-Mann) Yang-Mills field-strength bracket term**.
+    Specialises `validSCFieldStrengthBracket` to the Gell-Mann
+    structure-constant table. Gives the `[A_μ, A_ν]` self-interaction
+    term of QCD — the gluon self-coupling that distinguishes QCD from
+    QED (where the analogous bracket vanishes). -/
+noncomputable def gellMannFieldStrengthBracket
+    (A : Fin 4 → Fin 8 → ℝ) (μ ν : Fin 4) : Fin 8 → ℝ :=
+  validSCFieldStrengthBracket su3ValidSC A μ ν
+
+/-- The `su(3)` field-strength bracket inherits antisymmetry. -/
+theorem gellMannFieldStrengthBracket_antisymm
+    (A : Fin 4 → Fin 8 → ℝ) (μ ν : Fin 4) :
+    gellMannFieldStrengthBracket A μ ν =
+      - gellMannFieldStrengthBracket A ν μ :=
+  validSCFieldStrengthBracket_antisymm su3ValidSC A μ ν
+
+/-- The `su(3)` field-strength bracket vanishes on the diagonal. -/
+theorem gellMannFieldStrengthBracket_diag
+    (A : Fin 4 → Fin 8 → ℝ) (μ : Fin 4) :
+    gellMannFieldStrengthBracket A μ μ = 0 :=
+  validSCFieldStrengthBracket_diag su3ValidSC A μ
+
+/-- For a genuinely non-abelian su(3) gauge potential, the `su(3)`
+    field-strength bracket term is **non-zero** — the gluon self-coupling
+    that QED lacks. Here `A` points along the first Gell-Mann generator
+    `e₈ 0 = λ₁` in spacetime direction 0 and along `e₈ 1 = λ₂` in
+    direction 1, giving `[A₀, A₁] = [λ₁, λ₂] = λ₃ ≠ 0`
+    (the first Gell-Mann commutation relation, kernel-checked via
+    `gellMann_bracket_e0_e1`). -/
+theorem gellMannFieldStrengthBracket_ne_zero :
+    gellMannFieldStrengthBracket
+      (fun μ => if μ = 0 then e8 0 else e8 1) 0 1 ≠ 0 := by
+  have h : gellMannFieldStrengthBracket
+            (fun μ => if μ = 0 then e8 0 else e8 1) 0 1
+         = bracketSC gellMann (e8 0) (e8 1) := by
+    simp [gellMannFieldStrengthBracket, validSCFieldStrengthBracket, su3ValidSC]
+  rw [h, gellMann_bracket_e0_e1]
+  intro hcontra
+  have h2 := congrFun hcontra 2
+  simp [e8] at h2
+
 end GaugeLieAlgebra
 
 end PhysProof
@@ -1908,5 +1986,12 @@ assert_no_sorry gellMannMatrix_linearIndependent
 assert_no_sorry fieldStrengthBracket_antisymm
 assert_no_sorry fieldStrengthBracket_diag
 assert_no_sorry fieldStrengthBracket_ne_zero
+assert_no_sorry validSCFieldStrengthBracket
+assert_no_sorry validSCFieldStrengthBracket_antisymm
+assert_no_sorry validSCFieldStrengthBracket_diag
+assert_no_sorry gellMannFieldStrengthBracket
+assert_no_sorry gellMannFieldStrengthBracket_antisymm
+assert_no_sorry gellMannFieldStrengthBracket_diag
+assert_no_sorry gellMannFieldStrengthBracket_ne_zero
 end PhysProof.GaugeLieAlgebra
 -- ============================================================
