@@ -2129,6 +2129,28 @@ theorem gellMann_e7_eq_V3_add_U3 :
     simp [e8, Pi.single_apply] <;>
     ring
 
+/-- **V₃ and U₃ commute** — the two named V/U-spin Cartan generators
+    commute as elements of `su(3)`:
+
+    ```
+    [V₃, U₃] = 0
+    ```
+
+    This is the extension of `gellMann_cartan_commutes` (the basis-level
+    `[e₂, e₇] = 0`) to the basis-changed Cartan generators
+    `V₃ = (e₂+e₇)/2`, `U₃ = (-e₂+e₇)/2`. It certifies the **full Cartan
+    plane is abelian** — not just the basis vectors `{e₂, e₇}`, but any
+    pair of linear combinations of them. Equivalent to bilinearity of
+    `bracketSC` composed with `gellMann_cartan_commutes`, but written
+    as an explicit funext theorem for direct downstream consumption. -/
+theorem gellMann_v3_u3_commute :
+    bracketSC gellMann
+      (fun a => if a = 2 then (1/2 : ℝ) else if a = 7 then (1/2 : ℝ) else 0)
+      (fun a => if a = 2 then (-(1/2) : ℝ) else if a = 7 then (1/2 : ℝ) else 0) = 0 := by
+  funext a
+  fin_cases a <;>
+    simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight, Pi.single_apply]
+
 /-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra ℝ`
 
 The proof of `gellMann_satisfiesJacobi` lives in the `Brick 3` section below
@@ -2674,6 +2696,7 @@ assert_no_sorry gellMann_ad_v3_vspin_normalized
 assert_no_sorry gellMann_ad_u3_uspin_normalized
 assert_no_sorry gellMann_T3_eq_V3_sub_U3
 assert_no_sorry gellMann_e7_eq_V3_add_U3
+assert_no_sorry gellMann_v3_u3_commute
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
 assert_no_sorry gellMannMatrix
