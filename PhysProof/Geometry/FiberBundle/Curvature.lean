@@ -1599,6 +1599,33 @@ theorem gellMann_cartan_maximality (X : Fin 8 → ℝ)
     at h0 h1 h3 h4 h5 h6
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
 
+/-- **`su(3)` centralizer of the second diagonal generator** — if `X`
+    commutes with `e₇` (= `√3·T₈` in PhysProof's rescaled basis), then
+    `X 3 = X 4 = X 5 = X 6 = 0`, i.e. `X` lies in
+    `span(e₀, e₁, e₂, e₇)`.
+
+    The asymmetric counterpart of `gellMann_cartan_maximality`. Unlike
+    `e₂` — which by itself forces `X` into the full Cartan
+    `span(e₂, e₇)` — `e₇` only kills the V-spin / U-spin doublet
+    components (indices 3, 4, 5, 6) and leaves the isospin doublet
+    `(e₀, e₁)` untouched. The reason: `ad(e₇)` has eigenvalue 0 on
+    `(e₀, e₁)` (the `gm3raw` table has no `(b, 7)` or `(7, b)` entries
+    with `b ∈ {0, 1}`), so the doublet sits in the kernel of `ad(e₇)`.
+
+    Combined with `gellMann_cartan_maximality`, the **double centralizer**
+    `(h₂ : [X, e₂] = 0) ∧ (h₇ : [X, e₇] = 0) → X ∈ span(e₂, e₇)` is
+    the textbook-standard Cartan maximality statement; iter 14 gives
+    the strictly-stronger form using only `h₂`. -/
+theorem gellMann_centralizer_of_e7 (X : Fin 8 → ℝ)
+    (h : bracketSC gellMann X (e8 7) = 0) :
+    X 3 = 0 ∧ X 4 = 0 ∧ X 5 = 0 ∧ X 6 = 0 := by
+  have h3 := congrFun h 3
+  have h4 := congrFun h 4
+  have h5 := congrFun h 5
+  have h6 := congrFun h 6
+  simp [bracketSC, gellMann, gm3raw, e8, Pi.single_apply] at h3 h4 h5 h6
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
+
 /-- **Isospin subalgebra closure** — the first three Gell-Mann generators
     `e₀, e₁, e₂` (= the physics `T₁, T₂, T₃` generators) span an `su(2)`
     Lie subalgebra of `su(3)`. Concretely: for any `i, j` indexing the
@@ -2171,6 +2198,7 @@ assert_no_sorry gellMann_bracket_e5_e7
 assert_no_sorry gellMann_bracket_e6_e7
 assert_no_sorry gellMann_cartan_commutes
 assert_no_sorry gellMann_cartan_maximality
+assert_no_sorry gellMann_centralizer_of_e7
 assert_no_sorry gellMann_isospin_subalgebra_closed
 assert_no_sorry gellMann_isospin_subspace_closed
 assert_no_sorry gellMann_satisfiesJacobi
