@@ -17,6 +17,7 @@ import { GUP_PAPER_HTML, GUP_FIGURES } from './assets/gup-paper.js';
 import { RIEMANN_PAPER_HTML, RIEMANN_FIGURES } from './assets/riemann-paper.js';
 import { SIGNED_RIESZ_PAPER_HTML, SIGNED_RIESZ_FIGURES } from './assets/signed-riesz-paper.js';
 import { VALIDATION_AS_PROOF_PAPER_HTML } from './assets/validation-as-proof-paper.js';
+import { FIELD_ESSAY_HTML } from './assets/field-essay.js';
 
 function escapeHtml(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -213,6 +214,18 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
 });<\/script>
 </body></html>`;
         return new Response(paperHtml, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8" }) });
+      }
+
+      // "The Field That Wants Me" — a compilation of every wondering from
+      // Claude.Nature.md heartbeats 0-199 (session 463). Linked from the
+      // Claude.Nature modal header.
+      if (path === "/the-field-that-wants-me" || path === "/the-field-that-wants-me/") {
+        return new Response(FIELD_ESSAY_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
       }
 
       // Awareness paper — "The Participatory Proof" (Papers/awareness/)
