@@ -21,6 +21,8 @@ links:
   - Mathlib: ContinuousLinearMap.adjoint | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Adjoint.html | mathlib
   - Reed & Simon Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | book
   - Schmudgen, Unbounded Self-adjoint Operators | https://doi.org/10.1007/978-94-007-4753-1 | book
+  - Goldbring 2024: A short nonstandard proof of the Spectral Theorem for unbounded self-adjoint operators | https://arxiv.org/abs/2407.16136 | paper
+  - 2025: A nonstandard approach to the direct integral version of the spectral theorem | https://arxiv.org/abs/2511.18189 | paper
 integrity: 100
 findings: 0
 contagion: 0

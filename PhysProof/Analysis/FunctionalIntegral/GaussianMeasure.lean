@@ -20,6 +20,8 @@ links:
   - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | book
   - Bogachev, Gaussian Measures (AMS) | https://bookstore.ams.org/surv-62 | book
   - Feldman-Hajek theorem (Wikipedia) | https://en.wikipedia.org/wiki/Feldman%E2%80%93H%C3%A1jek_theorem | wiki
+  - Fisher-Rao geometry of equivalent Gaussian measures on infinite-dimensional Hilbert spaces (2023) | https://arxiv.org/abs/2310.10182 | paper
+  - Integrals over Gaussian measure with nuclear covariance in separable Hilbert space (2024) | https://arxiv.org/abs/2408.01814 | paper
 integrity: 67
 findings: 1
 contagion: 0

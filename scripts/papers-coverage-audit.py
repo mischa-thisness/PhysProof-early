@@ -146,7 +146,11 @@ _BLOCK_DOLLAR = re.compile(r"\$\$")
 _INLINE_DOLLAR = re.compile(r"(?<!\\)\$")  # not escaped
 _PAREN_OPEN = re.compile(r"\\\(")
 _PAREN_CLOSE = re.compile(r"\\\)")
-_BRACKET_OPEN = re.compile(r"\\\[")
+# \\[ as a display-math delimiter is `\[` NOT immediately followed by a
+# length spec like `6pt]` / `0.5em]` / `2ex]` — those are vertical-spacing
+# tokens used inside aligned/cases environments, valid LaTeX with no
+# corresponding `\]`. Same for `\\]` — its mate counterpart.
+_BRACKET_OPEN = re.compile(r"\\\[(?![0-9.]+(?:pt|em|ex|in|cm|mm|pc|px)\])")
 _BRACKET_CLOSE = re.compile(r"\\\]")
 _STRIP_INLINE_HTML = re.compile(
     r"<(code|pre|script|style)\b[^>]*>.*?</\1>",

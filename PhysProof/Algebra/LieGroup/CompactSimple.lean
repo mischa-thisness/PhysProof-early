@@ -20,6 +20,8 @@ links:
   - nLab: Dynkin diagram | https://ncatlab.org/nlab/show/Dynkin+diagram | nlab
   - Mathlib: SimpleGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/SimpleGroup.html | mathlib
   - Adams, Lectures on Lie Groups | https://press.uchicago.edu/ucp/books/book/chicago/L/bo3614673.html | textbook
+  - Yokota 2009: Exceptional Lie groups | https://arxiv.org/abs/0902.0431 | paper
+  - 2025: Formalizing a classification theorem for low-dimensional solvable Lie algebras in Lean | https://arxiv.org/abs/2505.19975 | paper
 integrity: 48
 findings: 5
 contagion: 3
