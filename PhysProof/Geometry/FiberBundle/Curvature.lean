@@ -2023,6 +2023,72 @@ theorem gellMann_isospin_doublet_in_cartan (X Y : Fin 8 → ℝ)
   · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight,
           hX2, hX3, hX4, hX5, hX6, hX7, hY2, hY3, hY4, hY5, hY6, hY7]
 
+/-! #### `V₃` and `U₃` as normalized sub-su(2) Cartan elements
+
+V-spin's Cartan element `V₃ := (e₂ + e₇)/2 = (T₃ + √3·T₈)/2` and U-spin's
+`U₃ := (-e₂ + e₇)/2 = (-T₃ + √3·T₈)/2` are constructed so that their
+`ad`-action on the V-spin and U-spin doublets is a **unit SU(2) rotation**
+— exactly as `ad(T₃) = ad(e₂)` is on isospin. The fractions `±1/2` in
+the V/U-spin pieces (which appear in `gellMann_ad_e2_*` and `gellMann_ad_e7_*`)
+add up to integers `±1` when projected on the corresponding Cartan
+direction. This makes the three sub-`su(2)`s of `su(3)` *isomorphic at
+the rotation-eigenvalue level* — the structural content of "V-spin and
+U-spin are normalized SU(2) subgroups of SU(3)". -/
+
+/-- **V₃ as the normalized V-spin Cartan generator** — for `V₃ := (e₂+e₇)/2`,
+    the bracket `ad(V₃) X` acts on the V-spin doublet `(e₃, e₄)` as the
+    standard 2D rotation generator:
+
+    ```
+    [V₃, X] 3 = -X 4     [V₃, X] 4 = X 3
+    ```
+
+    Unit eigenvalue `1` — the same normalization as `ad(T₃) = ad(e₂)` on
+    isospin. This is what makes V-spin a *normalized* sub-SU(2) of SU(3):
+    its Cartan generator `V₃` has the same SU(2) rotation-eigenvalue
+    convention as the isospin Cartan. The `(1/2, 1/2)` weights of `V₃`
+    on `(e₂, e₇)` are calibrated to absorb the `√3` rescaling that makes
+    the half-eigenvalues `±1/2, ±3/2` of `ad(e₂), ad(e₇)` add up to `±1`. -/
+theorem gellMann_ad_v3_vspin_normalized (X : Fin 8 → ℝ) :
+    bracketSC gellMann
+        (fun a => if a = 2 then (1/2 : ℝ) else if a = 7 then (1/2 : ℝ) else 0) X 3 = -X 4 ∧
+    bracketSC gellMann
+        (fun a => if a = 2 then (1/2 : ℝ) else if a = 7 then (1/2 : ℝ) else 0) X 4 = X 3 := by
+  refine ⟨?_, ?_⟩
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight]
+    ring
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight]
+    ring
+
+/-- **U₃ as the normalized U-spin Cartan generator** — mirror of V₃ with
+    sign-flipped `e₂`-coefficient. For `U₃ := (-e₂+e₇)/2`:
+
+    ```
+    [U₃, X] 5 = -X 6     [U₃, X] 6 = X 5
+    ```
+
+    Same unit-eigenvalue normalization as `V₃` and `T₃ = e₂`. The negative
+    `e₂` coefficient absorbs the sign-flipped half-rotation from
+    `gellMann_ad_e2_uspin_rotation`, again summing to unit-rotation on
+    the U-spin doublet.
+
+    Combined with the V₃ theorem, this certifies that **all three sub-SU(2)
+    Cartans of su(3) — T₃, V₃, U₃ — share a uniform rotation-eigenvalue
+    convention** on their respective doublets. The three sub-`su(2)`s
+    are isomorphic at the `ad`-action level; their differences lie in
+    *which directions in the Cartan plane they identify* (the Mercedes-star
+    2π/3 arrangement) and *which doublets they act on*. -/
+theorem gellMann_ad_u3_uspin_normalized (X : Fin 8 → ℝ) :
+    bracketSC gellMann
+        (fun a => if a = 2 then (-(1/2) : ℝ) else if a = 7 then (1/2 : ℝ) else 0) X 5 = -X 6 ∧
+    bracketSC gellMann
+        (fun a => if a = 2 then (-(1/2) : ℝ) else if a = 7 then (1/2 : ℝ) else 0) X 6 = X 5 := by
+  refine ⟨?_, ?_⟩
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight]
+    ring
+  · simp [bracketSC, gellMann, gm3raw, Fin.sum_univ_eight]
+    ring
+
 /-! ### `gellMann_satisfiesJacobi` and `su(3)` as a `LieAlgebra ℝ`
 
 The proof of `gellMann_satisfiesJacobi` lives in the `Brick 3` section below
@@ -2564,6 +2630,8 @@ assert_no_sorry gellMann_ad_e7_uspin_rotation
 assert_no_sorry gellMann_vspin_doublet_in_cartan
 assert_no_sorry gellMann_uspin_doublet_in_cartan
 assert_no_sorry gellMann_isospin_doublet_in_cartan
+assert_no_sorry gellMann_ad_v3_vspin_normalized
+assert_no_sorry gellMann_ad_u3_uspin_normalized
 assert_no_sorry gellMann_satisfiesJacobi
 assert_no_sorry su3ValidSC
 assert_no_sorry gellMannMatrix
