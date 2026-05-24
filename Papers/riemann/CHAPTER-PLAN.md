@@ -1009,7 +1009,7 @@ CC-BY-NC 4.0)."*
    zeta-function formalisation; Alex Kontorovich for PNT+ work;
    math-inc for strongpnt; the analytic number theory and quantum
    chaos communities for the substrate this paper sits on; Mischa
-    as project author.
+   as project author.
 
 ---
 

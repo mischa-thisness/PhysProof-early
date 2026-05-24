@@ -711,7 +711,7 @@ the intended-depth version is the work named-open here.
 6. Acknowledgments: Wheeler 1990, Cubitt-Perez-Garcia-Wolf 2015,
    Carneiro 2024 (Lean4Lean), Landauer 1961, Bérut et al. 2012, Bell
    1964, ARS attribution, Mathlib upstream, Lean community, Mischa
-    as project author.
+   as project author.
 
 ---
 
