@@ -66,6 +66,10 @@ fi
 MSG=${1:-"session update"}
 START_TIME=$(date +%s)
 PHASE_FAILURES=0
+# Default SID so the summary block doesn't trip `set -u` when Phase E
+# is skipped (vacuous-guard or phantom-guard). Real value is set in
+# Phase E around line 1165; this stays "?" only when Phase E never ran.
+SID="?"
 
 # Ensure session_end event is always emitted, even if a step fails
 cleanup_on_exit() {
@@ -1280,7 +1284,12 @@ else
     echo "WARNING: skipping loop state write — SID is '?'" >&2
 fi
 
-emit_pipeline "complete" "session $SID complete: +$NEW_PROOFS proofs, $DONE done, ${ELAPSED}s"
+# Skip the "complete" emit when SID is "?" (Phase E was skipped — vacuous
+# or phantom cycle). The session didn't really complete in any meaningful
+# sense; suppressing the emit keeps the audit log honest and the feed quiet.
+if [ "$SID" != "?" ]; then
+    emit_pipeline "complete" "session $SID complete: +$NEW_PROOFS proofs, $DONE done, ${ELAPSED}s"
+fi
 
 echo ""
 echo "+==========================================+"
