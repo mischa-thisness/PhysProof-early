@@ -28,7 +28,7 @@
 ## Surface 3 — KaTeX render correctness
 
 - static well-formedness: 228 pass · 0 fail · 14 n/a
-- dynamic render (Puppeteer): 0 pass · 0 fail · 242 unknown
+- dynamic render (Puppeteer): 227 pass · 1 fail · 14 unknown
 
 _Run `make papers-render-check` to populate dynamic render status._
 
