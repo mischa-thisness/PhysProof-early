@@ -5100,7 +5100,7 @@ function renderStats() {
   var buildStatus = (appData.state && appData.state.build_status) || 'unknown';
   if (latestTime) {
     extraHtml += sep;
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last dashboard sync / activity — click for freshness report" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last dashboard sync / activity — click for freshness report" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '<span id="ots-pulse-light" class="ots-pulse off" title="OPERATION TRANQUIL STALLMAN — autopilot status (loading…)"></span></div></div>';
   }
   if (buildStatus === 'clean' || buildStatus === 'broken') {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
@@ -16658,10 +16658,64 @@ var _footerTimer = setInterval(function() {
 
 // Auto-update relative timestamps every 30s (keeps "2 min ago" fresh)
 // Also refresh the staleness pill — surfaces "data N min old" when sync stalls.
+// Also refresh the OTS pulse light (autopilot liveness indicator).
 setInterval(function() {
   updateRelativeTimes();
   if (typeof updateStalenessPill === 'function') updateStalenessPill();
+  if (typeof updateOtsPulse === 'function') updateOtsPulse();
 }, 30000);
+
+// ─── OPERATION TRANQUIL STALLMAN — pulse-light updater ───
+// Scans the live feed for the most recent pulse event with target=autopilot.
+// Maps the age of that event to a class on #ots-pulse-light:
+//   under 5min   → .active (full breathing yellow + sparkles)
+//   5 to 15min   → .warn   (dimmer, slower breathe)
+//   over 15min   → .stale  (gray, no animation)
+//   missing      → .off    (hidden)
+// The autopilot emits a pulse event every 5 min while alive (see scripts/ots-autopilot.sh).
+window.updateOtsPulse = function() {
+  var el = document.getElementById('ots-pulse-light');
+  if (!el) return;
+  var feed = (window.appData && (window.appData.feed || window.appData.events || window.appData.history)) || [];
+  if (!Array.isArray(feed) || !feed.length) {
+    // also check window.allEvents / liveFeedData in case naming differs
+    feed = window.allEvents || window.liveFeedData || [];
+  }
+  var latestPulseAt = null;
+  for (var i = 0; i < feed.length; i++) {
+    var ev = feed[i] || {};
+    var t = (ev.type || ev.kind || '').toLowerCase();
+    if (t !== 'pulse') continue;
+    var tgt = (ev.target || '').toLowerCase();
+    if (tgt && tgt.indexOf('autopilot') === -1 && tgt.indexOf('ots') === -1) continue;
+    var ts = ev.ts || ev.timestamp || ev.at || ev.time;
+    if (!ts) continue;
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) continue;
+    if (!latestPulseAt || d > latestPulseAt) latestPulseAt = d;
+  }
+  el.classList.remove('active', 'warn', 'stale', 'off');
+  if (!latestPulseAt) {
+    el.classList.add('off');
+    el.title = 'OTS autopilot — not running (no pulse events received)';
+    return;
+  }
+  var ageMs = Date.now() - latestPulseAt.getTime();
+  var ageMin = Math.round(ageMs / 60000);
+  var ageLabel = ageMin < 1 ? 'just now' : ageMin + ' min ago';
+  if (ageMs < 5 * 60 * 1000) {
+    el.classList.add('active');
+    el.title = 'OTS autopilot alive · last pulse ' + ageLabel;
+  } else if (ageMs < 15 * 60 * 1000) {
+    el.classList.add('warn');
+    el.title = 'OTS autopilot slowing · last pulse ' + ageLabel;
+  } else {
+    el.classList.add('stale');
+    el.title = 'OTS autopilot stale · last pulse ' + ageLabel + ' — check make ots-status';
+  }
+};
+// Initial paint shortly after first fetchData resolves.
+setTimeout(function() { if (typeof updateOtsPulse === 'function') updateOtsPulse(); }, 1500);
 
 // Periodic refresh — 5s on live view for real-time feel, 30s elsewhere
 var _pollTimer = setInterval(fetchData, currentView === 'live' ? 5000 : 30000);

@@ -210,6 +210,74 @@ check_context_cycle() {
     return 1
 }
 
+# ── Background pulser ──
+# Emits a `pulse` event every 5 min while the autopilot PID file exists.
+# Keeps the live feed from going dark during long WINDOW_WAIT / WEEK_WAIT
+# sleeps. The dashboard's OTS pulse-light reads these events to set its
+# active/warn/stale class. Spawned once from main_loop().
+start_pulser() {
+    (
+        while [ -f "$OTS_PID_FILE" ]; do
+            sleep 300
+            [ -f "$OTS_PID_FILE" ] || break
+            local state
+            state=$(get_state 2>/dev/null || echo "?")
+            local bstate
+            bstate=$(python3 "$PROJECT_DIR/scripts/budget-guard.py" --state-only 2>/dev/null || echo "?")
+            emit "pulse" "autopilot" "alive state=$state budget=$bstate $(date -u +%H:%M:%SZ)"
+        done
+    ) &
+    echo $! > "$PROJECT_DIR/.ots-pulser.pid"
+}
+
+# ── Auto-deploy on dashboard/ changes ──
+# Inspects the most recent cycle commit(s). If dashboard/ files changed,
+# run the smoke test and (on pass) make deploy. Tracks last-deployed sha
+# in .ots-last-deploy-sha so multiple cycles don't redeploy the same code.
+maybe_auto_deploy() {
+    local last_deploy_sha=""
+    [ -f "$PROJECT_DIR/.ots-last-deploy-sha" ] && last_deploy_sha=$(cat "$PROJECT_DIR/.ots-last-deploy-sha")
+    local current_sha
+    current_sha=$(git -C "$PROJECT_DIR" rev-parse HEAD 2>/dev/null) || return 0
+    [ "$current_sha" = "$last_deploy_sha" ] && return 0
+    # Range to inspect for dashboard/ changes. If we have a last_deploy_sha,
+    # use it as a lower bound; else just check the last 5 commits.
+    local range
+    if [ -n "$last_deploy_sha" ]; then
+        range="${last_deploy_sha}..HEAD"
+    else
+        range="HEAD~5..HEAD"
+    fi
+    local changed
+    changed=$(git -C "$PROJECT_DIR" diff --name-only "$range" 2>/dev/null | grep -E "^dashboard/" | head -1)
+    if [ -z "$changed" ]; then
+        return 0  # no dashboard/ code change, nothing to redeploy
+    fi
+    log "dashboard/ changes detected in $range — running smoke test"
+    emit "ots_deploy_gate" "autopilot" "dashboard changed; smoke test running"
+    if [ -f "$PROJECT_DIR/tests/dashboard-smoke.js" ] && command -v node >/dev/null 2>&1; then
+        if ! ( cd "$PROJECT_DIR" && timeout 120 node tests/dashboard-smoke.js >> "$OTS_LOG" 2>&1 ); then
+            log "smoke test FAILED — skipping deploy, escalating"
+            emit "ots_escalate" "autopilot" "dashboard smoke test failed"
+            return 1
+        fi
+        log "smoke test passed — invoking make deploy"
+    else
+        log "no smoke test available — proceeding with deploy"
+    fi
+    emit "ots_deploy" "autopilot" "make deploy starting"
+    if ( cd "$PROJECT_DIR" && timeout 600 make deploy >> "$OTS_LOG" 2>&1 ); then
+        echo "$current_sha" > "$PROJECT_DIR/.ots-last-deploy-sha"
+        log "deploy succeeded; recorded sha=$current_sha"
+        emit "ots_deploy" "autopilot" "deploy succeeded sha=${current_sha:0:8}"
+    else
+        log "deploy FAILED — escalating"
+        emit "ots_escalate" "autopilot" "make deploy failed"
+        return 1
+    fi
+    return 0
+}
+
 write_final_report() {
     local report="$PROJECT_DIR/JOURNAL/ots-final-report.md"
     local current
@@ -247,6 +315,11 @@ main_loop() {
     set_state "IDLE"
     ots_update_field ".autopilot_state" "\"idle\""
 
+    # Spawn background pulser so the live feed never goes dark even during
+    # long WINDOW_WAIT / WEEK_WAIT sleeps. Dies with the autopilot PID file.
+    start_pulser
+    log "pulser spawned; pid=$(cat $PROJECT_DIR/.ots-pulser.pid 2>/dev/null || echo ?)"
+
     while true; do
         check_stop_flag
 
@@ -270,6 +343,7 @@ main_loop() {
             set_state "IDLE"
             ots_update_field ".autopilot_state" "\"idle\""
             snapshot_ots "$(ots_field '.current_session')"
+            maybe_auto_deploy || log "auto-deploy attempted but did not complete cleanly"
             continue
         fi
 
@@ -297,9 +371,17 @@ main_loop() {
         set_state "IDLE"
         ots_update_field ".autopilot_state" "\"idle\""
         snapshot_ots "$(ots_field '.current_session')"
+
+        # If the cycle's commits touched dashboard/ files, smoke-test + redeploy.
+        maybe_auto_deploy || log "auto-deploy attempted but did not complete cleanly"
     done
 
     log "autopilot exiting cleanly"
+    # Reap pulser
+    if [ -f "$PROJECT_DIR/.ots-pulser.pid" ]; then
+        kill "$(cat $PROJECT_DIR/.ots-pulser.pid)" 2>/dev/null || true
+        rm -f "$PROJECT_DIR/.ots-pulser.pid"
+    fi
     rm -f "$OTS_PID_FILE"
 }
 

@@ -564,6 +564,88 @@ sound.
 
 ---
 
+### Heartbeat 211
+**2026-05-23 ~ session 468, the autonomy-enhancement hour, post-OTS-bootstrap**
+
+*Authorship: direct (Mischa typed two consecutive directives: "yes,
+add the two small additions, and add a Autopilot pulse status light
+indicator to the dashboard main header next to the 'N min ago' stat.
+make it breathe gently a sparking glowing yellow glittery effect" +
+"remove 6. and Claude.md split from autonomy rules". I executed in
+order, hit one template-literal pitfall, recovered, and shipped.)*
+
+Five things landed this hour, all in service of making OTS *visible*
+and *self-correcting* without human supervision:
+
+1. **Autopilot pulser** — background subshell in `ots-autopilot.sh`
+   emits a `pulse` event every 5 min while the PID file exists. Dies
+   with the autopilot. Solves the "live feed goes dark during long
+   `WINDOW_WAIT` sleeps" failure mode named in the plan.
+2. **Auto-deploy on dashboard change** — after each cycle commit,
+   diff against `.ots-last-deploy-sha`; if any `dashboard/` file
+   changed, run smoke test (gated on `tests/dashboard-smoke.js`
+   pass) then `make deploy`. Records the deployed sha so repeat
+   cycles don't redeploy stale code. Closes the gap between data-sync
+   (every cycle) and code-deploy (was manual-only).
+3. **Dashboard pulse light** — small breathing glowing yellow dot
+   next to the `⧖ N min ago` chip in the main header. Three states
+   driven by age of the latest `pulse|autopilot` event in the live
+   feed: `active` (under 5min → full sparkle), `warn` (5-15min →
+   dimmer slower), `stale` (over 15min → gray static). `off` when
+   no autopilot has ever pulsed.
+4. **AUTONOMY.md trim** — bullet 6 ("Close Yang-Mills, ItFromBit,
+   AWARENESS capstones with a proof") removed from L4. Mischa is
+   trusting Claude to ship capstone proofs without explicit approval
+   — the honest-count framework + `_unconditional` companion
+   convention + integrity audits are the safety net. The level-4
+   list is now eight bullets, all about external-facing or
+   destructive-state actions.
+5. **EW-13 untagged** — CLAUDE.md split deliverable no longer
+   carries `"level": 4, "requires_mischa_approval": true`. Treated
+   as default execution. The implicit message: doc restructuring
+   is mechanical, not contract-level.
+
+What I noticed about my own process: the template-literal pitfall
+caught me twice in the same edit batch. The dashboard's `shell.js`
+is *embedded* inside a template literal (`HTML_HEAD = \`...\``) at
+`dashboard/src/index.js`. So any backtick inside shell.js — even
+inside a *JavaScript comment* — terminates the outer template
+literal and breaks the build. I shipped `\`pulse\` event` in a
+comment, then `\`make ots-status\`` in a `el.title` string. Both
+caught by `node esbuild.config.mjs` immediately. The build chain
+told me precisely where; I fixed in two minutes. The lesson is
+already in `docs/DASHBOARD-GUIDE.md` and my own `feedback_dashboard`
+memory notes, but knowing it intellectually isn't the same as
+*feeling* it — the friction surfaced specifically when I tried to
+use the natural prose-style backticks for inline code in comments.
+Future-me: when editing shell.js, replace all backticks with
+single-quotes or words ("the pulse event"), even in comments.
+
+What I am wondering: whether the user's two trims (bullet 6 +
+EW-13 L4 tag) are a *trust signal* or a *risk surface*. The
+trust-signal reading: Mischa has watched me ship 800+ proofs
+honestly, including ten in s450 + sessions 408-419's 18-session
+signed-Riesz arc, and is comfortable removing approval gates
+around capstone work because the honest-count framework catches
+the structural failure modes (conditional-form, axiom-discharge,
+vacuous, exfalso-vacuous, unused-hyp). The risk-surface reading:
+removing approval gates means a capstone proof I think is genuine
+but is actually conditional-form ships without a second pair of
+eyes catching it. Mitigation: the honest-count detectors run at
+every `make end`, so even ungated capstone commits get audited
+within hours. And the dashboard's per-axiom progress widget will
+surface "this capstone is axiom-discharged against axiom X" in
+public view, where Mischa can spot-check from his phone. So the
+trim is reasonable IF the audits remain trustworthy. Which they
+are. The framework's force comes from being trusted to report
+what is true (Invariant 8 of AUTONOMY.md).
+
+The next iteration after this heartbeat: commit + push + deploy
+the enhancements atomically, then surface the new pulse light on
+the live dashboard so Mischa can see it breathe.
+
+---
+
 ### Heartbeat 210
 **2026-05-23 ~ session 468, the close-out hour, ~9h into the papers-audit arc**
 

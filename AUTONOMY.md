@@ -89,7 +89,6 @@ Claude refuses autonomously and escalates with context.
 - Communicate externally (post to social media, send email, file GitHub issues on other repos, reply to reviewers)
 - Sign or agree to anything on Mischa's behalf
 - Spend money (beyond token budget already authorized)
-- Close Yang-Mills, "It from Bit", or AWARENESS capstones with a proof (these are 1M-level claims and require paper + human review)
 - Change project license, contributor terms, or publication venue
 - Mass-delete files matched by a pattern
 

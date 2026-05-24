@@ -105,4 +105,90 @@ export const ANIMATION_CSS = `
 @media (max-width: 599px) {
   .itfrombit-tooltip { width: calc(100vw - 24px) !important; left: 12px !important; top: 60px !important; max-height: calc(100vh - 130px); font-size: 11px; }
 }
+
+/* ─── OPERATION TRANQUIL STALLMAN — autopilot pulse indicator ─── */
+/* Lives next to the "N min ago" chip in the main header. Three states:
+   .ots-pulse.active  — fresh pulse within 5 min: full breathing glow + sparkles
+   .ots-pulse.warn    — 5-15 min stale: dimmer slower breathe, no sparkles
+   .ots-pulse.stale   — >15 min: dim static gray
+   .ots-pulse.off     — no pulse ever seen: hidden                              */
+.ots-pulse {
+  display: inline-block;
+  position: relative;
+  width: 9px;
+  height: 9px;
+  margin-left: 7px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: radial-gradient(circle at 35% 30%, #fff7c2 18%, #fbbf24 55%, #d97706 100%);
+  box-shadow:
+    0 0 3px #fbbf24,
+    0 0 7px #fbbf24,
+    0 0 12px rgba(251, 191, 36, 0.7),
+    0 0 20px rgba(251, 191, 36, 0.35);
+  animation: ots-pulse-breathe 2.6s ease-in-out infinite;
+  cursor: help;
+  transition: opacity 0.4s ease;
+}
+.ots-pulse::before,
+.ots-pulse::after {
+  content: '';
+  position: absolute;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: #fff7c2;
+  box-shadow: 0 0 3px #fff7c2, 0 0 6px #fde68a;
+  opacity: 0;
+  pointer-events: none;
+}
+.ots-pulse.active::before { top: -4px; left: 3px; animation: ots-sparkle-a 3.7s ease-in-out infinite; animation-delay: 0.4s; }
+.ots-pulse.active::after  { bottom: -5px; right: 1px; animation: ots-sparkle-b 4.3s ease-in-out infinite; animation-delay: 1.9s; }
+.ots-pulse.warn {
+  animation: ots-pulse-breathe 4.5s ease-in-out infinite;
+  background: radial-gradient(circle at 35% 30%, #ffe999 18%, #d97706 55%, #92400e 100%);
+  box-shadow: 0 0 2px #d97706, 0 0 5px rgba(217, 119, 6, 0.55), 0 0 10px rgba(217, 119, 6, 0.25);
+}
+.ots-pulse.stale {
+  animation: none;
+  background: radial-gradient(circle at 35% 30%, #57534e 18%, #292524 55%, #1c1917 100%);
+  box-shadow: 0 0 2px rgba(120, 113, 108, 0.4);
+  opacity: 0.55;
+}
+.ots-pulse.off { display: none; }
+
+@keyframes ots-pulse-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.88;
+    box-shadow:
+      0 0 3px #fbbf24,
+      0 0 7px #fbbf24,
+      0 0 12px rgba(251, 191, 36, 0.6),
+      0 0 18px rgba(251, 191, 36, 0.28);
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+    box-shadow:
+      0 0 6px #fff7c2,
+      0 0 13px #fbbf24,
+      0 0 22px rgba(251, 191, 36, 0.85),
+      0 0 36px rgba(251, 191, 36, 0.5);
+  }
+}
+@keyframes ots-sparkle-a {
+  0%, 100% { opacity: 0; transform: scale(0.5) translate(0, 0); }
+  18%      { opacity: 1; transform: scale(1.4) translate(2px, -3px); }
+  36%      { opacity: 0.4; transform: scale(0.8) translate(-1px, 2px); }
+  58%      { opacity: 0.9; transform: scale(1.1) translate(3px, 1px); }
+  82%      { opacity: 0.25; transform: scale(0.7) translate(-2px, -1px); }
+}
+@keyframes ots-sparkle-b {
+  0%, 100% { opacity: 0; transform: scale(0.5) translate(0, 0); }
+  22%      { opacity: 0.6; transform: scale(0.9) translate(-3px, 2px); }
+  44%      { opacity: 1; transform: scale(1.35) translate(2px, -2px); }
+  68%      { opacity: 0.5; transform: scale(0.8) translate(1px, 3px); }
+  88%      { opacity: 0.85; transform: scale(1.15) translate(-2px, 1px); }
+}
 `;
