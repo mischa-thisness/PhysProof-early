@@ -1,15 +1,15 @@
 {
-  "generated": "2026-05-23T19:16:24",
-  "node_count": 241,
+  "generated": "2026-05-23T19:46:45",
+  "node_count": 242,
   "stats": {
     "surface1": {
       "with_paper_link": 225,
       "with_textbook_link": 40,
       "with_arxiv_link": 148,
-      "with_ref_string": 235,
+      "with_ref_string": 236,
       "with_references_db": 231,
-      "with_any_literature": 241,
-      "missing_paper_link_only": 16,
+      "with_any_literature": 242,
+      "missing_paper_link_only": 17,
       "missing_all_literature": 0
     },
     "surface2": {
@@ -17,15 +17,15 @@
       "with_static_html": 228,
       "covered_by_bespoke_pillar": 86,
       "modal_loadable": 241,
-      "not_loadable": 0
+      "not_loadable": 1
     },
     "surface3": {
       "static_wellformed_pass": 228,
       "static_wellformed_fail": 0,
-      "static_not_applicable": 13,
+      "static_not_applicable": 14,
       "render_pass": 0,
       "render_fail": 0,
-      "render_unknown": 241
+      "render_unknown": 242
     }
   },
   "missing": {
@@ -39,6 +39,7 @@
       "gap_corr_structure_native",
       "gap_corr_structure_scan_checks",
       "hardware_in_the_loop",
+      "exterior_derivative",
       "interactive_explore",
       "ulift_inner_product",
       "ym_equations",
@@ -48,35 +49,13 @@
       "clustering"
     ],
     "no_any_literature": [],
-    "no_modal_paper": [],
+    "no_modal_paper": [
+      "exterior_derivative"
+    ],
     "static_fail": [],
     "render_failures": []
   },
-  "orphan_papers": [
-    "PhysProof/Validation/AsymptoticFreedomTest.lean",
-    "PhysProof/Validation/BekensteinTest.lean",
-    "PhysProof/Validation/BellTest.lean",
-    "PhysProof/Validation/BlackHoleTest.lean",
-    "PhysProof/Validation/CMBTest.lean",
-    "PhysProof/Validation/CPViolationTest.lean",
-    "PhysProof/Validation/CasimirQHETest.lean",
-    "PhysProof/Validation/ConstructiveQFTTest.lean",
-    "PhysProof/Validation/ElectronGMinus2Test.lean",
-    "PhysProof/Validation/GUTTest.lean",
-    "PhysProof/Validation/GlueballTest.lean",
-    "PhysProof/Validation/GravitationalWaveTest.lean",
-    "PhysProof/Validation/HiggsTest.lean",
-    "PhysProof/Validation/LambShiftTest.lean",
-    "PhysProof/Validation/MuonGMinus2Test.lean",
-    "PhysProof/Validation/NeutrinoTest.lean",
-    "PhysProof/Validation/QCDTest.lean",
-    "PhysProof/Validation/QuarkMassTest.lean",
-    "PhysProof/Validation/SpectralTest.lean",
-    "PhysProof/Validation/SuperconductorTest.lean",
-    "PhysProof/Validation/TeleportationTest.lean",
-    "PhysProof/Validation/TopQuarkTest.lean",
-    "PhysProof/Validation/WBosonTest.lean"
-  ],
+  "orphan_papers": [],
   "nodes": [
     {
       "id": "compact_simple",
@@ -2772,6 +2751,33 @@
       },
       "surface3": {
         "static_wellformed": true,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "exterior_derivative",
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "label": "d\u03c9 Exterior Derivative (discrete-index prototype)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
         "static_issues": [],
         "render_status": "unknown",
         "render_katex_count": null,

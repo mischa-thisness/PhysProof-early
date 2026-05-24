@@ -434,6 +434,14 @@ Seven new analysis tools, two new Lean modules, seven new Makefile targets:
 
 `make glossary-semantic` (`scripts/check-glossary-semantic.py`) flags slug-shaped link text whose slug differs from the href anchor — the class of drift that structural integrity audits miss. Wired into `INTEGRITY_CHECKS` since session 292. Self-test: `python3 scripts/check-glossary-semantic.py --self-test`.
 
+## Papers Coverage Audit (Session 467)
+
+`make papers-coverage` (`scripts/papers-coverage-audit.py`) scores every node × three surfaces: literature citations (`node.links[type=paper]` narrow + dashboard-union wide), modal paper popup (`.papers-db` entry OR bespoke-pillar coverage via `docs/pillar-criteria.json` `scope_paths`), and KaTeX render correctness (static delimiter/tag balance always; dynamic `.katex-error` detection opt-in via `make papers-render-check`).
+
+Surfaces in the AWARENESS briefing section as a gap signal. Outputs: `.papers-coverage-audit.json` + `reports/papers-coverage-YYYYMMDD.md`. Single-writer apply pipeline (`scripts/apply-paper-links.py`) consumes agent-emitted JSON to splice citations into Lean `@dashboard` blocks without worktree merges.
+
+**Narrow ceiling ≈ 225 / 242 (93 %).** The gap is structurally honest: project-internal scaffolding nodes (Brainfuck gap-detector shards, `interactive_explore` REPL, `convention` metric-signature housekeeping, `ulift_inner_product` Mathlib implementation details) have *no* peer-reviewed primary literature because the primary source IS PhysProof. Empty `papers_to_add` is the correct verdict for those — the metric reflects what is, not a remediation backlog.
+
 ## Honest-Count Tooling (Session 247)
 
 Five analysis tools exposing structural fraud the token-counter cannot see. All run automatically at session boundaries.

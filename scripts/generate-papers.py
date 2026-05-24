@@ -440,6 +440,15 @@ def main():
 
     # Merge with existing papers (preserve papers not touched in this run)
     merged_files = dict(existing_papers.get("files", {}))
+    # GC orphans: drop entries whose source Lean file no longer exists.
+    # Without this, deleted/renamed Lean files leave stale paper entries that
+    # accumulate forever (s467 audit found 23 such orphans in .papers-db).
+    orphans = [p for p in list(merged_files) if not Path(p).exists()]
+    for p in orphans:
+        merged_files.pop(p, None)
+    if orphans:
+        print(f"  GC: dropped {len(orphans)} orphan entries "
+              f"(source Lean file deleted)")
     merged_files.update(result_files)
 
     # Build output
