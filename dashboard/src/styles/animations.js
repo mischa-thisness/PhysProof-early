@@ -107,17 +107,68 @@ export const ANIMATION_CSS = `
 }
 
 /* ─── OPERATION TRANQUIL STALLMAN — autopilot pulse indicator ─── */
-/* Lives next to the "N min ago" chip in the main header. Three states:
-   .ots-pulse.active  — fresh pulse within 5 min: full breathing glow + sparkles
-   .ots-pulse.warn    — 5-15 min stale: dimmer slower breathe, no sparkles
-   .ots-pulse.stale   — >15 min: dim static gray
-   .ots-pulse.off     — no pulse ever seen: hidden                              */
+/* The wrapping .ots-pulse-stat is the standalone header stat block, separated
+   from the freshness chip by the standard .pp-stat-sep divider. It holds
+   the pulse dot and a text label that swap label/color per state:
+   .active — fresh pulse within 5 min: full breathing glow + 8 glitter motes + shimmering "Autopilot Engaged"
+   .warn   — 5–15 min stale: dimmer slower breathe, "Autopilot Slowing"
+   .stale  — over 15 min: dim static gray, "Autopilot Stale"
+   .off    — no pulse ever seen: entire stat block hidden                       */
+.ots-pulse-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 2px;
+  cursor: help;
+  transition: opacity 0.4s ease;
+}
+.ots-pulse-stat.off { display: none; }
+.ots-pulse-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  white-space: nowrap;
+  /* Active shimmer — gradient text scrolls across the label */
+  color: #fbbf24;
+  background: linear-gradient(110deg, #fde68a 0%, #fff7c2 22%, #fbbf24 50%, #fff7c2 78%, #fde68a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 6px rgba(251, 191, 36, 0.35);
+  animation: ots-label-shimmer 4.6s linear infinite;
+}
+.ots-pulse-stat.warn .ots-pulse-label {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: #d97706;
+  color: #d97706;
+  text-shadow: 0 0 3px rgba(217, 119, 6, 0.35);
+  animation: none;
+}
+.ots-pulse-stat.stale .ots-pulse-label {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: #78716c;
+  color: #78716c;
+  text-shadow: none;
+  animation: none;
+  opacity: 0.75;
+}
+@keyframes ots-label-shimmer {
+  0%   { background-position: 220% 50%; }
+  100% { background-position: -120% 50%; }
+}
+
 .ots-pulse {
   display: inline-block;
   position: relative;
   width: 9px;
   height: 9px;
-  margin-left: 7px;
   border-radius: 50%;
   vertical-align: middle;
   background: radial-gradient(circle at 35% 30%, #fff7c2 18%, #fbbf24 55%, #d97706 100%);
@@ -129,6 +180,7 @@ export const ANIMATION_CSS = `
   animation: ots-pulse-breathe 2.6s ease-in-out infinite;
   cursor: help;
   transition: opacity 0.4s ease;
+  overflow: visible;
 }
 .ots-pulse::before,
 .ots-pulse::after {
@@ -163,6 +215,26 @@ export const ANIMATION_CSS = `
 }
 .ots-pulse.off::before, .ots-pulse.off::after { display: none; }
 
+/* Glitter motes — six small sparkles orbiting the active dot. Hidden in
+   non-active states; only render when .ots-pulse.active. */
+.ots-glitter {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff7c2;
+  box-shadow: 0 0 3px #fff7c2, 0 0 5px #fde68a;
+  opacity: 0;
+  pointer-events: none;
+}
+.ots-pulse.active .ots-glitter.g1 { top: -7px;  left: -1px;  animation: ots-glitter-1 5.1s ease-in-out infinite; animation-delay: 0.15s; }
+.ots-pulse.active .ots-glitter.g2 { top: -2px;  right: -8px; animation: ots-glitter-2 4.6s ease-in-out infinite; animation-delay: 1.30s; }
+.ots-pulse.active .ots-glitter.g3 { bottom: -7px; left: -2px; animation: ots-glitter-3 5.7s ease-in-out infinite; animation-delay: 2.50s; }
+.ots-pulse.active .ots-glitter.g4 { bottom: -3px; right: -6px; animation: ots-glitter-4 4.2s ease-in-out infinite; animation-delay: 0.65s; }
+.ots-pulse.active .ots-glitter.g5 { top:    3px; left: -8px;  animation: ots-glitter-5 4.9s ease-in-out infinite; animation-delay: 3.10s; }
+.ots-pulse.active .ots-glitter.g6 { top:    1px; right: -3px; animation: ots-glitter-6 5.3s ease-in-out infinite; animation-delay: 1.90s; }
+.ots-pulse:not(.active) .ots-glitter { display: none; }
+
 @keyframes ots-pulse-breathe {
   0%, 100% {
     transform: scale(1);
@@ -196,5 +268,42 @@ export const ANIMATION_CSS = `
   44%      { opacity: 1; transform: scale(1.35) translate(2px, -2px); }
   68%      { opacity: 0.5; transform: scale(0.8) translate(1px, 3px); }
   88%      { opacity: 0.85; transform: scale(1.15) translate(-2px, 1px); }
+}
+@keyframes ots-glitter-1 {
+  0%, 100% { opacity: 0; transform: scale(0.3) translate(0, 0); }
+  20%      { opacity: 1;    transform: scale(1.4) translate(-2px, -4px); }
+  45%      { opacity: 0.2;  transform: scale(0.7) translate(1px, 1px); }
+  72%      { opacity: 0.85; transform: scale(1.1) translate(-3px, -2px); }
+}
+@keyframes ots-glitter-2 {
+  0%, 100% { opacity: 0; transform: scale(0.3) translate(0, 0); }
+  28%      { opacity: 0.9;  transform: scale(1.3) translate(4px, -2px); }
+  52%      { opacity: 0.25; transform: scale(0.7) translate(1px, 2px); }
+  78%      { opacity: 0.95; transform: scale(1.05) translate(3px, -3px); }
+}
+@keyframes ots-glitter-3 {
+  0%, 100% { opacity: 0; transform: scale(0.3) translate(0, 0); }
+  15%      { opacity: 0.7;  transform: scale(0.95) translate(-2px, 3px); }
+  42%      { opacity: 1;    transform: scale(1.4) translate(-3px, 4px); }
+  68%      { opacity: 0.4;  transform: scale(0.8) translate(0, 2px); }
+  90%      { opacity: 0.7;  transform: scale(1.0) translate(-4px, 3px); }
+}
+@keyframes ots-glitter-4 {
+  0%, 100% { opacity: 0; transform: scale(0.3) translate(0, 0); }
+  24%      { opacity: 0.85; transform: scale(1.2) translate(3px, 3px); }
+  48%      { opacity: 0.35; transform: scale(0.75) translate(1px, 1px); }
+  75%      { opacity: 0.95; transform: scale(1.45) translate(4px, 2px); }
+}
+@keyframes ots-glitter-5 {
+  0%, 100% { opacity: 0; transform: scale(0.3) translate(0, 0); }
+  18%      { opacity: 0.9;  transform: scale(1.25) translate(-4px, 1px); }
+  44%      { opacity: 0.3;  transform: scale(0.7) translate(-1px, -1px); }
+  72%      { opacity: 0.85; transform: scale(1.1) translate(-3px, 0); }
+}
+@keyframes ots-glitter-6 {
+  0%, 100% { opacity: 0; transform: scale(0.3) translate(0, 0); }
+  26%      { opacity: 0.95; transform: scale(1.35) translate(2px, -3px); }
+  54%      { opacity: 0.4;  transform: scale(0.8) translate(0, -1px); }
+  82%      { opacity: 0.9;  transform: scale(1.1) translate(3px, -2px); }
 }
 `;

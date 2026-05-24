@@ -404,19 +404,6 @@ export const COMPONENT_CSS = `
 @media (prefers-reduced-motion: reduce) {
   .state-loading::before { animation-duration: 0.01ms; }
 }
-.staleness-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 10px;
-  color: var(--amber);
-  background: color-mix(in srgb, var(--amber) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
-  border-radius: 10px;
-  padding: 1px 7px;
-  cursor: help;
-}
-
 /* === Welcome card (first-visit orientation) === */
 .welcome-card {
   position: fixed;

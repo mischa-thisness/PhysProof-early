@@ -4289,35 +4289,6 @@ function initWelcomeCard() {
   });
 }
 
-// =====================================================// Data staleness indicator
-// If the most recent sync/activity is older than 5 min, show a small pill in
-// the header so viewers can tell the data may be behind.
-function updateStalenessPill() {
-  if (!appData) return;
-  var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
-  var activityTime = appData.lastActivity;
-  var latest = activityTime || syncTime;
-  if (!latest) return;
-  var ageMin = (Date.now() - new Date(latest).getTime()) / 60000;
-  var existing = document.getElementById('staleness-pill');
-  if (ageMin >= 5) {
-    if (!existing) {
-      var pill = document.createElement('span');
-      pill.id = 'staleness-pill';
-      pill.className = 'staleness-pill';
-      pill.title = 'Data is ' + Math.round(ageMin) + ' min old';
-      pill.innerHTML = '⚠ data ' + Math.round(ageMin) + ' min old';
-      var header = document.getElementById('header');
-      if (header) header.appendChild(pill);
-    } else {
-      existing.title = 'Data is ' + Math.round(ageMin) + ' min old';
-      existing.innerHTML = '⚠ data ' + Math.round(ageMin) + ' min old';
-    }
-  } else if (existing) {
-    existing.remove();
-  }
-}
-
 // =====================================================// Global event delegation for paper, lean, and nav links
 // Handles clicks in drawer (innerHTML copy loses handlers), data view cards,
 // pipeline cards, and any future dynamically-rendered link containers.
@@ -5100,7 +5071,21 @@ function renderStats() {
   var buildStatus = (appData.state && appData.state.build_status) || 'unknown';
   if (latestTime) {
     extraHtml += sep;
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last dashboard sync / activity — click for freshness report" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '<span id="ots-pulse-light" class="ots-pulse off" title="OPERATION TRANQUIL STALLMAN — autopilot status (loading…)"></span></div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last dashboard sync / activity — click for freshness report" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '</div></div>';
+    // ── OPERATION TRANQUIL STALLMAN — autopilot status (its own stat block,
+    //    separated from the freshness chip by the standard sep divider).
+    extraHtml += sep;
+    extraHtml += '<div class="pp-stat ots-pulse-stat off" id="ots-pulse-group" title="OPERATION TRANQUIL STALLMAN — autopilot status (loading…)">'
+      + '<span id="ots-pulse-light" class="ots-pulse off">'
+      +   '<span class="ots-glitter g1"></span>'
+      +   '<span class="ots-glitter g2"></span>'
+      +   '<span class="ots-glitter g3"></span>'
+      +   '<span class="ots-glitter g4"></span>'
+      +   '<span class="ots-glitter g5"></span>'
+      +   '<span class="ots-glitter g6"></span>'
+      + '</span>'
+      + '<span class="ots-pulse-label">Autopilot Engaged</span>'
+      + '</div>';
   }
   if (buildStatus === 'clean' || buildStatus === 'broken') {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
@@ -16657,11 +16642,9 @@ var _footerTimer = setInterval(function() {
 }, 2000);
 
 // Auto-update relative timestamps every 30s (keeps "2 min ago" fresh)
-// Also refresh the staleness pill — surfaces "data N min old" when sync stalls.
 // Also refresh the OTS pulse light (autopilot liveness indicator).
 setInterval(function() {
   updateRelativeTimes();
-  if (typeof updateStalenessPill === 'function') updateStalenessPill();
   if (typeof updateOtsPulse === 'function') updateOtsPulse();
 }, 30000);
 
@@ -16675,6 +16658,8 @@ setInterval(function() {
 // The autopilot emits a pulse event every 5 min while alive (see scripts/ots-autopilot.sh).
 window.updateOtsPulse = function() {
   var el = document.getElementById('ots-pulse-light');
+  var group = document.getElementById('ots-pulse-group');
+  var labelEl = group ? group.querySelector('.ots-pulse-label') : null;
   if (!el) return;
   var feed = (window.appData && (window.appData.feed || window.appData.events || window.appData.history)) || [];
   if (!Array.isArray(feed) || !feed.length) {
@@ -16695,23 +16680,29 @@ window.updateOtsPulse = function() {
     if (!latestPulseAt || d > latestPulseAt) latestPulseAt = d;
   }
   el.classList.remove('active', 'warn', 'stale', 'off');
+  if (group) group.classList.remove('active', 'warn', 'stale', 'off');
+  function setState(stateClass, tooltip, labelText) {
+    el.classList.add(stateClass);
+    if (group) {
+      group.classList.add(stateClass);
+      group.title = tooltip;
+    }
+    el.title = tooltip;
+    if (labelEl) labelEl.textContent = labelText;
+  }
   if (!latestPulseAt) {
-    el.classList.add('off');
-    el.title = 'OTS autopilot — not running (no pulse events received)';
+    setState('off', 'OTS autopilot — not running (no pulse events received)', '');
     return;
   }
   var ageMs = Date.now() - latestPulseAt.getTime();
   var ageMin = Math.round(ageMs / 60000);
   var ageLabel = ageMin < 1 ? 'just now' : ageMin + ' min ago';
   if (ageMs < 5 * 60 * 1000) {
-    el.classList.add('active');
-    el.title = 'OTS autopilot alive · last pulse ' + ageLabel;
+    setState('active', 'OTS autopilot alive · last pulse ' + ageLabel, 'Autopilot Engaged');
   } else if (ageMs < 15 * 60 * 1000) {
-    el.classList.add('warn');
-    el.title = 'OTS autopilot slowing · last pulse ' + ageLabel;
+    setState('warn', 'OTS autopilot slowing · last pulse ' + ageLabel, 'Autopilot Slowing');
   } else {
-    el.classList.add('stale');
-    el.title = 'OTS autopilot stale · last pulse ' + ageLabel + ' — check make ots-status';
+    setState('stale', 'OTS autopilot stale · last pulse ' + ageLabel + ' — check make ots-status', 'Autopilot Stale');
   }
 };
 // Initial paint shortly after first fetchData resolves.
