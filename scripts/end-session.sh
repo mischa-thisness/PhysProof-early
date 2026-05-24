@@ -1086,8 +1086,12 @@ if [ "${PHANTOM_DETECTED:-0}" -eq 0 ] && [ "${ALLOW_VACUOUS_COMMIT:-0}" != "1" ]
         # whether anything substantive remains. CLAUDE.md gets its timestamp
         # rewritten by scripts/update-claude-context.sh each cycle; activity.log
         # is the telemetry stream daemons append to constantly.
-        FILTERED=$(printf "%s\n" "$STAGED_FILES" | grep -vE '^(CLAUDE\.md|JOURNAL/activity\.log)$')
-        SUBSTANTIVE=$(printf "%s\n" "$FILTERED" | grep -E '\.(lean|svg|html|css|py|sh|toml|yaml|yml|tex|bib)$|^(Papers|docs|dashboard|scripts|PhysProof)/|^(Claude\.Nature|README|AUTONOMY|DIRECTIVES|MEMORY)\.md$|^JOURNAL/session-[0-9]+\.md$|^JOURNAL/session-[0-9]+\.svg$' | head -1)
+        # NOTE: this file runs under `set -euo pipefail`. The `|| true` on
+        # each pipeline catches grep-exit-1 (no matches), which is the
+        # expected vacuous-cycle outcome — without these tolerances the
+        # whole script silently exits at the first empty pipeline.
+        FILTERED=$(printf "%s\n" "$STAGED_FILES" | { grep -vE '^(CLAUDE\.md|JOURNAL/activity\.log)$' || true; })
+        SUBSTANTIVE=$(printf "%s\n" "$FILTERED" | { grep -E '\.(lean|svg|html|css|py|sh|toml|yaml|yml|tex|bib)$|^(Papers|docs|dashboard|scripts|PhysProof)/|^(Claude\.Nature|README|AUTONOMY|DIRECTIVES|MEMORY)\.md$|^JOURNAL/session-[0-9]+\.md$|^JOURNAL/session-[0-9]+\.svg$' || true; } | head -1)
         if [ -z "$SUBSTANTIVE" ]; then
             echo ""
             echo "  ╔══════════════════════════════════════════════════════════╗"
