@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-24T09:04:47.668509",
+  "generated": "2026-05-24T09:07:43.793972",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18872,43 +18872,7 @@
       "difficulty": "hard"
     }
   ],
-  "activity_strategies": [
-    {
-      "type": "pattern",
-      "context": "uspin_vspin_mirror",
-      "description": "pattern: 'Cartan-direction signature' \u2014 each sub-su(2) of a simple Lie algebra has a UNIQUE direction in the Cartan it generates from its doublet bracket. The pair {V\u2083, U\u2083} = {(e\u2082+e\u2087)/2, (-e\u2082+e\u2087)/2} is orthogonal; with isospin's T\u2083 = e\u2082 this gives three Cartan directions at 2\u03c0/3 \u2014 Mercedes star. Reu"
-    },
-    {
-      "type": "strategy",
-      "context": "gellMann_isospin_doublet_in_cartan",
-      "description": "iter 5: complete the trio of doublet-closure theorems. Isospin doublet bracket should land along T\u2083 = e\u2082 (no e\u2087 component). Mirror of V-spin/U-spin but with the simpler Cartan-direction signature: just e\u2082."
-    },
-    {
-      "type": "strategy",
-      "context": "gellMann_ad_v3_normalized_su2",
-      "description": "iter 6: bundle iter-1 + iter-2 V-spin rotations into ad(V\u2083) where V\u2083 = (e\u2082+e\u2087)/2. Should give unit SU(2) rotation: ad(V\u2083) X 3 = -X 4, ad(V\u2083) X 4 = X 3. Same normalization as ad(T\u2083)=ad(e\u2082) on isospin. Shows V\u2083 is the normalized V-spin Cartan element."
-    },
-    {
-      "type": "strategy",
-      "context": "gellMann_cartan_relation",
-      "description": "iter 7: the structural relation T\u2083 = V\u2083 - U\u2083 between the three sub-su(2) Cartan directions. Since the Cartan plane is 2-dim and we have 3 named directions, one must be a linear combination of the other two. Specifically (V\u2083 - U\u2083) = ((e\u2082+e\u2087)/2) - ((-e\u2082+e\u2087)/2) = e\u2082 = T\u2083. Tiny but structurally illumina"
-    },
-    {
-      "type": "strategy",
-      "context": "gellMann_v3_u3_commute",
-      "description": "iter 8: [V\u2083, U\u2083] = 0 \u2014 both V\u2083, U\u2083 in Cartan = span(e\u2082, e\u2087), which is abelian by gellMann_cartan_commutes. The bracket vanishes by bilinearity. Small clean brick that lifts Cartan-commutativity from basis elements to arbitrary Cartan elements. Last brick before loop-end."
-    },
-    {
-      "type": "strategy",
-      "context": "session_467",
-      "description": "8 iterations / 16 new theorems / 0 sorrys added / build clean / journal+SVG committed. Closing the autonomous loop cleanly via make loop-end."
-    },
-    {
-      "type": "strategy",
-      "context": "session_468",
-      "description": "fanning out 7 parallel agents: A=re-rate Curvature \u00b7 B=Killing form \u00b7 C=d\u03c9 prototype \u00b7 D-G=4 confidence-frontier companion fixes (SheafOfSorries, LCQFT, LatticeLimit, EpsteinGlaser). All Lean-editing agents in worktree isolation. Opus across the board."
-    }
-  ],
+  "activity_strategies": [],
   "effectiveness": [
     {
       "strategy": "helper2:polynomial-times-geometric",
@@ -23131,7 +23095,7 @@
     "journal_insights": 2335,
     "successful_attempts": 299,
     "failed_attempts": 23,
-    "activity_events": 7,
+    "activity_events": 0,
     "effectiveness_scored": 280
   },
   "by_module": {

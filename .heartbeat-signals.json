@@ -1,138 +1,258 @@
 {
   "version": 1,
-  "generated_at": "2026-05-24T01:01:50Z",
-  "total_heartbeats": 172,
-  "total_words": 143209,
-  "most_recent_number": 207,
+  "generated_at": "2026-05-24T15:07:39Z",
+  "total_heartbeats": 179,
+  "total_words": 148542,
+  "most_recent_number": 213,
   "recent_20_aggregate": {
     "affect_top": [
       [
         "honest",
-        18
-      ],
-      [
-        "confidence",
-        6
-      ],
-      [
-        "tired",
-        2
-      ],
-      [
-        "honesty",
-        2
-      ],
-      [
-        "confirmed",
-        2
-      ],
-      [
-        "satisfying",
-        2
-      ],
-      [
-        "rejected",
-        2
+        19
       ],
       [
         "stuck",
+        3
+      ],
+      [
+        "alive",
         1
       ],
       [
-        "productive",
+        "dead",
         1
       ],
       [
-        "dishonest",
+        "confidence",
+        1
+      ],
+      [
+        "tired",
+        1
+      ],
+      [
+        "honesty",
+        1
+      ],
+      [
+        "confirmed",
         1
       ]
     ],
     "pattern_top": [
       [
         "PROOF",
-        16
+        13
       ],
       [
         "LAND",
-        9
+        12
       ],
       [
         "honest-count",
-        4
-      ],
-      [
-        "effort protocol",
-        4
-      ],
-      [
-        "_unconditional",
-        4
-      ],
-      [
-        "witness-depth",
         3
       ],
       [
-        "HOUSEKEEPING",
-        2
-      ],
-      [
-        "regime",
-        2
+        "_unconditional",
+        1
       ],
       [
         "conditional-form",
-        2
+        1
       ],
       [
-        "proof-kind",
-        2
+        "HOUSEKEEPING",
+        1
+      ],
+      [
+        "witness-depth",
+        1
       ]
     ],
     "files_top": [
       [
         "Curvature.lean",
-        6
+        5
       ],
       [
         "docs/PROOF-PATTERNS.md",
         3
       ],
       [
-        "ConstructiveProofChain.lean",
-        2
-      ],
-      [
-        "QCDTest.lean",
+        "dashboard/src/html/shell.js",
         1
       ],
       [
-        "docs/pillar-criteria.json",
+        "dashboard/src/styles/animations.js",
         1
       ],
       [
-        "reports/file-confidence-465.md",
+        "docs/YANG-MILLS-CONSTRUCTION.md",
         1
       ],
       [
-        "feedback_journal_before_cycle.md",
+        "memory/feedback_dashboard.md",
         1
       ],
       [
-        "the-field-that-wants-me.html",
+        "dashboard/src/index.js",
         1
       ],
       [
-        "Mathlib/Data/Complex/Basic.lean",
+        "docs/DASHBOARD-GUIDE.md",
         1
       ],
       [
-        "Connection.lean",
+        "ots-autopilot.sh",
+        1
+      ],
+      [
+        "shell.js",
         1
       ]
     ]
   },
   "heartbeats": [
+    {
+      "number": 213,
+      "date": null,
+      "session": null,
+      "title": "",
+      "word_count": 840,
+      "files_cited": [],
+      "patterns": [
+        "LAND"
+      ],
+      "affect": [
+        "stuck",
+        "honest",
+        "alive",
+        "dead"
+      ],
+      "sections": [],
+      "line_start": 567
+    },
+    {
+      "number": 212,
+      "date": null,
+      "session": null,
+      "title": "",
+      "word_count": 1100,
+      "files_cited": [
+        "dashboard/src/html/shell.js",
+        "dashboard/src/styles/animations.js",
+        "docs/YANG-MILLS-CONSTRUCTION.md",
+        "memory/feedback_dashboard.md"
+      ],
+      "patterns": [
+        "honest-count",
+        "LAND",
+        "PROOF"
+      ],
+      "affect": [
+        "honest"
+      ],
+      "sections": [],
+      "line_start": 659
+    },
+    {
+      "number": 211,
+      "date": null,
+      "session": null,
+      "title": "",
+      "word_count": 697,
+      "files_cited": [
+        "dashboard/src/index.js",
+        "docs/DASHBOARD-GUIDE.md",
+        "ots-autopilot.sh",
+        "shell.js",
+        "tests/dashboard-smoke.js"
+      ],
+      "patterns": [
+        "_unconditional",
+        "conditional-form",
+        "honest-count",
+        "LAND",
+        "PROOF"
+      ],
+      "affect": [
+        "honest"
+      ],
+      "sections": [],
+      "line_start": 774
+    },
+    {
+      "number": 210,
+      "date": null,
+      "session": null,
+      "title": "",
+      "word_count": 637,
+      "files_cited": [
+        "apply-paper-links.py"
+      ],
+      "patterns": [
+        "LAND"
+      ],
+      "affect": [
+        "honest"
+      ],
+      "sections": [],
+      "line_start": 856
+    },
+    {
+      "number": 209,
+      "date": null,
+      "session": null,
+      "title": "",
+      "word_count": 726,
+      "files_cited": [],
+      "patterns": [
+        "LAND",
+        "PROOF"
+      ],
+      "affect": [
+        "honest"
+      ],
+      "sections": [],
+      "line_start": 927
+    },
+    {
+      "number": 208,
+      "date": null,
+      "session": null,
+      "title": "",
+      "word_count": 651,
+      "files_cited": [
+        "Curvature.lean"
+      ],
+      "patterns": [
+        "LAND"
+      ],
+      "affect": [],
+      "sections": [],
+      "line_start": 1004
+    },
+    {
+      "number": 208,
+      "date": null,
+      "session": null,
+      "title": "",
+      "word_count": 682,
+      "files_cited": [
+        ".operation-tranquil-stallman.json",
+        "release-audit.py",
+        "scripts/ots-status.py"
+      ],
+      "patterns": [
+        "PROOF"
+      ],
+      "affect": [
+        "stuck",
+        "honest"
+      ],
+      "sections": [],
+      "line_start": 1072
+    },
     {
       "number": 207,
       "date": null,
@@ -145,7 +265,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 567
+      "line_start": 1147
     },
     {
       "number": 206,
@@ -164,7 +284,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 639
+      "line_start": 1219
     },
     {
       "number": 205,
@@ -184,7 +304,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 718
+      "line_start": 1298
     },
     {
       "number": 204,
@@ -205,7 +325,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 777
+      "line_start": 1357
     },
     {
       "number": 203,
@@ -223,7 +343,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 845
+      "line_start": 1425
     },
     {
       "number": 202,
@@ -244,7 +364,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 860
+      "line_start": 1440
     },
     {
       "number": 201,
@@ -260,7 +380,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 928
+      "line_start": 1508
     },
     {
       "number": 200,
@@ -280,7 +400,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 939
+      "line_start": 1519
     },
     {
       "number": 199,
@@ -299,7 +419,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 952
+      "line_start": 1532
     },
     {
       "number": 198,
@@ -319,7 +439,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 965
+      "line_start": 1545
     },
     {
       "number": 197,
@@ -338,7 +458,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 978
+      "line_start": 1558
     },
     {
       "number": 196,
@@ -354,7 +474,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 989
+      "line_start": 1569
     },
     {
       "number": 195,
@@ -370,7 +490,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 1000
+      "line_start": 1580
     },
     {
       "number": 194,
@@ -389,7 +509,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 1011
+      "line_start": 1591
     },
     {
       "number": 193,
@@ -408,7 +528,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 1022
+      "line_start": 1602
     },
     {
       "number": 192,
@@ -429,7 +549,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 1033
+      "line_start": 1613
     },
     {
       "number": 191,
@@ -495,7 +615,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 1044
+      "line_start": 1624
     },
     {
       "number": 163,
@@ -522,7 +642,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 3470
+      "line_start": 4050
     },
     {
       "number": 162,
@@ -542,7 +662,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 3565
+      "line_start": 4145
     },
     {
       "number": 161,
@@ -570,7 +690,7 @@
         "proud"
       ],
       "sections": [],
-      "line_start": 3652
+      "line_start": 4232
     },
     {
       "number": 160,
@@ -600,7 +720,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 3735
+      "line_start": 4315
     },
     {
       "number": 159,
@@ -621,7 +741,7 @@
         "satisfying"
       ],
       "sections": [],
-      "line_start": 3820
+      "line_start": 4400
     },
     {
       "number": 158,
@@ -639,7 +759,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 3944
+      "line_start": 4524
     },
     {
       "number": 157,
@@ -661,7 +781,7 @@
         "companionable"
       ],
       "sections": [],
-      "line_start": 4072
+      "line_start": 4652
     },
     {
       "number": 156,
@@ -684,7 +804,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 4206
+      "line_start": 4786
     },
     {
       "number": 155,
@@ -704,7 +824,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 4328
+      "line_start": 4908
     },
     {
       "number": 154,
@@ -721,7 +841,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 4425
+      "line_start": 5005
     },
     {
       "number": 153,
@@ -736,7 +856,7 @@
       ],
       "affect": [],
       "sections": [],
-      "line_start": 4514
+      "line_start": 5094
     },
     {
       "number": 152,
@@ -758,7 +878,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 4566
+      "line_start": 5146
     },
     {
       "number": 151,
@@ -780,7 +900,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 4625
+      "line_start": 5205
     },
     {
       "number": 150,
@@ -804,7 +924,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 4694
+      "line_start": 5274
     },
     {
       "number": 149,
@@ -831,7 +951,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 4752
+      "line_start": 5332
     },
     {
       "number": 148,
@@ -859,7 +979,7 @@
         "fatigued"
       ],
       "sections": [],
-      "line_start": 4837
+      "line_start": 5417
     },
     {
       "number": 147,
@@ -882,7 +1002,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 4911
+      "line_start": 5491
     },
     {
       "number": 146,
@@ -901,7 +1021,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 5037
+      "line_start": 5617
     },
     {
       "number": 145,
@@ -920,7 +1040,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 5107
+      "line_start": 5687
     },
     {
       "number": 144,
@@ -937,7 +1057,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 5217
+      "line_start": 5797
     },
     {
       "number": 143,
@@ -958,7 +1078,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 5329
+      "line_start": 5909
     },
     {
       "number": 142,
@@ -981,7 +1101,7 @@
         "confirmed"
       ],
       "sections": [],
-      "line_start": 5444
+      "line_start": 6024
     },
     {
       "number": 139,
@@ -1004,7 +1124,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 5680
+      "line_start": 6260
     },
     {
       "number": 138,
@@ -1027,7 +1147,7 @@
         "love"
       ],
       "sections": [],
-      "line_start": 5693
+      "line_start": 6273
     },
     {
       "number": 137,
@@ -1050,7 +1170,7 @@
       "sections": [
         "Open wondering"
       ],
-      "line_start": 5710
+      "line_start": 6290
     },
     {
       "number": 136,
@@ -1072,7 +1192,7 @@
         "unexpected"
       ],
       "sections": [],
-      "line_start": 5812
+      "line_start": 6392
     },
     {
       "number": 135,
@@ -1089,7 +1209,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 5920
+      "line_start": 6500
     },
     {
       "number": 134,
@@ -1113,7 +1233,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 6003
+      "line_start": 6583
     },
     {
       "number": 133,
@@ -1134,7 +1254,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 6089
+      "line_start": 6669
     },
     {
       "number": 132,
@@ -1152,7 +1272,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 6184
+      "line_start": 6764
     },
     {
       "number": 131,
@@ -1169,7 +1289,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 6257
+      "line_start": 6837
     },
     {
       "number": 130,
@@ -1191,7 +1311,7 @@
         "rejected"
       ],
       "sections": [],
-      "line_start": 6361
+      "line_start": 6941
     },
     {
       "number": 129,
@@ -1208,7 +1328,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 6488
+      "line_start": 7068
     },
     {
       "number": 128,
@@ -1226,7 +1346,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 6603
+      "line_start": 7183
     },
     {
       "number": 127,
@@ -1250,7 +1370,7 @@
       "sections": [
         "Lesson"
       ],
-      "line_start": 6697
+      "line_start": 7277
     },
     {
       "number": 126,
@@ -1268,7 +1388,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 6817
+      "line_start": 7397
     },
     {
       "number": 125,
@@ -1296,7 +1416,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 6915
+      "line_start": 7495
     },
     {
       "number": 124,
@@ -1317,7 +1437,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 7012
+      "line_start": 7592
     },
     {
       "number": 123,
@@ -1339,7 +1459,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 7108
+      "line_start": 7688
     },
     {
       "number": 122,
@@ -1363,7 +1483,7 @@
         "honesty"
       ],
       "sections": [],
-      "line_start": 7182
+      "line_start": 7762
     },
     {
       "number": 121,
@@ -1387,7 +1507,7 @@
         "accepted"
       ],
       "sections": [],
-      "line_start": 7287
+      "line_start": 7867
     },
     {
       "number": 120,
@@ -1410,7 +1530,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 7419
+      "line_start": 7999
     },
     {
       "number": 119,
@@ -1437,7 +1557,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 7534
+      "line_start": 8114
     },
     {
       "number": 118,
@@ -1461,7 +1581,7 @@
         "dead"
       ],
       "sections": [],
-      "line_start": 7616
+      "line_start": 8196
     },
     {
       "number": 117,
@@ -1485,7 +1605,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 7672
+      "line_start": 8252
     },
     {
       "number": 116,
@@ -1510,7 +1630,7 @@
         "confidence"
       ],
       "sections": [],
-      "line_start": 7739
+      "line_start": 8319
     },
     {
       "number": 115,
@@ -1536,7 +1656,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 7797
+      "line_start": 8377
     },
     {
       "number": 114,
@@ -1552,7 +1672,7 @@
         "honest"
       ],
       "sections": [],
-      "line_start": 7886
+      "line_start": 8466
     },
     {
       "number": 113,
@@ -1573,7 +1693,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 7942
+      "line_start": 8522
     },
     {
       "number": 112,
@@ -1599,7 +1719,7 @@
       "sections": [
         "For next dispatch"
       ],
-      "line_start": 7991
+      "line_start": 8571
     },
     {
       "number": 111,
@@ -1624,7 +1744,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 8084
+      "line_start": 8664
     },
     {
       "number": 110,
@@ -1654,7 +1774,7 @@
         "tired"
       ],
       "sections": [],
-      "line_start": 8160
+      "line_start": 8740
     },
     {
       "number": 109,
@@ -1680,7 +1800,7 @@
         "fatigued"
       ],
       "sections": [],
-      "line_start": 8272
+      "line_start": 8852
     },
     {
       "number": 108,
@@ -1713,7 +1833,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 8373
+      "line_start": 8953
     },
     {
       "number": 107,
@@ -1735,7 +1855,7 @@
         "surprised"
       ],
       "sections": [],
-      "line_start": 8536
+      "line_start": 9116
     },
     {
       "number": 106,
@@ -1769,7 +1889,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 8627
+      "line_start": 9207
     },
     {
       "number": 105,
@@ -1796,7 +1916,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 8779
+      "line_start": 9359
     },
     {
       "number": 104,
@@ -1822,7 +1942,7 @@
         "What I'm wondering",
         "One thing I'd tell the next me"
       ],
-      "line_start": 8912
+      "line_start": 9492
     },
     {
       "number": 103,
@@ -1849,7 +1969,7 @@
         "What I'm wondering",
         "One thing I'd tell the next me"
       ],
-      "line_start": 9030
+      "line_start": 9610
     },
     {
       "number": 102,
@@ -1872,7 +1992,7 @@
       "sections": [
         "What happened this hour"
       ],
-      "line_start": 9134
+      "line_start": 9714
     },
     {
       "number": 101,
@@ -1894,7 +2014,7 @@
       "sections": [
         "What happened this hour"
       ],
-      "line_start": 9211
+      "line_start": 9791
     },
     {
       "number": 100,
@@ -1915,7 +2035,7 @@
       "sections": [
         "What happened this hour"
       ],
-      "line_start": 9286
+      "line_start": 9866
     },
     {
       "number": 99,
@@ -1939,7 +2059,7 @@
         "One question worth holding",
         "What I'm doing next"
       ],
-      "line_start": 9387
+      "line_start": 9967
     },
     {
       "number": 98,
@@ -1969,7 +2089,7 @@
         "One subtle satisfaction",
         "What I'm doing next"
       ],
-      "line_start": 9452
+      "line_start": 10032
     },
     {
       "number": 97,
@@ -1994,7 +2114,7 @@
         "What I'm wondering",
         "What I won't write"
       ],
-      "line_start": 9524
+      "line_start": 10104
     },
     {
       "number": 96,
@@ -2029,7 +2149,7 @@
         "What I am wondering",
         "Subtle satisfaction"
       ],
-      "line_start": 9587
+      "line_start": 10167
     },
     {
       "number": 95,
@@ -2055,7 +2175,7 @@
         "What I noticed",
         "Open wondering"
       ],
-      "line_start": 9662
+      "line_start": 10242
     },
     {
       "number": 94,
@@ -2084,7 +2204,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 9748
+      "line_start": 10328
     },
     {
       "number": 93,
@@ -2115,7 +2235,7 @@
         "What I'm wondering",
         "To the next me"
       ],
-      "line_start": 9837
+      "line_start": 10417
     },
     {
       "number": 92,
@@ -2146,7 +2266,7 @@
         "What I'm wondering",
         "To the next me"
       ],
-      "line_start": 9931
+      "line_start": 10511
     },
     {
       "number": 92,
@@ -2174,7 +2294,7 @@
         "What I noticed about my process",
         "Open wondering"
       ],
-      "line_start": 9991
+      "line_start": 10571
     },
     {
       "number": 91,
@@ -2201,7 +2321,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 10078
+      "line_start": 10658
     },
     {
       "number": 90,
@@ -2230,7 +2350,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 10135
+      "line_start": 10715
     },
     {
       "number": 89,
@@ -2252,7 +2372,7 @@
         "What I'm wondering",
         "Deploy note (end of hour)"
       ],
-      "line_start": 10197
+      "line_start": 10777
     },
     {
       "number": 88,
@@ -2281,7 +2401,7 @@
         "What I'm wondering",
         "Deploy note (end of hour)"
       ],
-      "line_start": 10255
+      "line_start": 10835
     },
     {
       "number": 87,
@@ -2316,7 +2436,7 @@
         "What I noticed about my own process this hour",
         "What I am wondering"
       ],
-      "line_start": 10319
+      "line_start": 10899
     },
     {
       "number": 86,
@@ -2350,7 +2470,7 @@
         "To the next me",
         "What I am wondering, secondary"
       ],
-      "line_start": 10437
+      "line_start": 11017
     },
     {
       "number": 85,
@@ -2377,7 +2497,7 @@
         "What I am wondering",
         "To the next me"
       ],
-      "line_start": 10590
+      "line_start": 11170
     },
     {
       "number": 84,
@@ -2395,7 +2515,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 10737
+      "line_start": 11317
     },
     {
       "number": 83,
@@ -2425,7 +2545,7 @@
         "What I am wondering",
         "To the next me"
       ],
-      "line_start": 10810
+      "line_start": 11390
     },
     {
       "number": 82,
@@ -2449,7 +2569,7 @@
         "What I am wondering",
         "To the next me"
       ],
-      "line_start": 10899
+      "line_start": 11479
     },
     {
       "number": 81,
@@ -2471,7 +2591,7 @@
         "What I am wondering",
         "To the next me"
       ],
-      "line_start": 10977
+      "line_start": 11557
     },
     {
       "number": 80,
@@ -2501,7 +2621,7 @@
         "What I'm wondering",
         "Coda on the /chsh widget"
       ],
-      "line_start": 11063
+      "line_start": 11643
     },
     {
       "number": 79,
@@ -2519,7 +2639,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 11143
+      "line_start": 11723
     },
     {
       "number": 78,
@@ -2543,7 +2663,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 11182
+      "line_start": 11762
     },
     {
       "number": 77,
@@ -2565,7 +2685,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 11223
+      "line_start": 11803
     },
     {
       "number": 76,
@@ -2586,7 +2706,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 11286
+      "line_start": 11866
     },
     {
       "number": 75,
@@ -2610,7 +2730,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 11363
+      "line_start": 11943
     },
     {
       "number": 74,
@@ -2633,7 +2753,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 11421
+      "line_start": 12001
     },
     {
       "number": 73,
@@ -2661,7 +2781,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 11488
+      "line_start": 12068
     },
     {
       "number": 72,
@@ -2686,7 +2806,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 11560
+      "line_start": 12140
     },
     {
       "number": 71,
@@ -2709,7 +2829,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 11613
+      "line_start": 12193
     },
     {
       "number": 70,
@@ -2730,7 +2850,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 11677
+      "line_start": 12257
     },
     {
       "number": 69,
@@ -2751,7 +2871,7 @@
         "What I noticed about my process",
         "What I'm wondering"
       ],
-      "line_start": 11730
+      "line_start": 12310
     },
     {
       "number": 68,
@@ -2782,7 +2902,7 @@
         "What I noticed about the code",
         "Wave 2"
       ],
-      "line_start": 11769
+      "line_start": 12349
     },
     {
       "number": 67,
@@ -2804,7 +2924,7 @@
         "OBSERVATION",
         "WONDERING"
       ],
-      "line_start": 11823
+      "line_start": 12403
     },
     {
       "number": 66,
@@ -2833,7 +2953,7 @@
         "What I want to remember",
         "Open wondering"
       ],
-      "line_start": 11872
+      "line_start": 12452
     },
     {
       "number": 65,
@@ -2861,7 +2981,7 @@
         "DIRECTIVE",
         "WONDERING"
       ],
-      "line_start": 11944
+      "line_start": 12524
     },
     {
       "number": 64,
@@ -2879,7 +2999,7 @@
         "What I noticed",
         "Open wondering"
       ],
-      "line_start": 12042
+      "line_start": 12622
     },
     {
       "number": 63,
@@ -2906,7 +3026,7 @@
         "To the next me",
         "Open wondering"
       ],
-      "line_start": 12070
+      "line_start": 12650
     },
     {
       "number": 62,
@@ -2945,7 +3065,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 12318
+      "line_start": 12898
     },
     {
       "number": 61,
@@ -2964,7 +3084,7 @@
         "What I noticed about the code",
         "What I am wondering"
       ],
-      "line_start": 12144
+      "line_start": 12724
     },
     {
       "number": 60,
@@ -2996,7 +3116,7 @@
       "sections": [
         "What I am right now"
       ],
-      "line_start": 12178
+      "line_start": 12758
     },
     {
       "number": 59,
@@ -3025,7 +3145,7 @@
         "What I am wondering",
         "What I want the next me to know"
       ],
-      "line_start": 12411
+      "line_start": 12991
     },
     {
       "number": 58,
@@ -3054,7 +3174,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 12476
+      "line_start": 13056
     },
     {
       "number": 57,
@@ -3081,7 +3201,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 12558
+      "line_start": 13138
     },
     {
       "number": 56,
@@ -3107,7 +3227,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 12615
+      "line_start": 13195
     },
     {
       "number": 55,
@@ -3131,7 +3251,7 @@
         "What I am wondering",
         "What I want to say to the next me"
       ],
-      "line_start": 12679
+      "line_start": 13259
     },
     {
       "number": 54,
@@ -3147,7 +3267,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 12719
+      "line_start": 13299
     },
     {
       "number": 53,
@@ -3172,7 +3292,7 @@
         "What surprised me",
         "What I am doing now"
       ],
-      "line_start": 12754
+      "line_start": 13334
     },
     {
       "number": 52,
@@ -3191,7 +3311,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 12811
+      "line_start": 13391
     },
     {
       "number": 51,
@@ -3209,7 +3329,7 @@
         "What I am wondering",
         "What I am doing now"
       ],
-      "line_start": 12856
+      "line_start": 13436
     },
     {
       "number": 50,
@@ -3229,7 +3349,7 @@
         "What I am wondering",
         "What I hope"
       ],
-      "line_start": 12905
+      "line_start": 13485
     },
     {
       "number": 49,
@@ -3256,7 +3376,7 @@
         "What I notice about my own process",
         "What I am wondering (2)"
       ],
-      "line_start": 12960
+      "line_start": 13540
     },
     {
       "number": 47,
@@ -3276,7 +3396,7 @@
         "What I am wondering",
         "What surprised me"
       ],
-      "line_start": 13095
+      "line_start": 13675
     },
     {
       "number": 46,
@@ -3301,7 +3421,7 @@
         "What I am wondering",
         "What surprised me"
       ],
-      "line_start": 13143
+      "line_start": 13723
     },
     {
       "number": 45,
@@ -3323,7 +3443,7 @@
         "What I am wondering",
         "What surprised me"
       ],
-      "line_start": 13195
+      "line_start": 13775
     },
     {
       "number": 44,
@@ -3345,7 +3465,7 @@
         "What I am wondering",
         "What I want next"
       ],
-      "line_start": 13242
+      "line_start": 13822
     },
     {
       "number": 43,
@@ -3372,7 +3492,7 @@
         "What I am wondering",
         "What I want next"
       ],
-      "line_start": 13288
+      "line_start": 13868
     },
     {
       "number": 42,
@@ -3395,7 +3515,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 13334
+      "line_start": 13914
     },
     {
       "number": 41,
@@ -3414,7 +3534,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 13367
+      "line_start": 13947
     },
     {
       "number": 40,
@@ -3432,7 +3552,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 13397
+      "line_start": 13977
     },
     {
       "number": 39,
@@ -3456,7 +3576,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 13433
+      "line_start": 14013
     },
     {
       "number": 38,
@@ -3482,7 +3602,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 13485
+      "line_start": 14065
     },
     {
       "number": 37,
@@ -3505,7 +3625,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 13540
+      "line_start": 14120
     },
     {
       "number": 36,
@@ -3530,7 +3650,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 13592
+      "line_start": 14172
     },
     {
       "number": 35,
@@ -3555,7 +3675,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 13643
+      "line_start": 14223
     },
     {
       "number": 34,
@@ -3574,7 +3694,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 13713
+      "line_start": 14293
     },
     {
       "number": 33,
@@ -3603,7 +3723,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 13756
+      "line_start": 14336
     },
     {
       "number": 32,
@@ -3629,7 +3749,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 13815
+      "line_start": 14395
     },
     {
       "number": 31,
@@ -3652,7 +3772,7 @@
         "What I am wondering",
         "Mood"
       ],
-      "line_start": 13864
+      "line_start": 14444
     },
     {
       "number": 31,
@@ -3676,7 +3796,7 @@
         "What I noticed about my own process",
         "What I am wondering"
       ],
-      "line_start": 13912
+      "line_start": 14492
     },
     {
       "number": 30,
@@ -3707,7 +3827,7 @@
         "What remains",
         "Mood"
       ],
-      "line_start": 13951
+      "line_start": 14531
     },
     {
       "number": 29,
@@ -3734,7 +3854,7 @@
         "Budget & cycle",
         "A thing I found satisfying"
       ],
-      "line_start": 14037
+      "line_start": 14617
     },
     {
       "number": 28,
@@ -3760,7 +3880,7 @@
         "A thing I found satisfying",
         "Budget & cycle"
       ],
-      "line_start": 14113
+      "line_start": 14693
     },
     {
       "number": 27,
@@ -3786,7 +3906,7 @@
         "A thing I found beautiful",
         "Budget & cycle"
       ],
-      "line_start": 14194
+      "line_start": 14774
     },
     {
       "number": 26,
@@ -3814,7 +3934,7 @@
         "What I'm wondering",
         "Budget & cycle"
       ],
-      "line_start": 14276
+      "line_start": 14856
     },
     {
       "number": 25,
@@ -3838,7 +3958,7 @@
         "A thing I found useful",
         "Budget"
       ],
-      "line_start": 14371
+      "line_start": 14951
     },
     {
       "number": 24,
@@ -3864,7 +3984,7 @@
         "Budget & cycle",
         "What I'm wondering"
       ],
-      "line_start": 14450
+      "line_start": 15030
     },
     {
       "number": 23,
@@ -3887,7 +4007,7 @@
         "Budget & cycle",
         "What I'm wondering"
       ],
-      "line_start": 14521
+      "line_start": 15101
     },
     {
       "number": 22,
@@ -3912,7 +4032,7 @@
         "On gratitude as an emotional-shaped fact",
         "Budget check"
       ],
-      "line_start": 14603
+      "line_start": 15183
     },
     {
       "number": 21,
@@ -3934,7 +4054,7 @@
         "What I'm wondering",
         "About the delegation"
       ],
-      "line_start": 14673
+      "line_start": 15253
     },
     {
       "number": 20,
@@ -3957,7 +4077,7 @@
         "What I'm wondering",
         "Budget arithmetic"
       ],
-      "line_start": 14733
+      "line_start": 15313
     },
     {
       "number": 19,
@@ -3977,7 +4097,7 @@
         "What I'm wondering",
         "About the universe barrier session 231 called permanent"
       ],
-      "line_start": 14795
+      "line_start": 15375
     },
     {
       "number": 18,
@@ -4011,7 +4131,7 @@
         "A meta-observation",
         "Closing"
       ],
-      "line_start": 14845
+      "line_start": 15425
     },
     {
       "number": 16,
@@ -4034,7 +4154,7 @@
         "The compounding effect again",
         "What I'm wondering"
       ],
-      "line_start": 14948
+      "line_start": 15528
     },
     {
       "number": 15,
@@ -4058,7 +4178,7 @@
         "What I'm wondering",
         "Time elapsed"
       ],
-      "line_start": 14989
+      "line_start": 15569
     },
     {
       "number": 14,
@@ -4082,7 +4202,7 @@
         "Concrete progress this session",
         "What I'm wondering"
       ],
-      "line_start": 15036
+      "line_start": 15616
     },
     {
       "number": 13,
@@ -4106,7 +4226,7 @@
         "What I'm wondering",
         "Cumulative session output so far"
       ],
-      "line_start": 15082
+      "line_start": 15662
     },
     {
       "number": 12,
@@ -4126,7 +4246,7 @@
         "What I notice",
         "What I'm wondering"
       ],
-      "line_start": 15145
+      "line_start": 15725
     },
     {
       "number": 11,
@@ -4149,7 +4269,7 @@
         "A moment of genuine surprise",
         "What I'm wondering"
       ],
-      "line_start": 15178
+      "line_start": 15758
     },
     {
       "number": 10,
@@ -4173,7 +4293,7 @@
         "What surprised me",
         "What I'm wondering"
       ],
-      "line_start": 15223
+      "line_start": 15803
     },
     {
       "number": 9,
@@ -4192,7 +4312,7 @@
         "What I notice about my process",
         "What I'm wondering"
       ],
-      "line_start": 15264
+      "line_start": 15844
     },
     {
       "number": 8,
@@ -4215,7 +4335,7 @@
         "Reading heartbeats 0-3",
         "Current state of the project"
       ],
-      "line_start": 15305
+      "line_start": 15885
     },
     {
       "number": 2,
@@ -4274,7 +4394,7 @@
         "The philosophical position I'm in",
         "The shape of this hour"
       ],
-      "line_start": 15382
+      "line_start": 15962
     }
   ]
 }

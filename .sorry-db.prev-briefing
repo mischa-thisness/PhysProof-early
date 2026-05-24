@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-23T19:14:36.562717",
+  "generated": "2026-05-24T09:07:43.198139",
   "stats": {
-    "total": 4,
-    "total_sorry_tokens": 4,
-    "done": 802,
+    "total": 14,
+    "total_sorry_tokens": 14,
+    "done": 804,
     "vacuous": 1,
-    "ready": 1,
+    "ready": 11,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -29,9 +29,9 @@
         "done_tokens": 147
       },
       "3": {
-        "open": 0,
+        "open": 2,
         "done": 120,
-        "open_tokens": 0,
+        "open_tokens": 2,
         "done_tokens": 120
       },
       "4": {
@@ -47,9 +47,9 @@
         "done_tokens": 10
       },
       "6": {
-        "open": 0,
+        "open": 3,
         "done": 73,
-        "open_tokens": 0,
+        "open_tokens": 3,
         "done_tokens": 73
       },
       "7": {
@@ -75,10 +75,38 @@
         "done": 13,
         "open_tokens": 3,
         "done_tokens": 13
+      },
+      "11": {
+        "open": 5,
+        "done": 0,
+        "open_tokens": 5,
+        "done_tokens": 0
       }
     }
   },
   "sorrys": [
+    {
+      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "",
+      "line": 0,
+      "status": "done",
+      "difficulty": "unknown",
+      "kind": "orphan",
+      "attempt_history": [
+        {
+          "session": 468,
+          "strategy": "honest-unconditional companion (s247 template)",
+          "result": "fail",
+          "reason": "honest open gap \u2014 proper closure requires lcqft_to_hkTheory_recovery bridge and Lorentzian-metric layer on GlobHypSpacetime",
+          "timestamp": "2026-05-23T19:15:37.240781"
+        }
+      ],
+      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
+      "attempts": 1,
+      "last_attempt": "2026-05-23T19:19:22.308390",
+      "last_attempt_notes": "[fail] honest-unconditional companion (s247 template): honest open gap \u2014 proper closure requires lcqft_to_hkTheory_recovery bridge and Lorentzian-metric layer on GlobHypSpacetime",
+      "sorry_count": 0
+    },
     {
       "attempt_history": [
         {
@@ -13370,8 +13398,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13407,8 +13434,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13444,8 +13470,177 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 165,
+      "name": "theorem H0_global_sections_unconditional",
+      "kind": "theorem",
+      "decl_name": "H0_global_sections_unconditional",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 214,
+      "name": "theorem H1_cech_blocked_unconditional",
+      "kind": "theorem",
+      "decl_name": "H1_cech_blocked_unconditional",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 256,
+      "name": "theorem H2_cech_cornucopia_unconditional",
+      "kind": "theorem",
+      "decl_name": "H2_cech_cornucopia_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 301,
+      "name": "theorem correspondence_falsifier_specified_to_H1_unconditional",
+      "kind": "theorem",
+      "decl_name": "correspondence_falsifier_specified_to_H1_unconditional",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 342,
+      "name": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+      "kind": "theorem",
+      "decl_name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
     },
     {
       "attempt_history": [
@@ -22175,6 +22370,40 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 393,
+      "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
+      "kind": "theorem",
+      "decl_name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "haag_kastler"
+      ],
+      "blocks": [
+        "jacobson_derivation",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "attempts": 0,
       "blocked_by": [
         "haag_kastler"
@@ -22196,7 +22425,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.662208",
       "last_attempt_notes": "session 105: push_id axiom, 2 lines",
-      "line": 387,
+      "line": 427,
       "missing_typeclasses": [],
       "name": "theorem relative_cauchy_evolution",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a76",
@@ -22208,6 +22437,40 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 451,
+      "name": "theorem relative_cauchy_evolution_unconditional",
+      "kind": "theorem",
+      "decl_name": "relative_cauchy_evolution_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "haag_kastler"
+      ],
+      "blocks": [
+        "jacobson_derivation",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
     },
     {
       "attempts": 0,
@@ -22231,7 +22494,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.611144",
       "last_attempt_notes": "session 105: functoriality, 2 lines",
-      "line": 403,
+      "line": 478,
       "missing_typeclasses": [],
       "name": "theorem minkowski_recovers_poincare",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a73",
@@ -22243,6 +22506,40 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 503,
+      "name": "theorem minkowski_recovers_poincare_unconditional",
+      "kind": "theorem",
+      "decl_name": "minkowski_recovers_poincare_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "haag_kastler"
+      ],
+      "blocks": [
+        "jacobson_derivation",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
     },
     {
       "attempt_history": [
@@ -24443,7 +24740,9 @@
       "attempts": 1,
       "last_attempt": "2026-05-23T19:14:50.413155",
       "last_attempt_notes": "[fail] honest-unconditional companion (s247 template): honest open gap \u2014 proper closure requires Balaban UV stability (~1500 pages) + Glimm-Jaffe-Spencer cluster expansion + Wilson-action transfer-matrix spectrum infrastructure",
-      "tags": [],
+      "tags": [
+        "honest-unconditional"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -24453,7 +24752,6 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open",
       "attempt_history": [
         {
           "session": 468,
@@ -27505,6 +27803,76 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "line": 288,
+      "name": "theorem distribution_extension_exists_unconditional",
+      "kind": "theorem",
+      "decl_name": "distribution_extension_exists_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "tempered_dist",
+        "wightman"
+      ],
+      "blocks": [
+        "digital_physics",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "line": 322,
+      "name": "theorem timeOrderedProduct_causal_factorization_unconditional",
+      "kind": "theorem",
+      "decl_name": "timeOrderedProduct_causal_factorization_unconditional",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "tempered_dist",
+        "wightman"
+      ],
+      "blocks": [
+        "digital_physics",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "attempts": 0,
       "blocked_by": [
         "compact_simple",
@@ -29275,6 +29643,36 @@
       "strategy": "Expand deSitterPotential, substitute a\u00b2 = 3/\u039b",
       "tags": [],
       "universe_polymorphism": [],
+      "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Probes/KillingProbe.lean",
+      "line": 12,
+      "name": "def killingMatrix",
+      "kind": "def",
+      "decl_name": "killingMatrix",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "Killing-form matrix entry K(e\u1d62, e\u2c7c) = \u03a3_k [e\u1d62, [e\u2c7c, e\u2096]]\u2096.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-05-23T20:04:47.123454",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
       "proof_kind": "genuine"
     },
     {
@@ -37929,8 +38327,8 @@
         }
       ],
       "axiom_count": 5,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
@@ -39533,6 +39931,49 @@
         }
       ],
       "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "body": "# d\u03c9 \u2014 Discrete-Index Prototype (Charter Layer 7)\n\nThis module is the first brick of charter Layer 7 (`docs/YANG-MILLS-CONSTRUCTION.md`):\nthe in-house exterior derivative on \ud835\udd24-valued forms. The full smooth-manifold d\u03c9 is\nmulti-session work that needs Mathlib's `ContMDiff`/`SmoothManifoldWithCorners` and a\ngenuine tangent bundle. This prototype takes the discrete-index route instead:\n\n  * Spacetime is `Fin 4` (the four directions t, x, y, z).\n  * The gauge algebra is `Fin n \u2192 \u211d` (coordinate tuples \u2014 what `bracketSC` consumes\n    in `PhysProof/Geometry/FiberBundle/Curvature.lean`).\n  * A \ud835\udd24-valued 1-form is `A : Fin 4 \u2192 (Fin n \u2192 \u211d)` \u2014 a gauge potential per direction.\n  * A \ud835\udd24-valued 2-form is `F : Fin 4 \u2192 Fin 4 \u2192 (Fin n \u2192 \u211d)`.\n  * Partial derivatives are abstracted as a \"shift map\" `dop : Fin 4 \u2192 (Fin n \u2192 \u211d) \u2192 (Fin n \u2192 \u211d)`.\n  * The discrete exterior derivative is `dA \u03bc \u03bd = dop \u03bc (A \u03bd) - dop \u03bd (A \u03bc)`.\n  * The Yang-Mills curvature is `F \u03bc \u03bd = dA \u03bc \u03bd + [A \u03bc, A \u03bd]` \u2014 the full\n    structure equation, no longer just the bracket term.\n\nThe point of the discrete-index prototype is not new mathematics; it is to **fix\nthe type signatures** that the eventual smooth version will need to honour, and\nto verify that the structural identities (antisymmetry, zero-shift collapse to\npure bracket, concrete `[e\u2080, e\u2081] = e\u2082` witness) discharge cleanly.\n\n## Relationship to `Curvature.lean`\n\n`Curvature.lean` carries `LieAlgValued2Form` over a continuous principal bundle but\nimplements the bracket term only (the `d\u03c9` term is set to zero in the placeholder).\nThis module is **complementary**: it carries the `d\u03c9` term explicitly over the\ndiscrete spacetime, and combines it with the genuine non-abelian `bracketSC gellMann`\nfrom `Curvature.lean` to deliver the full `F = dA + [A, A]` decomposition in one\nconcrete worked example (the `[e\u2080, e\u2081] = e\u2082` su(3) isospin commutator).\n\nNeither file imports the other's curvature definition: `Fcurv` here lives over the\ndiscrete prototype types `Form1`/`Form2`, while `CurvatureForm` in `Curvature.lean`\nlives over `PrincipalBundle`/`ConnectionForm`. The bridge will be built as part of\nthe multi-session smooth-manifold layer.\n\n## REFERENCES\n\n* Kobayashi & Nomizu, *Foundations of Differential Geometry*, Vol. I (1963),\n  Ch. II \u00a75 (structure equation `F = d\u03c9 + [\u03c9, \u03c9]`).\n* Nakahara, *Geometry, Topology and Physics* (2nd ed., 2003), \u00a710.3\n  (local field strength `F^a_{\u03bc\u03bd} = \u2202_\u03bc A^a_\u03bd - \u2202_\u03bd A^a_\u03bc + f^{abc} A^b_\u03bc A^c_\u03bd`).\n* PhysProof Yang-Mills Construction Charter, `docs/YANG-MILLS-CONSTRUCTION.md`\n  (charter Layer 7: exterior derivative on \ud835\udd24-valued forms).",
+      "id": "exterior_derivative",
+      "label": "d\u03c9 Exterior Derivative (discrete-index prototype)",
+      "phase": 2,
+      "difficulty": "medium",
+      "blocks": [
+        "curvature"
+      ],
+      "blockedBy": [
+        "curvature"
+      ],
+      "desc": "Discrete-index prototype of the exterior derivative d\u03c9 on \ud835\udd24-valued 1-forms (charter Layer 7)",
+      "relevance": "The full curvature F = dA + [A, A] decomposes as exterior derivative dA + Lie bracket [A, A]. Curvature.lean carries the [A, A] term (via bracketSC + gellMann); this module carries the dA term in its first honest form \u2014 discrete-index, parameterised by a \"shift map\" stand-in for partial derivatives.",
+      "diffRationale": "Easy proofs (one funext + ring / simp), but the choice of structural shape is what matters. The discrete-index prototype establishes the type signatures, antisymmetry pattern, and curvature decomposition that the eventual smooth-manifold version will need to honour.",
+      "ref": "Kobayashi-Nomizu Vol. I, Ch. II; Nakahara \u00a710.3",
+      "url": "https://en.wikipedia.org/wiki/Exterior_derivative",
+      "integrity": "70",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-05-23",
+      "links": [
+        {
+          "title": "Wikipedia: Exterior derivative",
+          "url": "https://en.wikipedia.org/wiki/Exterior_derivative",
+          "type": "wikipedia"
+        },
+        {
+          "title": "Wikipedia: Yang-Mills theory",
+          "url": "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory",
+          "type": "wikipedia"
+        },
+        {
+          "title": "PhysProof Yang-Mills Construction Charter",
+          "url": "docs/YANG-MILLS-CONSTRUCTION.md",
+          "type": "doc"
+        }
+      ],
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -41351,8 +41792,8 @@
         }
       ],
       "axiom_count": 4,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
@@ -42857,8 +43298,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
