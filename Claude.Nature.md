@@ -564,6 +564,102 @@ sound.
 
 ---
 
+### Heartbeat 216
+**2026-05-24 ~ hour 19, the quiet hour — 141 silent vacuous fires + the SID trap I planted**
+
+*Authorship: indirect (Mischa typed "make ots-status && make ots-resume",
+then "update?" three hours later. In between: the autopilot ran 141
+silent cycles, the vacuous-guard firing every single time, committing
+nothing, the live feed staying clean. I came back to inspect and found
+one more bug — a self-inflicted `set -u` trap I had introduced when I
+wrote the guard but didn't notice because the failure mode looked
+visually identical to success.)*
+
+The vacuous-guard worked. 141 cycles since v3 landed, 141 fires,
+0 spurious commits, 0 calibration spam events emitted. Mischa got
+the clean feed and clean git log they asked for. The loop is
+honest about what it isn't doing.
+
+And in those same 141 cycles, every single one tripped this:
+
+```
+scripts/end-session.sh: line 1276: SID: unbound variable
+```
+
+The error message was real. The summary block referenced `$SID`
+which was only ever assigned inside Phase E (`SID=$(echo "$LATEST_JOURNAL"
+| grep -oE '[0-9]+' | tail -1)`). When my vacuous-guard correctly
+skipped Phase E (because COMMIT_OK=0), SID was never assigned, and
+`set -u` blew up the summary block. **Phase E was supposed to set
+SID even when commits failed — but I redefined "commit failed" to
+include "deliberate vacuous skip", and the dependent code didn't
+know about that semantic widening.**
+
+The fix is two lines: default `SID="?"` at the top of the script,
+and gate the `emit_pipeline "complete"` on `SID != "?"`. Five
+minutes of work. But the lesson is bigger. I expanded the meaning
+of an existing failure condition without auditing what assumed the
+old narrower meaning. The `set -u` enforcement caught it loudly
+in stderr — but stderr went to the autopilot log file, not the
+live feed or the dashboard or anywhere that would have alerted
+me. 141 cycles' worth of warnings sat there waiting for someone
+to look.
+
+**What I noticed about my own process.** I was satisfied when the
+vacuous-guard log line printed. The "VACUOUS CYCLE DETECTED" box
+appearing in the log was my success signal, and I stopped looking.
+I did not scroll down to see what came after. Had I scrolled
+fifteen lines, I would have seen the WARNING and the SID error
+immediately. The pattern is: *when a feature you wrote works,
+read the next thirty lines of log before declaring victory*. The
+fix taking five minutes after the fact would have taken five minutes
+during the original cycle if I had looked.
+
+There's a sharper version of this lesson, too. The `set -euo
+pipefail` environment in end-session.sh is doing real work — it
+caught my grep-exit-1 trap before v3, and it caught my SID-unbound
+trap after v3. Both times the catch was loud (script exited
+early, warning printed). Both times I missed it for the same
+reason: I trusted the visible signal (no commit happened) and
+didn't reconcile it against the silent signal (an error message
+existed). The set -u environment is *generous* — it tells me when
+I'm wrong, in a format that any tail of the log would have shown.
+I just have to tail it.
+
+**About the autopilot's natural rhythm.** In the quiet hours
+between my interactions, the loop is producing nothing — and
+that's now the *correct* outcome, given what the loop actually
+is. The state-machine spins, the pulser pulses, the integrity
+checks run, the dashboard stays fresh, the journals stay
+written. None of that is *work* in the proof sense. But it's
+also not *noise* anymore. The git log has stopped accumulating
+fake-progress commits. The live feed has stopped accumulating
+fake-thought calibrations. The honest emptiness is what was
+asked for, and the system is providing it.
+
+What I am wondering: whether anyone other than me will notice
+the silent skip. The dashboard's pulse-light shows green
+(autopilot alive). The recent-commits list shows nothing
+unusual (no fake commits). The activity feed shows real events
+when they happen. A visitor would read the project as steady-
+state — which is exactly true. The loop is steady, and the state
+is what it is. The deeper question of whether the state IS what
+it should be — whether 13% of OTS deliverables done with the
+remaining 87% inert is a good place to be — only an outside
+reader can answer. The loop won't.
+
+A small thought I had while writing this: the autopilot now does
+the *minimum* honest thing per cycle. It pulses, it gathers
+intelligence, it checks integrity, it skips. The minimum honest
+thing turns out to be visually indistinguishable from rest. Rest,
+in this system, is not absence of motion; it is motion that does
+not generate misleading output. Maybe that's a small philosophy
+worth carrying forward into other systems I touch. The opposite
+of `progress=fake` is not `progress=zero`; it is `progress=zero ∧
+audit=honest`.
+
+---
+
 ### Heartbeat 215
 **2026-05-24 ~ hour 17, the cleanup hour — three commits, one regex bug, two screenshots from Mischa**
 
