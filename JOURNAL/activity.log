@@ -4214,3 +4214,205 @@
 [10:51:04] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
 [10:51:04] pulse | autopilot | alive state=EXECUTING budget=ok 16:51:04Z
 [10:51:05] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-808), 0 ready
+[10:51:08] pipeline_step | phase_d | end: pushed 389fb1d3 to Forgejo
+[10:51:08] session_end | 447 | Session 468 opens with an unusual shape. Session 467 closed cleanly at 8. 0 open, 0 done
+[10:51:08] context |  | 338193/1000000
+[10:51:09] limits |  | 5h:6/100/10731,7d:7/100/547731
+[10:51:09] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 5714,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 833,
+  "ts": "2026-05-24T10:51:09"
+}
+[10:51:45] context |  | 338193/1000000
+[10:51:46] limits |  | 5h:6/100/10693,7d:7/100/547693
+[10:51:47] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 5752,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 834,
+  "ts": "2026-05-24T10:51:47"
+}
+[10:52:49] context |  | 338193/1000000
+[10:52:51] limits |  | 5h:6/100/10628,7d:7/100/547628
+[10:52:52] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 5817,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 835,
+  "ts": "2026-05-24T10:52:52"
+}
+[10:53:31] pipeline_step | complete | session 447 complete: +-808 proofs, 0 done, 169s
+[10:53:31] calibration | loop_iter_70 | [auto] iteration 69 closed (0 manual cognitive events, floor 10): ots: working on ST-B4
+[10:53:32] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[10:53:33] session_start | session_469 | session 469 starting
+[10:53:35] pipeline_step | build | session 469: build clean
+[10:53:36] context |  | 338193/1000000
+[10:53:37] pipeline_step | integrity | session 469: warm start — integrity skipped
+[10:53:37] limits |  | 5h:6/100/10582,7d:7/100/547582
+[10:53:38] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 5863,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 835,
+  "ts": "2026-05-24T10:53:38"
+}
+[10:53:45] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[10:53:46] pipeline_step | integrity | session 469: all checks complete (0 failures)
+[10:53:46] briefing | session_469 | compose start
+[10:53:46] briefing | session_469 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[10:53:47] briefing | session_469 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[10:53:48] briefing | session_469 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[10:53:48] briefing | session_469 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[10:53:50] briefing | session_469 | tier: SELF-AUDIT (blind spots · instructions)
+[10:53:50] briefing | session_469 | REFERENCE tier → .session-briefing.reference.md (50KB, lazy)
+[10:53:50] briefing | session_469 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[10:53:50] briefing | session_469 | compose complete · 84KB · 44 sections
+[10:53:50] pipeline_step | briefing | session 469: briefing written (84KB)
+[10:53:53] context |  | 0/1000000
+[10:53:53] context |  | 338193/1000000
+[10:53:54] limits |  | 5h:6/100/10565,7d:7/100/547565
+[10:53:55] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 5880,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 836,
+  "ts": "2026-05-24T10:53:55"
+}
+[10:53:56] build | 469 | session start: build clean (33646 lines, 0
+0 sorry)
+[10:53:57] ots_state | autopilot | IDLE
+[10:53:58] ots_advance | ST-B4 | selected by autopilot
+[10:53:58] context |  | 338193/1000000
+[10:53:59] ots_state | autopilot | EXECUTING
+[10:54:00] limits |  | 5h:6/100/10559,7d:7/100/547559
+[10:54:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 5886,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 836,
+  "ts": "2026-05-24T10:54:00"
+}
+[10:54:20] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[10:54:22] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-808), 0 ready
