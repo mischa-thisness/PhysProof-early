@@ -1,8 +1,188 @@
 {
-  "generated": "2026-05-23T17:41:16.798515",
-  "total_scored": 3,
+  "generated": "2026-05-23T20:04:48.189951",
+  "total_scored": 14,
   "frontier_count": 0,
   "targets": [
+    {
+      "name": "timeOrderedProduct_causal_factorization_unconditional",
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "line": 322,
+      "kind": "theorem",
+      "difficulty": "trivial",
+      "score": 17,
+      "components": {
+        "base": 17,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 393,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 8,
+      "components": {
+        "base": 8,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "relative_cauchy_evolution_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 451,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 8,
+      "components": {
+        "base": 8,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "minkowski_recovers_poincare_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 503,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 8,
+      "components": {
+        "base": 8,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "distribution_extension_exists_unconditional",
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "line": 288,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 8,
+      "components": {
+        "base": 8,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "H0_global_sections_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 165,
+      "kind": "theorem",
+      "difficulty": "trivial",
+      "score": -3,
+      "components": {
+        "base": -3,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "H1_cech_blocked_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 214,
+      "kind": "theorem",
+      "difficulty": "trivial",
+      "score": -3,
+      "components": {
+        "base": -3,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "correspondence_falsifier_specified_to_H1_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 301,
+      "kind": "theorem",
+      "difficulty": "trivial",
+      "score": -3,
+      "components": {
+        "base": -3,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 143,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": -4,
+      "components": {
+        "base": -4,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
     {
       "name": "is_implies_ought_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -49,6 +229,46 @@
       "line": 150,
       "kind": "theorem",
       "difficulty": "permanent",
+      "score": -12,
+      "components": {
+        "base": -12,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "H2_cech_cornucopia_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 256,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": -12,
+      "components": {
+        "base": -12,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 342,
+      "kind": "theorem",
+      "difficulty": "unknown",
       "score": -12,
       "components": {
         "base": -12,

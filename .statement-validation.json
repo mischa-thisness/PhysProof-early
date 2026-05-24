@@ -1,12 +1,123 @@
 {
-  "generated": "2026-05-23T17:41:37.426541",
+  "generated": "2026-05-23T20:05:10.248015",
   "stats": {
-    "total": 0,
+    "total": 11,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 0,
+    "valid": 11,
     "duplicate_sets": 0
   },
-  "results": [],
+  "results": [
+    {
+      "name": "H0_global_sections_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 165,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem H0_global_sections_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H0_global_sections_axiom G classify) := by",
+      "goal_state": null
+    },
+    {
+      "name": "H1_cech_blocked_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 214,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem H1_cech_blocked_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H1_cech_blocked_axiom G classify) := by",
+      "goal_state": null
+    },
+    {
+      "name": "H2_cech_cornucopia_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 256,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem H2_cech_cornucopia_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H2_cech_cornucopia_axiom G classify) := by",
+      "goal_state": null
+    },
+    {
+      "name": "correspondence_falsifier_specified_to_H1_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 301,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem correspondence_falsifier_specified_to_H1_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_specified_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.specified) : Nonempty (correspondence_falsifier_specified_to_H1 G classify h_specified_nonempty) := by",
+      "goal_state": null
+    },
+    {
+      "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 342,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_axdis_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.axiomDischarged) : Nonempty (correspondence_falsifier_axiom_discharged_to_H2 G classify h_axdis_nonempty) := by",
+      "goal_state": null
+    },
+    {
+      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 393,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem haagKastler_is_lcqft_on_minkowski_unconditional (A : LocCovQFTTheory) (M_Mink : GlobHypSpacetime) : -- Honest recovery: there is a sub-algebra assignment witnessing the -- Haag-Kastler structure (isotony + locality + covariance) inside -- the LCQFT functor's action on Minkowski. Stated as a Sigma type -- because `subalg` is type-valued; functor data + embedding data -- carried as Type-level structure (not Prop). The honest content -- is in the embedding witness \u2014 the conditional-form `_i",
+      "goal_state": null
+    },
+    {
+      "name": "relative_cauchy_evolution_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 451,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem relative_cauchy_evolution_unconditional (A : LocCovQFTTheory) (M N : GlobHypSpacetime) (f : LocMorphism M N) (hf : IsCauchyMorphism M N f) : -- Honest claim: under the Cauchy hypothesis, every observable in N -- arises from one in M via the pushforward. This is the time-slice -- axiom's content, not a tautology about the identity morphism. \u2200 (b : A.algebra N), \u2203 (a : A.algebra M), A.push f a = b := by",
+      "goal_state": null
+    },
+    {
+      "name": "minkowski_recovers_poincare_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 503,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem minkowski_recovers_poincare_unconditional (A : LocCovQFTTheory) (M_Mink : GlobHypSpacetime) : -- Honest claim: there is a homomorphic representation of the -- self-LocMorphisms of M_Mink on its algebra. Composition of -- morphisms is reflected as composition of algebra-maps. \u2203 (\u03c1 : LocMorphism M_Mink M_Mink \u2192 (A.algebra M_Mink \u2192 A.algebra M_Mink)), -- Identity preservation: the identity morphism gives the identity map. (\u2200 (a : A.algebra M_Mink), \u03c1 (LocMorphism.id M_Mink) a = a) \u2227 -- Comp",
+      "goal_state": null
+    },
+    {
+      "name": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 143,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem latticeGapSurvivesContinuumLimit_unconditional (_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G] : \u2203 (gapBound : \u211d), 0 < gapBound \u2227 \u2203 (latticeGap : \u211d \u2192 \u211d), (\u2200 (a : \u211d), 0 < a \u2192 gapBound \u2264 latticeGap a) \u2227 (\u2200 (a : \u211d), 0 < a \u2192 0 < latticeGap a) := by",
+      "goal_state": null
+    },
+    {
+      "name": "distribution_extension_exists_unconditional",
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "line": 288,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem distribution_extension_exists_unconditional (T : SchwartzMap (Fin 4 \u2192 \u211d) \u211d \u2192L[\u211d] \u211d) : \u2203 (T' : SchwartzMap (Fin 4 \u2192 \u211d) \u211d \u2192L[\u211d] \u211d), \u2200 (\u03c6 : SchwartzMap (Fin 4 \u2192 \u211d) \u211d), (\u2203 \u03b5 > 0, \u2200 x : Fin 4 \u2192 \u211d, \u2016x\u2016 < \u03b5 \u2192 \u03c6 x = 0) \u2192 T' \u03c6 = T \u03c6 := by",
+      "goal_state": null
+    },
+    {
+      "name": "timeOrderedProduct_causal_factorization_unconditional",
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "line": 322,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem timeOrderedProduct_causal_factorization_unconditional : \u2203 (T\u2081 : ((Fin 4 \u2192 \u211d) \u2192 \u211d) \u2192 \u211d) (T\u2082 : ((Fin 4 \u2192 \u211d) \u00d7 (Fin 4 \u2192 \u211d) \u2192 \u211d) \u2192 \u211d), (\u2203 f\u2080 : (Fin 4 \u2192 \u211d) \u2192 \u211d, T\u2081 f\u2080 \u2260 0) \u2227 (\u2200 (f\u2081 f\u2082 : (Fin 4 \u2192 \u211d) \u2192 \u211d) (x y : Fin 4 \u2192 \u211d), causallyPrecedes x y \u2192 T\u2082 (fun p => f\u2081 p.1 * f\u2082 p.2) = T\u2081 f\u2081 * T\u2081 f\u2082) := by",
+      "goal_state": null
+    }
+  ],
   "duplicates": {}
 }

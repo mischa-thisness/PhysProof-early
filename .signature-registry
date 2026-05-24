@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-23T17:41:14.618430",
+  "generated": "2026-05-23T20:04:45.945518",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -520,11 +520,11 @@
       "hash": "33df23d457b27065"
     },
     "killingForm": {
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1308,
+      "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+      "line": 93,
       "kind": "def",
-      "signature": "noncomputable def killingForm (n : \u2115) (X Y : LieAlg n) : \u211d := 2 * (n : \u211d) * (Matrix.trace (X.val * Y.val)).re /",
-      "hash": "0381a784e1a3743a"
+      "signature": "noncomputable def killingForm (X Y : Fin 8 \u2192 \u211d) : \u211d := \u2211 k, (bracketSC gellMann X (bracketSC gellMann Y (e8 k))) k /-! ## Pinned values on the Cartan plane -/ /",
+      "hash": "31f3756bf698c5ab"
     },
     "UnitaryGroup": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -12720,19 +12720,61 @@
       "signature": "abbrev ClassifierRestriction := Module \u2192 List (String \u00d7 ProofKind)",
       "hash": "e7c7319a164c58a6"
     },
+    "H0_global_sections_unconditional": {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 165,
+      "kind": "theorem",
+      "signature": "theorem H0_global_sections_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H0_global_sections_axiom G classify)",
+      "hash": "c51ea199925df218"
+    },
+    "H1_cech_blocked_unconditional": {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 214,
+      "kind": "theorem",
+      "signature": "theorem H1_cech_blocked_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H1_cech_blocked_axiom G classify)",
+      "hash": "92c622c1f01bea25"
+    },
+    "H2_cech_cornucopia_unconditional": {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 256,
+      "kind": "theorem",
+      "signature": "theorem H2_cech_cornucopia_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H2_cech_cornucopia_axiom G classify)",
+      "hash": "81fa6d4616df302f"
+    },
+    "correspondence_falsifier_specified_to_H1_unconditional": {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 301,
+      "kind": "theorem",
+      "signature": "theorem correspondence_falsifier_specified_to_H1_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_specified_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.specified) : Nonempty (correspondence_falsifier_specified_to_H1 G classify h_specified_nonempty)",
+      "hash": "d1be2e5e7c14455a"
+    },
+    "correspondence_falsifier_axiom_discharged_to_H2_unconditional": {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 342,
+      "kind": "theorem",
+      "signature": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_axdis_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.axiomDischarged) : Nonempty (correspondence_falsifier_axiom_discharged_to_H2 G classify h_axdis_nonempty)",
+      "hash": "e1dc71a6b5c0a6aa"
+    },
     "SheafOfSorriesAgenda": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 224,
+      "line": 372,
       "kind": "structure",
       "signature": "structure SheafOfSorriesAgenda where /",
       "hash": "53110347d876bb4a"
     },
     "registeredClaims": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 237,
+      "line": 385,
       "kind": "def",
       "signature": "def registeredClaims : List String := [ \"H0_global_sections_axiom\" , \"H1_cech_blocked_axiom\" , \"H2_cech_cornucopia_axiom\" , \"correspondence_falsifier_specified_to_H1\" , \"correspondence_falsifier_axiom_discharged_to_H2\" ] example : registeredClaims.length = 5",
       "hash": "b49a43657fa0d53a"
+    },
+    "registeredUnconditionalCompanions": {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 401,
+      "kind": "def",
+      "signature": "def registeredUnconditionalCompanions : List String := [ \"H0_global_sections_unconditional\" , \"H1_cech_blocked_unconditional\" , \"H2_cech_cornucopia_unconditional\" , \"correspondence_falsifier_specified_to_H1_unconditional\" , \"correspondence_falsifier_axiom_discharged_to_H2_unconditional\" ] example : registeredUnconditionalCompanions.length = 5",
+      "hash": "bf63b989e5956047"
     },
     "HasType": {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
@@ -17144,6 +17186,69 @@
       "signature": "theorem gellMannFieldStrengthBracket_ne_zero : gellMannFieldStrengthBracket (fun \u03bc => if \u03bc = 0 then e8 0 else e8 1) 0 1 \u2260 0",
       "hash": "57494743f5050669"
     },
+    "Form1": {
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "line": 86,
+      "kind": "abbrev",
+      "signature": "abbrev Form1 (n : \u2115) : Type := Fin 4 \u2192 (Fin n \u2192 \u211d) /",
+      "hash": "c0cb11bba7e40377"
+    },
+    "Form2": {
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "line": 93,
+      "kind": "abbrev",
+      "signature": "abbrev Form2 (n : \u2115) : Type := Fin 4 \u2192 Fin 4 \u2192 (Fin n \u2192 \u211d) /",
+      "hash": "e4654efb73182c0e"
+    },
+    "isAntisym2": {
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "line": 101,
+      "kind": "def",
+      "signature": "def isAntisym2 {n : \u2115} (F : Form2 n) : Prop := \u2200 \u03bc \u03bd, F \u03bc \u03bd = -F \u03bd \u03bc /-! ### Discrete exterior derivative `dA` -/ /",
+      "hash": "320d4c69da28be0a"
+    },
+    "dAt": {
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "line": 116,
+      "kind": "def",
+      "signature": "def dAt {n : \u2115} (dop : Fin 4 \u2192 (Fin n \u2192 \u211d) \u2192 (Fin n \u2192 \u211d)) (A : Form1 n) : Form2 n",
+      "hash": "0e0ebad1bd882386"
+    },
+    "dAt_antisym": {
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "line": 126,
+      "kind": "theorem",
+      "signature": "theorem dAt_antisym {n : \u2115} (dop : Fin 4 \u2192 (Fin n \u2192 \u211d) \u2192 (Fin n \u2192 \u211d)) (A : Form1 n) : isAntisym2 (dAt dop A)",
+      "hash": "89cab02cae0af22f"
+    },
+    "Fcurv": {
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "line": 149,
+      "kind": "def",
+      "signature": "noncomputable def Fcurv (dop : Fin 4 \u2192 (Fin 8 \u2192 \u211d) \u2192 (Fin 8 \u2192 \u211d)) (A : Form1 8) : Form2 8",
+      "hash": "1d22f4057bc1ba9c"
+    },
+    "Fcurv_antisym": {
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "line": 161,
+      "kind": "theorem",
+      "signature": "theorem Fcurv_antisym (dop : Fin 4 \u2192 (Fin 8 \u2192 \u211d) \u2192 (Fin 8 \u2192 \u211d)) (A : Form1 8) : isAntisym2 (Fcurv dop A)",
+      "hash": "0844249714025070"
+    },
+    "Fcurv_zero_shift_eq_bracket": {
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "line": 181,
+      "kind": "theorem",
+      "signature": "theorem Fcurv_zero_shift_eq_bracket (A : Form1 8) (\u03bc \u03bd : Fin 4) : Fcurv (fun _ _ => 0) A \u03bc \u03bd = bracketSC gellMann (A \u03bc) (A \u03bd)",
+      "hash": "cce1452609ed9094"
+    },
+    "Fcurv_constant_isospin_example": {
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "line": 199,
+      "kind": "theorem",
+      "signature": "theorem Fcurv_constant_isospin_example : Fcurv (fun _ _ => 0) (fun \u03bc : Fin 4 => if \u03bc = 0 then e8 0 else if \u03bc = 1 then e8 1 else fun _ => 0) 0 1 = e8 2",
+      "hash": "775e01e2b18ba28a"
+    },
     "gaugeSetoid": {
       "file": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
       "line": 99,
@@ -17353,6 +17458,48 @@
       "kind": "theorem",
       "signature": "theorem gribov_no_global_gauge (\u03c4 : TopologicalSpace (ConnectionForm G P M PB)) (hG : \u00ac \u2200 (g h : G), g * h = h * g) : \u00ac \u2203 (S : Set (ConnectionForm G P M PB)), IsContinuousGaugeSlice \u03c4 S",
       "hash": "143094bc5a713a3f"
+    },
+    "T3": {
+      "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+      "line": 73,
+      "kind": "def",
+      "signature": "noncomputable def T3 : Fin 8 \u2192 \u211d := e8 2 /",
+      "hash": "a0de7afbce452b74"
+    },
+    "e7": {
+      "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+      "line": 77,
+      "kind": "def",
+      "signature": "noncomputable def e7 : Fin 8 \u2192 \u211d := e8 7 /-! ## The Killing form `killingForm X Y",
+      "hash": "d8674e2250aa8388"
+    },
+    "killingForm_T3_T3": {
+      "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+      "line": 104,
+      "kind": "theorem",
+      "signature": "theorem killingForm_T3_T3 : killingForm T3 T3 = -3 := by unfold killingForm T3 rw [Fin.sum_univ_eight] simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] norm_num /",
+      "hash": "18c08a2d30bc4dba"
+    },
+    "killingForm_e7_e7": {
+      "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+      "line": 114,
+      "kind": "theorem",
+      "signature": "theorem killingForm_e7_e7 : killingForm e7 e7 = -9 := by unfold killingForm e7 rw [Fin.sum_univ_eight] simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] norm_num /",
+      "hash": "c5855bc5af7f0c20"
+    },
+    "killingForm_T3_e7": {
+      "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+      "line": 130,
+      "kind": "theorem",
+      "signature": "theorem killingForm_T3_e7 : killingForm T3 e7 = 0 := by unfold killingForm T3 e7 rw [Fin.sum_univ_eight] simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] norm_num /-! ## Structural consequence: the Cartan plane is Killing-orthogonal -/ /",
+      "hash": "063edc792abf089e"
+    },
+    "killingForm_cartan_diagonal": {
+      "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+      "line": 146,
+      "kind": "theorem",
+      "signature": "theorem killingForm_cartan_diagonal : killingForm T3 T3 = -3 \u2227 killingForm e7 e7 = -9 \u2227 killingForm T3 e7 = 0",
+      "hash": "0ac99d16081e0fc4"
     },
     "PrincipalBundle": {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
@@ -20665,19 +20812,40 @@
       "signature": "theorem haagKastler_is_lcqft_on_minkowski :",
       "hash": "7b294de0cc1ff127"
     },
+    "haagKastler_is_lcqft_on_minkowski_unconditional": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 393,
+      "kind": "theorem",
+      "signature": "theorem haagKastler_is_lcqft_on_minkowski_unconditional (A : LocCovQFTTheory) (M_Mink : GlobHypSpacetime) :",
+      "hash": "9122f46ce7fda083"
+    },
     "relative_cauchy_evolution": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 387,
+      "line": 427,
       "kind": "theorem",
       "signature": "theorem relative_cauchy_evolution (A : LocCovQFTTheory) (M : GlobHypSpacetime) :",
       "hash": "f6207746a9680d93"
     },
+    "relative_cauchy_evolution_unconditional": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 451,
+      "kind": "theorem",
+      "signature": "theorem relative_cauchy_evolution_unconditional (A : LocCovQFTTheory) (M N : GlobHypSpacetime) (f : LocMorphism M N) (hf : IsCauchyMorphism M N f) :",
+      "hash": "550f1cf6b7230021"
+    },
     "minkowski_recovers_poincare": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 403,
+      "line": 478,
       "kind": "theorem",
       "signature": "theorem minkowski_recovers_poincare (A : LocCovQFTTheory) (M : GlobHypSpacetime) (f : LocMorphism M M) :",
       "hash": "d7cdff1195141eba"
+    },
+    "minkowski_recovers_poincare_unconditional": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 503,
+      "kind": "theorem",
+      "signature": "theorem minkowski_recovers_poincare_unconditional (A : LocCovQFTTheory) (M_Mink : GlobHypSpacetime) :",
+      "hash": "a415bcbc8809239e"
     },
     "EuclideanSpace4": {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
@@ -22197,6 +22365,13 @@
       "kind": "theorem",
       "signature": "theorem latticeGapSurvivesContinuumLimit (gapBound : \u211d) (hbound : 0 < gapBound) (latticeGap : \u211d \u2192 \u211d) (huniform : \u2200 (a : \u211d), 0 < a \u2192 gapBound \u2264 latticeGap a) : \u2200 (a : \u211d), 0 < a \u2192 0 < latticeGap a",
       "hash": "e65176be9d410a27"
+    },
+    "latticeGapSurvivesContinuumLimit_unconditional": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 143,
+      "kind": "theorem",
+      "signature": "theorem latticeGapSurvivesContinuumLimit_unconditional (_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G] : \u2203 (gapBound : \u211d), 0 < gapBound \u2227 \u2203 (latticeGap : \u211d \u2192 \u211d), (\u2200 (a : \u211d), 0 < a \u2192 gapBound \u2264 latticeGap a) \u2227 (\u2200 (a : \u211d), 0 < a \u2192 0 < latticeGap a)",
+      "hash": "245c46fad2c1578c"
     },
     "BlockSpinTransformation": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
@@ -24311,6 +24486,20 @@
       "kind": "def",
       "signature": "noncomputable def timeOrderedProduct (_n : \u2115) : (EuclideanSpace \u211d (Fin (4 * _n)) \u2192 \u211d) \u2192 \u211d",
       "hash": "4e36f141fa6d826d"
+    },
+    "distribution_extension_exists_unconditional": {
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "line": 288,
+      "kind": "theorem",
+      "signature": "theorem distribution_extension_exists_unconditional (T : SchwartzMap (Fin 4 \u2192 \u211d) \u211d \u2192L[\u211d] \u211d) : \u2203 (T' : SchwartzMap (Fin 4 \u2192 \u211d) \u211d \u2192L[\u211d] \u211d), \u2200 (\u03c6 : SchwartzMap (Fin 4 \u2192 \u211d) \u211d), (\u2203 \u03b5 > 0, \u2200 x : Fin 4 \u2192 \u211d, \u2016x\u2016 < \u03b5 \u2192 \u03c6 x = 0) \u2192 T' \u03c6 = T \u03c6",
+      "hash": "d22d21d3c1ef3dd7"
+    },
+    "timeOrderedProduct_causal_factorization_unconditional": {
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "line": 322,
+      "kind": "theorem",
+      "signature": "theorem timeOrderedProduct_causal_factorization_unconditional : \u2203 (T\u2081 : ((Fin 4 \u2192 \u211d) \u2192 \u211d) \u2192 \u211d) (T\u2082 : ((Fin 4 \u2192 \u211d) \u00d7 (Fin 4 \u2192 \u211d) \u2192 \u211d) \u2192 \u211d), (\u2203 f\u2080 : (Fin 4 \u2192 \u211d) \u2192 \u211d, T\u2081 f\u2080 \u2260 0) \u2227 (\u2200 (f\u2081 f\u2082 : (Fin 4 \u2192 \u211d) \u2192 \u211d) (x y : Fin 4 \u2192 \u211d), causallyPrecedes x y \u2192 T\u2082 (fun p => f\u2081 p.1 * f\u2082 p.2) = T\u2081 f\u2081 * T\u2081 f\u2082)",
+      "hash": "5d1dd7cf0d0911b5"
     },
     "quadraticCasimir_SU2": {
       "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",

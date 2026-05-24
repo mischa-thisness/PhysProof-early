@@ -1,13 +1,14 @@
 {
-  "generated": "2026-05-23T23:41:35.442165+00:00",
+  "generated": "2026-05-24T02:05:07.525863+00:00",
   "stats": {
-    "companions_total": 53,
+    "companions_total": 64,
     "by_classification": {
       "axiom-shim": 27,
-      "smuggle-only": 5,
+      "smuggle-only": 8,
       "type-equivalent": 3,
       "specification": 12,
-      "no-conditional": 6
+      "no-conditional": 12,
+      "kind-divergent": 2
     },
     "orphan_specified_count": 1
   },
@@ -53,6 +54,99 @@
         "classification": "smuggle-only"
       },
       "discovery_source": "sorry-db-suffix"
+    },
+    {
+      "pair_name": "H0_global_sections",
+      "conditional": {
+        "name": "H0_global_sections",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "H0_global_sections_unconditional",
+        "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+        "line": 165,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "G",
+          "classify"
+        ],
+        "conclusion_preview": "Nonempty (H0_global_sections_axiom G classify)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "H1_cech_blocked",
+      "conditional": {
+        "name": "H1_cech_blocked",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "H1_cech_blocked_unconditional",
+        "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+        "line": 214,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "G",
+          "classify"
+        ],
+        "conclusion_preview": "Nonempty (H1_cech_blocked_axiom G classify)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "H2_cech_cornucopia",
+      "conditional": {
+        "name": "H2_cech_cornucopia",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "H2_cech_cornucopia_unconditional",
+        "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+        "line": 256,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "G",
+          "classify"
+        ],
+        "conclusion_preview": "Nonempty (H2_cech_cornucopia_axiom G classify)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "sorry-db-tag"
     },
     {
       "pair_name": "KraftInequalityHolds.placeholder",
@@ -525,6 +619,70 @@
       "discovery_source": "source-only"
     },
     {
+      "pair_name": "correspondence_falsifier_axiom_discharged_to_H2",
+      "conditional": {
+        "name": "correspondence_falsifier_axiom_discharged_to_H2",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+        "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+        "line": 342,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "G",
+          "classify",
+          "h_axdis_nonempty"
+        ],
+        "conclusion_preview": "Nonempty (correspondence_falsifier_axiom_discharged_to_H2\n      G classify h_axdis_nonempty)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "correspondence_falsifier_specified_to_H1",
+      "conditional": {
+        "name": "correspondence_falsifier_specified_to_H1",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "correspondence_falsifier_specified_to_H1_unconditional",
+        "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+        "line": 301,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "G",
+          "classify",
+          "h_specified_nonempty"
+        ],
+        "conclusion_preview": "Nonempty (correspondence_falsifier_specified_to_H1\n      G classify h_specified_nonempty)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "sorry-db-tag"
+    },
+    {
       "pair_name": "cpt_implies_equal_masses",
       "conditional": {
         "name": "cpt_implies_equal_masses",
@@ -630,6 +788,50 @@
         "classification": "specification"
       },
       "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "distribution_extension_exists",
+      "conditional": {
+        "name": "distribution_extension_exists",
+        "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+        "line": 206,
+        "kind": "genuine",
+        "hypotheses": [
+          "T",
+          "T'"
+        ],
+        "conclusion_preview": "Fin 4 \u2192 \u211d, x \u2260 0 \u2192 T' x = T x"
+      },
+      "unconditional": {
+        "name": "distribution_extension_exists_unconditional",
+        "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+        "line": 288,
+        "status": "open",
+        "tags": [],
+        "hypotheses": [
+          "0,",
+          ">",
+          "T",
+          "T'",
+          "x",
+          "\u03b5",
+          "\u03c6",
+          "\u2200",
+          "\u2203"
+        ],
+        "conclusion_preview": "\u2203 (T' : SchwartzMap (Fin 4 \u2192 \u211d) \u211d \u2192L[\u211d] \u211d),\n      \u2200 (\u03c6 : SchwartzMap (Fin 4 \u2192 \u211d) \u211d),\n        (\u2203 \u03b5 > 0, \u2200 x : Fin 4 \u2192 \u211d, "
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [
+          "T",
+          "T'"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "kind-divergent"
+      },
+      "discovery_source": "sorry-db-suffix"
     },
     {
       "pair_name": "entanglement_is_geometry",
@@ -896,6 +1098,52 @@
       "discovery_source": "sorry-db-tag"
     },
     {
+      "pair_name": "haagKastler_is_lcqft_on_minkowski",
+      "conditional": {
+        "name": "haagKastler_is_lcqft_on_minkowski",
+        "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "line": 364,
+        "kind": "genuine",
+        "hypotheses": [
+          "A",
+          "M",
+          "a",
+          "f",
+          "g"
+        ],
+        "conclusion_preview": "M \u2192 M is\n    -- compatible with composition and identity.\n    \u2200 (A : LocCovQFTTheory) (M : GlobHypSpacetime)\n      (f g "
+      },
+      "unconditional": {
+        "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+        "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "line": 393,
+        "status": "open",
+        "tags": [],
+        "hypotheses": [
+          "A",
+          "M_Mink",
+          "subalg",
+          "\u03a3"
+        ],
+        "conclusion_preview": "there is a sub-algebra assignment witnessing the\n    -- Haag-Kastler structure (isotony + locality + covariance) inside\n"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "M",
+          "a",
+          "f",
+          "g"
+        ],
+        "shared_hypotheses": [
+          "A"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
+    {
       "pair_name": "holographic_principle",
       "conditional": {
         "name": "holographic_principle",
@@ -1024,6 +1272,54 @@
         "classification": "axiom-shim"
       },
       "discovery_source": "sorry-db-suffix"
+    },
+    {
+      "pair_name": "latticeGapSurvivesContinuumLimit",
+      "conditional": {
+        "name": "latticeGapSurvivesContinuumLimit",
+        "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+        "line": 91,
+        "kind": "?",
+        "hypotheses": [
+          "a",
+          "gapBound",
+          "hbound",
+          "huniform",
+          "latticeGap"
+        ],
+        "conclusion_preview": "\u2200 (a : \u211d), 0 < a \u2192 0 < latticeGap a"
+      },
+      "unconditional": {
+        "name": "latticeGapSurvivesContinuumLimit_unconditional",
+        "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+        "line": 143,
+        "status": "open",
+        "tags": [
+          "honest-unconditional"
+        ],
+        "hypotheses": [
+          "a",
+          "gapBound",
+          "latticeGap",
+          "\u2200"
+        ],
+        "conclusion_preview": "\u2203 (gapBound : \u211d), 0 < gapBound \u2227\n      \u2203 (latticeGap : \u211d \u2192 \u211d),\n        (\u2200 (a : \u211d), 0 < a \u2192 gapBound \u2264 latticeGap a) \u2227\n  "
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "hbound",
+          "huniform"
+        ],
+        "shared_hypotheses": [
+          "a",
+          "gapBound",
+          "latticeGap"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "sorry-db-tag"
     },
     {
       "pair_name": "lattice_to_wightman",
@@ -1162,6 +1458,55 @@
         "classification": "axiom-shim"
       },
       "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "minkowski_recovers_poincare",
+      "conditional": {
+        "name": "minkowski_recovers_poincare",
+        "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "line": 478,
+        "kind": "genuine",
+        "hypotheses": [
+          "A",
+          "M",
+          "a",
+          "b",
+          "f"
+        ],
+        "conclusion_preview": "-- Poincar\u00e9 automorphisms of Minkowski induce automorphisms of A(M)\n    \u2200 (a : A.algebra M), \u2203 (b : A.algebra M),\n      "
+      },
+      "unconditional": {
+        "name": "minkowski_recovers_poincare_unconditional",
+        "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "line": 503,
+        "status": "open",
+        "tags": [],
+        "hypotheses": [
+          "A",
+          "M_Mink",
+          "a",
+          "f",
+          "g",
+          "\u03c1",
+          "\u2200"
+        ],
+        "conclusion_preview": "a homomorphism on the morphism monoid.\n      (\u2200 (f g : LocMorphism M_Mink M_Mink) (a : A.algebra M_Mink),\n         \u03c1 (Lo"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "M",
+          "b"
+        ],
+        "shared_hypotheses": [
+          "A",
+          "a",
+          "f"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "sorry-db-suffix"
     },
     {
       "pair_name": "neural_extends_bf_gap_detection",
@@ -1376,6 +1721,52 @@
         "classification": "axiom-shim"
       },
       "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "relative_cauchy_evolution",
+      "conditional": {
+        "name": "relative_cauchy_evolution",
+        "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "line": 427,
+        "kind": "genuine",
+        "hypotheses": [
+          "A",
+          "M",
+          "a",
+          "b"
+        ],
+        "conclusion_preview": "-- A metric perturbation induces an automorphism of the observable algebra A(M)\n    \u2200 (a : A.algebra M), \u2203 (b : A.algebr"
+      },
+      "unconditional": {
+        "name": "relative_cauchy_evolution_unconditional",
+        "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "line": 451,
+        "status": "open",
+        "tags": [],
+        "hypotheses": [
+          "A",
+          "M",
+          "N",
+          "a",
+          "b",
+          "f",
+          "hf"
+        ],
+        "conclusion_preview": "under the Cauchy hypothesis, every observable in N\n    -- arises from one in M via the pushforward. This is the time-sli"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [
+          "A",
+          "M",
+          "a",
+          "b"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "kind-divergent"
+      },
+      "discovery_source": "sorry-db-suffix"
     },
     {
       "pair_name": "spectralGapMatrix_continuous",
@@ -1910,6 +2301,40 @@
         "witness_axioms": [],
         "is_specified_conditional": false,
         "classification": "smuggle-only"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
+    {
+      "pair_name": "timeOrderedProduct_causal_factorization",
+      "conditional": {
+        "name": "timeOrderedProduct_causal_factorization",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "timeOrderedProduct_causal_factorization_unconditional",
+        "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+        "line": 322,
+        "status": "open",
+        "tags": [],
+        "hypotheses": [
+          "T\u2081",
+          "T\u2082",
+          "f\u2080",
+          "f\u2081",
+          "f\u2082",
+          "\u2200",
+          "\u2203"
+        ],
+        "conclusion_preview": "\u2203 (T\u2081 : ((Fin 4 \u2192 \u211d) \u2192 \u211d) \u2192 \u211d)\n      (T\u2082 : ((Fin 4 \u2192 \u211d) \u00d7 (Fin 4 \u2192 \u211d) \u2192 \u211d) \u2192 \u211d),\n      (\u2203 f\u2080 : (Fin 4 \u2192 \u211d) \u2192 \u211d, T\u2081 f\u2080 \u2260 "
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
       },
       "discovery_source": "sorry-db-suffix"
     },

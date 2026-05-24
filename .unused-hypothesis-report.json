@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-23T23:41:34.088607+00:00",
+  "generated": "2026-05-24T02:05:05.930324+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -198,6 +198,17 @@
       "total_hypotheses": 1,
       "confidence": "high",
       "proof_preview": "by                                            have hTsym : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa   have hTsa : IsSelfAdjoint T := hTsym.isSelfAdjoint   have hTpos "
+    },
+    {
+      "name": "relative_cauchy_evolution_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 451,
+      "unused": [
+        "hf"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "high",
+      "proof_preview": "by   sorry"
     },
     {
       "name": "spectralGenerator_extends",
@@ -1189,9 +1200,9 @@
     }
   ],
   "stats": {
-    "total_findings": 105,
+    "total_findings": 106,
     "findings_with_3plus": 7,
-    "high_confidence": 20,
+    "high_confidence": 21,
     "low_confidence": 85,
     "high_confidence_3plus": 3
   }
