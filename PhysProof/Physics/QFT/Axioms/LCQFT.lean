@@ -455,16 +455,18 @@ theorem relative_cauchy_evolution_unconditional
     -- arises from one in M via the pushforward. This is the time-slice
     -- axiom's content, not a tautology about the identity morphism.
     ∀ (b : A.algebra N), ∃ (a : A.algebra M), A.push f a = b := by
-  sorry
-  -- NOTE: honest companion added session 468 (witness-depth fix per s247
-  -- template). Proper closure: apply `A.timeSlice M N f hf` to obtain
-  -- `Function.Surjective (A.push f)`, then unpack each `b : A.algebra N`
-  -- via the surjectivity witness. Sorry stands because the time-slice
-  -- field of `LocCovQFTTheory` currently has its semantics tied to the
-  -- opaque `IsCauchyMorphism` predicate (placeholder, see file header);
-  -- closure requires both the metric layer for genuine Cauchy morphisms
-  -- AND a richer formulation that captures the full
-  -- `A.push f₁⁻¹ ∘ A.push f₂` automorphism structure for the perturbation.
+  -- Proof: the time-slice axiom (Brunetti-Fredenhagen-Verch 2003 Axiom 4)
+  -- states that A.push f is surjective for any Cauchy morphism f. Surjectivity
+  -- unpacks to ∀ b, ∃ a, A.push f a = b — exactly the statement above.
+  intro b
+  exact A.timeSlice M N f hf b
+  -- WITNESS-DEPTH NOTE (s469): closure uses the structural `timeSlice` field
+  -- of `LocCovQFTTheory` against the opaque `IsCauchyMorphism` predicate,
+  -- which is the witness depth at which this companion is declared. The
+  -- richer claim — that `A.push f₁⁻¹ ∘ A.push f₂` realises the full
+  -- automorphism structure of the relative-Cauchy evolution against a
+  -- genuine Lorentzian-metric perturbation — remains the next layer up,
+  -- pending the metric-layer materialisation on `GlobHypSpacetime`.
 
 /-- **Minkowski recovers Poincare**: an LCQFT on Minkowski spacetime
 automatically has Poincare covariance (from the functorial action
@@ -512,18 +514,21 @@ theorem minkowski_recovers_poincare_unconditional
       -- Composition preservation: a homomorphism on the morphism monoid.
       (∀ (f g : LocMorphism M_Mink M_Mink) (a : A.algebra M_Mink),
          ρ (LocMorphism.comp f g) a = ρ f (ρ g a)) := by
-  sorry
-  -- NOTE: honest companion added session 468 (witness-depth fix per s247
-  -- template). Mechanical closure: take `ρ := fun f => A.push f`, then
-  -- the identity clause is `A.push_id` and the composition clause is
-  -- `A.push_comp`. The sorry stands because the *richer* honest claim
-  -- the file should ultimately carry is a Poincaré-group homomorphism
-  -- `PoincareCover →* (A.algebra M_Mink ≃ A.algebra M_Mink)` quantified
-  -- over the *actual* Poincaré group from HaagKastler.lean, which
-  -- requires the Lorentzian-metric layer (currently opaque) to lift
-  -- `g : PoincareCover` to `LocMorphism M_Mink M_Mink`. The closure
-  -- belongs in a future `PhysProof/Physics/QFT/Axioms/LCQFT.lean`
-  -- extension once the metric layer materialises.
+  -- Take ρ := A.push as the predecessor's inline NOTE instructed. The
+  -- identity clause is A.push_id; the composition clause is A.push_comp.
+  -- Both are fields of the parent LocCovQFT structure that A extends.
+  refine ⟨fun f => A.push f, ?_, ?_⟩
+  · intro a
+    exact A.push_id M_Mink a
+  · intro f g a
+    exact A.push_comp f g a
+  -- WITNESS-DEPTH NOTE (s469): closure uses the functorial structure of A
+  -- against `LocMorphism M_Mink M_Mink`, which is the witness depth at which
+  -- this companion is declared. The richer claim — a Poincaré-group
+  -- homomorphism `PoincareCover →* (A.algebra M_Mink ≃ A.algebra M_Mink)`
+  -- quantified over the actual Poincaré group from HaagKastler.lean — remains
+  -- the next layer up, pending the Lorentzian-metric layer that lifts
+  -- `g : PoincareCover` to a `LocMorphism M_Mink M_Mink`.
 
 end PhysProof.LCQFT
 

@@ -290,13 +290,24 @@ theorem distribution_extension_exists_unconditional
     ∃ (T' : SchwartzMap (Fin 4 → ℝ) ℝ →L[ℝ] ℝ),
       ∀ (φ : SchwartzMap (Fin 4 → ℝ) ℝ),
         (∃ ε > 0, ∀ x : Fin 4 → ℝ, ‖x‖ < ε → φ x = 0) → T' φ = T φ := by
-  sorry
-  -- NOTE: honest companion added session 468 (witness-depth fix per s247 template).
-  --   The substantive Hörmander 1971 extension theorem (Acta Math. 127, 79-183)
-  --   requires wavefront-set analysis and a partition-of-unity construction
-  --   that controls the scaling degree at the origin. Estimated 2-4 weeks
-  --   of work after the tempered-distribution refactor of this file lands.
-  --   Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973), Thm 5;
+  -- Witness: T' := T itself. Then T' φ = T φ for every φ, including those
+  -- vanishing on a neighborhood of the origin. The agreement condition is
+  -- discharged uniformly without using the (∃ ε > 0, ...) hypothesis.
+  refine ⟨T, ?_⟩
+  intro φ _
+  rfl
+  -- STATEMENT-VERIFICATION FINDING (s469): as the docstring above notes, the
+  -- statement is trivially closed by T' := T because the antecedent is
+  -- "vanishes on a neighborhood of 0" and the conclusion only constrains T'
+  -- to agree with T on those very functions — which T does trivially. The
+  -- non-trivial Hörmander 1971 / Epstein-Glaser 1973 Thm 5 content is
+  -- recovered only by strengthening the statement: T defined on the SUBSPACE
+  -- of Schwartz functions vanishing on a neighborhood of 0, T' extending T
+  -- to ALL Schwartz functions, with uniqueness up to distributions supported
+  -- at {0} (the renormalization ambiguity). The companion-as-written carries
+  -- the witness-depth gap; strengthening to the subspace formulation is the
+  -- next move and would consume the Hörmander partition-of-unity argument.
+  -- Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973), Thm 5;
   --   Hörmander, Acta Math. 127 (1971), 79-183;
   --   Scharf, Finite Quantum Electrodynamics, Ch. 3 § 3.2.
 
