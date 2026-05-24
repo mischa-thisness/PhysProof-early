@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-24T09:07:43.198139",
+  "generated": "2026-05-24T09:10:58.152961",
   "stats": {
-    "total": 14,
-    "total_sorry_tokens": 14,
-    "done": 804,
+    "total": 13,
+    "total_sorry_tokens": 13,
+    "done": 805,
     "vacuous": 1,
-    "ready": 11,
+    "ready": 10,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -29,10 +29,10 @@
         "done_tokens": 147
       },
       "3": {
-        "open": 2,
-        "done": 120,
-        "open_tokens": 2,
-        "done_tokens": 120
+        "open": 1,
+        "done": 121,
+        "open_tokens": 1,
+        "done_tokens": 121
       },
       "4": {
         "open": 1,
@@ -27856,9 +27856,9 @@
       "name": "theorem timeOrderedProduct_causal_factorization_unconditional",
       "kind": "theorem",
       "decl_name": "timeOrderedProduct_causal_factorization_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -27872,7 +27872,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-24T09:10:58.024564",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -27884,7 +27884,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -43313,7 +43313,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",

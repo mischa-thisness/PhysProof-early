@@ -1,10 +1,10 @@
 {
-  "generated": "2026-05-24T09:08:04.907147",
+  "generated": "2026-05-24T09:11:20.425512",
   "stats": {
-    "total": 11,
+    "total": 10,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 11,
+    "valid": 10,
     "duplicate_sets": 0
   },
   "results": [
@@ -106,16 +106,6 @@
       "verdict": "VALID",
       "findings": [],
       "extracted_signature": "theorem distribution_extension_exists_unconditional (T : SchwartzMap (Fin 4 \u2192 \u211d) \u211d \u2192L[\u211d] \u211d) : \u2203 (T' : SchwartzMap (Fin 4 \u2192 \u211d) \u211d \u2192L[\u211d] \u211d), \u2200 (\u03c6 : SchwartzMap (Fin 4 \u2192 \u211d) \u211d), (\u2203 \u03b5 > 0, \u2200 x : Fin 4 \u2192 \u211d, \u2016x\u2016 < \u03b5 \u2192 \u03c6 x = 0) \u2192 T' \u03c6 = T \u03c6 := by",
-      "goal_state": null
-    },
-    {
-      "name": "timeOrderedProduct_causal_factorization_unconditional",
-      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 322,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem timeOrderedProduct_causal_factorization_unconditional : \u2203 (T\u2081 : ((Fin 4 \u2192 \u211d) \u2192 \u211d) \u2192 \u211d) (T\u2082 : ((Fin 4 \u2192 \u211d) \u00d7 (Fin 4 \u2192 \u211d) \u2192 \u211d) \u2192 \u211d), (\u2203 f\u2080 : (Fin 4 \u2192 \u211d) \u2192 \u211d, T\u2081 f\u2080 \u2260 0) \u2227 (\u2200 (f\u2081 f\u2082 : (Fin 4 \u2192 \u211d) \u2192 \u211d) (x y : Fin 4 \u2192 \u211d), causallyPrecedes x y \u2192 T\u2082 (fun p => f\u2081 p.1 * f\u2082 p.2) = T\u2081 f\u2081 * T\u2081 f\u2082) := by",
       "goal_state": null
     }
   ],
