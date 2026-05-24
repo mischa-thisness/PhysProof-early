@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-23T19:14:36.562717",
+  "generated": "2026-05-23T19:19:22.432865",
   "stats": {
-    "total": 4,
-    "total_sorry_tokens": 4,
-    "done": 802,
+    "total": 12,
+    "total_sorry_tokens": 12,
+    "done": 803,
     "vacuous": 1,
-    "ready": 1,
+    "ready": 7,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -75,10 +75,38 @@
         "done": 13,
         "open_tokens": 3,
         "done_tokens": 13
+      },
+      "11": {
+        "open": 5,
+        "done": 0,
+        "open_tokens": 5,
+        "done_tokens": 0
       }
     }
   },
   "sorrys": [
+    {
+      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "",
+      "line": 0,
+      "status": "done",
+      "difficulty": "unknown",
+      "kind": "orphan",
+      "attempt_history": [
+        {
+          "session": 468,
+          "strategy": "honest-unconditional companion (s247 template)",
+          "result": "fail",
+          "reason": "honest open gap \u2014 proper closure requires lcqft_to_hkTheory_recovery bridge and Lorentzian-metric layer on GlobHypSpacetime",
+          "timestamp": "2026-05-23T19:15:37.240781"
+        }
+      ],
+      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
+      "attempts": 1,
+      "last_attempt": "2026-05-23T19:19:22.308390",
+      "last_attempt_notes": "[fail] honest-unconditional companion (s247 template): honest open gap \u2014 proper closure requires lcqft_to_hkTheory_recovery bridge and Lorentzian-metric layer on GlobHypSpacetime",
+      "sorry_count": 0
+    },
     {
       "attempt_history": [
         {
@@ -13370,8 +13398,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13407,8 +13434,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13444,8 +13470,175 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 165,
+      "name": "theorem H0_global_sections_unconditional",
+      "kind": "theorem",
+      "decl_name": "H0_global_sections_unconditional",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 214,
+      "name": "theorem H1_cech_blocked_unconditional",
+      "kind": "theorem",
+      "decl_name": "H1_cech_blocked_unconditional",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 256,
+      "name": "theorem H2_cech_cornucopia_unconditional",
+      "kind": "theorem",
+      "decl_name": "H2_cech_cornucopia_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 301,
+      "name": "theorem correspondence_falsifier_specified_to_H1_unconditional",
+      "kind": "theorem",
+      "decl_name": "correspondence_falsifier_specified_to_H1_unconditional",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 342,
+      "name": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+      "kind": "theorem",
+      "decl_name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "revelephant_taxonomy"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
     },
     {
       "attempt_history": [
@@ -24455,7 +24648,6 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open",
       "attempt_history": [
         {
           "session": 468,
@@ -29278,6 +29470,35 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Probes/KillingProbe.lean",
+      "line": 12,
+      "name": "def killingMatrix",
+      "kind": "def",
+      "decl_name": "killingMatrix",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "Killing-form matrix entry K(e\u1d62, e\u2c7c) = \u03a3_k [e\u1d62, [e\u2c7c, e\u2096]]\u2096.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
@@ -34107,7 +34328,7 @@
       "proof_kind": "genuine"
     },
     {
-      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "name": "distribution_extension_exists_unconditional",
       "file": "",
       "line": 0,
       "status": "orphan-logged",
@@ -34118,17 +34339,17 @@
           "session": 468,
           "strategy": "honest-unconditional companion (s247 template)",
           "result": "fail",
-          "reason": "honest open gap \u2014 proper closure requires lcqft_to_hkTheory_recovery bridge and Lorentzian-metric layer on GlobHypSpacetime",
-          "timestamp": "2026-05-23T19:15:37.240781"
+          "reason": "honest open gap \u2014 proper closure requires tempered-distribution refactor of EpsteinGlaser.lean + H\u00f6rmander 1971 extension theorem",
+          "timestamp": "2026-05-23T19:19:51.304385"
         }
       ],
       "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
       "attempts": 1,
-      "last_attempt": "2026-05-23T19:15:37.240781",
-      "last_attempt_notes": "[fail] honest-unconditional companion (s247 template): honest open gap \u2014 proper closure requires lcqft_to_hkTheory_recovery bridge and Lorentzian-metric layer on GlobHypSpacetime"
+      "last_attempt": "2026-05-23T19:19:51.304385",
+      "last_attempt_notes": "[fail] honest-unconditional companion (s247 template): honest open gap \u2014 proper closure requires tempered-distribution refactor of EpsteinGlaser.lean + H\u00f6rmander 1971 extension theorem"
     },
     {
-      "name": "relative_cauchy_evolution_unconditional",
+      "name": "timeOrderedProduct_causal_factorization_unconditional",
       "file": "",
       "line": 0,
       "status": "orphan-logged",
@@ -34139,35 +34360,14 @@
           "session": 468,
           "strategy": "honest-unconditional companion (s247 template)",
           "result": "fail",
-          "reason": "honest open gap \u2014 proper closure requires time-slice axiom surjectivity unpacking plus richer relative-Cauchy automorphism structure (push f\u2081\u207b\u00b9 \u2218 push f\u2082)",
-          "timestamp": "2026-05-23T19:15:47.784168"
+          "reason": "honest open gap \u2014 proper closure requires non-trivial inductive Bogoliubov construction (Scharf Finite QED Ch. 3) + tempered-distribution refactor",
+          "timestamp": "2026-05-23T19:19:53.399918"
         }
       ],
       "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
       "attempts": 1,
-      "last_attempt": "2026-05-23T19:15:47.784168",
-      "last_attempt_notes": "[fail] honest-unconditional companion (s247 template): honest open gap \u2014 proper closure requires time-slice axiom surjectivity unpacking plus richer relative-Cauchy automorphism structure (push f\u2081\u207b\u00b9 \u2218 push f\u2082)"
-    },
-    {
-      "name": "minkowski_recovers_poincare_unconditional",
-      "file": "",
-      "line": 0,
-      "status": "orphan-logged",
-      "difficulty": "unknown",
-      "kind": "orphan",
-      "attempt_history": [
-        {
-          "session": 468,
-          "strategy": "honest-unconditional companion (s247 template)",
-          "result": "fail",
-          "reason": "honest open gap \u2014 proper closure requires Poincare-group homomorphism PoincareCover \u2192* AlgebraAut (A.algebra M_Mink), needs Lorentzian-metric layer on GlobHypSpacetime",
-          "timestamp": "2026-05-23T19:15:47.851059"
-        }
-      ],
-      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
-      "attempts": 1,
-      "last_attempt": "2026-05-23T19:15:47.851059",
-      "last_attempt_notes": "[fail] honest-unconditional companion (s247 template): honest open gap \u2014 proper closure requires Poincare-group homomorphism PoincareCover \u2192* AlgebraAut (A.algebra M_Mink), needs Lorentzian-metric layer on GlobHypSpacetime"
+      "last_attempt": "2026-05-23T19:19:53.399918",
+      "last_attempt_notes": "[fail] honest-unconditional companion (s247 template): honest open gap \u2014 proper closure requires non-trivial inductive Bogoliubov construction (Scharf Finite QED Ch. 3) + tempered-distribution refactor"
     }
   ],
   "nodes": [
@@ -37994,8 +38194,8 @@
         }
       ],
       "axiom_count": 5,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",

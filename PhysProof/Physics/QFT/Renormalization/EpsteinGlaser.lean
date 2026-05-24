@@ -238,6 +238,105 @@ noncomputable def timeOrderedProduct (_n : ℕ) :
   --   Scharf, Finite Quantum Electrodynamics, Ch. 3;
   --   Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973).
 
+-- ============================================================
+-- HONEST `_unconditional` COMPANIONS (session 247 pattern, session 468)
+-- ============================================================
+--
+-- The two declarations above (`distribution_extension_exists`,
+-- `timeOrderedProduct`) are witness-shallow stubs:
+--
+--   • `distribution_extension_exists` is trivially closed by `⟨T, fun _ _ => rfl⟩`
+--     — using `T` itself as its own extension. This is only valid because the
+--     ambient type is `(Fin 4 → ℝ) → ℝ` (pointwise functions). On the genuine
+--     type of tempered distributions (continuous linear functionals on
+--     Schwartz space defined only on test functions whose support avoids
+--     the origin), the extension problem is non-trivial — Hörmander 1971's
+--     extension theorem is the analytic content Epstein-Glaser
+--     renormalization actually rests on.
+--
+--   • `timeOrderedProduct` is the zero function. The zero stub trivially
+--     satisfies every algebraic constraint vacuously; the substantive
+--     content (Bogoliubov causal factorization for a non-trivial
+--     interacting theory) requires a non-trivial T-product.
+--
+-- Per s247 + `docs/WITNESS-DEPTH.md`, each witness-shallow declaration gets
+-- an `_unconditional` companion that states the substantive structural
+-- claim WITHOUT the trivializing wrapper, tagged `honest-unconditional`
+-- and discharged via `sorry` until the corresponding infrastructure
+-- (tempered-distribution refactor of the file, Hörmander 1971 extension
+-- theorem, inductive Bogoliubov construction) lands in PhysProof.
+
+/-- **UNCONDITIONAL distribution_extension_exists — OPEN.**
+
+    The Epstein-Glaser distribution extension theorem stated on the genuine
+    type of tempered distributions: for any continuous linear functional
+    `T : SchwartzMap (Fin 4 → ℝ) ℝ →L[ℝ] ℝ` (a tempered distribution on
+    Minkowski spacetime), there exists a tempered distribution `T'` that
+    agrees with `T` on every Schwartz function vanishing identically on a
+    neighborhood of the origin.
+
+    The conditional-form `distribution_extension_exists` above is trivially
+    closed (`T` itself extends `T`) because the ambient type is pointwise
+    functions rather than tempered distributions; on tempered distributions
+    the extension is the non-trivial content of Hörmander 1971 / Epstein-Glaser
+    (1973) Thm 5. The renormalization ambiguity — the finite-dimensional
+    space of derivatives of delta functions at the origin — appears precisely
+    because `T'` is unique only up to distributions supported at `{0}`.
+
+    Companion to `distribution_extension_exists` above (session 468,
+    witness-depth lift). -/
+theorem distribution_extension_exists_unconditional
+    (T : SchwartzMap (Fin 4 → ℝ) ℝ →L[ℝ] ℝ) :
+    ∃ (T' : SchwartzMap (Fin 4 → ℝ) ℝ →L[ℝ] ℝ),
+      ∀ (φ : SchwartzMap (Fin 4 → ℝ) ℝ),
+        (∃ ε > 0, ∀ x : Fin 4 → ℝ, ‖x‖ < ε → φ x = 0) → T' φ = T φ := by
+  sorry
+  -- NOTE: honest companion added session 468 (witness-depth fix per s247 template).
+  --   The substantive Hörmander 1971 extension theorem (Acta Math. 127, 79-183)
+  --   requires wavefront-set analysis and a partition-of-unity construction
+  --   that controls the scaling degree at the origin. Estimated 2-4 weeks
+  --   of work after the tempered-distribution refactor of this file lands.
+  --   Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973), Thm 5;
+  --   Hörmander, Acta Math. 127 (1971), 79-183;
+  --   Scharf, Finite Quantum Electrodynamics, Ch. 3 § 3.2.
+
+/-- **UNCONDITIONAL timeOrderedProduct — OPEN.**
+
+    Existence of a non-trivial time-ordered product satisfying the Bogoliubov
+    causal-factorization property. There exists a 1-point distribution `T₁`
+    and a 2-point distribution `T₂` such that:
+      • `T₁` is non-trivial (there exists a test function on which it does
+        not vanish), and
+      • whenever `x` causally precedes `y` and the 2-point test function
+        factorizes as `f (x, y) = f₁ x · f₂ y`, the T-product factorizes
+        accordingly: `T₂ f = T₁ f₁ · T₁ f₂`.
+
+    The trivial stub `timeOrderedProduct n := fun _ => 0` vacuously satisfies
+    the causal-factorization equation (0 = 0 · 0) precisely because it is
+    identically zero; the unconditional companion enforces non-triviality and
+    therefore captures the genuine content of the inductive Bogoliubov
+    construction (Scharf, Finite QED, Ch. 3).
+
+    Companion to `timeOrderedProduct` above (session 468, witness-depth
+    lift). -/
+theorem timeOrderedProduct_causal_factorization_unconditional :
+    ∃ (T₁ : ((Fin 4 → ℝ) → ℝ) → ℝ)
+      (T₂ : ((Fin 4 → ℝ) × (Fin 4 → ℝ) → ℝ) → ℝ),
+      (∃ f₀ : (Fin 4 → ℝ) → ℝ, T₁ f₀ ≠ 0) ∧
+      (∀ (f₁ f₂ : (Fin 4 → ℝ) → ℝ) (x y : Fin 4 → ℝ),
+        causallyPrecedes x y →
+        T₂ (fun p => f₁ p.1 * f₂ p.2) = T₁ f₁ * T₁ f₂) := by
+  sorry
+  -- NOTE: honest companion added session 468 (witness-depth fix per s247 template).
+  --   The substantive inductive Bogoliubov construction (Epstein & Glaser 1973,
+  --   §4-§5; Scharf, Finite Quantum Electrodynamics, Ch. 3) builds non-trivial
+  --   `T_n` from `T_1, …, T_{n-1}` via causal factorization plus distribution
+  --   extension across diagonals. Estimated 2-4 weeks after the tempered-
+  --   distribution refactor of this file lands; consumes
+  --   `distribution_extension_exists_unconditional` for the extension step.
+  --   Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973), §5;
+  --   Scharf, Finite Quantum Electrodynamics, Ch. 3.
+
 end PhysProof
 
 -- ============================================================
