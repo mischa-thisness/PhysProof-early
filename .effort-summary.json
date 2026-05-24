@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-24T15:11:05Z",
+  "generated_at": "2026-05-24T15:57:27Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,14 +8,14 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 13,
-    "total_attackable": 10,
+    "total_open": 10,
+    "total_attackable": 7,
     "total_fatigued_blocker": 0,
     "total_permanent": 3,
-    "red": 10,
+    "red": 7,
     "yellow": 0,
     "green": 0,
-    "zero_attempts": 9,
+    "zero_attempts": 1,
     "with_postmortem": 0
   },
   "strategy_families": [
@@ -35,178 +35,6 @@
     "verification"
   ],
   "targets": [
-    {
-      "name": "theorem H0_global_sections_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 165,
-      "status": "open",
-      "difficulty": "trivial",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem H1_cech_blocked_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 214,
-      "status": "open",
-      "difficulty": "trivial",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem H2_cech_cornucopia_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 256,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 342,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem correspondence_falsifier_specified_to_H1_unconditional",
-      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 301,
-      "status": "open",
-      "difficulty": "trivial",
-      "tags": [
-        "honest-unconditional"
-      ],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem distribution_extension_exists_unconditional",
-      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 288,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
     {
       "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
@@ -235,57 +63,163 @@
       ]
     },
     {
-      "name": "theorem minkowski_recovers_poincare_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 503,
+      "name": "theorem H0_global_sections_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 165,
       "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
+      "difficulty": "trivial",
+      "tags": [
+        "honest-unconditional"
+      ],
       "class": "attackable",
       "verdict": "RED",
       "raw_verdict": "RED",
-      "attempts": 0,
+      "attempts": 1,
       "distinct_families": 0,
       "probes": 0,
       "mathlib_searches": 0,
-      "counterexample_attempts": 0,
+      "counterexample_attempts": 1,
       "postmortem_written": false,
       "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [
+        469
+      ],
       "unmet": [
-        "attempts 0/5",
+        "attempts 1/5",
         "strategy families 0/3",
         "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
+        "mathlib searches 0/1"
       ]
     },
     {
-      "name": "theorem relative_cauchy_evolution_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 451,
+      "name": "theorem H1_cech_blocked_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 214,
       "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
+      "difficulty": "trivial",
+      "tags": [
+        "honest-unconditional"
+      ],
       "class": "attackable",
       "verdict": "RED",
       "raw_verdict": "RED",
-      "attempts": 0,
+      "attempts": 1,
       "distinct_families": 0,
       "probes": 0,
       "mathlib_searches": 0,
-      "counterexample_attempts": 0,
+      "counterexample_attempts": 1,
       "postmortem_written": false,
       "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [
+        469
+      ],
       "unmet": [
-        "attempts 0/5",
+        "attempts 1/5",
         "strategy families 0/3",
         "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem H2_cech_cornucopia_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 256,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 1,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [
+        469
+      ],
+      "unmet": [
+        "attempts 1/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 342,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 1,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [
+        469
+      ],
+      "unmet": [
+        "attempts 1/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem correspondence_falsifier_specified_to_H1_unconditional",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 301,
+      "status": "open",
+      "difficulty": "trivial",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 1,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [
+        469
+      ],
+      "unmet": [
+        "attempts 1/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1"
       ]
     },
     {
@@ -300,7 +234,7 @@
       "class": "attackable",
       "verdict": "RED",
       "raw_verdict": "RED",
-      "attempts": 1,
+      "attempts": 2,
       "distinct_families": 0,
       "probes": 0,
       "mathlib_searches": 0,
@@ -308,13 +242,14 @@
       "postmortem_written": false,
       "ladder_max_step": 0,
       "family_counts": {
-        "legacy": 1
+        "legacy": 2
       },
       "sessions_touched": [
-        468
+        468,
+        469
       ],
       "unmet": [
-        "attempts 1/5",
+        "attempts 2/5",
         "strategy families 0/3",
         "probes 0/3",
         "mathlib searches 0/1",

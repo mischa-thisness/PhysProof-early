@@ -1,14 +1,13 @@
 {
-  "generated": "2026-05-24T15:11:17.819482+00:00",
+  "generated": "2026-05-24T15:57:39.292929+00:00",
   "stats": {
     "companions_total": 64,
     "by_classification": {
       "axiom-shim": 27,
       "smuggle-only": 8,
-      "type-equivalent": 3,
+      "type-equivalent": 5,
       "specification": 12,
-      "no-conditional": 12,
-      "kind-divergent": 2
+      "no-conditional": 12
     },
     "orphan_specified_count": 1
   },
@@ -806,7 +805,7 @@
         "name": "distribution_extension_exists_unconditional",
         "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
         "line": 288,
-        "status": "open",
+        "status": "done",
         "tags": [],
         "hypotheses": [
           "0,",
@@ -829,7 +828,7 @@
         ],
         "witness_axioms": [],
         "is_specified_conditional": false,
-        "classification": "kind-divergent"
+        "classification": "type-equivalent"
       },
       "discovery_source": "sorry-db-suffix"
     },
@@ -1464,7 +1463,7 @@
       "conditional": {
         "name": "minkowski_recovers_poincare",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 478,
+        "line": 480,
         "kind": "genuine",
         "hypotheses": [
           "A",
@@ -1478,8 +1477,8 @@
       "unconditional": {
         "name": "minkowski_recovers_poincare_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 503,
-        "status": "open",
+        "line": 505,
+        "status": "done",
         "tags": [],
         "hypotheses": [
           "A",
@@ -1741,7 +1740,7 @@
         "name": "relative_cauchy_evolution_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
         "line": 451,
-        "status": "open",
+        "status": "done",
         "tags": [],
         "hypotheses": [
           "A",
@@ -1764,7 +1763,7 @@
         ],
         "witness_axioms": [],
         "is_specified_conditional": false,
-        "classification": "kind-divergent"
+        "classification": "type-equivalent"
       },
       "discovery_source": "sorry-db-suffix"
     },
@@ -2315,7 +2314,7 @@
       "unconditional": {
         "name": "timeOrderedProduct_causal_factorization_unconditional",
         "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-        "line": 322,
+        "line": 333,
         "status": "done",
         "tags": [],
         "hypotheses": [

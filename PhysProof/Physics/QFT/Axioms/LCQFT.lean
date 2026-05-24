@@ -551,5 +551,7 @@ namespace PhysProof.LCQFT
 assert_no_sorry haagKastler_is_lcqft_on_minkowski
 assert_no_sorry minkowski_recovers_poincare
 assert_no_sorry relative_cauchy_evolution
+assert_no_sorry minkowski_recovers_poincare_unconditional
+assert_no_sorry relative_cauchy_evolution_unconditional
 end PhysProof.LCQFT
 -- ============================================================

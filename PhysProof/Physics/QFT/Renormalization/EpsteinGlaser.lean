@@ -370,5 +370,6 @@ namespace PhysProof
 assert_no_sorry distribution_extension_exists
 assert_no_sorry scalingDegree
 assert_no_sorry timeOrderedProduct_causal_factorization_unconditional
+assert_no_sorry distribution_extension_exists_unconditional
 end PhysProof
 -- ============================================================
