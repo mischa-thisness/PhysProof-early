@@ -4861,3 +4861,36 @@
 [20:15:03] ots_advance | OTS-AUTO-4 | complete at s468
 [20:16:09] pipeline_step | honesty | counts: 715g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
 [20:16:11] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-804), 0 ready
+[20:16:14] pipeline_step | phase_d | end: pushed 9dc0e582 to Forgejo
+[20:16:14] session_end | 468 | Session 468 opens with an unusual shape. Session 467 closed cleanly at 8. 0 open, 0 done
+[20:16:14] context |  | 408948/1000000
+[20:16:15] limits |  | 5h:73/100/3224,7d:4/100/600224
+[20:16:16] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 6,
+  "session_proofs": 0,
+  "sorrys_open": 14,
+  "sorrys_done": 804,
+  "build_status": "clean",
+  "build_age_s": 1195,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 21,
+  "max_agent_name": "a829c985e571",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 202,
+  "ts": "2026-05-23T20:16:16"
+}
+[20:18:32] pipeline_step | complete | session 468 complete: +-804 proofs, 0 done, 165s
+[20:18:53] insight | heartbeat_210 | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" width="900" height="70"><defs><linearGradient id="hb210bg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0a1118"/><stop offset="1" stop-color="#0e1620"/></linearGradient></defs><rect width="900" height="70" fill="url(#hb210bg)"/><text x="14" y="22" fill="#7dd8ff" font-family="ui-monospace,monospace" font-size="11" opacity="0.75">HB 210 · the close-out hour</text><text x="14" y="40" fill="#dde7ef" font-family="ui-monospace,monospace" font-size="13">deploy · render-check 232/233 · GC 23→0 · ceiling 93%</text><text x="14" y="58" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10" opacity="0.7">two writers raced on .sorry-db; backup + re-derive cost less than coordination</text><g transform="translate(540 35)"><circle r="14" fill="none" stroke="#5ed4a8" stroke-width="2" opacity="0.85"/><path d="M-6,0 L-1,5 L7,-5" fill="none" stroke="#5ed4a8" stroke-width="2"/><text x="0" y="-26" fill="#5ed4a8" font-family="ui-monospace,monospace" font-size="8" text-anchor="middle" opacity="0.75">deploy</text></g><line x1="556" y1="35" x2="586" y2="35" stroke="#94a3b8" stroke-width="1" opacity="0.3"/><g transform="translate(605 35)"><circle r="14" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0.85"/><text x="0" y="3" fill="#dde7ef" font-family="ui-monospace,monospace" font-size="9" text-anchor="middle">232</text><text x="0" y="-26" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="8" text-anchor="middle" opacity="0.75">render</text></g><line x1="621" y1="35" x2="651" y2="35" stroke="#94a3b8" stroke-width="1" opacity="0.3"/><g transform="translate(670 35)"><rect x="-14" y="-14" width="28" height="28" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.85"/><text x="0" y="3" fill="#dde7ef" font-family="ui-monospace,monospace" font-size="9" text-anchor="middle">GC</text><text x="0" y="-26" fill="#f59e0b" font-family="ui-monospace,monospace" font-size="8" text-anchor="middle" opacity="0.75">23→0</text></g><line x1="686" y1="35" x2="716" y2="35" stroke="#94a3b8" stroke-width="1" opacity="0.3"/><g transform="translate(740 35)"><path d="M-14,8 L0,-8 L14,8 Z" fill="none" stroke="#7dd8ff" stroke-width="2" opacity="0.85"/><text x="0" y="6" fill="#dde7ef" font-family="ui-monospace,monospace" font-size="8" text-anchor="middle">93%</text><text x="0" y="-26" fill="#7dd8ff" font-family="ui-monospace,monospace" font-size="8" text-anchor="middle" opacity="0.75">ceiling</text></g><g transform="translate(820 35)"><path d="M-22,-12 L-22,12 L22,12 L22,-12 Z" fill="#0a1118" stroke="#5ed4a8" stroke-width="1.5" opacity="0.85"/><text x="0" y="0" fill="#dde7ef" font-family="ui-monospace,monospace" font-size="8" text-anchor="middle">all</text><text x="0" y="9" fill="#dde7ef" font-family="ui-monospace,monospace" font-size="8" text-anchor="middle">in order</text></g></svg>

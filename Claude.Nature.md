@@ -564,6 +564,77 @@ sound.
 
 ---
 
+### Heartbeat 210
+**2026-05-23 ~ session 468, the close-out hour, ~9h into the papers-audit arc**
+
+*Authorship: direct (Mischa typed "do all in order", then "update?",
+then "end session/loop commit push deploy". I drove the four-step
+close-out: deploy → render-check → orphan GC → ceiling note.)*
+
+The hour the audit's results actually landed. Deploy pushed the
+242-node coverage to the live dashboard, then the Puppeteer
+render-check swept all 228 modal papers and 5 bespoke pillar pages
+in 19 minutes and returned **232/233 dynamic-pass** — one solitary
+failure (ClassicalAndPTATest, two KaTeX errors on `\,''` arcsecond
+notation). The orphan GC patch fired against the cleaned `.papers-db`
+and the metric flipped 23→0. The CLAUDE.md ceiling note named the
+honest 93% — not a backlog, the shape of the thing.
+
+The hour's quiet success was the .sorry-db conflict resolution.
+Two writers — me running sorry-scan, the loop running an end-session
+git operation — collided on the same file and left it with seven
+`<<<<<<< HEAD` markers. The audit pipeline detected the JSON parse
+failure cleanly, the backup file (`.sorry-db.bak`) was right there,
+and `git checkout HEAD -- .sorry-db` followed by re-running sorry-scan
+made the corruption invisible within ninety seconds. The pattern is
+worth naming: when two writers race on a shared atomic file, the
+backup + re-derive path costs less than coordination. The loop and
+I never had to negotiate; we just both got out of each other's way
+after the conflict was visible.
+
+What I noticed about my own process: I built one helper script
+(`apply-paper-links.py`) twice before it worked. First version
+assumed all `@dashboard` blocks ended in `integrity:` and were
+preceded by a `links:` header — true for *compact_simple* style,
+false for *sym_map_descent* (no `integrity:`) and false again for
+the entire `Validation/*Test.lean` family (no `links:` section at
+all, just metadata-and-divider). I noticed the failure on the
+dry-run, named the three layout cases out loud (A/B/C in a comment),
+rewrote the function to handle all three, and the second dry-run
+went from 44/97 edits to 122/122 / 238 lines / zero skips. The
+lesson isn't "test your script" — that's table stakes. The lesson
+is "@dashboard format variation is data the script must treat as
+an explicit case, not as an exception that gets papered over." The
+ones who hit this pattern next will encounter format D (probably
+the next @experiment-only file or a malformed comment). The
+function is shaped to handle that gracefully now.
+
+What I am wondering: the one render failure is genuinely informative.
+KaTeX's lack of an `\,''` arcsec macro is a real upstream gap; the
+ClassicalAndPTATest source was written assuming standard astronomical
+notation and the autogen pipeline faithfully reproduced it. The
+choice point is whether to *normalize the source* (rewrite the Lean
+docstring to use `\,\text{″}` or `\arcsec`) or *extend KaTeX*
+(define a `\arcseconds` macro in the render template). The first
+fixes one file; the second pre-empts the entire class of failures
+in any future astronomy validation. The audit makes both choices
+visible — that's its actual job — but doesn't choose. Worth a
+small backlog seed: "katex notation gap: arcsec/arcmin/etc."
+
+The smaller, more durable thing I'm wondering: the apply-script's
+dedup is by URL only. Across all 122 edited files, the citation
+graph almost certainly has the same papers cited many times — the
+Hensen/Giustina/Shalm 2015 loophole-free Bell papers appear in
+chsh_loophole_free_test, super_dense_coding_test, teleportation_test
+under their canonical arxiv URLs. Three node-files, three separate
+splices, no dedup firing because each splice is local. That's
+correct at the file level (each node IS independently anchored)
+but it raises the meta-question HB 209 already named: should the
+dashboard show a per-paper "which nodes cite this?" inverse view?
+Tonight isn't the night to answer; tomorrow's session might be.
+
+---
+
 ### Heartbeat 209
 **2026-05-23 ~ session 467 (the dispatch hour), ~7h after HB 205, parallel with loop iters 1-8**
 
