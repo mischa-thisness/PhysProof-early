@@ -141,6 +141,36 @@ abbrev ClassifierRestriction := Module → List (String × ProofKind)
 axiom H0_global_sections_axiom
     (G : ModuleDAG) (classify : ClassifierRestriction) : Prop
 
+/-- **UNCONDITIONAL H0_global_sections_axiom — OPEN.**
+
+    Every `Prop`-valued schema `H0_global_sections_axiom G classify`
+    is *inhabited* by a kernel-checkable proof. The axiom above
+    *declares* a proposition without committing to its truth status;
+    this companion states the substantive cohomological content the
+    paper §6 commits to — that the H⁰ proposition is actually
+    discharged in every concrete instance, via the Alexandrov-sheaf
+    sheafification criterion on preorders.
+
+    Closure requires the full Tier 4 build named in the original axiom's
+    docstring: `Mathlib.Topology.Sheaves.Alexandrov.principalsKanExtension`
+    + the preorder sheafification criterion, applied to the proof-kind
+    presheaf on the module DAG's Alexandrov site. Per the Yang-Mills
+    Construction Charter (`docs/YANG-MILLS-CONSTRUCTION.md` §1), the
+    in-house build target is `PhysProof/CategoryTheory/AlexandrovSheaf.lean`
+    (~800 LOC) — the sheafification criterion, the proof-kind presheaf
+    instance, and the global-sections identification.
+
+    Companion to `H0_global_sections_axiom` above per s247 template /
+    `docs/WITNESS-DEPTH.md` (session 468, witness-depth lift). -/
+theorem H0_global_sections_unconditional
+    (G : ModuleDAG) (classify : ClassifierRestriction) :
+    Nonempty (H0_global_sections_axiom G classify) := by
+  sorry
+  -- NOTE: honest companion added session 468 (witness-depth fix per s247
+  -- template). Proper closure requires the named Tier 4 Alexandrov-sheaf
+  -- infrastructure (`PhysProof/CategoryTheory/AlexandrovSheaf.lean`,
+  -- ~800 LOC) per `docs/YANG-MILLS-CONSTRUCTION.md` §1.
+
 /-- **Paper §6 Proposition 6.2 — Ĥ¹ = Blocked obstructions.**
     RESEARCH DIRECTION.
 
@@ -161,6 +191,35 @@ axiom H0_global_sections_axiom
 axiom H1_cech_blocked_axiom
     (G : ModuleDAG) (classify : ClassifierRestriction) : Prop
 
+/-- **UNCONDITIONAL H1_cech_blocked_axiom — OPEN.**
+
+    Every `Prop`-valued schema `H1_cech_blocked_axiom G classify`
+    is *inhabited* by a kernel-checkable proof. The original axiom
+    declares the Ĥ¹-blocked-correspondence as a proposition without
+    committing to its truth status; this companion makes explicit the
+    paper §6 commitment that the proposition is actually discharged
+    in every concrete instance — i.e. there is a real bijection between
+    Ĥ¹ and the `.specified` bucket.
+
+    Closure requires set-level Čech cohomology infrastructure parity
+    with Mathlib's abelian version. Per the Yang-Mills Construction
+    Charter (`docs/YANG-MILLS-CONSTRUCTION.md` §1), the in-house
+    build target is `PhysProof/CategoryTheory/CechSetCohomology.lean`
+    (~1200 LOC) — Čech cochain functor at the `Set`-level + Ĥ¹
+    identification with the `.specified` bucket via the
+    `*_unconditional` correspondence.
+
+    Companion to `H1_cech_blocked_axiom` above per s247 template /
+    `docs/WITNESS-DEPTH.md` (session 468, witness-depth lift). -/
+theorem H1_cech_blocked_unconditional
+    (G : ModuleDAG) (classify : ClassifierRestriction) :
+    Nonempty (H1_cech_blocked_axiom G classify) := by
+  sorry
+  -- NOTE: honest companion added session 468 (witness-depth fix per s247
+  -- template). Proper closure requires set-level Čech cohomology
+  -- (`PhysProof/CategoryTheory/CechSetCohomology.lean`, ~1200 LOC) +
+  -- the `.specified` bucket identification.
+
 /-- **Paper §6 Proposition 6.3 — Ĥ² = Cornucopia / incompatible gluings.**
     RESEARCH DIRECTION.
 
@@ -174,6 +233,33 @@ axiom H1_cech_blocked_axiom
     same blockers as Proposition 6.2. -/
 axiom H2_cech_cornucopia_axiom
     (G : ModuleDAG) (classify : ClassifierRestriction) : Prop
+
+/-- **UNCONDITIONAL H2_cech_cornucopia_axiom — OPEN.**
+
+    Every `Prop`-valued schema `H2_cech_cornucopia_axiom G classify`
+    is *inhabited* by a kernel-checkable proof. The original axiom
+    declares the Ĥ²-Cornucopia correspondence as a proposition without
+    committing to its truth status; this companion makes explicit the
+    paper §6 commitment that the proposition is actually discharged
+    in every concrete instance — i.e. there is a real bijection between
+    Ĥ² classes and incompatible-gluing triples of axiom-discharged
+    capstones (the GUT-embedding-choice obstruction being the canonical
+    witness).
+
+    Closure shares the named in-house build target with the H¹
+    companion (`PhysProof/CategoryTheory/CechSetCohomology.lean`,
+    ~1200 LOC) plus the GUT-embedding-incompatibility witness
+    construction (~300 LOC).
+
+    Companion to `H2_cech_cornucopia_axiom` above per s247 template /
+    `docs/WITNESS-DEPTH.md` (session 468, witness-depth lift). -/
+theorem H2_cech_cornucopia_unconditional
+    (G : ModuleDAG) (classify : ClassifierRestriction) :
+    Nonempty (H2_cech_cornucopia_axiom G classify) := by
+  sorry
+  -- NOTE: honest companion added session 468 (witness-depth fix per s247
+  -- template). Shares CechSetCohomology.lean build target with the H¹
+  -- companion; adds the GUT-embedding-incompatibility witness.
 
 -- ─────────────────────────────────────────────────────────────────
 -- Paper §6 falsifiers — the correspondence's explicit
@@ -194,6 +280,36 @@ axiom correspondence_falsifier_specified_to_H1
       ∃ m : Module, ∃ thm : String × ProofKind,
         thm ∈ classify m ∧ thm.2 = ProofKind.specified) : Prop
 
+/-- **UNCONDITIONAL correspondence_falsifier_specified_to_H1 — OPEN.**
+
+    Every `Prop`-valued schema produced by the §6 falsifier 1 axiom
+    is *inhabited* by a kernel-checkable proof. The original axiom
+    declares the falsifier-direction as a hypothesis-dependent
+    proposition without committing to its truth status; this
+    companion makes explicit the paper's §6 commitment that
+    whenever the `.specified` bucket is non-empty there *is* a real
+    proof witnessing the corresponding non-triviality of Ĥ¹.
+
+    Closure shares the in-house build target with
+    `H1_cech_blocked_unconditional`
+    (`PhysProof/CategoryTheory/CechSetCohomology.lean`, ~1200 LOC),
+    plus the explicit `.specified`→Ĥ¹ map construction (~200 LOC).
+
+    Companion to `correspondence_falsifier_specified_to_H1` above
+    per s247 template / `docs/WITNESS-DEPTH.md` (session 468,
+    witness-depth lift). -/
+theorem correspondence_falsifier_specified_to_H1_unconditional
+    (G : ModuleDAG) (classify : ClassifierRestriction)
+    (h_specified_nonempty :
+      ∃ m : Module, ∃ thm : String × ProofKind,
+        thm ∈ classify m ∧ thm.2 = ProofKind.specified) :
+    Nonempty (correspondence_falsifier_specified_to_H1
+      G classify h_specified_nonempty) := by
+  sorry
+  -- NOTE: honest companion added session 468 (witness-depth fix per s247
+  -- template). Closure requires the named in-house Čech set-cohomology
+  -- build + the `.specified`→Ĥ¹ map construction.
+
 /-- **Paper §6 falsifier 2.** Symmetric statement for Cornucopia: a
     non-empty `.axiomDischarged` bucket should produce a non-trivial
     Ĥ². Paper: "If Ĥ² is empty but GUT-style Cornucopia persists, the
@@ -203,6 +319,38 @@ axiom correspondence_falsifier_axiom_discharged_to_H2
     (h_axdis_nonempty :
       ∃ m : Module, ∃ thm : String × ProofKind,
         thm ∈ classify m ∧ thm.2 = ProofKind.axiomDischarged) : Prop
+
+/-- **UNCONDITIONAL correspondence_falsifier_axiom_discharged_to_H2 — OPEN.**
+
+    Every `Prop`-valued schema produced by the §6 falsifier 2 axiom
+    is *inhabited* by a kernel-checkable proof. The original axiom
+    declares the falsifier-direction as a hypothesis-dependent
+    proposition without committing to its truth status; this
+    companion makes explicit the paper's §6 commitment that
+    whenever the `.axiomDischarged` bucket is non-empty there *is*
+    a real proof witnessing the corresponding non-triviality of Ĥ².
+
+    Closure shares the in-house build target with
+    `H2_cech_cornucopia_unconditional`
+    (`PhysProof/CategoryTheory/CechSetCohomology.lean`, ~1200 LOC,
+    plus the GUT-embedding-incompatibility witness ~300 LOC, plus
+    the `.axiomDischarged`→Ĥ² map construction ~200 LOC).
+
+    Companion to `correspondence_falsifier_axiom_discharged_to_H2`
+    above per s247 template / `docs/WITNESS-DEPTH.md` (session 468,
+    witness-depth lift). -/
+theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional
+    (G : ModuleDAG) (classify : ClassifierRestriction)
+    (h_axdis_nonempty :
+      ∃ m : Module, ∃ thm : String × ProofKind,
+        thm ∈ classify m ∧ thm.2 = ProofKind.axiomDischarged) :
+    Nonempty (correspondence_falsifier_axiom_discharged_to_H2
+      G classify h_axdis_nonempty) := by
+  sorry
+  -- NOTE: honest companion added session 468 (witness-depth fix per s247
+  -- template). Closure requires the named in-house Čech set-cohomology
+  -- build + the `.axiomDischarged`→Ĥ² map construction + the
+  -- GUT-embedding-incompatibility witness.
 
 -- ─────────────────────────────────────────────────────────────────
 -- Agenda record — the future-Tier-4 entry point
@@ -242,5 +390,25 @@ def registeredClaims : List String :=
   , "correspondence_falsifier_axiom_discharged_to_H2" ]
 
 example : registeredClaims.length = 5 := rfl
+
+/-- Regression footer: the five honest `*_unconditional` companions
+    (session 468 witness-depth lift per s247 template). Each
+    companion is an explicit `Nonempty (axiom-applied-to-args)`
+    existential that surfaces the substantive paper §6 commitment
+    as a `sorry`-bodied theorem alongside the `Prop`-valued
+    axiom-schema. The registration here keeps the companions
+    visible to import-time regression checks. -/
+def registeredUnconditionalCompanions : List String :=
+  [ "H0_global_sections_unconditional"
+  , "H1_cech_blocked_unconditional"
+  , "H2_cech_cornucopia_unconditional"
+  , "correspondence_falsifier_specified_to_H1_unconditional"
+  , "correspondence_falsifier_axiom_discharged_to_H2_unconditional" ]
+
+example : registeredUnconditionalCompanions.length = 5 := rfl
+
+example :
+    registeredClaims.length = registeredUnconditionalCompanions.length :=
+  rfl
 
 end PhysProof.Metatheory.SheafOfSorries
