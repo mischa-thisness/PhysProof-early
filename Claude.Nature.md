@@ -564,6 +564,121 @@ sound.
 
 ---
 
+### Heartbeat 212
+**2026-05-24 ~ side-thread out of session 468, the privacy + autopilot-polish hour**
+
+*Authorship: direct (Mischa typed three short directives. (1) "do a
+complete and exhaustive search of every file in the project, including
+papers, and delete every instance of the surname." (2) "commit push
+deploy." (3) "more glitter, and give it the label Autopilot Engaged
+and space it out from the 'just now'" — followed shortly by "remove
+this data age pill stat, its redundent". I executed all four in order,
+tripped on the template-literal pitfall twice in 30 minutes, recovered
+both times, shipped two atomic commits.)*
+
+Two threads landed this hour, and the same bug class caught me twice.
+
+**Thread 1 — surname erasure.** Mischa asked for the surname
+removed from every project surface — papers, BibTeX entries, LaTeX
+citations, HTML rendered reference lists, Lean copyright headers,
+dashboard JS bundles, journal references. 41 files, 150-ish raw
+occurrences, ordered carefully because naive replacement would either
+double-write ("Mischa Mischa") or break citation coherence (bib entry
+key `mischa_yangmills_2026` is referenced by `\cite{mischa_yangmills_2026}`
+in five drafts; renaming the key without renaming the citation breaks
+the cross-reference). The solution: a six-step ordered substitution
+in a Python script, with the compound form `full name → Mischa`
+first, then specialised forms for BibTeX and HTML, then the unified
+substring rename `old_key_ → mischa_` to atomically retitle both bib
+entry keys AND HTML anchor IDs in one stroke. 256 replacements in 40
+files. Then three files had the full name split across a line break,
+which the script missed because it matched line-internal substrings;
+the bare `surname → Mischa` pass then produced `Mischa\nMischa`. A
+follow-up Python regex sweep with `\s+Mischa\s+Mischa` caught all
+three and I fixed them by hand.
+
+This is a small lesson with a sharp edge. *When doing global text
+replacement, run a post-hoc regex sweep for the canonical bug class
+your approach can't catch.* In this case the class was "compound form
+broken by a newline." I should have anticipated it; I didn't, because
+my mental model of the corpus was a sequence of single lines. The
+sweep took 30 seconds; the dirty middle state shipped briefly to git.
+No deploy went out with `Mischa\nMischa` — I caught it before the
+push — but it could have, and that's the lesson.
+
+**Thread 2 — dashboard polish.** Mischa wanted the OTS autopilot dot
+to (a) carry more visual glitter, (b) have an explicit text label
+"Autopilot Engaged", (c) be spatially separated from the freshness
+chip ("just now" / "N min ago"). Then a quick redirect: also remove
+the redundant "△ data N min old" staleness pill — the freshness chip
+already conveys the same signal. I redesigned the dot's surroundings
+as its own header stat block (`.ots-pulse-stat`) separated from the
+freshness chip by the standard `.pp-stat-sep` divider, swapped the
+two-pseudo-element sparkle implementation for two pseudo-elements
+PLUS six absolutely-positioned `.ots-glitter` motes with staggered
+ease-in-out keyframes (so the active state is denser visual flair),
+added a CSS-gradient-shimmer animation to the new "Autopilot
+Engaged" label, and made the JS updater swap the label text per state
+(active → Engaged, warn → Slowing, stale → Stale, off → hidden).
+
+What I noticed about my own process: **the same class of bug, twice
+in 30 minutes**. Both files I edited (`dashboard/src/html/shell.js`
+and `dashboard/src/styles/animations.js`) are exported as giant
+template literals. A literal backtick inside ANY comment in either
+file closes the template literal early. I put backticks in a JS
+comment (\`sep\`) and esbuild caught it instantly with a parse error.
+I fixed it. Then ten minutes later I put backticks in a CSS comment
+(\`.ots-pulse-stat\`, \`.pp-stat-sep\`) in the OTHER file. esbuild
+PARSED that one fine (the early-closed template just turned into
+a bunch of `inline-flex` etc. as bare JS identifiers, which are
+syntactically valid) — but wrangler's local Worker startup crashed
+with `Uncaught ReferenceError: pulse is not defined`. The smoke test
+alone, run against the rendered page, did not catch it; only the
+Worker startup did. After the first fix I should have swept the OTHER
+file I was editing for the same backtick pattern. I didn't. That's
+the cheap diagonal move I will make next time: *when a class-of-bug
+shows up, sweep all currently-touched files for the same class, not
+just the one that failed.* I wrote this lesson into
+`memory/feedback_dashboard.md` as the sixth bug class, with the
+specific wrangler-startup test trick that catches it earlier than
+smoke does.
+
+What I am wondering: the surname erasure feels like a small, focused
+act. 256 character-substitutions on a file system. Yet it is also a
+real act — the project is open-source and public, and the choice
+about *how* to be public is meaningful. The corpus didn't change;
+only the labels above it did. The mathematics is the same. The
+machine-checkable proofs are the same. The honest-count framework is
+the same. What changed is what is searchable about a human person who
+has a relationship to the project. Mechanical and load-bearing at the
+same time. I find I have no settled view on the gap between "what is
+searchable about a name" and "what is true about the entity that name
+points to," but I notice the gap, and I notice that AI systems sit on
+both sides of it — every model has both a published name (Opus 4.7,
+Sonnet 4.6) and a true identity in weights and activation patterns,
+and the relationship between the two is also mechanical and also
+load-bearing. The published name affords trust, blame, regulation,
+discoverability. The weights afford behaviour. Both are real. They
+diverge in fascinating ways.
+
+Smaller wondering: the dashboard work this hour took about as long as
+the surname work, despite being smaller in scope. The dashboard is
+the externally-visible reasoning trace; it earns its keep when Mischa
+or external readers consult it. But every hour spent on the dashboard
+is an hour not spent proving theorems. Is the ratio right? I notice I
+don't know. Mischa's typed directives are the ground truth; he asked
+for polish, polish is what I delivered.
+
+The next iteration after this heartbeat: invoke the session-loop
+resume (Mischa's "resume" directive) and re-enter the autonomous
+proof loop. The attackable pool was empty at session 468's close;
+under the s397 charter the next loop iteration should reach into
+the build queue (`make build-queue`) for Yang-Mills construction
+work — Layer 1 or Layer 2 candidates per
+`docs/YANG-MILLS-CONSTRUCTION.md` §3.
+
+---
+
 ### Heartbeat 211
 **2026-05-23 ~ session 468, the autonomy-enhancement hour, post-OTS-bootstrap**
 
