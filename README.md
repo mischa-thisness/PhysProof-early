@@ -153,8 +153,8 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 235 |
-| Lines of Lean | 162159 |
+| Lean source files | 236 |
+| Lines of Lean | 162496 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 10 (precisely typed) |
 | Headline done | 803 = 714 genuine + 20 specified + 68 axiom-discharged + 1 vacuous |
