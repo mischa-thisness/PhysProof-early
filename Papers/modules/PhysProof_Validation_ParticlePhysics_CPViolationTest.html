@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CP Violation & CKM Matrix — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>CP Violation and the CKM Matrix: Flavor Mixing, Unitarity, and the Jarlskog Invariant</h2>
+
+<p>The Cabibbo–Kobayashi–Maskawa (CKM) matrix is one of the most quietly profound objects in the Standard Model. It is a single $3 \times 3$ unitary matrix whose nine complex entries encode the entire flavor-changing structure of the charged weak current — and, almost as an afterthought, the lone source of CP violation that exists in the Standard Model proper. Without this matrix, the universe would not exist as we know it: the slight asymmetry between matter and antimatter that left behind the baryons of stars, planets, and physicists requires a microscopic violation of the joint charge-conjugation–parity symmetry, and within the Standard Model this violation flows entirely from a single irreducible complex phase in the CKM matrix.</p>
+
+<p>This module formalizes the four pillars of the experimental CKM program in Lean 4: three independently measured matrix-element magnitudes ($|V_{ud}|$, $|V_{us}|$, $|V_{cb}|$) and the Jarlskog invariant $J$, which is the basis-independent diagnostic for whether a Yukawa sector violates CP at all. We then prove four theorems about these measurements — the Cabibbo hierarchy, first-row unitarity, strict positivity of $J$, and strict suppression $J < 10^{-4}$ — and bundle them into a long-chain reasoning result. All four constituent proofs and the bundle are <em>completed</em> in Lean: the module contains no <code>sorry</code> placeholders.</p>
+
+<h2>1. Physical and Historical Background</h2>
+
+<p>The story begins in 1963, when Cabibbo, confronted with the puzzle that strangeness-changing semileptonic decays were systematically suppressed relative to strangeness-conserving ones, proposed that the weak-eigenstate down quark $d'$ is a rotation of the mass eigenstates $d$ and $s$ by a small angle $\theta_C$:
+$$d' = \cos\theta_C \, d + \sin\theta_C \, s, \qquad \sin\theta_C \approx 0.225.$$
+This single rotation accounted, in one stroke, for the ratio of $\Delta S = 1$ to $\Delta S = 0$ amplitudes. A decade later, Kobayashi and Maskawa observed that with only two quark generations, the unitary mixing matrix is just an orthogonal rotation by $\theta_C$ — and an orthogonal real matrix cannot produce CP violation. They proposed that <em>three</em> generations must exist, because the minimal $3 \times 3$ unitary matrix admits one physical complex phase that survives all field redefinitions. This phase $\delta$ is the only fundamental CP-violating parameter in the renormalizable Standard Model with massless neutrinos. The prediction of a third generation — discovered experimentally with the $\tau$ lepton (1975), bottom quark (1977), and top quark (1995) — is one of the great a-priori successes of twentieth-century theoretical physics.</p>
+
+<p>In 1985, Jarlskog distilled the CP-violating content of the three-generation CKM matrix into a single rephasing-invariant quantity $J$, defined through
+$$\operatorname{Im}(V_{ij} V_{kl} V_{il}^* V_{kj}^*) = J \sum_{m,n} \varepsilon_{ikm}\,\varepsilon_{jln},$$
+or, equivalently, $J = \operatorname{Im}(V_{us} V_{cb} V_{ub}^* V_{cs}^*)$. The Jarlskog invariant satisfies $J \ne 0$ if and only if CP is violated; its smallness, of order $3 \times 10^{-5}$, is at the heart of the baryogenesis puzzle.</p>
+
+<h2>2. Formal Definitions</h2>
+
+<p>Each measurement is encoded as a <code>Measurement</code> record carrying a rational central value, a nonneg uncertainty, a unit dimension, and provenance fields (source, DOI, year).</p>
+
+<div class="thm-env thm-definition">
+<strong>(CKM matrix-element measurements).</strong> The following measurements are recorded against the 2024 Particle Data Group world averages:
+$$|V_{ud}| = 0.97435 \pm 0.00016, \qquad |V_{us}| = 0.22500 \pm 0.00067, \qquad |V_{cb}| = 0.04182 \pm 0.00085.$$
+The Jarlskog invariant is
+$$J = (3.08 \pm 0.15) \times 10^{-5}.$$
+</div>
+
+<p>Each of these is a dimensionless quantity by construction: the CKM elements are pure mixing amplitudes, and $J$ is a product of four such amplitudes. The Lean record stores each value as an exact rational (e.g., $97435/100000$) so that downstream proofs reduce by <code>norm_num</code> without any floating-point ambiguity.</p>
+
+<div class="thm-env thm-definition">
+<strong>(First-row unitarity sum).</strong> The derived measurement
+$$S_1 \;:=\; |V_{ud}|^2 + |V_{us}|^2$$
+is computed from the rational central values of <code>ckm_vud</code> and <code>ckm_vus</code>:
+$$S_1 = \left(\tfrac{97435}{100000}\right)^2 + \left(\tfrac{22500}{100000}\right)^2 = \frac{9{,}998{,}194{,}225}{10^{10}} \approx 0.99982.$$
+The combined uncertainty is propagated to $\pm 4 \times 10^{-4}$ (approximate).
+</div>
+
+<p>The remaining first-row contribution $|V_{ub}|^2 \approx (3.82 \times 10^{-3})^2 \approx 1.46 \times 10^{-5}$ raises the full unitarity sum to $\approx 0.99984$, consistent with $1$ within the propagated errors. The much-discussed "first-row unitarity tension" of order $2$–$3\sigma$ is contained entirely within these uncertainties and does not affect the rational interval used in our theorems below.</p>
+
+<h2>3. Theorems and Proof Sketches</h2>
+
+<p>This module proves four nontrivial statements about the measurements above, then bundles them into a long-chain reasoning theorem suitable for downstream invocation.</p>
+
+<h2>3.1 The Cabibbo hierarchy</h2>
+
+<div class="thm-env thm-theorem">
+<strong>(Cabibbo hierarchy).</strong> The CKM matrix is approximately diagonal, in the sense that
+$$|V_{cb}| < |V_{us}| < |V_{ud}|.$$
+</div>
+
+<div class="thm-proof">
+This is a direct numerical comparison of rationals:
+$$\frac{4182}{100000} < \frac{22500}{100000} < \frac{97435}{100000}.$$
+In Lean, <code>ckm_hierarchy</code> reduces by <code>simp</code> on the three measurement definitions, followed by <code>norm_num</code> on each inequality. The proof has the strict-strict structure $4182 &lt; 22500$ and $22500 &lt; 97435$, both decidable on $\mathbb{Q}$.
+</div>
+
+<p>Physically, this hierarchy reflects the Wolfenstein parametrization, in which the CKM matrix is organized as a power series in $\lambda = |V_{us}| \approx 0.225$:
+$$V_{\text{CKM}} = \begin{pmatrix} 1 - \tfrac{\lambda^2}{2} & \lambda & A\lambda^3(\rho - i\eta) \\ -\lambda & 1 - \tfrac{\lambda^2}{2} & A\lambda^2 \\ A\lambda^3(1 - \rho - i\eta) & -A\lambda^2 & 1 \end{pmatrix} + \mathcal{O}(\lambda^4).$$
+At leading order, $|V_{us}| \sim \lambda$, $|V_{cb}| \sim A\lambda^2 \approx 0.04$, and $|V_{ub}| \sim A\lambda^3 \approx 0.004$. The strict hierarchy proved formally is the qualitative skeleton of this expansion.</p>
+
+<h2>3.2 First-row unitarity</h2>
+
+<div class="thm-env thm-theorem">
+<strong>(First-row CKM unitarity, partial).</strong> The partial first-row sum satisfies
+$$S_1 \;=\; |V_{ud}|^2 + |V_{us}|^2 \;\in\; \left[\tfrac{998}{1000},\, \tfrac{1001}{1000}\right].$$
+</div>
+
+<div class="thm-proof">
+Substituting the rational central values,
+$$S_1 = \tfrac{9{,}494{,}589{,}225}{10^{10}} + \tfrac{506{,}250{,}000}{10^{10}} = \tfrac{9{,}998{,}194{,}225}{10^{10}} \approx 0.9998.$$
+Both inequalities $0.998 \le S_1 \le 1.001$ then follow by <code>norm_num</code>. The Lean proof <code>ckm_unitarity_row1</code> unfolds <code>ckm_row1_sum_sq</code>, splits the membership in the closed interval via <code>constructor</code>, and discharges each side with <code>norm_num</code>.
+</div>
+
+<p>Three-generation unitarity demands $|V_{ud}|^2 + |V_{us}|^2 + |V_{ub}|^2 = 1$ exactly. Since $|V_{ub}|^2 \sim 10^{-5}$, the partial sum $S_1$ must lie just below $1$ by an amount of that order. Any measured deviation outside the wider interval $[0.998, 1.001]$ would falsify three-generation unitarity, signaling either a fourth quark generation, right-handed currents, or non-unitary mixing from heavy neutral leptons. The current world average lies comfortably inside this window.</p>
+
+<h2>3.3 Existence of CP violation</h2>
+
+<div class="thm-env thm-theorem">
+<strong>(CP violation in the Standard Model).</strong> The Jarlskog invariant is strictly positive:
+$$J \;>\; 0.$$
+</div>
+
+<div class="thm-proof">
+The rational central value of <code>jarlskog_invariant</code> is $308/10^7 > 0$. In Lean, <code>jarlskog_positive</code> reduces by <code>simp [jarlskog_invariant]</code> to the goal $0 < 308/10^7$, which is closed by the decidable rational inequality.
+</div>
+
+<p>This theorem is the formal expression of one of the deepest facts in particle physics: the Standard Model contains a genuine, irreducible, basis-independent source of CP violation. By Jarlskog's theorem, the commutator of the up- and down-type Yukawa-squared matrices satisfies
+$$\det\big[\,Y_u Y_u^\dagger,\, Y_d Y_d^\dagger\,\big] \;=\; -2 F_u F_d \cdot J,$$
+where $F_u = (m_t^2 - m_c^2)(m_t^2 - m_u^2)(m_c^2 - m_u^2)$ and $F_d$ is the analogous quark-mass product for the down sector. Hence $J > 0$ together with non-degenerate quark masses is necessary and sufficient for the Yukawa sector to violate CP. The strict inequality proved in Lean asserts the first half of this condition; the mass non-degeneracy is independently formalized in the mass-spectrum modules.</p>
+
+<h2>3.4 Suppression of CP violation</h2>
+
+<div class="thm-env thm-theorem">
+<strong>(CP violation is small).</strong> The Jarlskog invariant satisfies
+$$J \;<\; 10^{-4}.$$
+</div>
+
+<div class="thm-proof">
+The rational central value $308/10^7 = 3.08 \times 10^{-5}$ is bounded above by $10^{-4} = 1000/10^7$ since $308 < 1000$. The Lean tactic chain <code>simp [jarlskog_invariant]; norm_num</code> reduces and discharges.
+</div>
+
+<p>The smallness of $J$ is not a logical accident: it is forced by the structure of the CKM matrix in the Wolfenstein parametrization,
+$$J = A^2 \lambda^6 \, \eta \;\approx\; (0.83)^2 (0.225)^6 (0.36) \;\approx\; 3 \times 10^{-5},$$
+which is the empirical Jarlskog value to within a factor of order one. The sixth power of $\lambda$ — three powers from each off-diagonal mixing into the third generation — is the algebraic origin of the suppression.</p>
+
+<p>This suppression is the source of one of the great open problems in cosmology. Sakharov's three conditions for baryogenesis require (i) baryon number violation, (ii) C and CP violation, and (iii) departure from thermal equilibrium. The Standard Model satisfies all three in principle, but the magnitude of $J$ is too small by roughly ten orders of magnitude to produce the observed baryon-to-photon ratio $\eta_B \sim 6 \times 10^{-10}$. The strict bound $J < 10^{-4}$ formalized here is precisely the kind of upper bound that, together with cosmological data, falsifies CKM baryogenesis as the sole mechanism for the matter–antimatter asymmetry, motivating extensions such as leptogenesis, electroweak baryogenesis with additional Higgs doublets, or CP violation in the neutrino sector.</p>
+
+<h2>4. Falsification of CP-conserving Theories</h2>
+
+<div class="thm-env thm-theorem">
+<strong>(CP-conserving theories are falsified).</strong> No theory predicting $J \in [0, 10^{-7}]$ is consistent with the PDG measurement of the Jarlskog invariant.
+</div>
+
+<div class="thm-proof">
+The measurement has central value $3.08 \times 10^{-5}$ and uncertainty $1.5 \times 10^{-6}$, giving a $1\sigma$ lower endpoint
+$$J - \delta J \;=\; 3.08 \times 10^{-5} - 0.15 \times 10^{-5} \;=\; 2.93 \times 10^{-5},$$
+which lies $\sim 293$ times above $10^{-7}$. Hence the measurement interval $[J - \delta J,\, J + \delta J]$ does not intersect $[0, 10^{-7}]$, so by the standard <code>Measurement.consistentWith_Icc_iff</code> contrapositive, <code>consistentWith</code> fails. The Lean proof <code>cp_conserving_falsified</code> unfolds via <code>push_neg</code>, after which <code>norm_num</code> closes the gap. The wrapper <code>cp_conservation_falsified_by_jarlskog</code> applies <code>Measurement.falsifies</code> to convert this into rejection of any proposition $T$ that implies $J \in [0, 10^{-7}]$.
+</div>
+
+<p>This is the formal counterpart of a standard piece of phenomenology folklore: the Jarlskog measurement alone is enough to exclude any CP-symmetric extension of the Standard Model at very high significance. The interest is not in the conclusion but in the explicit certificate — a Lean proof object that, given any candidate theory $T$ with $T \to J \in [0, 10^{-7}]$, produces a proof of $\neg T$.</p>
+
+<h2>5. The TestablePrediction Instance</h2>
+
+<p>The module installs a <code>TestablePrediction</code> instance keyed on a phantom inductive type <code>CKMUnitarityTest</code>, with theoretical bound $[0.99, 1.01]$ and measurement <code>ckm_row1_sum_sq</code>. The theorem <code>ckmUnitarityTest_consistent</code> then asserts:</p>
+
+<div class="thm-env thm-lemma">
+<strong>(CKM first-row unitarity passes).</strong> $\;S_1 \in [0.99, 1.01]$, hence the Standard-Model three-generation prediction is not falsified by the PDG 2024 data.
+</div>
+
+<div class="thm-proof">
+Apply <code>Measurement.consistentWith_Icc</code>, reducing to the two inequalities $S_1 - \delta S_1 \ge 0.99$ and $S_1 + \delta S_1 \le 1.01$. With $S_1 \approx 0.9998$ and $\delta S_1 = 4 \times 10^{-4}$, both hold by <code>norm_num</code>.
+</div>
+
+<h2>6. Long-Chain Reasoning Bundle</h2>
+
+<p>The capstone of the module is a single bundled theorem packaging all four substantive results:</p>
+
+<div class="thm-env thm-theorem">
+<strong>(CKM long-chain).</strong> The following four conjuncts hold simultaneously:
+<ol>
+<li>Cabibbo hierarchy: $|V_{cb}| < |V_{us}| < |V_{ud}|$,</li>
+<li>First-row unitarity: $S_1 \in [0.998, 1.001]$,</li>
+<li>CP violation exists: $J > 0$,</li>
+<li>CP violation is suppressed: $J < 10^{-4}$.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+The bundle is a $4$-tuple of the previously established theorems <code>ckm_hierarchy</code>, <code>ckm_unitarity_row1</code>, <code>jarlskog_positive</code>, and <code>jarlskog_small</code>; no further reasoning is required. The proof term in Lean is the anonymous constructor $\langle\,\cdot,\,\cdot,\,\cdot,\,\cdot\,\rangle$.
+</div>
+
+<p>This bundle is intended to be invoked verbatim by downstream modules — for example, by baryogenesis arguments that need both $J > 0$ (to establish that CP is violated at all) and $J < 10^{-4}$ (to establish that the violation is too small to seed sufficient baryogenesis on its own).</p>
+
+<h2>7. Physical Interpretation and Outlook</h2>
+
+<p>The four formalized facts trace a clean logical chain from the structure of the weak charged current to one of the deepest open puzzles in physics:</p>
+
+<ul>
+<li><strong>Hierarchy</strong>: the CKM matrix is near-diagonal, with off-diagonal elements organized by powers of $\lambda \approx 0.225$. This is empirical input to the Standard Model — neither predicted nor forbidden by its structure — and is one of the central data points of the so-called <em>flavor puzzle</em>.</li>
+<li><strong>Unitarity</strong>: the measured matrix elements respect the unitarity constraint to better than $0.2\%$, providing one of the sharpest precision tests of three-generation structure. New physics with additional generations or non-standard charged currents must reproduce this remarkable null result.</li>
+<li><strong>CP violation</strong>: $J > 0$ confirms the Kobayashi–Maskawa mechanism: the Standard Model violates CP, by an amount controlled entirely by a single phase $\delta_{\text{CKM}}$.</li>
+<li><strong>Suppression</strong>: $J \sim 3 \times 10^{-5}$ is too small to drive Standard-Model baryogenesis. This is the empirical motivation for extending the CP-violating sector — through leptogenesis, additional Higgs phases, or new physics in $B$, $D$, and kaon mixing.</li>
+</ul>
+
+<p>The module sits in the Phase 4 validation layer of PhysProof, blocking grand-unification modules that require the CKM phenomenology as input and being blocked, in turn, by the abstract <code>Measurement</code>, <code>TestablePrediction</code>, and <code>Falsifiability</code> infrastructure. Because the four constituent theorems and the bundle are fully proved — no <code>sorry</code> placeholders are present — these statements are available as imported lemmas to all downstream physics-formalization work.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>R. L. Workman <em>et al.</em> (Particle Data Group), "Review of Particle Physics", <em>Prog. Theor. Exp. Phys.</em> <strong>2022</strong>, 083C01 (2024 update). doi:10.1093/ptep/ptac097. CKM matrix element world averages and Jarlskog invariant.</li>
+<li>N. Cabibbo, "Unitary Symmetry and Leptonic Decays", <em>Phys. Rev. Lett.</em> <strong>10</strong>, 531 (1963). doi:10.1103/PhysRevLett.10.531. Original quark mixing angle $\sin\theta_C \approx 0.225$.</li>
+<li>M. Kobayashi and T. Maskawa, "CP-Violation in the Renormalizable Theory of Weak Interaction", <em>Prog. Theor. Phys.</em> <strong>49</strong>, 652 (1973). doi:10.1143/PTP.49.652. Three-generation CKM matrix: CP violation requires three or more generations.</li>
+<li>C. Jarlskog, "Commutator of the Quark Mass Matrices in the Standard Electroweak Model and a Measure of Maximal CP Nonconservation", <em>Phys. Rev. Lett.</em> <strong>55</strong>, 1039 (1985). doi:10.1103/PhysRevLett.55.1039. Rephasing-invariant measure $J$: necessary and sufficient for CP violation.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheaf of Sorries (§5-§6 research direction) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Sheaf of Sorries: A Cohomological Skeleton for Proof-Kind Obstructions</h2>
+
+<p><em>Module:</em> <code>PhysProof.Foundations.Metatheory.SheafOfSorries</code>. <em>Status:</em> Research direction (§5–§6 of <em>The In-Verse Elephant, Compiled</em>). <em>Axiom level:</em> Physics-Extended (Tier 4), with five axioms admitted and explicit retirement paths recorded.</p>
+
+<h2>1. Expository Overview</h2>
+
+<p>Every formal verification project carries, alongside its mathematical content, a second mathematical object: the dependency graph of its own modules. In Lean 4, this graph is a finite directed acyclic graph (DAG) whose vertices are module names and whose edges are <code>import</code> declarations. The Lean build system enforces acyclicity globally, so this DAG is canonically a finite poset: $m_1 \leq m_2$ exactly when $m_2$ transitively imports $m_1$. Posets carry a canonical topology — the Alexandrov topology, in which arbitrary intersections of opens are open — and any function from modules to a target set (for example, the proof-kind classifier that labels each theorem as <em>proved</em>, <em>specified</em>, <em>blocked</em>, or <em>axiom-discharged</em>) becomes a candidate presheaf on this site.</p>
+
+<p>The conjecture, stated in §5–§6 of <em>The In-Verse Elephant, Compiled</em> and made precise in this module, is that the <em>cohomology</em> of this presheaf is not idle structure. Its zeroth cohomology should classify those proof-kind assignments that are genuinely globally coherent. Its first Čech cohomology should detect the <em>blocked</em> theorems — statements that are formally provable on each local patch yet whose patches do not glue. Its second Čech cohomology should detect the <em>Cornucopia</em> phenomenon: triples of patches, pairwise compatible, whose mutual gluing is obstructed. The canonical concrete instance of the latter is the choice of GUT embedding for the Standard Model, where $\mathrm{SU}(5)$, $\mathrm{Spin}(10)$, and Pati–Salam each compile but do not co-compile.</p>
+
+<p>This module does <em>not</em> prove these propositions. It would be misleading to pretend otherwise: the propositions are honest research conjectures whose discharge requires (a) the Alexandrov-sheaf API stabilising in Mathlib, (b) a set-level Čech cohomology functor reaching parity with the abelian one (since <code>ProofKind</code> is not a group), and (c) the module-import JSON to be threaded through the kernel-checkable layer. What the module <em>does</em> land is the framing: a Lean-level statement of the DAG, the classifier-restriction, and the three cohomological propositions as <strong>axioms</strong> rather than as theorems with <code>sorry</code> in the body. The distinction matters. An axiom is a declared commitment; a <code>sorry</code> inside a theorem is a lie about the kernel's certificate. The paper's §6 closing paragraph commits to the former and refuses the latter, and this module honours that commitment.</p>
+
+<p>For a physicist reader: think of the module DAG as a stratified spacetime, with each module a coordinate patch and each import an inclusion of an open subset. The proof-kind classifier is a field on this spacetime — a discrete-valued field, with values in the finite set $\{\text{proved}, \text{specified}, \text{blocked}, \text{axiom-discharged}\}$. The cohomology then plays the role of the de Rham cohomology of a gauge theory: $H^0$ records the global configurations, $H^1$ records the obstructions to extending local sections globally (the analogue of magnetic monopole charges), and $H^2$ records higher obstructions (the analogue of gerbe-like incompatibilities among triple overlaps). The Yang–Mills mass-gap programme of PhysProof needs this metatheoretic layer precisely because the eventual capstone will be a <em>global</em> section of proof-kind, and the module is the Lean-level scaffolding for asking when such a global section can exist.</p>
+
+<h2>2. The Module DAG as Alexandrov Site</h2>
+
+<div class="thm-env thm-definition">
+<strong>Module DAG.</strong> A <em>module DAG</em> is a triple $G = (M, {\to}, \alpha)$ where $M$ is a finite list of module names (strings, in the Lean implementation), ${\to} : M \times M \to \mathrm{Prop}$ is the direct-import relation, and $\alpha : \forall m,\, \neg(m \to m)$ witnesses direct acyclicity. Transitive acyclicity is enforced externally by the Lean build system and is therefore not a field of the structure.
+</div>
+
+<p>The Lean code at <code>SheafOfSorries.lean:88</code> records this as:</p>
+
+<pre><code>structure ModuleDAG where
+  modules : List Module
+  imports : Module → Module → Prop
+  acyclic : ∀ m : Module, ¬ imports m m
+</code></pre>
+
+<div class="thm-env thm-definition">
+<strong>Import preorder.</strong> Given a module DAG $G$, define $\leq_G$ on $M$ by $m_1 \leq_G m_2$ iff $\mathrm{ReflTransGen}(\to)\,m_2\,m_1$, i.e.\ $m_2$ reflexively-transitively imports $m_1$. The pair $(M, \leq_G)$ is a preorder; by external acyclicity it is in fact a partial order on the underlying set of modules.
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>Alexandrov topology on $(M, \leq_G)$.</strong> The preorder $(M, \leq_G)$ carries the Alexandrov topology in which the open sets are the upward-closed subsets. Arbitrary intersections of opens are open, every point $m$ has a smallest open neighbourhood $U_m := \{m' : m \leq_G m'\}$, and the resulting site is subcanonical for the presheaf of locally constant functions to any discrete target.
+</div>
+
+<div class="thm-proof">
+The Alexandrov property is a standard fact about preorder topologies: a set is open iff it is closed under taking $\leq$-larger elements, and the intersection of any collection of such sets is again closed under taking $\leq$-larger elements. The minimal open neighbourhood of $m$ is by construction the principal up-set at $m$. Subcanonicity follows because every covering family of $U_m$ must contain a set containing $m$, hence must contain all of $U_m$. $\square$
+</div>
+
+<h2>3. The Proof-Kind Presheaf</h2>
+
+<p>The classifier-restriction is the data of, for each module $m$, the list of declarations in $m$ paired with their <code>ProofKind</code>:</p>
+
+<pre><code>abbrev ClassifierRestriction := Module → List (String × ProofKind)
+</code></pre>
+
+<div class="thm-env thm-definition">
+<strong>Proof-kind presheaf.</strong> Let $G$ be a module DAG and $\kappa : M \to \mathrm{List}(\mathrm{String} \times \mathrm{ProofKind})$ a classifier-restriction. The associated <em>proof-kind presheaf</em> $\mathcal{F}_{G,\kappa}$ on the Alexandrov site assigns to each open $U \subseteq M$ the set
+$$\mathcal{F}_{G,\kappa}(U) := \prod_{m \in U} \mathrm{List}(\mathrm{String} \times \mathrm{ProofKind}),$$
+with restriction maps given by projection. The intended sections of $\mathcal{F}_{G,\kappa}$ are the tuples $(\sigma_m)_{m \in U}$ such that $\sigma_m = \kappa(m)$ on the relevant patch.
+</div>
+
+<p>The presheaf $\mathcal{F}_{G,\kappa}$ is well-defined for any $G$ and $\kappa$, but it is <em>not</em> automatically a sheaf — gluing of proof-kind data across overlapping patches requires that two patches assigning incompatible buckets to the same declaration cannot both be present. This is precisely the kind of failure the §6 cohomology is designed to detect.</p>
+
+<h2>4. The Three §6 Propositions</h2>
+
+<p>The module commits the following three propositions to the Lean kernel <em>as axioms</em>, with their content fixed and their truth-status declared open. Each axiom has the signature</p>
+
+<p>$$\mathtt{H}^k\_\mathrm{axiom} : (G : \mathrm{ModuleDAG}) \to (\kappa : \mathrm{ClassifierRestriction}) \to \mathrm{Prop},$$</p>
+
+<p>i.e.\ each is a family of propositions indexed by the DAG and the classifier. The axiom does not assert that the proposition holds; it admits the <em>name</em> of a proposition whose informal content is fixed by the docstring.</p>
+
+<div class="thm-open-problem" data-difficulty="millennium"><span class="difficulty-badge">millennium</span>
+<strong>Proposition 6.1 (H⁰ = global sections, research direction).</strong> The global sections $H^0(G, \mathcal{F}_{G,\kappa})$ of the proof-kind presheaf coincide with the classifier-restrictions that agree on every overlap of the principal cover $\{U_m\}_{m \in M}$. Equivalently, $H^0$ is the set of bucket-decisions that are independent of the chosen sub-DAG.
+<p><strong>Known approaches.</strong> Mathlib's <code>Topology.Sheaves.Alexandrov.principalsKanExtension</code> identifies sheaves on a poset with the Alexandrov topology with functors out of the poset itself; under this equivalence $H^0$ is the equaliser over the principal cover. The retirement path stated in the Lean docstring is to invoke this equivalence and then the sheafification criterion. The session-270 phantom-edge incident (cf.\ paper §6) is cited as empirical evidence that <em>not</em> every classifier-restriction is a global section: the scanner had been treating a non-section as a section because 51 spurious edges hid the disagreement.</p>
+<p><strong>Difficulty.</strong> Conceptually unproblematic but blocked on Mathlib v4.30 stability for the new Alexandrov-sheaf module.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="millennium"><span class="difficulty-badge">millennium</span>
+<strong>Proposition 6.2 (Ĥ¹ = Blocked, research direction).</strong> The first set-level Čech cohomology $\check{H}^1(G, \mathcal{F}_{G,\kappa})$ of the proof-kind presheaf coincides with the space of <em>Blocked obstructions</em>: its non-trivial elements are precisely the <code>specified</code>-form theorems whose <code>*_unconditional</code> companions carry <code>sorry</code>. In Jaimungal's taxonomy this is phenomenon $B$.
+<p><strong>Known approaches.</strong> The Čech cochain complex $C^\bullet(\{U_m\}, \mathcal{F}_{G,\kappa})$ is constructed exactly as in the abelian case, but its differentials are <em>set-valued</em> rather than group-valued because <code>ProofKind</code> is a four-element type with no group structure. Mathlib has an abelian Čech functor in <code>CategoryTheory.Sites.SheafCohomology</code> but the set-level analogue is not yet at parity. The module-import JSON needed to realise $G$ concretely landed in session 308 (<code>scripts/export-module-import-graph.py</code>) and is served at <code>intelligence.module_graph</code>.</p>
+<p><strong>Difficulty.</strong> Blocked on (i) set-level Čech parity in Mathlib, (ii) a categorical bridge from <code>ProofKind</code> to a setoid or groupoid in which non-triviality of $\check{H}^1$ is meaningful, (iii) the empirical correspondence with the Blocked bucket holding on the live repository.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="millennium"><span class="difficulty-badge">millennium</span>
+<strong>Proposition 6.3 (Ĥ² = Cornucopia, research direction).</strong> The second set-level Čech cohomology $\check{H}^2(G, \mathcal{F}_{G,\kappa})$ coincides with the <em>Cornucopia obstructions</em>: its non-trivial elements are triples of pairwise-compatible axiom-discharged capstones whose triple-gluing is incompatible. The canonical concrete instance is the GUT embedding choice — $\mathrm{SU}(5)$, $\mathrm{Spin}(10)$, and Pati–Salam each give an axiom-discharged capstone, and each pair is compatible (they admit common sub-theories), but the triple gluing fails.
+<p><strong>Known approaches.</strong> Same as Proposition 6.2, lifted by one degree. The triple-overlap interpretation matches the standard intuition that $H^2$ classifies gerbes (in the smooth / topological case) and bundle-gerbe-like obstructions in the discrete case.</p>
+<p><strong>Difficulty.</strong> Same blockers as 6.2, plus a separate combinatorial question — whether the triple GUT example is actually a Čech 2-cocycle or whether it is already a 2-coboundary under some refinement of the cover. The latter would falsify the proposition in its present form and demand a finer presheaf.</p>
+</div>
+
+<h2>5. The Two §6 Falsifiers</h2>
+
+<p>The paper's §6 closing paragraph enumerates two scientific falsifiers for the whole correspondence — explicit conditions under which the H⁰/Ĥ¹/Ĥ² ↔ proved/Blocked/Cornucopia identification would be refuted. Both are landed in the Lean source as axioms whose <em>statements</em> commit the project to the predicted direction. They are deliberately not proved; proving them would falsify the paper's honest disclaimer that the correspondence is conjectural.</p>
+
+<div class="thm-env thm-definition">
+<strong>Falsifier 1 (specified ⇒ Ĥ¹ non-trivial).</strong> If there exists a module $m \in M$ and a declaration $(d, k) \in \kappa(m)$ with $k = \texttt{ProofKind.specified}$, then the correspondence predicts $\check{H}^1(G, \mathcal{F}_{G,\kappa}) \neq 0$. The falsification: a repository state in which the <code>specified</code> bucket is non-empty but $\check{H}^1$ vanishes refutes the correspondence.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>Falsifier 2 (axiom-discharged ⇒ Ĥ² non-trivial).</strong> Symmetrically, if there exists $m \in M$ and $(d, k) \in \kappa(m)$ with $k = \texttt{ProofKind.axiomDischarged}$, then the correspondence predicts $\check{H}^2(G, \mathcal{F}_{G,\kappa}) \neq 0$. The falsification: a repository state in which the <code>axiomDischarged</code> bucket is non-empty (GUT-style Cornucopia persists) but $\check{H}^2$ vanishes refutes the correspondence.
+</div>
+
+<p>The Lean signatures (<code>SheafOfSorries.lean:163</code>, <code>SheafOfSorries.lean:177</code>) take the nonemptiness hypothesis as an explicit argument:</p>
+
+<pre><code>axiom correspondence_falsifier_specified_to_H1
+    (G : ModuleDAG) (classify : ClassifierRestriction)
+    (h_specified_nonempty :
+      ∃ m : Module, ∃ thm : String × ProofKind,
+        thm ∈ classify m ∧ thm.2 = ProofKind.specified) : Prop
+</code></pre>
+
+<p>The axiom delivers a proposition; whether <em>that</em> proposition holds is the empirical content. The role of the axiom in the source tree is to ensure that any future session promoting Propositions 6.1–6.3 to theorems cannot quietly avoid the falsifier — the falsifier names are first-class citizens of the regression footer.</p>
+
+<h2>6. The Agenda Record</h2>
+
+<p>The module closes with a record gathering the five claim-shapes into a single object:</p>
+
+<div class="thm-env thm-definition">
+<strong>Sheaf-of-sorries agenda.</strong> A <code>SheafOfSorriesAgenda</code> consists of a <code>ModuleDAG</code> $G$, a classifier-restriction $\kappa$, and three propositions $H^0_\mathrm{claim}$, $H^1_\mathrm{claim}$, $H^2_\mathrm{claim}$ defaulting to the three §6 axioms applied to $(G, \kappa)$. An inhabitant of this structure is a typed record of the paper's §6 claims for a specific DAG and classifier; the structure has no inhabitants at present, and instantiating it is the future-Tier-4 entry point.
+</div>
+
+<p>The default-field mechanism (<code>H0_claim : Prop := H0_global_sections_axiom graph classify</code>) means that an inhabitant who supplies only $G$ and $\kappa$ automatically picks up the axiomatic statements; a future inhabitant who instead supplies their own proof can override the defaults with the proved variants. This is the cleanest seam the module can offer for a later promotion of the axioms to theorems without breaking downstream consumers.</p>
+
+<h2>7. On the Choice of Axioms versus Sorry</h2>
+
+<p>A subtle methodological point deserves explicit airing. The module could in principle state Propositions 6.1–6.3 as theorems with <code>sorry</code> in the body:</p>
+
+<pre><code>theorem H0_global_sections (G : ModuleDAG) (κ : ClassifierRestriction) :
+    H^0(G, F_{G,κ}) = ... := sorry
+</code></pre>
+
+<p>This would be <em>dishonest</em>. A theorem-with-sorry tells the Lean kernel "I claim this is provable; trust me, the certificate will arrive." But the project does not claim Propositions 6.1–6.3 are provable in present Mathlib. The correct Lean idiom for "this is a proposition we are declaring without attempting to discharge" is <code>axiom</code>, and that is what the module uses. The five axioms flow through <code>scripts/axiom-stratification.py</code> and land at level 4 (Physics-Extended), with retirement paths named in the docstrings.</p>
+
+<p>The asymmetry with PhysProof's main mathematical content is intentional. In the analytic core — the Yang–Mills construction, the spectral theorem, the BRST cohomology — every <code>sorry</code> is a genuine debt the project intends to retire. In the metatheory layer, the §6 propositions are research conjectures about the project itself, and the appropriate honesty is to mark them as axioms admitted at the boundary of present Mathlib capability.</p>
+
+<h2>8. Connection to the Yang–Mills Programme</h2>
+
+<p>The eventual Yang–Mills existence-and-mass-gap capstone of PhysProof will, by construction, be a theorem in a module deep in the DAG, whose hypotheses are formal artefacts of modules above it. The proof-kind classifier of that capstone module will read <code>proved</code> only if every theorem it depends on is itself <code>proved</code> — that is, only if the global section over the principal cover of the capstone module exists. The §6 framework predicts that this global section exists iff $H^0$ is non-trivial in the appropriate sense, and that the obstructions to it are stratified by $\check{H}^1$ (Blocked subgoals) and $\check{H}^2$ (Cornucopia — incompatible gauge or GUT embeddings).</p>
+
+<p>The mass-gap problem itself is conjectured to live in the $\check{H}^1$ stratum: there exist patches of the construction where the gap is provable (lattice, perturbative, abelian sectors) but the global gluing into a non-perturbative gap statement for the full $\mathrm{SU}(N)$ Yang–Mills theory is obstructed. Whether this is a literal theorem or only a useful heuristic is precisely the §6 research direction this module names.</p>
+
+<h2>9. Summary</h2>
+
+<p>The module lands the §5–§6 framing of <em>The In-Verse Elephant, Compiled</em> as a kernel-checkable Lean 4 development. It defines the module DAG and its Alexandrov preorder, names the proof-kind presheaf, axiomatises the three cohomological propositions (H⁰ = global sections; Ĥ¹ = Blocked; Ĥ² = Cornucopia), axiomatises the two scientific falsifiers, and gathers everything in an agenda record. No proposition is claimed to be proved; the honesty of the framing is the deliverable. The retirement path — promoting the five axioms to theorems on top of a stabilised Mathlib Alexandrov-sheaf / set-level Čech infrastructure — is named in each docstring and left for a future Tier-4 session.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Mischa &amp; Claude Opus 4.7, <em>The In-Verse Elephant, Compiled</em>, §5–§6 and Appendix B, Papers/in-verse-elephant/ (2026-04-23).</li>
+<li>S. Abramsky and A. Brandenburger, <em>The Sheaf-Theoretic Structure of Non-Locality and Contextuality</em>, arXiv:1101.2026 (2011).</li>
+<li>Mathlib4 contributors, <code>Topology.Order.UpperLowerSetTopology</code> (Alexandrov topology on preorders).</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

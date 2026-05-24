@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superconductor BCS Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Superconductor BCS Validation: Universal Gap Ratio, Conventional and High-T<sub>c</sub> Critical Temperatures</h2>
+
+<p>Superconductivity is the most spectacular manifestation of macroscopic quantum coherence in nature. Below a critical temperature $T_c$, the electronic ground state of certain metals reorganizes into a coherent condensate of Cooper pairs — bound electron pairs whose center-of-mass wavefunction extends rigidly across the entire sample. This rigidity produces both perfect diamagnetism (the Meissner effect) and dissipationless current flow. The 1957 theory of Bardeen, Cooper, and Schrieffer (BCS) [1] explained these phenomena from first principles and made a remarkably precise universal prediction: the ratio of the zero-temperature pairing gap $\Delta$ to the thermal energy $k_B T_c$ takes a value independent of material details,</p>
+
+$$\frac{2\Delta(0)}{k_B T_c} \;=\; \frac{2\pi}{e^{\gamma}} \;\approx\; 3.528,$$
+
+<p>where $\gamma \approx 0.5772$ is the Euler–Mascheroni constant. This number — among the most precisely confirmed quantitative predictions in all of condensed matter physics — was measured by Townsend and Sutton in 1961 via electron tunneling as $2\Delta/k_B T_c = 3.53 \pm 0.02$ [2], in essentially perfect agreement with weak-coupling BCS.</p>
+
+<p>This module formalizes four experimental landmarks that, taken together, both validate BCS theory in its conventional regime and demarcate the boundary at which it fails. We encode (i) the universal gap ratio of conventional superconductors, (ii) the London penetration depth of aluminum, (iii) the critical temperature of niobium (the highest among elemental superconductors), and (iv) the critical temperature of YBa$_2$Cu$_3$O$_7$ (YBCO), the first material found to superconduct above the boiling point of liquid nitrogen [3]. The Lean formalization proves five propositions: BCS gap-ratio consistency, Nb's membership in the conventional BCS class, YBCO's persistence above $77\,\mathrm{K}$, disjointness of the Nb and YBCO temperature windows, and a falsification statement showing that simple weak-coupling BCS cannot accommodate the cuprate critical temperature. These results sit in the broader PhysProof <em>Validation</em> framework alongside Bell-inequality and Tsirelson-bound tests; together they exhibit how the same Lean-level <code>Measurement</code>/<code>TestablePrediction</code> machinery yields machine-checked agreement or falsification verdicts across qualitatively different domains of quantum physics.</p>
+
+<p>The relevance to the PhysProof program's long-term target — the Yang–Mills mass gap — is structural. A superconducting gap and a Yang–Mills mass gap are both manifestations of a spectral gap above the ground state of a many-body quantum system, and the BCS variational construction was historically one of the earliest rigorous examples of dynamical gap generation. The conceptual scaffolding established here (gap, condensate, broken symmetry, falsifiable interval prediction) will reappear in <code>BandGap.lean</code>, <code>BlochTheory.lean</code>, and ultimately in the spectral gap arguments of the Yang–Mills modules.</p>
+
+<h2>1. Physical and Mathematical Background</h2>
+
+<p>Conventional superconductivity arises from an attractive effective interaction between electrons mediated by lattice phonons. Within BCS mean-field theory, the order parameter is a complex gap function $\Delta_{\mathbf{k}}$ on the Fermi surface, satisfying the self-consistent gap equation</p>
+
+$$\Delta_{\mathbf{k}} \;=\; -\sum_{\mathbf{k}'} V_{\mathbf{k}\mathbf{k}'} \frac{\Delta_{\mathbf{k}'}}{2 E_{\mathbf{k}'}} \tanh\!\left(\frac{E_{\mathbf{k}'}}{2 k_B T}\right), \qquad E_{\mathbf{k}} = \sqrt{\xi_{\mathbf{k}}^2 + |\Delta_{\mathbf{k}}|^2}.$$
+
+<p>For a constant attractive interaction $V$ acting in a shell of width $\hbar \omega_D$ (the Debye energy) and constant density of states $N(0)$ at the Fermi level, this equation has an $s$-wave solution $\Delta_{\mathbf{k}} = \Delta$ with the celebrated weak-coupling result</p>
+
+$$\Delta(0) \;=\; 2\,\hbar\omega_D \, e^{-1/N(0)V}, \qquad k_B T_c \;=\; \frac{2 e^{\gamma}}{\pi}\,\hbar\omega_D \, e^{-1/N(0)V}.$$
+
+<p>The ratio is universal: the material-specific prefactors $\hbar\omega_D$ and $e^{-1/N(0)V}$ cancel, leaving $2\Delta(0)/k_B T_c = 2\pi/e^{\gamma}$.</p>
+
+<p>The Meissner effect — the expulsion of magnetic fields from a superconductor — is characterized by the London penetration depth $\lambda_L$, the length scale on which an applied field decays exponentially inside the sample:</p>
+
+$$\lambda_L \;=\; \sqrt{\frac{m_e c^2}{4\pi n_s e^2}},$$
+
+<p>where $n_s$ is the superfluid density. For aluminum, $\lambda_L \approx 50\,\mathrm{nm}$ at low temperature [4].</p>
+
+<p>The cuprate revolution of 1986–87 [3] revealed a class of superconductors whose critical temperatures dramatically exceed the upper bound naively expected from BCS with phonon-mediated pairing. YBCO at $T_c \approx 92\,\mathrm{K}$ sits well above the boiling point of liquid nitrogen ($77.36\,\mathrm{K}$), enabling cheap cryogenic operation, and exhibits $d_{x^2-y^2}$ pairing symmetry incompatible with the $s$-wave BCS ansatz. The mechanism remains a central open problem in many-body physics.</p>
+
+<h2>2. Formal Encoding</h2>
+
+<p>The PhysProof formalization wraps each measurement as a value of type <code>Measurement</code>, a record bundling experiment name, source citation, DOI, year, central value, non-negative uncertainty, and a physical dimension tag. The four superconductor measurements are encoded as follows.</p>
+
+<div class="thm-env thm-definition">
+<strong>(BCS gap ratio measurement.)</strong> The Lean definition <code>bcs_gap_ratio</code> records the Townsend–Sutton value $2\Delta/(k_B T_c) = 3.53 \pm 0.02$ as a <code>Measurement</code> with <code>value</code> $= 353/100$, <code>uncertainty</code> $= 2/100$, and <code>dimension := Dimension.dimensionless</code>. The associated measurement interval is $[3.51, 3.55]$.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(London penetration depth, aluminum.)</strong> The definition <code>london_penetration_al</code> encodes $\lambda_L = 50 \pm 5\,\mathrm{nm}$ with <code>dimension := Dimension.length_</code>, citing Tinkham [4]. The interval is $[45, 55]\,\mathrm{nm}$, well within the BCS/London theoretical band $[30, 70]\,\mathrm{nm}$.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(Niobium critical temperature.)</strong> The definition <code>nb_critical_temp</code> records $T_c^{\mathrm{Nb}} = 9.25 \pm 0.02\,\mathrm{K}$ (handbook value), the highest critical temperature observed among elemental superconductors. Niobium underlies essentially all modern superconducting RF cavities and large-scale superconducting magnets.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(YBCO critical temperature.)</strong> The definition <code>ybco_critical_temp</code> records $T_c^{\mathrm{YBCO}} = 92 \pm 1\,\mathrm{K}$ from Wu et al. [3]. The interval $[91, 93]\,\mathrm{K}$ lies entirely above liquid-nitrogen temperature.
+</div>
+
+<p>The temperatures are tagged as <code>Dimension.dimensionless</code> as a deliberate simplification: the PhysProof dimensional system at the present phase does not include a temperature axis, and the measurements are compared against numerical ranges expressed in kelvin.</p>
+
+<h2>3. Validation Theorems</h2>
+
+<p>All theorems in this module use the predicate <code>Measurement.consistentWith S</code>, which holds when the measurement's 1$\sigma$ interval $[\,v - u,\; v + u\,]$ is contained in the set $S$. For closed intervals $S = [a, b]$, this unfolds via <code>Measurement.consistentWith_Icc_iff</code> to the conjunction $a \le v - u \;\wedge\; v + u \le b$.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(BCS gap-ratio consistency.)</strong> The Townsend–Sutton measurement is consistent with the BCS prediction window:
+$$\texttt{bcs\_gap\_ratio.consistentWith}\,\big([3.50,\,3.56]\big).$$
+</div>
+
+<div class="thm-proof">
+The measurement interval is $[3.53 - 0.02,\,3.53 + 0.02] = [3.51,\,3.55]$. Both endpoint inequalities $3.50 \le 3.51$ and $3.55 \le 3.56$ are decided by <code>norm_num</code> in Lean after unfolding the definition of <code>bcs_gap_ratio</code>. The window $[3.50, 3.56]$ is a conservative envelope around the BCS universal value $2\pi/e^\gamma \approx 3.528$, accommodating both the Townsend–Sutton central value and the small strong-coupling corrections present in real materials.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Niobium is conventional.)</strong> The niobium measurement is consistent with the conventional-BCS window:
+$$\texttt{nb\_critical\_temp.consistentWith}\,\big([9,\,10]\,\mathrm{K}\big).$$
+</div>
+
+<div class="thm-proof">
+The interval $[9.23, 9.27]$ is contained in $[9, 10]$; the two endpoint comparisons reduce to elementary rational arithmetic, discharged by <code>norm_num</code>. This places Nb firmly in the conventional, weak-coupling, phonon-mediated BCS class — as expected from its $s$-wave gap symmetry and the empirical applicability of McMillan's $T_c$ formula.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(YBCO above liquid nitrogen.)</strong> Even the lower endpoint of the YBCO measurement interval exceeds the boiling point of nitrogen:
+$$\texttt{ybco\_critical\_temp.value} - \texttt{ybco\_critical\_temp.uncertainty} \;>\; 77.$$
+</div>
+
+<div class="thm-proof">
+$92 - 1 = 91 > 77$, again decided by <code>norm_num</code>. The statement is deliberately formulated as a strict inequality on the lower 1$\sigma$ bound, not merely on the central value, so that it remains true under any experimental scatter consistent with the published uncertainty.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Falsification of the simple BCS limit by YBCO.)</strong>
+$$\neg\;\texttt{ybco\_critical\_temp.consistentWith}\,\big([0,\,40]\,\mathrm{K}\big).$$
+Consequently, for any proposition $T$ such that $T$ implies $\texttt{ybco\_critical\_temp.consistentWith}\,([0,40])$, one has $\neg T$.
+</div>
+
+<div class="thm-proof">
+Suppose for contradiction that <code>ybco_critical_temp.consistentWith (Set.Icc 0 40)</code>. By <code>Measurement.consistentWith_Icc_iff</code>, this gives $92 + 1 \le 40$, i.e., $93 \le 40$, which <code>linarith</code> refutes. The second statement is an immediate application of the generic <code>Measurement.falsifies</code> contrapositive: any theory implying a falsified consistency claim is itself false. The simple BCS upper bound $T_c \lesssim 40\,\mathrm{K}$ is the celebrated McMillan limit, derived under the assumption of phonon-mediated pairing with reasonable Coulomb pseudopotential $\mu^*$; YBCO violates it by more than a factor of two, formally demonstrating that the cuprate condensate cannot be captured by weak-coupling $s$-wave BCS.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Two-class disjointness.)</strong> The Nb and YBCO measurement intervals are disjoint:
+$$\texttt{nb\_critical\_temp.disjointFrom\;ybco\_critical\_temp}.$$
+</div>
+
+<div class="thm-proof">
+The Nb upper endpoint is $9.27\,\mathrm{K}$; the YBCO lower endpoint is $91\,\mathrm{K}$. Since $9.27 < 91$, the lemma <code>Measurement.disjointFrom_of_upper_lt_lower</code> applies, and the upper-lt-lower hypothesis is again decided by <code>norm_num</code>. This formalizes the empirical taxonomy of superconductors into (at least) two qualitatively distinct classes — conventional phonon-mediated and unconventional high-$T_c$ — separated by an order of magnitude in critical temperature.
+</div>
+
+<h2>4. TestablePrediction Instance</h2>
+
+<p>To plug the BCS gap-ratio claim into the generic falsifiability infrastructure, the module introduces a phantom type <code>BCSGapRatioTest</code> and equips it with a <code>TestablePrediction</code> instance whose <code>theoreticalBound</code> is the interval $[3.50, 3.56]$ and whose <code>measurement</code> is <code>bcs_gap_ratio</code>.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(BCS gap-ratio test consistency.)</strong> <code>TestablePrediction.isConsistent (alpha := BCSGapRatioTest)</code> holds.
+</div>
+
+<div class="thm-proof">
+By definition, <code>isConsistent</code> for this instance unfolds to <code>bcs_gap_ratio.consistentWith (Set.Icc (350/100) (356/100))</code>, which is exactly the content of Theorem 1. The proof in Lean uses <code>change</code> to rewrite the goal, then re-applies <code>Measurement.consistentWith_Icc</code> followed by <code>norm_num</code> on each endpoint.
+</div>
+
+<h2>5. Long-Chain Reasoning Bundle</h2>
+
+<p>The module concludes with a single bundled theorem assembling five logically independent facts into one conjunction, providing a sample of "long-chain" cross-module reasoning suitable for downstream proof artifacts.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Superconductor long-chain: BCS vs. cuprate.)</strong> All five of the following hold simultaneously:
+<ol>
+<li>$\texttt{bcs\_gap\_ratio.consistentWith}\;([3.50, 3.56])$;</li>
+<li>$\texttt{nb\_critical\_temp.consistentWith}\;([9, 10])$;</li>
+<li>$\texttt{ybco\_critical\_temp.value} - \texttt{ybco\_critical\_temp.uncertainty} > 77$;</li>
+<li>$\texttt{nb\_critical\_temp.disjointFrom\;ybco\_critical\_temp}$;</li>
+<li>$\neg\;\texttt{ybco\_critical\_temp.consistentWith}\;([0, 40])$.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+The bundle is constructed term-mode as a nested <code>And.intro</code> of the five previously proved theorems: <code>bcs_gap_ratio_consistent</code>, <code>nb_is_conventional</code>, <code>ybco_above_nitrogen</code>, <code>high_tc_low_tc_disjoint</code>, and <code>ybco_exceeds_bcs_limit_violates</code>. Together they express the central narrative of 20th-century superconductivity in machine-checked form: BCS theory is universally true where it applies (Nb and gap-ratio), but the existence of high-$T_c$ cuprates (YBCO above $77\,\mathrm{K}$, outside $[0, 40]\,\mathrm{K}$, disjoint from Nb) forces the existence of pairing mechanisms beyond the weak-coupling $s$-wave paradigm.
+</div>
+
+<h2>6. Discussion and Outlook</h2>
+
+<p>This validation module illustrates a pattern that recurs throughout PhysProof: a small number of <code>Measurement</code> records, combined with closed-interval consistency lemmas and a falsifiability calculus, suffices to encode the empirical content of an entire physical theory. The BCS gap ratio plays here the role that the Tsirelson bound plays in quantum-information modules: a parameter-free universal prediction whose experimental confirmation provides a stringent test of the underlying microscopic theory. Conversely, YBCO's violation of the simple BCS bound mirrors, structurally, the kinds of bound-violation arguments used to falsify hidden-variable models in Bell-test modules — the same Lean-level <code>Measurement.falsifies</code> contrapositive performs both jobs.</p>
+
+<p>Three natural extensions are left for subsequent modules. First, the BCS gap equation itself can be formalized as a fixed-point problem on a Banach space of gap functions, with weak-coupling existence and uniqueness theorems established rigorously (compare Frank–Hainzl–Seiringer–Solovej). Second, the Meissner effect can be encoded as a statement about the magnetic susceptibility of the BCS ground state, connecting to the spectral theory of the resulting one-particle Hamiltonian on $\mathcal{H} = L^2(\mathbb{R}^3) \otimes \mathbb{C}^2$. Third, and most importantly for the long-term Yang–Mills target, the superconducting gap provides a concrete, controllable example of dynamical gap generation in a many-body quantum system — exactly the phenomenon that must be proved for $\mathrm{SU}(N)$ gauge theories in four spacetime dimensions. The conceptual analogy is exact: in both cases one starts with a gapless free theory (free electrons / free gluons), turns on an interaction, and seeks to prove that the interacting spectrum has a strictly positive gap above the vacuum.</p>
+
+<p>The module contains no <code>sorry</code> entries: all five named theorems and the long-chain bundle compile and type-check against the current PhysProof <code>Validation.TestablePrediction</code> and <code>Validation.Falsifiability</code> infrastructure.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>J. Bardeen, L. N. Cooper, and J. R. Schrieffer, <em>Theory of Superconductivity</em>, Phys. Rev. <strong>108</strong>, 1175 (1957). DOI: 10.1103/PhysRev.108.1175.</li>
+<li>P. Townsend and J. Sutton, <em>Investigation by Electron Tunneling of the Superconducting Energy Gaps in Nb, Ta, Sn, and Pb</em>, Proc. R. Soc. A <strong>264</strong>, 119 (1961). DOI: 10.1098/rspa.1961.0189.</li>
+<li>M. K. Wu et al., <em>Superconductivity at 93 K in a New Mixed-Phase Y-Ba-Cu-O Compound System at Ambient Pressure</em>, Phys. Rev. Lett. <strong>58</strong>, 908 (1987). DOI: 10.1103/PhysRevLett.58.908.</li>
+<li>M. Tinkham, <em>Introduction to Superconductivity</em>, 2nd ed., Dover (2004). DOI: 10.1007/b97452.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

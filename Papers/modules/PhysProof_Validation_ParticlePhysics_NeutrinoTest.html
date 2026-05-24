@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neutrino Mass & LEP Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Neutrino Mass and the LEP Generation Count: Formal Validation of Standard Model and Grand Unified Theory Predictions</h2>
+
+<p>Among the most striking quantitative facts about the universe is the extraordinary smallness of neutrino mass. The KATRIN experiment, in its 2024 Nature Physics publication, sets a direct kinematic upper bound of $m_\nu < 0.45$ eV at $90\%$ confidence — more than a million times lighter than the electron, which is itself the lightest charged fermion. At the opposite extreme of the precision frontier, the LEP electron-positron collider determined two decades earlier that the number of light neutrino species coupling to the $Z$ boson is $N_\nu = 2.9840 \pm 0.0082$, a measurement so sharp that any hypothetical fourth light neutrino is excluded at high significance. Between these two anchor points lies the discovery of neutrino oscillations themselves, manifest in the solar mass-squared splitting $\Delta m^2_{21} = (7.53 \pm 0.18) \times 10^{-5}$ eV² (Nobel Prize 2015), which establishes the simple but historically momentous fact that neutrinos are massive at all.</p>
+
+<p>This module, <code>NeutrinoTest.lean</code>, formalizes these three measurements inside the PhysProof validation framework and proves four theorems linking them to predictions of the Standard Model (SM) and its grand unified extensions. The role of the file in the larger PhysProof program is twofold. First, the smallness of $m_\nu$ is the principal experimental anchor for the <em>seesaw mechanism</em>, the only known natural explanation for neutrino mass within $SO(10)$ and Pati–Salam grand unified theories (GUTs), formalized in companion modules <code>Spin10Model.lean</code> and <code>PatiSalam.lean</code>. Second, the LEP generation count $N_\nu \approx 3$ is the empirical input to the anomaly-cancellation arguments of <code>AnomalyCancellation.lean</code>: the SM is internally consistent only when complete generations are present, and complete generations come in indivisible units of fifteen Weyl fermions each, so the number of generations is necessarily an integer and is observed to be three.</p>
+
+<p>What makes this module mathematically interesting, beyond the cataloguing of numerical values, is that each measurement is wrapped in a <code>Measurement</code> structure whose fields carry physical dimension, uncertainty, and provenance metadata, and each theorem is a <em>machine-checked</em> inequality proven from those fields. The proofs are short — they reduce to <code>norm_num</code> and <code>linarith</code> after unfolding definitions — but the value lies in their being part of a connected web. The bundling theorem at the end of the file, <code>neutrino_long_chain_3gen_seesaw_bundle</code>, assembles four logically independent statements (smallness, positivity of splitting, 3-generation consistency, 4-generation exclusion) into a single conjunction that downstream GUT modules consume as a single hypothesis.</p>
+
+<h2>1. Physical Background</h2>
+
+<p>Neutrinos enter the Standard Model as the upper components of the left-handed lepton doublets $L_i = (\nu_i, \ell_i)_L$, $i = 1, 2, 3$. In the minimal SM there are no right-handed neutrinos and no $SU(2)_L$ singlet neutrino fields, so the renormalizable Yukawa structure forbids a Dirac mass term and the symmetry $U(1)_{B-L}$ forbids a Majorana mass. Neutrinos are therefore exactly massless in the minimal SM. The discovery of flavor oscillations by Super-Kamiokande (atmospheric, 1998) and SNO (solar, 2001), summarized today by the splitting $\Delta m^2_{21}$ measured to roughly $2.4\%$ accuracy, requires that this minimal picture be extended.</p>
+
+<p>Two extensions dominate the literature:</p>
+
+<ol>
+<li><strong>Dirac neutrinos.</strong> Add right-handed singlets $\nu_{Ri}$ and write a Yukawa coupling $y_\nu \bar L H \nu_R$. To match observation one needs $y_\nu \sim 10^{-12}$, a hierarchy not technically natural.</li>
+<li><strong>Seesaw mechanism.</strong> Add heavy right-handed Majorana neutrinos with mass $M_R$ at a high scale. Integrating them out yields a dimension-five Weinberg operator $\mathcal{O}_W = (LH)(LH)/M_R$ generating $m_\nu \sim v^2/M_R$, where $v \approx 174$ GeV is the Higgs vacuum expectation value. For $m_\nu \sim 0.05$ eV (the atmospheric scale), $M_R \sim 6 \times 10^{14}$ GeV — strikingly close to the GUT scale.</li>
+</ol>
+
+<p>The KATRIN bound $m_\nu < 0.45$ eV is "direct" in the sense that it depends only on energy-momentum conservation at the tritium $\beta$-decay endpoint and not on assumptions about whether neutrinos are Dirac or Majorana. Cosmological bounds from CMB and large-scale structure are tighter ($\sum m_\nu \lesssim 0.12$ eV) but model-dependent. The number-of-generations measurement $N_\nu$ is similarly clean: the invisible width of the $Z$ boson is $\Gamma_{\text{inv}} = N_\nu \cdot \Gamma(Z \to \nu \bar\nu)_{\text{SM}}$, and the deviation of the observed invisible width from three times the SM single-species prediction directly counts light, weakly coupled neutrinos with $m < m_Z/2$.</p>
+
+<h2>2. Formal Definitions</h2>
+
+<p>The module defines three <code>Measurement</code> values, each a record carrying a numerical value, uncertainty, dimension, and bibliographic source. We reproduce their mathematical content.</p>
+
+<div class="thm-env thm-definition">
+<strong>(KATRIN neutrino mass bound).</strong> The measurement <code>neutrino_mass_katrin</code> is the upper bound
+$$m_\nu^{\text{KATRIN}} = 0.45 \text{ eV}, \qquad \sigma = 0,$$
+where the zero uncertainty encodes the convention that the value is an upper limit at $90\%$ confidence rather than a central estimate. The dimension field is set to <code>Dimension.energy</code>.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(Solar mass-squared splitting).</strong> The measurement <code>delta_m21_squared</code> is
+$$\Delta m^2_{21} = (7.53 \pm 0.18) \times 10^{-5} \text{ eV}^2,$$
+stored with value $7.53$ and uncertainty $0.18$ in units of $10^{-5}$ eV², and tagged dimensionless because the leading factor is factored out.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(LEP generation count).</strong> The measurement <code>neutrino_generations_lep</code> is
+$$N_\nu^{\text{LEP}} = 2.9840 \pm 0.0082,$$
+a dimensionless count.
+</div>
+
+<p>The Lean encoding stores values as rationals (e.g. $\texttt{value} = 45/100$ for KATRIN) and coerces to $\mathbb{R}$ at the point of theorem use. The non-negativity of the uncertainty is discharged for each measurement, either by <code>le_refl 0</code> (when the uncertainty is exactly $0$) or by <code>norm_num</code>.</p>
+
+<h2>3. Main Theorems</h2>
+
+<p>The module proves four theorems. The first two are positivity/smallness statements; the third and fourth assert membership of the LEP measurement in specified intervals.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Smallness of the neutrino mass).</strong> The KATRIN bound satisfies
+$$m_\nu^{\text{KATRIN}} < 1 \text{ eV}.$$
+</div>
+
+<div class="thm-proof">
+By definition $m_\nu^{\text{KATRIN}} = 45/100 = 0.45$, and $0.45 < 1$. The Lean proof is <code>simp [neutrino_mass_katrin]; norm_num</code>.
+</div>
+
+<p>The physical significance is that the ratio $m_\nu/m_e < 0.45/(5.11 \times 10^5) < 10^{-6}$. In a Dirac scenario this requires a Yukawa coupling $y_\nu \lesssim 2 \times 10^{-12}$; in a seesaw scenario this maps to a right-handed Majorana scale $M_R \gtrsim 7 \times 10^{13}$ GeV, comfortably above the proton-decay-suppressed unification scale of minimal $SO(10)$.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Neutrinos are massive).</strong> The solar mass-squared splitting is strictly positive:
+$$0 < \Delta m^2_{21}.$$
+</div>
+
+<div class="thm-proof">
+By definition $\Delta m^2_{21} = 753/100 > 0$. The Lean proof is <code>simp [delta_m21_squared]</code>, with the positivity following from $\texttt{norm\_num}$ on the rational literal.
+</div>
+
+<p>This is the formal statement of the Super-Kamiokande/SNO discovery: at least two of the three mass eigenstates have distinct masses, hence at least one neutrino has nonzero mass. Within PhysProof this theorem is the bridge to the seesaw modules, where the dimension-five Weinberg operator induces $\Delta m^2_{ij} \neq 0$ from a Majorana mass matrix at the GUT scale.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Three generations).</strong> The LEP measurement is consistent with the interval $[2.9, 3.1]$:
+$$N_\nu^{\text{LEP}} \in [2.9, 3.1] \text{ within } 1\sigma.$$
+</div>
+
+<div class="thm-proof">
+The <code>consistentWith</code> predicate, defined in <code>TestablePrediction.lean</code>, asserts that the interval $[v - \sigma, v + \sigma]$ overlaps the theoretical interval. We have $v = 2.9840$, $\sigma = 0.0082$, so the $1\sigma$ band is $[2.9758, 2.9922]$, contained in $[2.9, 3.1]$. The Lean proof invokes <code>Measurement.consistentWith_Icc</code>, which reduces consistency to the two arithmetic inequalities $v - \sigma \geq 2.9$ and $v + \sigma \leq 3.1$, each discharged by <code>norm_num</code>.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Four generations excluded).</strong> The LEP measurement is <em>not</em> consistent with the interval $[3.9, 4.1]$:
+$$N_\nu^{\text{LEP}} \notin [3.9, 4.1].$$
+</div>
+
+<div class="thm-proof">
+Suppose for contradiction that <code>neutrino_generations_lep.consistentWith</code> holds for $[3.9, 4.1]$. By <code>Measurement.consistentWith_Icc_iff</code> this implies $v + \sigma \geq 3.9$, i.e. $2.9840 + 0.0082 = 2.9922 \geq 3.9$, which is false. The Lean proof unfolds the definition and closes with <code>linarith</code> on the extracted inequality.
+</div>
+
+<p>The exclusion of a fourth light neutrino is one of the cleanest results in 20th-century particle physics. Its formalization here is structurally identical to its physical content: the central value $2.984$ is roughly $124\sigma$ away from $4.0$, so the proof is a simple arithmetic comparison rather than a delicate statistical estimate.</p>
+
+<h2>4. The Long-Chain Bundle</h2>
+
+<p>The capstone of the module is a single theorem combining all four facts:</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Neutrino bundle for 3-generation seesaw).</strong> The conjunction
+$$\bigl(m_\nu^{\text{KATRIN}} < 1\bigr) \;\wedge\; \bigl(0 < \Delta m^2_{21}\bigr) \;\wedge\; \bigl(N_\nu^{\text{LEP}} \in [2.9, 3.1]\bigr) \;\wedge\; \bigl(N_\nu^{\text{LEP}} \notin [3.9, 4.1]\bigr)$$
+holds.
+</div>
+
+<div class="thm-proof">
+Direct conjunction of <code>neutrino_mass_tiny</code>, <code>neutrino_mass_splitting_positive</code>, <code>three_generations</code>, and <code>not_four_generations</code>.
+</div>
+
+<p>The pedagogical purpose of bundling is that downstream GUT-validation modules require <em>all four</em> facts simultaneously: smallness of $m_\nu$ motivates the seesaw; positivity of $\Delta m^2$ requires non-degenerate eigenvalues of the Majorana mass matrix; three-generation consistency feeds the $SO(10)$ family structure (one $\mathbf{16}$ per generation); and four-generation exclusion forecloses anomaly-free extensions like a hypothetical fourth $\mathbf{16}$. Importing a single bundled hypothesis is logically cleaner than four separate imports and minimizes the cross-module dependency surface.</p>
+
+<h2>5. Connection to the TestablePrediction Framework</h2>
+
+<p>The module instantiates the typeclass <code>TestablePrediction</code> for a singleton-like type <code>NeutrinoGenerationTest</code>, with theoretical bound $[2.9, 3.1]$ and measurement <code>neutrino_generations_lep</code>. The instance is <code>noncomputable</code> because the underlying real-valued endpoints are defined by classical real arithmetic. The accompanying theorem <code>neutrinoGenerationTest_consistent</code> is then a one-line corollary of <code>three_generations</code>.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(TestablePrediction consistency).</strong> The instance of <code>TestablePrediction NeutrinoGenerationTest</code> satisfies <code>isConsistent</code>, i.e. the measurement's $1\sigma$ band lies inside the theoretical bound.
+</div>
+
+<div class="thm-proof">
+Definitional unfolding reduces <code>isConsistent</code> to <code>measurement.consistentWith theoreticalBound</code>, which is exactly <code>three_generations</code>.
+</div>
+
+<p>This is a small but important architectural point: every measurement-versus-theory comparison in PhysProof is exposed as a <code>TestablePrediction</code> instance, which permits an automated dashboard pass over the validation modules without case-by-case theorem name lookup.</p>
+
+<h2>6. Outlook</h2>
+
+<p>The neutrino measurements formalized here are stable on the timescale of the Yang-Mills mass-gap programme: KATRIN's final-statistics analysis is expected to tighten $m_\nu$ to $\lesssim 0.2$ eV by 2028, but cannot resolve the absolute mass scale unless $m_\nu \gtrsim 0.15$ eV; long-baseline experiments DUNE and Hyper-Kamiokande will improve $\Delta m^2_{21}$ to sub-percent precision; and the LEP $N_\nu$ value remains the definitive electroweak measurement, unlikely to be improved before a future $e^+e^-$ Higgs factory. The module's numerical inputs are therefore likely to remain valid placeholders for the next decade, with downstream theorems updating only their tolerance bands.</p>
+
+<p>Three extensions are anticipated. First, integrating the atmospheric splitting $\Delta m^2_{32}$ and the three mixing angles of the PMNS matrix, to formalize the full three-flavor oscillation framework. Second, a Lean proof that the seesaw mass formula $m_\nu = m_D^2 / M_R$ — derived in <code>Spin10Model.lean</code> — is <em>consistent</em> with the KATRIN bound for $M_R$ in the SO(10) GUT range. Third, a formal statement of the Weinberg-operator generation theorem: that the unique dimension-five $SU(3) \times SU(2) \times U(1)$-invariant operator built from $L$ and $H$ generates Majorana neutrino masses upon electroweak symmetry breaking.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>KATRIN Collaboration, "Direct neutrino-mass measurement based on 259 days of KATRIN data", <em>Nature Physics</em> (2024). DOI: <a href="https://doi.org/10.1038/s41567-024-02436-w">10.1038/s41567-024-02436-w</a>.</li>
+<li>LEP Electroweak Working Group, "Electroweak Measurements in Electron-Positron Collisions at W-Boson-Pair Energies at LEP", <em>Phys. Rept.</em> <strong>427</strong>, 257 (2006). DOI: <a href="https://doi.org/10.1016/j.physrep.2005.12.006">10.1016/j.physrep.2005.12.006</a>.</li>
+<li>R. L. Workman et al. (Particle Data Group), "Review of Particle Physics", <em>PTEP</em> <strong>2022</strong>, 083C01 (2024 update). DOI: <a href="https://doi.org/10.1093/ptep/ptac097">10.1093/ptep/ptac097</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

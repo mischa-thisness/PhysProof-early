@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casimir Effect & Quantum Hall Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Casimir Effect and Quantum Hall Effect: Vacuum Energy and Topological Quantization as Validation of Spectral Gap Physics</h2>
+
+<p>This module formalizes two of the most precise validations of quantum field theory in tabletop experiments: the <em>Casimir effect</em>, in which two uncharged conducting plates attract each other through the modification of vacuum fluctuations of the electromagnetic field, and the <em>integer quantum Hall effect</em> (IQHE), in which the transverse resistance of a two-dimensional electron gas in a strong magnetic field locks to integer fractions of $h/e^2$ with parts-per-billion accuracy. Both phenomena are direct experimental probes of the same mathematical structure that lies at the heart of the Yang–Mills mass gap problem: the existence of a spectral gap in a self-adjoint operator on Hilbert space, and the topological invariants that protect it.</p>
+
+<p>For the PhysProof program, these experiments serve as <em>empirical anchors</em>. The Casimir force measures the renormalized vacuum energy density of a constrained quantum field — the very object whose positivity and finiteness are at issue in constructive QFT. The Hall conductance plateau measures the Chern number of a filled band — a topological invariant that exists only because of a spectral gap. The fact that both quantities are now known to better than a percent (Casimir) and a part per billion (QHE) means that any candidate axiomatic framework for QFT must reproduce them on pain of immediate falsification. The Lean module <code>CasimirQHETest.lean</code> encodes the experimental values as <code>Measurement</code> records and proves, via interval arithmetic, that they lie within the theoretical bounds predicted by quantum electrodynamics and the Kubo formula.</p>
+
+<h2>1. Physical and Mathematical Background</h2>
+
+<h3>1.1 The Casimir Effect as a Vacuum Spectral Sum</h3>
+
+<p>Consider the free electromagnetic field quantized in the region between two perfectly conducting parallel plates separated by distance $d$. The transverse modes satisfy Dirichlet boundary conditions at the plates, so the allowed wavevectors in the direction normal to the plates are quantized: $k_z = n\pi/d$ for $n \in \mathbb{N}$. The vacuum energy per unit plate area is the formally divergent sum</p>
+
+$$ E(d) = \frac{\hbar c}{2} \sum_{n=1}^{\infty} \int \frac{d^2 k_\parallel}{(2\pi)^2} \, 2\sqrt{k_\parallel^2 + (n\pi/d)^2}, $$
+
+<p>where the factor of $2$ counts the two physical polarizations. After zeta-function regularization (or equivalently subtraction of the unbounded-cavity contribution), the renormalized energy density per area is finite:</p>
+
+$$ \frac{E_{\text{ren}}(d)}{A} = -\frac{\pi^2 \hbar c}{720 \, d^3}, $$
+
+<p>and the attractive force per area between the plates is</p>
+
+$$ \mathcal{F}_{\text{Casimir}}(d) = -\frac{\partial}{\partial d}\!\left(\frac{E_{\text{ren}}}{A}\right) = -\frac{\pi^2 \hbar c}{240 \, d^4}. $$
+
+<p>This is the prediction Casimir derived in 1948. Its experimental confirmation requires measuring forces of order $10^{-11}$ N at separations of order $100$ nm — a feat that resisted serious attack until Lamoreaux's torsion-pendulum experiment in 1997 [1], later refined by Decca and collaborators using microelectromechanical torsional oscillators [2].</p>
+
+<h3>1.2 The Integer Quantum Hall Effect and Topology</h3>
+
+<p>For a two-dimensional electron gas in a perpendicular magnetic field $B$, the single-particle Hamiltonian</p>
+
+$$ H = \frac{1}{2m^*}\left(\mathbf{p} - e\mathbf{A}\right)^2 + V_{\text{disorder}}(\mathbf{r}) $$
+
+<p>has spectrum consisting of broadened Landau levels at energies $E_n = \hbar \omega_c (n + 1/2)$, $\omega_c = eB/m^*$. When the Fermi energy lies in a mobility gap between Landau levels, the longitudinal conductivity vanishes ($\sigma_{xx} = 0$) and the Hall conductivity is quantized:</p>
+
+$$ \sigma_{xy} = \nu \, \frac{e^2}{h}, \qquad \nu \in \mathbb{Z}. $$
+
+<p>The Thouless–Kohmoto–Nightingale–den Nijs (TKNN) formula identifies $\nu$ with the first Chern number of the Bloch bundle integrated over the magnetic Brillouin zone — a topological invariant that takes integer values and is robust against arbitrary smooth deformations of the Hamiltonian, provided the spectral gap does not close. Consequently the von Klitzing constant $R_K = h/e^2 \approx 25\,812.807\,\Omega$ is measurable, since 2019, with the level of precision used to <em>define</em> the SI ohm.</p>
+
+<div class="thm-env thm-definition">
+<strong>Spectral gap, abstractly.</strong> Let $H$ be a self-adjoint operator on a Hilbert space $\mathcal{H}$ with spectrum $\sigma(H) \subset \mathbb{R}$ and spectral measure $E(\cdot)$. We say $H$ has a <em>gap of size $\Delta > 0$ above the ground state energy $E_0 = \inf \sigma(H)$</em> if $\sigma(H) \cap (E_0, E_0 + \Delta) = \emptyset$. Both the Casimir effect (mass-gap-like behaviour of constrained photons) and the IQHE (gap between filled and empty Landau levels) are concrete instances of this structure.
+</div>
+
+<h2>2. Formalization in PhysProof</h2>
+
+<p>The Lean module declares four <code>Measurement</code> records, each carrying a rational central value, a rational uncertainty bound, a dimension tag, and bibliographic metadata. The <code>Measurement</code> type and the predicate <code>consistentWith</code> are imported from <code>PhysProof.Validation.TestablePrediction</code>.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Measurement.)</strong> A <em>measurement</em> $M = (v, u, \dim)$ consists of a central value $v \in \mathbb{Q}$, a non-negative uncertainty $u \in \mathbb{Q}_{\ge 0}$, and a physical dimension. We say $M$ is <em>consistent with</em> an interval $I \subseteq \mathbb{R}$, written $M \vDash I$, iff $[v-u, v+u] \subseteq I$, i.e. the full $1\sigma$ band of the measurement lies inside the theoretical prediction.
+</div>
+
+<h3>2.1 The Four Encoded Measurements</h3>
+
+<p>The encoded measurements are:</p>
+
+<ol>
+<li><code>casimir_force_lamoreaux</code>: ratio $F_{\text{meas}}/F_{\text{QFT}} = 1.01 \pm 0.05$ (Lamoreaux 1997, Los Alamos torsion pendulum, $0.6$–$6\,\mu\mathrm{m}$ separations).</li>
+<li><code>casimir_force_decca</code>: ratio $F_{\text{meas}}/F_{\text{QFT}} = 1.000 \pm 0.005$ (Decca et al. 2003, IUPUI microtorsional oscillator, $160$–$750$ nm separations).</li>
+<li><code>qhe_resistance</code>: ratio $R_H/(h/(\nu e^2)) = 1 \pm 0$ (NIST resistance standard, $10^{-9}$ relative precision, treated as exact at the precision retained in the formalization).</li>
+<li><code>qhe_alpha_inverse</code>: $\alpha^{-1} = 137.035999084 \pm 0.000000021$ (CODATA 2018, with QHE-derived $R_K$ contributing as one of the input data; the LKB Paris atom-recoil determination [4] is concordant).</li>
+</ol>
+
+<h2>3. Theorems and Proofs</h2>
+
+<p>The module proves four mathematical statements about these records. All four proofs are complete in Lean (no <code>sorry</code> appears in this module). We reproduce each in full.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Casimir matches QFT.)</strong> The Decca measurement is consistent with the QFT prediction interval $[0.99, 1.01]$:
+$$ \texttt{casimir\_force\_decca} \;\vDash\; [99/100,\, 101/100]. $$
+</div>
+
+<div class="thm-proof">
+By definition of <code>consistentWith</code> on a closed interval, it suffices to show
+$$ v - u \ge 99/100 \quad\text{and}\quad v + u \le 101/100, $$
+where $v = 1000/1000 = 1$ and $u = 5/1000 = 1/200$. Then $v - u = 199/200 = 0.995 \ge 0.99$ and $v + u = 201/200 = 1.005 \le 1.01$. Both inequalities are decidable rational arithmetic and dispatched in Lean by <code>norm_num</code> after unfolding the definition. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(QHE exact quantization.)</strong> The Hall resistance ratio is exactly $1$:
+$$ (\texttt{qhe\_resistance}.\text{value}) = 1 \in \mathbb{R}. $$
+</div>
+
+<div class="thm-proof">
+By construction, the central value of the <code>qhe_resistance</code> record is the rational number $1$. The cast $\mathbb{Q} \hookrightarrow \mathbb{R}$ preserves the multiplicative identity, so the statement reduces to definitional equality and is closed by <code>simp [qhe_resistance]</code>. Note that the <em>physical</em> claim — that $R_H/(h/(\nu e^2))$ equals unity exactly — is an empirical statement subject to the experimental uncertainty bound of $10^{-9}$; the theorem above is the formal counterpart at the precision retained in the Lean encoding (uncertainty stored as the rational $0$). $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Precision improvement, Decca over Lamoreaux.)</strong> The Decca uncertainty is strictly smaller than the Lamoreaux uncertainty:
+$$ \texttt{casimir\_force\_decca.uncertainty} \;<\; \texttt{casimir\_force\_lamoreaux.uncertainty}. $$
+</div>
+
+<div class="thm-proof">
+We have $u_{\text{Decca}} = 5/1000 = 1/200$ and $u_{\text{Lamoreaux}} = 5/100 = 1/20$. The inequality $1/200 < 1/20$ follows from cross-multiplication: $1 \cdot 20 = 20 < 200 = 200 \cdot 1$. The Lean proof unfolds the two definitions and closes by <code>norm_num</code>. $\square$
+</div>
+
+<h3>3.1 The TestablePrediction Instances</h3>
+
+<p>The module introduces two empty inductive types, <code>CasimirEffectTest</code> and <code>QHETest</code>, used as <em>tags</em> for typeclass-based prediction registration. Each carries a <code>TestablePrediction</code> instance bundling a theoretical bound interval with the relevant measurement.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Casimir prediction is consistent.)</strong> $\texttt{TestablePrediction.isConsistent}\;(\texttt{CasimirEffectTest})$ holds, where the theoretical bound is the QFT-predicted interval $[9/10, 11/10]$.
+</div>
+
+<div class="thm-proof">
+Unfolding the typeclass machinery, this reduces to $\texttt{casimir\_force\_decca} \vDash [9/10, 11/10]$. With $v = 1$, $u = 1/200$, we have $v - u = 199/200 \ge 180/200 = 9/10$ and $v + u = 201/200 \le 220/200 = 11/10$, both verified by <code>norm_num</code>. $\square$
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>(QHE prediction is consistent.)</strong> $\texttt{TestablePrediction.isConsistent}\;(\texttt{QHETest})$ holds, where the theoretical bound is the exact-quantization band $[999/1000, 1001/1000]$.
+</div>
+
+<div class="thm-proof">
+Reduces to $\texttt{qhe\_resistance} \vDash [999/1000, 1001/1000]$. With $v = 1$, $u = 0$, both endpoints $v - u = 1$ and $v + u = 1$ lie in the bound interval trivially. $\square$
+</div>
+
+<h3>3.2 Long-Chain Bundle Theorem</h3>
+
+<p>The module culminates in a deliberately constructed long-chain reasoning theorem that bundles three previously-proved facts into a single conjunction. The purpose is twofold: (i) it provides a sentinel that downstream consumers can reference in a single hypothesis, and (ii) it certifies that the precision-progression narrative (Casimir-QFT match, IQHE exact quantization, Lamoreaux→Decca precision improvement) is internally consistent.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Casimir + QHE long-chain precision progression.)</strong> The following conjunction holds:
+$$ \big(\texttt{casimir\_force\_decca} \vDash [99/100, 101/100]\big) \;\wedge\; \big(\texttt{qhe\_resistance.value} = 1\big) \;\wedge\; \big(\texttt{u}_{\text{Decca}} < \texttt{u}_{\text{Lamoreaux}}\big). $$
+</div>
+
+<div class="thm-proof">
+By introduction of the conjunction, $\langle$<em>casimir\_matches\_qft</em>, <em>qhe\_exactly\_quantized</em>, <em>decca\_more\_precise</em>$\rangle$. Each conjunct was proved above. $\square$
+</div>
+
+<h2>4. Physical Discussion</h2>
+
+<h3>4.1 Why the Casimir Effect Is a Vacuum-Energy Test</h3>
+
+<p>The Casimir force is not, despite occasional folkloric claims, the only experimental signature of vacuum energy — but it is the cleanest, because it isolates the <em>difference</em> in zero-point energy between two boundary conditions. The renormalization scheme is therefore essentially trivial: the divergent contribution from arbitrarily short wavelengths is the same in both the plates-present and plates-absent configurations, and cancels exactly. What remains is a finite, calculable functional of the geometry. Decca et al.'s 0.5% agreement with the parameter-free QFT prediction places stringent bounds on any modification of electrodynamics at the submicron scale, and on hypothetical Yukawa-type corrections to gravity that would mimic Casimir physics at these separations.</p>
+
+<p>In the PhysProof architecture this measurement validates the <code>CorrelationDecay.lean</code> machinery from a complementary angle: spectral-gap-driven exponential decay of vacuum correlations is the same physical phenomenon that, when integrated over field modes between conductors, yields the Casimir energy density.</p>
+
+<h3>4.2 Topology, Spectral Gaps, and the IQHE</h3>
+
+<p>The integer quantum Hall effect is, mathematically, a triumph of operator-theoretic topology. Bellissard's noncommutative geometry framework expresses $\sigma_{xy}/(e^2/h)$ as the Chern character of a Fredholm module built from the disordered Hamiltonian's resolvent, paired with a $K$-theory class of the rotation algebra. The quantization is then a consequence of the index theorem: the pairing takes integer values, and is invariant under continuous deformations of the Hamiltonian provided the Fermi energy stays in a spectral gap. The empirical fact that $R_H$ is quantized to parts in $10^9$ across radically different samples — silicon MOSFETs, GaAs heterostructures, graphene — is direct evidence for the spectral-gap stability of $H_{\text{Landau}} + V_{\text{disorder}}$, which is the precise condensed-matter analogue of the Yang–Mills mass gap claim.</p>
+
+<h3>4.3 The Fine Structure Constant as a Cross-Validation</h3>
+
+<p>The CODATA 2018 value $\alpha^{-1} = 137.035999084(21)$ is obtained from a global least-squares adjustment in which QHE data, atom-recoil measurements [4], and electron $g-2$ measurements all enter. The internal consistency of these determinations across vastly different physical regimes — a $10^{-7}$ eV Bloch–Landau gap in a 2DEG and a $10^{11}$ eV QED loop expansion — is among the strongest experimental tests of the standard model. The Morel et al. determination [4] using rubidium atom recoil yields $\alpha^{-1} = 137.035999206(11)$, marginally discrepant with the older Harvard $g-2$ result; the resolution of this tension is an active research question and a target for future PhysProof validation modules.</p>
+
+<h2>5. Status and Outlook</h2>
+
+<p>This module is <strong>fully proved</strong>: all four <code>Measurement</code> records are well-formed, all four named theorems and the bundle theorem typecheck without <code>sorry</code>, and the two <code>TestablePrediction</code> typeclass instances are constructively certified. The proofs are short because they are essentially rational arithmetic on stored constants — the physical content lies in the curation of the constants themselves, not in the symbolic manipulation.</p>
+
+<p>What this module does <em>not</em> do, and what remains as work for downstream modules in the validation suite, is to derive the theoretical bound intervals from first principles within PhysProof. The interval $[0.99, 1.01]$ for the Casimir ratio currently appears as an axiomatically asserted bound; a future <code>CasimirEnergy.lean</code> module should compute it from the regularized mode sum in the Hilbert space of free photons with Dirichlet boundary conditions. Similarly the bound $[0.999, 1.001]$ for the Hall ratio should be derived from a Lean formalization of the TKNN integer-valuedness theorem — a substantial undertaking blocked by the absence of mature noncommutative-geometry libraries in Mathlib.</p>
+
+<p>The dashboard metadata records this module as <em>blocking</em> the Yang–Mills mass-gap chain via its empirical validation of spectral-gap-protected quantization, and as <em>blocked by</em> the upstream <code>Measurement</code>, <code>Consistency</code>, and <code>TestablePrediction</code> infrastructure. With those in place, the present module discharges its obligations completely.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>S. K. Lamoreaux, <em>Demonstration of the Casimir Force in the 0.6 to 6 μm Range</em>, Phys. Rev. Lett. <strong>78</strong>, 5–8 (1997). DOI: 10.1103/PhysRevLett.78.5.</li>
+<li>R. S. Decca <em>et al.</em>, <em>Precise comparison of theory and new experiment for the Casimir force</em>, Phys. Rev. Lett. <strong>91</strong>, 050402 (2003). DOI: 10.1103/PhysRevLett.91.050402.</li>
+<li>K. von Klitzing, G. Dorda, and M. Pepper, <em>New Method for High-Accuracy Determination of the Fine-Structure Constant Based on Quantized Hall Resistance</em>, Phys. Rev. Lett. <strong>45</strong>, 494 (1980). DOI: 10.1103/PhysRevLett.45.494.</li>
+<li>L. Morel, Z. Yao, P. Cladé, and S. Guellati-Khélifa, <em>Determination of the fine-structure constant with an accuracy of 81 parts per trillion</em>, Nature <strong>588</strong>, 61–65 (2020). DOI: 10.1038/s41586-020-2964-7.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

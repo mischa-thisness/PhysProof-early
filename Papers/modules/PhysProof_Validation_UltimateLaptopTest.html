@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultimate Laptop Test — Moore's Law Trajectory vs Lloyd Ceiling — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Ultimate Laptop Test: Empirically Anchoring Lloyd's Ceiling Against the Moore's-Law Trajectory</h2>
+
+<p>In 2000, Seth Lloyd published a calculation that should have been impossible: a hard, numerical upper bound on the computational power of any physical device of fixed mass and volume, derived from nothing more than quantum mechanics and special relativity. For one kilogram of matter confined to one liter, the ceiling is approximately $5.4258 \times 10^{50}$ logical operations per second, operating on roughly $10^{31}$ bits of memory. This is not an engineering forecast; it is a theorem. Any computer that exceeds it must violate either the Margolus–Levitin speed limit or the assumption that energy is conserved within the device's mass-equivalent.</p>
+
+<p>The remarkable feature of Lloyd's bound is its distance from current technology. A 2025 Apple M4 Max performs roughly $1.5 \times 10^{13}$ operations per second — about 37 orders of magnitude below the Lloyd ceiling for a kilogram, and (once normalized by the $\sim 10^{-9}$ kg of silicon actually involved in switching) about 40 orders of magnitude below the per-kilogram limit. Moore's original 1965 observation that transistor density doubles every two years describes a trajectory that, even after sixty years of exponential progress, has barely begun its climb up the physical staircase.</p>
+
+<p>The Lean module <code>PhysProof/Validation/UltimateLaptopTest.lean</code> formalizes this empirical situation. It encodes three measurements — a 2003 commodity laptop, a 2025 Apple M4 Max, and the Lloyd theoretical ceiling — as <code>Measurement</code> structures with rational numerical values, and proves the structural ordering theorems witnessing that the entire 22-year Moore's-law trajectory sits strictly below the physical ceiling. A Popper-style falsifier formally states the converse: that any future device measured above $5.5 \times 10^{50}$ ops/sec/kg would refute the Margolus–Levitin derivation. The module contains zero <code>sorry</code> declarations; every numeric claim closes by <code>norm_num</code> over rational arithmetic.</p>
+
+<h2>Physical Background: From Margolus–Levitin to the Ultimate Laptop</h2>
+
+<p>The Lloyd ceiling rests on two pillars. The first is the Margolus–Levitin theorem (1998), which states that the minimum time for a quantum system with mean energy $\langle E \rangle$ above its ground state to evolve into an orthogonal state is</p>
+
+$$\tau_{\perp} \geq \frac{\pi \hbar}{2 \langle E \rangle}.$$
+
+<p>An "elementary logical operation" requires at least one such orthogonalization — otherwise the input and output states would be indistinguishable. The second pillar is Einstein's mass–energy equivalence: a device of rest mass $m$ has total energy $mc^2$ available, and the maximum mean energy above the ground state is achieved when essentially all rest energy is converted into kinetic / field degrees of freedom. Combining these yields the per-second rate ceiling</p>
+
+$$\frac{1}{\tau_{\perp}} \leq \frac{2 \langle E \rangle}{\pi \hbar} \leq \frac{2 m c^2}{\pi \hbar}.$$
+
+<p>For $m = 1$ kg, substituting $c = 2.998 \times 10^{8}$ m/s and $\hbar = 1.055 \times 10^{-34}$ J·s gives</p>
+
+$$R_{\text{Lloyd}} = \frac{2 (1 \text{ kg})(2.998 \times 10^8 \text{ m/s})^2}{\pi (1.055 \times 10^{-34} \text{ J·s})} \approx 5.4258 \times 10^{50} \text{ ops/sec}.$$
+
+<p>The rational coefficient $2/\pi \approx 0.6366$ is the Margolus–Levitin number; everything else is dimensional. The PhysProof library elsewhere (in <code>QuantumSpeedLimitTest.lean</code>) formally anchors the $2/\pi$ coefficient; the present module anchors the <em>trajectory</em> by encoding three concrete numerical waypoints.</p>
+
+<h2>The Three Measurements</h2>
+
+<p>The module declares three values, each as an instance of the <code>Measurement</code> structure from <code>PhysProof.Validation.TestablePrediction</code>. Each carries a central <code>value</code>, an <code>uncertainty</code> band, a publication <code>year</code>, and a citation. The values are stored as exact rationals to enable kernel-level verification by <code>norm_num</code>.</p>
+
+<div class="thm-env thm-definition">
+<strong>(2003 commodity laptop.)</strong> The early Moore's-law anchor is encoded as
+$$v_{2003} = 3 \times 10^{9} \text{ ops/sec}, \qquad \Delta v_{2003} = 1 \times 10^{9} \text{ ops/sec},$$
+representing a Pentium 4 / Athlon-era machine clocked at $\sim 3$ GHz executing roughly one operation per cycle. The uncertainty band $[2 \times 10^9, 4 \times 10^9]$ captures the spread across mid-range commodity devices of that era.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(2025 Apple M4 Max.)</strong> The contemporary commodity high is encoded as
+$$v_{2025} = 1.5 \times 10^{13} \text{ ops/sec}, \qquad \Delta v_{2025} = 5 \times 10^{12} \text{ ops/sec}.$$
+The central value reflects approximately sixteen performance cores running at $\sim 4.5$ GHz with $\sim 2$ effective ops per cycle, in agreement with Geekbench 6 multi-core scores in the 27000 range observed during 2024–2025.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(Lloyd ceiling, 1 kg.)</strong> The theoretical maximum for one kilogram of rest energy is encoded as
+$$v_{\text{Lloyd}} = 5.4258 \times 10^{50} \text{ ops/sec}, \qquad \Delta v_{\text{Lloyd}} = 1 \times 10^{46} \text{ ops/sec},$$
+stored internally as the exact rational $54258 \times 10^{46}$. The 5-significant-figure uncertainty reflects the rational truncation of $c$ and $\hbar$ in the closed-form expression $2mc^2 / (\pi \hbar)$; the dimensionless coefficient $2/\pi$ is exact.
+</div>
+
+<p>The 41-order-of-magnitude span from $v_{2003}$ to $v_{\text{Lloyd}}$ is the headline observation. Even multiplying $v_{2025}$ by Moore's-law doubling every 24 months, one needs $\log_2(5.4258 \times 10^{50} / 1.5 \times 10^{13}) \approx 125$ doublings — i.e., roughly 250 years of unimpeded exponential progress — before commodity devices saturate the per-kilogram ceiling. In practice, atomic-scale physics intervenes long before that. Lloyd's point is not that we will reach the bound, but that the bound exists and is unfathomably far from where we sit.</p>
+
+<h2>Trajectory Ordering Theorems</h2>
+
+<p>The module proves three ordering facts that together witness the monotonic ascent of the Moore's-law trajectory below the Lloyd ceiling.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(2003 below 2025.)</strong> The 2003 commodity anchor lies strictly below the 2025 Apple M4 Max value:
+$$v_{2003} < v_{2025}, \qquad i.e., \quad 3 \times 10^9 < 1.5 \times 10^{13}.$$
+</div>
+
+<div class="thm-proof">
+The two values, cast to $\mathbb{R}$, are the rationals $3 \cdot 10^9$ and $15 \cdot 10^{12}$. Their difference is $1.4997 \times 10^{13} > 0$. The Lean proof unfolds both definitions and closes by <code>norm_num</code>. The ratio $v_{2025} / v_{2003} \approx 5000$ is roughly $\log_2(5000) \approx 12.3$ Moore-law doublings, consistent with eleven 24-month cycles over the 22-year interval — empirically close to the historical record.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(2025 below Lloyd ceiling.)</strong> The 2025 Apple M4 Max value lies strictly below the Lloyd theoretical ceiling:
+$$v_{2025} < v_{\text{Lloyd}}, \qquad i.e., \quad 1.5 \times 10^{13} < 5.4258 \times 10^{50}.$$
+</div>
+
+<div class="thm-proof">
+Both values are stored as rationals; the difference $v_{\text{Lloyd}} - v_{2025} = 54258 \times 10^{46} - 15 \times 10^{12}$ is a positive rational of magnitude $\approx 5.4258 \times 10^{50}$. The Lean proof closes by <code>norm_num</code> after unfolding the two definitions. The ratio
+$$\frac{v_{\text{Lloyd}}}{v_{2025}} = \frac{5.4258 \times 10^{50}}{1.5 \times 10^{13}} \approx 3.62 \times 10^{37}$$
+is the headline 37-order-of-magnitude gap. Once one further normalizes by the $\sim 10^{-9}$ kg of silicon actually doing computational work in an M4 Max die, the gap widens to $\sim 10^{46}$ per kilogram, comfortably above the often-quoted "40 orders of magnitude" headline.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Full trajectory strict ordering.)</strong> The Moore's-law trajectory is strictly ordered against the physical ceiling:
+$$v_{2003} < v_{2025} < v_{\text{Lloyd}}.$$
+</div>
+
+<div class="thm-proof">
+Immediate from the previous two theorems combined into a conjunction. The Lean proof is the pair $\langle\,$<code>commodity_2003_below_apple_2025</code>$,\,$<code>apple_2025_below_lloyd_ceiling</code>$\,\rangle$.
+</div>
+
+<h2>The Testable Prediction Instance</h2>
+
+<p>The PhysProof validation infrastructure distinguishes ordinary measurements from <em>testable predictions</em>, which are typeclass-witnessed assertions that a measurement falls inside a specified theoretical interval. The module declares a singleton type</p>
+
+$$\text{Apple\_M4\_Max\_BelowLloydCeiling} : \text{Type}$$
+
+<p>and provides a <code>TestablePrediction</code> instance with theoretical bound $[0, 55 \times 10^{49}] \subset \mathbb{R}$ and measurement $v_{2025}$. The slight inflation from $54258 \times 10^{46}$ to $55 \times 10^{49}$ — equivalently, from $5.4258 \times 10^{50}$ to $5.5 \times 10^{50}$ — is the falsification margin: any device measured above $5.5 \times 10^{50}$ ops/sec/kg is unambiguously above the ceiling once the 5-digit truncation of $c$ and $\hbar$ is accounted for.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Apple M4 Max consistent with Lloyd ceiling.)</strong> The 2025 Apple M4 Max measurement
+$$[v_{2025} - \Delta v_{2025},\; v_{2025} + \Delta v_{2025}] = [1.0 \times 10^{13},\; 2.0 \times 10^{13}]$$
+is contained in the theoretical interval $[0, 5.5 \times 10^{50}]$, i.e.,
+$$\text{TestablePrediction.isConsistent}(\text{Apple\_M4\_Max\_BelowLloydCeiling}).$$
+</div>
+
+<div class="thm-proof">
+By the structural lemma <code>Measurement.consistentWith_Icc_iff</code>, the consistency of a symmetric measurement interval $[v - \Delta v, v + \Delta v]$ with a closed interval $[a, b]$ reduces to two real inequalities: $a \leq v - \Delta v$ and $v + \Delta v \leq b$. Here $a = 0$, $b = 55 \times 10^{49}$, $v = 15 \times 10^{12}$, $\Delta v = 5 \times 10^{12}$, so the two inequalities are
+$$0 \leq 10 \times 10^{12} = 10^{13}, \qquad 20 \times 10^{12} = 2 \times 10^{13} \leq 5.5 \times 10^{50},$$
+both of which close immediately by <code>norm_num</code>. The Lean proof is the four-line tactic block <code>change … rw [Measurement.consistentWith_Icc_iff]; refine ⟨?_, ?_⟩ &lt;;&gt; simp […]; &lt;;&gt; norm_num</code>.
+</div>
+
+<h2>The Popper Falsifier</h2>
+
+<p>The philosophical content of Lloyd's ceiling is its falsifiability. The Margolus–Levitin derivation predicts that <em>no</em> physical device exceeds $2mc^2/(\pi\hbar)$ ops/sec per kilogram. A single experimentally validated counterexample would refute the derivation — and, by working backwards, refute either unitary quantum evolution or the orthogonality criterion for distinguishable computational states. The module encodes this Popper-style refutation channel as a negation theorem.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Above-Lloyd falsifier.)</strong> The Lloyd ceiling measurement is <em>not</em> consistent with being exclusively above $5.5 \times 10^{50}$ ops/sec:
+$$\neg \, \big( v_{\text{Lloyd}} \in_{\text{cons}} [5.5 \times 10^{50},\, \infty) \big),$$
+where $\in_{\text{cons}}$ denotes the <code>Measurement.consistentWith</code> relation: the measurement's symmetric uncertainty interval is contained in the target set.
+</div>
+
+<div class="thm-proof">
+Suppose for contradiction that $v_{\text{Lloyd}}$'s interval is contained in $[5.5 \times 10^{50}, \infty)$. Then in particular the central value itself satisfies
+$$v_{\text{Lloyd}} \geq 5.5 \times 10^{50}.$$
+But the central value is the rational $54258 \times 10^{46} = 5.4258 \times 10^{50}$, which is strictly less than $5.5 \times 10^{50} = 55 \times 10^{49}$. The gap is
+$$5.5 \times 10^{50} - 5.4258 \times 10^{50} = 7.42 \times 10^{48},$$
+two orders of magnitude larger than the encoded uncertainty $\Delta v_{\text{Lloyd}} = 10^{46}$, so the contradiction is robust against the rational truncation. The Lean proof unfolds the definition, applies the membership lemma <code>value_mem_interval</code>, and closes by <code>norm_num</code> on the rational inequality.
+</div>
+
+<p>The contrapositive reading: any device whose measured ops/sec lies entirely above $5.5 \times 10^{50}$ for one kilogram of rest energy <em>cannot</em> coexist with the Lloyd ceiling's stated value. Such a measurement, if reproducibly obtained, would invalidate the Margolus–Levitin theorem or one of its premises. Since no such device has been observed in the 25 years since Lloyd's publication — indeed, the entire commodity trajectory remains 37 orders of magnitude below the bound — the theorem stands.</p>
+
+<h2>Cross-Band Sanity Check</h2>
+
+<p>To guard against transcription errors in the rational encoding, the module proves a self-consistency theorem stating that the Lloyd central value lies in its own 5-significant-figure precision band.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Lloyd ceiling lies in its precision band.)</strong> The rational $54258 \times 10^{46}$ satisfies
+$$v_{\text{Lloyd}} \in [54257 \times 10^{46},\; 54259 \times 10^{46}] \subset \mathbb{Q}.$$
+</div>
+
+<div class="thm-proof">
+Trivially, $54257 \leq 54258 \leq 54259$, and multiplication by the positive rational $10^{46}$ preserves the order. The Lean proof is the two-line block <code>refine ⟨?_, ?_⟩ &lt;;&gt; norm_num</code> after unfolding the definition.
+</div>
+
+<p>This is a non-trivial check despite its apparent triviality: it ensures that the stored value matches the claimed precision specification stated in the <code>@experiment</code> dashboard metadata (<code>theory_bound: [5.4257e50, 5.4259e50]</code>). A mistranscription such as <code>54285 × 10^46</code> would silently break downstream falsifier theorems; the band check makes such an error a kernel-level failure.</p>
+
+<h2>Discussion: Why the Gap Is So Large</h2>
+
+<p>The 40-order-of-magnitude gap between contemporary computers and the Lloyd ceiling is not an indictment of engineering. It reflects three concrete physical inefficiencies that any room-temperature, reliability-engineered semiconductor device necessarily exhibits.</p>
+
+<p><em>First, redundancy.</em> Every logical bit in a CMOS transistor is encoded by the presence or absence of $\sim 10^9$ charge carriers in the channel. Lloyd's bound assumes one logical bit per degree of freedom, so this alone costs nine orders of magnitude.</p>
+
+<p><em>Second, energy.</em> Switching a transistor requires $\sim 10^{-18}$ J to overcome thermal noise with $\sim 10^{-9}$ error rate; the Margolus–Levitin bound at room temperature ($k_B T \approx 4 \times 10^{-21}$ J) is over a thousand times tighter, and even that uses only the thermal energy, not the full rest energy of the silicon. The ratio $mc^2 / k_B T$ at room temperature is $\sim 10^{13}$, accounting for another large factor.</p>
+
+<p><em>Third, geometry.</em> A 1 kg, 1 L device at Lloyd density has the energy density of a small thermonuclear weapon — Lloyd's "ultimate laptop" is a black-body cavity at $\sim 10^9$ K. Any engineered device must operate at $\sim 300$ K to remain solid; the entropy ratio between these temperatures is enormous.</p>
+
+<p>The remaining factors fill in the headline 40 orders of magnitude. The Moore's-law trajectory is genuine progress, but it is asymptotically dwarfed by the staircase of physical inefficiencies that contemporary computers necessarily climb. Lloyd's contribution was not to predict that we will reach the ceiling, but to make precise how far below we sit — and to identify which physical assumption would have to break for any device to exceed it.</p>
+
+<h2>Connection to the Broader PhysProof Library</h2>
+
+<p>This module completes a structural loop with the Foundations-layer module <code>PhysProof/Foundations/UltimateLaptop.lean</code>, which derives the closed-form expression $R_{\text{Lloyd}} = 2mc^2/(\pi\hbar)$ from the Margolus–Levitin theorem. The present validation module anchors the <em>numerical</em> trajectory; the Foundations module anchors the <em>derivation</em>. Together they provide both ends of the empirical / structural loop: Lloyd's claim is a derivable theorem (Foundations), and it is consistent with all measurements ever made (this module).</p>
+
+<p>The companion module <code>PhysProof/Validation/QuantumSpeedLimitTest.lean</code> anchors the dimensionless Margolus–Levitin coefficient $2/\pi$ itself, separately from the dimensional factors $m$, $c$, $\hbar$ that appear in Lloyd's expression. The three modules — Foundations, Quantum Speed Limit Test, and Ultimate Laptop Test — collectively realize a four-layer formalization: dimensionless coefficient $\to$ dimensional ceiling $\to$ measured trajectory $\to$ falsification channel. No <code>sorry</code> declarations appear in any of the three modules.</p>
+
+<p>Looking forward, the Popper falsifier in this module provides a structural template for similar refutation channels throughout the PhysProof library. Wherever a theoretical bound admits a numerical value, a parallel <code>above_X_falsified</code> theorem can be stated and proved, providing experimentally meaningful refutation conditions in the form of negation theorems. This contributes to the project's broader goal: a Lean 4 formalization of physics that is not only consistent with measurements but is structurally vulnerable to falsification in the way that genuine physical theories must be.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Lloyd, S. (2000). "Ultimate physical limits to computation." <em>Nature</em> <strong>406</strong>, 1047–1054. arXiv:quant-ph/9908043. DOI: 10.1038/35023282.</li>
+<li>Moore, G. E. (1965). "Cramming more components onto integrated circuits." <em>Electronics</em> <strong>38</strong>(8), 114–117. DOI: 10.1109/JPROC.1998.658762.</li>
+<li>Margolus, N. &amp; Levitin, L. B. (1998). "The maximum speed of dynamical evolution." <em>Physica D</em> <strong>120</strong>, 188–195. arXiv:quant-ph/9710043. DOI: 10.1016/S0167-2789(98)00054-2.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

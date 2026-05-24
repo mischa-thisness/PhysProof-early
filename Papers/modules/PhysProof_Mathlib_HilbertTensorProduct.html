@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilbert Tensor Product (n-Particle Sector Completion) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Hilbert Tensor Product: The n-Particle Sector Completion</h2>
+
+<p>The Hilbert space of $n$ identical bosons or fermions is not, despite frequent textbook abuse, the algebraic symmetric (resp. exterior) tensor power $\operatorname{Sym}^n(\mathcal{H})$ (resp. $\bigwedge^n \mathcal{H})$ of the single-particle Hilbert space. When $\mathcal{H}$ is infinite-dimensional — and in every physically interesting case it is, since $\mathcal{H} = L^2(\mathbb{R}^3, d\Omega_m)$ for a massive scalar particle on shell — those algebraic constructions fail to be complete in the inner-product norm. The correct $n$-particle sector is the <em>Hilbert completion</em> of the algebraic tensor power, taken with respect to the Gram-permanent (bosonic) or Gram-determinant (fermionic) inner product. This is the construction laid out by Reed and Simon in Volume II, Chapter X.7, and it is the one that this module formalizes in Lean 4 via Mathlib's <code>UniformSpace.Completion</code>.</p>
+
+<p>The motivation is concrete. In the PhysProof development of free quantum field theory, the bosonic Fock space is presented as the orthogonal direct sum $\mathcal{F}_+(\mathcal{H}) = \bigoplus_{n=0}^\infty \mathcal{F}_+^n(\mathcal{H})$, where each $\mathcal{F}_+^n(\mathcal{H})$ is the $n$-particle sector. For the canonical commutation relations to make sense — and for any of the standard Yang-Mills / Wightman / Haag-Kastler machinery to apply downstream — each sector must be a Hilbert space, not merely an inner product space. Completeness is the gating property. Without it, creation operators may produce Cauchy sequences with no limit, the spectral theorem fails on the number operator, and the entire exposition of relativistic QFT through the Wightman axioms ceases to be well-posed.</p>
+
+<p>The module <code>PhysProof/Mathlib/HilbertTensorProduct.lean</code> introduces two type-level wrappers, <code>HilbertSymmetricPower</code> and <code>HilbertExteriorPower</code>, each defined as a thin alias of <code>UniformSpace.Completion</code>. From this single definitional choice, Mathlib's existing completion infrastructure provides — by typeclass synthesis alone — the four properties one needs: completeness, a normed additive group structure, and (when the input carries an inner product space structure) an inner product space structure on the completion. Each of these instances is a <em>real proof</em>: no <code>sorry</code>, no axiom invocation, no classical escape hatch beyond what Mathlib's <code>UniformSpace.Completion</code> already entails.</p>
+
+<p>The module is, however, infrastructure rather than a closure. The two open completeness sorrys downstream, at <code>FockSpace.lean:1418</code> (bosonic) and <code>FockSpace.lean:2113</code> (fermionic), are <em>not</em> discharged by importing this file. The reason is architectural: existing consumers — <code>BoseFockSpace</code>, <code>ScalarFockSpace</code>, the creation/annihilation algebra — depend definitionally on the algebraic <code>Sym[ℂ]^n h</code>, and changing the underlying type from algebraic power to Hilbert-completed power forces a 500+-line cascade of re-derivations. This paper is the mathematical entry point for that refactor.</p>
+
+<h2>The Reed-Simon Construction</h2>
+
+<p>Fix a complex Hilbert space $\mathcal{H}$. The algebraic tensor power $\mathcal{H}^{\otimes n}$ is the quotient of the free vector space on $\mathcal{H}^n$ by the multilinearity relations. On this space, the inner product is defined on elementary tensors by</p>
+
+$$\langle \phi_1 \otimes \cdots \otimes \phi_n, \psi_1 \otimes \cdots \otimes \psi_n \rangle = \prod_{i=1}^n \langle \phi_i, \psi_i \rangle,$$
+
+<p>and extended sesquilinearly. The symmetric group $S_n$ acts unitarily by permutation of factors. Let $P_+ = \tfrac{1}{n!} \sum_{\sigma \in S_n} U_\sigma$ and $P_- = \tfrac{1}{n!} \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) U_\sigma$ be the bosonic and fermionic projectors. The <em>algebraic</em> symmetric and exterior powers are</p>
+
+$$\operatorname{Sym}^n_{\text{alg}}(\mathcal{H}) := P_+(\mathcal{H}^{\otimes n}), \qquad \bigwedge^n_{\text{alg}}(\mathcal{H}) := P_-(\mathcal{H}^{\otimes n}).$$
+
+<p>On elementary tensors the inner product reads (Reed-Simon Vol. II, eq. X.51 ff.)</p>
+
+$$\langle \phi_1 \vee \cdots \vee \phi_n, \psi_1 \vee \cdots \vee \psi_n \rangle = \operatorname{perm}\bigl(\langle \phi_i, \psi_j \rangle\bigr)_{i,j=1}^n,$$
+
+$$\langle \phi_1 \wedge \cdots \wedge \phi_n, \psi_1 \wedge \cdots \wedge \psi_n \rangle = \det\bigl(\langle \phi_i, \psi_j \rangle\bigr)_{i,j=1}^n,$$
+
+<p>i.e. the Gram-permanent and Gram-determinant respectively. These are positive-definite when $\mathcal{H}$ is, but the resulting inner product spaces are <em>not</em> complete in general. The $n$-particle sectors are then defined by completion:</p>
+
+<div class="thm-env thm-definition">
+Let $\mathcal{H}$ be a complex Hilbert space and $n \in \mathbb{N}$. The <strong>$n$-th symmetric (bosonic) Hilbert tensor power</strong> $\mathcal{F}_+^n(\mathcal{H})$ is the Hilbert-space completion of $\operatorname{Sym}^n_{\text{alg}}(\mathcal{H})$ under the Gram-permanent inner product. The <strong>$n$-th exterior (fermionic) Hilbert tensor power</strong> $\mathcal{F}_-^n(\mathcal{H})$ is the Hilbert-space completion of $\bigwedge^n_{\text{alg}}(\mathcal{H})$ under the Gram-determinant inner product.
+</div>
+
+<p>When $\mathcal{H}$ is finite-dimensional these completions agree with the algebraic spaces, and the distinction is invisible. When $\mathcal{H} = L^2(\mathbb{R}^3, d\Omega_m)$ — the on-shell one-particle space of a massive scalar field — the algebraic $\operatorname{Sym}^n_{\text{alg}}(\mathcal{H})$ is a dense proper subspace of $\mathcal{F}_+^n(\mathcal{H})$, and the distinction is the entire content of the construction.</p>
+
+<h2>The Mathlib Bridge: <code>UniformSpace.Completion</code></h2>
+
+<p>Mathlib furnishes a general functorial construction <code>UniformSpace.Completion : (S : Type u) [UniformSpace S] → Type u</code> with the following properties, each delivered as a typeclass instance:</p>
+
+<ol>
+<li><code>UniformSpace.Completion.completeSpace</code> — the completion is a complete uniform space.</li>
+<li><code>UniformSpace.Completion.normedAddCommGroup</code> — if the base is a seminormed group, the completion is a normed group.</li>
+<li><code>UniformSpace.Completion.innerProductSpace</code> — if the base is an inner product space over $\mathbb{C}$, so is the completion, with the inner product extended continuously from the dense subspace.</li>
+</ol>
+
+<p>The continuity of the inner product on the dense subspace, together with the joint continuity of $+$ and $\cdot$ on the completion, uniquely determines the extension; this is the abstract content of Reed-Simon's "extended continuously from the dense algebraic subspace" phrase.</p>
+
+<div class="thm-env thm-lemma">
+Let $S$ be a uniform space carrying an <code>InnerProductSpace.Core</code> $\mathbb{C}$ structure, i.e. a sesquilinear form $\langle \cdot, \cdot \rangle : S \times S \to \mathbb{C}$ that is conjugate-symmetric, positive semidefinite, and whose induced seminorm generates the uniform structure on $S$. Then the Hausdorff completion $\widehat{S} := \mathrm{UniformSpace.Completion}\,S$ is a complex Hilbert space, and the canonical map $\iota : S \to \widehat{S}$ has dense image and preserves inner products on the quotient by the null space of $\langle \cdot, \cdot \rangle$.
+</div>
+
+<div class="thm-proof">
+The completion $\widehat{S}$ carries a uniform structure by construction; it is Hausdorff by quotienting out the indistinguishability relation, and complete by <code>UniformSpace.Completion.completeSpace</code>. The additive group structure on $S$ extends to $\widehat{S}$ because $+$ is uniformly continuous, and scalar multiplication by each fixed $\lambda \in \mathbb{C}$ is likewise uniformly continuous, so $\widehat{S}$ inherits a complex topological vector space structure. The seminorm $\|\cdot\|$ extends continuously to a norm on $\widehat{S}$ (the kernel collapses under Hausdorff quotient). The sesquilinear form, being uniformly continuous on bounded sets (via the polarization identity and Cauchy-Schwarz), extends uniquely to a continuous sesquilinear form on $\widehat{S}$. This extension satisfies the parallelogram law because the law is preserved under continuous limits, so by Jordan-von Neumann $\widehat{S}$ is a Hilbert space with the extended inner product. The map $\iota$ has dense image by the universal property of the completion. $\square$
+</div>
+
+<p>It is precisely this lemma — packaged as a chain of Mathlib instances — that the present module exposes under physics-facing names.</p>
+
+<h2>Formal Definitions</h2>
+
+<div class="thm-env thm-definition">
+<p>Given a type $S$ equipped with a <code>UniformSpace</code> instance, the <strong>Hilbert symmetric power</strong> is</p>
+
+$$\mathrm{HilbertSymmetricPower}(S) := \mathrm{UniformSpace.Completion}\,S.$$
+
+<p>The intended use is $S = \operatorname{Sym}[\mathbb{C}]^n\,h$, where the uniform structure on $S$ is induced by the Gram-permanent inner product obtained at the call site from <code>InnerProductSpace.Core.toNormedAddCommGroup</code>.</p>
+</div>
+
+<div class="thm-env thm-definition">
+<p>Given a type $E$ equipped with a <code>UniformSpace</code> instance, the <strong>Hilbert exterior power</strong> is</p>
+
+$$\mathrm{HilbertExteriorPower}(E) := \mathrm{UniformSpace.Completion}\,E.$$
+
+<p>The intended use is $E = \bigwedge[\mathbb{C}]^n\,h$ with the uniform structure induced by the Gram-determinant inner product.</p>
+</div>
+
+<p>Both definitions are honestly trivial as Lean code: they are aliases. What gives them mathematical content is the cascade of instances they license — and crucially, the architectural decision to use a wrapper type rather than the bare <code>UniformSpace.Completion</code>, so that downstream consumers can dispatch on the bosonic/fermionic distinction at the type level.</p>
+
+<h2>The Four Inherited Structures</h2>
+
+<div class="thm-env thm-theorem">
+For any type $S$ with a <code>UniformSpace</code> instance, $\mathrm{HilbertSymmetricPower}(S)$ is a <code>CompleteSpace</code>. The same holds for $\mathrm{HilbertExteriorPower}$.
+</div>
+
+<div class="thm-proof">
+By definitional unfolding, $\mathrm{HilbertSymmetricPower}(S) = \mathrm{UniformSpace.Completion}\,S$. The <code>CompleteSpace</code> instance on the right-hand side is a Mathlib theorem (<code>UniformSpace.Completion.completeSpace</code>), discharged in Lean by <code>inferInstance</code>. No sorry, no axiom. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+If $S$ is a <code>SeminormedAddCommGroup</code>, then $\mathrm{HilbertSymmetricPower}(S)$ carries a canonical <code>NormedAddCommGroup</code> structure. The same holds for $\mathrm{HilbertExteriorPower}$.
+</div>
+
+<div class="thm-proof">
+Mathlib provides <code>UniformSpace.Completion.normedAddCommGroup</code>: the completion of a seminormed group is a normed group (the kernel of the seminorm collapses to zero under Hausdorffification). The wrapper inherits via <code>inferInstance</code>. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+If $S$ is a <code>SeminormedAddCommGroup</code> equipped with an <code>InnerProductSpace</code> $\mathbb{C}$ structure, then $\mathrm{HilbertSymmetricPower}(S)$ inherits an <code>InnerProductSpace</code> $\mathbb{C}$ structure. Combined with the previous theorem, $\mathrm{HilbertSymmetricPower}(S)$ is therefore a complex Hilbert space. The same holds for $\mathrm{HilbertExteriorPower}$.
+</div>
+
+<div class="thm-proof">
+Mathlib's <code>UniformSpace.Completion.innerProductSpace</code> instance extends the inner product from the dense subspace by uniform continuity. The polarization identity guarantees that the extension is sesquilinear and that the parallelogram law survives the limit, so by Jordan-von Neumann the completion is an inner product space. Completeness is by the first theorem, so the completion is a Hilbert space. The wrapper inherits via <code>inferInstance</code>. $\square$
+</div>
+
+<h2>The Role in the Architecture</h2>
+
+<p>The current PhysProof <code>FockSpace.lean</code> defines</p>
+
+$$\mathrm{BosonNParticleSpace}\,h\,n := \mathrm{Sym}[\mathbb{C}]^n\,h,$$
+
+<p>and constructs an <code>InnerProductSpace.Core</code> structure on this type via the Gram-permanent. The <code>InnerProductSpace.Core</code> structure induces a <code>NormedAddCommGroup</code> by <code>InnerProductSpace.Core.toNormedAddCommGroup</code>, and hence a <code>UniformSpace</code>. But it does <em>not</em> induce a <code>CompleteSpace</code>: the algebraic symmetric power is dense in its completion, not equal to it.</p>
+
+<p>Two sorrys remain in the FockSpace development that reflect exactly this gap:</p>
+
+<ul>
+<li><code>FockSpace.lean:1418</code> — <code>BosonNParticleSpace.instCompleteSpace</code>.</li>
+<li><code>FockSpace.lean:2113</code> — <code>FermionNParticleSpace.instCompleteSpace</code>.</li>
+</ul>
+
+<p>These are honest sorrys. They are not closeable as written, because the underlying claim is <em>false</em>: the algebraic symmetric tensor power of an infinite-dimensional Hilbert space is not complete. The proper resolution is the refactor sketched below.</p>
+
+<div class="thm-open-problem" data-difficulty="medium"><span class="difficulty-badge">medium</span>
+<p><strong>Open Problem (Fock Sector Completeness Refactor).</strong> Replace the definitions</p>
+
+$$\mathrm{BosonNParticleSpace}\,h\,n := \mathrm{Sym}[\mathbb{C}]^n\,h, \qquad \mathrm{FermionNParticleSpace}\,h\,n := \textstyle\bigwedge[\mathbb{C}]^n\,h$$
+
+<p>in <code>FockSpace.lean</code> with</p>
+
+$$\mathrm{BosonNParticleSpace}\,h\,n := \mathrm{HilbertSymmetricPower}\,(\mathrm{Sym}[\mathbb{C}]^n\,h),$$
+$$\mathrm{FermionNParticleSpace}\,h\,n := \mathrm{HilbertExteriorPower}\,({\textstyle\bigwedge[\mathbb{C}]^n}\,h),$$
+
+<p>and re-establish all downstream lemmas about creation, annihilation, the number operator, and Fock-space direct-sum decompositions.</p>
+
+<p><strong>Known approach.</strong> Mechanical, but voluminous. Each downstream definition referring to an element $\psi \in \mathrm{Sym}[\mathbb{C}]^n\,h$ must be reformulated either (i) in terms of the dense image $\iota(\psi) \in \mathrm{HilbertSymmetricPower}(\ldots)$, or (ii) via continuous extension of the algebraic operation along the universal property of the completion. The creation operator $a^\dagger(f)$, which raises the particle number, must be redefined as the unique continuous extension of its algebraic counterpart from the dense subspace; its boundedness on each $n$-sector (with norm $\sqrt{n+1}\|f\|$) makes this extension automatic.</p>
+
+<p><strong>Difficulty.</strong> Medium. The mathematics is standard Reed-Simon; the work is in approximately 500 lines of Lean-level plumbing to thread the new definitions through every consumer of <code>BosonNParticleSpace</code> / <code>FermionNParticleSpace</code>, including <code>BoseFockSpace</code>, <code>FermiFockSpace</code>, <code>ScalarFockSpace</code>, and the canonical-commutation-relation algebra.</p>
+</div>
+
+<h2>Why a Wrapper Rather Than a Bare Alias</h2>
+
+<p>A reasonable design alternative would be to use <code>UniformSpace.Completion (Sym[ℂ]^n h)</code> directly at every call site, dispensing with the named wrappers <code>HilbertSymmetricPower</code> and <code>HilbertExteriorPower</code>. This module deliberately rejects that approach for two reasons.</p>
+
+<p>First, <em>typeclass dispatch</em>. The bosonic and fermionic sectors differ only in their underlying algebraic power; their completions are structurally identical. A wrapper type lets the typeclass resolver pick out bosonic-specific lemmas (e.g. permanent-based identities) from fermionic-specific ones (determinant-based, Pauli exclusion) without having to inspect the body of the alias.</p>
+
+<p>Second, <em>readability and intent</em>. The name <code>HilbertSymmetricPower</code> states the mathematical role at the place of use. <code>UniformSpace.Completion (Sym[ℂ]^n h)</code> states the implementation. For physics-facing code — which is the audience for downstream files like <code>ScalarField.lean</code> — the former is preferable, in the same spirit that Mathlib distinguishes <code>NNReal</code> from <code>{r : ℝ // 0 ≤ r}</code>.</p>
+
+<h2>What This Module Does Not Do</h2>
+
+<p>To be precise about the scope of this module: it does <em>not</em></p>
+
+<ul>
+<li>Close either of the two open sorrys in <code>FockSpace.lean</code>. Doing so requires the refactor described above.</li>
+<li>Establish the universal property of the Hilbert tensor product as a coequalizer in the category of Hilbert spaces. (Mathlib's <code>UniformSpace.Completion</code> has a uniform-space universal property, which is sufficient for our purposes but is not the same as the Hilbert-space universal property.)</li>
+<li>Construct the explicit Gram-permanent or Gram-determinant inner product on the algebraic side. That construction lives in <code>FockSpace.lean</code> and produces the <code>InnerProductSpace.Core</code> structure that this module consumes.</li>
+<li>Provide an explicit isomorphism between $\mathrm{HilbertSymmetricPower}(\mathrm{Sym}[\mathbb{C}]^n h)$ and the standard textbook descriptions, e.g. as $L^2_{\text{sym}}(\mathbb{R}^{3n})$ for the scalar field. That identification is the content of the Plancherel-style theorems that downstream papers will treat.</li>
+</ul>
+
+<p>What it does do is establish, with full Lean rigor and zero sorrys, that the type-level constructions $\mathrm{HilbertSymmetricPower}$ and $\mathrm{HilbertExteriorPower}$ produce complex Hilbert spaces whenever their inputs are inner-product spaces. This is a small but load-bearing step toward replacing the two architectural sorrys in <code>FockSpace.lean</code> with real proofs.</p>
+
+<h2>Outlook</h2>
+
+<p>Completeness of the $n$-particle sectors is a prerequisite for almost every subsequent step in the PhysProof roadmap toward the Yang-Mills mass gap. The Wightman reconstruction theorem requires a complete Hilbert space of states; the spectral theorem for the Hamiltonian requires the same; the GNS construction, which underlies the algebraic-QFT approach to gauge theories, requires complete inner-product modules. Each of these structures is built on top of the Fock sectors. Until the sectors are honestly complete — not merely inner-product spaces with a dense algebraic subspace — every downstream completeness claim is vacuous.</p>
+
+<p>This module is, therefore, less a destination than a foundation. It says: the mathematics of the Reed-Simon completion is available in Mathlib; the type-level wrappers needed to ferry it into the FockSpace architecture exist; the only remaining work is the refactor. That refactor will close the two sorrys at <code>FockSpace.lean:1418</code> and <code>:2113</code>, and in so doing unlock honest completeness for the entire Fock-space tower.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. II: Fourier Analysis, Self-Adjointness</em>, Academic Press, 1975. Chapter X.7 (n-particle sectors as completions of algebraic symmetric/exterior tensor powers).</li>
+<li>O. Bratteli and D. W. Robinson, <em>Operator Algebras and Quantum Statistical Mechanics, Vol. II</em>, 2nd ed., Springer, 1996. §5.2.1 (Bose and Fermi Fock spaces).</li>
+<li>G. B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, AMS, 2008. §4.2 (symmetric and antisymmetric Fock spaces).</li>
+<li>Mathlib4 documentation, <code>Mathlib.Topology.UniformSpace.Completion</code>, <a>leanprover-community.github.io/mathlib4_docs</a>.</li>
+<li>Tensor product of Hilbert spaces, Wikipedia, <a>en.wikipedia.org/wiki/Tensor_product_of_Hilbert_spaces</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

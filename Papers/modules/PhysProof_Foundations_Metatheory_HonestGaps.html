@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honest Open Gaps (In-Verse Elephant §8) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Honest Open Gaps: Three Admissions PhysProof Does Not Close</h2>
+
+<p>This module is unusual. It contains three theorems, all of which are unproved, and the project policy explicitly forbids ever proving them. The <code>sorry</code> placeholders in <code>HonestGaps.lean</code> are not provisional gaps awaiting future labor; they are the load-bearing content of the module. They formalize, in machine-checkable form, the admission made in §8 of <em>The In-Verse Elephant, Compiled</em> that the PhysProof awareness scaffolding has three boundaries it cannot cross by its own resources. The point of the file is to make these boundaries visible to the dashboard, the sorry-scanner, and the regression suite, so that no future contributor can quietly absorb them into the framework's apparent achievements.</p>
+
+<p>The three gaps are, in order: the <strong>is–ought gap</strong> (no empirical anchoring produces a non-question-begging moral judgment); the <strong>predicate–extension gap</strong> in Williamson's sense (an intension does not uniquely fix its classical extension); and the <strong>ontological vagueness gap</strong> (Whitehead's worry, raised by Matt Segall in the post-plenary Q&amp;A, that some phenomena are not crisp $\mathbb{R}$-valued and so do not admit the tolerance structure that the empirical-anchoring axiom A4 requires). Each is encoded as a theorem whose statement expresses the closure PhysProof would need but does not have, and whose body is <code>sorry</code>. Each is annotated <code>HONEST_OPEN_GAP</code> in the sorry database, flagged <code>is_permanent: true</code>, and classified under Jaimungal's <strong>phenomenon B (Blocked)</strong> in the session-247 honest-count framework. They are not <em>vacuous</em> — they have content the framework cannot supply.</p>
+
+<h2>Why <code>sorry</code> and not <code>axiom</code></h2>
+
+<p>A reader unfamiliar with Lean 4 might ask why the gaps are encoded as unproved theorems rather than as axioms. The distinction is the crux of the design. An <code>axiom</code> declaration in Lean adds a new fact to the global trusted base; downstream theorems may invoke it freely, and the kernel accepts proofs that rest on it without complaint. To axiomatize <em>is_implies_ought_gap</em> would be to declare, as part of the foundation, that empirical anchoring produces a moral-judgment output — exactly the closure §8 says is unavailable. The framework would then silently rely on this closure wherever it became convenient.</p>
+
+<p>A <code>theorem ... := sorry</code>, by contrast, raises a permanent flag. The Lean compiler emits a warning on every build; the sorry-scanner enumerates the use site; the dashboard counts it among unfinished obligations. The <code>HONEST_OPEN_GAP</code> tag tells the scanner to bucket these three as <em>stuck-by-design</em> rather than <em>unexamined</em>, so they do not pollute the metric for ordinary mathematical work in progress, but they remain visible as admissions. The asymmetry between <em>axiomatized closure</em> and <em>sorried admission</em> is the entire reason the file exists.</p>
+
+<h2>Background: the awareness scaffolding and axiom A4</h2>
+
+<p>To state the three gap-theorems we briefly recall the structures imported from <code>PhysProof.Foundations.Awareness.Core</code>. A <em>physical aware system</em> $S$ packages a state space $S.P.\text{state}$, an empirical benchmark $S.\text{benchmark}$, and predicates expressing the awareness axioms A1–A5. Axiom A4 (<em>EmpiricallyAnchored</em>) asserts the existence of a tolerance $\varepsilon > 0$ such that, for every experiment $e$ in the benchmark, the predicted observable agrees with the measured value within $\varepsilon$ times a problem-specific error bound:</p>
+
+$$|p_e - m_e| \le \varepsilon \cdot b_e.$$
+
+<p>An <em>empirical benchmark</em> $\mathcal{B}$ is a finite list of experiment records, each of which carries — in the current type theory of the module — a real-valued $m_e \in \mathbb{R}$ for the measured value. This crispness is precisely what the third gap will call into question.</p>
+
+<h2>Gap 1: Is → Ought</h2>
+
+<p>The first admission concerns whether empirical adequacy can ground moral judgment. The formal statement is the following.</p>
+
+<div class="thm-env thm-theorem">
+For every physical aware system $S$ and every tolerance $\varepsilon \in \mathbb{R}$, if $S$ is empirically anchored at $\varepsilon$, then there exist a moral-output predicate $\mu : S.P.\text{state} \to \mathrm{Prop}$ and a moral benchmark $\mathcal{B}_\mu$ such that (i) $\mu$ is classically bivalent on every state, and (ii) $\mathcal{B}_\mu$ is distinct from the empirical benchmark of $S$.
+</div>
+
+<p>The theorem's conclusion describes what a successful closure of the is–ought gap would look like inside the PhysProof type theory: empirical anchoring would constructively yield a moral-judgment function together with a distinct adjudicating benchmark, and the moral predicate would obey excluded middle on every state, so that its verdicts are externally adjudicatable. The closure would be a function from <em>physical adequacy</em> to <em>moral adequacy</em>.</p>
+
+<div class="thm-open-problem" data-difficulty="permanent">
+<span class="difficulty-badge">permanent</span>
+<strong>Open Problem (is_implies_ought_gap).</strong> Prove or refute the existence of such a moral-judgment closure for arbitrary empirically-anchored aware systems.
+
+<p><em>Status.</em> Permanent <code>sorry</code> by design — Jaimungal phenomenon B (Blocked). The paper §8 admits no such closure exists within the awareness scaffolding.</p>
+
+<p><em>Known approaches and why they fail here.</em> Naturalistic ethical realism would supply $\mathcal{B}_\mu$ by selecting some natural property (well-being, preference-satisfaction, evolutionary fitness) as the moral benchmark; but each such choice presupposes a first-order moral theory that singles out the property as the right one, which is precisely what the closure was supposed to establish rather than assume. Constructivist or contractualist accounts replace the benchmark with a deliberative procedure, but the procedure's adequacy criteria are themselves moral. Cornell-style naturalism attempts to identify moral properties with empirically tractable kinds, but the identification is stipulative, not derived. In every case the moral benchmark $\mathcal{B}_\mu \ne S.\text{benchmark}$ that the conclusion demands is introduced as primitive, not constructed from the hypothesis.</p>
+
+<p><em>Why this is not a temporary obstacle.</em> Hume's original observation, sharpened by Moore's open-question argument and Mackie's queerness considerations, is that no purely descriptive premise entails a prescriptive conclusion without an additional bridging premise that is itself prescriptive. The closure schema above asks the awareness scaffolding to act as such a bridge; the scaffolding has no moral content to bridge with. Discharging this <code>sorry</code> would therefore amount to smuggling a moral premise into the foundations under a descriptive name. The policy <code>DO_NOT_DISCHARGE</code> exists to prevent exactly this.</p>
+</div>
+
+<h2>Gap 2: Predicate → Extension (Williamson)</h2>
+
+<p>The second admission concerns the relationship between an intensional rule and its classical extension. PhysProof's predicates on finite symbol strings are of type <code>List A.sym → Prop</code>; their Boolean realizations are of type <code>List A.sym → Bool</code>. Two Boolean models <em>realize the same intension</em> when each returns <code>true</code> exactly on the strings satisfying the predicate. The closure asks whether the intension determines the model.</p>
+
+<div class="thm-env thm-theorem">
+For every discrete alphabet $A$, every intensional predicate $\mathrm{pred} : \mathrm{List}(A.\mathrm{sym}) \to \mathrm{Prop}$, and any two Boolean realizations $m_1, m_2$ of $\mathrm{pred}$, we have $m_1 = m_2$.
+</div>
+
+<p>If this held, the extension of every predicate would be uniquely fixed by its rule, and one could move freely between intensional and extensional viewpoints. Williamson (1994) argues that the inference is unsound: in non-classical or in epistemically-loaded settings, two classical models can satisfy the same intensional condition while diverging on borderline cases.</p>
+
+<div class="thm-open-problem" data-difficulty="permanent">
+<span class="difficulty-badge">permanent</span>
+<strong>Open Problem (predicate_extension_gap).</strong> Establish or refute the uniqueness of the Boolean realization of an arbitrary intensional predicate.
+
+<p><em>Status.</em> Permanent <code>sorry</code> by design — Jaimungal phenomenon B (Blocked).</p>
+
+<p><em>Known approaches.</em> If one assumes classical logic with full extensionality of propositions and the law of the excluded middle for $\mathrm{pred}\,x$ for every $x$, then $m_1\,x = \mathrm{true}$ and $m_2\,x = \mathrm{true}$ are each equivalent to $\mathrm{pred}\,x$, hence to each other, and a function-extensionality argument forces $m_1 = m_2$. Inside Lean 4 with <code>Classical.em</code> and <code>funext</code>, this closure is in fact derivable for total decidable predicates. The gap is real not as a theorem of pure type theory but as a statement about <em>natural-language and physical predicates</em>: the intension that the rule purports to encode is, in Williamson's analysis, only partially specified, and the choice of how to extend the rule to borderline cases is not contained in the rule itself. The closure statement above is the formal projection of an informal claim about meanings; the formal claim is provable, the informal claim is not, and the <code>sorry</code> marks the slippage between the two.</p>
+
+<p><em>Why we leave it sorried.</em> Discharging the formal version would be technically straightforward and philosophically dishonest: it would let a casual reader of the dashboard conclude that PhysProof has resolved the predicate–extension problem, when in fact it has only confirmed that classical logic plus function extensionality entails uniqueness <em>given</em> that the intension is already a total decidable predicate. The interesting case is when it is not, and the framework has no tools to handle that case. The <code>sorry</code> records the absence of those tools.</p>
+</div>
+
+<h2>Gap 3: Ontological Vagueness (Whitehead / Segall)</h2>
+
+<p>The third admission concerns the metaphysical commitment built into A4. The empirical anchoring axiom asks for $|p_e - m_e| \le \varepsilon \cdot b_e$, where $m_e \in \mathbb{R}$ is a single real number. The Lean encoding of <code>EmpiricalBenchmark</code> requires every experiment record to carry such a real-valued $m_e$. The closure statement asks whether this is universally available.</p>
+
+<div class="thm-env thm-theorem">
+For every empirical benchmark $\mathcal{B}$ and every experiment $e \in \mathcal{B}.\mathrm{experiments}$, there exists $r \in \mathbb{R}$ with $e.\mathrm{measured} = r$.
+</div>
+
+<p>Inside the current type theory this looks tautological — <code>e.measured</code> is declared to be a real number, so it is one. The substantive content is that the type-theoretic encoding is faithful to nature: that nature actually delivers, for every measurable phenomenon, a singleton-set-of-reals value, rather than a genuinely fuzzy, cloud-like, or processually-distributed quantity. Whitehead's <em>Process and Reality</em> denies precisely this; Matt Segall, in the post-plenary Q&amp;A following the in-verse-elephant talk, pressed the point as a residual metaphysical commitment PhysProof has not paid for.</p>
+
+<div class="thm-open-problem" data-difficulty="permanent">
+<span class="difficulty-badge">permanent</span>
+<strong>Open Problem (vagueness_ontological_gap).</strong> Justify, or refute, the assumption that every physical observable admits a crisp $\mathbb{R}$-valued measurement.
+
+<p><em>Status.</em> Permanent <code>sorry</code> by design — Jaimungal phenomenon B (Blocked).</p>
+
+<p><em>Known approaches.</em> One could generalize the codomain of $e.\mathrm{measured}$ from $\mathbb{R}$ to a fuzzy set, an interval, a measure on $\mathbb{R}$, or a more exotic structure (a Scott domain, a locale, a non-Archimedean ordered field); for each such generalization A4 would need to be reformulated. Bayesian frameworks treat $m_e$ as a posterior distribution and replace the bound $|p_e - m_e| \le \varepsilon \cdot b_e$ with a tail or divergence bound; Whiteheadian process-relational frameworks deny that the measured value is a static object at all, treating it as a concrescence. None of these reformulations have been carried out inside PhysProof, and each carries its own metaphysical baggage. The closure as stated — that nature gives us a single real per experiment — is the implicit posit of the current encoding.</p>
+
+<p><em>Why we leave it sorried.</em> The crispness of $\mathbb{R}$-valued benchmarks is doing real work in the proof structure of A4 and in every downstream comparison theorem. To remove it would require a parallel framework, not a patch. The <code>sorry</code> here is the most subtle of the three: the theorem looks trivially closable inside Lean (the equality is essentially $\eta$-reduction on a real-valued field), and a future contributor unaware of the policy might discharge it in a minute. The <code>HONEST_OPEN_GAP</code> tag and the docstring policy exist to flag that what is being admitted is not the type-theoretic identity but the metaphysical assumption that the type-theoretic encoding correctly models nature.</p>
+</div>
+
+<h2>The aggregate and its role</h2>
+
+<p>The module closes with a small piece of bookkeeping:</p>
+
+<div class="thm-env thm-definition">
+The <strong>acknowledged gaps</strong> are the list
+$$\texttt{acknowledgedGaps} = [\,\texttt{is\_implies\_ought\_gap},\ \texttt{predicate\_extension\_gap},\ \texttt{vagueness\_ontological\_gap}\,].$$
+</div>
+
+<p>and a single <code>rfl</code>-proved regression example asserting that this list has length three. This is the file's only genuine proof: a trivial cardinality check that, together with continuous integration, prevents silent additions to or deletions from the list of admissions. If a future session adds a fourth admission without updating the dashboard, the regression catches it; if a session removes one of the three without writing the closure-paper the policy requires, the regression catches that too.</p>
+
+<h2>Policy: the closure path</h2>
+
+<p>The module's docstring lays out the only sanctioned route by which any of the three theorems could move from open to closed. It is not "find a proof and submit it." It is:</p>
+
+<ol>
+<li>Write a separate paper explaining why, against the §8 argument, this particular closure is available.</li>
+<li>Cite that paper in the docstring beneath the original admission.</li>
+<li>Add a new theorem of the form <code>*_closure</code> alongside the admission — without removing the admission, which remains as the record of where the framework stood when the in-verse-elephant paper was written.</li>
+</ol>
+
+<p>This policy is asymmetric: closures are additive, never replacements. The reason is that the admissions are part of the historical and metatheoretical content of the framework. A reader two years from now should be able to see, in the source, both what the framework currently claims to do and what it explicitly disclaimed at its founding. Erasing the disclaimers would make the framework look more complete than it ever was, and would compromise the honesty that the entire <code>HonestGaps</code> module exists to enforce.</p>
+
+<h2>Why this matters for the wider PhysProof program</h2>
+
+<p>The eventual aim of PhysProof is the formalization of Yang–Mills existence and mass gap from first principles. That target sits at the far end of a long sequence of foundational modules: measure theory, functional analysis, operator algebras, constructive quantum field theory, lattice approximations, continuum limits. Each of those modules either delivers proofs or admits gaps. The discipline of marking honest gaps as <code>sorry</code> rather than as <code>axiom</code> — and of writing module-length papers that classify them as <em>stuck</em>, <em>vacuous</em>, or <em>in-progress</em> — is what allows the project to scale without losing track of its own epistemic position.</p>
+
+<p>The three gaps formalized here are the metatheoretical counterpart to that discipline. They acknowledge that even the awareness scaffolding — the part of PhysProof that classifies which arguments count as proofs and which count as evasions — is itself bounded. It cannot derive an ought from an is; it cannot fix an extension from an intension; it cannot guarantee that nature admits the crisp tolerances its anchoring axiom presumes. By writing these limits into the codebase as permanent <code>sorry</code>s, PhysProof inoculates itself against the temptation to forget them.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Mischa and Claude Opus 4.7. <em>The In-Verse Elephant, Compiled.</em> Papers/in-verse-elephant/, §8 (Honest Open Gaps). 2026-04-23.</li>
+<li>Williamson, Timothy. <em>Vagueness.</em> Routledge, 1994.</li>
+<li>Whitehead, Alfred North. <em>Process and Reality: An Essay in Cosmology.</em> Macmillan, 1929 (Corrected edition, Free Press, 1978).</li>
+<li>Segall, Matthew. Post-plenary Q&amp;A remarks following the in-verse-elephant presentation, cited in §8 paragraph 3.</li>
+<li>Hume, David. <em>A Treatise of Human Nature,</em> Book III, Part I, §1. 1739–40.</li>
+<li>Moore, G. E. <em>Principia Ethica.</em> Cambridge University Press, 1903 (open-question argument, §13).</li>
+<li>Jaimungal, Curt. Session-247 honest-count framework, phenomenon B (Blocked). Internal PhysProof reference.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

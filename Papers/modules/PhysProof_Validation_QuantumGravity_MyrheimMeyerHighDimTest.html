@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myrheim-Meyer Chain Ratio — High-Dimensional Extension (d=5,6,7) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Myrheim–Meyer Chain Ratio: High-Dimensional Extension to $d=5,6,7$</h2>
+
+<p>How does a discrete set of spacetime atoms know what dimension it lives in? In the causal set approach to quantum gravity, spacetime is replaced by a locally finite partially ordered set $(\mathcal{C}, \preceq)$, where $x \preceq y$ encodes the relation "$x$ lies in the causal past of $y$." The continuum manifold and its Lorentzian metric are not fundamental: they are to be <em>recovered</em>, in an appropriate coarse-graining limit, from order-theoretic invariants of $\mathcal{C}$ alone. The most basic such invariant is the ambient dimension, and the most celebrated estimator for it is the <strong>Myrheim–Meyer ratio</strong></p>
+
+$$f(d) \;=\; \frac{\langle C_2 \rangle}{\langle C_1 \rangle^2},$$
+
+<p>where $\langle C_k \rangle$ is the expected number of $k$-element chains in a uniform Poisson sprinkling of $d$-dimensional Minkowski space. Myrheim (CERN-TH-2538, 1978) and Meyer (MIT PhD thesis, 1988) showed that this ratio is a pure rational function of $d$, independent of both the sprinkling density $\rho$ and the volume of the causal interval. It is therefore a <em>universal dimensional fingerprint</em>: measure the chain counts, take the ratio, invert the closed form, and the ambient dimension falls out.</p>
+
+<p>This module formalizes the high-dimensional extension of the Myrheim–Meyer benchmark from $d \in \{2, 4\}$ (handled in the companion file <code>MyrheimMeyerTest.lean</code>) to $d \in \{5, 6, 7\}$. The three published values $f(5) = 1/224$, $f(6) = 1/840$, $f(7) = 1/3168$ are packaged as decidable rational <code>Measurement</code> structures, equipped with disjoint rational confidence bands, and accompanied by Lean-verified theorems witnessing pairwise band-disjointness. The physical payload is a triple Popperian falsifier: a single empirical chain-ratio measurement $f_{\mathrm{obs}}$ can support at most one of the three ambient dimensions, so claims of dimension ambiguity (e.g. "$d \in \{5,6\}$") at this precision are <em>provably</em> inconsistent.</p>
+
+<p>The relevance extends beyond pure causal set theory. Kaluza–Klein compactifications, Randall–Sundrum and DGP braneworlds, and the string landscape all predict regimes in which the effective dimension probed by a sufficiently fine sprinkling departs from four. The high-$d$ Myrheim–Meyer ratios are the natural diagnostic for this scenario, and the present file gives them machine-checked status.</p>
+
+<h2>The Meyer Closed Form</h2>
+
+<p>For a causal interval $I = J^+(p) \cap J^-(q)$ of Lorentzian volume $V$ in $d$-dimensional Minkowski space, sprinkle points at Poisson density $\rho$. The expected number of $k$-element chains scales as $\langle C_k \rangle \propto (\rho V)^k \cdot \chi_k(d)$, where $\chi_k(d)$ is a purely combinatorial volume integral over $k$ nested causal diamonds. Forming the dimensionless ratio cancels the density and volume:</p>
+
+$$f(d) \;=\; \frac{\langle C_2 \rangle}{\langle C_1 \rangle^2} \;=\; \frac{\chi_2(d)}{\chi_1(d)^2}.$$
+
+<p>Meyer's evaluation of these integrals using the Lorentz-invariant measure on the future light cone yields the rational closed form</p>
+
+$$\boxed{\,f(d) \;=\; \frac{d! \,(d-2)!}{4\,(2d-2)!}\,} \qquad (d \geq 2).$$
+
+<div class="thm-env thm-definition">
+The <em>Myrheim–Meyer chain-abundance ratio</em> in ambient dimension $d \geq 2$ is the rational number $f(d) = d!\,(d-2)! / (4\,(2d-2)!)$. In this module its values at $d = 5, 6, 7$ are formalized as the Lean definitions <code>mm_ratio_dim5</code>, <code>mm_ratio_dim6</code>, <code>mm_ratio_dim7</code>, each carrying a central rational value, a numerical uncertainty, and the dimensionless unit tag.
+</div>
+
+<p>Specializing $d = 5, 6, 7$ and reducing:</p>
+
+$$f(5) = \frac{5!\cdot 3!}{4\cdot 8!} = \frac{120 \cdot 6}{4 \cdot 40320} = \frac{720}{161280} = \frac{1}{224},$$
+
+$$f(6) = \frac{6!\cdot 4!}{4\cdot 10!} = \frac{720 \cdot 24}{4 \cdot 3628800} = \frac{17280}{14515200} = \frac{1}{840},$$
+
+$$f(7) = \frac{7!\cdot 5!}{4\cdot 12!} = \frac{5040 \cdot 120}{4 \cdot 479001600} = \frac{604800}{1916006400} = \frac{1}{3168}.$$
+
+<p>These are the three benchmark values the module exposes, each as an exact rational, with no floating-point intermediate. The Lean kernel verifies the equalities <code>mm_ratio_dim5_value</code>, <code>mm_ratio_dim6_value</code>, <code>mm_ratio_dim7_value</code> by <code>simp</code> unfolding followed by definitional reduction of the rational literals.</p>
+
+<h2>Monotonicity of $f(d)$</h2>
+
+<p>A central physical property of the Myrheim–Meyer estimator is that $f$ is <em>strictly decreasing</em> in $d$ throughout the regime $d \geq 2$. This monotonicity is what makes $f$ a faithful dimension estimator: distinct dimensions give distinct ratios, so the map $d \mapsto f(d)$ is injective on the integers and inverts unambiguously.</p>
+
+<div class="thm-env thm-lemma">
+For $d \geq 2$, the Meyer ratio $f(d) = d!\,(d-2)!/(4\,(2d-2)!)$ satisfies $f(d+1) < f(d)$.
+</div>
+
+<div class="thm-proof">
+Form the ratio
+$$\frac{f(d+1)}{f(d)} \;=\; \frac{(d+1)!\,(d-1)!}{4\,(2d)!} \cdot \frac{4\,(2d-2)!}{d!\,(d-2)!} \;=\; \frac{(d+1)(d-1)}{(2d)(2d-1)} \;=\; \frac{d^2 - 1}{4d^2 - 2d}.$$
+We must show this is $< 1$. Equivalently, $d^2 - 1 < 4d^2 - 2d$, i.e. $3d^2 - 2d + 1 > 0$. The discriminant is $4 - 12 = -8 < 0$ and the leading coefficient is positive, so the quadratic is everywhere positive on $\mathbb{R}$, in particular for $d \geq 2$. Hence $f(d+1) < f(d)$, completing the proof. $\square$
+</div>
+
+<p>In the present file, monotonicity is not proved in this general form but instantiated at the three relevant adjacent and non-adjacent pairs, each closed by <code>norm_num</code> on rational literals:</p>
+
+<div class="thm-env thm-theorem">
+The numerical inequalities
+$$f(7) \;<\; f(6) \;<\; f(5)$$
+hold in $\mathbb{R}$. Formally, the Lean statements <code>mm_hi_ratio_monotone_5_6</code>, <code>mm_hi_ratio_monotone_6_7</code>, and <code>mm_hi_ratio_monotone_5_7</code> are each theorems of type $(\mathtt{mm\_ratio\_dim}\,j\mathtt{.value} : \mathbb{R}) < (\mathtt{mm\_ratio\_dim}\,i\mathtt{.value} : \mathbb{R})$ for the appropriate pairs $i < j$.
+</div>
+
+<div class="thm-proof">
+The three inequalities reduce to elementary rational arithmetic:
+$$\tfrac{1}{840} < \tfrac{1}{224} \iff 224 < 840,$$
+$$\tfrac{1}{3168} < \tfrac{1}{840} \iff 840 < 3168,$$
+$$\tfrac{1}{3168} < \tfrac{1}{224} \iff 224 < 3168,$$
+all of which are integer comparisons closed in Lean by <code>norm_num</code> after unfolding the <code>Measurement</code> definitions. $\square$
+</div>
+
+<h2>Testable Prediction Bands</h2>
+
+<p>Each measurement is paired with a closed rational interval $B_d \subset \mathbb{R}$ that serves as its published confidence band. The bands are chosen wide enough to absorb experimental and finite-sprinkling noise, but narrow enough to be pairwise disjoint:</p>
+
+$$B_5 = \left[\tfrac{1}{250},\, \tfrac{1}{200}\right], \qquad B_6 = \left[\tfrac{1}{1000},\, \tfrac{1}{800}\right], \qquad B_7 = \left[\tfrac{1}{4000},\, \tfrac{1}{3000}\right].$$
+
+<p>In decimal form these are approximately $[0.00400, 0.00500]$, $[0.00100, 0.00125]$, and $[0.000250, 0.000333]$ respectively. The central values $1/224 \approx 0.004464$, $1/840 \approx 0.001190$, $1/3168 \approx 0.0003157$ each sit comfortably inside their respective bands.</p>
+
+<div class="thm-env thm-theorem">
+(<em>Band consistency.</em>) For each $d \in \{5, 6, 7\}$, the central rational value $f(d)$ lies in the corresponding band $B_d$. Formally, the Lean theorems <code>mmRatioDim5Test_consistent</code>, <code>mmRatioDim6Test_consistent</code>, <code>mmRatioDim7Test_consistent</code> establish $\mathtt{TestablePrediction.isConsistent}$ for each of the three test tags.
+</div>
+
+<div class="thm-proof">
+By the lemma <code>Measurement.consistentWith_Icc_iff</code>, a measurement with central value $v$ is consistent with $[a, b]$ iff $a \leq v$ and $v \leq b$. The three pairs of inequalities are
+$$\tfrac{1}{250} \leq \tfrac{1}{224} \leq \tfrac{1}{200}, \qquad \tfrac{1}{1000} \leq \tfrac{1}{840} \leq \tfrac{1}{800}, \qquad \tfrac{1}{4000} \leq \tfrac{1}{3168} \leq \tfrac{1}{3000},$$
+each a comparison of positive rationals, closed in Lean by <code>norm_num</code>. $\square$
+</div>
+
+<h2>The Triple-Band Disjointness Falsifier</h2>
+
+<p>The physical content of the module is concentrated in three theorems showing that the bands $B_5, B_6, B_7$ are pairwise disjoint subsets of $\mathbb{R}$. This is what makes the Myrheim–Meyer estimator a Popperian dimensional discriminator at the published precision: a single observed value $f_{\mathrm{obs}}$ either falls in exactly one of the three bands (selecting a unique candidate dimension) or in none of them (refuting all three).</p>
+
+<div class="thm-env thm-theorem">
+(<em>Pairwise band disjointness.</em>) The three intervals
+$$B_5 = [1/250, 1/200], \quad B_6 = [1/1000, 1/800], \quad B_7 = [1/4000, 1/3000]$$
+are pairwise disjoint in $\mathbb{R}$:
+$$B_5 \cap B_6 = \varnothing, \qquad B_6 \cap B_7 = \varnothing, \qquad B_5 \cap B_7 = \varnothing.$$
+These are the Lean theorems <code>mm_hi_bands_disjoint_5_6</code>, <code>mm_hi_bands_disjoint_6_7</code>, and <code>mm_hi_bands_disjoint_5_7</code>.
+</div>
+
+<div class="thm-proof">
+We give the proof of $B_5 \cap B_6 = \varnothing$; the other two are identical in structure. Suppose for contradiction that some $f \in \mathbb{R}$ lies in both bands. From $f \in B_5$ we have $f \geq 1/250 = 0.004$, while from $f \in B_6$ we have $f \leq 1/800 = 0.00125$. These two inequalities give $0.004 \leq f \leq 0.00125$, contradicting $0.00125 < 0.004$.
+
+For $B_6 \cap B_7 = \varnothing$: any $f$ in the intersection satisfies $f \geq 1/1000 = 0.001$ and $f \leq 1/3000 \approx 0.000333$, contradicting $0.000333 < 0.001$.
+
+For $B_5 \cap B_7 = \varnothing$: any $f$ in the intersection satisfies $f \geq 1/250 = 0.004$ and $f \leq 1/3000 \approx 0.000333$, contradicting $0.000333 < 0.004$.
+
+In Lean, each proof unfolds the definition of <code>Disjoint</code> via <code>Set.disjoint_left</code>, destructs the membership hypotheses to extract the relevant endpoint inequalities, and closes by <code>linarith</code>. $\square$
+</div>
+
+<p>The physical reading of this triple disjointness is the following falsifier:</p>
+
+<div class="thm-env thm-theorem">
+(<em>Dimension uniqueness from a single observation.</em>) For any real number $f_{\mathrm{obs}} \in \mathbb{R}$ and any two distinct indices $i, j \in \{5, 6, 7\}$, it is not the case that $f_{\mathrm{obs}} \in B_i$ and $f_{\mathrm{obs}} \in B_j$ simultaneously. The Lean instances <code>mm_hi_obs_not_both_5_6</code> and <code>mm_hi_obs_not_both_6_7</code> formalize the two adjacent cases; the non-adjacent case follows.
+</div>
+
+<div class="thm-proof">
+Immediate from band disjointness: $f_{\mathrm{obs}} \in B_i \cap B_j = \varnothing$ is impossible. $\square$
+</div>
+
+<h2>The Ceiling Falsifier</h2>
+
+<p>Beyond pairwise discrimination, the module exposes a one-sided falsifier exploiting the monotonicity proved above. Since $f$ is strictly decreasing on $d \geq 2$ and $f(5) = 1/224$ is its largest value over $\{5, 6, 7\}$, any observed value strictly greater than $1/224$ cannot equal $f(d)$ for any $d \geq 5$.</p>
+
+<div class="thm-env thm-theorem">
+(<em>High-$d$ ceiling falsifier.</em>) Let $f_{\mathrm{obs}} \in \mathbb{R}$ with $f_{\mathrm{obs}} > 1/224$. Then there is no $d \geq 5$ and no $f_d \leq 1/224$ in the Myrheim–Meyer family with $f_{\mathrm{obs}} = f_d$. Formally, the theorem <code>mm_hi_ratio_falsifier</code> states that the hypotheses $f_{\mathrm{obs}} > 1/224$, $f_{\mathrm{obs}} = f_d$, and $f_d \leq 1/224$ are jointly inconsistent.
+</div>
+
+<div class="thm-proof">
+Substituting $f_{\mathrm{obs}} = f_d$ into $f_{\mathrm{obs}} > 1/224$ yields $f_d > 1/224$, contradicting $f_d \leq 1/224$. The Lean proof rewrites with the equality and closes by <code>linarith</code>. $\square$
+</div>
+
+<p>This is the high-dimensional analog of the $d=1$ ceiling falsifier in <code>MyrheimMeyerTest.lean</code>, where $f(2) = 1/4$ serves as an upper bound for $d \geq 2$. Together, the two ceilings sandwich the physically interesting regime $d \in \{2, 3, 4, 5, 6, 7\}$ with rational lower and upper rejection thresholds.</p>
+
+<h2>Connection to Higher-Dimensional Physics</h2>
+
+<p>Why publish $f(d)$ for $d > 4$ when the observable universe is four-dimensional? Three motivations from quantum gravity phenomenology converge.</p>
+
+<p><strong>Kaluza–Klein compactifications.</strong> In KK scenarios with $n$ compact extra dimensions of radius $R$, the effective dimension probed by a sprinkling depends on the comparison between the sprinkling length scale $\ell_{\rho} = \rho^{-1/D}$ (where $D = 4 + n$) and $R$. When $\ell_{\rho} \ll R$, the sprinkling resolves the extra dimensions and the Myrheim–Meyer estimator returns a value close to $f(D)$. The transition between $f(4)$ and $f(D)$ as $\ell_{\rho}$ crosses $R$ is itself an observable: a dimensional anomaly visible in chain statistics. The bands $B_5, B_6, B_7$ pinpoint the targets such a transition would have to hit.</p>
+
+<p><strong>Braneworlds.</strong> Randall–Sundrum models (RS1, RS2) and DGP gravity feature warped or infinite extra dimensions in which bulk gravitational degrees of freedom can leak from the brane on length scales above the crossover scale. A sprinkling spanning both the brane regime and the bulk regime would report an intermediate effective dimension; the precise location of the crossover band is constrained by the same Meyer integrals that produce $f(d)$.</p>
+
+<p><strong>String landscape.</strong> Compactifications of type II and heterotic strings predict effective dimensions ranging from $4$ up to the critical dimension $10$ (or $11$ in M-theory). Each landscape vacuum has its own Meyer ratio, and the present module covers the lower portion of the landscape ladder.</p>
+
+<h2>Reflexivity and the Capstone Architecture</h2>
+
+<p>It is essential to distinguish what this module does and does <em>not</em> claim. The three measurements are <strong>reflexive self-diagnostics</strong> of the Myrheim–Meyer estimator: they assert that the rational closed form $f(d) = d!(d-2)!/(4(2d-2)!)$ evaluates to $1/224, 1/840, 1/3168$ at $d = 5, 6, 7$ respectively. They are <em>not</em> comparisons against observational sprinkling data, of which none exist for $d > 4$ in any physically realized spacetime.</p>
+
+<p>The role of the file in the wider PhysProof architecture is twofold. First, it provides build-time integrity: any future edit changing the rational value of <code>mm_ratio_dim5</code>, <code>mm_ratio_dim6</code>, or <code>mm_ratio_dim7</code> away from the published values would break at least one of the consistency theorems, the monotonicity theorems, or the band-disjointness theorems. The Lean kernel thus enforces consistency of the numerical benchmark with the published Meyer formula. Second, the file enlarges the quantum-gravity validation domain from 14 to 17 testable entries, populating the dimensional-emergence signature with three machine-checked rational predictions ready to be confronted with any future numerical or simulated sprinkling experiment at higher $d$.</p>
+
+<h2>Long-Chain Bundle</h2>
+
+<p>The module's structural payload is packaged in a single composite theorem <code>mm_high_dim_long_chain_monotone_disjoint_bundle</code> witnessing the conjunction of all three monotonicity inequalities and all three band-disjointness statements:</p>
+
+<div class="thm-env thm-theorem">
+The following conjunction holds in $\mathbb{R}$:
+$$\bigl(f(6) < f(5)\bigr) \wedge \bigl(f(7) < f(6)\bigr) \wedge \bigl(f(7) < f(5)\bigr)$$
+$$\wedge \;\; B_5 \cap B_6 = \varnothing \;\wedge\; B_6 \cap B_7 = \varnothing \;\wedge\; B_5 \cap B_7 = \varnothing.$$
+This is the cross-referential closure of six earlier theorems, exposing the full Myrheim–Meyer high-$d$ discriminator as a single proof object.
+</div>
+
+<div class="thm-proof">
+By direct conjunction of <code>mm_hi_ratio_monotone_5_6</code>, <code>mm_hi_ratio_monotone_6_7</code>, <code>mm_hi_ratio_monotone_5_7</code>, <code>mm_hi_bands_disjoint_5_6</code>, <code>mm_hi_bands_disjoint_6_7</code>, and <code>mm_hi_bands_disjoint_5_7</code>. $\square$
+</div>
+
+<h2>Outlook</h2>
+
+<p>The natural next steps for the PhysProof Myrheim–Meyer track are: (i) extending the rational closed form to $d \in \{8, 9, 10\}$ to cover the critical string dimension and M-theory; (ii) formalizing higher chain ratios $\langle C_k \rangle / \langle C_1 \rangle^k$ for $k \geq 3$, which provide independent dimension estimators with different statistical noise profiles and allow consistency cross-checks; (iii) machine-checked statements of the general monotonicity result $f(d+1) < f(d)$ for all $d \geq 2$, replacing the present pointwise instantiations with a uniform theorem on $\mathbb{N}$; and (iv) integration with the curvature-from-causal-set diagnostics of Eichhorn–Mizera–Surya, allowing simultaneous dimension and curvature recovery from chain statistics.</p>
+
+<p>Each of these remains an open formalization task; the present file establishes the rational-arithmetic substrate on which they can be built.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>D. D. Reid, "Manifold dimension of a causal set: Tests in conformally flat spacetimes," <em>Phys. Rev. D</em> <strong>67</strong>, 024034 (2003). arXiv:gr-qc/0207103. DOI: 10.1103/PhysRevD.67.024034.</li>
+<li>L. Bombelli, J. Henson, and R. D. Sorkin, "Discreteness without symmetry breaking: A theorem," <em>Mod. Phys. Lett. A</em> <strong>24</strong>, 2579 (2009). arXiv:gr-qc/0605006. DOI: 10.1142/S0217732309031958.</li>
+<li>S. Surya, "The causal set approach to quantum gravity," <em>Living Rev. Relativ.</em> <strong>22</strong>, 5 (2019). DOI: 10.1007/s41114-019-0023-1.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

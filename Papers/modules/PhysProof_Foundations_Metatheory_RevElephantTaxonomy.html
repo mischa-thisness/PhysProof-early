@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevElephant Taxonomy (§5 correspondence) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The RevElephant Taxonomy: A Five-to-Four Correspondence Between Proof-Kind Buckets and Sheaf-Theoretic Phenomena</h2>
+
+<p>This module formalizes the central technical thesis of the paper <em>The In-Verse Elephant, Compiled</em> (§5): that the five honest-count proof-kind buckets used to audit the PhysProof library stand in bijection with the four sheaf-theoretic phenomena named in Jaimungal's 2026 plenary lecture <em>The Reverse Elephant</em>, together with a fifth phenomenon — <em>Phantom</em> — which PhysProof adds in reply. The correspondence is rendered kernel-checkable: each row is a Lean theorem, the omnibus is a single bijection statement, and the load-bearing scientific content lives in the docstring citations rather than the proof terms themselves.</p>
+
+<p>The motivation is methodological. When a large formalization project reports that it has "proved" hundreds of theorems, an honest reader should ask: <em>proved how, against what, and to what end?</em> Jaimungal's plenary articulated this concern in sheaf-cohomological language. Local patches of mathematical assertion — pointwise correctness, axiom-discharged correctness, syntactic well-typedness — do not automatically glue to a meaningful global section. They may fail to glue (<em>Blocked</em>), they may admit many incompatible gluings (<em>Cornucopia</em>), they may glue trivially via self-reference (<em>Diagonalisation</em>), or they may appear to glue but dissolve under refined scrutiny (<em>Phantom</em>). Only when a non-trivial glue exists and is unique do we have what Jaimungal calls <em>Anamorphosis</em>: local data assembling into a coherent global picture whose curvature is not visible from any single chart.</p>
+
+<p>The PhysProof project, independently and prior to encountering the plenary, had developed a five-bucket classifier — the "session-247 honest-count framework" — to audit its own declarations. The buckets are <code>.genuine</code>, <code>.specified</code>, <code>.axiomDischarged</code>, <code>.vacuous</code>, and <code>.unclassified</code>. The paper's §5 observation is that these buckets, designed under purely syntactic constraints, line up one-for-one with Jaimungal's phenomena, with the residual <code>.unclassified</code> fibre supplying exactly the Phantom row that Jaimungal's four-row table lacks. This module is the Lean witness to that observation.</p>
+
+<h2>1. The phenomena and the buckets</h2>
+
+<p>We begin with definitions. The phenomena form a five-case inductive type; the buckets are imported from the awareness core. The classifier is a total function from buckets to phenomena.</p>
+
+<div class="thm-env thm-definition">Let $\mathsf{ProofKind}$ denote the five-constructor inductive type with constructors $\mathtt{genuine}$, $\mathtt{specified}$, $\mathtt{axiomDischarged}$, $\mathtt{vacuous}$, $\mathtt{unclassified}$. These are the proof-kind buckets of the session-247 honest-count framework, assigned by syntactic detectors applied to each Lean declaration's proof body.</div>
+
+<div class="thm-env thm-definition">Let $\mathsf{Phenomenon}$ denote the five-case inductive type with constructors $\mathtt{anamorphosis}$, $\mathtt{blocked}$, $\mathtt{cornucopia}$, $\mathtt{diagonalisation}$, $\mathtt{phantom}$. The first four are the phenomena named in Jaimungal's 2026 plenary; $\mathtt{phantom}$ is added in reply by PhysProof to name the session-270 benchmark-coverage regression and its generalisations.</div>
+
+<div class="thm-env thm-definition">The <em>correspondence function</em> $\Phi : \mathsf{ProofKind} \to \mathsf{Phenomenon}$ is defined by case analysis:
+$$\Phi(\mathtt{genuine}) = \mathtt{anamorphosis}, \quad \Phi(\mathtt{specified}) = \mathtt{blocked},$$
+$$\Phi(\mathtt{axiomDischarged}) = \mathtt{cornucopia}, \quad \Phi(\mathtt{vacuous}) = \mathtt{diagonalisation},$$
+$$\Phi(\mathtt{unclassified}) = \mathtt{phantom}.$$
+This is the function <code>classifyPhenomenon</code> of the Lean source.</div>
+
+<h2>2. The five exhibits</h2>
+
+<p>Each row of the correspondence is a Lean theorem whose statement is an equation of constructor terms and whose proof is <code>rfl</code>. The <em>scientific</em> content of each row is not the equation but the citation in its docstring: a concrete PhysProof declaration that witnesses the bucket and, by the correspondence, witnesses the phenomenon. We restate each exhibit with the standard of evidence the paper claims.</p>
+
+<div class="thm-env thm-theorem">(Anamorphosis exhibit.) $\Phi(\mathtt{genuine}) = \mathtt{anamorphosis}.$</div>
+
+<div class="thm-proof">By definition of $\Phi$ on the constructor $\mathtt{genuine}$, both sides reduce to $\mathtt{anamorphosis}$. The canonical PhysProof exhibit is the theorem <code>spectral_gap_implies_exponential_decay</code> in <code>Analysis/SpectralGap/CorrelationDecay.lean</code>: from a pointwise mass-gap hypothesis, a ground-state vector, and a spatial-separation parameter, the proof glues to a global exponential-decay bound via excited-subspace decomposition, Cauchy–Schwarz on the projection-valued spectral measure $E(\cdot)$, and the Lieb–Robinson light-cone estimate. The gluing is non-trivial: no chart of the theorem's content reveals the global $e^{-m d}$ falloff without spectral machinery.</div>
+
+<div class="thm-env thm-theorem">(Blocked exhibit.) $\Phi(\mathtt{specified}) = \mathtt{blocked}.$</div>
+
+<div class="thm-proof">By definition. The canonical exhibit is the pair <code>yang_mills_existence_and_mass_gap</code> (conditional form, bucket $\mathtt{specified}$) and its companion <code>yang_mills_existence_and_mass_gap_unconditional</code> (currently <code>sorry</code>-carrying — the Clay Millennium Problem). The conditional theorem records exactly what would suffice to discharge the unconditional one; the gap between them is the Blocked obstruction. Pairwise overlaps of the proof's local hypotheses (existence of a measure, reflection positivity, spectral gap of the transfer operator) are mutually consistent, but no global section — an unconditional construction of the measure on $\mathbb{R}^4$ — has been exhibited. This is the cohomological signature of Blocked.</div>
+
+<div class="thm-env thm-theorem">(Cornucopia exhibit.) $\Phi(\mathtt{axiomDischarged}) = \mathtt{cornucopia}.$</div>
+
+<div class="thm-proof">By definition. The canonical exhibit is the GUT-embedding choice. The Standard Model gauge group $G_{\text{SM}} = \mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)/\mathbb{Z}_6$ embeds into $\mathrm{SU}(5)$ (Georgi–Glashow), into $\mathrm{Spin}(10)$, and into $\mathrm{SU}(4) \times \mathrm{SU}(2) \times \mathrm{SU}(2)$ (Pati–Salam), with each embedding compatible on overlaps but selecting a different global extension. Each capstone theorem in <code>Targets/GrandUnification.lean</code> is axiom-discharged against its own GUT-specific axiom: no canonical gluing selects among the three without an additional physics-standard hypothesis. This is the defining feature of Cornucopia — multiple incompatible global extensions of the same local data.</div>
+
+<div class="thm-env thm-theorem">(Diagonalisation exhibit.) $\Phi(\mathtt{vacuous}) = \mathtt{diagonalisation}.$</div>
+
+<div class="thm-proof">By definition. The canonical exhibit is <code>honest_count_pipeline_live_axiom</code> in <code>Foundations/Awareness/PhysProof.lean</code>, the Searle-boundary axiom asserting that the classifier within which the axiom is a member is itself running. The axiom is self-referential in the Lawvere–Gödel sense: it cannot be retired without encoding the Python detector pipeline's operational semantics into the Lean kernel build, which would shift but not eliminate the diagonal. The $\mathtt{vacuous}$ bucket also covers exfalso-from-$\bot$ and $\top$-conclusion patterns; these are not Diagonalisation in the strict sense but are listed alongside the Searle boundary in the paper's §5 table as the same row.</div>
+
+<div class="thm-env thm-theorem">(Phantom exhibit.) $\Phi(\mathtt{unclassified}) = \mathtt{phantom}.$</div>
+
+<div class="thm-proof">By definition. The canonical exhibit is the session-270 scanner fix (commit <code>d82afa12</code>), which eliminated $51$ phantom edges from the axiom-experiment coverage matrix and dropped the reported coverage figure from $71.1\%$ to $33.6\%$. The prior $71.1\%$ was an apparent global section: a coverage matrix that appeared, by every existing local check, to glue. Under refined scrutiny — the session-270 audit re-examining whether claimed axiom-experiment edges referenced actual axiom symbols — the section dissolved. This is the defining feature of Phantom: a global section that is locally indistinguishable from genuine until the refinement that exposes it.</div>
+
+<h2>3. The omnibus correspondence</h2>
+
+<p>The five exhibits together assert that $\Phi$ is a bijection on its five-element domain and codomain, with a distinguished witness for the Phantom row. We state this as the omnibus theorem.</p>
+
+<div class="thm-env thm-theorem">($\S 5$ omnibus correspondence.) The function $\Phi : \mathsf{ProofKind} \to \mathsf{Phenomenon}$ is surjective and injective, and there exists $k \in \mathsf{ProofKind}$ with $\Phi(k) = \mathtt{phantom}$. Equivalently, $\Phi$ extends to a bijection $\mathsf{ProofKind} \cong \mathsf{Phenomenon}$.</div>
+
+<div class="thm-proof">Surjectivity: for each constructor $p$ of $\mathsf{Phenomenon}$ we exhibit a preimage. The five cases are $(\mathtt{anamorphosis}, \mathtt{genuine})$, $(\mathtt{blocked}, \mathtt{specified})$, $(\mathtt{cornucopia}, \mathtt{axiomDischarged})$, $(\mathtt{diagonalisation}, \mathtt{vacuous})$, $(\mathtt{phantom}, \mathtt{unclassified})$, each closing by $\mathrm{rfl}$ after unfolding $\Phi$.
+
+Injectivity: suppose $\Phi(k_1) = \Phi(k_2)$. By case analysis on $k_1$ and $k_2$ there are $5 \times 5 = 25$ subcases. The five diagonal subcases close by $\mathrm{rfl}$. Each of the $20$ off-diagonal subcases reduces, after unfolding $\Phi$ at both sides, to an equation between distinct constructors of $\mathsf{Phenomenon}$, which is refuted by constructor injectivity (Lean's <code>simp [classifyPhenomenon]</code> with the hypothesis discharges the goal).
+
+Phantom witness: $\Phi(\mathtt{unclassified}) = \mathtt{phantom}$ holds by $\mathrm{rfl}$.
+
+Since $\Phi$ is a surjective and injective map between finite types of the same cardinality, it is a bijection. $\square$</div>
+
+<h2>4. What this theorem does and does not establish</h2>
+
+<p>The omnibus is what the paper calls a <em>tautology of construction</em>. The function $\Phi$ was defined to make the bijection hold; nothing else could happen once $\Phi$ is given one constructor of the codomain per constructor of the domain. The Lean proof is correspondingly a sequence of $\mathrm{rfl}$'s and a constructor-injectivity case-split.</p>
+
+<p>This is the standard of evidence the paper claims. Paper §5 phrases its theorem as "Proof: by exhibition of canonical examples," and the Lean rendering is honest by the same standard: what is established is that each bucket is non-empty and each phenomenon admits at least one canonical PhysProof instance. The load-bearing content is the citation in each <code>*_exhibit</code> docstring, not the proof term. A reader who stops at the keyword <code>theorem</code> over-reads the result.</p>
+
+<p>To make this explicit, we distinguish three layers of content:</p>
+
+<div class="thm-env thm-definition">(Layers of content in a correspondence theorem.)
+<ol>
+<li><em>Label-level.</em> The bucket labels and phenomenon labels agree, as witnessed by $\mathrm{rfl}$. This is the layer the Lean kernel checks.</li>
+<li><em>Witness-level.</em> Each bucket is non-empty in the PhysProof library; each phenomenon admits a canonical PhysProof exhibit. This is the layer the docstrings establish, and it depends on the correctness of the cited theorems and the classifier's syntactic detectors.</li>
+<li><em>Semantic-level.</em> Each PhysProof exhibit is <em>genuinely</em> an instance of its phenomenon in Jaimungal's intended sheaf-cohomological sense. This is the layer that requires external argument — comparison of the proof structure to the sheaf-theoretic obstruction class — and lies outside what a tautology of construction can decide.</li>
+</ol>
+</div>
+
+<div class="thm-env thm-lemma">The omnibus correspondence decides layer (1). Layer (2) is decided by the classifier's audit of the PhysProof codebase together with the docstring citations of <code>anamorphosis_exhibit</code> through <code>phantom_exhibit</code>. Layer (3) is the subject of the sibling module <code>SheafOfSorries.lean</code> and is treated there as a research direction rather than a settled theorem.</div>
+
+<div class="thm-proof">Immediate from the definition of $\Phi$ and the meaning of the three layers above. The point of articulating the layers is methodological: the same statement that is a $\mathrm{rfl}$ at layer (1) is an empirical claim about the PhysProof codebase at layer (2) and a mathematical conjecture about sheaf cohomology at layer (3). Confusing the layers is precisely the failure mode the paper §5 warns against.</div>
+
+<h2>5. The Phantom row and the answer to Jaimungal</h2>
+
+<p>The four phenomena $\{\mathtt{anamorphosis}, \mathtt{blocked}, \mathtt{cornucopia}, \mathtt{diagonalisation}\}$ are Jaimungal's. The fifth, $\mathtt{phantom}$, is added by the present paper in reply. The reply takes two forms.</p>
+
+<p>First, the structural form: a four-row taxonomy of failure modes is incomplete if there is no row for failures that present as successes. Anamorphosis is "local-to-global succeeds non-trivially"; Blocked is "local-to-global fails detectably"; Cornucopia is "local-to-global succeeds non-uniquely"; Diagonalisation is "local-to-global succeeds trivially via self-reference." The missing entry is "local-to-global appears to succeed but the apparent success dissolves under refined scrutiny." That entry is Phantom.</p>
+
+<p>Second, the empirical form: the session-270 scanner fix is a concrete witness. The PhysProof axiom-experiment coverage matrix, reporting $71.1\%$ coverage prior to commit <code>d82afa12</code>, was an apparent global section assembled from $N$ local pairwise checks. The refinement — auditing whether each claimed edge in the matrix referenced an actual axiom symbol rather than a name collision — eliminated $51$ edges and reduced the reported figure to $33.6\%$. No prior check would have detected this: each individual edge passed each individual local test. The Phantom row names the kind of failure this is, and the Lean exhibit pins it to a specific commit and a specific number.</p>
+
+<p>The semantic alignment between $\mathtt{unclassified}$ (the classifier's syntactic fall-through fibre) and $\mathtt{phantom}$ (the sheaf-theoretic phenomenon) deserves a footnote. The classifier's <code>.unclassified</code> bucket is the residue after the four syntactic detectors have run; the paper's "silent findings" column of the proof-kind summary counts declarations a detector flagged but which are not tracked in the sorry database. The two coincide at the project's current state because the silent count has been $0$ since session $273$. If they diverge in a future refactor, the docstring of <code>classifyPhenomenon</code> and the proof of <code>phantom_exhibit</code> are flagged for revision. The bijection is robust to this kind of refinement: as long as <code>.unclassified</code> remains the fall-through fibre, the Phantom row stands.</p>
+
+<h2>6. The regression fence</h2>
+
+<p>The Lean module ends with an example confirming that the classifier is total on the five constructors of $\mathsf{ProofKind}$:</p>
+
+<div class="thm-env thm-lemma">For every $k \in \mathsf{ProofKind}$ there exists $p \in \mathsf{Phenomenon}$ with $\Phi(k) = p$.</div>
+
+<div class="thm-proof">Take $p := \Phi(k)$. The equation $\Phi(k) = \Phi(k)$ holds by $\mathrm{rfl}$. $\square$</div>
+
+<p>The deliberate engineering content of this trivial lemma is that if $\mathsf{ProofKind}$ ever gains a sixth constructor — for instance, a refined honest-count bucket distinguishing axiom-discharged-against-a-physics-axiom from axiom-discharged-against-a-mathematical-axiom — the definition of $\Phi$ in this module will fail to typecheck until a sixth $\mathsf{Phenomenon}$ case is added. The taxonomy is fenced against silent extension. This is itself an instance of the methodological care the paper §5 advocates: a kernel-checkable correspondence is only meaningful if the kernel will notice when the correspondence stops being a correspondence.</p>
+
+<p>The case for or against adding a sixth bucket is discussed in <code>docs/WITNESS-DEPTH.md</code> and is outside the scope of this module. The relevant observation here is that the regression fence makes the discussion <em>visible</em>: any future contributor proposing a sixth bucket must, by the Lean type-checker's insistence, also propose a sixth phenomenon, and the docstring exhibit citation becomes part of the proposal.</p>
+
+<h2>7. Summary</h2>
+
+<p>The RevElephant Taxonomy module renders the §5 correspondence theorem of <em>The In-Verse Elephant, Compiled</em> kernel-checkable. The proof is, by design, a tautology of construction: five $\mathrm{rfl}$'s for the row equations, a $5 \times 5$ case-split for injectivity, and a direct witness for the Phantom row. The scientific content lives one layer down, in the docstring citations of the five <code>*_exhibit</code> theorems — concrete PhysProof declarations witnessing each bucket — and one layer further down still, in the unproved conjecture that those witnesses are genuinely instances of Jaimungal's sheaf-theoretic phenomena in the intended sense. The module is honest about all three layers, declines to over-claim, and fences itself against silent future extension.</p>
+
+<p>The bijection $\mathsf{ProofKind} \cong \mathsf{Phenomenon}$ is the answer the paper gives to Jaimungal's plenary worry. It does not refute the worry; it makes the worry precise enough that progress on it can be tracked row by row, exhibit by exhibit, commit by commit.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Mischa &amp; Claude Opus 4.7, <em>The In-Verse Elephant, Compiled</em>, <code>Papers/in-verse-elephant/</code> (2026-04-23), §5.</li>
+<li>S. Jaimungal, <em>The Reverse Elephant</em>, plenary lecture, 2026. Video: <code>https://www.youtube.com/watch?v=q2Zgp2EhSk8</code>.</li>
+<li>PhysProof project, <em>Session 247 honest-count framework</em>, <code>docs/WITNESS-DEPTH.md</code>.</li>
+<li>PhysProof project, <em>Session 270 scanner regression</em>, commit <code>d82afa12</code>, axiom-experiment coverage matrix audit.</li>
+<li>PhysProof project, <code>Foundations/Awareness/PhysProof.lean</code>, the Searle-boundary axiom <code>honest_count_pipeline_live_axiom</code>.</li>
+<li>PhysProof project, <code>Analysis/SpectralGap/CorrelationDecay.lean</code>, the theorem <code>spectral_gap_implies_exponential_decay</code>.</li>
+<li>PhysProof project, <code>Targets/YangMillsMassGap.lean</code>, the conditional and unconditional Yang–Mills mass gap statements.</li>
+<li>PhysProof project, <code>Targets/GrandUnification.lean</code> and <code>Physics/GUT/*</code>, the SU(5), Spin(10), and Pati–Salam embedding capstones.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

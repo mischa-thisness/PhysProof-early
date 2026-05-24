@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josephson Effect Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Josephson Effect: From Cooper-Pair Tunneling to the SI Volt</h2>
+
+<p>In 1962, a 22-year-old graduate student at Cambridge named Brian Josephson predicted that Cooper pairs could tunnel coherently through a thin insulating barrier between two superconductors, producing two extraordinary effects: a dissipationless DC supercurrent at zero voltage, and — more strikingly — an alternating supercurrent of frequency $\nu = 2eV/h$ whenever a DC voltage $V$ is applied across the junction. The second prediction was so audacious that John Bardeen, the senior figure in superconductivity theory, publicly doubted it. Within a year, Sidney Shapiro had confirmed it experimentally by observing quantized voltage steps in microwave-irradiated junctions, and within three decades the relation $V = h\nu/(2e)$ had become the operational definition of the volt.</p>
+
+<p>This module formalizes that 60-year arc. We encode four measurements spanning the discovery (Deaver–Fairbank flux quantization, 1961), the dynamical confirmation (Shapiro steps, 1963), the metrological consolidation (the CGPM 1988 recommendation of $K_J{-}90$), and the modern exact definition (the 2019 SI redefinition), and we prove that they are all mutually consistent. We also prove a one-line falsification theorem: any classical theory of superconductivity predicting no Cooper-pair tunneling (i.e. $K_J = 0$) is refuted by the data. The file contains no <code>sorry</code> — every theorem is fully proved in Lean 4 against the <code>Measurement</code> and <code>TestablePrediction</code> kernels of PhysProof.</p>
+
+<p>The physical content rides on a single number, the <em>Josephson constant</em>
+$$K_J \;=\; \frac{2e}{h},$$
+which expresses a macroscopic voltage as a microwave frequency via two fundamental constants and <em>no</em> material parameter. Because $K_J$ depends only on $e$ and $h$, every Josephson junction — niobium, lead, aluminum, high-$T_c$ cuprate — gives the same conversion to within experimental error. This universality is what makes the AC Josephson effect a metrological primitive, and what made it natural in 2019 for the General Conference on Weights and Measures to fix $e$ and $h$ exactly and let $K_J$ inherit an exact value: $K_J = 483597.848$ GHz/V.</p>
+
+<h2>1. Physical background</h2>
+
+<p>A superconductor below its critical temperature is described to leading order by a complex order parameter $\psi(x) = \sqrt{n_s(x)}\, e^{i\varphi(x)}$, where $n_s$ is the density of Cooper pairs and $\varphi$ is a macroscopic phase. Consider two superconductors $L,R$ separated by an insulating barrier thin enough that the pair wavefunctions overlap. Let $\varphi_L, \varphi_R$ denote their phases and define the gauge-invariant phase difference
+$$\phi(t) \;=\; \varphi_R(t) - \varphi_L(t) - \frac{2e}{\hbar}\int_L^R \mathbf{A}\cdot d\boldsymbol{\ell}.$$
+Josephson's two relations are
+$$I_s \;=\; I_c \sin\phi, \qquad \frac{d\phi}{dt} \;=\; \frac{2eV}{\hbar},$$
+where $I_c$ is the (material-dependent) critical current and $V$ is the voltage across the junction. The first relation gives the DC effect (zero-voltage supercurrent); the second, integrated for constant $V$, gives $\phi(t) = \phi_0 + 2eVt/\hbar$, so $I_s$ oscillates at the <em>Josephson frequency</em>
+$$\nu_J \;=\; \frac{2eV}{h} \;=\; K_J\, V.$$
+A DC voltage of one microvolt produces a radio-frequency current at $483.598$ MHz.</p>
+
+<p>Two derived constants control the metrology:</p>
+
+<div class="thm-env thm-definition">
+The <em>Josephson constant</em> is $K_J := 2e/h$, with units of frequency per voltage. The <em>magnetic flux quantum</em> is $\Phi_0 := h/(2e) = 1/K_J$, with units of magnetic flux.
+</div>
+
+<p>The factor of $2$ in the denominator is the signature of Cooper pairing: a single-electron tunneling theory would predict $e/h$, not $2e/h$. The numerical value of $\Phi_0$ is $2.0678338 \times 10^{-15}$ Wb, or $2.0678$ femtoweber — a number that we will see again, measured directly in superconducting tin cylinders by Deaver and Fairbank.</p>
+
+<h2>2. The validation kernel</h2>
+
+<p>The module is built atop the PhysProof validation infrastructure, whose two relevant primitives are recalled here.</p>
+
+<div class="thm-env thm-definition">
+A <em>measurement</em> $M$ consists of a central value $\mu \in \mathbb{R}$ and a non-negative uncertainty $\sigma \ge 0$. The induced one-sigma interval is $[\mu - \sigma, \mu + \sigma]$. Given a set $B \subseteq \mathbb{R}$ (the <em>theoretical bound</em>), we say $M$ is <em>consistent with</em> $B$ if $B \cap [\mu - \sigma, \mu + \sigma] \ne \emptyset$. For closed intervals $B = [a,b]$, the relation reduces to the conjunction $a \le \mu + \sigma$ and $\mu - \sigma \le b$.
+</div>
+
+<div class="thm-env thm-definition">
+A <em>testable prediction</em> for a phantom test type $\alpha$ is a pair $(B, M)$ where $B$ is a theoretical bound and $M$ is a measurement. The prediction is <em>consistent</em> if $M$ is consistent with $B$, and <em>falsified</em> if not. Falsification is asymmetric: any theory $T$ that <em>entails</em> $M$ is consistent with some $B'$ disjoint from the data is refuted.
+</div>
+
+<p>This minimal scaffolding suffices to encode "the measurement agrees with the prediction" and "the measurement refutes the alternative" as theorems of the same logical kind.</p>
+
+<h2>3. The four measurements</h2>
+
+<p>We record the four experimental values as terms of type <code>Measurement</code>. All four are dimensionally scaled to <code>Dimension.dimensionless</code> in the Lean source (units carried in the descriptive name and source string), which lets us prove inequalities with <code>norm_num</code> over exact rationals rather than carrying floating-point reals through the kernel.</p>
+
+<div class="thm-env thm-definition">
+The <em>CGPM 1988 Josephson constant</em> is the measurement
+$$\text{josephson\_cgpm\_1988} = (483597.9,\; 0.2)\ \text{GHz/V},$$
+recommended by the Comité International des Poids et Mesures in 1988 as the conventional value $K_{J{-}90}$ effective from 1 January 1990. It defined the volt operationally for the next 29 years.
+</div>
+
+<div class="thm-env thm-definition">
+The <em>SI 2019 Josephson constant</em> is
+$$\text{josephson\_si\_2019} = (483597.848,\; 0.001)\ \text{GHz/V}.$$
+Following the 26th CGPM (2019), $e$ and $h$ have exact numerical values, so $K_J = 2e/h$ is mathematically exact. The recorded "uncertainty" $0.001$ is a bookkeeping placeholder; the true uncertainty is zero.
+</div>
+
+<div class="thm-env thm-definition">
+The <em>Deaver–Fairbank flux quantum</em> is
+$$\text{flux\_quantum\_deaver\_fairbank} = (2.07,\; 0.03)\ \text{fWb},$$
+the first direct observation of flux quantization, obtained by trapping flux in tiny superconducting tin cylinders and measuring it with a SQUID-precursor magnetometer.
+</div>
+
+<div class="thm-env thm-definition">
+The <em>Shapiro step at 10 GHz</em> is
+$$\text{shapiro\_step\_10ghz} = (20.7,\; 0.5)\ \mu\text{V},$$
+the voltage of the $n=1$ Shapiro step observed when a Josephson junction is irradiated at $10$ GHz, measured by Shapiro at Arthur D. Little in 1963.
+</div>
+
+<h2>4. Metrological convergence</h2>
+
+<p>The central historical claim is that the pre-2019 conventional value and the post-2019 exact value agree to within the 1988 uncertainty. The CGPM 1988 window is $[483597.7,\, 483598.1]$ GHz/V; the SI 2019 exact value is $483597.848$ GHz/V. We prove containment directly.</p>
+
+<div class="thm-env thm-theorem">
+(<code>josephson_cgpm_consistent_with_exact</code>.) The CGPM 1988 Josephson measurement is consistent with the interval $[483597.7,\, 483598.1]$. Equivalently, the central value $483597.9$ lies within $0.2$ of every point in the interval's interior, and the interval's endpoints lie within the one-sigma window of the measurement.
+</div>
+
+<div class="thm-proof">
+Unfolding <code>consistentWith</code> for closed intervals reduces the goal to the conjunction
+$$\tfrac{4835977}{10} \;\le\; \tfrac{4835979}{10} + \tfrac{2}{10}, \qquad \tfrac{4835979}{10} - \tfrac{2}{10} \;\le\; \tfrac{4835981}{10}.$$
+Both are decidable inequalities over $\mathbb{Q}$ and are dispatched by <code>norm_num</code> after rewriting the definition of <code>josephson_cgpm_1988</code>. $\Box$
+</div>
+
+<div class="thm-env thm-theorem">
+(<code>josephson_si_in_cgpm_window</code>.) The SI 2019 exact value lies in the CGPM 1988 interval:
+$$483597.848 \;\in\; [483597.7,\; 483598.1].$$
+</div>
+
+<div class="thm-proof">
+We unfold $\text{josephson\_si\_2019.value} = 483597848/1000$ and verify $4835977/10 \le 483597848/1000 \le 4835981/10$, i.e. $483597700 \le 483597848 \le 483598100$ after clearing denominators. Both are checked by <code>norm_num</code>. $\Box$
+</div>
+
+<p>This is the formal statement of a remarkable historical fact: when the 26th CGPM redefined the volt by fixing $e$ and $h$ to exact values in 2019, the resulting $K_J$ landed $0.052$ GHz/V below the 1988 central value — well within the 1988 uncertainty of $0.2$ GHz/V. The pre-2019 metrology was correct to the precision it claimed. A different outcome would have caused an abrupt discontinuity in every voltage standard worldwide; instead the changeover was, by design and by accumulated luck, invisible at the part-per-billion level.</p>
+
+<h2>5. Flux quantization</h2>
+
+<p>The Josephson constant is a frequency-to-voltage conversion; its reciprocal is a magnetic flux. Three months before Josephson's prediction, Deaver and Fairbank at Stanford (and, independently, Doll and Näbauer at Munich) had already observed that the magnetic flux trapped in a hollow superconducting cylinder is quantized in units of $h/(2e)$, not $h/e$. The factor of two was at the time mysterious; in retrospect it was the first direct evidence of Cooper pairing in the macroscopic order parameter.</p>
+
+<div class="thm-env thm-theorem">
+(<code>flux_quantum_matches_h_over_2e</code>.) The Deaver–Fairbank measurement $(2.07 \pm 0.03)$ fWb is consistent with the interval $[2.04,\, 2.10]$ fWb, which contains the theoretical value $h/(2e) = 2.0678$ fWb.
+</div>
+
+<div class="thm-proof">
+The one-sigma window of the measurement is $[207/100 - 3/100,\, 207/100 + 3/100] = [204/100,\, 210/100]$, which is exactly the stated theoretical bound. The two endpoint inequalities $204/100 \le 207/100 + 3/100$ and $207/100 - 3/100 \le 210/100$ are immediate. $\Box$
+</div>
+
+<p>The observed quantum $2.07 \times 10^{-15}$ Wb agrees with $h/(2e) = 2.0678 \times 10^{-15}$ Wb to better than $0.4\%$, well within the experimental error. The factor of two — the signature of pairing — is unambiguous: a single-electron quantum would be $4.136$ fWb, twice as large.</p>
+
+<h2>6. Shapiro steps and the AC effect</h2>
+
+<p>Irradiate a Josephson junction with microwaves of frequency $f$ and the second Josephson relation $d\phi/dt = 2eV/\hbar$ becomes a phase-locked oscillator equation. The DC $I$–$V$ characteristic develops <em>Shapiro steps</em> — plateaus of constant voltage — at
+$$V_n \;=\; \frac{n h f}{2 e}, \qquad n \in \mathbb{Z}.$$
+For $f = 10$ GHz the $n = 1$ step lies at
+$$V_1 \;=\; \frac{h \cdot 10^{10}\ \text{Hz}}{2e} \;=\; 20.68\ \mu\text{V}.$$
+Shapiro's 1963 measurement gave $20.7 \pm 0.5\ \mu$V.</p>
+
+<div class="thm-env thm-theorem">
+(<code>shapiro_step_confirms_josephson_relation</code>.) The Shapiro measurement $(20.7 \pm 0.5)\ \mu$V is consistent with the theoretical bound $[20.2,\, 21.2]\ \mu$V, which contains $hf/(2e) \approx 20.68\ \mu$V at $f = 10$ GHz.
+</div>
+
+<div class="thm-proof">
+After unfolding, the goal is $202/10 \le 207/10 + 5/10$ and $207/10 - 5/10 \le 212/10$, i.e. $202 \le 212$ and $202 \le 212$. Both via <code>norm_num</code>. $\Box$
+</div>
+
+<p>Shapiro's experiment is the cleanest demonstration that the AC Josephson relation is exact: a macroscopic voltage is, quite literally, a frequency divided by $K_J$, with no material-dependent correction. The same junction at the same temperature gives the same voltage step at the same drive frequency to the precision of the frequency reference — typically a few parts in $10^{10}$ in modern realizations.</p>
+
+<h2>7. Falsification of classical superconductivity</h2>
+
+<p>The validation kernel supports two-sided inference: a measurement not only confirms its own theory's prediction but refutes <em>any</em> alternative whose predicted bound is disjoint from the measurement's one-sigma window. Here the natural alternative is the pre-Josephson worldview in which Cooper pairs do not tunnel coherently — a "classical conductor" theory predicting $K_J = 0$.</p>
+
+<div class="thm-env thm-lemma">
+(<code>josephson_excludes_zero</code>.) The CGPM 1988 measurement is <em>not</em> consistent with the singleton bound $\{0\}$.
+</div>
+
+<div class="thm-proof">
+Suppose for contradiction the measurement were consistent with $[0,0]$. By the closed-interval characterization, this would require $0 \le 483597.9 + 0.2$ (true) and $483597.9 - 0.2 \le 0$ (false: $483597.7 > 0$). The latter inequality is dispatched by <code>linarith</code> after rewriting the definition. $\Box$
+</div>
+
+<div class="thm-env thm-theorem">
+(<code>zero_tunneling_falsified</code>.) For any proposition $T$ such that $T$ entails the consistency of the CGPM 1988 measurement with $\{0\}$, we have $\neg T$. In particular, any theory predicting no Cooper-pair tunneling is refuted by the Josephson-constant measurement.
+</div>
+
+<div class="thm-proof">
+This is the contrapositive of the entailment hypothesis combined with the previous lemma: if $T \to (\text{measurement consistent with } \{0\})$ and the measurement is not consistent with $\{0\}$, then $\neg T$. Modus tollens, packaged in PhysProof as <code>Measurement.falsifies</code>. $\Box$
+</div>
+
+<div class="thm-env thm-theorem">
+(<code>josephson_cgpm_disjoint_from_classical</code>.) The CGPM 1988 measurement is not consistent with $[0, 1]$ GHz/V. Any theory predicting $K_J \in [0, 1]$ — covering essentially all pre-1962 phenomenological models — is falsified.
+</div>
+
+<div class="thm-proof">
+We must refute $483597.9 - 0.2 \le 1$. Since $483597.9 - 0.2 = 483597.7 > 1$, the inequality fails. <code>linarith</code> closes the goal. $\Box$
+</div>
+
+<p>The disjointness from $\{0\}$ and from $[0,1]$ is not a probabilistic statement but a statement about the geometry of the data: the one-sigma interval of the measurement sits five orders of magnitude away from any "no tunneling" prediction. No reasonable strengthening of the uncertainty would close the gap.</p>
+
+<h2>8. The <code>TestablePrediction</code> instance</h2>
+
+<p>To integrate with the rest of the PhysProof validation suite we register the CGPM 1988 test as a <code>TestablePrediction</code>. A phantom type <code>JosephsonCgpmTest</code> indexes the instance, whose <code>theoreticalBound</code> is $[483597.7,\, 483598.1]$ and whose <code>measurement</code> is <code>josephson_cgpm_1988</code>. Consistency of this instance is a tautology in the strict logical sense, but it is the witness that the pattern is well-formed.</p>
+
+<div class="thm-env thm-theorem">
+(<code>josephsonCgpmTest_consistent</code>.) The instance <code>TestablePrediction JosephsonCgpmTest</code> is consistent: its measurement falls within its theoretical bound.
+</div>
+
+<div class="thm-proof">
+By the closed-interval characterization, reduce to $4835977/10 \le 4835979/10 + 2/10$ and $4835979/10 - 2/10 \le 4835981/10$, both immediate. $\Box$
+</div>
+
+<h2>9. The long-chain theorem</h2>
+
+<p>The four threads — metrological convergence, flux quantization, the AC effect, and falsification of the classical alternative — are bundled into a single 4-conjunct theorem. This serves as the module's canonical export and as a unit for downstream consumption in the PhysProof dependency graph (the dashboard records that this module <em>blocks</em> the Yang–Mills mass-gap arc and is itself <em>blocked by</em> the measurement, consistency, testable-prediction, and falsifiability primitives).</p>
+
+<div class="thm-env thm-theorem">
+(<code>josephson_long_chain_metrology_quantization_falsifier</code>.) The following conjunction holds:
+$$\begin{aligned}
+&\bullet\ \ 483597.848 \in [483597.7,\, 483598.1] \\
+&\bullet\ \ \text{flux\_quantum\_deaver\_fairbank consistent with } [2.04,\, 2.10] \\
+&\bullet\ \ \text{shapiro\_step\_10ghz consistent with } [20.2,\, 21.2] \\
+&\bullet\ \ \neg\, (\text{josephson\_cgpm\_1988 consistent with } [0,\, 0]).
+\end{aligned}$$
+</div>
+
+<div class="thm-proof">
+Each conjunct is one of the four named theorems proved above; the bundle is their constructor pair. The chain depth is four (four cross-references to named results), placing this in the medium-complexity tier of PhysProof's long-chain validation theorems. $\Box$
+</div>
+
+<h2>10. Discussion: why a Lean validation of metrology matters</h2>
+
+<p>One could object that nothing in this module is hard. Comparing $483597.848$ to the interval $[483597.7,\, 483598.1]$ is arithmetic; <code>norm_num</code> dispatches it in milliseconds. But the point of formalizing such validations is not to <em>discover</em> the consistency — that was settled by Taylor and Witt in 1989 — but to give every downstream theorem in the PhysProof library a single, machine-checked source of truth for what "the Josephson effect agrees with experiment" actually <em>means</em>. When a theorem about the Yang–Mills mass gap (Phase 19) wants to invoke "and the same kernel that proved electromagnetic gauge phenomena are testable also proves this gauge phenomenon is testable", it does so by importing <code>josephson_long_chain_metrology_quantization_falsifier</code> and citing exactly the same <code>consistentWith</code> predicate the condensed-matter validations used.</p>
+
+<p>The deeper point is that the Josephson effect is not, despite appearances, a condensed-matter story. It is a <em>gauge-theory</em> story: the macroscopic phase $\varphi$ of the superconducting order parameter is the local $U(1)$ phase that the electromagnetic gauge field couples to, and the relation $\dot\phi = 2eV/\hbar$ is the integral form of the minimal-coupling rule $p_\mu \to p_\mu - 2e A_\mu$ applied to a pair condensate. The factor of $2$ is the charge of the Cooper pair, and the factor of $\hbar$ is the action quantum. When the Yang–Mills program in PhysProof eventually proves the existence of a mass gap for $SU(3)$, it will be proving — at much higher cost — the same structural fact that the Josephson effect already demonstrates for the abelian case: that gauge symmetry, broken or unbroken, controls the spectrum of physical observables.</p>
+
+<p>That is the dashboard claim that this module is "blocking" the Yang–Mills work. The Josephson effect is the abelian baseline: if our validation kernel cannot certify a measurement of $2e/h$ to a part in a million, it has no business certifying a mass gap to any precision at all.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>B. D. Josephson, <em>Possible new effects in superconductive tunnelling</em>, Phys. Lett. <strong>1</strong>, 251 (1962). DOI: <a href="https://doi.org/10.1016/0031-9163(62)91369-0">10.1016/0031-9163(62)91369-0</a>. The original prediction of both the DC and AC Josephson effects from Cooper-pair tunneling across a thin insulating barrier.</li>
+<li>S. Shapiro, <em>Josephson currents in superconducting tunneling: The effect of microwaves and other observations</em>, Phys. Rev. Lett. <strong>11</strong>, 80 (1963). DOI: <a href="https://doi.org/10.1103/PhysRevLett.11.80">10.1103/PhysRevLett.11.80</a>. Experimental confirmation of the AC Josephson effect via microwave-induced DC voltage steps at $V_n = nhf/(2e)$.</li>
+<li>B. S. Deaver and W. M. Fairbank, <em>Experimental evidence for quantized flux in superconducting cylinders</em>, Phys. Rev. Lett. <strong>7</strong>, 43 (1961). DOI: <a href="https://doi.org/10.1103/PhysRevLett.7.43">10.1103/PhysRevLett.7.43</a>. First direct observation of flux quantization $\Phi_0 = h/(2e)$ in superconducting tin cylinders, demonstrating the factor of two characteristic of Cooper pairing.</li>
+<li>B. N. Taylor and T. J. Witt, <em>New international electrical reference standards based on the Josephson and quantum Hall effects</em>, Metrologia <strong>26</strong>, 47 (1989). DOI: <a href="https://doi.org/10.1088/0026-1394/26/1/004">10.1088/0026-1394/26/1/004</a>. The CGPM 1988 recommendation $K_{J{-}90} = 483597.9 \pm 0.2$ GHz/V that defined the volt operationally from 1990 through 2019.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

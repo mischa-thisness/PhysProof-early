@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superdense Coding — Channel Capacity Beyond the Classical Limit — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Superdense Coding: Channel Capacity Beyond the Classical Limit</h2>
+
+<p><em>A formal verification of the superdense-coding capacity hierarchy in PhysProof, certifying that the Barreiro–Wei–Kwiat (2008) hyperentanglement experiment strictly beats the Lütkenhaus–Calsamiglia–Suominen (1999) linear-optics no-go bound while respecting the Bennett–Wiesner (1992) quantum ceiling — even at the worst edges of its $1\sigma$ uncertainty band.</em></p>
+
+<h2>1. Expository Overview</h2>
+
+<p>Consider the following information-theoretic puzzle. Alice wishes to communicate a string of classical bits to Bob, but the only channel between them transmits a single two-level quantum system — a qubit. How many classical bits can she send per qubit?</p>
+
+<p>The answer, in a world without entanglement, is exactly one. This is the content of the Holevo bound applied to a single qubit: the dimension of the encoding space is two, and the mutual information between Alice's message and Bob's measurement outcome cannot exceed $\log_2 2 = 1$ bit. From a classical-information standpoint, a qubit is no better than a bit.</p>
+
+<p>Bennett and Wiesner discovered in 1992 that this conclusion changes dramatically if Alice and Bob have <em>shared prior entanglement</em>. Suppose they each hold one qubit of a Bell pair</p>
+$$|\Phi^+\rangle = \frac{1}{\sqrt{2}}\bigl(|00\rangle + |11\rangle\bigr).$$
+<p>Alice then applies one of four Pauli unitaries $\{I, X, Z, XZ\}$ to her qubit. These four operations map $|\Phi^+\rangle$ to the four mutually orthogonal Bell states:</p>
+$$I \otimes I \cdot |\Phi^+\rangle = |\Phi^+\rangle, \quad X \otimes I \cdot |\Phi^+\rangle = |\Psi^+\rangle,$$
+$$Z \otimes I \cdot |\Phi^+\rangle = |\Phi^-\rangle, \quad XZ \otimes I \cdot |\Phi^+\rangle = |\Psi^-\rangle.$$
+<p>Alice then sends her single qubit to Bob, who now holds both halves of an unknown Bell state. Performing a <em>Bell-state measurement</em> (BSM) on the pair, Bob extracts a $\log_2 4 = 2$-bit outcome. Net result: <strong>one qubit transmitted, two classical bits delivered</strong>. The Holevo capacity of the qubit channel has doubled.</p>
+
+<p>This protocol — superdense coding — is one of the most elegant demonstrations that entanglement is a genuine information-theoretic resource. It is also, perhaps surprisingly, fragile in practice. Realizing the 2 bits/qubit rate requires the ability to discriminate all four Bell states with unit probability. In a linear-optics implementation (using only beamsplitters, phase shifters, and single-photon detectors), this turns out to be impossible: Lütkenhaus, Calsamiglia and Suominen proved in 1999 that any such apparatus distinguishes at most three of the four Bell states unambiguously. The achievable capacity is therefore capped at</p>
+$$C_{\text{lin-opt}} \;=\; \log_2 3 \;\approx\; 1.585 \;\;\text{bits/qubit}.$$
+<p>The first experimental realization, by Mattle, Weinfurter, Kwiat and Zeilinger (1996), achieved roughly $1.13$ bits/qubit, comfortably above the classical bound of $1$ but well below the linear-optics ceiling of $\log_2 3$ once detector inefficiency was accounted for.</p>
+
+<p>The decisive step came in 2008. Barreiro, Wei and Kwiat circumvented the Lütkenhaus no-go theorem by exploiting <em>hyperentanglement</em>: each photon carries information simultaneously in two independent degrees of freedom (polarization and orbital angular momentum), so the effective two-photon Hilbert space is $4\otimes 4$-dimensional rather than $2\otimes 2$. Within this enlarged space, linear-optics BSM can resolve more than three of the relevant joint states. Barreiro et al. measured a channel capacity of</p>
+$$C_{\text{Barreiro}} \;=\; 1.630 \pm 0.006 \;\;\text{bits/qubit},$$
+<p>strictly exceeding $\log_2 3$ and approaching the Bennett–Wiesner maximum of $2$.</p>
+
+<p>The PhysProof module <code>SuperDenseCodingTest.lean</code> formalizes this three-tier hierarchy — linear-optics bound, Barreiro experimental value, Bennett–Wiesner quantum maximum — as machine-checked rational inequalities together with a Popper-style falsifier asserting that any measured rate exceeding $2$ bits/qubit would violate quantum mechanics. The capstone result is a long-chain theorem proving that the entire Barreiro $1\sigma$ band $[1.61, 1.65]$ lies strictly between the linear-optics upper edge $1.586$ and the quantum ceiling $2$, so that the experimental claim is robust to its full reported uncertainty.</p>
+
+<h2>2. Formal Framework</h2>
+
+<p>All three benchmark values are encoded as instances of a common <code>Measurement</code> record carrying a rational central value, a non-negative rational uncertainty, provenance metadata (DOI, source, year), and a physical dimension tag. Because every observable here is a rate of bits per transmitted qubit, the dimension is set to <code>Dimension.dimensionless</code> throughout.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Measurement interval).</strong> Given a measurement $m = (v, u)$ with central value $v \in \mathbb{Q}$ and uncertainty $u \in \mathbb{Q}_{\geq 0}$, the <em>$1\sigma$ interval</em> is
+$$I(m) \;=\; [v - u,\; v + u] \;\subset\; \mathbb{R}.$$
+A measurement is <em>consistent with</em> a theoretical bound $B \subseteq \mathbb{R}$ when $v \in B$; equivalently for closed intervals $B = [a,b]$, when $a \leq v \leq b$.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(The three SDC benchmarks).</strong> The module defines:
+<ul>
+<li><code>barreiro_2008_sdc_capacity</code>: $v = 163/100$, $u = 2/100$. Theoretical band $[1.5, 2]$.</li>
+<li><code>sdc_linear_optics_classical_bound</code>: $v = 1585/1000$, $u = 1/1000$. Theoretical band $[1.584, 1.586]$.</li>
+<li><code>sdc_quantum_theoretical_maximum</code>: $v = 2$, $u = 0$. Theoretical band $\{2\}$.</li>
+</ul>
+The Barreiro central value $163/100$ is a slightly conservative rendering of the published $1.630$; the assigned uncertainty $2/100$ is correspondingly conservative relative to the experimental $\pm 0.006$, leaving room for the rational-literal rounding.
+</div>
+
+<h2>3. The Capacity Hierarchy</h2>
+
+<p>The mathematical content of the module reduces to three strict rational inequalities organized into a single hierarchy. All proofs are immediate by <code>norm_num</code> after unfolding the definitions; we record them as theorems because their <em>statements</em> carry the physical meaning.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Barreiro beats the linear-optics bound).</strong> The Barreiro 2008 central value strictly exceeds the Lütkenhaus–Calsamiglia–Suominen linear-optics cap:
+$$1.585 \;=\; \tfrac{1585}{1000} \;<\; \tfrac{163}{100} \;=\; 1.63.$$
+</div>
+
+<div class="thm-proof">
+Both sides are concrete rationals; the inequality $1585 \cdot 100 < 163 \cdot 1000$, i.e. $158{,}500 < 163{,}000$, is verified by <code>norm_num</code>. Physically, this is the formal statement that hyperentanglement-assisted BSM is not bounded by the three-state Lütkenhaus theorem.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Barreiro respects the quantum maximum).</strong> The Barreiro 2008 central value is strictly below the Bennett–Wiesner ceiling:
+$$\tfrac{163}{100} \;<\; 2.$$
+</div>
+
+<div class="thm-proof">
+Equivalent to $163 < 200$, verified by <code>norm_num</code>. The strict inequality matters: were it an equality, the experiment would saturate the Holevo bound on the dense-coded channel.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Linear-optics below quantum maximum).</strong> $\;\tfrac{1585}{1000} < 2$.
+</div>
+
+<div class="thm-proof">
+$1585 < 2000$. This records the trivial but conceptually important fact that the linear-optics no-go is a genuine constraint below the quantum ceiling, not a redundancy.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(SDC capacity hierarchy).</strong> Bundling the previous results into a single rational chain:
+$$\bigl(\text{linear-optics bound}\bigr)_{\,\text{val}} \;<\; \bigl(\text{Barreiro}\bigr)_{\,\text{val}} \;<\; \bigl(\text{Bennett–Wiesner max}\bigr)_{\,\text{val}}.$$
+</div>
+
+<div class="thm-proof">
+The conjunction $\langle 1585/1000 < 163/100,\; 163/100 < 2 \rangle$ is decided by two applications of <code>norm_num</code>. The hierarchy is the formal-verification analogue of Figure 3 of Barreiro–Wei–Kwiat (2008), in which the experimental data point sits visibly above the dashed linear-optics line and below the solid Bennett–Wiesner ceiling.
+</div>
+
+<h2>4. Consistency with Theoretical Bands</h2>
+
+<p>Each benchmark is wrapped in a <code>TestablePrediction</code> instance pairing the measurement with a closed interval of "acceptable" values dictated by theory. Verifying consistency reduces, via the lemma <code>Measurement.consistentWith_Icc_iff</code>, to checking that the central value lies in the interval.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Three consistency facts).</strong>
+<ol>
+<li>$163/100 \in [3/2, 2]$ — Barreiro is in the "strictly super-classical, strictly sub-quantum-maximum" band.</li>
+<li>$1585/1000 \in [1584/1000, 1586/1000]$ — the linear-optics bound is in its tight $\log_2 3$ approximation window.</li>
+<li>$2 \in [2, 2]$ — the Bennett–Wiesner max is in its degenerate exact band.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+Each is two rational comparisons closed by <code>norm_num</code>. The middle band is chosen with one part in $1000$ tolerance to absorb the truncation error of $\log_2 3 = 1.5849625\ldots$ rendered as $1585/1000$.
+</div>
+
+<h2>5. Popper-Style Falsifier</h2>
+
+<p>A central design principle of PhysProof is that each empirical claim should come with an explicit <em>falsification condition</em>: a measurement outcome that, if observed, would refute either the experiment or the underlying theory. For superdense coding, the natural falsifier is a measurement of capacity exceeding $2$ bits/qubit, which would violate the Holevo bound applied to the four-outcome Bell decomposition.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Trans-quantum SDC rate is falsified by the Barreiro data).</strong> The Barreiro 2008 measurement is <em>not</em> consistent with the theoretical band $[2.1, \infty)$:
+$$\neg\,\Bigl( \text{barreiro\_2008\_sdc\_capacity} \;\text{consistentWith}\; [2.1, \infty) \Bigr).$$
+</div>
+
+<div class="thm-proof">
+Suppose for contradiction that the measurement is consistent with $[2.1, \infty)$. By <code>value_mem_interval</code>, the central value $163/100 = 1.63$ lies in the measurement's own $1\sigma$ interval $[1.61, 1.65]$. Consistency then forces $1.63 \in [2.1, \infty)$, i.e. $1.63 \geq 2.1$, which <code>norm_num</code> refutes immediately.
+
+<p>The choice of threshold $21/10$ is deliberate: it sits above both the Bennett–Wiesner ceiling $2$ and the Barreiro upper edge $1.65$, so the falsifier rules out any rate that would simultaneously contradict the experiment and the quantum bound, without being trivially refuted by the experimental uncertainty alone.</p>
+</div>
+
+<h2>6. The Long-Chain Capstone</h2>
+
+<p>The previous strict inequalities compare <em>central values</em>. A stronger and physically more informative statement is that the entire Barreiro $1\sigma$ band lies strictly between the linear-optics $1\sigma$ upper edge and the Bennett–Wiesner ceiling. This is the role of <code>barreiro_long_chain_strict_between_bounds</code>, the module's capstone theorem.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Barreiro $1\sigma$ band strictly between two theoretical bounds).</strong> Let $v_L, u_L$ denote the central value and uncertainty of the linear-optics bound, $v_B, u_B$ those of Barreiro 2008, and $v_Q$ the Bennett–Wiesner central value. Then
+$$v_L + u_L \;<\; v_B - u_B \quad \text{and} \quad v_B + u_B \;<\; v_Q,$$
+equivalently
+$$1.586 \;<\; 1.61 \quad \text{and} \quad 1.65 \;<\; 2.$$
+</div>
+
+<div class="thm-proof">
+The proof threads six named lemmas — the three <code>*_value</code> theorems and three uncertainty unfoldings — into a single chain. Explicitly:
+<ol>
+<li>$v_L = 1585/1000$ by <code>sdc_linear_optics_classical_bound_value</code>.</li>
+<li>$v_B = 163/100$ by <code>barreiro_2008_sdc_capacity_value</code>.</li>
+<li>$v_Q = 2$ by <code>sdc_quantum_theoretical_maximum_value</code>.</li>
+<li>$u_L = 1/1000$ by definitional unfolding.</li>
+<li>$u_B = 2/100$ by definitional unfolding.</li>
+<li>Substitute and reduce to two rational inequalities $1586/1000 < 161/100$ and $165/100 < 2$, both closed by <code>norm_num</code>.</li>
+</ol>
+
+<p>The first inequality $1.586 < 1.61$ has direct experimental meaning: even at the most pessimistic plausible value of Barreiro's reported capacity ($1.61$, the lower edge of the $1\sigma$ band), the measurement still exceeds the most optimistic plausible value of the linear-optics cap ($1.586$, the upper edge of its truncation window). In other words, the experiment beats the no-go theorem with margin to spare on both sides.</p>
+
+<p>The second inequality $1.65 < 2$ ensures that even at the most optimistic plausible value of the Barreiro capacity, the Bennett–Wiesner ceiling is respected — a sanity check that quantum mechanics has not been falsified in either direction by the worst-case reading of the data.</p>
+</div>
+
+<p>This six-step chain is short by the standards of analytic proofs, but it is conceptually maximal for the data at hand: it threads three independent measurement records (with provenance from 1992, 1999, and 2008) through both directions of the SDC capacity hierarchy, certifying simultaneously that hyperentanglement breaks the linear-optics no-go and that the resulting rate remains consistent with the Holevo–Bennett–Wiesner ceiling.</p>
+
+<h2>7. Discussion and Outlook</h2>
+
+<p>What does formalizing three numbers in Lean accomplish? Three things, ordered by increasing significance.</p>
+
+<p><em>First</em>, it pins down the rational presentation of the data. The published values $1.630 \pm 0.006$ (Barreiro) and $\log_2 3 = 1.5849\ldots$ (Lütkenhaus) are presented to enough decimal places that comparisons between them require care: a careless rounding of $\log_2 3$ to $1.59$, for instance, would make the Barreiro result statistically marginal rather than decisive. The PhysProof encoding fixes a rational truncation $1585/1000$ together with an explicit $\pm 1/1000$ uncertainty absorbing the irrational tail, and proves the resulting comparison <em>by computation</em> in $\mathbb{Q}$.</p>
+
+<p><em>Second</em>, it organizes the no-go / experiment / ceiling triad into a machine-checked hierarchy. The hierarchy theorem and the long-chain capstone are the formal analogues of the qualitative narrative — "Barreiro beat the classical bound, did not violate the quantum bound" — and they hold not just at central values but across the reported uncertainty bands.</p>
+
+<p><em>Third</em>, it instantiates the Popper falsification pattern that PhysProof uses uniformly across domains. The same <code>TestablePrediction</code> infrastructure that records the SDC hierarchy also records, in companion modules, the CHSH violation (<code>BellTest</code>), the Holevo bound on bare qubit channels (<code>InformationTheoryBenchmarksTest</code>), and the teleportation protocol's classical-bit budget (<code>TeleportationTest</code>). Together these modules formalize the basic information-theoretic content of entanglement-as-resource: superdense coding doubles the qubit-channel capacity, teleportation doubles the bit-channel capacity, and the CHSH inequality certifies that the entanglement at the heart of both is non-classical.</p>
+
+<p>The module contains <strong>zero <code>sorry</code> declarations</strong> and introduces <strong>zero new axioms</strong>; every numerical comparison is closed by <code>norm_num</code> against the Mathlib kernel.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Bennett, C. H. &amp; Wiesner, S. J. (1992). Communication via one- and two-particle operators on Einstein–Podolsky–Rosen states. <em>Physical Review Letters</em> <strong>69</strong>, 2881–2884. DOI: <a href="https://doi.org/10.1103/PhysRevLett.69.2881">10.1103/PhysRevLett.69.2881</a>.</li>
+<li>Lütkenhaus, N., Calsamiglia, J. &amp; Suominen, K.-A. (1999). Bell measurements for teleportation. <em>Physical Review A</em> <strong>59</strong>, 3295–3300. DOI: <a href="https://doi.org/10.1103/PhysRevA.59.3295">10.1103/PhysRevA.59.3295</a>. arXiv: <a href="https://arxiv.org/abs/quant-ph/9809016">quant-ph/9809016</a>.</li>
+<li>Mattle, K., Weinfurter, H., Kwiat, P. G. &amp; Zeilinger, A. (1996). Dense coding in experimental quantum communication. <em>Physical Review Letters</em> <strong>76</strong>, 4656–4659. DOI: <a href="https://doi.org/10.1103/PhysRevLett.76.4656">10.1103/PhysRevLett.76.4656</a>.</li>
+<li>Barreiro, J. T., Wei, T.-C. &amp; Kwiat, P. G. (2008). Beating the channel capacity limit for linear photonic superdense coding. <em>Nature Physics</em> <strong>4</strong>, 282–286. DOI: <a href="https://doi.org/10.1038/nphys919">10.1038/nphys919</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

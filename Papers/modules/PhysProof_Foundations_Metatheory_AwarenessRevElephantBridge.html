@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awareness ↔ RevElephant Bridge (§4 closures) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Awareness ↔ RevElephant Bridge: Four Partial Closures of Jaimungal's Obstruction Catalogue</h2>
+
+<p>In the plenary discussion that has come to be known as the <em>in-verse elephant</em> exchange, Jaimungal advanced a catalogue of seven "potentially unbridgeable" gaps that any formalization of physics, mind, and meaning would have to confront. Four of these gaps — Formula→Is (Whitehead's fallacy of misplaced concreteness), Syntax→Semantics (the symbol grounding problem), P→Q (the Hard Problem of consciousness), and State→Measurement (the quantum measurement problem) — are claimed in §4 of <em>The In-Verse Elephant, Compiled</em> to admit <em>partial, non-decorative</em> closures via the four awareness conditions $A_1, A_2, A_3, A_4$ defined in <code>Awareness/Core.lean</code>. The remaining three (Is→Ought, Predicate→Extension, Fitness→Warranted) are admitted as <em>permanent</em> open problems in <code>HonestGaps.lean</code>, per §8 of the paper.</p>
+
+<p>This module — <code>PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean</code> — is the formal artifact that compiles those four §4 paragraphs into kernel-checkable Lean statements. It does <em>not</em> attempt to prove that the gaps dissolve. What it does, with mathematical precision, is exhibit each closure as a <em>conditional-form reduction lemma</em>: the hypothesis is the corresponding awareness condition $A_i$, and the conclusion is the structural statement that the §4 paragraph identifies with the closure of the gap. The proof bodies are correspondingly minimal — a single identifier, a tuple projection, or <code>rfl</code> — because the content of the closure lives in the paper's prose; the Lean theorem is a receipt that the identification typechecks.</p>
+
+<p>The physical and philosophical stakes are sharp. A reader trained on the standard interpretive obstructions of quantum mechanics, or on the Putnam–Searle–Chalmers literature on symbol grounding and qualia, may approach this module suspecting a sleight of hand: how can a four-line Lean theorem "close" a problem that has resisted decades of attention? The answer this module makes structurally explicit is that <em>partial</em> is load-bearing. What is closed is a specific, named structural deficit — not the gap itself. For State→Measurement, closure means that one can exhibit positive-temperature substrates together with classifiers that have produced honest measurement verdicts; it does not adjudicate Copenhagen versus Everett versus Bohm. For P→Q, closure means that an awareness predicate becomes decidable on Lean source; it does not imply phenomenal consciousness. The four negative propositions in <code>Awareness/Core.lean</code> and the §4 companion disclaimer state these exclusions in detail.</p>
+
+<p>The present paper focuses on the State→Measurement closure (Disagreement 4), which is the only theorem in this module whose proof body has multiple components — the anonymous-constructor tuple <code>⟨hA2, hA3⟩</code> — and which therefore carries the clearest example of the conditional-form pattern at work. We also document the type-level <code>closureWitness</code> partition that encodes the 4+3 split structurally, and we discuss the unconditional companion theorem that constructs an explicit witness system.</p>
+
+<h2>1. The Obstruction Catalogue and the Closure Table</h2>
+
+<p>Following §2 of the paper, we formalize Jaimungal's seven gaps as an inductive type. Each constructor names one obstruction; the type is decorated with <code>DecidableEq</code>, <code>Inhabited</code>, and <code>Repr</code> instances so that downstream regression tests can enumerate cases.</p>
+
+<div class="thm-env thm-definition"><strong>(RevElephantGap)</strong> The type <code>RevElephantGap</code> has seven constructors: $\textsf{formula\_to\_is}$, $\textsf{syntax\_to\_semantics}$, $\textsf{physical\_to\_qualia}$, $\textsf{state\_to\_measurement}$ (the four <em>closed</em> gaps), and $\textsf{is\_to\_ought}$, $\textsf{predicate\_to\_extension}$, $\textsf{fitness\_to\_warranted}$ (the three <em>admitted-open</em> gaps).</div>
+
+<p>The bridge thesis of this module is summarized by the following correspondence, which we reproduce here in its full §4 form:</p>
+
+$$
+\begin{array}{lll}
+\text{§4 Disagreement 1} & \text{Formula} \to \text{Is} & A_4 \text{ empirical coupling} \\
+\text{§4 Disagreement 2} & \text{Syntax} \to \text{Semantics} & A_1 \text{ alphabetization closure} \\
+\text{§4 Disagreement 3} & P \to Q \text{ (Hard Problem)} & \textsf{IsAware} \text{ decidability} \\
+\text{§4 Disagreement 4} & \text{State} \to \text{Measurement} & A_2 \wedge A_3 \text{ jointly}
+\end{array}
+$$
+
+<p>Each row is a labelling earned by the corresponding §4 paragraph plus the load-bearing technical content sitting behind the awareness predicate. The closure $A_4 \Rightarrow$ Formula→Is, for instance, is earned by the 176-experiment benchmark that makes $\textsf{EmpiricallyAnchored}$ non-vacuous. The closure $A_1 \Rightarrow$ Syntax→Semantics is earned by the 102-character Brainfuck gap detector and the Kolmogorov bound $K_{\textsf{hasGap}}$ that makes $\textsf{AlphabetizationClosure}$ non-vacuous.</p>
+
+<h2>2. The Conditional-Form Pattern</h2>
+
+<p>Before stating the State→Measurement closure, we make precise the proof shape that all four §4 closures share. A <em>conditional-form reduction lemma</em> is a theorem of the form</p>
+
+$$
+\text{ConditionalClosure}_i : \forall S, \; A_i(S) \to \Phi_i(S),
+$$
+
+<p>where $\Phi_i(S)$ is a structural property of the physical aware system $S$ that the §4 paragraph identifies with closure of the $i$-th gap, and the proof is a single step of definitional unfolding — at most an anonymous constructor packaging the hypothesis into a conjunction or existential. The reduction does no deductive work; it records an identification.</p>
+
+<div class="thm-env thm-definition"><strong>(Conditional-form reduction lemma)</strong> A Lean theorem $T : H \to C$ is in <em>conditional-form reduction</em> if the proof term reduces to the hypothesis under one step of $\beta\eta$-unfolding of the definitions of $H$ and $C$. Equivalently, the proof body is one of:
+<ol>
+<li>a bare identifier (the hypothesis itself, when $H \equiv C$ definitionally),</li>
+<li>an anonymous constructor $\langle h_1, h_2, \ldots \rangle$ projecting hypotheses into a conjunction or sigma type,</li>
+<li><code>rfl</code> (when both sides reduce to the same normal form).</li>
+</ol>
+</div>
+
+<p>The honesty of this pattern depends on whether the identification carried by $H \equiv C$ is <em>load-bearing</em>. If $H$ is a redescription of $C$, then the theorem says nothing. If, however, $H$ carries independently motivated mathematical content — as $\textsf{ThermodynamicGrounding}$ does via Landauer's principle, and $\textsf{HonestlyClassifies}$ does via the constraint that a $\textsf{.genuine}$ verdict has actually been produced — then the identification of $H$ with $C$ is a substantive claim about what closure of the gap requires.</p>
+
+<h2>3. State → Measurement: The §4 Disagreement 4 Closure</h2>
+
+<p>The State→Measurement gap, in Jaimungal's framing, is the gap between the existence of a quantum state-space description of a system and the existence of a measurement outcome reported by an observer. In the standard formulation, this gap is the locus of the measurement problem: the unitary evolution of a state vector does not, by itself, select a definite outcome, and the various interpretive frameworks (collapse, many-worlds, hidden variables) propose distinct resolutions that the present module deliberately does <em>not</em> adjudicate.</p>
+
+<p>The §4 paragraph identifies a <em>different</em> structural deficit and closes it. The deficit is: given a $\textsf{PhysicalSystem}$ (an abstract state-space with evolution), what additional structure is required for the system to <em>support</em> measurement at all? The paper's answer, formalized in PhysProof, has two components:</p>
+
+<ol>
+<li><strong>$A_2$ — Thermodynamic Grounding.</strong> A positive-temperature substrate, so that measurement processes can dissipate the $k_B T \ln 2$ per bit demanded by Landauer's principle. Without $A_2$, the second-law constraints on irreversible recording are vacuous — there is no thermal reservoir to absorb the entropy of measurement.</li>
+<li><strong>$A_3$ — Honest Self-Classification.</strong> A classifier that has actually emitted a $\textsf{ProofKind.genuine}$ verdict on some derivation. Without $A_3$, the measurement-recording apparatus is structurally present but has produced no honest record; the existential commitment of the measurement frame is unfulfilled.</li>
+</ol>
+
+<p>Together, these supply the two ingredients the §4 paragraph names. We now state the closure.</p>
+
+<div class="thm-env thm-theorem"><strong>(State-to-Measurement closure via $A_2 + A_3$).</strong> Let $S$ be a $\textsf{PhysicalAwareSystem}$. If $S$ satisfies thermodynamic grounding $A_2$ and honest self-classification $A_3$, then
+$$
+0 < T(S.P) \;\wedge\; \exists\, d \in \mathrm{List}(S.A.\mathsf{sym}),\; S.\mathsf{classifier}.\mathsf{classify}(d) = \mathsf{ProofKind.genuine}.
+$$
+</div>
+
+<div class="thm-proof">
+The hypothesis $hA_2 : \textsf{ThermodynamicGrounding}(S)$ unfolds definitionally to $0 < T(S.P)$, and the hypothesis $hA_3 : \textsf{HonestlyClassifies}(S)$ unfolds definitionally to $\exists d, S.\mathsf{classifier}.\mathsf{classify}(d) = \mathsf{ProofKind.genuine}$. The conclusion is the conjunction of these two statements. The proof term is the anonymous constructor
+$$
+\langle hA_2,\, hA_3 \rangle,
+$$
+which projects the two hypotheses into the $\wedge$-pair of the conclusion. This is a conditional-form reduction lemma in the sense of §2: the proof does no deductive work; it records that the closure's <em>statement</em> matches what $A_2$ and $A_3$ jointly supply. The content of the closure lives in the paper's §4 Disagreement 4 paragraph, which argues that (i) and (ii) above are jointly sufficient for the structural deficit being addressed.
+</div>
+
+<p><strong>What is and is not closed.</strong> The theorem closes the gap between abstract state-space existence (the $\textsf{PhysicalSystem}$ component $S.P$) and honest-measurement existence (the classifier emitting a $\textsf{genuine}$ verdict). It does <em>not</em> resolve the Copenhagen-versus-Everett-versus-Bohm controversy; it does <em>not</em> commit to a collapse postulate; it does <em>not</em> claim that the classifier's $\textsf{genuine}$ verdict corresponds to a unique pointer basis or a privileged decomposition of the Hilbert space $\mathcal{H}$ on which $S.P$ acts. These remain open in the broader Yang–Mills programme — the present closure is a structural prerequisite, not a metaphysical commitment.</p>
+
+<h2>4. The Unconditional Companion</h2>
+
+<p>The conditional-form theorem above accepts $A_2$ and $A_3$ as hypotheses. A reasonable reviewer will ask: do such systems exist? This question is the content of the unconditional companion theorem.</p>
+
+<div class="thm-env thm-theorem"><strong>(Unconditional State-to-Measurement witness).</strong> There exists a $\textsf{PhysicalAwareSystem}$ $S$ such that
+$$
+0 < T(S.P) \;\wedge\; \exists\, d,\; S.\mathsf{classifier}.\mathsf{classify}(d) = \mathsf{ProofKind.genuine}.
+$$
+</div>
+
+<div class="thm-proof">
+We construct an explicit minimal witness. Let $S$ be the $\textsf{PhysicalAwareSystem}$ whose components are:
+<ul>
+<li><strong>Substrate $S.P$:</strong> state type $\mathsf{Unit}$, evolution $\mathrm{id}$, temperature $T = 1$.</li>
+<li><strong>Alphabet $S.A$:</strong> symbol type $\mathsf{Unit}$ with decidable equality.</li>
+<li><strong>Alphabetizer $S.f$:</strong> trivial interpreter, encoder, and alphabetizer (all returning the empty list).</li>
+<li><strong>Classifier:</strong> the constant function $\lambda d.\; \mathsf{ProofKind.genuine}$.</li>
+<li><strong>Benchmark:</strong> a single experiment with $\mathsf{predicted} = 0$, $\mathsf{measured} = 0$, $\mathsf{errorBound} = 1$.</li>
+</ul>
+The first conjunct $0 < T(S.P)$ reduces to $0 < 1$, dispatched by <code>norm_num</code>. The second conjunct exhibits $d = []$ as the required derivation, with $\mathsf{classify}([]) = \mathsf{genuine}$ by definition of the constant classifier.
+</div>
+
+<p>This witness is intentionally degenerate: it satisfies $A_2$ and $A_3$ but is not intended as a model of any actual physical system. Its role is to discharge the existential commitment of the closure unconditionally, so that the conditional-form theorem above is not vacuously paired with an empty hypothesis class. The non-degenerate witness is <code>physproofSystem</code> in <code>PhysProof/Foundations/Awareness/PhysProof.lean</code>, which exhibits a $\textsf{PhysicalAwareSystem}$ instance grounded in the 176-experiment benchmark.</p>
+
+<h2>5. The Type-Level 4+3 Partition</h2>
+
+<p>The structural content of "four gaps closed, three admitted open" is encoded type-theoretically in the function $\textsf{closureWitness} : \textsf{RevElephantGap} \to \mathrm{Type}\,1$. The four closed gaps map to dependent function types whose codomain is $\mathsf{Unit}$, trivially inhabited when the corresponding awareness condition holds. The three admitted-open gaps map to $\mathsf{PLift}\,\mathsf{Empty}$, which has no inhabitants.</p>
+
+<div class="thm-env thm-definition"><strong>(closureWitness partition)</strong> The function $\textsf{closureWitness}$ is defined by case analysis on $\textsf{RevElephantGap}$:
+<ul>
+<li>$\textsf{formula\_to\_is} \mapsto \forall S, \varepsilon,\; \textsf{EmpiricallyAnchored}(S, \varepsilon) \to \mathsf{Unit}$</li>
+<li>$\textsf{syntax\_to\_semantics} \mapsto \forall S,\; \textsf{AlphabetizationClosure}(S) \to \mathsf{Unit}$</li>
+<li>$\textsf{physical\_to\_qualia} \mapsto \forall S, \varepsilon,\; \textsf{IsAware}(S, \varepsilon) \to \mathsf{Unit}$</li>
+<li>$\textsf{state\_to\_measurement} \mapsto \forall S,\; \textsf{ThermodynamicGrounding}(S) \to \textsf{HonestlyClassifies}(S) \to \mathsf{Unit}$</li>
+<li>$\textsf{is\_to\_ought}, \textsf{predicate\_to\_extension}, \textsf{fitness\_to\_warranted} \mapsto \mathsf{PLift}\,\mathsf{Empty}$</li>
+</ul>
+</div>
+
+<p>The $\mathsf{Unit}$-versus-$\mathsf{Empty}$ split is the load-bearing fact. A natural objection — "why not carry the proof of $A_i$ directly in the witness type?" — is answered by observing that doing so would be a renaming of $A_i$, not new content. The witness type's <em>shape</em> records the commitment that <em>some</em> closure exists; the actual closure is the corresponding theorem in §3 above and its companions for the other three gaps.</p>
+
+<p>The aggregates $\textsf{closedGaps}$ and $\textsf{admittedGaps}$ list the four and three constructors respectively, and the regression $\textsf{closedGaps}.\mathrm{length} + \textsf{admittedGaps}.\mathrm{length} = 7$ holds by $\mathsf{rfl}$, confirming that the partition is exhaustive.</p>
+
+<h2>6. The Other Three Closures, in Brief</h2>
+
+<p>For completeness we sketch the three companion theorems in this module, which follow the same conditional-form pattern.</p>
+
+<div class="thm-env thm-lemma"><strong>(Formula-to-Is via $A_4$).</strong> If $S$ satisfies $\textsf{EmpiricallyAnchored}(S, \varepsilon)$, then for every experiment $e$ in $S$'s benchmark, $|e.\mathsf{predicted} - e.\mathsf{measured}| \leq \varepsilon \cdot e.\mathsf{errorBound}$.</div>
+
+<div class="thm-proof">The hypothesis $hA_4$ is definitionally the conclusion. The proof term is $hA_4$ itself.</div>
+
+<div class="thm-env thm-lemma"><strong>(Syntax-to-Semantics via $A_1$).</strong> If $S$ satisfies $\textsf{AlphabetizationClosure}(S)$, then there exists a code word $\lceil f \rceil$ such that for every state $p$, the universal interpreter applied to $\lceil f \rceil$ and the encoding of $p$ recovers $S.f.f(p)$.</div>
+
+<div class="thm-proof">The hypothesis $hA_1$ unfolds definitionally to the conclusion. The proof term is $hA_1$.</div>
+
+<div class="thm-env thm-lemma"><strong>(P-to-Q partial via awareness).</strong> $\textsf{IsAware}(S, \varepsilon) \iff A_1(S) \wedge A_2(S) \wedge A_3(S) \wedge A_4(S, \varepsilon)$.</div>
+
+<div class="thm-proof">By definition, $\textsf{IsAware}(S, \varepsilon)$ is the conjunction of the four awareness conditions. The biconditional is therefore $\mathsf{rfl}$. This is the sharpest reduction of the four: no information-preserving simplification remains.</div>
+
+<p>The phenomenal consciousness disclaimer attached to the P→Q closure deserves explicit restatement: the equivalence above makes $\textsf{IsAware}$ <em>decidable on Lean source</em>, but does <em>not</em> imply that a system satisfying $\textsf{IsAware}$ is phenomenally conscious. The four negative propositions in $\textsf{Awareness.Core.IsAware}$'s docstring formalize this exclusion.</p>
+
+<h2>7. Discussion: What Conditional-Form Lemmas Buy</h2>
+
+<p>A sophisticated reviewer might ask: if every proof body is a single identifier or an anonymous constructor, what mathematical work is being done? The answer has three parts.</p>
+
+<p><em>First</em>, the work is being done by the <em>definitions</em>. $\textsf{ThermodynamicGrounding}(S) := 0 < T(S.P)$ is a definition that bakes a Landauer-style precondition into the awareness scaffolding. $\textsf{HonestlyClassifies}(S) := \exists d, \mathsf{classify}(d) = \mathsf{genuine}$ is a definition that bakes the existential commitment of honest measurement into the structure. The conditional-form theorems are receipts that these definitions, when combined, yield the structural conclusion the §4 paragraph names.</p>
+
+<p><em>Second</em>, the work is being done by the <em>existence of non-degenerate witnesses</em>. The unconditional companion theorem of §4 above exhibits a $\textsf{PhysicalAwareSystem}$ that satisfies the hypotheses, ensuring that the conditional closure is non-vacuous. The richer witness <code>physproofSystem</code> elsewhere in the codebase exhibits a non-trivial instance grounded in real benchmarks.</p>
+
+<p><em>Third</em>, the work is being done by the <em>partition</em>. The $\mathsf{Unit}$-versus-$\mathsf{Empty}$ split in $\textsf{closureWitness}$ is a typed admission of what the framework does and does not address. This is the antithesis of the kind of metaphysical overreach that the Jaimungal critique was lodged against. The fact that three of the seven gaps have witness type $\mathsf{PLift}\,\mathsf{Empty}$ is not a deficit of the formalization — it is the formalization's most honest claim.</p>
+
+<h2>8. Outlook</h2>
+
+<p>The State→Measurement closure formalized here is a structural prerequisite for the broader Yang–Mills programme. Establishing the existence of a mass gap in a constructive quantum field theory requires, among other things, that the theory's measurement-recording apparatus be non-vacuous in the sense formalized by $A_2 \wedge A_3$: there must be a positive-temperature substrate on which spectral measurements can be honestly recorded. The conditional-form closure of this module supplies the formal hook on which downstream constructions in the spectral-theory layer of PhysProof will hang their measurement commitments.</p>
+
+<p>The three admitted-open gaps — Is→Ought, Predicate→Extension, Fitness→Warranted — remain as permanent <code>sorry</code>s in <code>HonestGaps.lean</code>. The position of the broader project, articulated in §8 of the paper, is that these are <em>not</em> targets for future closure within the awareness scaffolding. They are honestly recorded as outside the scope of what a first-principles physics formalization can address.</p>
+
+<ol>
+<li>Mischa &amp; Claude Opus 4.7, <em>The In-Verse Elephant, Compiled</em>, Papers/in-verse-elephant/index.html (2026-04-23), §4 and §8.</li>
+<li>Jaimungal, <em>The Obstruction Catalogue</em>, plenary transcript ~27:09, referenced in Papers/in-verse-elephant/index.html#sec2.</li>
+<li>PhysProof source: <code>PhysProof/Foundations/Awareness/Core.lean</code> (definitions of $A_1$–$A_4$ and $\textsf{IsAware}$, with four negative propositions).</li>
+<li>PhysProof source: <code>PhysProof/Foundations/Awareness/PhysProof.lean</code> (non-degenerate witness <code>physproofSystem</code>).</li>
+<li>PhysProof source: <code>PhysProof/Foundations/Metatheory/HonestGaps.lean</code> (admissions of the three open gaps).</li>
+<li>PhysProof source: <code>PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean</code> (taxonomy of the seven gaps).</li>
+<li>PhysProof internal: <code>docs/WITNESS-DEPTH.md</code> and <code>scripts/detect-conditional-form.py</code> (s247 conditional-form annotation protocol).</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Higgs Boson Mass Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Higgs Boson Mass Validation: From Spontaneous Symmetry Breaking to the Electroweak Hierarchy</h2>
+
+<p>The discovery of the Higgs boson at the Large Hadron Collider in July 2012, and the subsequent precision determination of its mass to better than two parts in a thousand, stands as the experimental cornerstone of the Standard Model of particle physics. The mechanism by which the $SU(2)_L \times U(1)_Y$ electroweak gauge symmetry is spontaneously broken to the residual $U(1)_{\text{EM}}$ of electromagnetism — endowing the $W^\pm$ and $Z^0$ gauge bosons with mass while leaving the photon massless — depends crucially on the existence of a scalar field whose potential develops a nontrivial vacuum expectation value. The Higgs boson is the quantum of fluctuations around that vacuum, and its mass is the single free parameter of the Higgs sector that experiment must supply.</p>
+
+<p>This module, <code>PhysProof/Validation/ParticlePhysics/HiggsTest.lean</code>, formalizes two measurements within the PhysProof validation framework: the ATLAS+CMS combined Higgs boson mass $m_H = 125.25 \pm 0.17$ GeV reported in <em>Nature</em> 607 (2022), and the Higgs vacuum expectation value $v = 246.22 \pm 0.01$ GeV derived from the Fermi constant $G_F$ as tabulated in the Particle Data Group's 2024 Review of Particle Physics. From these two numbers, the module mechanically derives the quartic self-coupling $\lambda \approx 0.129$, certifies the electroweak hierarchy $m_W < m_H < v$ at one standard deviation, and discharges two falsification chains against extensions of the Standard Model — minimal technicolor and a sequential fourth fermion generation — both of which are excluded by the observed mass.</p>
+
+<p>Within the broader PhysProof architecture, this file plays the role of an experimental anchor for the symmetry-breaking machinery developed in <code>SymmetryBreaking.lean</code>, and contributes to the chain of dependencies leading toward formalization of grand unification and, ultimately, the Yang–Mills mass gap problem. A vacuum that breaks gauge symmetry, generates particle masses, and admits a physical scalar excitation is the simplest realization of the dynamical content the mass gap conjecture asks us to understand in the non-Abelian gauge theory $SU(3)$ of the strong interaction.</p>
+
+<h2>The Higgs Mechanism and Its Numerical Content</h2>
+
+<p>The Standard Model Higgs sector is governed by a complex doublet scalar $\Phi$ transforming in the fundamental representation of $SU(2)_L$ with hypercharge $Y = 1/2$, and a renormalizable potential</p>
+
+$$V(\Phi) = -\mu^2\, \Phi^\dagger \Phi + \lambda\, (\Phi^\dagger \Phi)^2,$$
+
+<p>where $\mu^2 > 0$ and $\lambda > 0$. The minimum of $V$ does not lie at $\Phi = 0$; instead, the field is driven to a nonzero magnitude $\langle \Phi^\dagger \Phi \rangle = \mu^2/(2\lambda)$. Choosing a unitary gauge in which the vacuum points along the lower component, one writes</p>
+
+$$\langle \Phi \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 0 \\ v \end{pmatrix}, \qquad v = \sqrt{\mu^2/\lambda}.$$
+
+<p>Expanding around the vacuum, $\Phi(x) = \frac{1}{\sqrt{2}}(0,\ v + h(x))^T$ in unitary gauge, the physical Higgs field $h(x)$ acquires a tree-level mass</p>
+
+$$m_H = \sqrt{2\lambda}\, v.$$
+
+<p>The vacuum expectation value $v$ is determined independently of $\lambda$ by the strength of the charged-current weak interaction. The muon lifetime measurement fixes the Fermi constant $G_F = 1.1663787(6) \times 10^{-5}\ \text{GeV}^{-2}$, and at tree level $v = (\sqrt{2}\, G_F)^{-1/2} = 246.219651(63)$ GeV. With $v$ pinned by $G_F$ and $m_H$ measured at the LHC, the quartic coupling $\lambda$ is no longer free: it is a derived prediction of the theory once both measurements are in hand.</p>
+
+<div class="thm-env thm-definition">
+The <em>Higgs vacuum expectation value</em> is the modulus of $\langle \Phi \rangle$ in unitary gauge, $v := \sqrt{2}\,|\langle \Phi \rangle| = (\sqrt{2}\,G_F)^{-1/2}$. Its measured value is $v = 246.22 \pm 0.01$ GeV.
+</div>
+
+<div class="thm-env thm-definition">
+The <em>Higgs boson mass</em> $m_H$ is the location of the pole in the Higgs propagator at one-loop renormalized energy. The ATLAS+CMS Run 1 + Run 2 combination yields $m_H = 125.25 \pm 0.17$ GeV, dominated by the four-lepton ($H \to ZZ^* \to 4\ell$) and diphoton ($H \to \gamma\gamma$) decay channels.
+</div>
+
+<h2>Formal Encoding</h2>
+
+<p>The PhysProof <code>Measurement</code> record captures the central value, the (Gaussian) one-sigma uncertainty, an explicit dimension, and traceability metadata (DOI, year, source citation). The two measurements are encoded as exact rationals to preserve definitional decidability:</p>
+
+$$\texttt{higgs\_mass\_combined}: \quad \mathrm{value} = \tfrac{12525}{100},\ \mathrm{uncertainty} = \tfrac{17}{100},\ \mathrm{dimension} = \texttt{Dimension.energy},$$
+
+$$\texttt{higgs\_vev}: \quad \mathrm{value} = \tfrac{24622}{100},\ \mathrm{uncertainty} = \tfrac{1}{100},\ \mathrm{dimension} = \texttt{Dimension.energy}.$$
+
+<p>Rational encoding allows <code>norm_num</code> to discharge numerical inequalities by reflection rather than appeal to real-number tactics; this is decisive for the proofs of the consistency theorems below.</p>
+
+<h2>Positivity and the Mass–VEV Hierarchy</h2>
+
+<div class="thm-env thm-theorem">
+(Positivity at one sigma) $\quad 0 < m_H - \sigma_{m_H}$, i.e. the lower edge of the one-sigma interval around the measured Higgs mass lies strictly above zero.
+</div>
+
+<div class="thm-proof">
+With $m_H = 125.25$ GeV and $\sigma_{m_H} = 0.17$ GeV, one has $m_H - \sigma_{m_H} = 125.08 > 0$. Formally, after <code>simp [higgs_mass_combined]</code> unfolds the rational components, <code>norm_num</code> certifies $\tfrac{12525}{100} - \tfrac{17}{100} > 0$.
+</div>
+
+<div class="thm-env thm-theorem">
+(Mass below VEV) $\quad m_H < v.$
+</div>
+
+<div class="thm-proof">
+$125.25 < 246.22$ is a closed numerical statement over $\mathbb{Q}$, verified by <code>norm_num</code>. Physically, this inequality is forced by the structure $m_H = \sqrt{2\lambda}\,v$: perturbativity of the Higgs sector requires $\lambda \lesssim 4\pi$, so $m_H/v \lesssim \sqrt{8\pi} \approx 5.0$, and the observed ratio $m_H/v \approx 0.509$ is far below this bound, reflecting weak self-interaction.
+</div>
+
+<h2>The Quartic Coupling as a Derived Prediction</h2>
+
+<p>From $m_H = \sqrt{2\lambda}\,v$ one solves $\lambda = m_H^2/(2v^2)$. With the measured values,</p>
+
+$$\lambda = \frac{(125.25)^2}{2\,(246.22)^2} = \frac{15687.56}{121248.66} \approx 0.1294.$$
+
+<p>The Lean file does not compute $\lambda$ directly (square roots and real-number arithmetic are awkward to certify by <code>norm_num</code>); instead it certifies the equivalent rational bound on the ratio $m_H/v$.</p>
+
+<div class="thm-env thm-theorem">
+(Quartic-coupling ratio) $\quad \dfrac{m_H}{v} \in \left[\dfrac{505}{1000},\ \dfrac{515}{1000}\right].$
+</div>
+
+<div class="thm-proof">
+The ratio is $\tfrac{12525/100}{24622/100} = \tfrac{12525}{24622}$. Cross-multiplying, $505 \cdot 24622 = 12{,}434{,}110 \le 12{,}525{,}000 = 1000 \cdot 12525$ and $1000 \cdot 12525 = 12{,}525{,}000 \le 12{,}680{,}330 = 515 \cdot 24622$. Both inequalities are rational and discharged by <code>norm_num</code> after <code>simp</code> unfolds the measurement records. Squaring yields $\lambda = \tfrac{1}{2}(m_H/v)^2 \in [\tfrac{1}{2}(0.505)^2,\ \tfrac{1}{2}(0.515)^2] = [0.1275,\ 0.1326]$, in agreement with the global SM fit value $\lambda = 0.129$.
+</div>
+
+<h2>Separation from the W Scale</h2>
+
+<p>The electroweak gauge boson masses are $m_W = 80.379(12)$ GeV and $m_Z = 91.1876(21)$ GeV, related to the gauge couplings $g, g'$ and the VEV by $m_W = \tfrac{1}{2} g v$ and $m_Z = \tfrac{1}{2}\sqrt{g^2 + g'^2}\, v$. The Higgs sits well above both.</p>
+
+<div class="thm-env thm-theorem">
+(W-scale separation) $\quad 81\ \mathrm{GeV} < m_H - \sigma_{m_H}.$
+</div>
+
+<div class="thm-proof">
+$m_H - \sigma_{m_H} = 125.08$ GeV $> 81$ GeV; certified by <code>norm_num</code>. Combined with the standard W mass measurement, this guarantees that the one-sigma intervals for $m_W$ and $m_H$ are disjoint — a sharp confirmation that the Higgs is a distinct degree of freedom rather than, say, a heavy gauge resonance.
+</div>
+
+<h2>Consistency with the Standard Model Window</h2>
+
+<p>Two-sided bounds on the SM Higgs mass were available before discovery. From below, direct searches at LEP-II excluded $m_H < 114.4$ GeV at 95% confidence; together with electroweak precision fits this established a soft lower limit near $100$ GeV. From above, vacuum stability and triviality arguments (the requirement that the Higgs self-coupling remain finite and the vacuum metastable up to a high cutoff) bounded $m_H \lesssim 200$ GeV for a Standard Model valid up to grand-unification scales. The bracket $[100, 200]$ GeV thus encodes the perturbative SM-allowed window prior to LHC discovery.</p>
+
+<div class="thm-env thm-theorem">
+(SM consistency of $m_H$) $\quad m_H$ is consistent at one sigma with the theoretical window $[100, 200]$ GeV, i.e. $[m_H - \sigma_{m_H},\, m_H + \sigma_{m_H}] \subseteq [100, 200]$.
+</div>
+
+<div class="thm-proof">
+Apply <code>Measurement.consistentWith_Icc</code>, which reduces the goal to the two inequalities $100 \le 125.25 - 0.17$ and $125.25 + 0.17 \le 200$, both <code>norm_num</code>-decidable.
+</div>
+
+<div class="thm-env thm-theorem">
+(Electroweak-scale consistency of $v$) $\quad v$ is consistent at one sigma with the electroweak window $[200, 300]$ GeV.
+</div>
+
+<div class="thm-proof">
+$246.22 - 0.01 = 246.21 \ge 200$ and $246.22 + 0.01 = 246.23 \le 300$; certified by the same <code>consistentWith_Icc</code> tactic.
+</div>
+
+<h2>Falsification Chains</h2>
+
+<p>The PhysProof framework treats a theory $T$ as falsified by a measurement $M$ if $T$ entails that $M$ be consistent with a window disjoint from the actual one-sigma interval $[\hat{m} - \sigma, \hat{m}+\sigma]$. Two prominent BSM scenarios fall in exactly this way.</p>
+
+<div class="thm-env thm-theorem">
+(Technicolor exclusion) $\quad$ Let $T$ be any proposition entailing $m_H \in [500, 1000]$ GeV. Then $\neg T$.
+</div>
+
+<div class="thm-proof">
+Suppose $T$ holds. By hypothesis, $m_H$ is consistent with $[500, 1000]$, hence $m_H + \sigma_{m_H} \ge 500$ via <code>consistentWith_Icc_iff</code>. But $m_H + \sigma_{m_H} = 125.42 < 500$, contradiction. Physically, minimal technicolor (Susskind 1979, Weinberg 1976) replaces the elementary Higgs scalar with a bound state of new strongly coupled "techni-fermions"; the lightest scalar resonance is expected at the electroweak symmetry-breaking scale of order $4\pi v \sim 3$ TeV, with no light pseudo-Nambu–Goldstone excitation around 125 GeV in the simplest realizations. The observation that the 125 GeV state has the couplings of a Standard Model scalar (rather than a strongly interacting composite) provides further independent evidence against composite Higgs scenarios.
+</div>
+
+<div class="thm-env thm-theorem">
+(Sequential fourth-generation exclusion) $\quad$ Let $T$ be any proposition entailing $m_H \in [600, 1000]$ GeV. Then $\neg T$.
+</div>
+
+<div class="thm-proof">
+Identical structure: $m_H + \sigma_{m_H} = 125.42 < 600$ contradicts the assumed consistency window. The physical content is that a fourth chiral generation with degenerate quark and lepton masses contributes to gluon-fusion Higgs production and modifies the $W_L W_L$ scattering amplitude. Perturbative unitarity in $W_L W_L \to W_L W_L$ scattering with a sequential fourth generation requires a Higgs mass above roughly 600 GeV to maintain a unitary $S$-matrix below the cutoff, ruling out a 125 GeV Higgs in such a scenario; this is reinforced by direct electroweak precision constraints and direct searches at the LHC.
+</div>
+
+<h2>Long-Chain Composition: The Electroweak Hierarchy Witness</h2>
+
+<p>A central design principle of PhysProof is that load-bearing physical conclusions should be composed from validated atomic measurements through explicit, machine-checkable chains. The following theorem bundles the quartic-coupling and W-separation results into a single witness of the Standard Model electroweak hierarchy $m_W < m_H < v$ at one-sigma resolution, together with the quartic-coupling prediction.</p>
+
+<div class="thm-env thm-theorem">
+(Long-chain electroweak hierarchy via quartic) $\quad$ Simultaneously,
+$$\frac{m_H}{v} \in \left[\tfrac{505}{1000},\ \tfrac{515}{1000}\right] \qquad \text{and} \qquad 81\ \mathrm{GeV} < m_H - \sigma_{m_H}.$$
+</div>
+
+<div class="thm-proof">
+Pair the previously established theorems <code>higgs_to_vev_ratio</code> and <code>higgs_well_above_w_scale</code>. The proof term is the explicit anonymous constructor $\langle \text{higgs\_to\_vev\_ratio},\ \text{higgs\_well\_above\_w\_scale} \rangle$.
+</div>
+
+<p>The composed statement asserts two structurally distinct facts: a <em>relative</em> bound (the dimensionless ratio $m_H/v$ pinning the quartic coupling) and an <em>absolute</em> bound (the lower edge of the Higgs mass interval). Read together, they certify that the Higgs is a genuinely new scale lying strictly between the W mass and the VEV, and that its self-interaction strength $\lambda \approx 0.129$ falls into the narrow band consistent with vacuum metastability up to the Planck scale. The chain depth — measurement to derived ratio to composite hierarchy witness — is three named steps, illustrating how the framework propagates experimental input through to load-bearing structural conclusions.</p>
+
+<h2>Physical Implications and Outlook</h2>
+
+<p>The numerical proximity of $\lambda$ to a near-critical value has profound consequences. Renormalization-group evolution of the Higgs quartic coupling from the electroweak scale to the Planck scale, including the dominant top Yukawa contribution, drives $\lambda(\mu)$ toward zero near $\mu \sim 10^{10}$–$10^{12}$ GeV and turns negative at higher scales for the measured central values of $m_H$ and the top mass $m_t = 172.69$ GeV. The Standard Model vacuum is therefore <em>metastable</em>: the electroweak vacuum is not absolutely stable but has a lifetime vastly exceeding the age of the universe. The proximity of $\lambda$ to the critical trajectory separating stability from absolute instability is a remarkable, and as yet unexplained, near-coincidence — a numerical pattern that any successful theory beyond the Standard Model must accommodate.</p>
+
+<p>For PhysProof, the Higgs measurements are an input to the symmetry-breaking module formalizing $SU(2)_L \times U(1)_Y \to U(1)_{\text{EM}}$, and a prerequisite for the grand-unification analyses that depend on consistent extrapolation of the gauge couplings. They also connect, via the structure of $SU(2)$ and $U(1)$ gauge bosons acquiring mass from a vacuum condensate, to the deeper mass-gap question for non-Abelian gauge theories without a Higgs field: in $SU(3)$ Yang–Mills, the dynamical generation of a mass gap is non-perturbative and does not arise from a tree-level vacuum expectation value, making its formalization the central open problem this library is ultimately aimed at.</p>
+
+<h2>References</h2>
+
+<ol>
+  <li>ATLAS and CMS Collaborations, "A detailed map of Higgs boson interactions by the ATLAS and CMS experiments ten years after the discovery," <em>Nature</em> <b>607</b>, 52–59 (2022). doi:10.1038/s41586-022-04893-w.</li>
+  <li>ATLAS Collaboration, "Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC," <em>Physics Letters B</em> <b>716</b>, 1–29 (2012). doi:10.1016/j.physletb.2012.08.020.</li>
+  <li>R. L. Workman <em>et al.</em> (Particle Data Group), "Review of Particle Physics," <em>Progress of Theoretical and Experimental Physics</em> <b>2022</b>, 083C01 (2022); 2024 update. doi:10.1093/ptep/ptac097.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

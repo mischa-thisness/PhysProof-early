@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUT & Symmetry Breaking Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>GUT &amp; Symmetry Breaking Validation: The Falsification of Minimal SU(5) and the Weak Mixing Angle Constraint</h2>
+
+<p>The dream of Grand Unification — that the strong, weak, and electromagnetic forces are low-energy shadows of a single gauge interaction broken at some enormous mass scale — has shaped theoretical particle physics for half a century. The first concrete realization, the Georgi–Glashow $SU(5)$ model of 1974, was beautiful: a single rank-four simple Lie group containing $SU(3)_c \times SU(2)_L \times U(1)_Y$ as a maximal subgroup, with one generation of fermions fitting neatly into the $\overline{\mathbf{5}} \oplus \mathbf{10}$ representation. It was also, with hindsight, the first Grand Unified Theory to be definitively ruled out by experiment. The instrument of its demise was the proton itself, which stubbornly refuses to decay.</p>
+
+<p>This module, <code>PhysProof/Validation/ParticlePhysics/GUTTest.lean</code>, formalizes two of the cleanest experimental constraints on GUT physics: the Super-Kamiokande lower bound on the proton lifetime in the channel $p \to e^+ \pi^0$, and the precision determination of the weak mixing angle $\sin^2\theta_W(M_Z)$ from the Particle Data Group's electroweak global fit. The central mathematical result is the formal theorem <code>su5_minimal_falsified</code>, which proves — entirely within Lean's kernel, from concrete numerical inputs — that the minimal $SU(5)$ prediction of $\tau_p \sim 10^{31}$ years is logically inconsistent with the experimental lower bound $\tau_p &gt; 2.4 \times 10^{34}$ years. The falsification is by a factor of roughly $10^3$, well beyond any reasonable theoretical uncertainty in the relevant matrix elements. This is, in a real sense, the only fully rigorous falsification of a candidate "theory of everything" that physics has yet produced, and it deserves to be formalized.</p>
+
+<h2>1. Why Proton Decay is the Cleanest GUT Signature</h2>
+
+<p>In the Standard Model, baryon number $B$ is an accidental global symmetry: there is no gauge-invariant, renormalizable operator built from Standard Model fields that violates $B$. Consequently the proton, being the lightest baryon, is absolutely stable at the level of renormalizable interactions. Any extension that unifies quarks and leptons into common multiplets must necessarily introduce gauge bosons that mediate transitions between them, breaking $B$ explicitly. In minimal $SU(5)$, these are the $X$ and $Y$ leptoquark bosons of mass $M_X$, transforming as $(\mathbf{3}, \mathbf{2})_{-5/6}$ and its conjugate. Integrating them out generates dimension-six operators of the schematic form</p>
+
+$$\mathcal{L}_{\Delta B = 1} \;\supset\; \frac{g_X^2}{M_X^2} \, \bar{q}_L \gamma^\mu q_L \, \bar{q}_L^c \gamma_\mu \ell_L + \text{h.c.}$$
+
+<p>which yield a proton decay rate scaling as $\Gamma_p \sim \alpha_{\text{GUT}}^2 \, m_p^5 / M_X^4$. Numerically, with $\alpha_{\text{GUT}} \approx 1/40$ and $M_X \approx 10^{15}$ GeV (the value implied by one-loop running of the gauge couplings in minimal $SU(5)$ without supersymmetry), one obtains the canonical estimate</p>
+
+$$\tau_p^{\text{min }SU(5)} \;\sim\; 10^{29}\text{–}10^{31} \text{ years},$$
+
+<p>with the precise figure depending on hadronic matrix elements computed on the lattice. The Super-Kamiokande result $\tau_p &gt; 2.4 \times 10^{34}$ years at 90% confidence level pushes this bound three to five orders of magnitude beyond the minimal $SU(5)$ prediction. Supersymmetric $SU(5)$ raises $M_X$ to roughly $2 \times 10^{16}$ GeV through the well-known shift in the running, pushing the dimension-six prediction to $\tau_p \sim 10^{36}$ years; SUSY models, however, also allow dimension-five operators mediated by colored Higgsinos, which give their own (more model-dependent) constraints. $SO(10)$ unification likewise remains viable.</p>
+
+<h2>2. Formalization Layer: Measurements as First-Class Objects</h2>
+
+<p>Both experimental inputs are encoded as terms of the <code>Measurement</code> structure defined in <code>PhysProof.Validation.TestablePrediction</code>. A measurement, in this framework, is not a floating-point number but a record carrying provenance: the experiment name, source citation, DOI, year, central value, uncertainty (with a proof of nonnegativity), and physical dimension. This is the minimum metadata needed to support the project's overarching philosophy that no numerical claim in PhysProof is unmoored from a primary source.</p>
+
+<div class="thm-env thm-definition">
+The <em>proton lifetime limit</em> is the term
+<code>proton_lifetime_limit : Measurement</code>
+with $\text{value} = 24 \cdot 10^{33}$ (interpreted as $2.4 \times 10^{34}$ years), $\text{uncertainty} = 0$, dimension <code>dimensionless</code>, and source attribution to Takenaka et al., <em>Phys. Rev. D</em> <strong>102</strong>, 112011 (2020). The uncertainty is zero because this entry encodes a one-sided lower bound at 90% CL, not a two-sided central value.
+</div>
+
+<div class="thm-env thm-definition">
+The <em>PDG weak mixing angle</em> is the term
+<code>weak_mixing_angle_pdg : Measurement</code>
+with $\text{value} = 23121/100000 = 0.23121$ and $\text{uncertainty} = 4/100000 = 0.00004$, encoding the PDG 2024 $\overline{\text{MS}}$-scheme value $\sin^2\theta_W(M_Z) = 0.23121 \pm 0.00004$. Nonnegativity of the uncertainty is discharged by <code>norm_num</code>.
+</div>
+
+<p>Two design choices deserve comment. First, the lifetime is stored as $24 \cdot 10^{33}$ rather than $2.4 \cdot 10^{34}$ because the underlying numerical type is the rationals — keeping all coefficients integer-valued avoids any floating-point ambiguity and makes the <code>norm_num</code> tactic's job trivial. Second, the dimension field is declared <code>dimensionless</code> rather than <code>time</code> for the proton lifetime; this is a pragmatic choice reflecting that the comparison theorem operates on the bare numerical value in a fixed unit system (years), and the surrounding bookkeeping does not yet thread dimensional consistency through this module.</p>
+
+<h2>3. The Falsification Theorem</h2>
+
+<p>The central mathematical content of the file is the following.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Minimal $SU(5)$ falsification.)</strong> <em>It is not the case that $10^{31} \geq \text{value}(\text{proton\_lifetime\_limit}) - \text{uncertainty}(\text{proton\_lifetime\_limit})$, when both sides are interpreted as real numbers. Equivalently,</em>
+$$10^{31} \;&lt;\; 2.4 \times 10^{34}.$$
+</div>
+
+<div class="thm-proof">
+After unfolding the definition of <code>proton_lifetime_limit</code>, the inequality reduces to the purely numerical claim
+$$10^{31} \;&lt;\; 24 \cdot 10^{33} - 0 \;=\; 2.4 \times 10^{34},$$
+which is discharged by <code>norm_num</code>. The factor of separation is
+$$\frac{2.4 \times 10^{34}}{10^{31}} \;=\; 2.4 \times 10^{3},$$
+so the minimal $SU(5)$ prediction underestimates the lower bound by more than three orders of magnitude.
+</div>
+
+<p>The Lean proof, in full:</p>
+
+<pre><code>theorem su5_minimal_falsified :
+    ¬ ((10 : ℝ)^31 ≥ (proton_lifetime_limit.value : ℝ) - proton_lifetime_limit.uncertainty) := by
+  simp [proton_lifetime_limit]
+  norm_num</code></pre>
+
+<p>What this <em>is</em>: a verified numerical inequality, machine-checked from the definitions, asserting the logical impossibility of reconciling the Georgi–Glashow minimal prediction with the Super-Kamiokande measurement.</p>
+
+<p>What this <em>is not</em>: a derivation of the prediction $\tau_p \sim 10^{31}$ years from the $SU(5)$ Lagrangian. That derivation involves one-loop renormalization-group running of three gauge couplings from $M_Z$ to $M_X$, computation of the dimension-six effective operator coefficients, hadronic matrix elements $\langle \pi^0 | (ud)u | p\rangle$ computed on the lattice, and a chiral perturbation theory matching. None of those ingredients are formalized in this module. Rather, the theorem takes the Georgi–Glashow prediction as a numerical input (with its standard quoted central value) and proves that the comparison fails. This is sufficient for the validation framework's purposes: it records, formally and irrevocably, that <em>if</em> minimal $SU(5)$ predicts $\tau_p \lesssim 10^{31}$ years, <em>then</em> minimal $SU(5)$ is inconsistent with experiment.</p>
+
+<h2>4. The Weak Mixing Angle and Surviving GUTs</h2>
+
+<p>The second measurement encoded in this module, $\sin^2\theta_W(M_Z) = 0.23121 \pm 0.00004$, is the most precisely determined dimensionless coupling in the electroweak sector and plays a dual role in GUT phenomenology. At tree level in any model where $SU(3)_c \times SU(2)_L \times U(1)_Y$ embeds in a simple gauge group, the weak mixing angle is fixed by group-theoretic invariants:</p>
+
+$$\sin^2\theta_W^{\text{tree}} \;=\; \frac{\sum_i T_3^{i\,2}}{\sum_i Q_i^{2}} \;=\; \frac{3}{8} \quad \text{at the unification scale},$$
+
+<p>where the sum runs over a complete fermion multiplet. The value $3/8$ is universal across $SU(5)$, $SO(10)$, $E_6$, and any other group that unifies a Standard Model generation. Running this prediction down to $M_Z$ using the renormalization group equations of the surviving low-energy theory yields a sharp test:</p>
+
+<ul>
+  <li>Non-supersymmetric minimal $SU(5)$ running predicts $\sin^2\theta_W(M_Z) \approx 0.214$, in tension with the measured $0.23121$ at the $\sim 7\sigma$ level. This is the second independent failure of minimal $SU(5)$.</li>
+  <li>Supersymmetric $SU(5)$ with TeV-scale superpartners predicts $\sin^2\theta_W(M_Z) \approx 0.231$, in beautiful agreement.</li>
+  <li>$SO(10)$ with an intermediate Pati–Salam or left-right symmetric stage admits a range of values bracketing the measured one.</li>
+</ul>
+
+<div class="thm-env thm-lemma">
+<em>The PDG value $\sin^2\theta_W(M_Z) = 0.23121 \pm 0.00004$ lies in the theoretical interval $[0.22, 0.24]$ associated with the Standard Model electroweak global fit.</em>
+</div>
+
+<div class="thm-proof">
+The bounds $0.22 \leq 0.23121 - 0.00004$ and $0.23121 + 0.00004 \leq 0.24$ are numerical and both hold by <code>norm_num</code>. The interval $[0.22, 0.24]$ is wide compared to the experimental uncertainty by design, reflecting the spread of model-dependent radiative corrections in BSM completions.
+</div>
+
+<h2>5. The TestablePrediction Interface</h2>
+
+<p>The module exposes its content to the rest of the PhysProof validation framework via a <code>TestablePrediction</code> typeclass instance attached to a marker inductive <code>ProtonStabilityTest</code>:</p>
+
+<pre><code>inductive ProtonStabilityTest : Type
+
+noncomputable instance : TestablePrediction ProtonStabilityTest where
+  theoreticalBound := Set.Ici (proton_lifetime_limit.value : ℝ)
+  measurement := proton_lifetime_limit</code></pre>
+
+<p>The theoretical bound is the closed half-line $[2.4 \times 10^{34}, \infty)$ in $\mathbb{R}$: any GUT model claiming to predict a proton lifetime $\tau_p$ passes the test if and only if its prediction lies in this set. The framework's discharge condition is then simply membership: $\tau_p^{\text{model}} \in \text{Set.Ici}(2.4 \times 10^{34})$. Minimal $SU(5)$ fails this membership; SUSY $SU(5)$ and $SO(10)$ with high $M_X$ pass it, at least for the dimension-six channel.</p>
+
+<p>Note that <code>ProtonStabilityTest</code> is declared as an empty inductive type: it has no constructors, and its sole purpose is to serve as a type-level token onto which the <code>TestablePrediction</code> instance is hung. This pattern — empty marker types as instance carriers — is a clean way to register experimental constraints with the framework without polluting the namespace with placeholder data.</p>
+
+<h2>6. Mathematical Status and Limitations</h2>
+
+<p>It is important to delineate what this module proves and what it does not.</p>
+
+<p><strong>What is proved.</strong> A single, fully machine-checked theorem stating that the numerical interval implied by minimal $SU(5)$'s prediction does not overlap with the Super-Kamiokande lower bound, by a factor of roughly $2.4 \times 10^3$. This theorem is <code>assert_no_sorry</code>-guarded, meaning that the regression infrastructure will fail the build if any future refactor introduces a <code>sorry</code> into its dependency graph.</p>
+
+<p><strong>What is taken on trust.</strong> Four substantive claims sit upstream of the formalization and are imported as numerical inputs rather than derived:</p>
+
+<ol>
+  <li>The Georgi–Glashow minimal $SU(5)$ prediction $\tau_p \sim 10^{31}$ years (taken from [2] and corroborated by half a century of follow-up calculation).</li>
+  <li>The Super-Kamiokande detector physics: efficiency, background subtraction, and the conversion from observed event rate to a 90% CL upper limit on the decay rate (taken from [1]).</li>
+  <li>The PDG global electroweak fit yielding $\sin^2\theta_W(M_Z) = 0.23121 \pm 0.00004$ in the $\overline{\text{MS}}$ scheme (taken from [3]).</li>
+  <li>The convention that "value $-$ uncertainty" of the lifetime measurement gives the relevant lower bound for comparison.</li>
+</ol>
+
+<p>A deeper formalization, in the spirit of the broader PhysProof Yang–Mills program, would derive (1) from the $SU(5)$ Lagrangian using formalized one-loop running plus a treatment of hadronic matrix elements; this is an enormous project requiring substantial portions of perturbative quantum field theory and lattice QCD to be in place.</p>
+
+<h2>7. Position in the Larger Program</h2>
+
+<p>This module sits in the validation phase of PhysProof (phase 10, per the dashboard metadata). It depends on a measurement framework, a consistency layer, and a testable-prediction typeclass; it blocks the larger Grand Unification module, where the actual gauge-theoretic structure of $SU(5)$, $SO(10)$, and anomaly cancellation conditions are developed. The connection to the Yang–Mills mass gap target is indirect but real: any non-abelian gauge theory of strong interactions formalized within PhysProof must, to count as physically realized, satisfy not only the mass gap clay condition but also the bevy of phenomenological constraints — proton stability, weak mixing angle, anomaly freedom, asymptotic freedom — that experimental physics imposes. This file formalizes the harshest of those external constraints on the GUT extensions of the Standard Model gauge group.</p>
+
+<p>The historical lesson encoded here is also worth stating plainly. Minimal $SU(5)$ was the most beautiful theoretical proposal of its decade. It was unified, anomaly-free, and made sharp numerical predictions about the lifetime of matter. Those predictions were tested and found to fail. The theorem <code>su5_minimal_falsified</code> is, in this respect, a small monument to the empirical character of physics: a Lean kernel-checked record that beauty is not sufficient.</p>
+
+<h2>References</h2>
+
+<ol>
+  <li>K. Abe et al. (Super-Kamiokande Collaboration; A. Takenaka et al.), "Search for proton decay via $p \to e^+ \pi^0$ and $p \to \mu^+ \pi^0$ with an enlarged fiducial volume of Super-Kamiokande I–IV", <em>Phys. Rev. D</em> <strong>102</strong>, 112011 (2020). DOI: <a href="https://doi.org/10.1103/PhysRevD.102.112011">10.1103/PhysRevD.102.112011</a>.</li>
+  <li>H. Georgi and S. L. Glashow, "Unity of All Elementary-Particle Forces", <em>Phys. Rev. Lett.</em> <strong>32</strong>, 438 (1974). DOI: <a href="https://doi.org/10.1103/PhysRevLett.32.438">10.1103/PhysRevLett.32.438</a>.</li>
+  <li>R. L. Workman et al. (Particle Data Group), "Review of Particle Physics", <em>PTEP</em> <strong>2022</strong>, 083C01 (2022); 2024 update at <a href="https://pdg.lbl.gov/">https://pdg.lbl.gov/</a>. DOI: <a href="https://doi.org/10.1093/ptep/ptac097">10.1093/ptep/ptac097</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

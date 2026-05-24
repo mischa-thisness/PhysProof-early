@@ -81,377 +81,162 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>C₀-Semigroups and the Hille-Yosida Theorem</h2>
+<h2>C₀-Semigroups: Generator Theory and the Euclidean Pathway to Yang-Mills</h2>
 
-<p>
-In quantum mechanics, time evolution is governed by unitary groups: if $H$ is a self-adjoint Hamiltonian, Stone's theorem provides the one-parameter unitary group $U(t) = e^{-iHt}$ that propagates states forward and backward in time while preserving their norm. But much of physics — diffusion, dissipation, decay, and the entire Euclidean approach to quantum field theory — requires evolution operators that are defined only for <em>forward</em> time and that <em>contract</em> rather than preserve norms. The natural mathematical framework for such irreversible evolution is the theory of strongly continuous one-parameter semigroups, or <em>C₀-semigroups</em>.
-</p>
+<p>This module formalizes the theory of strongly continuous one-parameter semigroups of bounded operators on a complex Hilbert space — the mathematical scaffolding that governs how dissipative physical systems evolve irreversibly in time. Where Stone's theorem describes the reversible unitary evolution $U(t) = e^{-iHt}$ of an isolated quantum system, the C₀-semigroup formalism describes the contraction evolution $T(t) = e^{-tH}$ that arises after Wick rotation $t \mapsto -it$. This single substitution converts oscillatory dynamics into diffusive dynamics, the Schrödinger equation into a heat equation, and Minkowski quantum field theory into its Euclidean counterpart. The latter is the natural arena for the constructive program: Osterwalder–Schrader reconstruction takes a Euclidean field theory satisfying reflection positivity and reproduces the Minkowski theory together with its Hamiltonian. The Hamiltonian thus produced is the infinitesimal generator of a C₀-contraction semigroup, and the existence of a mass gap $\Delta > 0$ for Yang-Mills theory is, on the Euclidean side, precisely the statement that this semigroup decays as $e^{-\Delta t}$ on the orthogonal complement of the vacuum. The objects defined and the theorems proved in this file — the generator, the integral identity $T(t)x - x = \int_0^t T(s)(Ax)\,ds$, the closedness of the generator, and the density of its domain — are the unavoidable analytic prerequisites for that program.</p>
 
-<p>
-A C₀-semigroup $\{T(t)\}_{t \geq 0}$ is a family of bounded operators satisfying $T(0) = I$, $T(s+t) = T(s)T(t)$, and strong continuity: for each vector $x$, the orbit $t \mapsto T(t)x$ is continuous. These axioms distill the essence of forward-time evolution. The infinitesimal generator $A$, defined by $Ax = \lim_{t \to 0^+} (T(t)x - x)/t$ on its natural domain, plays the role of the Hamiltonian — it is the operator that "drives" the evolution, just as $-iH$ drives unitary evolution. The central question of the theory is: <em>which operators generate C₀-semigroups?</em> The answer, for contraction semigroups, is given by two celebrated results: the <strong>Hille-Yosida theorem</strong>, which characterizes generators via resolvent bounds, and the <strong>Lumer-Phillips theorem</strong>, which characterizes them via dissipativity.
-</p>
+<p>Mathlib (at the time of this formalization) carries a rich theory of bounded operators, interval integrals, and the Bochner integral, but contains no native development of C₀-semigroups. Every definition and proof in this file is therefore built from scratch atop the underlying analysis infrastructure. The principal references are Pazy's <em>Semigroups of Linear Operators and Applications to Partial Differential Equations</em> (1983), whose Theorems 1.2.4 and 1.4.3 are the closest mathematical analogs of the statements proved here, and Engel–Nagel's <em>One-Parameter Semigroups for Linear Evolution Equations</em> (2000), Chapter II. The Lean module contains 14 declarations, all of which are fully proved; <code>assert_no_sorry</code> regression guards protect the three main theorems against future degradation.</p>
 
-<p>
-The connection to the Yang-Mills mass gap problem is direct. In Euclidean quantum field theory, one performs a Wick rotation $t \to -it$, replacing the unitary group $e^{-iHt}$ with the contraction semigroup $e^{-tH}$, where $H \geq 0$ is the (positive) Hamiltonian. If the theory has a mass gap $\Delta > 0$, meaning the spectrum of $H$ restricted to the orthogonal complement of the vacuum satisfies $\sigma(H|_{\Omega^\perp}) \subseteq [\Delta, \infty)$, then the semigroup decays exponentially: $\|e^{-tH} \psi\| \leq e^{-\Delta t}\|\psi\|$ for $\psi \perp \Omega$. This exponential decay is the <em>spectral signature</em> of the mass gap in Euclidean language. The Osterwalder-Schrader reconstruction theorem leverages precisely this semigroup structure — the reflection positivity and contractivity of $e^{-tH}$ — to reconstruct the physical Minkowski quantum field theory from Euclidean data. Thus, semigroup theory is not merely a convenient analytic tool but an essential structural ingredient in the constructive approach to Yang-Mills.
-</p>
+<h2>1. The C₀-semigroup axioms</h2>
 
-<p>
-This module formalizes the theory from scratch in Lean 4, since Mathlib currently contains no C₀-semigroup library. The formalization follows the classical treatments of Engel–Nagel [1] and Pazy [2], building from the axioms of a C₀-semigroup through the construction of the infinitesimal generator, the proof of its closedness, and the Yosida approximation scheme, culminating in both the Hille-Yosida and Lumer-Phillips generation theorems. Of 14 key declarations, 12 are fully proved, with the two remaining gaps located in the analytical core of the Yosida construction: an FTC-based exponential difference bound for commuting contractions and the final assembly of the Hille-Yosida reverse direction.
-</p>
-
-<h2>1. Strongly Continuous Semigroups</h2>
+<p>Let $\mathcal{H}$ be a complex Hilbert space and let $\mathcal{B}(\mathcal{H})$ denote the Banach algebra of bounded linear operators on $\mathcal{H}$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (C₀-Semigroup).</span>
-A <em>strongly continuous one-parameter semigroup</em> (C₀-semigroup) on a Hilbert space $\mathcal{H}$ is a family $\{T(t)\}_{t \geq 0}$ of bounded linear operators $T(t) \in \mathcal{B}(\mathcal{H})$ satisfying:
-<ol style="margin-top:0.3em;">
-<li>$T(0) = I$ (identity at time zero),</li>
-<li>$T(s + t) = T(s) \circ T(t)$ for all $s, t \geq 0$ (semigroup law),</li>
-<li>for each $x \in \mathcal{H}$, the map $t \mapsto T(t)x$ is continuous on $[0, \infty)$ (strong continuity).</li>
-</ol>
-</div>
-
-<p>
-The definition is formalized as the structure <code>PhysProof.C0Semigroup</code>, parametrized over a type $H$ carrying <code>NormedAddCommGroup</code>, <code>InnerProductSpace ℂ</code>, and <code>CompleteSpace</code> instances. The semigroup maps $T(t)$ are represented as continuous linear maps <code>H →L[ℂ] H</code> indexed by non-negative reals $\{t : \mathbb{R} \mid 0 \leq t\}$.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Contraction Semigroup).</span>
-A C₀-semigroup $\{T(t)\}_{t \geq 0}$ is a <em>contraction semigroup</em> if $\|T(t)\| \leq 1$ for all $t \geq 0$.
-</div>
-
-<p>
-Contraction semigroups are the non-unitary analogue of unitary groups: where unitarity demands $\|U(t)x\| = \|x\|$, contractivity merely requires $\|T(t)x\| \leq \|x\|$. Physically, this corresponds to systems where energy (or probability) can dissipate but never increase. For the Euclidean semigroup $e^{-tH}$ with $H \geq 0$, the spectral theorem immediately gives $\|e^{-tH}\| \leq 1$.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Growth Bound).</span>
-The <em>growth bound</em> $\omega_0$ of a C₀-semigroup $\{T(t)\}_{t \geq 0}$ is
-$$\omega_0 = \inf\left\{w \in \mathbb{R} \mid \exists\, M \geq 1 : \|T(t)\| \leq M e^{wt} \text{ for all } t \geq 0\right\}.$$
-</div>
-
-<p>
-Every C₀-semigroup on a Banach space satisfies the exponential growth bound $\|T(t)\| \leq Me^{\omega_0 t}$ for some $M \geq 1$. For contraction semigroups, $\omega_0 \leq 0$ and $M = 1$. For the Euclidean semigroup of a theory with mass gap $\Delta > 0$, restricted to $\Omega^\perp$, the growth bound is $\omega_0 = -\Delta < 0$.
-</p>
-
-<h2>2. The Infinitesimal Generator</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Infinitesimal Generator).</span>
-The <em>infinitesimal generator</em> $A$ of a C₀-semigroup $\{T(t)\}_{t \geq 0}$ is the (generally unbounded) operator defined by
-$$Ax = \lim_{t \to 0^+} \frac{T(t)x - x}{t}$$
-with domain $\mathcal{D}(A) = \left\{x \in \mathcal{H} \;\middle|\; \lim_{t \to 0^+} \frac{T(t)x - x}{t} \text{ exists}\right\}$.
-</div>
-
-<p>
-The formalization defines the generator via the <code>Filter.Tendsto</code> mechanism in Mathlib: a vector $x$ lies in $\mathcal{D}(A)$ when the difference quotient $(T(t)x - x)/t$ converges as $t \to 0^+$ in the <code>nhdsWithin</code> filter at $0$ restricted to $(0, \infty)$. The generator extends the concept of the Hamiltonian from unitary dynamics: if $T(t) = e^{-iHt}$ is a unitary group generated by a self-adjoint $H$ via Stone's theorem, then $A = -iH$. Conversely, for a contraction semigroup $T(t) = e^{-tH}$ with $H \geq 0$, the generator is $A = -H$. This connection — formalized at the level of unbounded operators sharing the domain and resolvent structures developed in the companion module on spectra — is the bridge between the semigroup framework and the self-adjoint Hamiltonians that eventually arise from Osterwalder-Schrader reconstruction.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>generator_isClosed</code>).</span>
-The infinitesimal generator of a C₀-semigroup is a closed operator.
-</div>
-
-<div class="thm-proof">
-<p>
-Suppose $(x_n, Ax_n) \to (x, y)$ in the graph topology, i.e., $x_n \to x$ and $Ax_n \to y$. We must show $x \in \mathcal{D}(A)$ and $Ax = y$. By the semigroup integral identity (Theorem 2.2 below), for each $n$ and $t > 0$,
-$$T(t)x_n - x_n = \int_0^t T(s)(Ax_n)\, ds.$$
-Taking $n \to \infty$: the left side converges to $T(t)x - x$ by strong continuity and boundedness of $T(t)$. The right side converges to $\int_0^t T(s)y\, ds$ by dominated convergence (since $Ax_n \to y$ and $\|T(s)\|$ is locally bounded). Thus
-$$T(t)x - x = \int_0^t T(s)y\, ds.$$
-Dividing by $t$ and taking $t \to 0^+$, the right side converges to $T(0)y = y$ by the Lebesgue differentiation theorem. Hence $x \in \mathcal{D}(A)$ and $Ax = y$, proving the graph of $A$ is closed.
-</p>
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>semigroup_integral_identity</code>).</span>
-For $x \in \mathcal{D}(A)$ and $t \geq 0$,
-$$T(t)x - x = \int_0^t T(s)(Ax)\, ds.$$
-</div>
-
-<div class="thm-proof">
-<p>
-Define $f(s) = T(s)x$ for $s \in [0, t]$, initially for $x \in \mathcal{D}(A)$. We extend the semigroup to all of $\mathbb{R}$ by setting $T_{\mathrm{ext}}(s) = T(\max(s,0))$, ensuring the orbit is defined everywhere. The key step is establishing that $f$ has a derivative at each interior point: for $s > 0$ and small $h > 0$,
-$$\frac{T(s+h)x - T(s)x}{h} = T(s)\left(\frac{T(h)x - x}{h}\right) \to T(s)(Ax)$$
-as $h \to 0^+$, using the semigroup law and the definition of $Ax$. Similarly for left derivatives, yielding $f'(s) = T(s)(Ax)$. The fundamental theorem of calculus (for Bochner integrals) then gives $f(t) - f(0) = \int_0^t T(s)(Ax)\, ds$, which is the desired identity.
-</p>
-</div>
-
-<h2>3. The Hille-Yosida Theorem</h2>
-
-<p>
-The Hille-Yosida theorem is the foundational generation result for C₀-semigroups, providing a complete characterization of which operators can serve as infinitesimal generators of contraction semigroups. It is the precise non-unitary analogue of Stone's theorem: where Stone characterizes generators of unitary groups as self-adjoint operators, Hille-Yosida characterizes generators of contraction semigroups via resolvent conditions.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>hille_yosida</code>: Hille-Yosida Theorem).</span>
-A densely defined operator $A$ on a Hilbert space $\mathcal{H}$ generates a C₀-contraction semigroup if and only if:
-<ol style="margin-top:0.3em;">
-<li>$A$ is closed and densely defined,</li>
-<li>$(0, \infty) \subseteq \rho(A)$, and</li>
-<li>$\|R(r, A)\| \leq 1/r$ for all $r > 0$,</li>
-</ol>
-where $R(r, A) = (rI - A)^{-1}$ is the resolvent of $A$.
-</div>
-
-<p>
-The proof splits into a forward direction (given a semigroup, verify the resolvent conditions) and a reverse direction (given the resolvent conditions, construct a semigroup).
-</p>
-
-<h3>3.1 Forward Direction</h3>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>hille_yosida_forward</code>).</span>
-If $A$ generates a C₀-contraction semigroup $\{T(t)\}_{t \geq 0}$, then for each $r > 0$, $r \in \rho(A)$ and the resolvent is given by the Laplace transform
-$$R(r, A)x = \int_0^\infty e^{-rt} T(t)x\, dt,$$
-with $\|R(r,A)\| \leq 1/r$.
-</div>
-
-<div class="thm-proof">
-<p>
-For $r > 0$, define the candidate resolvent $R(r)x = \int_0^\infty e^{-rt}T(t)x\, dt$. The integral converges absolutely since $\|e^{-rt}T(t)x\| \leq e^{-rt}\|x\|$ by contractivity, giving $\|R(r)x\| \leq \|x\|/r$, whence $\|R(r)\| \leq 1/r$.
-</p>
-<p>
-To verify that $R(r) = (rI - A)^{-1}$, one shows:
-</p>
-<p>
-<em>$R(r)$ maps into $\mathcal{D}(A)$:</em> For $h > 0$,
-$$\frac{T(h)(R(r)x) - R(r)x}{h} = \frac{1}{h}\int_0^\infty e^{-rt}[T(t+h)x - T(t)x]\, dt.$$
-After a substitution $u = t + h$ in the first term, the limit as $h \to 0^+$ exists and equals $rR(r)x - x$. Thus $R(r)x \in \mathcal{D}(A)$ and $AR(r)x = rR(r)x - x$, i.e., $(rI - A)R(r) = I$.
-</p>
-<p>
-<em>$R(r)(rI - A) = I$ on $\mathcal{D}(A)$:</em> For $x \in \mathcal{D}(A)$, using the semigroup integral identity and Fubini's theorem, one obtains $R(r)Ax = AR(r)x = rR(r)x - x$, so $R(r)(rI - A)x = x$.
-</p>
-</div>
-
-<h3>3.2 The Yosida Approximation</h3>
-
-<p>
-The reverse direction of Hille-Yosida is constructive: given an operator $A$ satisfying the resolvent conditions, one builds the semigroup $T(t) = \lim_{n \to \infty} e^{tA_n}$, where $A_n = nAR(n, A) = n^2 R(n,A) - nI$ is the <em>Yosida approximation</em>. Each $A_n$ is a bounded operator, so $e^{tA_n}$ is a well-defined operator exponential. The challenge is showing convergence.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Yosida Approximation).</span>
-For $r > 0$ with $r \in \rho(A)$, the <em>Yosida approximation</em> of $A$ at parameter $r$ is the bounded operator
-$$A_r = rAR(r, A) = r^2 R(r, A) - rI.$$
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (<code>yosidaApprox_on_domain</code>).</span>
-For $x \in \mathcal{D}(A)$, $A_r x = rR(r, A)(Ax)$.
-</div>
-
-<div class="thm-proof">
-<p>
-From the resolvent identity $(rI - A)R(r, A) = I$, we get $R(r,A)A x = rR(r,A)x - x$ on $\mathcal{D}(A)$. Multiplying by $r$: $rR(r,A)(Ax) = r^2 R(r,A)x - rx = A_r x$.
-</p>
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (<code>yosida_approx_identity</code>).</span>
-For each $x \in \mathcal{H}$, $rR(r, A)x \to x$ as $r \to \infty$ (the approximate identity property).
-</div>
-
-<div class="thm-proof">
-<p>
-From $rR(r,A)x - x = R(r,A)(Ax)$ for $x \in \mathcal{D}(A)$ and the bound $\|R(r,A)\| \leq 1/r$, we get $\|rR(r,A)x - x\| \leq \|Ax\|/r \to 0$. For general $x \in \mathcal{H}$, use density of $\mathcal{D}(A)$ and the uniform bound $\|rR(r,A)\| \leq 1$.
-</p>
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (<code>yosida_approx_converges_on_domain</code>).</span>
-For $x \in \mathcal{D}(A)$, $A_r x \to Ax$ as $r \to \infty$.
-</div>
-
-<div class="thm-proof">
-<p>
-By Lemma 3.2, $A_r x = rR(r,A)(Ax)$. By the approximate identity property (Lemma 3.3), $rR(r,A)(Ax) \to Ax$ as $r \to \infty$.
-</p>
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (<code>yosida_exp_contraction</code>).</span>
-If $\|R(r, A)\| \leq 1/r$ for all $r > 0$, then $\|e^{tA_r}\| \leq 1$ for all $t \geq 0$ and $r > 0$.
-</div>
-
-<div class="thm-proof">
-<p>
-Decompose $A_r = r^2 R(r,A) - rI$. Since $r^2 R(r,A)$ and $-rI$ commute, the operator exponential factors:
-$$e^{tA_r} = e^{-rt} \cdot e^{tr^2 R(r,A)}.$$
-Now $\|r^2 R(r,A)\| \leq r$, so expanding the exponential series gives $\|e^{tr^2 R(r,A)}\| \leq e^{tr}$. Thus $\|e^{tA_r}\| \leq e^{-rt} \cdot e^{rt} = 1$.
-</p>
-</div>
-
-<p>
-The next two results establish that the approximate semigroups $e^{tA_n}$ converge strongly. The first is an analytic estimate comparing exponentials of commuting contraction generators.
-</p>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem (<code>exp_diff_bound_of_contraction_commute</code>).</strong>
-<p>
-<em>Statement.</em> Let $B, C$ be bounded operators on $\mathcal{H}$ such that $\|e^{sB}\| \leq 1$ and $\|e^{sC}\| \leq 1$ for all $s \geq 0$, and suppose $B$ and $C$ commute. Then for all $t \geq 0$ and $x \in \mathcal{H}$,
-$$\|e^{tB}x - e^{tC}x\| \leq t \cdot \|(B - C)x\|.$$
-</p>
-<p>
-<em>Proof strategy.</em> Define $g(s) = e^{(t-s)B} e^{sC} x$ for $s \in [0, t]$. Then $g(0) = e^{tB}x$ and $g(t) = e^{tC}x$. By the product rule,
-$$g'(s) = e^{(t-s)B}(-B)e^{sC}x + e^{(t-s)B}e^{sC}(Cx) = e^{(t-s)B}e^{sC}(C - B)x,$$
-where the last step uses commutativity $Be^{sC} = e^{sC}B$. The fundamental theorem of calculus gives
-$$e^{tC}x - e^{tB}x = \int_0^t e^{(t-s)B}e^{sC}(C - B)x\, ds,$$
-and taking norms with $\|e^{(t-s)B}\| \leq 1$, $\|e^{sC}\| \leq 1$ yields the bound.
-</p>
-<p>
-<em>Difficulty.</em> The argument is classical (see Pazy [2], Ch. 1) but requires a formalized fundamental theorem of calculus for Banach-space-valued functions, derivative rules for $s \mapsto e^{sB}$ applied to fixed vectors, and the commutativity identity $e^{sC}B = Be^{sC}$ derived from $BC = CB$. The Lean formalization needs to interface Mathlib's interval integral FTC machinery with NormedSpace exponentials, which involves careful type-level bookkeeping.
-</p>
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (<code>yosida_exp_diff_bound_on_domain</code>).</span>
-For $x \in \mathcal{D}(A)$ and $m, n > 0$,
-$$\|e^{tA_m}x - e^{tA_n}x\| \leq t \cdot \|A_m x - A_n x\|.$$
-</div>
-
-<div class="thm-proof">
-<p>
-This follows from <code>exp_diff_bound_of_contraction_commute</code> once we verify the hypotheses: (i) $\|e^{tA_m}\| \leq 1$ and $\|e^{tA_n}\| \leq 1$ by Lemma 3.5; (ii) $A_m$ and $A_n$ commute because both are polynomials in resolvents $R(m,A)$ and $R(n,A)$, and the resolvent identity implies $R(m,A)R(n,A) = R(n,A)R(m,A)$.
-</p>
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>yosida_exp_cauchy</code>).</span>
-For each $x \in \mathcal{H}$ and $t \geq 0$, the sequence $\{e^{tA_n}x\}_{n \geq 1}$ is Cauchy and hence converges in $\mathcal{H}$.
-</div>
-
-<div class="thm-proof">
-<p>
-The proof proceeds in two stages.
-</p>
-<p>
-<em>Stage 1: Domain vectors.</em> For $x \in \mathcal{D}(A)$, by Lemma 3.6,
-$$\|e^{tA_m}x - e^{tA_n}x\| \leq t \cdot \|A_m x - A_n x\|.$$
-Since $A_n x \to Ax$ by Lemma 3.4, the sequence $\{A_n x\}$ is Cauchy in $\mathcal{H}$, so $\{e^{tA_n}x\}$ is Cauchy for each fixed $t$.
-</p>
-<p>
-<em>Stage 2: Extension by density.</em> For general $x \in \mathcal{H}$, fix $\varepsilon > 0$. Since $\mathcal{D}(A)$ is dense, choose $y \in \mathcal{D}(A)$ with $\|x - y\| < \varepsilon/3$. By Stage 1, choose $N$ so that $\|e^{tA_m}y - e^{tA_n}y\| < \varepsilon/3$ for $m, n \geq N$. Then
-$$\|e^{tA_m}x - e^{tA_n}x\| \leq \|e^{tA_m}(x - y)\| + \|e^{tA_m}y - e^{tA_n}y\| + \|e^{tA_n}(y - x)\|$$
-$$\leq 1 \cdot \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + 1 \cdot \frac{\varepsilon}{3} = \varepsilon,$$
-using $\|e^{tA_n}\| \leq 1$ from Lemma 3.5.
-</p>
-</div>
-
-<h3>3.3 The Reverse Direction</h3>
-
-<div class="thm-open-problem" data-difficulty="Very Hard">
-<span class="difficulty-badge">Very Hard</span>
-<strong>Open Problem (<code>hille_yosida_reverse</code>).</strong>
-<p>
-<em>Statement.</em> If $A$ is a closed, densely defined operator on $\mathcal{H}$ with $(0, \infty) \subseteq \rho(A)$ and $\|R(r,A)\| \leq 1/r$ for all $r > 0$, then $A$ generates a C₀-contraction semigroup.
-</p>
-<p>
-<em>Known approach (Yosida construction).</em> By Theorem 3.3, the strong limit $T(t)x = \lim_{n \to \infty} e^{tA_n}x$ exists for all $x \and $t \geq 0$. The construction proceeds:
-</p>
+A <em>C₀-semigroup</em> on $\mathcal{H}$ is a family $\{T(t)\}_{t \geq 0} \subset \mathcal{B}(\mathcal{H})$ of bounded operators satisfying:
 <ol>
-<li><em>Boundedness:</em> Since $\|e^{tA_n}\| \leq 1$ for each $n$, the pointwise limit $T(t)$ is a bounded operator with $\|T(t)\| \leq 1$.</li>
-<li><em>Semigroup law:</em> $T(s+t)x = \lim_n e^{(s+t)A_n}x = \lim_n e^{sA_n}e^{tA_n}x = T(s)T(t)x$, using the semigroup property of operator exponentials and a double limit argument.</li>
-<li><em>Identity at zero:</em> $T(0) = \lim_n e^{0 \cdot A_n} = I$.</li>
-<li><em>Strong continuity:</em> For $x \in \mathcal{D}(A)$, $\|T(t)x - x\| = \lim_n \|e^{tA_n}x - x\|$. By the integral identity for bounded generators, $e^{tA_n}x - x = \int_0^t e^{sA_n}(A_n x)\, ds$, giving $\|T(t)x - x\| \leq t\|Ax\| \to 0$ as $t \to 0^+$. Extension to all $x$ uses density and uniform bounds.</li>
-<li><em>Generator identification:</em> Show the generator of the constructed semigroup is exactly $A$, using closedness and the convergence $A_n x \to Ax$ on $\mathcal{D}(A)$.</li>
+<li>$T(0) = I$ (initial condition);</li>
+<li>$T(s+t) = T(s)\,T(t)$ for all $s, t \geq 0$ (semigroup law);</li>
+<li>For every $x \in \mathcal{H}$, the orbit map $t \mapsto T(t)x$ is continuous on $[0,\infty)$ (strong continuity).</li>
 </ol>
-<p>
-<em>Difficulty.</em> Each step above is individually tractable, but the assembly requires coordinating multiple limit interchanges (strong limits of exponentials, double limits in the semigroup law, uniform-in-$n$ estimates for strong continuity) and the identification of the generator involves a closure argument. The primary obstacle in the Lean formalization is interfacing the strong operator limit construction (pointwise limits of bounded operators) with the C₀-semigroup structure axioms. The exponential difference bound (<code>exp_diff_bound_of_contraction_commute</code>) is a prerequisite, and the double limit in the semigroup law requires careful use of the Banach-Steinhaus theorem (uniform boundedness principle) to justify interchange of limit and composition.
-</p>
 </div>
 
-<p>
-Despite the <code>hille_yosida_reverse</code> carrying a sorry, the overall biconditional <code>hille_yosida</code> is stated and proved in the formalization — its proof structure combines the fully proved forward direction with the reverse direction (which currently delegates to the sorry). This is standard practice in incremental formalization: the theorem statement and its logical structure are correct, while the analytical core of the construction awaits completion.
-</p>
+<p>Three remarks on the axioms. First, strong continuity is genuinely weaker than norm continuity of $t \mapsto T(t)$: many physically relevant semigroups, including the left-translation semigroup on $L^2(\mathbb{R})$, fail to be norm-continuous at $0$ but are nevertheless C₀. Norm continuity in fact forces the generator to be bounded, which excludes essentially every interesting Hamiltonian. Second, the absence of an inverse $T(-t)$ is not an oversight but a structural feature: dissipative evolutions are typically irreversible, and the data of an initial state plus a time-arrow is fundamentally asymmetric. Third, the semigroup law combined with strong continuity at $0$ automatically upgrades to joint continuity of $(t, x) \mapsto T(t)x$ on compact time intervals, a consequence of the uniform boundedness principle applied to $\{T(t) : t \in [0, t_0]\}$.</p>
 
-<h2>4. The Lumer-Phillips Theorem</h2>
-
-<p>
-While Hille-Yosida characterizes generators via resolvent bounds (conditions on $(rI - A)^{-1}$ for all $r > 0$), the Lumer-Phillips theorem provides a more "intrinsic" characterization via the <em>dissipativity</em> of $A$ — a condition on $A$ itself rather than its resolvent. This is often more convenient in applications, particularly in PDE theory, where dissipativity corresponds to energy estimates.
-</p>
+<p>The Lean definition packages these three axioms into a structure indexed by the subtype $\{t : \mathbb{R} \mid 0 \leq t\}$, which sidesteps the artificial choice of extending $T$ to negative arguments. For the application of interval-integration machinery, however, it is convenient to have a representative defined on all of $\mathbb{R}$. We therefore introduce a clamped extension.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Dissipative Operator).</span>
-An operator $A$ on a Hilbert space $\mathcal{H}$ is <em>dissipative</em> if
-$$\operatorname{Re}\langle Ax, x \rangle \leq 0 \quad \text{for all } x \in \mathcal{D}(A).$$
+The <em>extended semigroup</em> $\widetilde{T} \colon \mathbb{R} \to \mathcal{B}(\mathcal{H})$ is defined by $\widetilde{T}(t) := T(\max(t, 0))$. It satisfies $\widetilde{T}(t) = T(t)$ for $t \geq 0$ and $\widetilde{T}(t) = I$ for $t \leq 0$, and the orbit map $t \mapsto \widetilde{T}(t)x$ is continuous on all of $\mathbb{R}$.
 </div>
 
-<p>
-Dissipativity means the operator "dissipates energy": if $\|x(t)\|^2$ represents the energy at time $t$ and $x'(t) = Ax(t)$, then $(d/dt)\|x\|^2 = 2\operatorname{Re}\langle Ax, x\rangle \leq 0$. For the negative Hamiltonian $A = -H$ with $H \geq 0$ self-adjoint, dissipativity is immediate: $\operatorname{Re}\langle -Hx, x\rangle = -\langle Hx, x\rangle \leq 0$.
-</p>
+<h2>2. Contractions and the growth bound</h2>
+
+<p>Among all C₀-semigroups, the contraction semigroups occupy a privileged position: they are the ones generated by dissipative operators, the ones to which the Lumer–Phillips characterization applies, and the ones that naturally arise as imaginary-time evolutions of physical Hamiltonians.</p>
+
+<div class="thm-env thm-definition">
+A C₀-semigroup $T$ is a <em>contraction semigroup</em> if $\|T(t)\| \leq 1$ for all $t \geq 0$.
+</div>
+
+<p>For Hamiltonians $H \geq 0$ (which is the relevant case for QFT), the spectral theorem gives $\|e^{-tH}\| = e^{-t \inf \sigma(H)} \leq 1$, so the Euclidean evolution is automatically a contraction. More generally, every C₀-semigroup satisfies a bound of the form $\|T(t)\| \leq M e^{\omega t}$ for some $M \geq 1$ and $\omega \in \mathbb{R}$ — a consequence of strong continuity, the uniform boundedness principle, and the semigroup law. The optimal $\omega$ is called the growth bound.</p>
+
+<div class="thm-env thm-definition">
+The <em>growth bound</em> of a C₀-semigroup $T$ is
+$$\omega_0(T) := \inf \left\{ \omega \in \mathbb{R} \;\middle|\; \exists\, M \geq 1,\, \forall t \geq 0,\, \|T(t)\| \leq M e^{\omega t} \right\}.$$
+</div>
+
+<p>Three regimes are physically distinguished. If $\omega_0 < 0$, the semigroup is <em>exponentially stable</em> and every initial condition decays to zero. If $\omega_0 = 0$, the semigroup is bounded — contraction semigroups are the natural representative. If $\omega_0 > 0$, the semigroup grows exponentially. In Yang-Mills, the mass-gap conjecture asserts that the restriction of the Euclidean semigroup $e^{-tH}$ to $\{|\Omega\rangle\}^{\perp}$ has growth bound $\omega_0 = -\Delta < 0$, where $|\Omega\rangle$ is the vacuum and $\Delta$ is the mass gap.</p>
+
+<h2>3. The infinitesimal generator</h2>
+
+<p>The infinitesimal generator extracts the "Hamiltonian" hidden inside the semigroup — heuristically, $A = -H$ where $T(t) = e^{-tH}$. For unbounded $H$, the generator is only defined on a proper subspace of $\mathcal{H}$, and its construction is the first nontrivial analytic act of the theory.</p>
+
+<div class="thm-env thm-definition">
+The <em>infinitesimal generator</em> $A$ of a C₀-semigroup $T$ is the unbounded operator on $\mathcal{H}$ with domain
+$$\mathcal{D}(A) := \left\{ x \in \mathcal{H} \;\middle|\; \lim_{t \to 0^+} \frac{T(t)x - x}{t} \text{ exists in } \mathcal{H} \right\}$$
+and action
+$$Ax := \lim_{t \to 0^+} \frac{T(t)x - x}{t}, \qquad x \in \mathcal{D}(A).$$
+</div>
+
+<p>Three structural properties of the generator make it usable: $\mathcal{D}(A)$ is a linear subspace, $A$ is linear on its domain, and (this is the deep content) $\mathcal{D}(A)$ is dense in $\mathcal{H}$ and $A$ is closed. The first two are immediate from the linearity of $T(t)$ and of the limit. The latter two require real analytic work and form the substance of this module.</p>
+
+<p>The Lean implementation phrases the limit using the dependent if-then-else $\mathtt{dite}$, returning $0$ for negative arguments, which allows the limit to be taken along $\nhdsWithin 0 (Ioi 0)$ — the neighborhood filter of $0$ restricted to the positive reals. Membership in the domain is encoded as the existence of a limit point $y$, and the generator's action sends $x$ to $\mathtt{x.property.choose}$ — the witness extracted from this existence proof. That this choice is unambiguous (and hence linear) follows from the Hausdorff property of $\mathcal{H}$: any two limits of the same filter agree.</p>
+
+<h2>4. The semigroup integral identity</h2>
+
+<p>The fundamental quantitative relationship between a C₀-semigroup and its generator is the integral identity. It is the discrete-time difference equation $T(t+h)x - T(t)x = T(t)(T(h)x - x)$ pushed through to the continuum.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>lumer_phillips</code>: Lumer-Phillips Theorem).</span>
-A densely defined operator $A$ on $\mathcal{H}$ generates a C₀-contraction semigroup if and only if:
-<ol style="margin-top:0.3em;">
-<li>$A$ is closed and densely defined,</li>
-<li>$A$ is dissipative: $\operatorname{Re}\langle Ax, x\rangle \leq 0$ for all $x \in \mathcal{D}(A)$,</li>
-<li>$\operatorname{Ran}(A - rI) = \mathcal{H}$ for some $r > 0$.</li>
-</ol>
+<strong>(Semigroup integral identity).</strong> Let $T$ be a C₀-semigroup with generator $A$. For every $x \in \mathcal{D}(A)$ and every $t \geq 0$,
+$$T(t)x - x = \int_0^t T(s)(Ax)\,ds,$$
+the right-hand side being a Bochner integral with respect to Lebesgue measure on $[0,t]$.
 </div>
 
 <div class="thm-proof">
-<p>
-The proof derives the Lumer-Phillips conditions from Hille-Yosida and vice versa.
-</p>
-<p>
-<em>Forward direction.</em> Given a C₀-contraction semigroup with generator $A$, Hille-Yosida gives $(0, \infty) \subseteq \rho(A)$ with $\|R(r,A)\| \leq 1/r$. In particular, $(rI - A)$ is bijective for $r > 0$, so $\operatorname{Ran}(A - rI) = \mathcal{H}$. Dissipativity follows from the contraction property: for $x \in \mathcal{D}(A)$,
-$$\frac{d}{dt}\Big|_{t=0^+} \|T(t)x\|^2 = 2\operatorname{Re}\langle Ax, x\rangle \leq 0$$
-since $\|T(t)x\|^2 \leq \|x\|^2$.
-</p>
-<p>
-<em>Backward direction (the heart of the proof).</em> Given dissipativity and the range condition, we verify the Hille-Yosida resolvent bounds. Dissipativity implies that for $x \in \mathcal{D}(A)$ and $r > 0$,
-$$\|(rI - A)x\|^2 = r^2\|x\|^2 - 2r\operatorname{Re}\langle Ax, x\rangle + \|Ax\|^2 \geq r^2 \|x\|^2,$$
-so $\|(rI - A)x\| \geq r\|x\|$. This means $(rI - A)$ is bounded below, hence injective with closed range, and if it is also surjective then $r \in \rho(A)$ with $\|R(r,A)\| \leq 1/r$.
-</p>
-<p>
-The key step is showing surjectivity of $(rI - A)$ for <em>all</em> $r > 0$, given surjectivity for <em>some</em> $r_0 > 0$. This is achieved by a resolvent doubling argument: if $r_0 \in \rho(A)$, then $(rI - A)$ is invertible for all $r$ with $|r - r_0| < r_0$ (since $\|R(r_0, A)\| \leq 1/r_0$, the Neumann series for the perturbed resolvent converges when $|r - r_0| \cdot \|R(r_0, A)\| < 1$, i.e., $|r - r_0| < r_0$). This doubles the interval: from $(r_0/2, 3r_0/2) \cap (0, \infty)$ we extend to all of $(0, \infty)$ by an Archimedean iteration — after finitely many doublings, any target $r > 0$ is reached.
-</p>
+Fix $x \in \mathcal{D}(A)$ and write $v := x$, $w := Ax$. Set $F(s) := \widetilde{T}(s)v$ and $F'(s) := \widetilde{T}(s)w$. Both $F$ and $F'$ are continuous functions $\mathbb{R} \to \mathcal{H}$, hence interval-integrable on $[0,t]$. The proof proceeds by establishing that $F$ has right derivative $F'(s)$ at each interior $s \in (0,t)$ and then invoking the fundamental theorem of calculus in the form $\int_0^t F'(s)\,ds = F(t) - F(0)$, which applies under continuity of $F$ on $[0,t]$, integrability of $F'$, and existence of the right derivative on the open interior.
+
+<p>The decisive estimate is the following. For $s \in (0, t)$ and $h > 0$ small,
+$$F(s+h) - F(s) - h\,F'(s) = T(s)\bigl(T(h)v - v - h\,w\bigr),$$
+using the semigroup law $T(s+h) = T(s)T(h)$ and the $\mathbb{C}$-linearity of $T(s)$ (the scalar $h \in \mathbb{R}$ is reinterpreted as $h \in \mathbb{C}$ via the canonical embedding). Dividing by $h$ and taking norms,</p>
+
+$$\left\| \frac{F(s+h) - F(s)}{h} - F'(s) \right\| \leq \|T(s)\|\,\left\| \frac{T(h)v - v}{h} - w \right\|.$$
+
+<p>The operator norm $\|T(s)\|$ is locally bounded, and the right-hand bracket tends to $0$ as $h \to 0^+$ by the definition of the generator. Hence $F$ has the asserted right derivative on $(0, t)$.</p>
+
+<p>Applying the right-derivative form of FTC (<code>intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le</code>),
+$$\int_0^t F'(s)\,ds = F(t) - F(0) = T(t)v - v,$$
+which is the claim.</p>
 </div>
 
-<p>
-The formalization of the Lumer-Phillips backward direction is notably elegant: the resolvent doubling argument is implemented by showing that the set of $r > 0$ with $r \in \rho(A)$ is both open (by the Neumann series perturbation) and contains an Archimedean sequence approaching any positive real, exploiting Lean's <code>Archimedean</code> typeclass.
-</p>
+<h2>5. Closedness of the generator</h2>
 
-<h2>5. Connecting Semigroups to Quantum Field Theory</h2>
+<p>An unbounded operator $A$ on $\mathcal{H}$ is <em>closed</em> if its graph $\{(x, Ax) : x \in \mathcal{D}(A)\} \subset \mathcal{H} \oplus \mathcal{H}$ is closed. Equivalently, whenever $x_n \in \mathcal{D}(A)$, $x_n \to x$, and $Ax_n \to y$, then $x \in \mathcal{D}(A)$ and $Ax = y$. Closedness is the substitute for continuity that unbounded operators can hope to enjoy, and it is the property invoked when one wishes to interchange limits with the action of $A$.</p>
 
-<p>
-The semigroup framework developed here connects directly to the constructive approach to Yang-Mills through several threads:
-</p>
+<div class="thm-env thm-theorem">
+<strong>(Pazy, Theorem 1.4.3).</strong> The infinitesimal generator $A$ of a C₀-semigroup $T$ is a closed operator.
+</div>
 
-<p>
-<strong>Wick rotation.</strong> If $H$ is a positive self-adjoint operator (the Hamiltonian of a QFT), Stone's theorem provides the unitary group $e^{-iHt}$. The substitution $t \to -it$ (Wick rotation) formally yields the contraction semigroup $e^{-tH}$. The Hille-Yosida theorem makes this rigorous: since $-H$ is closed, dissipative ($\operatorname{Re}\langle -Hx, x\rangle = -\langle Hx, x\rangle \leq 0$), and $\operatorname{Ran}(-H - rI) = \mathcal{H}$ for $r > 0$ (by spectral theory of positive operators), Lumer-Phillips guarantees that $-H$ generates a C₀-contraction semigroup. The generator definition formalized here — as the strong limit $\lim_{t \to 0^+} (T(t)x - x)/t$ — connects back to the self-adjoint Hamiltonians constructed via functional calculus: the domain $\mathcal{D}(A)$ of the generator coincides with $\mathcal{D}(H)$, and $A = -H$.
-</p>
+<div class="thm-proof">
+Suppose $x_n \in \mathcal{D}(A)$ with $x_n \to x$ and $Ax_n \to y$. By the integral identity, for every $t \geq 0$,
+$$T(t)x_n - x_n = \int_0^t T(s)(Ax_n)\,ds. \qquad (\star)$$
+The left-hand side converges to $T(t)x - x$ by continuity of $T(t)$. We claim the right-hand side converges to $\int_0^t T(s)y\,ds$. The difference satisfies
+$$\int_0^t T(s)(Ax_n)\,ds - \int_0^t T(s)y\,ds = \int_0^t T(s)(Ax_n - y)\,ds,$$
+and the norm of this is bounded by $t \cdot \sup_{s \in [0,t]} \|T(s)\| \cdot \|Ax_n - y\|$. Here the supremum is finite because the family $\{T(s) : s \in [0,t]\}$ is pointwise bounded (each orbit $s \mapsto T(s)\xi$ is continuous on $[0,t]$, hence the image is compact and so norm-bounded), and the Banach–Steinhaus theorem upgrades the pointwise bound to a uniform operator-norm bound. Letting $n \to \infty$ in $(\star)$,
+$$T(t)x - x = \int_0^t T(s)y\,ds. \qquad (\star\star)$$
+Now divide by $t > 0$ and take $t \to 0^+$. The right-hand side $t^{-1}\int_0^t T(s)y\,ds$ is the average of the continuous function $s \mapsto T(s)y$ over $[0,t]$, which tends to its value at $0$, namely $T(0)y = y$, by the fundamental theorem of calculus applied at the endpoint. Hence
+$$\lim_{t \to 0^+} \frac{T(t)x - x}{t} = y,$$
+which shows that $x \in \mathcal{D}(A)$ and $Ax = y$.
+</div>
 
-<p>
-<strong>Mass gap as exponential decay.</strong> If $H$ has a mass gap $\Delta > 0$, meaning $\sigma(H) \cap (0, \Delta) = \varnothing$ and $\ker H = \mathbb{C}\Omega$ (the vacuum), then on $\Omega^\perp$ the spectral theorem gives
-$$\|e^{-tH}\psi\|^2 = \int_\Delta^\infty e^{-2t\lambda}\, d\langle E(\lambda)\psi, \psi\rangle \leq e^{-2\Delta t}\|\psi\|^2.$$
-In semigroup language, the growth bound of $e^{-tH}|_{\Omega^\perp}$ is $\omega_0 = -\Delta < 0$, and the exponential decay rate is precisely the mass gap.
-</p>
+<p>The Banach–Steinhaus step in this argument is worth isolating because it is the only point where completeness of $\mathcal{H}$ is genuinely used. The formalization invokes Mathlib's <code>banach_steinhaus</code> on the family $\{\widetilde{T}(s) : s \in [0, t]\}$, after establishing pointwise boundedness via compactness of the orbit $\{T(s)x : s \in [0, t]\}$ for each $x$.</p>
 
-<p>
-<strong>Osterwalder-Schrader reconstruction.</strong> The OS reconstruction theorem recovers a Wightman QFT from Euclidean data satisfying certain axioms, of which <em>reflection positivity</em> is the most subtle. The Euclidean correlation functions $\langle \phi(x_1) \cdots \phi(x_n)\rangle_E$ must satisfy positivity conditions that ultimately reconstruct the Hilbert space $\mathcal{H}$, the Hamiltonian $H \geq 0$, and the contraction semigroup $e^{-tH}$. The semigroup's generator, identified via the infinitesimal limit formalized here, then yields the physical Hamiltonian.
-</p>
+<h2>6. Density of the generator domain via approximate identities</h2>
 
-<h2>6. Formalization Status</h2>
+<p>The second deep structural property of the generator is that its domain, while typically proper, is large enough to be analytically useful: it is dense in $\mathcal{H}$. The standard route to this fact is Pazy's approximate-identity construction: for any $x \in \mathcal{H}$, the time-averaged vector
+$$x_\varepsilon := \frac{1}{\varepsilon}\int_0^\varepsilon T(s)x\,ds$$
+lies in $\mathcal{D}(A)$, and $x_\varepsilon \to x$ as $\varepsilon \to 0^+$. The first claim is structural — averaged orbits absorb a derivative because of the semigroup law — and the second is the FTC at the origin.</p>
 
-<p>
-The module contains 14 key declarations, of which 12 are fully proved. The proved results include the complete forward direction of Hille-Yosida via the Laplace transform representation of the resolvent; the closedness of the generator; the fundamental semigroup integral identity; all stages of the Yosida approximation (algebraic identity on the domain, approximate identity convergence, domain convergence, exponential contraction bounds); the strong Cauchy property of approximate semigroups; the full biconditional Hille-Yosida statement; and the complete Lumer-Phillips theorem including the elegant resolvent doubling argument.
-</p>
+<div class="thm-env thm-lemma">
+<strong>(Approximate identities lie in the generator domain).</strong> Let $T$ be a C₀-semigroup with generator $A$, and let $x \in \mathcal{H}$, $t > 0$. Setting $F(t) := \int_0^t T(s)x\,ds$ and $x_t := t^{-1} F(t)$, one has $x_t \in \mathcal{D}(A)$ and
+$$A x_t = \frac{1}{t}\bigl(T(t)x - x\bigr).$$
+</div>
 
-<p>
-The two open problems — the FTC-based exponential difference bound for commuting contractions and the Hille-Yosida reverse assembly — represent the analytical heart of the Yosida semigroup construction. They require interfacing Mathlib's interval integral machinery with operator exponentials in a way that is technically demanding but mathematically well-understood. These gaps do not affect the logical coherence of the surrounding development: the Hille-Yosida biconditional and Lumer-Phillips theorem are stated with correct hypotheses and their proofs invoke the reverse direction as a subgoal.
-</p>
+<div class="thm-proof">
+Fix $h > 0$. By $\mathbb{C}$-linearity of $T(h)$ and the splitting of intervals,
+$$T(h)\, F(t) - F(t) = T(h) \int_0^t T(s)x\,ds - \int_0^t T(s)x\,ds = \int_h^{h+t} T(s)x\,ds - \int_0^t T(s)x\,ds,$$
+where the first integral has been rewritten via $T(h)T(s) = T(h+s)$ and a change of variables. A further rearrangement yields
+$$T(h) F(t) - F(t) = \int_t^{t+h} T(s)x\,ds - \int_0^h T(s)x\,ds.$$
+Dividing by $h$, scaling by $t^{-1}$, and letting $h \to 0^+$, the FTC at the endpoints $t$ and $0$ gives
+$$\lim_{h \to 0^+} \frac{T(h) x_t - x_t}{h} = \frac{1}{t}\bigl(T(t)x - x\bigr),$$
+which both establishes $x_t \in \mathcal{D}(A)$ and identifies the value of $Ax_t$.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Pazy, Theorem 1.2.4).</strong> The domain $\mathcal{D}(A)$ of the generator $A$ is dense in $\mathcal{H}$.
+</div>
+
+<div class="thm-proof">
+Let $x \in \mathcal{H}$ and $\varepsilon > 0$. The orbit $s \mapsto T(s)x$ is continuous and $T(0)x = x$, so by the FTC at the right endpoint, $\varepsilon^{-1} F(\varepsilon) = \varepsilon^{-1}\int_0^\varepsilon T(s)x\,ds \to x$ as $\varepsilon \to 0^+$. Choose $\varepsilon$ small enough that $\|x_\varepsilon - x\| < \delta$ for prescribed $\delta$. By the preceding lemma $x_\varepsilon \in \mathcal{D}(A)$, witnessing $x \in \overline{\mathcal{D}(A)}$.
+</div>
+
+<p>In the Lean formalization, density is part of the <code>UnboundedOperator</code> structure carried by the generator: the field <code>domain_dense</code> packages the above two-step argument into a single proof. The inner construction — finding the witness $\delta$, building $x_a := (\delta')^{-1} F(\delta')$, and showing the difference quotient for $x_a$ converges — is identical in shape to the proof of <code>approx_ident_in_generator_domain</code>, and the latter has been extracted as a reusable lemma.</p>
+
+<h2>7. Physical interpretation: Wick rotation and the Euclidean Hamiltonian</h2>
+
+<p>The mathematical objects of this module connect to Yang-Mills via the Osterwalder–Schrader (OS) reconstruction theorem. The Euclidean field theory provides, on a "physical" Hilbert space $\mathcal{H}_{\text{phys}}$ constructed by reflection-positivity quotienting, a one-parameter family of contraction operators corresponding to Euclidean time translation. This family is automatically a C₀-semigroup, and OS reconstruction identifies its infinitesimal generator $-H$ with the Hamiltonian of the Minkowski theory: applying $-i \cdot$ formally to the semigroup statement recovers $U(t) = e^{-iHt}$. The mass gap conjecture, in this language, becomes the statement that the growth bound of the Euclidean semigroup on $\{|\Omega\rangle\}^\perp$ is strictly negative.</p>
+
+<p>Several auxiliary results, currently implemented but not detailed above, prepare for this connection: the Hille–Yosida theorem (forward and reverse implications, combined into the full biconditional), the Lumer–Phillips theorem characterizing generators via dissipativity and the range condition, the Yosida approximation $A_r := -r + r^2 R(r, A)$, and the strong convergence $e^{tA_r} \to T(t)$ on $\mathcal{D}(A)$. These are deferred to the companion file <code>HilleYosida.lean</code>; the present module supplies the definitions and the three structural theorems on which the entire generation theory rests.</p>
+
+<h2>8. Formalization notes</h2>
+
+<p>The module comprises 14 declarations, all proved. The principal technical adaptations to Mathlib are: (i) wrapping the nonnegative reals as a subtype <code>{t : ℝ // 0 ≤ t}</code> rather than using <code>NNReal</code>, which interacts more smoothly with interval-integration lemmas that prefer <code>ℝ</code>-valued time variables; (ii) providing scalar-tower instances <code>IsScalarTower ℝ ℂ H</code> and <code>IsScalarTower ℝ ℂ (H →L[ℂ] H)</code> needed for restricting $\mathbb{C}$-linearity to $\mathbb{R}$ in derivative arguments; (iii) using the clamped extension $\widetilde{T}$ to fit the semigroup into Mathlib's $\mathbb{R}$-indexed interval-integration API; and (iv) extracting the generator's action from <code>Exists.choose</code> with uniqueness-of-limits arguments establishing linearity. Three regression guards (<code>assert_no_sorry</code>) protect <code>semigroup_integral_identity</code>, <code>generator_isClosed</code>, and (transitively) the generator definition.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>K.-J. Engel and R. Nagel, <em>One-Parameter Semigroups for Linear Evolution Equations</em>, Graduate Texts in Mathematics 194, Springer, 2000. Ch. II: C₀-semigroups, infinitesimal generators, Hille-Yosida theorem (Thm II.3.8), Lumer-Phillips theorem (Thm II.3.15).</li>
-<li>A. Pazy, <em>Semigroups of Linear Operators and Applications to Partial Differential Equations</em>, Applied Mathematical Sciences 44, Springer, 1983. Ch. 1: strongly continuous semigroups, Thm 1.2.4 (generator domain dense), Thm 1.4.3 (generator is closed).</li>
+<li>K.-J. Engel and R. Nagel, <em>One-Parameter Semigroups for Linear Evolution Equations</em>, Graduate Texts in Mathematics 194, Springer, 2000. Ch. II: C₀-semigroups, infinitesimal generators, Hille–Yosida theorem (Thm II.3.8), Lumer–Phillips theorem (Thm II.3.15). DOI: 10.1007/b97696.</li>
+<li>A. Pazy, <em>Semigroups of Linear Operators and Applications to Partial Differential Equations</em>, Applied Mathematical Sciences 44, Springer, 1983. Ch. 1: strongly continuous semigroups; Theorem 1.2.4 (density of $\mathcal{D}(A)$ via approximate identities); Theorem 1.4.3 (closedness of the generator). DOI: 10.1007/978-1-4612-5561-1.</li>
 <li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. II: Fourier Analysis, Self-Adjointness</em>, Academic Press, 1975. Ch. X.8: semigroups and their generators; connection to Stone's theorem via Wick rotation.</li>
-<li>E. Hille, <em>Functional Analysis and Semi-Groups</em>, AMS Colloquium Publications Vol. 31, 1948. Original development of semigroup generation theory for linear operators.</li>
-<li>G. Lumer and R. S. Phillips, "Dissipative operators in a Banach space," <em>Pacific J. Math.</em> <strong>11</strong> (1961), 679–698. The Lumer-Phillips theorem: dissipative operators with range condition generate contraction semigroups.</li>
+<li>E. Hille, <em>Functional Analysis and Semi-Groups</em>, American Mathematical Society Colloquium Publications, Vol. 31, 1948. Original development of semigroup generation theory for linear operators. DOI: 10.1090/coll/031.</li>
+<li>G. Lumer and R. S. Phillips, <em>Dissipative Operators in a Banach Space</em>, Pacific Journal of Mathematics 11 (1961), 679–698. Dissipative operators with the range condition generate contraction semigroups. DOI: 10.2140/pjm.1961.11.679.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bousso Covariant Entropy Bound — Egan-Lineweaver 2010 — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Bousso Covariant Entropy Bound and the Egan–Lineweaver Entropy Budget of the Observable Universe</h2>
+
+<p><em>Module:</em> <code>PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean</code>. This paper formalizes four benchmark measurements that test the Bousso covariant entropy bound (Bousso 1999) against the observable-universe entropy budget compiled by Egan &amp; Lineweaver (2010). Together they comprise a self-contained, sorry-free <em>holographic test rig</em>: the universe's total entropy ($\approx 3.1 \times 10^{104}\,k_B$ nats, dominated to $99.3\%$ by supermassive black holes), the Bousso ceiling at the cosmic event horizon ($\approx 2.6 \times 10^{122}\,k_B$), the SMBH dominance fraction, and the structural identity that a Schwarzschild horizon exactly saturates the bound.</p>
+
+<h2>1. Expository Introduction</h2>
+
+<p>One of the most surprising lessons of black-hole thermodynamics is that the maximum entropy a region of space can contain scales not with its volume, as one would naively expect from thermodynamic reasoning about gases of independent local degrees of freedom, but with its <em>area</em>. Bekenstein's 1973 calculation showed that a black hole of horizon area $A$ carries entropy</p>
+
+$$ S_{\mathrm{BH}} = \frac{A}{4 G \hbar} $$
+
+<p>(in units where $c = k_B = 1$), and a series of subsequent arguments — from the generalized second law to the holographic principle of 't Hooft and Susskind — promoted this area-law to a candidate <em>universal</em> bound on the information content of any spacetime region. The trouble is that Bekenstein's original bound $S \leq 2\pi R E$ presupposes a weakly gravitating system with a well-defined radius and energy, a setting that simply does not exist in strongly curved or cosmological spacetimes.</p>
+
+<p>Bousso's 1999 covariant entropy conjecture replaced these assumptions with a purely geometric construction. Given any spacelike 2-surface $B$ in a spacetime obeying the null energy condition, follow the future-directed null geodesics orthogonal to $B$ along whichever side has non-positive expansion; this generates a <em>light-sheet</em> $L(B)$, which one terminates whenever the expansion crosses zero. Bousso's claim is that the entropy flux $S(L)$ crossing this light-sheet satisfies</p>
+
+$$ S(L) \;\leq\; \frac{A(B)}{4 G \hbar}, $$
+
+<p>with no further assumption on the gravitational regime, on asymptotic structure, or on time symmetry. Flanagan, Marolf and Wald (2000) subsequently converted the conjecture into a theorem for classical matter sources by combining the null energy condition with the Raychaudhuri focusing identity. The Bousso bound has since become the standard formulation of the holographic principle for arbitrary spacetimes.</p>
+
+<p>For the physicist the bound poses two complementary experimental questions. <em>Where does the universe saturate it?</em> and <em>where does it sit relative to the bound now?</em> The first question has a clean answer: a Schwarzschild black hole is the canonical saturating geometry, since its horizon area $A = 16\pi M^2$ and its Bekenstein–Hawking entropy $S_{\mathrm{BH}} = 4\pi M^2$ satisfy $S_{\mathrm{BH}}/(A/4) = 1$ identically. The second question is the subject of the Egan–Lineweaver (2010) cosmological entropy audit: by summing the entropy carried by photons, neutrinos, stellar-mass black holes, supermassive black holes, dark matter and so on within the observable universe, they obtained $S_{\mathrm{univ}} \approx 3.1 \times 10^{104}\,k_B$ nats, revising upward earlier estimates by Frampton–Kephart–Ng (2008). Comparing this to the Bousso bound at the cosmic event horizon — $A/4 \approx 2.6 \times 10^{122}\,k_B$ — yields a saturation fraction of order $10^{-18}$: the observable universe sits eighteen orders of magnitude below the holographic ceiling.</p>
+
+<p>The Lean module formalizes these four numbers — universe entropy, cosmic-horizon bound, SMBH dominance fraction, and Schwarzschild saturation ratio — as rational-literal <code>Measurement</code> structures decorated with <code>TestablePrediction</code> instances and consistency theorems. Because the entropies span more than a hundred orders of magnitude, we work in $\log_{10}$ form throughout; <code>norm_num</code> can then verify all interval containments by elementary rational arithmetic. The result is a sorry-free, axiom-free, fully checked encoding of the Bousso–Egan–Lineweaver test, intended to play the same role in the holographic sector of PhysProof that the Bekenstein test plays for weakly-gravitating systems.</p>
+
+<h2>2. Mathematical Preliminaries: Light-Sheets and the Covariant Bound</h2>
+
+<p>We briefly recall the geometric ingredients required to state the Bousso bound precisely. Let $(M, g_{ab})$ be a Lorentzian 4-manifold and $B \subset M$ a spacelike 2-surface. At each point of $B$ there are four null directions orthogonal to $B$: two future-directed and two past-directed, distinguished by their orientation. To each such direction one associates the congruence of null geodesics emitted from $B$, and to each congruence one associates its <em>expansion</em> $\theta$, the logarithmic rate of change of the cross-sectional area along the geodesic affine parameter.</p>
+
+<div class="thm-env thm-definition">
+A <em>light-sheet</em> of $B$ is a null hypersurface $L$ generated by one of the four orthogonal congruences for which $\theta \leq 0$ everywhere on $L$, with $L$ terminated at any caustic where $\theta \to -\infty$ or where $\theta$ would cross zero.
+</div>
+
+<p>The non-positivity condition ensures that area is non-increasing along $L$, which by the focusing theorem follows automatically from the null energy condition $T_{ab} k^a k^b \geq 0$ for all null vectors $k^a$. Generically two of the four orthogonal directions yield admissible light-sheets; for a normal 2-surface (one bounding a spacelike region in a non-trapped patch of spacetime) these are the two ingoing directions.</p>
+
+<div class="thm-env thm-theorem">
+(Bousso 1999; Flanagan–Marolf–Wald 2000.) Let $(M, g)$ satisfy the null energy condition and admit a well-defined coarse-grained entropy current $s^a$ obeying standard hydrodynamic regularity. For any spacelike 2-surface $B$ with light-sheet $L$,
+$$ S(L) \;=\; \int_L s^a\, d\Sigma_a \;\leq\; \frac{A(B)}{4 G \hbar}. $$
+</div>
+
+<div class="thm-proof">
+The Flanagan–Marolf–Wald proof proceeds by parametrizing $L$ by affine parameter $\lambda \in [0, \lambda_*)$ along its generators and integrating the Raychaudhuri equation
+$$ \frac{d\theta}{d\lambda} = -\tfrac{1}{2}\theta^2 - \sigma_{ab}\sigma^{ab} - 8\pi G\, T_{ab}k^a k^b $$
+along each generator. The null energy condition makes the right-hand side manifestly non-positive, so $\theta$ is monotonically decreasing and the cross-sectional area $\mathcal{A}(\lambda)$ obeys $d\mathcal{A}/d\lambda \leq 0$. A separate hydrodynamic input (entropy current bounded by a multiple of the local stress-energy) then yields the integrated inequality after one application of the Cauchy–Schwarz step in Flanagan–Marolf–Wald §III. The complete argument lies outside the Lean module; for the purposes of this paper we treat the bound as an established background theorem and concentrate on its empirical consistency. $\square$
+</div>
+
+<p>In natural units $G = \hbar = c = k_B = 1$ the bound reads $S(L) \leq A(B)/4$, the form used throughout this module.</p>
+
+<h2>3. The Four Measurements</h2>
+
+<p>The module encodes four <code>Measurement</code> structures with rational-literal central values and uncertainties, all dimensionless (either log-of-ratio or pure ratio). We restate each, give the underlying physical reasoning, and pair it with the corresponding consistency theorem proved in Lean.</p>
+
+<h3>3.1 Egan–Lineweaver universe entropy</h3>
+
+<div class="thm-env thm-definition">
+The <em>Egan–Lineweaver universe entropy log</em> is the dimensionless measurement
+$$ \log_{10}\!\big(S_{\mathrm{univ}}/k_B\big) \;=\; 104.49 \,\pm\, 0.30. $$
+Equivalently, $S_{\mathrm{univ}} \approx 3.1 \times 10^{104}\,k_B$ nats.
+</div>
+
+<p>The Egan–Lineweaver audit decomposes $S_{\mathrm{univ}}$ into seven sectors: supermassive black holes ($\sim 10^{104.3}$), stellar-mass black holes ($\sim 10^{97.9}$), photons ($\sim 10^{89.6}$), neutrinos ($\sim 10^{89.5}$), relic gravitons ($\sim 10^{86}$), interstellar/intergalactic medium ($\sim 10^{81}$), and stars themselves ($\sim 10^{79}$). The SMBH contribution dominates by six orders of magnitude over the next-largest sector. The reported $0.3$ uncertainty in the log encapsulates the dominant systematic, namely the SMBH mass function at the upper end of the local SMBH census.</p>
+
+<h3>3.2 Cosmic-horizon Bousso bound</h3>
+
+<div class="thm-env thm-definition">
+The <em>cosmic-horizon Bousso bound log</em> is
+$$ \log_{10}\!\Big(\tfrac{A_{\mathrm{ceh}}}{4}\Big) \;=\; 122.41 \,\pm\, 0.10, $$
+where $A_{\mathrm{ceh}}$ is the proper area of the cosmic event horizon in Planck units under a $\Lambda\mathrm{CDM}$ cosmology fit to current data.
+</div>
+
+<p>In a spatially flat $\Lambda\mathrm{CDM}$ universe the cosmic event horizon asymptotes to the de Sitter horizon set by the cosmological constant $\Lambda$, with proper radius $r_{\mathrm{dS}} = \sqrt{3/\Lambda}$ and area $A_{\mathrm{dS}} = 4\pi r_{\mathrm{dS}}^2 = 12\pi/\Lambda$. Inserting the observed value $\Lambda \approx 1.1 \times 10^{-52}\,\mathrm{m}^{-2}$ and converting to Planck areas gives the reported $\log_{10}$ value. The $0.10$ uncertainty bundles the observational error on $\Lambda$ with the small redshift evolution between the present-day horizon and its de Sitter asymptote.</p>
+
+<h3>3.3 SMBH dominance fraction</h3>
+
+<div class="thm-env thm-definition">
+The <em>SMBH entropy dominance fraction</em> is the dimensionless ratio
+$$ f_{\mathrm{SMBH}} \;=\; S_{\mathrm{SMBH}}/S_{\mathrm{univ}} \;=\; 0.993 \,\pm\, 0.005. $$
+</div>
+
+<p>That nearly all of the universe's entropy is concentrated in a population of $\sim 10^9$ supermassive black holes is the headline of Egan–Lineweaver. The reason is dimensional: black-hole entropy scales as $M^2$, while every other entropy sector scales at most linearly in particle number. A single $10^9\,M_\odot$ SMBH carries entropy of order $10^{95}\,k_B$, comparable to the entropy of all CMB photons in the observable universe combined; a galactic census of such objects easily dominates the total.</p>
+
+<h3>3.4 Schwarzschild saturation ratio</h3>
+
+<div class="thm-env thm-definition">
+The <em>Schwarzschild Bousso saturation ratio</em> is
+$$ \rho_{\mathrm{Sch}} \;=\; \frac{S_{\mathrm{BH}}}{A/4} \;=\; 1 \quad (\text{exactly}). $$
+</div>
+
+<p>For a Schwarzschild black hole of mass $M$ the horizon is the 2-sphere at $r = 2M$ with area $A = 16\pi M^2$, and the Bekenstein–Hawking entropy is $S_{\mathrm{BH}} = A/4 = 4\pi M^2$. The saturation ratio is identically $1$ by construction. This measurement carries zero uncertainty and is the structural witness that the Bousso bound is <em>tight</em>: there exists a geometric configuration achieving equality.</p>
+
+<h2>4. Consistency Theorems</h2>
+
+<p>The four measurements feed a tower of consistency lemmas, each proved by <code>norm_num</code> after unfolding the rational-literal definitions. We collect the main ones here with full proofs.</p>
+
+<div class="thm-env thm-theorem">
+(Universe entropy lies strictly below the Bousso ceiling at $1\sigma$.) Even at the upper edge of the Egan–Lineweaver uncertainty band and the lower edge of the Bousso-bound uncertainty band,
+$$ \big(\log_{10} S_{\mathrm{univ}}\big)_{\!+1\sigma} \;<\; \big(\log_{10}(A/4)\big)_{\!-1\sigma}. $$
+</div>
+
+<div class="thm-proof">
+The upper $1\sigma$ edge of the universe entropy log is $104.49 + 0.30 = 104.79$; the lower $1\sigma$ edge of the Bousso bound log is $122.41 - 0.10 = 122.31$. We have $104.79 < 122.31$ as an inequality between rationals with denominator dividing $100$, which is the content of <code>universe_entropy_below_cosmic_horizon_bound</code>. The Lean proof unfolds the two <code>Measurement</code> definitions and discharges the comparison with <code>norm_num</code>. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+(Saturation margin.) The logarithmic gap between the Bousso ceiling and the actual universe entropy satisfies
+$$ \log_{10}\!\Big(\tfrac{A/4}{S_{\mathrm{univ}}}\Big) \;=\; 122.41 - 104.49 \;=\; 17.92 \;\geq\; 17. $$
+</div>
+
+<div class="thm-proof">
+This is the central-value gap; the proof in <code>bousso_saturation_margin_at_least_17</code> is the rational identity $12241/100 - 10449/100 = 1792/100 \geq 17$, discharged by <code>norm_num</code>. The physical interpretation is that the universe currently realises at most $\sim 10^{-17.92} \approx 1.2 \times 10^{-18}$ of the entropy permitted by the holographic ceiling. $\square$
+</div>
+
+<div class="thm-env thm-lemma">
+(SMBH dominance above $90\%$.) The central value $f_{\mathrm{SMBH}} = 0.993$ satisfies $f_{\mathrm{SMBH}} > 0.9$.
+</div>
+
+<div class="thm-proof">
+Rational comparison $993/1000 > 9/10 = 900/1000$, discharged by <code>norm_num</code> in <code>smbh_dominance_above_point_nine</code>. The $0.9$ threshold is the falsifiability anchor referenced in the Egan–Lineweaver text: a $\Lambda\mathrm{CDM}$ black-hole census predicts SMBH dominance well above $90\%$, so any future revision pushing $f_{\mathrm{SMBH}}$ below this level would constitute a serious challenge to the standard cosmological black-hole population. $\square$
+</div>
+
+<div class="thm-env thm-lemma">
+(Non-negativity of all four measurements.) Each of $\log_{10} S_{\mathrm{univ}}$, $\log_{10}(A/4)$, $f_{\mathrm{SMBH}}$, and $\rho_{\mathrm{Sch}}$ is $\geq 0$.
+</div>
+
+<div class="thm-proof">
+Pointwise rational comparisons against zero, each discharged by <code>norm_num</code>. The lemma <code>bousso_measurements_nonneg</code> assembles the four into a single conjunction; it functions as a basic sanity check that no sign convention has flipped between the input data and the formal encoding. $\square$
+</div>
+
+<h2>5. TestablePrediction Instances and Interval Containment</h2>
+
+<p>Each measurement is wrapped in a <code>TestablePrediction</code> instance pairing the measurement interval $[\mu - \sigma, \mu + \sigma]$ with a theoretical band. Verifying the instance amounts to showing that the measurement interval is contained in the theoretical band, which the module discharges with a uniform tactic pattern: unfold the <code>Measurement</code> projection, <code>push_cast</code>, and close two linear inequalities with <code>linarith</code>.</p>
+
+<div class="thm-env thm-theorem">
+(Four interval containments.) The following inclusions hold:
+$$
+\begin{aligned}
+[104.19,\,104.79] &\subseteq [100,\,125] \quad (\text{universe entropy}), \\
+[122.31,\,122.51] &\subseteq [120,\,125] \quad (\text{Bousso bound}), \\
+[0.988,\,0.998] &\subseteq [0.9,\,1] \quad (\text{SMBH dominance}), \\
+[1,\,1] &\subseteq [1,\,1] \quad (\text{Schwarzschild saturation}).
+\end{aligned}
+$$
+</div>
+
+<div class="thm-proof">
+Each interval is computed from the rational central value $\mu$ and rational uncertainty $\sigma$ of the corresponding <code>Measurement</code>, and each containment reduces to a pair of inequalities of rationals. The four Lean proofs (<code>universeEntropyEganLineweaverTest_consistent</code>, <code>cosmicHorizonBoussoBoundTest_consistent</code>, <code>smbhEntropyDominanceTest_consistent</code>, <code>schwarzschildBoussoSaturationTest_consistent</code>) are essentially identical: introduce a point $x$ in the measurement interval, unfold the rational endpoints, and apply <code>linarith</code>. The Schwarzschild instance is degenerate but worth noting — the theoretical band is itself the singleton $\{1\}$, reflecting the fact that the saturation identity is exact rather than approximate. $\square$
+</div>
+
+<h2>6. The Popper Falsifier</h2>
+
+<p>One of the design principles of the PhysProof validation layer is that every theoretical bound should come with an explicit falsifier — a precisely stated proposition whose verification would refute the bound. For Bousso at the cosmological scale, the falsifier is a hypothetical observation of universe entropy exceeding the cosmic-horizon ceiling.</p>
+
+<div class="thm-env thm-theorem">
+(Bousso falsifier.) Let $T$ be any proposition. If $T$ implies that the $1\sigma$ upper edge of the Egan–Lineweaver universe entropy log exceeds $123$, then $\neg T$.
+</div>
+
+<div class="thm-proof">
+The $1\sigma$ upper edge of the universe entropy log is $104.49 + 0.30 = 104.79$, which is far below $123$. Hence any $T$ implying the contrary leads, via the hypothesis $T \to 104.79 > 123$ and the verified rational inequality $104.79 \leq 123$, to a contradiction; we conclude $\neg T$. The Lean proof <code>bousso_falsifier_universe_entropy</code> unfolds the <code>Measurement</code> definition, applies <code>push_cast</code>, and closes with <code>linarith</code>. The intended reading: <em>any</em> empirical claim that pushes the observable universe across the holographic ceiling is, given the current measurement, simply false. $\square$
+</div>
+
+<p>The threshold $123$ is deliberately chosen just above the central Bousso log of $122.41$; one could tighten it to $122.31$ (the $1\sigma$ lower edge of the bound), but the looser threshold avoids dragging the bound's uncertainty into the falsifier statement and keeps the falsification criterion robust to small future revisions of the cosmic-horizon estimate.</p>
+
+<h2>7. The Schwarzschild Saturation Identity</h2>
+
+<p>The Schwarzschild measurement is qualitatively different from the other three: it does not record an observation but a theorem.</p>
+
+<div class="thm-env thm-theorem">
+(Schwarzschild exactly saturates Bousso.) For a Schwarzschild black hole of any mass $M > 0$,
+$$ \frac{S_{\mathrm{BH}}}{A/4} \;=\; 1. $$
+</div>
+
+<div class="thm-proof">
+The Schwarzschild horizon is the 2-sphere $\{r = 2M\}$ in standard coordinates, with proper area $A = 4\pi(2M)^2 = 16\pi M^2$. The Bekenstein–Hawking formula gives $S_{\mathrm{BH}} = A/(4 G \hbar) = 4\pi M^2$ in natural units. Hence $S_{\mathrm{BH}}/(A/4) = 4\pi M^2 / (4\pi M^2) = 1$, independently of $M$. The Lean lemma <code>schwarzschild_exactly_saturates_bousso</code> records this as an identity on the rational-literal saturation ratio, proved by <code>simp</code>. $\square$
+</div>
+
+<p>This structural fact is what makes Bousso's bound a <em>sharp</em> inequality: there exists a one-parameter family of geometries — the Schwarzschild family — that achieves equality for arbitrary mass. Any covariant entropy bound weaker than $A/4$ would fail to capture black-hole thermodynamics; any bound stronger than $A/4$ would be inconsistent with the Hawking–Bekenstein identity. The factor of $1/4$ is therefore not a convention but a physical constant of the theory.</p>
+
+<h2>8. The Long-Chain 4-Measurement Witness</h2>
+
+<p>The module culminates in a single theorem that threads all four measurements through their respective consistency checks at the $1\sigma$ worst corner of every uncertain quantity.</p>
+
+<div class="thm-env thm-theorem">
+(Bousso 4-measurement $1\sigma$ witness.) The following three statements hold jointly:
+$$
+\begin{aligned}
+\text{(i)}\quad & (\log_{10} S_{\mathrm{univ}})_{+1\sigma} \;<\; (\log_{10}(A/4))_{-1\sigma}, \\
+\text{(ii)}\quad & f_{\mathrm{SMBH}} - \sigma_{\mathrm{SMBH}} \;>\; 0.98, \\
+\text{(iii)}\quad & \rho_{\mathrm{Sch}} \;=\; 1.
+\end{aligned}
+$$
+</div>
+
+<div class="thm-proof">
+The Lean proof <code>bousso_long_chain_4_measurement_1sigma_witness</code> proceeds in five named steps:
+<ol>
+<li>Unfold the universe-entropy central value: $\log_{10} S_{\mathrm{univ}} = 10449/100$.</li>
+<li>Unfold the Bousso-bound central value: $\log_{10}(A/4) = 12241/100$.</li>
+<li>Unfold the SMBH dominance central value: $f_{\mathrm{SMBH}} = 993/1000$.</li>
+<li>Unfold the Schwarzschild saturation: $\rho_{\mathrm{Sch}} = 1$.</li>
+<li>Assemble the three-part conjunction: part (i) is delegated to <code>universe_entropy_below_cosmic_horizon_bound</code>; part (ii) reduces to $993/1000 - 5/1000 = 988/1000 > 98/100$, closed by <code>norm_num</code>; part (iii) is the unfolded identity from step 4.</li>
+</ol>
+The combined statement is a single quantifier-free 4-measurement assertion at the worst corner of every uncertain input; none of the smaller cross-references state it. $\square$
+</div>
+
+<p>The witness is the canonical "joint test" of the Bousso–Egan–Lineweaver picture: the universe sits safely below the holographic ceiling, supermassive black holes dominate even at pessimistic systematics, and the Schwarzschild geometry achieves the bound exactly. If any of the three components were ever to fail empirically, this single theorem would be the place to register the failure.</p>
+
+<h2>9. Discussion: Where Does This Fit in PhysProof?</h2>
+
+<p>The Bousso test rig is one of several modules in PhysProof's quantum-gravity validation layer that encode rigorously-derived bounds against observational data without invoking additional axioms. It complements three neighbouring strands of the project. First, the <em>Bekenstein</em> module formalizes the weakly-gravitating ancestor $S \leq 2\pi R E$, of which Bousso's bound is the covariant generalization; together they bracket the holographic story from the laboratory scale to the cosmological. Second, the <em>information-thermodynamic triangle</em> introduced in earlier sessions identifies a network of inequalities linking entropy, information, and energy at the microscopic scale; Bekenstein–Bousso–Casini (or, alternatively, Bekenstein–Bousso–Holevo) would extend this triangle to a <em>holographic tetrahedron</em> connecting weak-gravity, strong-gravity, and quantum-information bounds. Third, the present module supplies the cosmological anchor by encoding the only known dataset — Egan–Lineweaver 2010 — that audits the entire observable universe against the Bousso ceiling.</p>
+
+<p>Several physically interesting questions remain outside the scope of the present formalization. The Flanagan–Marolf–Wald proof of Bousso's bound from the null energy condition has not been mechanized; doing so would require a substantial library of pseudo-Riemannian geometry, the Raychaudhuri equation, and a hydrodynamic entropy current. The relationship between Bousso's bound and the quantum focusing conjecture of Bousso–Fisher–Leichenauer–Wall (2016), which sharpens the bound by adding a quantum correction, is likewise untouched. And the Egan–Lineweaver estimate itself, while it remains the best available cosmological entropy audit, predates a substantial body of post-2010 SMBH-census work; a future revision of the central value would propagate cleanly through the rational-literal encoding, requiring only updates to the <code>Measurement</code> fields and the trivial rational comparisons in the consistency proofs.</p>
+
+<p>The module's status, finally, is worth emphasising: <em>zero sorrys, zero axioms beyond the Lean kernel</em>. Every claim in the file — the four central values, the four uncertainties, the four interval containments, the saturation margin, the SMBH dominance threshold, the Popper falsifier, the Schwarzschild identity, and the long-chain witness — is checked by <code>norm_num</code> or <code>linarith</code> on rational data unfolded from the <code>Measurement</code> definitions. The encoding is thereby an example of what physics formalization at this scale looks like when the input data are themselves cleanly numerical: not the proof of a deep theorem but the construction of a verified <em>ledger</em> against which deeper theorems can be cross-referenced.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>R. Bousso, <em>A covariant entropy conjecture</em>, JHEP <strong>9907</strong> (1999) 004. <a href="https://arxiv.org/abs/hep-th/9905177">arXiv:hep-th/9905177</a>; doi:10.1088/1126-6708/1999/07/004.</li>
+<li>C. A. Egan and C. H. Lineweaver, <em>A larger estimate of the entropy of the universe</em>, ApJ <strong>710</strong>, 1825 (2010). <a href="https://arxiv.org/abs/0909.3983">arXiv:0909.3983</a>; doi:10.1088/0004-637X/710/2/1825.</li>
+<li>É. É. Flanagan, D. Marolf, and R. M. Wald, <em>Proof of classical versions of the Bousso entropy bound and of the generalized second law</em>, Phys. Rev. D <strong>62</strong>, 084035 (2000). <a href="https://arxiv.org/abs/hep-th/9908070">arXiv:hep-th/9908070</a>; doi:10.1103/PhysRevD.62.084035.</li>
+<li>J. D. Bekenstein, <em>Black holes and entropy</em>, Phys. Rev. D <strong>7</strong>, 2333 (1973). doi:10.1103/PhysRevD.7.2333.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

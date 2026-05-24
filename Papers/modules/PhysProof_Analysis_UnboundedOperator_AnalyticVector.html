@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytic Vectors & Nelson's Theorem — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Analytic Vectors and Nelson's Theorem</h2>
+
+<p>The passage from a symmetric operator on a convenient dense core to a bona fide self-adjoint operator on a Hilbert space is the most delicate analytic step in the construction of any quantum theory. For the Yang–Mills Hamiltonian $H_{\mathrm{YM}}$, this is not a technicality but the gateway to every observable of physical interest: the unitary time-evolution $e^{-itH_{\mathrm{YM}}}$ furnished by Stone's theorem, the spectral resolution $H_{\mathrm{YM}} = \int \lambda \, dE(\lambda)$ that gives meaning to "the mass gap is the distance from $0$ to the next point of $\sigma(H_{\mathrm{YM}})$", and the positivity-of-energy axiom in the Wightman framework. Without essential self-adjointness, the symbol $H_{\mathrm{YM}}$ refers to nothing more than a quadratic form defined on test states; with it, $H_{\mathrm{YM}}$ becomes a self-adjoint operator whose unique self-adjoint extension is fixed by the data on the core.</p>
+
+<p>Nelson's analytic-vector theorem (Nelson 1959) is the textbook route to discharge essential self-adjointness from natural cores arising in physics. Its hypothesis—that a dense subset of $\mathcal{H}$ consists of vectors whose orbits under $T$ admit a positive radius of convergence—is verifiable for the canonical choices $C_0^\infty(\mathbb{R}^d)$ (smooth compactly-supported functions), the Schwartz class $\mathcal{S}(\mathbb{R}^4)$, polynomial vectors on a Fock space, and the algebraic core spanned by lattice-localised states in a lattice gauge theory. This module formalises the abstract orbit data and the power-series machinery needed to invoke Nelson's theorem in PhysProof; the theorem itself is the contract that the Yang–Mills construction (Layer&nbsp;9, Wightman-axiom verification) ultimately calls.</p>
+
+<h2>The Setting: Unbounded Symmetric Operators</h2>
+
+<p>Let $\mathcal{H}$ be a complex Hilbert space and $T$ an <em>unbounded operator</em> on $\mathcal{H}$, presented in PhysProof as a $\mathbb{C}$-linear map $T \colon \mathcal{D}(T) \to \mathcal{H}$ whose domain $\mathcal{D}(T) \subseteq \mathcal{H}$ is a complex linear subspace. The operator $T$ is <em>symmetric</em> if</p>
+
+$$\langle \phi, T\psi \rangle = \langle T\phi, \psi \rangle \qquad \text{for all } \phi, \psi \in \mathcal{D}(T),$$
+
+<p>and <em>essentially self-adjoint</em> if its closure $\overline{T}$ satisfies $\overline{T} = \overline{T}{}^{*}$, equivalently if $T$ admits a unique self-adjoint extension. Symmetric operators are abundant in mathematical physics (any quadratic form with a real-valued kernel yields one); essentially self-adjoint operators are not, and verifying the upgrade is typically the single hardest analytic step in any rigorous construction.</p>
+
+<div class="thm-env thm-definition"><strong>Analytic vector (Nelson 1959).</strong> A vector $x \in \mathcal{D}(T^\infty) := \bigcap_{n \ge 0} \mathcal{D}(T^n)$ is called an <em>analytic vector</em> for $T$ if there exists $t > 0$ such that
+$$\sum_{n=0}^\infty \frac{\|T^n x\|}{n!}\, t^n < \infty.$$
+Equivalently, the formal Taylor series $\sum_n (it)^n T^n x / n!$ defining $e^{itT} x$ has a positive radius of convergence in the Hilbert-space norm.</div>
+
+<p>The textbook definition requires the iterated domain $\mathcal{D}(T^\infty)$, which in turn requires a recursive bookkeeping that Mathlib's <code>LinearPMap</code> does not natively carry. PhysProof sidesteps this by replacing the iterated-domain language with explicit <em>orbit data</em>: rather than asserting existence of $T^n x$ via recursion, we package the entire orbit $(T^n x)_n$ as a structure field, with each term explicitly in $\mathcal{D}(T)$ and the recursion built into the step relations.</p>
+
+<div class="thm-env thm-definition"><strong>Analytic orbit (PhysProof formulation).</strong> For an unbounded operator $T$ and a vector $x \in \mathcal{H}$, an <em>analytic orbit</em> $o = \mathrm{AnalyticOrbit}(T, x)$ consists of:
+<ol>
+<li>a sequence $(o_n)_{n \in \mathbb{N}} \subseteq \mathcal{H}$ with $o_0 = x$;</li>
+<li>witnesses $o_n \in \mathcal{D}(T)$ for every $n$;</li>
+<li>step relations $T(o_n) = o_{n+1}$ for every $n$;</li>
+<li>a radius $R > 0$ such that
+$$\sum_{n=0}^\infty \frac{\|o_n\|}{n!}\, R^n < \infty.$$</li>
+</ol>
+A vector $x$ is an <em>analytic vector</em> if $\mathrm{AnalyticOrbit}(T, x)$ is nonempty; the analytic vector set is denoted $\mathcal{A}(T)$. We say $T$ has a dense set of analytic vectors if $\overline{\mathcal{A}(T)} = \mathcal{H}$.</div>
+
+<p>This presentation is equivalent to Nelson's: from orbit data $(o_n, R)$ one recovers $o_n = T^n x$ by induction on the step relation, and conversely every standard analytic vector furnishes orbit data by setting $o_n := T^n x$. The advantage is purely formal: the structure-field witnesses replace the recursive subtype $\mathcal{D}(T^n)$, which has no canonical type-level expression in Mathlib's pointed-linear-map API.</p>
+
+<h2>The Algebraic Structure of $\mathcal{A}(T)$</h2>
+
+<p>Three closure properties make $\mathcal{A}(T)$ a complex linear subspace of $\mathcal{H}$ — a fact essential for the density hypothesis to be meaningful: density of a non-subspace is geometrically pathological, but density of a subspace is a routine criterion that can be transported across continuous linear maps.</p>
+
+<div class="thm-env thm-lemma">The zero vector is always analytic: $0 \in \mathcal{A}(T)$.</div>
+
+<div class="thm-proof">The constant-zero sequence $o_n \equiv 0$ satisfies $o_0 = 0$, $0 \in \mathcal{D}(T)$ (any submodule contains zero), and $T(0) = 0 = o_{n+1}$ by linearity of $T$. The summability series is identically zero, hence summable at any positive radius; set $R = 1$.</div>
+
+<div class="thm-env thm-lemma"><strong>Closure under scalar multiplication.</strong> If $x \in \mathcal{A}(T)$ and $c \in \mathbb{C}$, then $c \cdot x \in \mathcal{A}(T)$.</div>
+
+<div class="thm-proof">Given an orbit $(o_n, R)$ for $x$, set $o_n' := c \cdot o_n$. Step relations transport via linearity of $T$ on its domain; summability uses
+$$\sum_n \frac{\|c \cdot o_n\|}{n!} R^n = |c| \sum_n \frac{\|o_n\|}{n!} R^n < \infty,$$
+which is <code>Summable.mul_left</code> applied to the original series. The radius $R$ is preserved.</div>
+
+<div class="thm-env thm-lemma"><strong>Closure under addition.</strong> If $x, y \in \mathcal{A}(T)$, then $x + y \in \mathcal{A}(T)$.</div>
+
+<div class="thm-proof">Given orbits $(a_n, R_a)$ for $x$ and $(b_n, R_b)$ for $y$, set $c_n := a_n + b_n$ and $R := \min(R_a, R_b)$. Step relations and domain memberships transport by additivity of $T$ on $\mathcal{D}(T)$. For summability, the key observation is that each original series remains summable when the radius is shrunk: if $0 \le r \le R_a$ then
+$$\sum_n \frac{\|a_n\|}{n!} r^n \le \sum_n \frac{\|a_n\|}{n!} R_a^n < \infty$$
+by termwise comparison (the bound uses $r^n \le R_a^n$ from $0 \le r$). Triangle inequality then yields
+$$\frac{\|a_n + b_n\|}{n!} R^n \le \frac{\|a_n\|}{n!} R^n + \frac{\|b_n\|}{n!} R^n,$$
+and the sum of two summable series is summable.</div>
+
+<p>Together these give the <em>analytic submodule</em> $\mathcal{A}(T) \le \mathcal{H}$ as a genuine $\mathbb{C}$-linear subspace, and density is now the standard topological notion $\overline{\mathcal{A}(T)} = \mathcal{H}$.</p>
+
+<h2>The Candidate Unitary: $e^{itT}$ as a Power Series on the Orbit</h2>
+
+<p>The strategic heart of the Nelson construction is that, on each analytic vector, the formal expression $e^{itT} x$ can be interpreted literally as a norm-convergent power series. This series defines a one-parameter family of Hilbert-space valued functions $t \mapsto U(t) x$ on the dense subspace $\mathcal{A}(T)$, and the four-step retirement plan documented in the module's header turns this family into a strongly continuous one-parameter unitary group on $\mathcal{H}$, from which Stone's theorem recovers a self-adjoint generator that must coincide with the closure of $T$.</p>
+
+<p>The first step — absolute convergence of the series in the Hilbert space norm — is the load-bearing summability fact proved in the module.</p>
+
+<div class="thm-env thm-lemma"><strong>Power-series convergence on the orbit.</strong> Let $o$ be an analytic orbit for $T$ at $x$, with radius $R > 0$. For every $t \in \mathbb{C}$ with $|t| < R$, the series
+$$\sum_{n=0}^\infty \frac{t^n}{n!} \cdot o_n$$
+converges absolutely in $\mathcal{H}$.</div>
+
+<div class="thm-proof">By absolute convergence, it suffices to bound the norm series. Using $\|t^n / n!\| = |t|^n / n!$ and the natural-cast identity $\|(n!)_{\mathbb{C}}\| = (n!)_{\mathbb{R}}$ (an instance of <code>RCLike.norm_natCast</code>), the termwise norm computation collapses to
+$$\left\| \frac{t^n}{n!} \cdot o_n \right\| = \frac{\|o_n\|\, |t|^n}{n!}.$$
+The right-hand side is the analytic-orbit's absolute series evaluated at radius $|t| < R$, which is summable by the termwise comparison $|t|^n \le R^n$ (from $0 \le |t| \le R$) and the original $R$-summability. The edge case $t = 0$ is handled by allowing $r = 0$ in the radius-shrinking lemma.</div>
+
+<p>Define the <em>orbit evolution map</em>
+$$\mathrm{expOrbit}_o(t) := \sum_{n=0}^\infty \frac{t^n}{n!} \cdot o_n \in \mathcal{H},$$
+adopting Mathlib's convention that the <code>tsum</code> returns $0$ outside the convergence region. Inside the disc $|t| < R$, $\mathrm{expOrbit}_o(t)$ is the candidate $e^{itT} x$ value, with the imaginary unit absorbed into $t$ for technical convenience (the recovery of $e^{itT}$ vs.\ $e^{tT}$ involves only a relabeling).</p>
+
+<div class="thm-env thm-lemma"><strong>Initial value.</strong> $\mathrm{expOrbit}_o(0) = x$.</div>
+
+<div class="thm-proof">The series collapses to its $n = 0$ term: $0^0 / 0! \cdot o_0 = 1 \cdot x = x$. All higher terms vanish because $0^{n+1} = 0$.</div>
+
+<div class="thm-env thm-lemma"><strong>Compatibility with orbit operations.</strong> For analytic orbits $a, b$ on $x, y$ respectively and $c \in \mathbb{C}$,
+$$\mathrm{expOrbit}_{a+b}(t) = \mathrm{expOrbit}_a(t) + \mathrm{expOrbit}_b(t), \qquad \mathrm{expOrbit}_{c \cdot a}(t) = c \cdot \mathrm{expOrbit}_a(t),$$
+for all $t$ inside the relevant radii.</div>
+
+<div class="thm-proof">Both identities reduce to termwise smul-distributivity (<code>smul_add</code> and <code>smul_comm</code> respectively) and the linearity of the <code>HasSum</code> predicate under addition and constant scalar multiplication. The conversion <code>HasSum.tsum_eq</code> discharges the final equality between tsums.</div>
+
+<h2>Norm Bounds and the Continuity at the Origin</h2>
+
+<p>The closability step of the Nelson retirement (step 3 of the four-step plan) demands a uniform-in-$x$ norm bound on $\mathrm{expOrbit}_o(t)$ in order to extend the candidate $U(t)$ from $\mathcal{A}(T)$ to all of $\mathcal{H}$ by density. The first half of this bound is the dominated-series estimate:</p>
+
+<div class="thm-env thm-lemma"><strong>Norm bound on the evolution.</strong> For $|t| < R$,
+$$\|\mathrm{expOrbit}_o(t)\| \le \sum_{n=0}^\infty \frac{\|o_n\|\, |t|^n}{n!}.$$</div>
+
+<div class="thm-proof">Immediate from the norm-of-tsum inequality $\|\sum_n v_n\| \le \sum_n \|v_n\|$ (Mathlib's <code>norm_tsum_le_tsum_norm</code>, valid whenever the norm series is summable) and the termwise norm identity from the previous proof.</div>
+
+<p>The substantive step-2 content is the differentiability of $t \mapsto \mathrm{expOrbit}_o(t)$ at $t = 0$ with derivative $o_1 = T x$. This is the analytic identity</p>
+
+$$\frac{d}{dt} e^{itT} x \bigg|_{t=0} = i T x$$
+
+<p>(again with $i$ absorbed into $t$), interpreted formally as a Hilbert-space-valued limit. The proof uses a second-order Taylor remainder.</p>
+
+<div class="thm-env thm-lemma"><strong>Second-order remainder estimate.</strong> For $|t| < R$,
+$$\|\mathrm{expOrbit}_o(t) - x - t \cdot o_1\| \le \sum_{n=0}^\infty \frac{\|o_{n+2}\|\, |t|^{n+2}}{(n+2)!}.$$</div>
+
+<div class="thm-proof">Split the series at indices $n = 0, 1, \ge 2$ using <code>Summable.sum_add_tsum_nat_add</code> with $k = 2$. The first two terms evaluate to $(t^0/0!)\, o_0 = x$ and $(t^1/1!)\, o_1 = t \cdot o_1$ respectively, so subtracting $x + t \cdot o_1$ leaves the $n \ge 2$ tail tsum. Apply $\|{\cdot}\| \le \sum_n \|\cdot_n\|$ to the tail, using the shifted summability obtained from <code>summable_nat_add_iff 2</code>.</div>
+
+<div class="thm-env thm-theorem"><strong>First derivative at the origin.</strong> The evolution map $t \mapsto \mathrm{expOrbit}_o(t)$ is differentiable at $t = 0$ with derivative $o_1 = T x$.</div>
+
+<div class="thm-proof">By the little-$o$ characterisation of derivatives, we must show
+$$\mathrm{expOrbit}_o(t) - x - t \cdot o_1 = o(|t|) \quad \text{as } t \to 0.$$
+Fix $\varepsilon > 0$ and set $r := R/2$. By the second-order remainder estimate combined with the inner-tsum-comparison bound on $|t| \le r$,
+$$\|\mathrm{expOrbit}_o(t) - x - t \cdot o_1\| \le |t|^2 \cdot K, \quad K := \sum_{n=0}^\infty \frac{\|o_{n+2}\|\, r^n}{(n+2)!},$$
+which is finite by a power-of-$r$ regrouping of the original $R$-summability. Choose $|t| < \min(r, \varepsilon/(K+1))$; then $|t|^2 K \le |t| \cdot |t| (K+1) \le \varepsilon |t|$, completing the squeeze.</div>
+
+<div class="thm-env thm-lemma"><strong>Continuity on the open disc.</strong> The evolution $t \mapsto \mathrm{expOrbit}_o(t)$ is continuous on $\{ t \in \mathbb{C} : |t| < R \}$.</div>
+
+<div class="thm-proof">For any $r < R$, the Weierstrass M-test on the closed disc $|t| \le r$ yields uniform convergence of the Taylor series with dominating series $\sum_n \|o_n\| r^n / n! < \infty$. Each partial sum is a polynomial in $t$ (composed with constant smuls), hence continuous; the uniform limit of continuous functions is continuous. To extend to continuity at any interior point $t_0$ with $|t_0| < R$, choose $r \in (|t_0|, R)$ via <code>exists_between</code>; the closed disc of radius $r$ is a neighbourhood of $t_0$, and <code>ContinuousOn.continuousAt</code> closes.</div>
+
+<h2>The Shifted Orbit and the General-Time Derivative</h2>
+
+<p>For the full Stone-flavour reconstruction, the derivative formula must hold at every $t$ in the convergence disc, not only at $t = 0$:</p>
+
+$$\frac{d}{dt}\, \mathrm{expOrbit}_o(t) = \mathrm{expOrbit}_{o^{\mathrm{shift}}}(t), \qquad o^{\mathrm{shift}}_n := o_{n+1}.$$
+
+<p>The strategy is to interpret the term-by-term derivative of the original series as the orbit-evolution of a <em>shifted orbit</em>, with the same operator $T$ but starting at $o_1 = T x$ instead of $x$. Reindexing the formal series,</p>
+
+$$\frac{d}{dt} \sum_n \frac{t^n}{n!}\, o_n = \sum_{n \ge 1} \frac{t^{n-1}}{(n-1)!}\, o_n = \sum_{n \ge 0} \frac{t^n}{n!}\, o_{n+1} = \mathrm{expOrbit}_{o^{\mathrm{shift}}}(t).$$
+
+<p>The technical content is that the shifted orbit is itself an analytic orbit, with a possibly diminished but still positive radius.</p>
+
+<div class="thm-env thm-lemma"><strong>The shifted orbit is analytic at half-radius.</strong> Let $o$ be an analytic orbit for $T$ at $x$ with radius $R > 0$. The shifted sequence $o^{\mathrm{shift}}_n := o_{n+1}$ defines an analytic orbit for $T$ at $o_1 = T x$ with radius $R/2$.</div>
+
+<div class="thm-proof">Domain memberships and step relations transport directly from the original orbit at index $n+1$. The substantive content is the summability of the shifted absolute series at radius $R/2$:
+$$\sum_{n=0}^\infty \frac{\|o_{n+1}\|\, (R/2)^n}{n!} < \infty.$$
+Writing $S := \sum_n \|o_n\| R^n / n!$ for the original total mass and using $\|o_{n+1}\| R^{n+1} / (n+1)! \le S$ (each nonneg term is bounded by the total), one obtains termwise
+$$\frac{\|o_{n+1}\|\, (R/2)^n}{n!} \le \frac{S}{R} \cdot (n+1) \cdot (1/2)^n.$$
+The dominating series $\sum_n (n+1) (1/2)^n$ is summable by <code>summable_pow_mul_geometric_of_norm_lt_one</code> (the geometric series with polynomial weight at base $1/2$). Why the halving is essential: the polynomial factor $(n+1)$ introduced by $(n+1)! = (n+1) \cdot n!$ must be absorbed by geometric decay, and the ratio $(R/2 \cdot R^{-1})^n = 2^{-n}$ provides exactly the geometric margin.</div>
+
+<p>This is the entry point to step 2's general-$t$ continuation. The differentiability identity
+$$\frac{d}{dt}\,\mathrm{expOrbit}_o(t) = \mathrm{expOrbit}_{o^{\mathrm{shift}}}(t)$$
+on the half-radius disc is then a translation of the at-zero derivative theorem applied to $\mathrm{expOrbit}_o(t + h) = \mathrm{expOrbit}_{o^{\langle t \rangle}}(h)$, where $o^{\langle t \rangle}$ is the orbit reanchored at $\mathrm{expOrbit}_o(t)$ — a construction whose Lean formalisation occupies the remainder of the file's body.</p>
+
+<h2>Nelson's Theorem: Status and Open Problem</h2>
+
+<p>The four-step retirement plan documented in the module header — power-series convergence, $e^{itT}$-curve differentiability, closability, and Stone-reconstruction — represents the canonical Reed–Simon proof of Nelson's theorem, broken into Lean-sized atomic obligations. Steps 1 and parts of step 2 (continuity, derivative at zero, the shifted orbit) are discharged in this module. The full theorem itself is stated as a <em>principled named axiom</em>:</p>
+
+<div class="thm-open-problem" data-difficulty="hard"><span class="difficulty-badge">hard</span><strong>Nelson's analytic-vector theorem (PhysProof axiom <code>nelson_analytic_vector_ess_self_adjoint_axiom</code>).</strong>
+<p><em>Statement.</em> Let $T$ be a symmetric unbounded operator on a complex Hilbert space $\mathcal{H}$, and suppose the set of analytic vectors $\mathcal{A}(T)$ is dense in $\mathcal{H}$. Then $T$ is essentially self-adjoint.</p>
+
+<p><em>Known approaches.</em> The standard proof (Reed–Simon Vol. II, Theorem X.39; Nelson 1959; Schmüdgen 2012, Ch. 7) is the Stone-route argument formalised in this file's retirement plan:</p>
+<ol>
+<li><strong>Power-series convergence (~80 LOC).</strong> Establish absolute convergence of $\sum_n (it)^n / n! \cdot T^n x$ for every analytic vector $x$ and every $|t| < R(x)$. <em>Discharged in this module</em> as <code>AnalyticOrbit.summable_complex_smul</code>.</li>
+<li><strong>$e^{itT}$-curve differentiability (~120 LOC).</strong> Show the candidate $t \mapsto U(t) x$ defined as the series sum is differentiable in $t$ with $(d/dt) U(t) x = i T U(t) x$ on the analytic-vector core. <em>Partially discharged</em>: continuity on the convergence disc, derivative at zero, and the shifted-orbit reindexing of the formal derivative are in place; the general-$t$ derivative formula remains.</li>
+<li><strong>Closability and isometry (~60 LOC).</strong> Use symmetry of $T$ to show $\|U(t) x\|^2 = \|x\|^2$ on the dense core (by $(d/dt) \|U(t)x\|^2 = 2 \operatorname{Re} \langle U(t)x, iT U(t)x \rangle = 0$ from symmetry). Extend $U(t)$ to all of $\mathcal{H}$ by density and isometry.</li>
+<li><strong>Stone-reconstruction (~80 LOC).</strong> Apply Stone's theorem (PhysProof module <code>Analysis/UnboundedOperator/StoneTheorem.lean</code>) to the strongly continuous one-parameter unitary group $\{U(t)\}$, recovering a self-adjoint generator $A$ with $U(t) = e^{itA}$. The dense-analytic-vector hypothesis forces $A \supseteq T$, and self-adjointness of $A$ combined with symmetry of $T$ implies $A = \overline{T}$, i.e.\ $T$ is essentially self-adjoint.</li>
+</ol>
+
+<p><em>Why this is hard.</em> Each step requires substantial unbounded-operator machinery beyond Mathlib's current API: closability of pointed linear maps, the spectral theorem inside Stone's theorem, and the deficiency-index calculus relating self-adjoint extensions to closability. Mathlib provides the bounded power-series infrastructure (<code>FormalMultilinearSeries</code>, <code>HasFPowerSeriesAt</code>) but no unbounded-operator analytic-vector calculus; PhysProof's <code>UnboundedOperator</code> abstraction (a $\mathbb{C}$-linear map with a domain submodule) was specifically designed to enable the orbit-data construction.</p>
+
+<p>The total estimated cost is ${\sim}360$ LOC across this file plus dependencies; the present module's ${\sim}600$ LOC discharge the orbit-and-power-series scaffold (steps 1 and partial step 2). The retirement of the axiom remains an open in-house build target, tracked in the Yang–Mills construction charter (Layer 1).</p>
+
+<p><em>Connection to Yang–Mills.</em> Both the lattice approximation ($C_0^\infty$ states with cylindrical compactly-supported wave-functionals on finite-volume configurations) and the continuum action (Schwartz states on $\mathbb{R}^4$ paired with the formal quadratic form of $H_{\mathrm{YM}}$) furnish candidate dense cores of analytic vectors. The verification that these are indeed analytic vectors — i.e., that the bounds $\|H_{\mathrm{YM}}^n \psi\| \le C^n n!^\alpha$ hold for $\alpha \le 1$ with $\psi$ in the chosen core — is itself a nontrivial nonperturbative estimate (it is, after all, a control on all moments of the energy distribution in $\psi$). Once verified, the axiom delivers essential self-adjointness of $H_{\mathrm{YM}}$ on the chosen core; Stone's theorem then provides $U(t) = e^{-it H_{\mathrm{YM}}}$ on all of $\mathcal{H}$; and the spectral theorem makes the inequality $\sigma(H_{\mathrm{YM}}) \setminus \{0\} \subseteq [\Delta, \infty)$ — the mass gap — a definite mathematical statement rather than a heuristic.</p>
+</div>
+
+<h2>Module-Level Sanity Checks</h2>
+
+<p>Two basic facts close the module's algebraic content and demonstrate the orbit calculus on the trivial regime:</p>
+
+<div class="thm-env thm-lemma"><strong>The zero evolution.</strong> For the canonical zero orbit on $T$, $\mathrm{expOrbit}_0(t) = 0$ for every $t \in \mathbb{C}$.</div>
+
+<div class="thm-proof">Each term of the series is $(t^n/n!) \cdot 0 = 0$, and the tsum of zeros is zero.</div>
+
+<p>Finite-dimensional sanity check (intended as a module-level test, not yet present in the Lean file): on $\mathcal{H} = \mathbb{C}^2$ with $T$ a real diagonal matrix $\mathrm{diag}(\lambda_1, \lambda_2)$ (symmetric, bounded), every vector $x = (x_1, x_2)$ is an analytic vector with infinite radius of convergence. The orbit evolution evaluates explicitly to $\mathrm{expOrbit}_o(t) = (e^{t\lambda_1} x_1, e^{t\lambda_2} x_2)$, matching the bounded functional calculus. The axiom holds trivially in this regime — every bounded symmetric operator is self-adjoint — and the orbit-data presentation reduces to standard finite-dimensional matrix exponentials.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>E. Nelson, <em>Analytic vectors</em>, Annals of Mathematics <strong>70</strong> (1959), 572–615. <a href="https://doi.org/10.2307/1970331">doi:10.2307/1970331</a>. Original paper introducing the analytic-vector criterion for essential self-adjointness of symmetric operators on a Hilbert space.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. II: Fourier Analysis, Self-Adjointness</em>, Academic Press, 1975. <a href="https://doi.org/10.1016/B978-0-12-585002-5.X5001-8">doi:10.1016/B978-0-12-585002-5.X5001-8</a>. Chapter X §6: analytic vectors; Theorem X.39 (Nelson's analytic-vector theorem); Theorem X.40 (the analytic dominated convergence theorem).</li>
+<li>K. Schmüdgen, <em>Unbounded Self-adjoint Operators on Hilbert Space</em>, Graduate Texts in Mathematics 265, Springer, 2012. <a href="https://doi.org/10.1007/978-94-007-4753-1">doi:10.1007/978-94-007-4753-1</a>. Chapter 7: analytic vectors and Nelson's theorem; relationship to deficiency indices and self-adjoint extensions.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

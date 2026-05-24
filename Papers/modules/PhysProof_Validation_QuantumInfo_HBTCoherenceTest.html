@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanbury Brown-Twiss — g²(0) Photon Statistics Benchmarks — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Hanbury Brown–Twiss Coherence: $g^{(2)}(0)$ as the Photon-Statistics Discriminator</h2>
+
+<p>The second-order coherence function $g^{(2)}(\tau)$ is the single most decisive diagnostic that quantum optics offers for telling classical light from non-classical light. Evaluated at zero time delay, $g^{(2)}(0)$ collapses a century of theoretical controversy about the nature of the electromagnetic field into a single dimensionless number. A measurement of $g^{(2)}(0) < 1$ cannot be reproduced by any classical wave theory of light, no matter how cleverly one chooses the intensity distribution — it is a Cauchy–Schwarz violation in the space of classical intensity moments, and it can only be explained by treating the field as a quantized object whose excitations are individually counted photons.</p>
+
+<p>This module, <code>HBTCoherenceTest.lean</code>, formalizes the three canonical values of $g^{(2)}(0)$ as machine-checked rational literals inside the PhysProof <code>TestablePrediction</code> framework: the thermal-light bunching value $g^{(2)}(0) = 2$ (Glauber 1963), the coherent-state Poisson value $g^{(2)}(0) = 1$ (laser / Glauber coherent state $|\alpha\rangle$), and the Beveratos et al. (2002) nitrogen-vacancy diamond benchmark $g^{(2)}(0) \approx 0.07 \pm 0.02$ — the canonical solid-state single-photon source operating stably at room temperature. Around these three numbers we build five theorems: a strict coherence hierarchy, universal non-negativity, the cross-reference inequality witnessing the Cauchy–Schwarz violation, a Popper-style falsifier ruling out $g^{(2)}(0) < 0$ on physical grounds, and a long-chain reasoning theorem that quantifies the margin by which even the Beveratos $1\sigma$ upper edge is non-classical. There are zero <code>sorry</code> placeholders and zero non-kernel axioms.</p>
+
+<p>The physical stakes are not merely terminological. When Hanbury Brown and Twiss reported in 1956 that photons from a thermal source arrive in temporally correlated bunches, the result was so contrary to the then-prevailing semi-classical intuition that several leading physicists publicly insisted the experiment had to be wrong. It took Glauber's 1963 quantum theory of optical coherence — which won him the Nobel Prize in 2005 — to put the result on a sound footing and reveal that $g^{(2)}(0) = 2$ is in fact <em>definitional</em> for chaotic light. Two decades later, Kimble, Dagenais, and Mandel completed the conceptual triangle by observing $g^{(2)}(0) < 1$ in resonance fluorescence from a single sodium atom: the first experimental signature that the electromagnetic field is, in the truest sense, granular.</p>
+
+<h2>Expository overview: what $g^{(2)}(0)$ measures and why three numbers suffice</h2>
+
+<p>For a stationary light field of intensity $I(t)$ the normalized second-order coherence function at zero delay is
+$$g^{(2)}(0) \;=\; \frac{\langle I^2(t) \rangle}{\langle I(t) \rangle^2}.$$
+The quantum-mechanical version replaces classical intensity by the normal-ordered photon-number correlator,
+$$g^{(2)}(0) \;=\; \frac{\langle :\!\hat{n}(t)\hat{n}(t)\!:\rangle}{\langle \hat{n}(t)\rangle^2} \;=\; \frac{\langle \hat{a}^\dagger \hat{a}^\dagger \hat{a}\, \hat{a}\rangle}{\langle \hat{a}^\dagger \hat{a}\rangle^2} \;=\; \frac{\langle \hat{n}(\hat{n}-1)\rangle}{\langle \hat{n}\rangle^2}.$$
+The crucial subtraction $\hat{n}(\hat{n}-1)$ arises because the photodetection process is destructive: registering one photon removes it, so the joint probability of detecting two photons is $\langle \hat{n}(\hat{n}-1)\rangle$ rather than $\langle \hat{n}^2\rangle$. The denominator is the square of the mean rate, so $g^{(2)}(0)$ is the ratio of the actual joint detection probability to the Poisson-independent prediction.</p>
+
+<p>Three values are canonical because they correspond to three physically distinct regimes of photon statistics:</p>
+
+<p><strong>Thermal (chaotic) light, $g^{(2)}(0) = 2$.</strong> A blackbody radiator, a discharge lamp, the sun. The photon-number distribution in a single mode is geometric (Bose–Einstein), $P(n) = \bar{n}^n/(1+\bar{n})^{n+1}$. A direct computation gives $\langle n(n-1)\rangle = 2\bar{n}^2$, hence $g^{(2)}(0) = 2$. Equivalently, the Gaussian moment theorem applied to the thermal field yields $\langle I^2\rangle = 2\langle I\rangle^2$. The two-fold enhancement is the photon-bunching signature.</p>
+
+<p><strong>Coherent state $|\alpha\rangle$, $g^{(2)}(0) = 1$.</strong> The idealized output of a laser well above threshold. Since $\hat{a}|\alpha\rangle = \alpha|\alpha\rangle$, the normal-ordered moment factorizes: $\langle\alpha|\hat{a}^\dagger\hat{a}^\dagger\hat{a}\,\hat{a}|\alpha\rangle = |\alpha|^4 = \langle\hat{n}\rangle^2$. Photon arrivals are Poisson-independent.</p>
+
+<p><strong>Non-classical light, $g^{(2)}(0) < 1$.</strong> Single-photon emitters, squeezed vacuum, Fock states. For an ideal one-photon state $|1\rangle$ one has $\hat{n}(\hat{n}-1)|1\rangle = 0$, hence $g^{(2)}(0) = 0$. Any realistic emitter has $g^{(2)}(0) > 0$ because of dark counts, multi-photon background, and time-resolution limits, but $g^{(2)}(0) < 1/2$ is the operational definition of a "good" single-photon source. Beveratos et al. achieved $g^{(2)}(0) \approx 0.07$ from a single nitrogen-vacancy color center in diamond — fully an order of magnitude below the Poisson floor.</p>
+
+<p>The classical / quantum boundary at $g^{(2)}(0) = 1$ is sharp: by the Cauchy–Schwarz inequality applied to the (necessarily non-negative) classical intensity, $\langle I^2\rangle \ge \langle I\rangle^2$, so any classical wave field has $g^{(2)}(0) \ge 1$. A measurement that places the value strictly below 1 — with statistical confidence — is therefore not just <em>evidence for</em> the quantum nature of light but a logical <em>refutation</em> of the classical wave hypothesis.</p>
+
+<h2>Survey: the formal structure of the module</h2>
+
+<p>PhysProof's <code>Measurement</code> structure carries an experiment name, source citation, DOI, year, central value, uncertainty (with a proof of non-negativity), and a physical <code>Dimension</code>. Because $g^{(2)}(0)$ is a ratio of intensity moments, it is <code>Dimension.dimensionless</code> by construction. Each of the three canonical values becomes a top-level <code>def</code>; each is then wrapped into a <code>TestablePrediction</code> typeclass instance binding the measurement to its theoretical bound interval.</p>
+
+<div class="thm-env thm-definition">
+<strong>Thermal benchmark.</strong> The Glauber 1963 thermal-light value is encoded as
+$$\texttt{hbt\_thermal\_g2\_zero}.\mathrm{value} \;=\; 2, \qquad \texttt{uncertainty} \;=\; 0,$$
+with theoretical bound $[2,2]$ — definitional, hence uncertainty-free at the level of the model.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>Coherent benchmark.</strong> The Glauber-coherent-state value is
+$$\texttt{hbt\_coherent\_g2\_zero}.\mathrm{value} \;=\; 1, \qquad \texttt{uncertainty} \;=\; 0,$$
+with theoretical bound $[1,1]$.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>Beveratos 2002 N–V benchmark.</strong> The single-photon N–V diamond measurement is
+$$\texttt{beveratos\_2002\_nv\_g2\_zero}.\mathrm{value} \;=\; \tfrac{7}{100}, \qquad \texttt{uncertainty} \;=\; \tfrac{2}{100},$$
+with theoretical bound $[0, 3/10]$ encompassing the entire single-photon antibunching regime $g^{(2)}(0) < 1/2$ with margin.
+</div>
+
+<p>From these definitions the module proves three value lemmas (each value-field coerces correctly to $\mathbb{R}$), a strict hierarchy, universal non-negativity, the non-classical inequality, three consistency theorems for the <code>TestablePrediction</code> instances, a Popper-style falsifier, a classical / quantum boundary partition, and a long-chain reasoning theorem.</p>
+
+<div class="thm-env thm-theorem">
+<strong>Strict coherence hierarchy.</strong> In the reals,
+$$\texttt{beveratos\_2002\_nv\_g2\_zero}.\mathrm{value} \;<\; \texttt{hbt\_coherent\_g2\_zero}.\mathrm{value} \;<\; \texttt{hbt\_thermal\_g2\_zero}.\mathrm{value}.$$
+Numerically: $0.07 < 1 < 2$. The middle term is the classical Cauchy–Schwarz floor; the left inequality is the non-classicality witness, the right inequality the thermal upper reference.
+</div>
+
+<div class="thm-proof">
+Both inequalities reduce, after <code>simp only</code> unfolding the three definitions, to closed rational comparisons $7/100 < 1$ and $1 < 2$, which <code>norm_num</code> discharges. $\Box$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Universal non-negativity.</strong> Each of the three central values is non-negative as a real number,
+$$0 \le 2, \quad 0 \le 1, \quad 0 \le \tfrac{7}{100}.$$
+This reflects the underlying mathematical structure: $g^{(2)}(0)$ is a quotient of a non-negative moment $\langle \hat{n}(\hat{n}-1)\rangle \ge 0$ (for any density matrix) by a positive denominator $\langle\hat{n}\rangle^2 > 0$ (assuming the mode is populated).
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Cauchy–Schwarz violation by the Beveratos value.</strong> The Beveratos central value $0.07$ is strictly less than the coherent-state classical floor of $1$. Equivalently, no classical intensity distribution $p(I)$ on $[0,\infty)$ exists such that $\int I^2 p(I)\,dI / (\int I p(I)\,dI)^2 = 0.07$.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Popper falsifier.</strong> The measurement <code>beveratos_2002_nv_g2_zero</code> is not consistent with the theoretical interval $(-\infty, -1/10]$. That is, the value $7/100$ does not lie in $(-\infty, -1/10]$, so any future hypothetical bound predicting $g^{(2)}(0) \le -0.1$ is refuted by the existing measurement.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Classical / quantum partition.</strong> As rational numbers,
+$$\texttt{beveratos}.\mathrm{value} \in [0,1), \qquad \texttt{coherent}.\mathrm{value} \in [1,1], \qquad \texttt{thermal}.\mathrm{value} \in [1,\infty).$$
+The three values exactly partition into the non-classical half-line, the boundary, and the classical half-line — the Cauchy–Schwarz dichotomy made concrete.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Long-chain reasoning: the $1\sigma$ upper edge is still non-classical.</strong> The composite inequality
+$$\texttt{beveratos}.\mathrm{value} + \texttt{beveratos}.\mathrm{uncertainty} \;<\; \texttt{coherent}.\mathrm{value} \;\le\; \texttt{thermal}.\mathrm{value}$$
+holds, with explicit margin $1 - (0.07 + 0.02) = 0.91$.
+</div>
+
+<h2>Full proofs</h2>
+
+<p>We collect here the mathematical content behind the Lean tactics, written in the language of an analyst rather than a tactic script. The Lean source itself uses <code>simp</code>, <code>norm_num</code>, and structural rewrites; the substance is in the numerical content of the canonical values.</p>
+
+<div class="thm-env thm-lemma">
+<strong>Thermal value lemma.</strong> The real coercion of $\texttt{hbt\_thermal\_g2\_zero}.\mathrm{value}$ equals $2$.
+</div>
+
+<div class="thm-proof">
+The field <code>value</code> of the record <code>hbt_thermal_g2_zero</code> is, by definition, the rational literal $2$. Coercion $\mathbb{Q} \hookrightarrow \mathbb{R}$ sends $2_\mathbb{Q}$ to $2_\mathbb{R}$. The Lean proof is a single <code>simp [hbt_thermal_g2_zero]</code>. $\Box$
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>Coherent value lemma.</strong> The real coercion of $\texttt{hbt\_coherent\_g2\_zero}.\mathrm{value}$ equals $1$.
+</div>
+
+<div class="thm-proof">
+Identical to the thermal lemma with literal $1$. $\Box$
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>Beveratos value lemma.</strong> The real coercion of $\texttt{beveratos\_2002\_nv\_g2\_zero}.\mathrm{value}$ equals $7/100$.
+</div>
+
+<div class="thm-proof">
+The <code>value</code> field is the rational $7/100$. The coercion is computable in the kernel; <code>simp</code> with the definition unfolds the record projection. $\Box$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Strict coherence hierarchy, re-stated).</strong> $\tfrac{7}{100} < 1 < 2$.
+</div>
+
+<div class="thm-proof">
+After unfolding the three record definitions to their <code>value</code> projections, the goal becomes the conjunction $(7/100 < 1) \wedge (1 < 2)$. Each conjunct is a closed rational comparison that <code>norm_num</code> decides; concretely, $7/100 < 1 \iff 7 < 100$ and $1 < 2$. $\Box$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Cauchy–Schwarz background, mathematical justification).</strong> For any classical probability measure $\mu$ on $[0,\infty)$ with $\int I\,d\mu < \infty$ and $\int I\,d\mu > 0$,
+$$\frac{\int I^2 \,d\mu}{\left(\int I\,d\mu\right)^2} \;\ge\; 1.$$
+</div>
+
+<div class="thm-proof">
+By the Cauchy–Schwarz inequality applied to the functions $I \mapsto I$ and $I \mapsto 1$ with respect to the measure $\mu$,
+$$\left(\int I\,d\mu\right)^2 \;=\; \left(\int I \cdot 1 \,d\mu\right)^2 \;\le\; \left(\int I^2 \,d\mu\right)\left(\int 1 \,d\mu\right) \;=\; \int I^2 \,d\mu,$$
+using $\int d\mu = 1$ since $\mu$ is a probability measure. Dividing through by $(\int I\,d\mu)^2 > 0$ gives the claim. Equality holds iff $I$ is $\mu$-almost-everywhere constant — i.e. only for a deterministic intensity, which corresponds in the quantum theory to the coherent-state limit. Hence $g^{(2)}_{\mathrm{classical}}(0) \ge 1$, with equality saturated by the coherent state, and the Beveratos value $0.07$ is a strict violation. $\Box$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Popper falsifier, expanded).</strong> If $S \subseteq \mathbb{R}$ is the interval $(-\infty, -1/10]$ and $M = \texttt{beveratos\_2002\_nv\_g2\_zero}$, then $M$ is not consistent with $S$.
+</div>
+
+<div class="thm-proof">
+The predicate $M.\mathrm{consistentWith}(S)$ is defined to mean that every point of the measurement interval $[M.\mathrm{value} - M.\mathrm{uncertainty},\, M.\mathrm{value} + M.\mathrm{uncertainty}]$ lies in $S$. Suppose for contradiction that $M$ were consistent with $S$. PhysProof's <code>value_mem_interval</code> guarantees that $M.\mathrm{value}$ itself lies in its own measurement interval, so we would obtain $M.\mathrm{value} \in S$, i.e. $7/100 \le -1/10$. But $7/100 + 1/10 = 17/100 > 0$, a contradiction. The Lean proof uses <code>simp [Set.mem_Iic, beveratos_2002_nv_g2_zero]</code> to reduce to $7/100 \le -1/10$, then <code>norm_num</code> rejects this rational inequality. $\Box$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Long-chain reasoning, full argument).</strong>
+$$\frac{7}{100} + \frac{2}{100} \;<\; 1 \;\le\; 2.$$
+</div>
+
+<div class="thm-proof">
+The proof proceeds in four named chain-steps that the Lean source exposes as <code>have</code> bindings:
+<ol>
+<li><em>Step 1 — coherent boundary.</em> The classical Cauchy–Schwarz floor (Glauber 1963) gives $g^{(2)}_{\mathrm{classical}}(0) \ge 1$ with the coherent state exactly saturating this bound: $\texttt{hbt\_coherent\_g2\_zero}.\mathrm{value} = 1$.</li>
+<li><em>Step 2 — Beveratos central value.</em> The 2002 N–V experiment reports $\texttt{beveratos\_2002\_nv\_g2\_zero}.\mathrm{value} = 7/100$.</li>
+<li><em>Step 3 — thermal upper reference.</em> The Glauber chaotic-light value $\texttt{hbt\_thermal\_g2\_zero}.\mathrm{value} = 2$ frames the hierarchy from above.</li>
+<li><em>Step 4 — Beveratos uncertainty.</em> $\texttt{beveratos\_2002\_nv\_g2\_zero}.\mathrm{uncertainty} = 2/100$.</li>
+</ol>
+Substituting all four identities into the goal turns it into the closed rational conjunction
+$$\Bigl(\tfrac{7}{100} + \tfrac{2}{100} < 1\Bigr) \;\wedge\; \bigl(1 \le 2\bigr),$$
+i.e. $9/100 < 1$ and $1 \le 2$. Both are dispatched by <code>norm_num</code>. The non-classicality margin is $1 - 9/100 = 91/100$; the Beveratos $1\sigma$ <em>upper</em> edge is still below the classical floor by $0.91$, which means that even the most conservative interpretation of the measurement violates Cauchy–Schwarz — the non-classical character is robust, not borderline. $\Box$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Consistency of the three <code>TestablePrediction</code> instances).</strong> Each of <code>HBTThermalTest</code>, <code>HBTCoherentTest</code>, and <code>Beveratos2002NVTest</code> is consistent: its measurement interval lies entirely inside the declared theoretical bound.
+</div>
+
+<div class="thm-proof">
+For each instance, <code>Measurement.consistentWith_Icc_iff</code> reduces consistency with $\mathrm{Icc}(a,b)$ to the conjunction $(a \le \mathrm{value} - \mathrm{uncertainty}) \wedge (\mathrm{value} + \mathrm{uncertainty} \le b)$.
+<ul>
+<li>Thermal: $\mathrm{Icc}(2,2)$, value $= 2$, uncertainty $= 0$. Both edges collapse to $2 \le 2$, true.</li>
+<li>Coherent: $\mathrm{Icc}(1,1)$, value $= 1$, uncertainty $= 0$. Both edges collapse to $1 \le 1$, true.</li>
+<li>Beveratos: $\mathrm{Icc}(0, 3/10)$, value $= 7/100$, uncertainty $= 2/100$. Need $0 \le 5/100$ (trivial) and $9/100 \le 30/100$ (trivial).</li>
+</ul>
+Each closes by <code>norm_num</code> after the definitional unfolds. $\Box$
+</div>
+
+<h2>Connections to other PhysProof validation modules</h2>
+
+<p>The HBT $g^{(2)}(0)$ benchmark sits at a structural pivot in the validation graph. <code>BellTest.lean</code> and <code>CHSHLoopholeFreeTest.lean</code> formalize <em>spatial</em> non-classical correlations — the violation of local-realist bounds across pairs of separated detectors. The present file formalizes the <em>temporal</em> analog: a single detector pair (or a Hanbury Brown–Twiss intensity interferometer using a 50:50 beam-splitter and two coincident detectors) probes the autocorrelation of a single beam as a function of inter-arrival time. The two non-classicality signatures are complementary: a Bell-inequality violation requires entanglement between distinguishable subsystems; antibunching requires single-mode quantization of field excitation. Both are genuinely quantum, and neither implies the other.</p>
+
+<p>Furthermore, <code>TeleportationTest.lean</code> consumes single-photon resources of the kind that the Beveratos measurement certifies — every quantum-information protocol that begins "prepare a single photon..." is operationally a request for a source with $g^{(2)}(0) \ll 1$. The chain $\texttt{HBTCoherenceTest} \to \texttt{BellTest} \to \texttt{TeleportationTest}$ is therefore a chain of provenance: the antibunching benchmark certifies single-photon resources, Bell tests certify their entangleability, teleportation certifies that entanglement is a usable channel.</p>
+
+<h2>Historical and experimental notes</h2>
+
+<p>The Hanbury Brown–Twiss intensity interferometer was originally designed not as a quantum-optics experiment but as a stellar interferometer for measuring angular diameters of stars. The 1956 <em>Nature</em> paper reported correlations between photocurrents at two separated detectors illuminated by a mercury arc lamp; the observed positive correlation at zero delay (now identified as $g^{(2)}(0) = 2$) was widely disbelieved on the grounds that "photons cannot interfere with each other," a misconception that Glauber's 1963 quantum theory of coherence dispelled by showing that the correlation is between <em>detection events</em>, not between photon wavefunctions.</p>
+
+<p>Kimble, Dagenais, and Mandel (1977) were the first to observe $g^{(2)}(0) < 1$ — the time-reverse of HBT bunching — using resonance fluorescence from an atomic-beam source of sodium. Their value $g^{(2)}(0) \approx 0.4$ was not below the conservative $1/2$ threshold for a "true" single-photon source because their atomic beam contained more than one atom in the interaction region; modern reanalyses using single trapped ions routinely achieve $g^{(2)}(0) < 0.01$.</p>
+
+<p>The Beveratos et al. (2002) measurement of $g^{(2)}(0) \approx 0.07 \pm 0.02$ from a single nitrogen-vacancy color center in diamond at room temperature is a landmark because (i) the source is solid-state, (ii) it operates at $300\,\text{K}$ without cryogenics, (iii) the emitter is photostable for hours of continuous excitation, and (iv) the antibunching is observed in the direct photon-counting signal without need for spectral filtering or post-selection. These features established N–V centers as the workhorse solid-state single-photon source — used today in quantum-key-distribution prototypes, quantum-sensor calibration, and quantum-network repeater research.</p>
+
+<h2>Conclusion</h2>
+
+<p>This module compresses one of the cleanest dichotomies in physics — classical versus quantum light — into three machine-checked rational literals and eight theorems, all closed in the Lean 4 kernel with no axioms beyond the foundational ones. The Cauchy–Schwarz bound $g^{(2)}(0) \ge 1$ for classical fields and its violation by quantum single-photon sources gives PhysProof an exemplar of a Popper-style empirical refutation embedded inside a formal verification framework: any future measurement with $g^{(2)}(0) < -0.1$ would falsify quantum optics (and the Lean theorem <code>negative_g2_zero_falsified</code> explicitly records this), while every measurement with $g^{(2)}(0) \in [0,1)$ falsifies classical electrodynamics. Two refutations, one number, both compiled.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>R. Hanbury Brown and R. Q. Twiss, "Correlation between photons in two coherent beams of light," <em>Nature</em> <strong>177</strong>, 27–29 (1956). DOI: <a href="https://doi.org/10.1038/177027a0">10.1038/177027a0</a>.</li>
+<li>R. J. Glauber, "Coherent and incoherent states of the radiation field," <em>Phys. Rev.</em> <strong>131</strong>, 2766–2788 (1963). DOI: <a href="https://doi.org/10.1103/PhysRev.131.2766">10.1103/PhysRev.131.2766</a>.</li>
+<li>H. J. Kimble, M. Dagenais, and L. Mandel, "Photon antibunching in resonance fluorescence," <em>Phys. Rev. Lett.</em> <strong>39</strong>, 691–695 (1977). DOI: <a href="https://doi.org/10.1103/PhysRevLett.39.691">10.1103/PhysRevLett.39.691</a>.</li>
+<li>A. Beveratos, S. Kühn, R. Brouri, T. Gacoin, J.-P. Poizat, and P. Grangier, "Room temperature stable single-photon source," <em>Phys. Rev. Lett.</em> <strong>89</strong>, 187901 (2002). DOI: <a href="https://doi.org/10.1103/PhysRevLett.89.187901">10.1103/PhysRevLett.89.187901</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

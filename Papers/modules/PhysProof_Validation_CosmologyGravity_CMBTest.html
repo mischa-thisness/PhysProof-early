@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMB & Cosmological Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>CMB and Cosmological Validation: The Hubble Tension as a Formal Disjointness Theorem</h2>
+
+<p>The cosmic microwave background is the most precisely measured blackbody spectrum in nature, and the cosmological parameters extracted from it provide the empirical foundation of the $\Lambda$-CDM model. This module formalizes four landmark measurements — the CMB temperature, two independent determinations of the Hubble constant, and the dark energy density parameter — within Lean 4, and proves a sequence of theorems linking them. The centerpiece is a formal statement and proof of the <em>Hubble tension</em>: the assertion that the $1\sigma$ confidence intervals reported by the Planck satellite (early-universe CMB inference) and the SH0ES collaboration (local distance-ladder measurement) are <em>provably disjoint</em>, so that no single value of $H_0$ can satisfy both observations under any common cosmological model.</p>
+
+<p>This formalization is more than bookkeeping. Each measurement is encoded as a structured object carrying central value, uncertainty, theoretical bound, and provenance (DOI, year, laboratory). The Lean type system then enforces that downstream theorems — falsification chains, consistency checks, long-chain composite statements — can only be proved if the underlying numerics genuinely cohere. When the kernel accepts <code>hubble_tension_disjoint</code>, it is not asserting a sociological consensus that "the Hubble tension is real"; it is asserting that the closed intervals $[66.82, 67.90]$ and $[72.00, 74.08]$ have empty intersection, a fact about real numbers verified by <code>norm_num</code>. The physics — that this rational-arithmetic separation reflects irreconcilable physical measurements — is supplied by the choice of inputs, which are pinned to peer-reviewed citations.</p>
+
+<p>For the PhysProof program, which builds toward a first-principles formalization of physics culminating in the Yang–Mills mass gap problem, this module plays a load-bearing role. The CMB temperature $T = 2.7255 \text{ K}$ constrains the total information content of the observable universe via the Bekenstein bound, connecting downstream to the holographic principle and to the pregeometric foundations targeted by later modules. The cosmological constant $\Lambda \approx 1.1056 \times 10^{-52} \text{ m}^{-2}$ — whose energy-density realization is captured here by $\Omega_\Lambda = 0.6847$ — is the empirical anchor for the worst quantitative prediction in all of physics, the $10^{120}$ discrepancy between observed and QFT-predicted vacuum energy. That discrepancy is one of the motivations for the Wheeler–DeWitt formalization in the companion module <code>WheelerDeWitt.lean</code>, where the problem of time in canonical quantum gravity is given a rigorous Hilbert-space setting.</p>
+
+<h2>1. Mathematical Setting</h2>
+
+<p>We work in the <code>PhysProof</code> namespace over the type <code>Measurement</code>, a structure recording an experimental datum together with its uncertainty. The relevant fields are the central value $v \in \mathbb{Q}$, the uncertainty $\sigma \in \mathbb{Q}_{\geq 0}$, and the $1\sigma$ confidence interval</p>
+
+$$\operatorname{interval}(M) := [v - \sigma, v + \sigma] \subset \mathbb{R}.$$
+
+<p>Two measurements $M_1, M_2$ are said to be <em>disjoint</em>, written $M_1 \mathbin{\#} M_2$, when $\operatorname{interval}(M_1) \cap \operatorname{interval}(M_2) = \emptyset$. A measurement $M$ is <em>consistent</em> with a theoretical predicate $P \subseteq \mathbb{R}$ when $\operatorname{interval}(M) \subseteq P$, and a theory $T$ is <em>falsified</em> by $M$ when $T$ entails a consistency claim that fails.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Measurement intervals.)</strong> For each cosmological observable below, we define a term of type <code>Measurement</code> whose value and uncertainty are stored as exact rationals (avoiding floating-point):
+
+$$
+\begin{aligned}
+T_{\text{CMB}} &: v = 27255/10000, \quad \sigma = 6/10000 \\
+H_0^{\text{Planck}} &: v = 6736/100, \quad \sigma = 54/100 \\
+H_0^{\text{SH0ES}} &: v = 7304/100, \quad \sigma = 104/100 \\
+\Omega_\Lambda &: v = 6847/10000, \quad \sigma = 73/10000
+\end{aligned}
+$$
+
+The corresponding $1\sigma$ intervals are $[2.7249, 2.7261]$ K, $[66.82, 67.90]$ km/s/Mpc, $[72.00, 74.08]$ km/s/Mpc, and $[0.6774, 0.6920]$.
+</div>
+
+<h2>2. Survey of Results</h2>
+
+<p>The module contains no <code>sorry</code> placeholders: every theorem stated is verified by the Lean 4 kernel. We summarize the principal results.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(CMB positivity.)</strong> The CMB temperature is strictly positive: $0 < v(T_{\text{CMB}})$ as a real number.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Hubble tension, central values.)</strong> The Planck and SH0ES central values satisfy
+$$v(H_0^{\text{Planck}}) < v(H_0^{\text{SH0ES}}),$$
+namely $67.36 < 73.04$.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Dark energy dominance.)</strong> Dark energy exceeds half the critical density: $\tfrac{1}{2} < v(\Omega_\Lambda) = 0.6847$.
+</div>
+
+<p>The next two results are the substantive content. The first is the formal Hubble tension; the second is its immediate corollary.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Hubble tension — interval disjointness.)</strong> The Planck and SH0ES measurement intervals are disjoint:
+$$\operatorname{interval}(H_0^{\text{Planck}}) \cap \operatorname{interval}(H_0^{\text{SH0ES}}) = \emptyset.$$
+Equivalently, $H_0^{\text{Planck}} \mathbin{\#} H_0^{\text{SH0ES}}$.
+</div>
+
+<div class="thm-proof">
+By <code>Measurement.disjointFrom_of_upper_lt_lower</code>, it suffices to show that the upper endpoint of the Planck interval strictly precedes the lower endpoint of the SH0ES interval:
+$$v(H_0^{\text{Planck}}) + \sigma(H_0^{\text{Planck}}) < v(H_0^{\text{SH0ES}}) - \sigma(H_0^{\text{SH0ES}}).$$
+Substituting the rational values: $67.36 + 0.54 = 67.90$ and $73.04 - 1.04 = 72.00$. Since $67.90 < 72.00$ in $\mathbb{Q}$ — verified by <code>norm_num</code> — the conclusion follows.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(No common Hubble value.)</strong> There is no $x \in \mathbb{R}$ lying in both measurement intervals:
+$$\neg\, \exists\, x \in \mathbb{R},\; x \in \operatorname{interval}(H_0^{\text{Planck}}) \,\wedge\, x \in \operatorname{interval}(H_0^{\text{SH0ES}}).$$
+</div>
+
+<div class="thm-proof">
+Immediate from the previous theorem and <code>Measurement.no_common_value_of_disjoint</code>, which is the contrapositive translation of disjointness from set-theoretic intersection to the non-existence of a witness.
+</div>
+
+<h2>3. Falsification Chains</h2>
+
+<p>The PhysProof framework treats a physical theory as falsified when it commits to a prediction that contradicts an observed $1\sigma$ band. Two illustrative falsifications are formalized here.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Steady-state cosmology falsified.)</strong> Let $T$ be any proposition such that, if $T$ holds, then $T_{\text{CMB}}$ is consistent with the interval $[0, \tfrac{1}{2}]$ K. Then $\neg T$.
+</div>
+
+<div class="thm-proof">
+Assume $T$. By hypothesis, $\operatorname{interval}(T_{\text{CMB}}) \subseteq [0, \tfrac{1}{2}]$. Unfolding the <code>consistentWith_Icc</code> characterization, this forces $v + \sigma \leq \tfrac{1}{2}$, i.e. $2.7255 + 0.0006 \leq 0.5$. Since $2.7261 > 0.5$ in $\mathbb{R}$ (a fact discharged by <code>linarith</code>), we have a contradiction. Hence $\neg T$.
+</div>
+
+<p>This is a Bondi–Gold–Hoyle-style refutation: any cosmology committed to predicting a relic radiation temperature below half a kelvin is incompatible with Penzias–Wilson and its successors.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Compromise $H_0$ inconsistent with Planck.)</strong> The Planck $H_0$ measurement is not consistent with the interval $[69, 71]$ km/s/Mpc:
+$$\neg\, \operatorname{consistentWith}(H_0^{\text{Planck}},\, [69, 71]).$$
+</div>
+
+<div class="thm-proof">
+Suppose $\operatorname{interval}(H_0^{\text{Planck}}) \subseteq [69, 71]$. Then in particular $69 \leq v - \sigma = 66.82$, contradiction. Discharged by <code>linarith</code>.
+</div>
+
+<p>This theorem rules out a naive resolution of the Hubble tension by "splitting the difference" between Planck and SH0ES: any model whose $H_0$ posterior lies in $[69, 71]$ is incompatible with the Planck CMB inference at the $1\sigma$ level. A genuine resolution must shift one of the underlying measurements, modify the cosmological model (e.g. early dark energy, $N_{\text{eff}}$ variations), or identify a systematic.</p>
+
+<h2>4. Testable-Prediction Instances</h2>
+
+<p>Each measurement is registered as a <code>TestablePrediction</code> instance with a theoretical bound supplied by the relevant physical theory. Three such instances are provided.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Testable predictions.)</strong> Three inductive type tags <code>CMBTemperatureTest</code>, <code>HubblePlanckTest</code>, <code>DarkEnergyTest</code> are introduced, each carrying a <code>TestablePrediction</code> instance:
+
+$$
+\begin{aligned}
+\text{CMBTemperatureTest} &: \text{bound} = [2,\, 3.5] \text{ K} \quad (\text{BBN constraint}) \\
+\text{HubblePlanckTest} &: \text{bound} = [60,\, 75] \text{ km/s/Mpc} \quad (\text{concordance cosmology}) \\
+\text{DarkEnergyTest} &: \text{bound} = [\tfrac{1}{2},\, \tfrac{4}{5}] \quad (\Lambda\text{-CDM prediction})
+\end{aligned}
+$$
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>(Consistency.)</strong> Each of the three testable predictions is consistent:
+$$\operatorname{interval}(T_{\text{CMB}}) \subseteq [2,\, 3.5],\quad \operatorname{interval}(H_0^{\text{Planck}}) \subseteq [60, 75],\quad \operatorname{interval}(\Omega_\Lambda) \subseteq [\tfrac{1}{2}, \tfrac{4}{5}].$$
+</div>
+
+<div class="thm-proof">
+Each follows from <code>Measurement.consistentWith_Icc</code>, which reduces interval containment to the two-sided endpoint inequality $a \leq v - \sigma$ and $v + \sigma \leq b$. Numerically:
+$$2 \leq 2.7249 \text{ and } 2.7261 \leq 3.5,$$
+$$60 \leq 66.82 \text{ and } 67.90 \leq 75,$$
+$$0.5 \leq 0.6774 \text{ and } 0.6920 \leq 0.8.$$
+All discharged by <code>norm_num</code>.
+</div>
+
+<h2>5. The Long-Chain Composite Theorem</h2>
+
+<p>A distinguishing feature of the PhysProof methodology is the construction of <em>long-chain</em> theorems that bind together multiple independent measurements into a single propositional statement. This forces the Lean kernel to verify simultaneously that several empirical facts cohere — a structural form of empirical adequacy.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Hubble tension with dark-energy and CMB anchor.)</strong> The following conjunction holds:
+
+$$
+\bigl( v(H_0^{\text{SH0ES}}) - \sigma(H_0^{\text{SH0ES}}) \bigr) - \bigl( v(H_0^{\text{Planck}}) + \sigma(H_0^{\text{Planck}}) \bigr) \geq 4,
+$$
+$$
+v(\Omega_\Lambda) - \sigma(\Omega_\Lambda) > \tfrac{1}{2},
+$$
+$$
+v(T_{\text{CMB}}) - \sigma(T_{\text{CMB}}) > 0.
+$$
+</div>
+
+<div class="thm-proof">
+The proof is a triple conjunction, each conjunct discharged independently by <code>norm_num</code> after unfolding the relevant <code>Measurement</code> definition.
+
+<p><strong>Hubble gap.</strong> Compute</p>
+$$
+(73.04 - 1.04) - (67.36 + 0.54) = 72.00 - 67.90 = 4.10 \geq 4.
+$$
+<p>This is the rigorous $1\sigma$-band statement of the Hubble tension: the gap between the closest endpoints of the two confidence intervals is at least $4$ km/s/Mpc.</p>
+
+<p><strong>Dark-energy dominance at $1\sigma$ lower edge.</strong> Compute</p>
+$$
+0.6847 - 0.0073 = 0.6774 > 0.5.
+$$
+<p>Thus, even at the most conservative end of the Planck posterior, dark energy still dominates the cosmic energy budget.</p>
+
+<p><strong>CMB positivity at $1\sigma$ lower edge.</strong> Compute</p>
+$$
+2.7255 - 0.0006 = 2.7249 > 0.
+$$
+<p>The relic radiation is unambiguously present at the lower end of the Fixsen interval.</p>
+
+<p>Chain depth: five named steps, four independent Planck/SH0ES measurements, one composite conclusion.</p>
+</div>
+
+<p>The physical meaning of this composite theorem is that the three pillars of $\Lambda$-CDM cosmology relevant to this module — relic radiation, accelerating expansion, and a determinate (if disputed) expansion rate — are simultaneously certified at $1\sigma$, with the SH0ES-vs-Planck rate disagreement quantitatively bounded below by $4$ km/s/Mpc.</p>
+
+<h2>6. Physical Discussion: The Hubble Tension</h2>
+
+<p>The two Hubble determinations encoded here arise from fundamentally different physics. The Planck value $H_0^{\text{Planck}} = 67.36 \pm 0.54$ km/s/Mpc is an <em>inferred</em> quantity: it is the value of the Hubble parameter today that, when propagated backwards through the $\Lambda$-CDM cosmological model from the CMB last-scattering surface at $z \approx 1100$, best reproduces the observed acoustic-peak structure of the temperature and polarization power spectra. It is therefore a six-parameter $\Lambda$-CDM fit, sensitive to assumptions about the dark sector, the effective number of neutrino species $N_{\text{eff}}$, and the recombination physics.</p>
+
+<p>The SH0ES value $H_0^{\text{SH0ES}} = 73.04 \pm 1.04$ km/s/Mpc is, by contrast, a <em>direct</em> measurement: a Cepheid-calibrated Type Ia supernova distance ladder anchored to geometric distances in the Milky Way, the LMC, and NGC 4258. It depends almost not at all on cosmological model assumptions beyond the validity of the Friedmann equations in the very recent universe.</p>
+
+<p>The formal disjointness theorem <code>hubble_tension_disjoint</code> separates the resulting confidence bands by $4.10$ km/s/Mpc — comfortably more than the quadrature-summed $1\sigma$ of $\sqrt{0.54^2 + 1.04^2} \approx 1.17$ km/s/Mpc, giving a tension of $\sim 3.5\sigma$ at $1\sigma$-band level and exceeding $5\sigma$ once full covariance is incorporated in the Riess et al. analysis. The corollary <code>hubble_no_common_value</code> states the logical consequence: <em>no</em> real number can occupy both intervals. The choice — between systematics in the distance ladder, systematics in the CMB analysis, or new physics — is forced.</p>
+
+<p>Within the PhysProof program, the value of this formalization is not that it resolves the Hubble tension (it does not), but that it pins down with mechanical precision <em>what the tension actually is</em>: an empty intersection of two closed intervals over $\mathbb{R}$, derivable from arithmetic on rationals stored to four decimal places. Future modules that propose modifications to $\Lambda$-CDM — early dark energy, sterile neutrinos, varying $\alpha$ — can be tested against the present results by attempting to construct a <code>Measurement</code> term that lies in both intervals; the kernel will refuse.</p>
+
+<h2>7. Connection to the Pregeometric Program</h2>
+
+<p>The dashboard metadata declares that <code>cmb_test</code> blocks the downstream <code>pregeometry_target</code>. The reason is informational. The CMB temperature, together with the observable horizon radius and the holographic bound, sets the maximum Shannon entropy of the observable universe at roughly $10^{122}$ nats. This is the empirical anchor for any pregeometric construction that derives spacetime as an emergent statistical structure from a finite information substrate. The cosmological constant likewise constrains the bulk-to-boundary ratio in any holographic dual: the de Sitter horizon area, $A_{\text{dS}} = 12\pi/\Lambda$, with $\Lambda$ extracted from $\Omega_\Lambda$ via the Friedmann equation $\Lambda = 3 H_0^2 \Omega_\Lambda / c^2$, is a fixed empirical input to that program.</p>
+
+<p>The Hubble tension enters the pregeometric story as an empirical signal that the bridge between cosmological-scale and local-scale physics has a genuine $\sim 6\%$ inconsistency at present. Any pregeometric construction that yields exact $\Lambda$-CDM in the long-distance limit must either explain this $6\%$ deviation as a calculable consequence of the construction or accept it as a calibration parameter — a constraint that the formal interval-disjointness theorem of this module makes precise.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", <em>Astronomy &amp; Astrophysics</em> <strong>641</strong>, A6 (2020). DOI: <a href="https://doi.org/10.1051/0004-6361/201833910">10.1051/0004-6361/201833910</a>.</li>
+<li>A. G. Riess <em>et al.</em>, "A Comprehensive Measurement of the Local Value of the Hubble Constant with 1 km s$^{-1}$ Mpc$^{-1}$ Uncertainty from the Hubble Space Telescope and the SH0ES Team", <em>Astrophysical Journal Letters</em> <strong>934</strong>, L7 (2022). DOI: <a href="https://doi.org/10.3847/2041-8213/ac5c5b">10.3847/2041-8213/ac5c5b</a>.</li>
+<li>D. J. Fixsen, "The Temperature of the Cosmic Microwave Background", <em>Astrophysical Journal</em> <strong>707</strong>, 916 (2009). DOI: <a href="https://doi.org/10.1088/0004-637X/707/2/916">10.1088/0004-637X/707/2/916</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

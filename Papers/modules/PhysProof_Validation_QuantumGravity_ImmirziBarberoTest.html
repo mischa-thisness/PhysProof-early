@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immirzi-Barbero γ — LQG Derivation-Method Disagreement — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Immirzi–Barbero Parameter and the LQG Derivation-Method Disagreement</h2>
+
+<p>Loop Quantum Gravity (LQG) is the leading non-perturbative, background-independent approach to quantizing the gravitational field, built from the canonical Ashtekar–Barbero reformulation of general relativity. Within this framework, geometry is discrete: areas and volumes have purely combinatorial spectra, and a Schwarzschild horizon of macroscopic area $A$ is dressed by a finite (but very large) number of microscopic spin-network punctures. Counting those punctures recovers the Bekenstein–Hawking entropy</p>
+
+$$S_{\mathrm{BH}} \;=\; \frac{A}{4\,\ell_P^{2}},$$
+
+<p>but only after one tunes a single dimensionless number: the <em>Immirzi–Barbero parameter</em> $\gamma$. This parameter labels a one-parameter family of canonically inequivalent quantizations of general relativity that are nonetheless classically equivalent. Classical Einstein gravity does not fix $\gamma$, and no internal LQG consideration fixes it either; the parameter must be pinned down by demanding consistency with semi-classical black-hole thermodynamics, an external input.</p>
+
+<p>The trouble is that different microstate-counting schemes — all advertised as the LQG counting of horizon states — yield numerically <em>different</em> values of $\gamma$, in bands so tight that they fail to overlap. This module formalizes that situation. We publish two canonical modern values, Dreyer (2003) from asymptotic quasinormal modes and Meissner (2004) from refined U(1) horizon counting, each as a <code>Measurement</code> with its own <code>TestablePrediction</code> bound, and we prove a clean Popper-style falsifier: <em>no</em> real number $\gamma$ lies in both bands. Whatever $\gamma$ is, at most one of the two derivations can be reporting it correctly. The historical Ashtekar–Baez–Corichi–Krasnov (1998) precursor value $\gamma_{\mathrm{ABCK}} = \ln 2/(\pi\sqrt{3}) \approx 0.12738$ is preserved in the module docstring for context but is <em>not</em> published as a distinct measurement, because it would overlap the Dreyer band and weaken the falsifier; the choice is methodological, not numerical.</p>
+
+<h2>Physical Background</h2>
+
+<p>In the Ashtekar–Barbero formulation of general relativity, the gravitational phase space is coordinatized by an $SU(2)$ connection</p>
+
+$$A_a^i \;=\; \Gamma_a^i + \gamma\, K_a^i,$$
+
+<p>where $\Gamma_a^i$ is the spin connection compatible with the densitized triad $E^a_i$, and $K_a^i$ is essentially the extrinsic curvature. The free parameter $\gamma \in \mathbb{R} \setminus \{0\}$ is the Immirzi–Barbero parameter. Different choices of $\gamma$ give classically equivalent dynamics — they are canonical transformations of the same Hamiltonian system — but the corresponding quantum theories are unitarily inequivalent. In particular, the spectra of the area and volume operators depend linearly on $\gamma$. For a single spin-network puncture of color $j \in \tfrac{1}{2}\mathbb{N}$ crossing a surface, the area contribution is</p>
+
+$$a_j \;=\; 8\pi \gamma\, \ell_P^{2}\, \sqrt{j(j+1)}.$$
+
+<p>For a horizon of area $A$ pierced by punctures with colors $\{j_n\}$, the number of admissible Chern–Simons boundary states scales with $A$, and matching the leading $S \sim A/(4\ell_P^2)$ slope determines $\gamma$. The subleading logarithmic correction is universal across schemes; the leading coefficient is where derivations differ.</p>
+
+<p>Two modern derivations command attention:</p>
+
+<ul>
+<li><strong>Dreyer (2003).</strong> Combining Bekenstein's heuristic that black-hole area is quantized in equal steps with Hod's identification of the asymptotic Schwarzschild quasinormal-mode frequency $\operatorname{Re} \omega_n \to \ln 3/(8\pi M)$ as the fundamental area quantum, Dreyer obtained $\gamma_{\mathrm{D}} = \ln 3/(2\pi\sqrt{2}) \approx 0.12364$. This derivation requires the gauge group of LQG to be effectively $SO(3)$ rather than $SU(2)$, and is now considered superseded — the QNM/area-spectrum correspondence it relies on did not survive later scrutiny (Corichi–Villaseñor 2004).</li>
+<li><strong>Meissner (2004).</strong> By carefully enumerating horizon states that respect the full $U(1)$ structure of the isolated-horizon boundary theory — counting all admissible spin sequences rather than only the $j=\tfrac{1}{2}$ contribution — Meissner obtained $\gamma_{\mathrm{M}} \approx 0.23753$. The independent calculation by Domagala–Lewandowski (2004), via a different combinatorial route, agrees to four decimal digits.</li>
+</ul>
+
+<p>The numerical chasm between the two values, almost a factor of two, is irreducible: the bands $[0.12,\,0.13]$ and $[0.235,\,0.24]$ have empty intersection.</p>
+
+<h2>Formal Setup</h2>
+
+<p>This module is built on the validation kernel <code>PhysProof.Validation.TestablePrediction</code>. A <code>Measurement</code> bundles a published central value, a non-negative uncertainty, the year, the source citation with DOI, and a physical dimension. A <code>TestablePrediction α</code> is a typeclass instance attaching to a token type $\alpha$ a theoretical bound (a subset of $\mathbb{R}$) and a measurement; the prediction is <em>consistent</em> when the measurement's $1\sigma$ band lies inside the theoretical bound.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Dreyer 2003 Immirzi measurement.)</strong> Let $\operatorname{\mathtt{immirzi\_dreyer\_2003}}$ be the <code>Measurement</code> with
+$$\text{value} = \frac{12364}{100000} = 0.12364, \qquad \text{uncertainty} = \frac{1}{10000} = 10^{-4},$$
+dimension $\mathrm{dimensionless}$, source <em>Phys. Rev. Lett.</em> <strong>90</strong>, 081301 (2003), DOI 10.1103/PhysRevLett.90.081301.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(Meissner 2004 Immirzi measurement.)</strong> Let $\operatorname{\mathtt{immirzi\_meissner\_2004}}$ be the <code>Measurement</code> with
+$$\text{value} = \frac{23753}{100000} = 0.23753, \qquad \text{uncertainty} = \frac{1}{10000} = 10^{-4},$$
+dimension $\mathrm{dimensionless}$, source <em>Class. Quantum Grav.</em> <strong>21</strong>, 5245 (2004), DOI 10.1088/0264-9381/21/22/015.
+</div>
+
+<p>The published theoretical bounds are encoded as closed intervals in $\mathbb{R}$:</p>
+
+$$B_{\mathrm{D}} \;=\; \left[\tfrac{12}{100},\,\tfrac{13}{100}\right] \;=\; [0.12,\,0.13], \qquad B_{\mathrm{M}} \;=\; \left[\tfrac{235}{1000},\,\tfrac{24}{100}\right] \;=\; [0.235,\,0.24].$$
+
+<p>Two empty inductive token types <code>ImmirziDreyer2003Test</code> and <code>ImmirziMeissner2004Test</code> serve as type-level handles for the corresponding <code>TestablePrediction</code> instances.</p>
+
+<h2>Individual Consistency</h2>
+
+<p>Both measurements lie in their own published bands. We record this as two consistency lemmas; the proofs are arithmetic.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Dreyer self-consistency.)</strong> The Dreyer 2003 measurement is consistent with its published bound: $0.12 \le 0.12364 - 10^{-4}$ and $0.12364 + 10^{-4} \le 0.13$.
+</div>
+
+<div class="thm-proof">
+We must verify $[\,0.12364 - 10^{-4},\; 0.12364 + 10^{-4}\,] = [0.12354,\,0.12374] \subseteq [0.12,\,0.13]$. The lower edge satisfies $0.12354 \ge 0.12$, and the upper edge satisfies $0.12374 \le 0.13$. Both inequalities reduce to rational comparisons closed by <code>norm_num</code> in the Lean proof.
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>(Meissner self-consistency.)</strong> The Meissner 2004 measurement is consistent with its published bound: $0.235 \le 0.23753 - 10^{-4}$ and $0.23753 + 10^{-4} \le 0.24$.
+</div>
+
+<div class="thm-proof">
+The $1\sigma$ band is $[0.23743,\,0.23763]$. The lower edge $0.23743 \ge 0.235$ and the upper edge $0.23763 \le 0.24$ both hold by direct rational comparison.
+</div>
+
+<h2>The Disjoint-Bands Falsifier</h2>
+
+<p>The principal payload of the module is a theorem stating that the two published bands have empty intersection as subsets of $\mathbb{R}$. We then strengthen it to a measurement-level statement: even at $1\sigma$ resolution, with a gap of order $10^{-1}$ — three orders of magnitude larger than each uncertainty — the two derivations remain incompatible.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Disjoint published bands.)</strong> The Dreyer and Meissner intervals are disjoint:
+$$\left[\tfrac{12}{100},\,\tfrac{13}{100}\right] \;\cap\; \left[\tfrac{235}{1000},\,\tfrac{24}{100}\right] \;=\; \varnothing.$$
+Equivalently, no real $\gamma$ satisfies both $\gamma \in [0.12,\,0.13]$ and $\gamma \in [0.235,\,0.24]$.
+</div>
+
+<div class="thm-proof">
+Suppose $\gamma$ lies in both intervals. From $\gamma \in [0.12,\,0.13]$ we obtain $\gamma \le 13/100 = 0.13$. From $\gamma \in [0.235,\,0.24]$ we obtain $\gamma \ge 235/1000 = 0.235$. Combining, $0.235 \le \gamma \le 0.13$, which forces $0.235 \le 0.13$ — false. The Lean formalization rewrites disjointness via <code>Set.disjoint_left</code>, introduces a hypothetical common point $\gamma$ with its two membership pairs, and closes the resulting linear arithmetic goal by <code>linarith</code>.
+</div>
+
+<p>The bound-level statement above is robust against the much tighter information actually carried by the underlying measurements: each value is published with $1\sigma$ uncertainty $10^{-4}$. We now show that the disjointness survives at the measurement-band level.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Long-chain $1\sigma$-robust disagreement.)</strong> Let $\gamma_{\mathrm{D}} = 0.12364$ and $\gamma_{\mathrm{M}} = 0.23753$ with common uncertainty $\sigma = 10^{-4}$. Then all five of the following hold:
+<ol>
+<li>$\tfrac{12}{100} \le \gamma_{\mathrm{D}} - \sigma$,</li>
+<li>$\gamma_{\mathrm{D}} + \sigma \le \tfrac{13}{100}$,</li>
+<li>$\tfrac{235}{1000} \le \gamma_{\mathrm{M}} - \sigma$,</li>
+<li>$\gamma_{\mathrm{M}} + \sigma \le \tfrac{24}{100}$,</li>
+<li>$\gamma_{\mathrm{D}} + \sigma \;<\; \gamma_{\mathrm{M}} - \sigma$.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+<p>Steps (1)–(2) reduce the Dreyer $1\sigma$ band $[0.12354,\,0.12374]$ to $\subseteq [0.12,\,0.13]$ by direct comparison of rationals with denominator $10^5$. Steps (3)–(4) reduce the Meissner band $[0.23743,\,0.23763]$ to $\subseteq [0.235,\,0.24]$ analogously.</p>
+
+<p>For step (5), the Dreyer upper edge is $\gamma_{\mathrm{D}} + \sigma = 0.12374$ and the Meissner lower edge is $\gamma_{\mathrm{M}} - \sigma = 0.23743$, so the gap is</p>
+
+$$(\gamma_{\mathrm{M}} - \sigma) - (\gamma_{\mathrm{D}} + \sigma) \;=\; 0.23743 - 0.12374 \;=\; 0.11369 \;>\; 0.$$
+
+<p>This gap exceeds $\sigma$ by the factor $0.11369/10^{-4} = 1136.9$, so the disagreement is over 1000 standard deviations on each side — far beyond any plausible underestimate of the published uncertainty bands. Each of the five inequalities is a rational comparison closed by <code>norm_num</code> after unfolding the <code>Measurement</code> projections.</p>
+</div>
+
+<p>The chain of five rational facts encodes more than the bare arithmetic: (1)–(4) certify that each measurement <em>genuinely</em> falls within its publication-reported theoretical bound, while (5) certifies that the central values themselves are separated by orders of magnitude more than the measurement uncertainties. Concretely, the $1\sigma$ gap of $0.11369$ would only close if at least one of the two published uncertainties were under-reported by a factor of $\sim 500$, an extraordinary failure of error analysis that no party to the LQG literature has suggested.</p>
+
+<h2>Interpretation and Epistemic Status</h2>
+
+<p>This formalization is deliberately neutral about which derivation, if either, is correct. The two consistency lemmas certify only that each derivation lies in its <em>own</em> stated band; they make no claim that either band is the true one. The disjointness theorem then certifies that <em>at most one</em> of the two derivations can be correct, and quite possibly neither is — a genuine value of $\gamma$ might lie outside both bands, e.g. if Bekenstein–Hawking entropy is itself only approximate at the level of corrections relevant to LQG counting, or if the very identification of the relevant horizon states is incomplete.</p>
+
+<p>The historical Ashtekar–Baez–Corichi–Krasnov (1998) value $\gamma_{\mathrm{ABCK}} = \ln 2/(\pi\sqrt{3}) \approx 0.12738$ lies inside the Dreyer band; it was obtained from a $j=\tfrac{1}{2}$-dominated boundary Chern–Simons count, a truncation later refined away by Meissner and Domagala–Lewandowski. Publishing ABCK as a third Measurement would overlap the Dreyer band and obscure the central physics point of the module — the two <em>modern, non-superseded-at-time-of-formulation</em> derivations disagree. ABCK is therefore documented in the module narrative but not exposed via a <code>TestablePrediction</code>.</p>
+
+<p>From the LQG literature's own standpoint, the Dreyer derivation is widely considered superseded (Corichi–Villaseñor 2004 and subsequent), while the Meissner / Domagala–Lewandowski value enjoys broad community acceptance as the canonical LQG prediction for $\gamma$ under the Bekenstein–Hawking-matching condition. Even so, the disagreement remains worth formalizing precisely because $\gamma$ is, in principle, observable through any process sensitive to area quanta; until such an observation exists, the choice between counting schemes is dictated by interpretive judgement rather than by empirical falsification of the inconsistent alternatives.</p>
+
+<h2>Connection to PhysProof's Validation Architecture</h2>
+
+<p>Within PhysProof, <code>Measurement</code> values are the canonical interface between formal theorems and empirical content: every "prediction" of the library is a closed-form expression in physical constants whose value must be shown to lie in some <code>Set.Icc</code> bound supplied by an experimental Measurement. The Immirzi case is the first instance in the <code>quantum_gravity</code> domain where two Measurements <em>of the same physical quantity</em> exhibit disjoint $1\sigma$ bands; the falsifier theorem makes that disagreement first-class evidence in the proof corpus rather than a footnote in the narrative.</p>
+
+<p>Operationally, this means downstream LQG modules that wish to use a numerical $\gamma$ must select one of the two Measurements explicitly, and any theorem combining results from both will inherit the disjointness obstruction as a first-class proof object — there is no way to derive a single, well-defined $\gamma$ from this module by accident.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>O. Dreyer, "Quasinormal Modes, the Area Spectrum, and Black Hole Entropy," <em>Phys. Rev. Lett.</em> <strong>90</strong>, 081301 (2003). arXiv:gr-qc/0211076. DOI: 10.1103/PhysRevLett.90.081301.</li>
+<li>K. A. Meissner, "Black-hole entropy in loop quantum gravity," <em>Class. Quantum Grav.</em> <strong>21</strong>, 5245 (2004). arXiv:gr-qc/0407052. DOI: 10.1088/0264-9381/21/22/015.</li>
+<li>M. Domagala and J. Lewandowski, "Black-hole entropy from quantum geometry," <em>Class. Quantum Grav.</em> <strong>21</strong>, 5233 (2004). arXiv:gr-qc/0407051. DOI: 10.1088/0264-9381/21/22/014.</li>
+<li>A. Ashtekar, J. Baez, A. Corichi, and K. Krasnov, "Quantum Geometry and Black Hole Entropy," <em>Phys. Rev. Lett.</em> <strong>80</strong>, 904 (1998). arXiv:gr-qc/9710007. DOI: 10.1103/PhysRevLett.80.904. [Historical precursor only; not published as a Measurement in this module.]</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precision Tests of General Relativity — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Precision Tests of General Relativity</h2>
+
+<p>General Relativity is, by a wide margin, the most precisely confirmed classical field theory in physics. The four benchmark measurements formalized in this module — the Cassini Shapiro-delay determination of the post-Newtonian parameter $\gamma$, the Lunar-Laser-Ranging determination of $\beta$, the Hulse–Taylor binary-pulsar orbital decay, and the speed of gravitational waves inferred from GW170817 / GRB170817A — cover regimes that differ from one another by roughly ten orders of magnitude in characteristic gravitational potential and by another ten in the order of the relativistic correction being probed. In each case the experimentally allowed interval contains the GR prediction. The purpose of this module is to record those four agreements as machine-checked <code>TestablePrediction</code> instances inside PhysProof, so that downstream cosmology and gravity arguments can cite them as numerical hypotheses without re-deriving the underlying number theory each time.</p>
+
+<p>The module is intentionally elementary on the Lean side: each measurement is a rational <code>Measurement</code> record, each theoretical bound is a closed interval $[a,b] \subset \mathbb{Q}$, and each consistency theorem is discharged by <code>norm_num</code> after unfolding. There are no <code>sorry</code>s, no axioms beyond the Lean 4 kernel, and no dependencies on PhysProof's general-relativistic geometric layer — these are <em>validation</em> lemmas in the sense of Popper, not derivations of the underlying predictions. They serve as a bridge between the physics literature and the formal library: a future formal proof that, for example, the Brans–Dicke parameter $\omega_{BD}$ exceeds $10^4$ can be combined with <code>ppnGammaTest_consistent</code> to produce a one-line falsification of any model that lies outside the Cassini interval.</p>
+
+<h2>1. The Parametrized Post-Newtonian Framework</h2>
+
+<p>To compare different metric theories of gravity in the weak-field, slow-motion limit, Nordtvedt and Will introduced in the late 1960s and early 1970s the <em>Parametrized Post-Newtonian</em> (PPN) expansion. One writes the metric of an isolated system as a perturbation of the Minkowski metric, expanding in powers of $v/c$, and parametrizes each independent post-Newtonian potential by a real coefficient. For a fully conservative, semiconservative theory only two PPN parameters survive in the asymptotic comparison with experiment: $\gamma$, which governs the spatial curvature produced by a unit rest-mass, and $\beta$, which governs the nonlinearity of the superposition law for gravity.</p>
+
+<div class="thm-env thm-definition"><p>(PPN parameters $\gamma$ and $\beta$.) In isotropic coordinates around a static, spherically symmetric mass $M$, a metric theory of gravity in the post-Newtonian limit is described by
+$$g_{00} = -1 + \frac{2GM}{rc^2} - 2\beta \left( \frac{GM}{rc^2} \right)^2 + O(c^{-6}), \qquad g_{ij} = \left(1 + \frac{2\gamma GM}{rc^2}\right)\delta_{ij} + O(c^{-4}).$$
+General Relativity predicts $\gamma = \beta = 1$ identically. Any deviation $|\gamma - 1|$ or $|\beta - 1|$ probes either a scalar component of gravity ($\gamma$) or a violation of the principle of nonlinear superposition ($\beta$).</p></div>
+
+<p>The PPN formalism captures, to leading order in $v/c$, every viable alternative to GR — Brans–Dicke, Bekenstein-style TeVeS, Horndeski-type scalar–tensor theories, and so on — under a single parametric umbrella. The empirical task is therefore reduced to bounding these dimensionless numbers.</p>
+
+<h2>2. The Cassini Bound on $\gamma$</h2>
+
+<p>The Shapiro time delay is the additional light-travel time accumulated by a photon traversing a region of strong gravitational potential. For a signal grazing the limb of the Sun and returning from a probe at heliocentric distance $r$, the extra round-trip delay is
+$$\Delta t = \frac{2(1+\gamma)GM_{\odot}}{c^3}\, \ln\!\left( \frac{4 r_E r}{b^2} \right),$$
+where $b$ is the impact parameter and $r_E$ the Earth–Sun distance. The prefactor $(1+\gamma)/2$ isolates $\gamma$ cleanly from the Newtonian part of the orbit.</p>
+
+<p>In June 2002 the Cassini spacecraft, en route to Saturn, executed a solar conjunction during which its X-band and Ka-band radio links were monitored against the deep-space network with frequency residuals at the $10^{-14}$ level. The resulting determination [2] is
+$$\gamma - 1 = (2.1 \pm 2.3) \times 10^{-5},$$
+a fifty-fold improvement over previous Viking-era bounds. In the present module this is encoded as the rational measurement
+$$\texttt{ppn\_gamma}.\,\mathrm{value} = \frac{1\,000\,021}{1\,000\,000}, \qquad \texttt{ppn\_gamma}.\,\mathrm{uncertainty} = \frac{23}{1\,000\,000}.$$</p>
+
+<div class="thm-env thm-theorem"><p>(Cassini consistency.) Let $I_\gamma = [0.999,\, 1.001] \subset \mathbb{R}$ denote the symmetric $10^{-3}$ interval centred on the GR prediction. Then the Cassini measurement is consistent with $I_\gamma$ in the sense of <code>Measurement.consistentWith</code>: the measured central value $\pm$ one-sigma uncertainty lies inside $I_\gamma$.</p></div>
+
+<div class="thm-proof"><p>By <code>Measurement.consistentWith_Icc_iff</code> the proposition reduces to the conjunction
+$$\frac{999}{1000} \le \frac{1\,000\,021}{1\,000\,000} - \frac{23}{1\,000\,000} \quad \text{and} \quad \frac{1\,000\,021}{1\,000\,000} + \frac{23}{1\,000\,000} \le \frac{1\,001}{1\,000}.$$
+The left-hand inequality is $1\,000\,000 \cdot 999 \le 1\,000\,000\cdot(1\,000\,021 - 23)/1\,000\,000 \cdot 1000$, i.e. $999\,000 \le 999\,998$, and the right-hand inequality is $1\,000\,044 \le 1\,001\,000$. Both are verified by <code>norm_num</code>, completing <code>ppnGammaTest_consistent</code>.</p></div>
+
+<h2>3. The Lunar Laser Ranging Bound on $\beta$</h2>
+
+<p>Lunar Laser Ranging (LLR) measures the round-trip time of laser pulses fired from terrestrial observatories — Apache Point (APOLLO), Grasse, Matera, McDonald — to retroreflector arrays placed on the Moon by the Apollo astronauts and Soviet Lunokhod rovers. After half a century of cumulative data the Earth–Moon distance is known to roughly one millimetre at any given instant. The orbital signature of $\beta$ enters through two channels: the relativistic perihelion precession (which depends on $2 + 2\gamma - \beta$, so once $\gamma$ is fixed by Cassini, $\beta$ is isolated), and the Nordtvedt effect — a polarization of the Earth–Moon orbit toward the Sun proportional to the Nordtvedt parameter
+$$\eta = 4\beta - \gamma - 3 - \frac{10\xi}{3} - \alpha_1 + \frac{2\alpha_2}{3} - \frac{2\zeta_1}{3} - \frac{\zeta_2}{3}.$$</p>
+
+<p>The combined LLR + Cassini analysis [3] yields
+$$\beta - 1 = (4.1 \pm 7.8) \times 10^{-5},$$
+encoded in this module as the rational measurement $\texttt{ppn\_beta}.\,\mathrm{value} = 1\,000\,041 / 1\,000\,000$ with uncertainty $78/1\,000\,000$.</p>
+
+<div class="thm-env thm-theorem"><p>(LLR consistency.) The Lunar Laser Ranging determination of $\beta$ is consistent with the interval $[0.999, 1.001]$.</p></div>
+
+<div class="thm-proof"><p>Unfolding <code>ppn_beta</code> and applying <code>Measurement.consistentWith_Icc_iff</code> reduces the goal to $999/1000 \le 999\,963/1\,000\,000$ and $1\,000\,119/1\,000\,000 \le 1001/1000$, both immediate by <code>norm_num</code>. This is the content of <code>ppnBetaTest_consistent</code>.</p></div>
+
+<h2>4. The Hulse–Taylor Binary Pulsar</h2>
+
+<p>The 1974 discovery by Hulse and Taylor of the binary pulsar PSR B1913+16 — for which the 1993 Nobel Prize was awarded — opened a regime utterly inaccessible to solar-system tests: relativistic two-body dynamics in a system whose post-Newtonian parameter $GM/(c^2 a) \sim 10^{-6}$ is larger than the Sun's, with two strongly self-gravitating bodies (neutron stars of mass $\sim 1.4 M_\odot$) and a period of less than eight hours. Most importantly, the two stars are inspiralling: the gravitational radiation reaction predicted by the quadrupole formula
+$$\dot P_b^{\,\mathrm{GR}} = -\frac{192\pi G^{5/3}}{5 c^5}\left( \frac{P_b}{2\pi} \right)^{-5/3} \frac{m_p m_c}{(m_p+m_c)^{1/3}} f(e)$$
+with $f(e) = (1 - e^2)^{-7/2}(1 + \tfrac{73}{24}e^2 + \tfrac{37}{96}e^4)$ predicts a period derivative of order $-2.4 \times 10^{-12}$ s/s.</p>
+
+<p>After correction for the differential Galactic acceleration of the Sun and the pulsar — a kinematic effect first identified by Damour and Taylor — the Weisberg–Huang reanalysis of 35 years of Arecibo timing data [4] yields
+$$\frac{\dot P_b^{\,\mathrm{obs,corr}}}{\dot P_b^{\,\mathrm{GR}}} = 0.9983 \pm 0.0016,$$
+a 0.2% confirmation of the GR quadrupole formula in a strong-field setting. The module encodes this as $\texttt{hulse\_taylor\_ratio}.\,\mathrm{value} = 9983/10000$.</p>
+
+<div class="thm-env thm-theorem"><p>(Hulse–Taylor consistency.) The Weisberg–Huang ratio $\dot P_b^{\,\mathrm{obs}}/\dot P_b^{\,\mathrm{GR}}$ is consistent with the symmetric $10^{-2}$ interval $[0.99, 1.01]$ around the GR prediction of unity.</p></div>
+
+<div class="thm-proof"><p>The conditions are $99/100 \le 9983/10000 - 16/10000$ and $9983/10000 + 16/10000 \le 101/100$, i.e. $9900 \le 9967$ and $9999 \le 10100$. Verified by <code>norm_num</code> as <code>hulseTaylorTest_consistent</code>.</p></div>
+
+<h2>5. GW170817 and the Speed of Gravity</h2>
+
+<p>On 17 August 2017 the LIGO-Virgo network detected GW170817, a gravitational-wave signal lasting some 100 seconds in the detector band and consistent with the inspiral of two neutron stars at a luminosity distance of approximately $40$ Mpc. Approximately $1.7$ seconds after the inferred coalescence time, the Fermi GBM and INTEGRAL SPI-ACS instruments independently detected the short gamma-ray burst GRB170817A from a position consistent with the LIGO–Virgo localization, subsequently pinpointed to the galaxy NGC 4993 by ground-based optical follow-up.</p>
+
+<p>Under the conservative assumption that the gamma-ray emission was delayed relative to the merger by no more than $10$ seconds and no less than zero (consistent with standard short-GRB models), the inferred fractional difference between the speeds of gravity and light is bounded by [5]
+$$-3 \times 10^{-15} \;<\; \frac{v_{GW} - c}{c} \;<\; +7 \times 10^{-16}.$$
+At a stroke this excluded vast classes of dark-energy models — Galileons, certain Horndeski sectors, Hořava-Lifshitz gravity — for which the gravitational and luminal cones differ at the present epoch. In this module we use the symmetric envelope $\pm 3 \times 10^{-15}$, encoded as $\texttt{gw\_speed\_ratio}.\,\mathrm{value} = 1$ with uncertainty $3 \cdot 10^{-15}$.</p>
+
+<div class="thm-env thm-theorem"><p>(GW170817 consistency.) The gravitational-wave speed ratio $v_{GW}/c$ is consistent with the $10^{-3}$ envelope $[0.999, 1.001]$ around the GR prediction.</p></div>
+
+<div class="thm-proof"><p>Trivially $1 - 3 \cdot 10^{-15} > 0.999$ and $1 + 3 \cdot 10^{-15} < 1.001$ over $\mathbb{Q}$; <code>norm_num</code> closes both, yielding <code>gwSpeedTest_consistent</code>.</p></div>
+
+<h2>6. A Quantitative Falsifier</h2>
+
+<p>A validation theorem is more than a pat on the back: it must be capable of <em>excluding</em> something. The module records this in falsifiable form via the following lemma.</p>
+
+<div class="thm-env thm-theorem"><p>(Slow gravity is falsified.) No theory of gravity predicting $v_{GW}/c \in [0, 0.9]$ is consistent with the GW170817 measurement, i.e.
+$$\neg\; \texttt{gw\_speed\_ratio}.\mathrm{consistentWith}\bigl([0, 0.9]\bigr).$$</p></div>
+
+<div class="thm-proof"><p>If the measurement were consistent with $[0, 0.9]$, then by <code>Measurement.consistentWith_Icc_iff</code> we would have $1 + 3\cdot 10^{-15} \le 9/10$, contradicting $1 > 9/10$. The Lean proof closes by <code>linarith</code> after unfolding <code>gw_speed_ratio</code>; this is <code>slow_gravity_falsified</code>.</p></div>
+
+<p>The same machinery applies, mutatis mutandis, to any candidate theory whose PPN $\gamma$ lies outside $[1 - 2.3 \cdot 10^{-5}, 1 + 2.6 \cdot 10^{-5}]$, etc.: the corresponding consistency hypothesis is refuted by a finite rational computation. The module exposes only the most striking of these — a 10% slowdown of gravity — because it suffices to demonstrate the falsification interface; finer falsifiers can be derived on demand.</p>
+
+<h2>7. The Long-Chain Bundle</h2>
+
+<p>Downstream modules in the cosmology/gravity domain frequently need to cite "GR has passed every solar-system and binary-pulsar test to date" as a single hypothesis. To avoid recomputing the four consistency proofs at every call site, the module exposes a compact conjunction.</p>
+
+<div class="thm-env thm-theorem"><p>(Precision GR bundle.) The four consistency witnesses together with the slow-gravity falsifier hold simultaneously:
+$$\bigl(\mathrm{isConsistent}_{\gamma}\bigr) \wedge \bigl(\mathrm{isConsistent}_{\beta}\bigr) \wedge \bigl(\mathrm{isConsistent}_{HT}\bigr) \wedge \bigl(\mathrm{isConsistent}_{GW}\bigr) \wedge \neg\, \mathrm{consistentWith}\bigl(\texttt{gw\_speed\_ratio},\,[0, 0.9]\bigr).$$</p></div>
+
+<div class="thm-proof"><p>Form the five-tuple of the four consistency lemmas and the falsifier. Each component has already been established. This is <code>precision_gr_long_chain_4_test_bundle</code>; the proof is the anonymous constructor $\langle\cdot,\cdot,\cdot,\cdot,\cdot\rangle$.</p></div>
+
+<h2>8. Discussion and Outlook</h2>
+
+<p>It is worth emphasising what these four numerical theorems do and do not establish. They do not prove that General Relativity is the correct theory of gravity; no finite collection of measurements can do that. What they establish, inside PhysProof, is that <em>each of the four cited published measurements has the formal property of being consistent</em> with the indicated symmetric interval around the GR prediction, and that <em>any candidate theory whose prediction lies outside that interval is, as a matter of pure logic, refuted by the cited measurement</em>. The chain from "Lean kernel" to "Brans–Dicke is dead unless $\omega_{BD} > 4 \times 10^4$" is in this way reduced to a transparent piece of rational arithmetic plus the textbook PPN map from $\omega_{BD}$ to $\gamma$.</p>
+
+<p>Several extensions suggest themselves. (i) The Cassini interval is currently encoded at the $10^{-3}$ level, two orders of magnitude looser than the published $\pm 2.3 \cdot 10^{-5}$; tightening the rational bound is a one-line refinement that strengthens every downstream falsifier. (ii) Future pulsar-timing-array measurements of the Hellings–Downs correlation and double-pulsar tests (J0737-3039) will push the strong-field tests by another order of magnitude; adding their <code>Measurement</code> records is mechanical. (iii) The PPN parameter $\xi$ (preferred-frame), the Eddington–Robertson $\alpha_i$, and the conservation parameters $\zeta_i$ all have published null bounds and would extend this module without introducing any new mathematical content. None of these extensions touches the kernel of PhysProof; they are validation breadth, not depth.</p>
+
+<p>For a comprehensive review of the formalism and the empirical landscape, the reader is referred to Will's <em>Living Reviews</em> survey [1], which underlies the data values used above.</p>
+
+<h2>References</h2>
+
+<ol>
+  <li>Will, C. M. "The Confrontation between General Relativity and Experiment." <em>Living Rev. Relativ.</em> <strong>17</strong>, 4 (2014). DOI: <a href="https://doi.org/10.12942/lrr-2014-4">10.12942/lrr-2014-4</a>.</li>
+  <li>Bertotti, B., Iess, L., Tortora, P. "A test of general relativity using radio links with the Cassini spacecraft." <em>Nature</em> <strong>425</strong>, 374–376 (2003). DOI: <a href="https://doi.org/10.1038/nature01997">10.1038/nature01997</a>.</li>
+  <li>Williams, J. G., Turyshev, S. G., Boggs, D. H. "Lunar laser ranging tests of the equivalence principle." <em>Class. Quantum Grav.</em> <strong>29</strong>, 184004 (2012). DOI: <a href="https://doi.org/10.1088/0264-9381/29/18/184004">10.1088/0264-9381/29/18/184004</a>.</li>
+  <li>Weisberg, J. M., Huang, Y. "Relativistic measurements from timing the binary pulsar PSR B1913+16." <em>ApJ</em> <strong>829</strong>, 55 (2016). DOI: <a href="https://doi.org/10.3847/0004-637X/829/1/55">10.3847/0004-637X/829/1/55</a>.</li>
+  <li>Abbott, B. P. <em>et al.</em> (LIGO-Virgo, Fermi GBM, INTEGRAL). "Gravitational waves and gamma-rays from a binary neutron star merger: GW170817 and GRB 170817A." <em>ApJ Lett.</em> <strong>848</strong>, L13 (2017). DOI: <a href="https://doi.org/10.3847/2041-8213/aa920c">10.3847/2041-8213/aa920c</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

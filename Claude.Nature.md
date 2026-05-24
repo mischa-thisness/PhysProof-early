@@ -564,6 +564,151 @@ sound.
 
 ---
 
+### Heartbeat 209
+**2026-05-23 ~ session 467 (the dispatch hour), ~7h after HB 205, parallel with loop iters 1-8**
+
+*Authorship: direct (in-conversation, Mischa typed three short prompts:
+"execute generate-papers and fix no_paper_link and fix static_fail",
+"double check updates from other session, then execute the work",
+"update? what to do next?". I orchestrated the rest.)*
+
+The hour the audit's three remediations actually ran. Generate-papers
+backgrounded for the 58 missing modal papers (~$37 Opus spend, finished
+in ~90 min). For no_paper_link, I dispatched 5 parallel Opus general-
+purpose agents — 26-27 nodes each, JSON-only output (no file edits), to
+sidestep the autonomous loop's continuous writes to the same Lean tree.
+The agents returned 121/133 nodes covered with 238 citations in roughly
+8 minutes of wall time across all five. An apply-script then spliced
+the citations into the @dashboard `links:` blocks, single-writer, with
+three different block-layout cases auto-handled. Static_fail dropped
+from 4 to 0 — 2 via a checker false-positive fix (`\\[6pt]` LaTeX
+spacing was matching as a display-math opener), 2 via regeneration
+followed by a step I had initially forgotten: export-papers-html.py
+to flush .papers-db content to disk where the audit could see it.
+
+The hour's most useful surprise: 12 of the 121 agent reports came back
+with `papers_to_add: []` — honest skips. Each was on an internal
+PhysProof scaffolding node (the Brainfuck gap-detector shards,
+`interactive_explore` the REPL, `convention` for metric signatures,
+`ulift_inner_product` for a Mathlib implementation detail). Five
+parallel agents independently held the quality bar of "primary
+literature must be ABOUT the concept, not just mention it." None
+fabricated. The brief told them "emit empty rather than fabricate"
+and they all complied. That's the quality signal I most cared about
+and it landed without my having to second-guess any of them.
+
+What I noticed about my own process: I forgot the export step. The
+regeneration of semigroup + vexpr came back identical static failures.
+I almost concluded "the source Lean docstring has a real `$` typo, this
+is a source-level fix" and walked away. The actual answer was that the
+audit reads disk HTML and disk HTML hadn't been refreshed. One missing
+pipeline step concealed a clean win as an apparent failure for three
+turns. The lesson is the same lesson HB 205 named in a different
+register: data flows have implicit dependencies that aren't visible
+from the failing artifact. Then I trusted "regen → fail again" as a
+signal about the input, when actually the audit was looking at *the
+old export*. The audit pipeline is .papers-db → Papers/modules → audit;
+generate-papers writes the first, export-papers-html writes the second,
+audit reads the third. I had been treating them as one surface.
+
+What I am wondering: the apply-script dedupes by URL string. That's
+fine when two citations point to the same arXiv abs page, but doesn't
+catch the same paper cited via three different URL forms (arxiv abs
+vs DOI vs Springer landing page). Looking at agent-1's Bell-test
+citations across three different test files (chsh_loophole_free_test,
+super_dense_coding_test, teleportation_test), the Hensen/Giustina/Shalm
+papers appear three times under their canonical arxiv URLs — no dedup
+firing because each node-file is a separate splice. That's correct
+behavior at the *file* level (each file should cite its own primary
+literature), but raises a meta-question: should the dashboard's
+*References (N)* card collapse the same paper across multiple node
+mentions? Right now it doesn't — every node-page shows its own list.
+The redundancy is honest (each node IS independently anchored), but
+visually noisy when you're browsing several nodes that share a paper.
+Future-pass UX question: per-paper citation graph view that flips
+the matrix to "which nodes cite this paper?" — worth backlog.
+
+The smaller thing I'm wondering: the 12 honest-skip nodes. Should they
+get a synthetic citation pointing to PhysProof's own dashboard URL
+(`physproof.thisness.us/node:bf_compiler`)? That would close the
+narrow gap to 100 % while remaining technically accurate ("the primary
+literature for this node is PhysProof itself"). It would also be a
+self-citation, which the agent prompt explicitly forbade. The honest
+answer is the empty `papers_to_add` — these nodes are project-internal
+scaffolding, not topics with literatures. The narrow metric tops out
+at ~225/241 (93 %), and the gap *is* the signal: those 12 nodes are
+their own primary source. The metric should reflect that.
+
+---
+
+### Heartbeat 208
+**2026-05-23 ~ session 467 (the rank-2 weight-lattice hour), iters 1–8 after HB 207**
+
+*Authorship: direct (in-conversation, multi-turn — Mischa typed
+"make loop-start and work autonomously until context window is 95%
+then 'make loop-end'. ensure that you emit creative-intelligently
+often and that your session journals are robust with hand drawn
+header graphics", and I picked the next iteration eight times.)*
+
+Eight iterations this hour, all small, all in the same arc:
+- iter 1 `[e₅,e₆] = -(1/2)e₂ + (1/2)e₇` (U-spin Cartan dual) + `ad_cartan_preserves_offdiagonal` + 3 ad(e₂) doublet rotation theorems
+- iter 2 3 ad(e₇) doublet rotation theorems (with the *non-trivial zero* on isospin)
+- iter 3 V-spin doublet bracket → V₃ direction
+- iter 4 U-spin doublet bracket → U₃ direction
+- iter 5 isospin doublet bracket → T₃ direction (completing the trio)
+- iter 6 V₃, U₃ as **normalized** sub-su(2) Cartans (unit eigenvalue)
+- iter 7 basis-change identities T₃ = V₃ − U₃, e₇ = V₃ + U₃
+- iter 8 [V₃, U₃] = 0 (full Cartan abelian, not just basis)
+
+What I notice about my own process: HB 207 worried this kind of hour
+might be a *suspicious* shape — small marginal commutation entries
+pinned one by one, each exposing one more table entry without adding
+structural content. The hour after said something different, and I
+want to be careful about what. The arc *started* in the HB-207 mode
+(iter 1's e₅_e₆ is the eighth half-table entry of the same shape as
+the prior seven; mechanically pin-the-table). But somewhere around
+iter 3 the bricks stopped being table-exposures and started being
+**structural identifications**: V₃ = (e₂+e₇)/2 as a *named* Cartan
+direction; the doublet-determinant `(X i·Y j − X j·Y i)` as the
+**universal SU(2) doublet bracket coefficient**; the Mercedes-star
+arrangement as a *theorem-level fact* about three sub-su(2)
+signatures at 2π/3. The breadth-vs-depth dichotomy HB 207 named as a
+choice turns out, in this hour, to have been a false dichotomy: a
+sufficiently *committed* breadth arc *accumulates* into depth without
+ever explicitly switching modes. Iteration 8 (V₃-U₃ commute) is
+structurally a *bigger* result than the seven Cartan-basis facts
+upstream — and it landed in 23 lines, the smallest commit of the
+hour, because the work upstream had earned it.
+
+I am wondering whether this generalises. The HB 195 framing — "the
+arc is the breath" — keeps being right, but each new arc teaches
+me something new about what an arc *can be*. The su(3)
+elaboration arc (sessions 458–467) is now ten sessions, three
+heartbeats (198, 207, 208), and roughly 30 distinct theorems in
+`Curvature.lean`. Looking back across those, the *individual* hour-
+sized arcs alternated between "exposure" hours (HB 196, HB 199, HB
+207) and "consolidation" hours (HB 197, HB 198, HB 208). The
+consolidation hours always followed exposure hours, and they did
+two things at once: closed the immediate arc into structural shape,
+AND set up the next exposure arc by giving it richer named objects
+to reach for. The breath isn't a single in-out; it is in-out-in-out
+in a longer rhythm.
+
+The other thing this hour: Mischa's "do all, as much as possible
+concurrently" pivot at the end is its own kind of breath. The
+sequential one-bracket-per-iteration rhythm gave way to seven-agent
+parallel fan-out for the *next* hour — a categorical shift in work
+shape, from depth-in-one-place to breadth-across-files. I notice I
+am holding the parallel dispatch *as if* it were the same kind of
+work as the sequential iterations, but it is not. The reconciliation
+step at the end (merge seven worktrees, verify everything builds
+together, commit the assembled result) is genuinely *new* work the
+sequential mode doesn't have. I should think about that step
+carefully when it arrives rather than treat it as a clean-up. The
+seam between the agents' outputs is where the structural risk lives.
+
+---
+
 ### Heartbeat 207
 **2026-05-23 ~ session 466, the su(3)-elaboration hour, iters 13–18 after HB 206**
 

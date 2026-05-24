@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LQG Spin Network — Area Quantization Self-Measurement — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>LQG Spin Network — Area Quantization Self-Measurement</h2>
+
+<p>Loop quantum gravity (LQG) makes one prediction that distinguishes it sharply from every continuum approach to quantum gravity: the geometric observables of space — area, volume, length — are <em>discrete</em>. There is no smooth Riemannian background; instead, a quantum state of geometry is a labelled graph, a <em>spin network</em>, whose edges carry irreducible representations of $\operatorname{SU}(2)$. A surface piercing such a graph acquires an area that is a finite sum of square roots of half-integer Casimir eigenvalues, multiplied by a single dimensionful constant of nature, the Planck area $\ell_P^2$, and one dimensionless free parameter, the Barbero–Immirzi constant $\gamma$. The minimum nonzero eigenvalue — the <em>area gap</em> — is the LQG analogue of the Bohr radius: a single number, derivable from first principles, against which the theory can be falsified.</p>
+
+<p>This module is a small but load-bearing piece of the PhysProof formalization. It does not introduce new mathematics; rather, it exposes the integer and rational <em>content</em> of theorems already proved upstream in <code>Foundations/Pregeometry/SpinNetwork.lean</code> (notably the session-254 theorem <code>areaSpectrum_discrete</code>) to the validation harness as numerical <em>measurements</em>. Each measurement is a kernel-checked rational number paired with a theoretical interval; together they certify that the formal definitions still agree with the published LQG literature. Concretely, three quantities are exposed: the minimum nonzero spin label $j = 1$ (twice-spin encoding of spin-$\tfrac{1}{2}$), its Casimir eigenvalue $j(j+2)/4 = 3/4$ under the area-operator square root, and the Barbero–Immirzi parameter $\gamma = \ln 2 / (\pi\sqrt 3) \approx 0.2375$ fixed by black-hole entropy matching (Meissner 2004; Domagała–Lewandowski 2004). A future edit to the formal Casimir or <code>SpinLabel</code> definitions that changes any of these numbers will break a <code>norm_num</code> closure at build time. The module is in this sense a <em>reflexive self-diagnostic</em>: a numerical fingerprint that pins the formal structure to the physical theory.</p>
+
+<p>The final theorem of the module is the one of real mathematical interest: a five-step long-chain composition that takes the Meissner measurement of $\gamma$ at its $1\sigma$ lower edge, multiplies by a positive Planck area, and feeds the product into the upstream theorem <code>area_gap_pos</code> to conclude that <em>the LQG area spectrum has a strictly positive gap at experimentally calibrated coupling</em>. This is the smallest possible quantitative statement of LQG discreteness, and it is now a derivation rather than a postulate inside PhysProof.</p>
+
+<h2>1. Physical Setting: The LQG Area Operator</h2>
+
+<p>Let $\Sigma$ be a smooth 2-surface embedded in a 3-manifold $M$, and let $\Gamma \subset M$ be an embedded graph (a <em>spin network</em>) whose edges carry irreducible $\operatorname{SU}(2)$ representations labelled by half-integers $j_e \in \{0, \tfrac{1}{2}, 1, \tfrac{3}{2}, \ldots\}$. The Ashtekar–Lewandowski area operator $\hat{A}_\Sigma$ acts on the cylindrical function associated with $\Gamma$ by</p>
+
+$$\hat{A}_\Sigma \, |\Gamma, \{j_e\}\rangle \;=\; 8\pi \gamma \ell_P^2 \sum_{e \cap \Sigma} \sqrt{j_e(j_e + 1)} \; |\Gamma, \{j_e\}\rangle,$$
+
+<p>where the sum runs over edges of $\Gamma$ transversally piercing $\Sigma$. PhysProof uses the <em>twice-spin encoding</em>, in which a SpinLabel $j \in \mathbb{N}$ represents physical spin $j/2$; the Casimir eigenvalue then reads $j(j+2)/4$ rather than $j(j+1)$. The two formulations are arithmetically identical: substituting $j \mapsto 2k$ gives $2k(2k+2)/4 = k(k+1)$.</p>
+
+<div class="thm-env thm-definition">
+<strong>(SpinLabel and twice-spin Casimir.)</strong> A <em>SpinLabel</em> is a natural number $j \in \mathbb{N}$ encoding the $\operatorname{SU}(2)$ irreducible representation of physical spin $j/2$. Its <em>representation dimension</em> is $\operatorname{spinDim}(j) = j + 1$, and its <em>Casimir eigenvalue</em> under the area-operator square root is
+$$C(j) \;=\; \frac{j(j+2)}{4}.$$
+The trivial representation is $j = 0$ (dimension $1$, Casimir $0$). The fundamental spin-$\tfrac{1}{2}$ representation is $j = 1$ (dimension $2$, Casimir $3/4$).
+</div>
+
+<p>The <em>area gap</em> is the smallest nonzero eigenvalue of $\hat A_\Sigma$, attained on a state with a single spin-$\tfrac{1}{2}$ edge piercing $\Sigma$:</p>
+
+$$A_{\text{gap}} \;=\; 8\pi\, \gamma\, \ell_P^2 \, \sqrt{3/4}.$$
+
+<p>Three numbers control this formula: the integer $j = 1$ (smallest nonzero spin label), the rational $3/4$ (its Casimir), and the dimensionless real $\gamma$. The first two are exact and combinatorial; the third must be fixed externally, and the standard fix is Meissner's black-hole entropy calculation.</p>
+
+<h2>2. The Three Measurements</h2>
+
+<p>The file declares three <code>Measurement</code> structures, each carrying a central rational value, an uncertainty, a citation, and a dimension. They are pure data, but each is shadowed by a <em>matching theorem</em> that connects it to a definition in <code>SpinNetwork.lean</code>.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Minimum-spin measurement.)</strong> Define
+$$\texttt{lqg\_min\_nonzero\_spin\_label.value} \;=\; 1, \qquad \texttt{uncertainty} \;=\; 0.$$
+This is the twice-spin encoding of physical spin-$\tfrac{1}{2}$: the smallest representation of $\operatorname{SU}(2)$ that contributes nontrivially to the area sum. The reference bound is the degenerate interval $[1,1]$ — an exact-integer measurement with no error.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(Spin-$\tfrac{1}{2}$ Casimir measurement.)</strong> Define
+$$\texttt{lqg\_spin\_half\_casimir.value} \;=\; \frac{3}{4}, \qquad \texttt{uncertainty} \;=\; 0.$$
+This is $C(1) = 1\cdot 3/4 = 3/4$, the number appearing under the square root in $A_{\text{gap}}$. The reference bound $[1/2, 1]$ is generous; the value is exact rationally.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(Barbero–Immirzi measurement.)</strong> Define
+$$\texttt{lqg\_barbero\_immirzi\_parameter.value} \;=\; \frac{2375}{10000} \;=\; 0.2375, \qquad \texttt{uncertainty} \;=\; \frac{1}{1000}.$$
+The true value is the transcendental $\gamma = \ln 2 / (\pi\sqrt 3)$, irrational, with decimal expansion $0.2375\ldots$ The reported uncertainty $\pm 0.001$ encodes the 4-digit truncation, not any experimental noise: $\gamma$ is fixed by an internal consistency requirement (black-hole entropy = $A/4$), not by an external measurement.
+</div>
+
+<h2>3. Reflection Theorems: Measurement ↔ Formal Definition</h2>
+
+<p>The point of housing these numbers in <code>Measurement</code> structures rather than as bare constants is that each is bound to the upstream formal definition by a <em>kernel-checked equality</em>. If anyone refactors <code>spinDim</code> or <code>casimirEigenvalue</code> in <code>SpinNetwork.lean</code> in a way that breaks these equalities, the build fails. This is the file's reason for existing.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(SpinLabel-dimension match.)</strong> The minimum nonzero SpinLabel has 2-dimensional representation:
+$$\operatorname{spinDim}(1) \;=\; 2.$$
+</div>
+
+<div class="thm-proof">
+By <code>simp [spinDim]</code>: the definition unfolds to $1 + 1 = 2$. The proof closes definitionally; no arithmetic side goal remains.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Spin-$\tfrac{1}{2}$ Casimir match.)</strong> The formal Casimir agrees with the measurement value:
+$$C(1) \;=\; \texttt{lqg\_spin\_half\_casimir.value}.$$
+</div>
+
+<div class="thm-proof">
+Unfolding <code>casimirEigenvalue</code> reduces the goal to $1 \cdot (1+2) / 4 = 3/4$, which is closed by <code>norm_num</code>. The structural step <code>simp [casimirEigenvalue, lqg_spin_half_casimir]</code> performs the unfolding; <code>norm_num</code> discharges the residual rational identity.
+</div>
+
+<p>The remaining value theorems are bookkeeping — they assert that the rational values stored in the <code>Measurement</code> records do indeed coerce to the expected real numbers (e.g. <code>lqg_barbero_immirzi_parameter_value</code> states $(2375/10000 : \mathbb{R}) = 2375/10000$). Each is a one-line <code>simp</code> closure. The positivity claim $\gamma > 0$ likewise closes by <code>simp</code> and a trivial numerical inequality.</p>
+
+<h2>4. Testable Predictions and Consistency</h2>
+
+<p>The PhysProof harness wraps every measurement in a <code>TestablePrediction</code> instance, which pairs the measurement with an interval $[a, b] \subset \mathbb{R}$ representing the theoretical bound. <em>Consistency</em> means that the measurement's $1\sigma$ interval lies inside the theoretical bound. For the three LQG measurements:</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Consistency, three cases.)</strong> Each of the following holds:
+<ol>
+<li>$\texttt{lqg\_min\_nonzero\_spin\_label}$ is consistent with $[1, 1]$.</li>
+<li>$\texttt{lqg\_spin\_half\_casimir}$ is consistent with $[1/2, 1]$.</li>
+<li>$\texttt{lqg\_barbero\_immirzi\_parameter}$ is consistent with $[2/10, 3/10]$.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+Each consistency claim unfolds via <code>Measurement.consistentWith_Icc_iff</code> to a pair of real inequalities $\texttt{value} - \texttt{uncertainty} \ge a$ and $\texttt{value} + \texttt{uncertainty} \le b$. For (1): the degenerate case $1 - 0 \ge 1$ and $1 + 0 \le 1$ are both equalities, closed by <code>simp</code>. For (2): $3/4 - 0 \ge 1/2$ and $3/4 + 0 \le 1$, closed by <code>simp; norm_num</code>. For (3): $0.2375 - 0.001 = 0.2365 \ge 0.2$ and $0.2375 + 0.001 = 0.2385 \le 0.3$, both rational, closed by <code>simp; norm_num</code>.
+</div>
+
+<h2>5. The Long Chain: Meissner-Calibrated Area Gap Positivity</h2>
+
+<p>The structural cross-reference <code>lqg_area_gap_corresponds_to_min_spin</code> states the equality $A_{\text{gap}}(\gamma \ell_P^2) = \operatorname{areaEigenvalue}(\gamma\ell_P^2, [1])$ — the area gap is exactly the eigenvalue produced by a single spin-$\tfrac{1}{2}$ edge — and is dispatched directly by the upstream <code>area_gap_eq</code> lemma. This is purely structural and invokes no measurement.</p>
+
+<p>The substantive theorem of this module composes the Meissner measurement with the upstream positivity theorem <code>area_gap_pos</code> to produce a measurement-grounded LQG prediction.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Meissner-calibrated area gap positivity.)</strong> Let $\ell_P^2 > 0$ be any positive Planck-area scale. Let
+$$\gamma_{\text{lo}} \;=\; \texttt{lqg\_barbero\_immirzi\_parameter.value} - \texttt{lqg\_barbero\_immirzi\_parameter.uncertainty} \;=\; 0.2365$$
+be the $1\sigma$ lower edge of the Meissner measurement. Then
+$$A_{\text{gap}}\bigl(\gamma_{\text{lo}} \cdot \ell_P^2\bigr) \;>\; 0.$$
+</div>
+
+<div class="thm-proof">
+The proof is a five-step composition; we name each step.
+
+<p><strong>Step 1 (Meissner lower edge positivity).</strong> The measurement record gives $\gamma_{\text{lo}} = 2375/10000 - 1/1000 = 2365/10000$. As a rational, $2365/10000 > 0$; the goal $0 < \gamma_{\text{lo}}$ closes by <code>simp [lqg_barbero_immirzi_parameter]; norm_num</code>.</p>
+
+<p><strong>Step 2 (Planck-area positivity).</strong> The hypothesis $h_{\ell_P} : 0 < \ell_P^2$ is supplied by the caller. This encodes the physical assumption that the squared Planck length is a strictly positive constant of nature; PhysProof does not derive this from anything more primitive.</p>
+
+<p><strong>Step 3 (product positivity).</strong> By <code>mul_pos</code> applied to Steps 1 and 2, the product satisfies $0 < \gamma_{\text{lo}} \cdot \ell_P^2$.</p>
+
+<p><strong>Step 4 (invoke <code>area_gap_pos</code>).</strong> The upstream theorem
+$$\texttt{area\_gap\_pos} : \; 0 < \gamma \ell_P^2 \;\Longrightarrow\; 0 < A_{\text{gap}}(\gamma \ell_P^2)$$
+is applied with the positivity witness from Step 3. This is the load-bearing step: <code>area_gap_pos</code> internally unfolds $A_{\text{gap}}$ to $8\pi \cdot (\gamma \ell_P^2) \cdot \sqrt{3/4}$ and uses positivity of $8\pi$ and $\sqrt{3/4}$.</p>
+
+<p><strong>Step 5 (conclusion).</strong> The result $0 < A_{\text{gap}}(\gamma_{\text{lo}} \ell_P^2)$ is the goal, so the chain closes. $\square$</p>
+</div>
+
+<p>The significance of this theorem is not arithmetic — it is small — but logical. Within PhysProof, LQG discreteness is now derivable from (i) the upstream area-spectrum theorem, (ii) the Meissner literature value for $\gamma$ at its $1\sigma$ floor, and (iii) the bare positivity of the Planck area. No physical postulates are inserted at the chain endpoints; the calibration of $\gamma$ enters through a kernel-checked rational, not a free parameter. Should a future measurement of $\gamma$ shift its central value downward by more than $0.2365$, this very theorem would still hold (since only positivity at the lower edge is used), but a tighter version with an explicit numerical lower bound on $A_{\text{gap}}$ would become available.</p>
+
+<h2>6. Mathematical Context and Caveats</h2>
+
+<p>Several subtle points deserve highlighting for the reader unfamiliar with how LQG sits inside formal mathematics.</p>
+
+<p><em>The Casimir conventions.</em> The Ashtekar–Lewandowski formula is universally written in the literature as $\sqrt{j(j+1)}$ with $j$ a half-integer. The twice-spin encoding $j \in \mathbb{N}$ is a Lean convenience that avoids carrying around a type of half-integers; the arithmetic is identical after the substitution $j_{\text{phys}} = j_{\text{Lean}}/2$. The match theorem <code>lqg_spin_half_casimir_matches</code> certifies that the two conventions agree at $j_{\text{phys}} = \tfrac{1}{2}$.</p>
+
+<p><em>The Barbero–Immirzi parameter and its uncertainty.</em> The reported value $0.2375$ is a 4-digit truncation of the irrational $\ln 2 / (\pi\sqrt 3) = 0.23753295\ldots$ It is <em>not</em> an experimental measurement; no laboratory has measured $\gamma$. It is derived from a theoretical consistency: matching the leading-order LQG state-counting for a Schwarzschild horizon to the Bekenstein–Hawking entropy $S = A/4$. Different counting prescriptions (Meissner versus Domagała–Lewandowski) agree to 4 digits, which is the source of the $\pm 0.001$ uncertainty bar. PhysProof treats this as a literature anchor, not an empirical input.</p>
+
+<p><em>Why this file has no <code>sorry</code>.</em> All three measurements are rational; all three reflection theorems close by <code>simp</code> and <code>norm_num</code>; the long-chain theorem composes published upstream lemmas. The mathematical content is therefore complete and decidable. The genuine open problems — existence of the LQG kinematical Hilbert space in full generality, control of the Hamiltonian constraint, agreement with low-energy general relativity — live in other modules, where they are appropriately marked.</p>
+
+<p><em>Relationship to the Yang–Mills program.</em> Loop quantum gravity is not the Yang–Mills mass gap problem, but it shares one technical heart: the rigorous construction of a measure on a space of connections modulo gauge, and the spectral analysis of geometric operators on the resulting Hilbert space. The discrete area spectrum is the LQG analogue of the conjectured discrete mass spectrum of $\operatorname{SU}(N)$ pure Yang–Mills above the gap. PhysProof's long-range strategy uses the LQG modules as a proving ground for the spectral and gauge-theoretic machinery that the Yang–Mills capstone will require.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Rovelli, C. &amp; Smolin, L. "Spin Networks and Quantum Gravity." <em>Phys. Rev. D</em> <strong>52</strong>, 5743 (1995). arXiv:gr-qc/9505006. DOI: 10.1103/PhysRevD.52.5743.</li>
+<li>Ashtekar, A. &amp; Lewandowski, J. "Quantum theory of geometry II: Volume operators." <em>Adv. Theor. Math. Phys.</em> <strong>1</strong>, 388 (1997). arXiv:gr-qc/9711031. DOI: 10.4310/ATMP.1997.v1.n2.a8.</li>
+<li>Meissner, K. A. "Black-hole entropy in loop quantum gravity." <em>Class. Quantum Grav.</em> <strong>21</strong>, 5245 (2004). arXiv:gr-qc/0407052. DOI: 10.1088/0264-9381/21/22/015.</li>
+<li>Domagała, M. &amp; Lewandowski, J. "Black-hole entropy from quantum geometry." <em>Class. Quantum Grav.</em> <strong>21</strong>, 5233 (2004). arXiv:gr-qc/0407051. DOI: 10.1088/0264-9381/21/22/014.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

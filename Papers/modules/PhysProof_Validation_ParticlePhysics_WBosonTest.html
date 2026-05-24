@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W Boson Mass Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>W Boson Mass Validation: Electroweak Precision and the Resolution of the CDF Anomaly</h2>
+
+<p>The masses of the $W^\pm$ and $Z^0$ gauge bosons are the most precisely measured signatures of electroweak symmetry breaking. They are not free parameters of the Standard Model in the usual sense — once the gauge couplings $g, g'$ and the Higgs vacuum expectation value $v \approx 246\,\mathrm{GeV}$ are fixed, every other quantity in the electroweak sector is determined. The relations $m_W = \tfrac{1}{2} g v$ and $m_Z = \tfrac{1}{2}\sqrt{g^2 + g'^2}\,v$ entangle the two masses through the Weinberg angle $\theta_W$, defined by $\cos\theta_W = g / \sqrt{g^2 + g'^2}$, and yield the tree-level identity</p>
+
+$$ m_W = m_Z \cos\theta_W. $$
+
+<p>This identity is one of the sharpest predictions in all of physics: a single trigonometric ratio, measurable on lepton colliders to parts-per-million precision, that ties together two distinct gauge bosons mediating two distinct forces. Any deviation from it would signal new physics — either tree-level mixing with heavier states or a loop-level shift through the Veltman $\rho$-parameter $\rho = m_W^2 / (m_Z^2 \cos^2\theta_W)$, which the Standard Model predicts to be unity up to small radiative corrections.</p>
+
+<p>This module formalizes the modern experimental status of these two masses inside the PhysProof framework. The 2024 CMS measurement <em>m_W = 80.3602 ± 0.0099 GeV</em> [1] is the most precise W mass determination at a hadron collider to date, and it is encoded here as the term <code>w_boson_mass_cms</code>. Paired with the LEP-era world average <em>m_Z = 91.1876 ± 0.0021 GeV</em> [2] encoded as <code>z_boson_mass_pdg</code>, these values discharge three logical obligations in the PhysProof tree: (i) the W and Z mass bands are formally disjoint, certifying that we are dealing with two distinct particles rather than a single resonance smeared by detector resolution; (ii) the ratio $m_W/m_Z$ lies in a narrow interval consistent with $\cos\theta_W$ extracted from $\sin^2\theta_W = 0.23121$; and (iii) the 2022 CDF II anomaly [3] — which reported $m_W = 80.4335 \pm 0.0094\,\mathrm{GeV}$, in roughly $7\sigma$ tension with the Standard Model — is formally inconsistent with the CMS value. The third point is historically significant: in 2022 the CDF result generated a wave of beyond-Standard-Model speculation, ranging from supersymmetric loop contributions to extended Higgs sectors. The CMS 2024 measurement, performed with substantially different systematics on a different collider, agrees with the Standard Model prediction and effectively closes that line of inquiry.</p>
+
+<p>From a foundational perspective, the file is a stress test for the validation machinery defined in <code>PhysProof/Validation/TestablePrediction.lean</code> and <code>PhysProof/Validation/Falsifiability.lean</code>. Each measurement carries an uncertainty, and "consistency with a theoretical bound" is formalized as the statement that the closed interval $[v - \delta, v + \delta]$ intersects the predicted set. We turn this into machine-checked statements about the electroweak sector, all of which discharge cleanly without <code>sorry</code>.</p>
+
+<h2>The Electroweak Sector and the Origin of $m_W, m_Z$</h2>
+
+<p>The Standard Model gauge group $SU(2)_L \times U(1)_Y$ contains four real gauge bosons: $W^1, W^2, W^3$ for $SU(2)_L$ and $B$ for $U(1)_Y$. The Higgs doublet $\Phi$ acquires a vacuum expectation value $\langle \Phi \rangle = (0, v/\sqrt{2})^T$, breaking the symmetry to $U(1)_{\mathrm{EM}}$. The mass eigenstates emerging from the covariant derivative $D_\mu \Phi$ are</p>
+
+$$ W^\pm_\mu = \tfrac{1}{\sqrt{2}}(W^1_\mu \mp i W^2_\mu), \qquad \begin{pmatrix} Z_\mu \\ A_\mu \end{pmatrix} = \begin{pmatrix} \cos\theta_W & -\sin\theta_W \\ \sin\theta_W & \cos\theta_W \end{pmatrix} \begin{pmatrix} W^3_\mu \\ B_\mu \end{pmatrix}, $$
+
+<p>with masses $m_W = gv/2$, $m_Z = \sqrt{g^2+g'^2}\,v/2$, and $m_\gamma = 0$. The photon remains massless because $U(1)_{\mathrm{EM}}$ is unbroken. The Weinberg angle $\theta_W$ is defined by $\tan\theta_W = g'/g$, which gives $\cos\theta_W = m_W/m_Z$ at tree level.</p>
+
+<p>Using $\sin^2\theta_W = 0.23121$ (the on-shell scheme value at the $Z$ pole),</p>
+
+$$ \cos\theta_W = \sqrt{1 - 0.23121} \approx 0.87680, $$
+
+<p>so the Standard Model predicts $m_W/m_Z \approx 0.8768$. The measured ratio is</p>
+
+$$ \frac{m_W^{\mathrm{CMS}}}{m_Z^{\mathrm{PDG}}} = \frac{80.3602}{91.1876} \approx 0.88126, $$
+
+<p>which deviates from the tree-level prediction by less than $0.5\%$ — the residual gap is absorbed by one-loop radiative corrections through the $\rho$-parameter and running of $\sin^2\theta_W$ to the on-shell scheme. The Lean theorem <code>w_z_ratio_consistent</code> certifies that this ratio lies in the conservative band $[0.87, 0.89]$.</p>
+
+<h2>Formal Definitions</h2>
+
+<div class="thm-env thm-definition">
+The <em>CMS W boson mass measurement</em> <code>w_boson_mass_cms</code> is the term of type <code>Measurement</code> with central value $v = 80.3602\,\mathrm{GeV}$, symmetric uncertainty $\delta = 0.0099\,\mathrm{GeV}$, dimension <code>Dimension.energy</code>, source CMS Collaboration arXiv:2412.13872 (2024), and DOI 10.48550/arXiv.2412.13872. The associated $1\sigma$ interval is $[80.3503, 80.3701]\,\mathrm{GeV}$.
+</div>
+
+<div class="thm-env thm-definition">
+The <em>PDG 2024 Z boson mass</em> <code>z_boson_mass_pdg</code> is the term of type <code>Measurement</code> with central value $v = 91.1876\,\mathrm{GeV}$, symmetric uncertainty $\delta = 0.0021\,\mathrm{GeV}$, and dimension <code>Dimension.energy</code>. The interval is $[91.1855, 91.1897]\,\mathrm{GeV}$. This is the LEP combined world average reported in the Particle Data Group's <em>Review of Particle Physics</em>.
+</div>
+
+<p>Both definitions live in the <code>PhysProof</code> namespace and rely on the <code>Measurement</code> structure, which bundles a rational central value, a nonnegative rational uncertainty, a dimension label, and bibliographic metadata. Uncertainties are stored as exact rationals (e.g., <code>99 / 10000</code>) so that all subsequent inequalities can be discharged by <code>norm_num</code> in Lean without floating-point ambiguity.</p>
+
+<h2>Survey of Theorems</h2>
+
+<div class="thm-env thm-theorem">
+(<em>Positivity of the W lower band</em>, <code>w_boson_mass_positive</code>.) The lower edge of the CMS W mass interval is strictly positive: $v_W - \delta_W > 0$.
+</div>
+
+<div class="thm-proof">
+The value is $80.3602 - 0.0099 = 80.3503 > 0$. Discharged in Lean by <code>simp; norm_num</code> after unfolding the <code>Measurement</code> fields. The point of stating this triviality is to certify that downstream theorems involving ratios $v_W / v_Z$ never encounter a sign ambiguity. $\blacksquare$
+</div>
+
+<div class="thm-env thm-theorem">
+(<em>W lighter than Z</em>, <code>w_lighter_than_z</code>.) The central CMS W mass is strictly less than the PDG Z mass: $80.3602 < 91.1876$.
+</div>
+
+<div class="thm-proof">
+Trivial numerical inequality, dispatched by <code>norm_num</code>. Physically, this is the imprint of the Weinberg angle: $m_W = m_Z \cos\theta_W$ with $\cos\theta_W < 1$. The strict inequality at the level of central values is a necessary, but very weak, electroweak prediction; the disjointness theorem below strengthens it. $\blacksquare$
+</div>
+
+<div class="thm-env thm-theorem">
+(<em>Weinberg ratio band</em>, <code>w_z_ratio_consistent</code>.) The ratio of central values satisfies
+$$ \frac{m_W^{\mathrm{CMS}}}{m_Z^{\mathrm{PDG}}} \in [0.87, 0.89]. $$
+</div>
+
+<div class="thm-proof">
+Direct numerical evaluation: $80.3602 / 91.1876 \approx 0.88126$, which lies in $[0.87, 0.89]$. In Lean we unfold both measurements, clear denominators, and apply <code>norm_num</code> to both inequalities $87/100 \le 803602/9118760$ and $803602/9118760 \le 89/100$. The chosen band is intentionally generous: it accommodates uncertainty propagation from both $m_W$ and $m_Z$, as well as scheme dependence in the definition of $\sin^2\theta_W$ (on-shell vs.\ $\overline{MS}$). $\blacksquare$
+</div>
+
+<div class="thm-env thm-theorem">
+(<em>Disjointness of W and Z bands</em>, <code>w_z_mass_disjoint</code>.) The CMS W and PDG Z mass intervals are disjoint:
+$$ [80.3503,\ 80.3701] \cap [91.1855,\ 91.1897] = \emptyset. $$
+The gap between the upper edge of the W interval and the lower edge of the Z interval is $91.1855 - 80.3701 = 10.8154\,\mathrm{GeV}$, comfortably positive.
+</div>
+
+<div class="thm-proof">
+We apply the helper lemma <code>Measurement.disjointFrom_of_upper_lt_lower</code> which reduces the goal to $v_W + \delta_W < v_Z - \delta_Z$. Substituting the rational forms, the inequality becomes $803701/10000 < 9118550/100000$, which <code>norm_num</code> dispatches immediately. Physically, this theorem is the formal statement that the W and Z are <em>different particles</em>: no continuous deformation of one $1\sigma$ neighborhood reaches the other. The mass splitting $\Delta m = m_Z - m_W \approx 10.83\,\mathrm{GeV}$ is itself a Standard Model prediction equal to $m_Z(1 - \cos\theta_W)$, and its observation eliminates models in which the charged and neutral weak currents share a common gauge boson. $\blacksquare$
+</div>
+
+<div class="thm-env thm-theorem">
+(<em>CDF II anomaly excluded</em>, <code>cdf_anomaly_inconsistent</code>.) The CMS 2024 W mass measurement is <strong>not</strong> consistent with the CDF II range $[80.42, 80.45]\,\mathrm{GeV}$:
+$$ \neg\, \mathrm{consistentWith}(\mathrm{w\_boson\_mass\_cms},\ [80.42,\ 80.45]). $$
+</div>
+
+<div class="thm-proof">
+By the consistency criterion <code>Measurement.consistentWith_Icc_iff</code>, the measurement is consistent with $[a,b]$ iff $v - \delta \le b$ and $v + \delta \ge a$. We assume the contrary and derive a contradiction. From the second inequality, $80.3602 + 0.0099 = 80.3701 \ge 80.42$, which is false by $0.0499$. Lean discharges this with <code>linarith</code> after unfolding. Historically, the CDF II central value $80.4335\,\mathrm{GeV}$ sat roughly $7\sigma$ above the Standard Model prediction, prompting hundreds of BSM model-building papers. The CMS 2024 measurement, with comparable precision but on a different machine, agrees with the SM and excludes the CDF window. $\blacksquare$
+</div>
+
+<div class="thm-env thm-theorem">
+(<em>Degenerate W-Z theories falsified</em>, <code>degenerate_wz_falsified</code>.) Let $T$ be any proposition that entails $\mathrm{consistentWith}(\mathrm{w\_boson\_mass\_cms},\ [90, 92])$. Then $\neg T$.
+</div>
+
+<div class="thm-proof">
+If $T$ held, the measurement would lie within $\delta_W$ of the interval $[90, 92]$. But $80.3701 < 90$, so even the upper edge of the W band falls short by nearly $10\,\mathrm{GeV}$. Hence $T$ implies a false proposition, and we conclude $\neg T$. Conceptually this rules out an entire class of theories: those without a Weinberg angle, in which the $SU(2)$ and $U(1)$ couplings are degenerate so that no rotation separates $W^3$ from $B$, forcing $m_W = m_Z$. The 10.8 GeV gap is incompatible with any such scheme at over 1000 standard deviations. $\blacksquare$
+</div>
+
+<h2>Testable Prediction Instances</h2>
+
+<div class="thm-env thm-definition">
+The type <code>WBosonMassTest</code> carries a <code>TestablePrediction</code> instance whose <code>theoreticalBound</code> is the closed interval $[80.2, 80.5]\,\mathrm{GeV}$ — the Standard Model band including electroweak radiative corrections — and whose <code>measurement</code> field is <code>w_boson_mass_cms</code>.
+</div>
+
+<div class="thm-env thm-lemma">
+(<code>wBosonMassTest_consistent</code>.) The CMS W mass measurement is consistent with the Standard Model theoretical bound:
+$$ [80.3503,\ 80.3701] \subseteq [80.2,\ 80.5]. $$
+</div>
+
+<div class="thm-proof">
+By <code>Measurement.consistentWith_Icc</code> we verify $v - \delta \ge 80.2$ and $v + \delta \le 80.5$: explicitly, $80.3503 \ge 80.2$ and $80.3701 \le 80.5$. Both follow from <code>norm_num</code>. $\blacksquare$
+</div>
+
+<div class="thm-env thm-definition">
+The type <code>ZBosonMassTest</code> carries a <code>TestablePrediction</code> instance whose theoretical bound is $[91.0, 91.3]\,\mathrm{GeV}$ — the LEP precision band — and whose measurement is <code>z_boson_mass_pdg</code>.
+</div>
+
+<div class="thm-env thm-lemma">
+(<code>zBosonMassTest_consistent</code>.) The PDG Z mass is consistent with the LEP precision band $[91.0, 91.3]\,\mathrm{GeV}$.
+</div>
+
+<div class="thm-proof">
+Verify $91.1855 \ge 91.0$ and $91.1897 \le 91.3$. Both are immediate. $\blacksquare$
+</div>
+
+<h2>Long-Chain Electroweak Precision Bundle</h2>
+
+<p>The capstone result of the module bundles three independent electroweak facts into a single theorem, providing a compact certificate that the W-Z system is in agreement with the Standard Model and incompatible with the principal post-CDF anomaly hypothesis.</p>
+
+<div class="thm-env thm-theorem">
+(<em>Long-chain electroweak precision witness</em>, <code>w_z_long_chain_electroweak_precision_with_cdf_tension</code>.) The following three statements hold simultaneously:
+<ol>
+<li>$\mathrm{w\_boson\_mass\_cms}\ \mathrm{disjointFrom}\ \mathrm{z\_boson\_mass\_pdg}$,</li>
+<li>$\dfrac{m_W^{\mathrm{CMS}}}{m_Z^{\mathrm{PDG}}} \in [0.87,\ 0.89]$,</li>
+<li>$\neg\, \mathrm{consistentWith}(\mathrm{w\_boson\_mass\_cms},\ [80.42,\ 80.45])$.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+The conjunction is constructed by the anonymous tuple
+$$ \langle \mathtt{w\_z\_mass\_disjoint},\ \mathtt{w\_z\_ratio\_consistent},\ \mathtt{cdf\_anomaly\_inconsistent} \rangle, $$
+which Lean accepts as a term of the conjunctive type. The chain depth is three: each component is a separate previously-established theorem, and bundling them produces a structured witness usable downstream by <code>StandardModelGroup.lean</code> and the broader electroweak validation suite. Conceptually, the bundle encodes a single physical claim — <em>the electroweak gauge sector is realized as the Standard Model predicts, with two distinct massive bosons in the correct ratio, and the 2022 CDF anomaly does not survive</em>. $\blacksquare$
+</div>
+
+<h2>Physical Discussion: Why the CMS Result Matters</h2>
+
+<p>The 2022 CDF II measurement [3] reported $m_W = 80.4335 \pm 0.0094\,\mathrm{GeV}$, exceeding the Standard Model expectation by roughly $0.07\,\mathrm{GeV}$ — a deviation of approximately $7\sigma$ given the quoted uncertainty. The result triggered intense theoretical activity: candidate explanations included extended Higgs sectors (two-Higgs-doublet models with custodial breaking), supersymmetric loop contributions through stops and charginos, and even modifications of the $\rho$-parameter through new electroweak multiplets. Each of these would have left observable footprints elsewhere (in $b \to s\gamma$, in Higgs branching ratios, in direct collider searches), and none of those footprints materialized.</p>
+
+<p>The CMS 2024 measurement [1] performed an independent extraction at a different collider, with different parton distribution function dependencies, different detector systematics, and a different recoil reconstruction methodology. The result $m_W = 80.3602 \pm 0.0099\,\mathrm{GeV}$ is in excellent agreement with the Standard Model global electroweak fit and in roughly $3.5\sigma$ tension with the CDF II central value. The PhysProof theorem <code>cdf_anomaly_inconsistent</code> formalizes the conservative version of this tension by showing that the CMS interval lies entirely below the CDF window $[80.42, 80.45]$, so no value compatible with CMS at $1\sigma$ is compatible with CDF at $1\sigma$. This formal disjointness is the machine-checked analogue of the experimental community's working consensus that the CDF anomaly is no longer a viable indication of new physics.</p>
+
+<p>From the standpoint of the PhysProof tree, this module sits at <strong>phase 4</strong> with difficulty <em>easy</em> because all proofs reduce to rational arithmetic discharged by <code>norm_num</code> and <code>linarith</code>. Its strategic role, however, is significant: it blocks <code>grand_unification</code>. Grand unified theories make predictions for the running of the gauge couplings $g_1, g_2, g_3$ to a unification scale $M_{\mathrm{GUT}} \sim 10^{16}\,\mathrm{GeV}$, and the boundary conditions for that running are precisely $\sin^2\theta_W$ and $\alpha_{\mathrm{EM}}$ extracted from $m_W$ and $m_Z$. Without a formally validated W and Z mass, the GUT extrapolation has no anchor.</p>
+
+<p>Finally, this module is connected to the long-term Yang-Mills mass gap programme that motivates PhysProof as a whole. The W and Z bosons acquire mass through the Higgs mechanism in a perturbative weak-coupling regime, where the gauge symmetry is spontaneously broken and the mass gap is generated cleanly at tree level. This is the <em>opposite</em> regime from the confining mass gap of pure $SU(N)$ Yang-Mills, where mass is generated nonperturbatively. The electroweak case is nevertheless instructive: it demonstrates that a gauge theory can carry a precisely measurable mass spectrum, and it provides a quantitative anchor against which the harder nonperturbative case can be calibrated.</p>
+
+<h2>References</h2>
+<ol>
+<li>CMS Collaboration, <em>High-precision measurement of the W boson mass with the CMS experiment at the LHC</em>, arXiv:2412.13872 (2024), submitted to Nature. DOI: <a href="https://doi.org/10.48550/arXiv.2412.13872">10.48550/arXiv.2412.13872</a>. Reports $m_W = 80.3602 \pm 0.0099\,\mathrm{GeV}$, resolving the CDF II tension.</li>
+<li>R. L. Workman et al. (Particle Data Group), <em>Review of Particle Physics</em>, PTEP 2022, 083C01 (2024 update). DOI: <a href="https://doi.org/10.1093/ptep/ptac097">10.1093/ptep/ptac097</a>. World average $m_Z = 91.1876 \pm 0.0021\,\mathrm{GeV}$ from LEP.</li>
+<li>CDF Collaboration, <em>High-precision measurement of the W boson mass with the CDF II detector</em>, Science 376, 170 (2022). DOI: <a href="https://doi.org/10.1126/science.abk1781">10.1126/science.abk1781</a>. Anomalous result $m_W = 80.4335 \pm 0.0094\,\mathrm{GeV}$, now in tension with the CMS 2024 measurement.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
