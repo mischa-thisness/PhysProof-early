@@ -335,6 +335,27 @@ def creative_header() -> str:
 # ──────────────────────────────────────────────────────────────────────────────
 
 
+def s_ots_status() -> str:
+    """OPERATION TRANQUIL STALLMAN status capsule — first thing Claude reads
+    after MANDATORY DOCS. Surfaces:
+      - Current horizon (H1/H2/H3) + label + progress bar
+      - Autopilot state (idle/executing/cycling/window_wait/...)
+      - Budget state (ok/warn/cost-aware/critical)
+      - Active streams (A/B/C/D)
+      - Next 3 actionable deliverables (id + title + lane + est effort)
+      - Recent completions
+      - Cross-horizon escalation flags
+
+    OTS is the *meta-charter* organizing math + infra + external lanes
+    onto one timeline. The tracker `.operation-tranquil-stallman.json`
+    is the single source of truth; this section makes it visible at
+    every session start. See `.claude/plans/perform-a-super-duper-audit-tranquil-stallman.md`.
+
+    Degrades gracefully when tracker is missing — never blocks the briefing.
+    """
+    return run_helper("ots-status.py", "--format=briefing")
+
+
 def s_meta() -> str:
     warm = " · warm-start" if WARM_START else ""
     cached = " · build cached" if BUILD_CACHED else ""
@@ -1621,6 +1642,13 @@ def compose() -> str:
     # Hard directive: the orchestrator must Read every docs/*.md before acting.
     # Placed first so it is impossible to miss. See s_mandatory_docs() docstring.
     brief_blocks.append(("MANDATORY DOCS — read before any action", s_mandatory_docs()))
+    # OPERATION TRANQUIL STALLMAN — the meta-charter organizing math + infra +
+    # external lanes onto one timeline. Surfaces autopilot state, budget state,
+    # active streams, next-three-actionable, recent completions, escalations.
+    # Placed RIGHT AFTER mandatory docs so the plan's operational state is
+    # the second thing Claude reads. Tracker: .operation-tranquil-stallman.json.
+    # Plan: .claude/plans/perform-a-super-duper-audit-tranquil-stallman.md.
+    brief_blocks.append(("OPERATION TRANQUIL STALLMAN — operational state", s_ots_status()))
     # Remote-app visibility directive (session 322). Mischa drives sessions
     # remotely from a MacOS Claude Code Desktop App pointed at the nanoKVM
     # terminal. Tasks/Plan/diff panels are the primary live surface — keep

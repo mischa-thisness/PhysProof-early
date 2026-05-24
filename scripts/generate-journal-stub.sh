@@ -139,8 +139,17 @@ NEXT_TARGETS=$(python3 scripts/next-target.py --top 3 2>/dev/null | grep '^ ' | 
 #   Act 2 (What it means): Worked, Patterns, Calibration, Literature, Insights, Mass gap
 #   Act 3 (What's next): Next + predictions, Open questions
 #   Reference: Sorry changes, Audit, Files, Activity log
+# ── OTS banner (prepended to journal stub when tracker available) ──
+# Banner surfaces OPERATION TRANQUIL STALLMAN state at top of every journal:
+# current horizon, day-N-of-M, deliverables-done/total, this session's
+# targets, recent OTS completions. Degrades gracefully when tracker absent.
+OTS_BANNER=""
+if [ -x "$(command -v python3)" ] && [ -f "scripts/ots-status.py" ]; then
+    OTS_BANNER=$(python3 scripts/ots-status.py --format=journal-banner 2>/dev/null || echo "")
+fi
+
 cat > "$JOURNAL_FILE" << JOURNAL_EOF
-# Session ${PADDED} — ${TODAY}${PARALLEL_SUFFIX}
+${OTS_BANNER}# Session ${PADDED} — ${TODAY}${PARALLEL_SUFFIX}
 
 ## Goal
 (Edit with the session's actual objective — what you targeted, WHY it matters, your strategy.)

@@ -657,6 +657,41 @@ parallel-outcomes:
 archive:
 	@bash scripts/archive-stale.sh "$(FILE)" "$(REASON)" $(if $(DEST),--dest=$(DEST),)
 
+# ── OPERATION TRANQUIL STALLMAN (OTS) ──────────────────────
+# The meta-charter organizing math + infra + external lanes on one timeline.
+# Single source of truth: .operation-tranquil-stallman.json
+# Plan: .claude/plans/perform-a-super-duper-audit-tranquil-stallman.md
+# Codename: OTS. Sibling charter: docs/YANG-MILLS-CONSTRUCTION.md (math lane).
+
+.PHONY: ots-start ots-stop ots-pause ots-resume ots-status ots-skip ots-advance ots-init
+
+ots-status:
+	@bash scripts/ots-autopilot.sh status
+
+ots-start:
+	@bash scripts/ots-autopilot.sh start
+
+ots-stop:
+	@bash scripts/ots-autopilot.sh stop
+
+ots-pause:
+	@bash scripts/ots-autopilot.sh pause
+
+ots-resume:
+	@bash scripts/ots-autopilot.sh resume
+
+# Mark a deliverable as skipped. Usage: make ots-skip ID=QW-8 REASON="deferred to H2"
+ots-skip:
+	@bash scripts/ots-skip.sh "$(ID)" "$(REASON)"
+
+# Advance a deliverable status. Usage: make ots-advance ID=QW-1 STATUS=complete
+ots-advance:
+	@bash scripts/ots-advance.sh "$(ID)" "$(STATUS)" $(SESSION)
+
+# Print just the briefing-format OTS block (useful for piping into briefings/dashboards).
+ots-init:
+	@python3 scripts/ots-status.py --format=briefing
+
 # ── Backward-compat aliases ──────────────────────────────────
 
 sorry-list: ; @python3 scripts/update-sorry.py --list

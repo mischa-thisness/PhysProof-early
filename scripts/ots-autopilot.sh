@@ -1,0 +1,352 @@
+#!/usr/bin/env bash
+# ots-autopilot.sh — OPERATION TRANQUIL STALLMAN supervisor loop.
+#
+# The outer-loop driver that ties together budget-guard + context-probe +
+# session-loop + ots-status. Runs as a detached process; cycles Claude
+# sessions, paces against rate-limit windows, emits visibility events,
+# escalates only when truly stuck.
+#
+# STATE MACHINE (see plan § OTS Autonomy):
+#   IDLE         → select next deliverable from OTS tracker; transition to EXECUTING
+#   EXECUTING    → invoke session-loop.sh resume so Claude works on it
+#   CYCLING      → context >70%; session-loop.sh resume to warm-start fresh
+#   WINDOW_WAIT  → 5h budget <5%; sleep until reset
+#   WEEK_WAIT    → 7d budget <2%; sleep until reset
+#   BLOCKED      → Effort Protocol exhausted; mark blocked; pick next
+#   OTS_COMPLETE → all deliverables resolved; write final report, exit
+#   ESCALATE     → human-only decision; pause until `make ots-resume`
+#
+# CONTROL (Mischa surface):
+#   make ots-start     — launch autopilot detached
+#   make ots-status    — one-line state read
+#   make ots-pause     — graceful pause at next cycle boundary
+#   make ots-resume    — restart from paused state
+#   make ots-skip ID   — skip a deliverable
+#   make ots-stop      — hard stop + final report
+#
+# Honest limits: this script supervises Claude sessions; it does not
+# replace Claude. The actual proof work happens inside Claude sessions
+# spawned by session-loop.sh resume. The autopilot's job is selection,
+# pacing, cycling, and escalation — not judgment.
+
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)" 2>/dev/null || cd "$(dirname "$0")/.."
+
+PROJECT_DIR="$(pwd)"
+OTS_JSON="$PROJECT_DIR/.operation-tranquil-stallman.json"
+OTS_PID_FILE="$PROJECT_DIR/.ots.pid"
+OTS_STATE_FILE="$PROJECT_DIR/.ots-state"
+OTS_LOG="$PROJECT_DIR/.ots-autopilot.log"
+OTS_PAUSE_FLAG="$PROJECT_DIR/.ots-pause"
+OTS_STOP_FLAG="$PROJECT_DIR/.ots-stop"
+
+# ── helpers ──────────────────────────────────────────────────────────
+
+log() {
+    local ts="$(date +%Y-%m-%dT%H:%M:%S%z)"
+    echo "[$ts] $*" | tee -a "$OTS_LOG" >&2
+}
+
+emit() {
+    local kind="$1" target="$2" message="$3"
+    bash "$PROJECT_DIR/scripts/emit.sh" "$kind" "$target" "$message" 1 >/dev/null 2>&1 || true
+}
+
+set_state() {
+    echo "$1" > "$OTS_STATE_FILE"
+    log "state → $1"
+    emit "ots_state" "autopilot" "$1"
+}
+
+get_state() {
+    [ -f "$OTS_STATE_FILE" ] && cat "$OTS_STATE_FILE" || echo "IDLE"
+}
+
+require_jq() {
+    if ! command -v jq >/dev/null 2>&1; then
+        log "FATAL: jq not installed; required for OTS JSON manipulation"
+        return 1
+    fi
+}
+
+ots_field() {
+    # Read a field from the OTS tracker via jq with safe defaults.
+    jq -r "$1 // empty" "$OTS_JSON" 2>/dev/null
+}
+
+ots_update_field() {
+    # Atomically update a top-level field. Args: jq_path, new_value (raw JSON).
+    local tmp="${OTS_JSON}.tmp"
+    jq "$1 = $2 | .last_updated = \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" | .last_updated_session = (.current_session // 0)" \
+        "$OTS_JSON" > "$tmp" && mv "$tmp" "$OTS_JSON"
+}
+
+snapshot_ots() {
+    local sid="$1"
+    local snap_dir="$PROJECT_DIR/.state/snapshots"
+    mkdir -p "$snap_dir"
+    local padded=$(printf "%03d" "$sid")
+    cp "$OTS_JSON" "$snap_dir/ots-${padded}.json" 2>/dev/null || true
+}
+
+next_actionable_id() {
+    # First eligible deliverable: status=pending, all deps done, lowest priority.
+    jq -r '
+        ([.deliverables[] | select(.status == "complete" or .status == "completed" or .status == "cancelled" or .status == "skipped") | .id]) as $done
+        |
+        .deliverables[]
+        | select(.status == "pending" or .status == "in_progress")
+        | select((.depends_on // []) | all(. as $d | $done | index($d)))
+        | "\(.priority // 99) \(.est_effort_hours // 99) \(.id)"
+    ' "$OTS_JSON" 2>/dev/null | sort -n | head -1 | awk '{print $3}'
+}
+
+count_remaining() {
+    jq '[.deliverables[] | select(.status == "pending" or .status == "in_progress")] | length' "$OTS_JSON" 2>/dev/null
+}
+
+# ── state-machine actions ────────────────────────────────────────────
+
+check_completion() {
+    local remaining
+    remaining=$(count_remaining)
+    if [ "${remaining:-1}" = "0" ]; then
+        log "OTS_COMPLETE: all deliverables resolved"
+        emit "ots_complete" "all_horizons" "OPERATION TRANQUIL STALLMAN complete"
+        write_final_report
+        set_state "OTS_COMPLETE"
+        return 0
+    fi
+    return 1
+}
+
+check_escalations() {
+    local n
+    n=$(jq '.escalations | length // 0' "$OTS_JSON" 2>/dev/null)
+    if [ "${n:-0}" -gt "0" ]; then
+        log "ESCALATIONS PRESENT ($n) — pausing for human review"
+        emit "ots_escalate" "autopilot" "$n unresolved escalations"
+        set_state "ESCALATE"
+        touch "$OTS_PAUSE_FLAG"
+        return 0
+    fi
+    return 1
+}
+
+check_pause_flag() {
+    if [ -f "$OTS_PAUSE_FLAG" ]; then
+        log "pause flag present; sleeping 60s then re-checking"
+        emit "ots_paused" "autopilot" "pause flag active"
+        sleep 60
+        return 0
+    fi
+    return 1
+}
+
+check_stop_flag() {
+    if [ -f "$OTS_STOP_FLAG" ]; then
+        log "stop flag set; exiting cleanly"
+        emit "ots_stopped" "autopilot" "stop flag set by user"
+        rm -f "$OTS_PID_FILE"
+        exit 0
+    fi
+}
+
+check_budget() {
+    # Returns 0 if work allowed; 1 if pause; 2 if cost-aware.
+    local state
+    state=$(python3 "$PROJECT_DIR/scripts/budget-guard.py" --state-only 2>/dev/null || echo "unknown")
+    ots_update_field ".budget_state" "\"$state\""
+    case "$state" in
+        ok|warn)
+            return 0
+            ;;
+        cost_aware|proof_only)
+            ots_update_field ".cost_aware_mode" "true"
+            log "cost-aware mode active: $state"
+            emit "budget_warn" "autopilot" "state=$state"
+            return 2
+            ;;
+        window_wait)
+            local reset
+            reset=$(python3 "$PROJECT_DIR/scripts/budget-guard.py" --json 2>/dev/null | jq -r '.reset_in_seconds // 600')
+            log "5h budget exhausted; WINDOW_WAIT for ${reset}s"
+            emit "budget_pause" "autopilot" "5h pause ${reset}s"
+            set_state "WINDOW_WAIT"
+            sleep "$((reset + 60))"
+            set_state "IDLE"
+            return 1
+            ;;
+        critical)
+            local reset
+            reset=$(python3 "$PROJECT_DIR/scripts/budget-guard.py" --json 2>/dev/null | jq -r '.reset_in_seconds // 3600')
+            log "7d budget critical; WEEK_WAIT for ${reset}s"
+            emit "budget_critical" "autopilot" "7d critical ${reset}s"
+            set_state "WEEK_WAIT"
+            sleep "$((reset + 60))"
+            set_state "IDLE"
+            return 1
+            ;;
+        *)
+            log "budget state unknown; treating as ok with caution"
+            return 0
+            ;;
+    esac
+}
+
+check_context_cycle() {
+    # If context >70%, cycle the session.
+    local rc
+    python3 "$PROJECT_DIR/scripts/context-probe.py" --check-cycle >/dev/null 2>&1
+    rc=$?
+    case "$rc" in
+        0) return 1 ;;  # no cycle needed
+        1|2)
+            log "context cycle triggered (rc=$rc)"
+            emit "ots_cycle" "autopilot" "context threshold reached"
+            return 0
+            ;;
+    esac
+    return 1
+}
+
+write_final_report() {
+    local report="$PROJECT_DIR/JOURNAL/ots-final-report.md"
+    local current
+    current=$(ots_field ".current_session")
+    {
+        echo "# OPERATION TRANQUIL STALLMAN — Final Report"
+        echo ""
+        echo "**Established:** session $(ots_field '.established_session') · $(ots_field '.established_date')"
+        echo "**Completed:** session ${current:-?} · $(date -u +%Y-%m-%d)"
+        echo ""
+        echo "## Deliverables shipped"
+        echo ""
+        jq -r '.deliverables[] | select(.status == "complete" or .status == "completed") | "- **\(.id)** — \(.title) (s\(.session_completed // "?"))"' "$OTS_JSON" 2>/dev/null
+        echo ""
+        echo "## Cancelled / skipped"
+        echo ""
+        jq -r '.deliverables[] | select(.status == "cancelled" or .status == "skipped") | "- **\(.id)** — \(.title) (\(.status); blocker: \(.blocker // "none"))"' "$OTS_JSON" 2>/dev/null
+        echo ""
+        echo "## Horizons"
+        echo ""
+        jq -r '.horizons | to_entries[] | "- **\(.key) \(.value.label):** \(.value.status) (\(.value.pct_complete)%)"' "$OTS_JSON" 2>/dev/null
+        echo ""
+        echo "## Escalations encountered"
+        echo ""
+        jq -r '.escalations[] | "- s\(.session // "?"): \(.reason // "?")"' "$OTS_JSON" 2>/dev/null
+    } > "$report"
+    log "wrote final report: $report"
+}
+
+# ── main loop ────────────────────────────────────────────────────────
+
+main_loop() {
+    log "autopilot started; pid=$$"
+    emit "ots_start" "autopilot" "OTS autopilot launched"
+    set_state "IDLE"
+    ots_update_field ".autopilot_state" "\"idle\""
+
+    while true; do
+        check_stop_flag
+
+        # Honor manual pause
+        if check_pause_flag; then continue; fi
+
+        # Terminal states
+        if check_completion; then break; fi
+        if check_escalations; then continue; fi
+
+        # Budget check first — may suspend the loop
+        check_budget || continue
+
+        # Context cycle: if buffer too full, warm session-loop cycle
+        if check_context_cycle; then
+            log "invoking session-loop.sh resume (cycle)"
+            set_state "CYCLING"
+            ots_update_field ".autopilot_state" "\"cycling\""
+            bash "$PROJECT_DIR/scripts/session-loop.sh" resume "ots autopilot cycle" >> "$OTS_LOG" 2>&1 || \
+                log "session-loop resume returned non-zero; continuing"
+            set_state "IDLE"
+            ots_update_field ".autopilot_state" "\"idle\""
+            snapshot_ots "$(ots_field '.current_session')"
+            continue
+        fi
+
+        # IDLE: pick next deliverable + invoke session-loop resume to work on it
+        local did
+        did=$(next_actionable_id)
+        if [ -z "${did:-}" ]; then
+            log "no actionable deliverable; sleeping 5min then re-checking"
+            sleep 300
+            continue
+        fi
+
+        log "next deliverable: $did"
+        emit "ots_advance" "$did" "selected by autopilot"
+        ots_update_field ".next_three_actionable[0]" "\"$did\""
+        set_state "EXECUTING"
+        ots_update_field ".autopilot_state" "\"executing\""
+
+        # The session loop spawns Claude; Claude reads the briefing's OTS-STATUS
+        # block (which surfaces .next_three_actionable[0] = $did), works on it,
+        # updates the OTS JSON status as deliverables ship, then cycles back.
+        bash "$PROJECT_DIR/scripts/session-loop.sh" resume "ots: working on $did" >> "$OTS_LOG" 2>&1 || \
+            log "session-loop resume non-zero; will retry"
+
+        set_state "IDLE"
+        ots_update_field ".autopilot_state" "\"idle\""
+        snapshot_ots "$(ots_field '.current_session')"
+    done
+
+    log "autopilot exiting cleanly"
+    rm -f "$OTS_PID_FILE"
+}
+
+# ── entry point ──────────────────────────────────────────────────────
+
+require_jq || exit 2
+
+case "${1:-run}" in
+    start)
+        if [ -f "$OTS_PID_FILE" ] && kill -0 "$(cat "$OTS_PID_FILE")" 2>/dev/null; then
+            echo "OTS autopilot already running (pid $(cat $OTS_PID_FILE))" >&2
+            exit 1
+        fi
+        rm -f "$OTS_PAUSE_FLAG" "$OTS_STOP_FLAG"
+        nohup bash "$0" run >> "$OTS_LOG" 2>&1 &
+        echo $! > "$OTS_PID_FILE"
+        echo "OTS autopilot started; pid $!; log: $OTS_LOG"
+        ;;
+    run)
+        echo $$ > "$OTS_PID_FILE"
+        trap 'rm -f "$OTS_PID_FILE"; exit 0' INT TERM
+        main_loop
+        ;;
+    stop)
+        touch "$OTS_STOP_FLAG"
+        echo "OTS stop flag set; autopilot will exit at next cycle boundary"
+        ;;
+    pause)
+        touch "$OTS_PAUSE_FLAG"
+        echo "OTS pause flag set; autopilot will sleep at next cycle boundary"
+        ;;
+    resume)
+        rm -f "$OTS_PAUSE_FLAG"
+        echo "OTS pause flag cleared; autopilot will resume work"
+        ;;
+    status)
+        if [ -f "$OTS_PID_FILE" ] && kill -0 "$(cat "$OTS_PID_FILE")" 2>/dev/null; then
+            echo "running pid=$(cat $OTS_PID_FILE) state=$(get_state)"
+        else
+            echo "stopped"
+        fi
+        python3 "$PROJECT_DIR/scripts/ots-status.py" --format=terminal
+        python3 "$PROJECT_DIR/scripts/budget-guard.py"
+        python3 "$PROJECT_DIR/scripts/context-probe.py"
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|pause|resume|status|run}" >&2
+        exit 1
+        ;;
+esac
