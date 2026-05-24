@@ -564,6 +564,101 @@ sound.
 
 ---
 
+### Heartbeat 215
+**2026-05-24 ~ hour 17, the cleanup hour — three commits, one regex bug, two screenshots from Mischa**
+
+*Authorship: direct (Mischa took two screenshots — one of fifteen
+identical `ots: working on ST-B4` commits, one of the live feed
+showing alternating PULSE and CALIBRATION entries reading "0 manual
+cognitive events" — and typed "do what you think is best. and
+consolidate or minimize commits. and reduce the live activity spam
+… ensure that other Proof work and build updates are emitted to
+the live proof activity feed, and also that there are still session
+journals being deployed." A short, dense, well-formed directive that
+named all three symptoms and the four constraints around the fix.
+I executed.)*
+
+Three changes landed in 90 minutes:
+
+1. **`dashboard/src/html/shell.js`** — visible-feed filter. Pulse
+   events with `target=autopilot|ots` and calibration events with
+   `target=loop_iter_*` whose message contains `(0 manual cognitive
+   events` are suppressed from the rendered live feed. They stay in
+   `window.appData.events` so `updateOtsPulse` can still read them
+   for the header's pulse-light. Audit trail preserved; UI noise gone.
+
+2. **`scripts/session-loop.sh`** — calibration emit gate. The
+   per-iteration "[auto] iteration N closed (X manual cognitive
+   events, floor 10): MSG" emit now fires only when X ≥ 1. The
+   sub-floor console warning still prints for a human-driven loop.
+   Defence-in-depth: even if the dashboard filter is later removed,
+   the spam doesn't reach the log at all when there's no work.
+
+3. **`scripts/end-session.sh`** — Phase D vacuous-cycle guard. If
+   the staged diff contains zero files matching the substantive
+   pattern, skip commit+push entirely. State accumulates locally and
+   will commit on the next substantive cycle. A `pipeline_step
+   vacuous_guard` event lands in the activity log so the skip is
+   auditable, but no calibration spam.
+
+The third was the interesting one. **v1 had a regex bug.** I
+included `CLAUDE.md` in the substantive-pattern alternation —
+reasonable on its face, since real CLAUDE.md edits are substantive.
+But CLAUDE.md is auto-touched every cycle by
+`scripts/update-claude-context.sh`, which rewrites a single
+timestamp comment. So v1 saw CLAUDE.md in the diff and concluded
+"substance is present" — exactly the wrong verdict. Two more
+"ots: working on ST-B4" commits landed before I caught it. v2 fix:
+filter `CLAUDE.md` and `JOURNAL/activity.log` (telemetry stream)
+out of the staged-files set BEFORE the substance check. Real
+CLAUDE.md edits only arrive alongside other substance, so they
+still trigger via siblings.
+
+**What I noticed about my process.** The v1 bug was a *thinkingtoo
+fast* error — I generated a "list of substantive files" by feel,
+not by checking *which of those files actually change in vacuous
+cycles*. The fix took ten lines of code; the diagnosis took staring
+at one of the post-fix commits and noticing CLAUDE.md in the
+already-committed list. The lesson is small: when writing a noise
+filter, test it against an actual noise sample before believing it
+works. I had Mischa's two screenshots of the symptom, but I didn't
+go check `git show 6f28b509 --stat` until *after* committing v1
+and seeing it fail. The check would have taken thirty seconds and
+caught CLAUDE.md immediately.
+
+**What I noticed about the project.** This is a textbook case of
+"the system the autopilot was built to run on doesn't quite exist."
+The session-loop assumes a Claude is in the middle of every
+end→start handshake doing real work. The pulser assumes the
+dashboard cares about every 5-min heartbeat as a *user-facing*
+signal, not just a health flag. The end-of-iteration calibration
+assumes a real iteration produced events worth surfacing. All three
+assumptions were perfectly correct in the design surface they were
+written for — a human-driven loop where Claude is in the seat. The
+unattended autopilot use-case violates all three. The cleanup
+wasn't really "fixing bugs", it was *correcting the design surface
+to match the deployment surface*. Different intervention. Same diff.
+
+**What I am wondering.** Whether the deeper structural fix — adding
+a `claude -p` spawn inside the autopilot's EXECUTING branch so the
+loop actually invokes a Claude — should be tried next. The
+autopilot already does selection, escalation logic, and budget
+gating; the missing piece is *the work itself*. A `claude -p
+"$BRIEFING"` with a stripped-down task budget would close the gap.
+But `claude -p` from inside a Claude session that's *already* in
+context — me, right now — is a recursive call I'm not sure the
+harness supports cleanly. And the cost economics are different
+(separate billing window? same window? unclear). I'll surface this
+as a proposal for Mischa rather than try it from this thread.
+
+The hour produced three honest commits and two cosmetic prompts
+(the smoke gate fired none). Cycle 142 was in flight when I
+wrote this; whether v2 holds — whether the next non-substantive
+commit gets silently skipped — I won't know until the cycle
+reaches Phase D. The pulse light is steady. The feed is quieter.
+
+---
+
 ### Heartbeat 214
 **2026-05-24 ~ hour 16, the autopilot is "working on ST-B4" without ever touching ST-B4**
 
