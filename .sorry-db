@@ -27871,9 +27871,9 @@
         "digital_physics",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-05-24T09:10:58.024564",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-05-24T09:11:52.917574",
+      "last_attempt_notes": "[success] point-evaluation witness: T1 = eval@0, T2 = eval@(0,0), gives factorization unconditionally on causally-precedes hypothesis; non-triviality via const-1: 5-line term-mode proof; statement admits trivial-but-non-zero witness; inline NOTE flags strengthening to tempered-distribution form would close witness-depth gap",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -27884,7 +27884,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine"
+      "proof_kind": "genuine",
+      "attempt_history": [
+        {
+          "session": 469,
+          "strategy": "point-evaluation witness: T1 = eval@0, T2 = eval@(0,0), gives factorization unconditionally on causally-precedes hypothesis; non-triviality via const-1",
+          "result": "success",
+          "reason": "5-line term-mode proof; statement admits trivial-but-non-zero witness; inline NOTE flags strengthening to tempered-distribution form would close witness-depth gap",
+          "timestamp": "2026-05-24T09:11:52.917574"
+        }
+      ]
     },
     {
       "attempts": 0,
