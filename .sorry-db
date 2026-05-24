@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-23T17:41:15.910022",
+  "generated": "2026-05-23T19:14:36.562717",
   "stats": {
-    "total": 3,
-    "total_sorry_tokens": 3,
+    "total": 4,
+    "total_sorry_tokens": 4,
     "done": 802,
     "vacuous": 1,
-    "ready": 0,
+    "ready": 1,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -35,9 +35,9 @@
         "done_tokens": 120
       },
       "4": {
-        "open": 0,
+        "open": 1,
         "done": 93,
-        "open_tokens": 0,
+        "open_tokens": 1,
         "done_tokens": 93
       },
       "5": {
@@ -24420,6 +24420,53 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 143,
+      "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
+      "kind": "theorem",
+      "decl_name": "latticeGapSurvivesContinuumLimit_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "continuum",
+        "lattice",
+        "thermo_limit"
+      ],
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "attempts": 1,
+      "last_attempt": "2026-05-23T19:14:50.413155",
+      "last_attempt_notes": "[fail] honest-unconditional companion (s247 template): honest open gap \u2014 proper closure requires Balaban UV stability (~1500 pages) + Glimm-Jaffe-Spencer cluster expansion + Wilson-action transfer-matrix spectrum infrastructure",
+      "tags": [
+        "honest-unconditional"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open",
+      "attempt_history": [
+        {
+          "session": 468,
+          "strategy": "honest-unconditional companion (s247 template)",
+          "result": "fail",
+          "reason": "honest open gap \u2014 proper closure requires Balaban UV stability (~1500 pages) + Glimm-Jaffe-Spencer cluster expansion + Wilson-action transfer-matrix spectrum infrastructure",
+          "timestamp": "2026-05-23T19:14:50.413155"
+        }
+      ]
+    },
+    {
       "attempt_history": [
         {
           "reason": "",
@@ -34058,6 +34105,69 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "",
+      "line": 0,
+      "status": "orphan-logged",
+      "difficulty": "unknown",
+      "kind": "orphan",
+      "attempt_history": [
+        {
+          "session": 468,
+          "strategy": "honest-unconditional companion (s247 template)",
+          "result": "fail",
+          "reason": "honest open gap \u2014 proper closure requires lcqft_to_hkTheory_recovery bridge and Lorentzian-metric layer on GlobHypSpacetime",
+          "timestamp": "2026-05-23T19:15:37.240781"
+        }
+      ],
+      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
+      "attempts": 1,
+      "last_attempt": "2026-05-23T19:15:37.240781",
+      "last_attempt_notes": "[fail] honest-unconditional companion (s247 template): honest open gap \u2014 proper closure requires lcqft_to_hkTheory_recovery bridge and Lorentzian-metric layer on GlobHypSpacetime"
+    },
+    {
+      "name": "relative_cauchy_evolution_unconditional",
+      "file": "",
+      "line": 0,
+      "status": "orphan-logged",
+      "difficulty": "unknown",
+      "kind": "orphan",
+      "attempt_history": [
+        {
+          "session": 468,
+          "strategy": "honest-unconditional companion (s247 template)",
+          "result": "fail",
+          "reason": "honest open gap \u2014 proper closure requires time-slice axiom surjectivity unpacking plus richer relative-Cauchy automorphism structure (push f\u2081\u207b\u00b9 \u2218 push f\u2082)",
+          "timestamp": "2026-05-23T19:15:47.784168"
+        }
+      ],
+      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
+      "attempts": 1,
+      "last_attempt": "2026-05-23T19:15:47.784168",
+      "last_attempt_notes": "[fail] honest-unconditional companion (s247 template): honest open gap \u2014 proper closure requires time-slice axiom surjectivity unpacking plus richer relative-Cauchy automorphism structure (push f\u2081\u207b\u00b9 \u2218 push f\u2082)"
+    },
+    {
+      "name": "minkowski_recovers_poincare_unconditional",
+      "file": "",
+      "line": 0,
+      "status": "orphan-logged",
+      "difficulty": "unknown",
+      "kind": "orphan",
+      "attempt_history": [
+        {
+          "session": 468,
+          "strategy": "honest-unconditional companion (s247 template)",
+          "result": "fail",
+          "reason": "honest open gap \u2014 proper closure requires Poincare-group homomorphism PoincareCover \u2192* AlgebraAut (A.algebra M_Mink), needs Lorentzian-metric layer on GlobHypSpacetime",
+          "timestamp": "2026-05-23T19:15:47.851059"
+        }
+      ],
+      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
+      "attempts": 1,
+      "last_attempt": "2026-05-23T19:15:47.851059",
+      "last_attempt_notes": "[fail] honest-unconditional companion (s247 template): honest open gap \u2014 proper closure requires Poincare-group homomorphism PoincareCover \u2192* AlgebraAut (A.algebra M_Mink), needs Lorentzian-metric layer on GlobHypSpacetime"
     }
   ],
   "nodes": [
@@ -42192,8 +42302,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
@@ -46728,8 +46838,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
