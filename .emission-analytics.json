@@ -1,5 +1,5 @@
 {
-  "updated": "2026-05-24T13:13:07.656908",
+  "updated": "2026-05-24T13:16:28.946987",
   "trends": {
     "sessions_analyzed": 404,
     "total_proved": 868,
@@ -72,7 +72,6 @@
     ],
     "stuck_to_proved_rate": 0.045,
     "anomalies": [
-      "S235: 0 proofs despite 11 manual events",
       "S270: 0 proofs despite 14 manual events",
       "S271: 0 proofs despite 19 manual events",
       "S306: 0 proofs despite 18 manual events",
@@ -81,7 +80,8 @@
       "S323: 0 proofs despite 12 manual events",
       "S447: 0 proofs despite 14 manual events",
       "S468: 0 proofs despite 1089 manual events",
-      "S468: 24.9% cognitive ratio (1089 manual of 4382 cognitive events)"
+      "S468: 24.9% cognitive ratio (1089 manual of 4382 cognitive events)",
+      "S469: 24.9% cognitive ratio (129 manual of 518 cognitive events)"
     ],
     "top_modules": {
       "FockSpace.lean": 2,
@@ -902,17 +902,17 @@
     },
     {
       "session_id": 469,
-      "total_events": 4453,
-      "cognitive_events": 513,
-      "manual_events": 128,
+      "total_events": 4499,
+      "cognitive_events": 518,
+      "manual_events": 129,
       "retro_events": 0,
-      "auto_events": 2623,
-      "lifecycle_events": 1317,
+      "auto_events": 2652,
+      "lifecycle_events": 1329,
       "proved": 4,
       "stuck": 0,
       "errors": 0,
       "signal_ratio": 0.029,
-      "cognitive_ratio": 0.25,
+      "cognitive_ratio": 0.249,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }
