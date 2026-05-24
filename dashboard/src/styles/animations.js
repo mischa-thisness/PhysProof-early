@@ -155,7 +155,13 @@ export const ANIMATION_CSS = `
   box-shadow: 0 0 2px rgba(120, 113, 108, 0.4);
   opacity: 0.55;
 }
-.ots-pulse.off { display: none; }
+.ots-pulse.off {
+  animation: none;
+  background: radial-gradient(circle at 35% 30%, #44403c 18%, #1c1917 55%, #0c0a09 100%);
+  box-shadow: 0 0 1px rgba(120, 113, 108, 0.25), inset 0 0 1px rgba(0, 0, 0, 0.5);
+  opacity: 0.35;
+}
+.ots-pulse.off::before, .ots-pulse.off::after { display: none; }
 
 @keyframes ots-pulse-breathe {
   0%, 100% {
