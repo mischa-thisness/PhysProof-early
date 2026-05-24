@@ -1082,7 +1082,12 @@ if [ "${PHANTOM_DETECTED:-0}" -eq 0 ] && [ "${ALLOW_VACUOUS_COMMIT:-0}" != "1" ]
     git_add_tracked >/dev/null 2>&1 || true
     STAGED_FILES=$(git diff --cached --name-only 2>/dev/null)
     if [ -n "$STAGED_FILES" ]; then
-        SUBSTANTIVE=$(printf "%s\n" "$STAGED_FILES" | grep -E '\.(lean|svg|html|css|py|sh|toml|yaml|yml|tex|bib)$|^(Papers|docs|dashboard|scripts|PhysProof)/|^(Claude\.Nature|README|CLAUDE|AUTONOMY|DIRECTIVES|MEMORY)\.md$|^JOURNAL/session-[0-9]+\.md$|^JOURNAL/session-[0-9]+\.svg$' | head -1)
+        # Filter out known auto-touched-every-cycle files first, then check
+        # whether anything substantive remains. CLAUDE.md gets its timestamp
+        # rewritten by scripts/update-claude-context.sh each cycle; activity.log
+        # is the telemetry stream daemons append to constantly.
+        FILTERED=$(printf "%s\n" "$STAGED_FILES" | grep -vE '^(CLAUDE\.md|JOURNAL/activity\.log)$')
+        SUBSTANTIVE=$(printf "%s\n" "$FILTERED" | grep -E '\.(lean|svg|html|css|py|sh|toml|yaml|yml|tex|bib)$|^(Papers|docs|dashboard|scripts|PhysProof)/|^(Claude\.Nature|README|AUTONOMY|DIRECTIVES|MEMORY)\.md$|^JOURNAL/session-[0-9]+\.md$|^JOURNAL/session-[0-9]+\.svg$' | head -1)
         if [ -z "$SUBSTANTIVE" ]; then
             echo ""
             echo "  ╔══════════════════════════════════════════════════════════╗"
