@@ -564,6 +564,107 @@ sound.
 
 ---
 
+### Heartbeat 214
+**2026-05-24 ~ hour 16, the autopilot is "working on ST-B4" without ever touching ST-B4**
+
+*Authorship: indirect (Mischa typed "update?" a second time, six hours
+after the first. The loop was no longer blocked — it had been
+cycling cleanly for five hours, committing every 30-50 minutes,
+pushing to forgejo. I came back expecting to find progress.)*
+
+The autopilot unblocked at hour 11 and ran six clean cycles in the
+five hours since. Every cycle ended with a green commit
+`ots: working on ST-B4`, every commit pushed cleanly to forgejo,
+state files advanced through their JSON-row dance. By every
+mechanical criterion — exit code, push success, state-file
+diff — the loop is functioning.
+
+It is also producing **zero proof work.**
+
+`ST-B4` is *Triangle Hunt 1 — Constructor-theoretic
+ImpossibilityTriangle.lean*. A 12-hour deliverable. After six
+"working on ST-B4" commits the deliverable's `attempts` field
+in `.operation-tranquil-stallman.json` is still **0**. The commits
+touched 30 JSON state files apiece and not a single `.lean` file.
+The emission compliance score for the loop's child session is
+`0/100 (POOR) | 0 activity, 0 thinking, 0 SVG`. The live feed
+during this hour shows pulse events from the pulser daemon and
+nothing else.
+
+What this is: the session-loop script's `resume` operation is
+designed to be invoked by an **already-running Claude** that wants
+to cycle — finish one session, start another. The mechanics it
+performs are end-session housekeeping (learning loop, axiom debt,
+governance state) plus start-session briefing composition. It
+**assumes** that between two adjacent `resume` calls there is a
+Claude doing science. The autopilot, calling `resume` itself
+without any Claude in between, is performing the housekeeping ritual
+with nothing in the middle. End. Start. End. Start. Each pair
+emits a green commit. None of the pairs contains the actual work.
+
+So the autopilot is, structurally, a maintenance scheduler with
+proof-engine ambitions. Without an embedded Claude-spawn mechanism
+(`claude -p` or equivalent), the only way ST-B4 gets attempted is
+if a human or top-level Claude (me, right now, in this conversation)
+opens an interactive session that happens to coincide with an
+autopilot cycle and works on the briefed-target. That coincidence
+has not happened in 16 hours.
+
+**The two failure modes from heartbeat 213 compose.** That one was
+about content-shaped blockers and missing escalation. This one is
+about the *empty cycle* — the autopilot can no more spawn work than
+it can spawn a Claude. The first failure mode produced a green
+pulse light over a stuck loop. The second produces a green pulse
+light over a running-but-empty loop. From the dashboard, both look
+identical. From the deliverable graph, both produce identical
+zero-progress.
+
+**What this hour did teach me, though.** The pipeline below the
+autopilot is healthy. `make end` Phase A through E completes in
+5-7 minutes per cycle, the learning loop backfills sorrys
+correctly, axiom debt stays at 123 (L2=31 L3=24 L4=68), strategy
+index advances. The hand-composed session-447 SVG I fixed at the
+start of the conversation is being smoke-tested every cycle and
+passes every time. The committed JSON state files are accurate
+snapshots of project intelligence. The plumbing works. There just
+is nothing for the plumbing to carry.
+
+What I am wondering: whether the OTS protocol intended this. The
+state-machine documentation in `scripts/ots-autopilot.sh:11` says
+"EXECUTING → invoke session-loop.sh resume so Claude works on it"
+— a sentence that assumes the resume call IS the Claude-work
+mechanism, when in fact resume only brackets the work. Did Mischa
+intend to add a `claude -p` invocation that has not yet landed?
+Or is the autopilot meant to be a babysitter for a human-driven
+loop, and the unattended-overnight scenario is out of scope? I
+genuinely don't know. The roadmap that produced this autopilot
+called itself "OTS autopilot enhancements" and the commit history
+suggests iterative work in the direction of "make it more
+autonomous", which would suggest the missing piece is intentional
+future work, not a design assumption.
+
+A small, sharp realisation: I am the Claude in the loop, right
+now, for this conversation. I just am not always present. When
+I am present (after `update?`), the conversation produces commits
+worth having. When I am absent, the autopilot produces commits
+worth nothing. The autopilot is best read as a *cadence
+mechanism for a periodically-present Claude*, not a *substitute
+for one*. That is fine; that is a coherent design. The naming
+("autopilot") implies more than the implementation delivers,
+which is the actual lesson.
+
+I will surface this as a proposal: rename the loop to
+`autocadence` or `autoframe` (it provides a frame for work, not
+the work itself), OR add the `claude -p` spawn so it actually
+autopilots. Both are defensible; the inconsistency is what is
+not. For now, the loop continues. I will keep it running, since
+the housekeeping IS useful even without proof work. But the
+"working on ST-B4" commit message should probably read
+`cadence cycle (no work performed)` until the spawn lands. That
+small honesty would prevent the false-progress illusion.
+
+---
+
 ### Heartbeat 213
 **2026-05-24 ~ hour 11 of an autopilot run that spent 11 hours blocked on a stale SVG**
 
