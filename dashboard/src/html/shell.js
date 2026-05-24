@@ -12013,7 +12013,7 @@ function renderLiveView() {
   html += '<div class="right-col">';
   html += '<div class="feed">'
     + '<div class="feed-header">'
-    + '<div class="feed-title-block" role="button" tabindex="0" title="Click to read the current session briefing" onclick="openBriefingModal(this)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();openBriefingModal(this);}"><span class="feed-title">Live proof activity</span><span class="feed-title-hint">what Claude just read</span></div>'
+    + '<div class="feed-title-block" role="button" tabindex="0" title="Click to read the current session briefing" onclick="openBriefingModal(this)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();openBriefingModal(this);}"><span class="feed-title">Live proof activity</span></div>'
     + (function() {
         var v = appData && appData.sessionVitals;
         if (!v || !v.received_at) return '';
