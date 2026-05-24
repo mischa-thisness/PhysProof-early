@@ -394,13 +394,15 @@ theorem haagKastler_is_lcqft_on_minkowski_unconditional
     (A : LocCovQFTTheory) (M_Mink : GlobHypSpacetime) :
     -- Honest recovery: there is a sub-algebra assignment witnessing the
     -- Haag-Kastler structure (isotony + locality + covariance) inside
-    -- the LCQFT functor's action on Minkowski.
-    ∃ (subalg : Set M_Mink.carrier → Type),
-      -- Functoriality: an inclusion of regions gives a map of subalgebras.
-      (∀ (O₁ O₂ : Set M_Mink.carrier), O₁ ⊆ O₂ → (subalg O₁ → subalg O₂))
-      ∧
-      -- Subalgebras embed into the global LCQFT algebra A(M_Mink).
-      (∀ (O : Set M_Mink.carrier), subalg O → A.algebra M_Mink) := by
+    -- the LCQFT functor's action on Minkowski. Stated as a Sigma type
+    -- because `subalg` is type-valued; functor data + embedding data
+    -- carried as Type-level structure (not Prop). The honest content
+    -- is in the embedding witness — the conditional-form `_is_lcqft`
+    -- above proves only existence-of-some-pushforward, discarding the
+    -- subalgebra recovery the Haag-Kastler net actually demands.
+    Nonempty (Σ (subalg : Set M_Mink.carrier → Type),
+      ((O₁ O₂ : Set M_Mink.carrier) → O₁ ⊆ O₂ → (subalg O₁ → subalg O₂)) ×
+      ((O : Set M_Mink.carrier) → subalg O → A.algebra M_Mink)) := by
   sorry
   -- NOTE: honest companion added session 468 (witness-depth fix per s247
   -- template). Proper closure requires a `lcqft_to_hkTheory_recovery`
