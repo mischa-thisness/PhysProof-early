@@ -1061,12 +1061,58 @@ fi
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase D: Committing + pushing..."
 
+# ── Vacuous-cycle guard ─────────────────────────────────────────────
+# Heartbeat 214 (s468, 2026-05-24): when the autopilot calls session-loop.sh
+# resume without a Claude doing real work, the cycle's diff is purely
+# state-file noise (json maintained by the learning loop, .sorry-db sentinels,
+# axiom-debt snapshots, etc.). Detect "all-noise diff" and skip commit+push
+# to keep git history honest. State accumulates in the working tree until a
+# substantive cycle lands and commits everything together.
+#
+# Substance signal: any of .lean / Papers/ / docs/ / dashboard/ / scripts/ /
+# JOURNAL/session-*.md / *.svg / Claude.Nature.md / README.md / CLAUDE.md /
+# *.html / *.css. Noise signal: dotfile JSONs in repo root, .sorry-db,
+# .last-build-*, .references-db, .nolint-registry, .state/, JOURNAL/activity.log
+# (telemetry append, dashboard reads via sync).
+#
+# Opt out with ALLOW_VACUOUS_COMMIT=1 (e.g., when you want to push state
+# manually). Phantom-guard still takes precedence.
+VACUOUS_DETECTED=0
+if [ "${PHANTOM_DETECTED:-0}" -eq 0 ] && [ "${ALLOW_VACUOUS_COMMIT:-0}" != "1" ]; then
+    git_add_tracked >/dev/null 2>&1 || true
+    STAGED_FILES=$(git diff --cached --name-only 2>/dev/null)
+    if [ -n "$STAGED_FILES" ]; then
+        SUBSTANTIVE=$(printf "%s\n" "$STAGED_FILES" | grep -E '\.(lean|svg|html|css|py|sh|toml|yaml|yml|tex|bib)$|^(Papers|docs|dashboard|scripts|PhysProof)/|^(Claude\.Nature|README|CLAUDE|AUTONOMY|DIRECTIVES|MEMORY)\.md$|^JOURNAL/session-[0-9]+\.md$|^JOURNAL/session-[0-9]+\.svg$' | head -1)
+        if [ -z "$SUBSTANTIVE" ]; then
+            echo ""
+            echo "  ╔══════════════════════════════════════════════════════════╗"
+            echo "  ║  ⚠  VACUOUS CYCLE DETECTED — skipping commit+push       ║"
+            echo "  ║  Diff is purely state-file noise (no substance under    ║"
+            echo "  ║  PhysProof/, scripts/, dashboard/, Papers/, docs/, or   ║"
+            echo "  ║  a new JOURNAL/session journal). State accumulates and  ║"
+            echo "  ║  will commit on the next substantive cycle.             ║"
+            echo "  ║  (override with ALLOW_VACUOUS_COMMIT=1)                 ║"
+            echo "  ╚══════════════════════════════════════════════════════════╝"
+            echo ""
+            VACUOUS_DETECTED=1
+        fi
+    fi
+fi
+
 # Phantom-guard: skip commit entirely if PHANTOM_DETECTED was set above.
 if [ "${PHANTOM_DETECTED:-0}" -eq 1 ]; then
     echo "  Phantom session — Phase D SKIPPED (no commit, no push)"
     echo "  (Next start-session.sh will reuse session number; run session-loop.sh resume to continue)"
     COMMIT_OK=0
     # Cleanup loop-state sentinel so next resume re-enters at same session
+    rm -f .session-loop-yield 2>/dev/null || true
+elif [ "${VACUOUS_DETECTED:-0}" -eq 1 ]; then
+    echo "  Vacuous cycle — Phase D SKIPPED (no commit, no push)"
+    echo "  (State staged; will commit on next substantive cycle)"
+    # Emit a quiet pipeline_step so the audit trail records the skip,
+    # but no calibration/insight spam on the live feed.
+    bash scripts/emit.sh pipeline_step "vacuous_guard" "vacuous cycle — commit+push skipped (state noise only)" 2>/dev/null || true
+    COMMIT_OK=0
     rm -f .session-loop-yield 2>/dev/null || true
 else
     git_add_tracked
