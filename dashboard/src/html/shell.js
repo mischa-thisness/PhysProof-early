@@ -11921,7 +11921,20 @@ function renderLiveView() {
   var sessions = appData.sessions || [];
   var db = (state && state.sorry_db) || { stats: {}, sorrys: [] };
   var sorrys = db.sorrys || [];
-  var evts = events.slice().reverse();
+  // Filter spammy autopilot signals from the visible feed (2026-05-24, hb214).
+  // - pulse/autopilot keeps the head pulse-light fresh; rendered separately.
+  // - calibration loop_iter with 0-cognitive-event message is the empty-cycle
+  //   stub the autopilot fires whenever no Claude was in the loop; not feed-worthy.
+  // Pulse events stay in window.appData.events so updateOtsPulse can find them.
+  var evts = events.filter(function(e) {
+    if (!e) return false;
+    var t = (e.type || '').toLowerCase();
+    var tgt = (e.target || '').toLowerCase();
+    if (t === 'pulse' && (tgt.indexOf('autopilot') !== -1 || tgt.indexOf('ots') !== -1)) return false;
+    if (t === 'calibration' && tgt.indexOf('loop_iter') === 0
+        && e.message && e.message.indexOf('(0 manual cognitive events') !== -1) return false;
+    return true;
+  }).reverse();
   rebuildTargetFileMaps(sorrys);
 
   var content = document.getElementById('content');

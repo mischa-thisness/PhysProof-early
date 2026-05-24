@@ -393,8 +393,15 @@ PROTOCOL
         # loop (run-until-tokens-exhaust, charter s397).
         EMIT_FLOOR=10
         ITER_MANUAL=$(awk '/^\[.*\] session_start/{c=0;next} /^\[[0-9:]*\] (strategy|discovery|pivot|stuck|connection|pattern|insight|explain|milestone|calibration|counterexample) \| / && $0 !~ /\| (retro:|subagent:)/ {c++} END{print c+0}' JOURNAL/activity.log 2>/dev/null || echo 0)
-        bash scripts/emit.sh calibration "loop_iter_${ITER}" \
-            "[auto] iteration $LOOP_ITERATION closed (${ITER_MANUAL:-0} manual cognitive events, floor ${EMIT_FLOOR}): $MSG" 1 2>/dev/null || true
+        # Heartbeat 214 (s468, 2026-05-24): suppress the calibration emit when
+        # the iteration produced zero manual cognitive events. The autopilot
+        # loops without a Claude in the middle; emitting an "iteration N closed
+        # (0 manual cognitive events)" event per cycle is feed spam. Keep the
+        # console warning so a human-driven loop still sees the floor message.
+        if [ "${ITER_MANUAL:-0}" -ge 1 ]; then
+            bash scripts/emit.sh calibration "loop_iter_${ITER}" \
+                "[auto] iteration $LOOP_ITERATION closed (${ITER_MANUAL} manual cognitive events, floor ${EMIT_FLOOR}): $MSG" 1 2>/dev/null || true
+        fi
         if [ "${ITER_MANUAL:-0}" -lt "$EMIT_FLOOR" ]; then
             echo "  ⚠ Emission floor: iteration $LOOP_ITERATION emitted only ${ITER_MANUAL:-0}/${EMIT_FLOOR} manual cognitive events."
             echo "    The live feed is the project's externally-visible reasoning trace —"
