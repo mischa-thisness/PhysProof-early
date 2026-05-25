@@ -154,6 +154,11 @@ daemons-restart:
 daemons-list:
 	@python3 scripts/daemon-supervisor.py list
 
+# Briefing crash diagnostic (QW-6, s469). Inspect .composer-crash.log,
+# classify the failure mode, suggest a fix.
+briefing-doctor:
+	@python3 scripts/compose-briefing-doctor.py $(ARGS)
+
 loop:
 	@bash scripts/session-loop.sh $(ACTION) "$(MSG)"
 
