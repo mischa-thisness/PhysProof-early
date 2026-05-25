@@ -74,6 +74,44 @@ SORRY_COUNT = os.environ.get("SORRY_COUNT", "?")
 WEAK_AXIOMS = os.environ.get("WEAK_AXIOMS", "?")
 
 
+# ── .sorry-db re-parse cache (QW-2, session 469) ──────────────────
+# compose-briefing.py reads `.sorry-db` four times during a single compose
+# (s_statement_findings @ 633, s_permanent_admissions @ 691, file-hotspot
+# section @ 1529, and one more downstream). The file is currently ~1-2MB
+# JSON and parses in ~50-200ms; four parses costs ~200-800ms per compose.
+# Cache the parse for the process lifetime, invalidated by file mtime so
+# a `make end` mid-compose still picks up the latest write.
+_SORRY_DB_CACHE: Tuple[Optional[float], Optional[dict]] = (None, None)
+
+
+def get_sorry_db() -> Optional[dict]:
+    """Return parsed .sorry-db, cached by file mtime.
+
+    Returns None if the file is absent or unreadable. Callers should
+    treat None as "fall back to a graceful '(.sorry-db unavailable)' message"
+    — never raise. The cache is keyed on (mtime, parsed_dict): a stale
+    mtime triggers a fresh parse, so any in-process re-read picks up
+    edits that landed between calls.
+    """
+    global _SORRY_DB_CACHE
+    db_path = PROJECT_DIR / ".sorry-db"
+    if not db_path.exists():
+        return None
+    try:
+        mtime = db_path.stat().st_mtime
+    except Exception:
+        return None
+    cached_mtime, cached_db = _SORRY_DB_CACHE
+    if cached_mtime == mtime and cached_db is not None:
+        return cached_db
+    try:
+        parsed = json.loads(db_path.read_text(encoding="utf-8", errors="replace"))
+    except Exception:
+        return None
+    _SORRY_DB_CACHE = (mtime, parsed)
+    return parsed
+
+
 def read_section(name: str, fallback: str = "") -> str:
     """Read a pre-computed scanner output from TMPDIR_SESSION.
     Tries .out first (default for Python helpers), then .md (used for
@@ -630,12 +668,8 @@ def s_statement_findings() -> str:
         from _sorry_classify import is_statement_finding as _is_sf  # noqa: PLC0415
     except Exception:
         return ""
-    db_path = PROJECT_DIR / ".sorry-db"
-    if not db_path.exists():
-        return ""
-    try:
-        db = json.loads(db_path.read_text(encoding="utf-8", errors="replace"))
-    except Exception:
+    db = get_sorry_db()
+    if db is None:
         return ""
     findings = [s for s in db.get("sorrys", []) if s.get("status") != "done" and _is_sf(s)]
     if not findings:
@@ -688,13 +722,9 @@ def s_permanent_admissions() -> str:
         from _sorry_classify import is_permanent as _is_perm  # noqa: PLC0415
     except Exception:
         return "_(classifier unavailable — cannot surface permanent admissions)_"
-    db_path = PROJECT_DIR / ".sorry-db"
-    if not db_path.exists():
-        return "_(.sorry-db unavailable)_"
-    try:
-        db = json.loads(db_path.read_text(encoding="utf-8", errors="replace"))
-    except Exception:
-        return "_(.sorry-db unreadable)_"
+    db = get_sorry_db()
+    if db is None:
+        return "_(.sorry-db unavailable or unreadable)_"
     permanent = [s for s in db.get("sorrys", []) if s.get("status") != "done" and _is_perm(s)]
     if not permanent:
         return "_(no permanent admissions in the current sorry-db)_"
@@ -1524,19 +1554,15 @@ def s_lean_index() -> str:
         if not jd.exists():
             return "_(PhysProof/ missing)_"
 
-        # Files with open sorrys (from sorry-db)
+        # Files with open sorrys (from sorry-db, via cached parser).
         sorry_files: Dict[str, int] = {}
-        db_path = PROJECT_DIR / ".sorry-db"
-        if db_path.exists():
-            try:
-                db = json.loads(db_path.read_text(encoding="utf-8", errors="replace"))
-                for s in db.get("sorrys", []):
-                    if s.get("status") in ("open", "stuck", "blocked", "ready"):
-                        f = s.get("file", "")
-                        if f:
-                            sorry_files[f] = sorry_files.get(f, 0) + 1
-            except Exception:
-                pass
+        db = get_sorry_db()
+        if db is not None:
+            for s in db.get("sorrys", []):
+                if s.get("status") in ("open", "stuck", "blocked", "ready"):
+                    f = s.get("file", "")
+                    if f:
+                        sorry_files[f] = sorry_files.get(f, 0) + 1
 
         # Files modified in last 7 days
         week_ago = time.time() - 7 * 86400
