@@ -2515,6 +2515,61 @@ lemma AnalyticOrbit.norm_partialSum_le
   ring_nf
   rfl
 
+/-- **Uniform-in-N partial-sum norm bound** (s470, ST-A1, Nelson Step 3a).
+
+    For every analytic orbit `o`, every `t : ℂ` with `‖t‖ < o.radius`,
+    and every `N : ℕ`,
+
+        ‖∑ n ∈ range N, (tⁿ/n!) · seq n‖ ≤ ∑' n, ‖seq n‖ · ‖t‖ⁿ / n!
+
+    The crucial Step-3a strengthening of `norm_partialSum_le`: where the
+    earlier lemma bounds partial sums by their own absolute partial sums,
+    this lemma bounds them *uniformly* by a single fixed convergent tsum
+    that depends only on `t` and the orbit (not on `N`).
+
+    This is the load-bearing inequality for closability of the candidate
+    unitary `U(t)` on the dense analytic-vector core. Sketch of how it
+    feeds closability:
+
+      1. For analytic `x ∈ D(T)` with orbit `o`, `U(t) x := o.expOrbit t`,
+         realised as the limit of partial sums `S_N := ∑_{n<N} (tⁿ/n!) Tⁿ x`.
+      2. By this lemma, `‖S_N‖ ≤ M(t)` uniformly in `N`, where
+         `M(t) := ∑' n, ‖o.seq n‖ · ‖t‖ⁿ / n!` is finite (by
+         `summable_at_smaller_radius` at `r = ‖t‖`).
+      3. Taking `N → ∞`, `‖U(t) x‖ ≤ M(t)`, so `U(t)` is bounded on
+         the analytic-vector core by the orbit-norm `M(t)`.
+      4. Density of the analytic-vector core (`HasDenseAnalyticVectors T`)
+         then extends `U(t)` uniquely to a bounded operator on all of `H`.
+
+    **Proof.** Combine `norm_partialSum_le` (partial-sum bound by absolute
+    partial sum) with `Finset.sum_le_tsum` on the non-negative summable
+    series `‖seq n‖ · ‖t‖ⁿ / n!` (summable by `summable_at_smaller_radius`
+    at `r = ‖t‖`).
+
+    Charter Layer 1, Nelson Step 3a (closability of partial sums on
+    dense core). -/
+lemma AnalyticOrbit.norm_partialSum_le_tsum
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius) (N : ℕ) :
+    ‖∑ n ∈ Finset.range N,
+        (t ^ n / (Nat.factorial n : ℂ)) • o.seq n‖
+      ≤ ∑' n : ℕ, ‖o.seq n‖ * ‖t‖ ^ n / (Nat.factorial n : ℝ) := by
+  -- Step 1: partial sum's norm ≤ absolute partial sum (existing bound).
+  refine (o.norm_partialSum_le t N).trans ?_
+  -- Step 2: absolute partial sum ≤ full tsum (non-negative summable series).
+  have h_summable :
+      Summable (fun n : ℕ => ‖o.seq n‖ * ‖t‖ ^ n / (Nat.factorial n : ℝ)) :=
+    o.summable_at_smaller_radius (norm_nonneg _) ht.le
+  have h_nonneg : ∀ n : ℕ,
+      0 ≤ ‖o.seq n‖ * ‖t‖ ^ n / (Nat.factorial n : ℝ) := by
+    intro n
+    have h_norm_nn : 0 ≤ ‖o.seq n‖ := norm_nonneg _
+    have h_pow_nn : 0 ≤ ‖t‖ ^ n := pow_nonneg (norm_nonneg _) n
+    have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
+      exact_mod_cast Nat.factorial_pos n
+    positivity
+  exact h_summable.sum_le_tsum _ (fun n _ => h_nonneg n)
+
 /-- **Partial sums of the `expOrbit` series converge to `expOrbit t`**
     (s453, iter 4).
 

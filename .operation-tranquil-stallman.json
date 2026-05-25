@@ -12,7 +12,7 @@
   "autopilot_state": "executing",
   "budget_state": "ok",
   "cost_aware_mode": false,
-  "last_updated": "2026-05-25T23:21:48Z",
+  "last_updated": "2026-05-25T23:26:54Z",
   "last_updated_session": 468,
   "horizons": {
     "H1": {
@@ -1036,6 +1036,23 @@
         "EW-3"
       ],
       "blocker": null
+    },
+    {
+      "id": "OTS-AUTO-9",
+      "lane": "internal",
+      "horizon": "H1",
+      "stream": "infra",
+      "title": "autopilot-spawn-claude.sh + refresh-next-session-prompt.py + SPAWN_FRESH_CLAUDE wiring",
+      "status": "complete",
+      "session_started": 470,
+      "session_completed": 470,
+      "est_effort_hours": 2,
+      "priority": 1,
+      "depends_on": [
+        "OTS-AUTO-2"
+      ],
+      "blocker": null,
+      "level": null
     }
   ],
   "escalations": [],
