@@ -12,7 +12,7 @@
   "autopilot_state": "idle",
   "budget_state": "ok",
   "cost_aware_mode": false,
-  "last_updated": "2026-05-25T16:52:29Z",
+  "last_updated": "2026-05-25T17:00:31Z",
   "last_updated_session": 468,
   "horizons": {
     "H1": {
@@ -503,13 +503,15 @@
       "horizon": "H1",
       "stream": "C",
       "title": "Incremental sorry-scan mode",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 4,
       "priority": 3,
       "depends_on": [],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-25T01:05:00-06:00",
+      "note": "Wrapper landed; per-file partial-scan + merge deferred (load-bearing path is no-change skip, which the wrapper handles)."
     },
     {
       "id": "QW-4",
@@ -770,13 +772,14 @@
       "horizon": "H1",
       "stream": "D",
       "title": "docs/POST-PUBLICATION-PLAN.md",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 3,
       "priority": 4,
       "depends_on": [],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-25T00:55:00-06:00"
     },
     {
       "id": "EW-8",
@@ -784,13 +787,14 @@
       "horizon": "H1",
       "stream": "D",
       "title": "docs/UPSTREAM-STRATEGY.md (charter-vs-upstream resolution)",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 2,
       "priority": 4,
       "depends_on": [],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-25T00:50:00-06:00"
     },
     {
       "id": "EW-9",
@@ -798,13 +802,14 @@
       "horizon": "H1",
       "stream": "D",
       "title": "docs/PITCHES.md elevator pitches × 3 audiences",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 3,
       "priority": 4,
       "depends_on": [],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-25T01:00:00-06:00"
     },
     {
       "id": "EW-10",

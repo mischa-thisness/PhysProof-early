@@ -862,3 +862,27 @@ echo "  2. bash scripts/mark-briefing-ingested.sh"
 echo "  3. ./scripts/emit.sh --stats  (auto-creates .emit-stats-done)"
 echo "  4. Pick targets and go"
 echo ""
+
+# ── Briefing self-audit terminal warning gate (QW-10, s469) ──────────
+# .session-briefing.self-audit.md flags blind spots the briefing
+# itself acknowledges (missing carry-forward, stale heartbeat digest,
+# under-emitting prior session, etc.). Before QW-10 these warnings
+# lived inside the lazy-loaded REFERENCE-tier file and were trivially
+# overlooked. Now we surface a per-session terminal banner whenever
+# the audit reports a non-trivial concern.
+if [ -f .session-briefing.self-audit.md ]; then
+    # Heuristic for "non-trivial": any line that starts with ⚠ or 🚨,
+    # OR any **WARNING**/**ISSUE** Markdown heading.
+    AUDIT_FINDINGS=$(grep -cE '^[[:space:]]*(⚠|🚨|\*\*(WARNING|ISSUE|RISK))' \
+                     .session-briefing.self-audit.md 2>/dev/null || echo 0)
+    if [ "${AUDIT_FINDINGS:-0}" -gt 0 ]; then
+        echo "  ╔══════════════════════════════════════════════════════════╗"
+        echo "  ║  ⚠  BRIEFING SELF-AUDIT: ${AUDIT_FINDINGS} finding(s) — REVIEW BEFORE WORK ║"
+        echo "  ╚══════════════════════════════════════════════════════════╝"
+        echo "  See .session-briefing.self-audit.md for the full audit."
+        # Show top 3 finding lines so the operator sees the headline.
+        grep -E '^[[:space:]]*(⚠|🚨|\*\*(WARNING|ISSUE|RISK))' \
+            .session-briefing.self-audit.md 2>/dev/null | head -3 | sed 's/^/    /'
+        echo ""
+    fi
+fi
