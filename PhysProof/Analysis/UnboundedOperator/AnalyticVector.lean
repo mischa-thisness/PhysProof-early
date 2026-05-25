@@ -2663,20 +2663,22 @@ lemma AnalyticOrbit.norm_expOrbit_le_at_larger_t
   have h_t1_lt : ‖t₁‖ < o.radius := lt_of_le_of_lt h_le h_lt
   have h_small := o.norm_expOrbit_le t₁ h_t1_lt
   -- Step 2: term-wise monotonicity in ‖t‖.
+  have h_summable_t1 :
+      Summable (fun n : ℕ => ‖o.seq n‖ * ‖t₁‖ ^ n / (Nat.factorial n : ℝ)) :=
+    o.summable_at_smaller_radius (norm_nonneg _) h_t1_lt.le
   have h_summable_t2 :
       Summable (fun n : ℕ => ‖o.seq n‖ * ‖t₂‖ ^ n / (Nat.factorial n : ℝ)) :=
     o.summable_at_smaller_radius (norm_nonneg _) h_lt.le
   refine h_small.trans ?_
-  apply tsum_le_tsum _ ?_ h_summable_t2
-  · intro n
-    have h_norm_nn : 0 ≤ ‖o.seq n‖ := norm_nonneg _
-    have h_pow_le : ‖t₁‖ ^ n ≤ ‖t₂‖ ^ n :=
-      pow_le_pow_left₀ (norm_nonneg _) h_le n
-    have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
-      exact_mod_cast Nat.factorial_pos n
-    apply div_le_div_of_nonneg_right _ h_fact_pos.le
-    exact mul_le_mul_of_nonneg_left h_pow_le h_norm_nn
-  · exact o.summable_at_smaller_radius (norm_nonneg _) h_t1_lt.le
+  apply h_summable_t1.tsum_le_tsum _ h_summable_t2
+  intro n
+  have h_norm_nn : 0 ≤ ‖o.seq n‖ := norm_nonneg _
+  have h_pow_le : ‖t₁‖ ^ n ≤ ‖t₂‖ ^ n :=
+    pow_le_pow_left₀ (norm_nonneg _) h_le n
+  have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
+    exact_mod_cast Nat.factorial_pos n
+  apply div_le_div_of_nonneg_right _ h_fact_pos.le
+  exact mul_le_mul_of_nonneg_left h_pow_le h_norm_nn
 
 /-- **The partial-sum approximation error tends to 0** (s453, iter 6).
 
@@ -2787,6 +2789,7 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.tendsto_partialSum_expOrbit
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_partialSum_le
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_partialSum_le_tsum
 assert_no_sorry UnboundedOperator.AnalyticOrbit.partialSum_cauchySeq
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_expOrbit_le_at_larger_t
 assert_no_sorry UnboundedOperator.AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum
 end PhysProof
 -- ============================================================
