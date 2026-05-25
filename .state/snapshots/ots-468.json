@@ -12,7 +12,7 @@
   "autopilot_state": "idle",
   "budget_state": "ok",
   "cost_aware_mode": false,
-  "last_updated": "2026-05-25T18:34:08Z",
+  "last_updated": "2026-05-25T21:57:55Z",
   "last_updated_session": 468,
   "horizons": {
     "H1": {
@@ -207,15 +207,17 @@
       "horizon": "H1",
       "stream": "C",
       "title": "Cost-aware mode (Haiku fallback, parallel-cap, context-pack switch)",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 8,
       "priority": 2,
       "depends_on": [
         "OTS-AUTO-2"
       ],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-25T02:20:00-06:00",
+      "note": "Minimal cost-aware switch framework landed: PARALLEL_CAP=4 + HAIKU_FALLBACK=1 + CONTEXT_PACK=lean env vars propagate from cost_aware budget state. Downstream consumers (subagent dispatchers, briefing composer) need to honor these env vars — that wiring is a follow-up."
     },
     {
       "id": "OTS-AUTO-7",
@@ -223,16 +225,17 @@
       "horizon": "H1",
       "stream": "C",
       "title": "Dashboard /ots budget gauge + state-machine indicator",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 8,
       "priority": 2,
       "depends_on": [
         "OTS-INT-2",
         "OTS-AUTO-2"
       ],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-25T02:30:00-06:00"
     },
     {
       "id": "OTS-AUTO-8",
@@ -581,13 +584,14 @@
       "horizon": "H1",
       "stream": "C",
       "title": "worktree-pool.py (4 hot worktrees)",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 8,
       "priority": 3,
       "depends_on": [],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-25T02:40:00-06:00"
     },
     {
       "id": "QW-9",

@@ -10791,9 +10791,9 @@ var TYPE_LABELS = {
   goal_state:'goal', tactic_progress:'tactic', eureka:'eureka', loogle_hit:'loogle', leansearch_hit:'leansearch',
   struggle:'struggle', explain:'explain', connection:'connection',
   wrong:'wrong', question:'question', calibration:'calibration',
-  // QW-13 (s469): live compliance event type. Emit via `emit.sh compliance
-  // <target> "<message>"` to surface a per-event compliance signal alongside
-  // the emission-analytics rolling-window trend. Distinct from `note` (used
+  // QW-13 (s469): live compliance event type. Emit via emit.sh compliance
+  // (target) "(message)" to surface a per-event compliance signal alongside
+  // the emission-analytics rolling-window trend. Distinct from note (used
   // for general audit flags) by being specifically about whether the
   // emission stream itself meets the 15-manual-events-per-session floor.
   compliance:'compliance',
