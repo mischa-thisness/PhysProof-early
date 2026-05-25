@@ -140,6 +140,20 @@ session:
 metrics:
 	@bash scripts/start-daemons.sh
 
+# Unified daemon supervisor (QW-1, s469). Single PID registry, single status
+# surface across sysmetrics / inverter / ots-autopilot / ots-pulser.
+daemons-status:
+	@python3 scripts/daemon-supervisor.py status
+
+daemons-stop:
+	@python3 scripts/daemon-supervisor.py stop $(NAME)
+
+daemons-restart:
+	@python3 scripts/daemon-supervisor.py restart $(NAME)
+
+daemons-list:
+	@python3 scripts/daemon-supervisor.py list
+
 loop:
 	@bash scripts/session-loop.sh $(ACTION) "$(MSG)"
 

@@ -317,7 +317,9 @@ def cmd_list(_args) -> int:
     for name, cfg in DAEMONS.items():
         hook = cfg.get("start_hook")
         hook_s = " ".join(hook) if hook else "(child process — restart via parent)"
-        print(f"    {name:<14} interval={cfg.get('interval')}s")
+        intr = cfg.get("interval")
+        intr_s = f"{intr}s" if intr else "event-driven"
+        print(f"    {name:<14} interval={intr_s}")
         print(f"      legacy: {cfg.get('legacy_pid')}")
         print(f"      start:  {hook_s}")
     return 0
