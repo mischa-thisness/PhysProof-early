@@ -503,13 +503,15 @@
       "horizon": "H1",
       "stream": "C",
       "title": "Incremental sorry-scan mode",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 4,
       "priority": 3,
       "depends_on": [],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-25T01:05:00-06:00",
+      "note": "Wrapper landed; per-file partial-scan + merge deferred (load-bearing path is no-change skip, which the wrapper handles)."
     },
     {
       "id": "QW-4",
