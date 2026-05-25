@@ -110,6 +110,72 @@ def target_knowledge_bundle(name, timeout=20):
     return None
 
 
+# QW-14 (session 470): context-pack modes.
+#
+#   lean   — minimal enrichment. Skip knowledge bundles and papers.
+#            Target blocks contain only signature + verdict + flags.
+#            Engaged automatically by `CONTEXT_PACK=lean` from
+#            ots-autopilot's cost-aware branch.
+#
+#   normal — current default (session-311 enrichment). Knowledge bundles,
+#            3 domain papers, filtered heartbeat hits.
+#
+#   full   — maximum enrichment. 5 domain papers (vs 3), longer knowledge
+#            bundle previews (5 items vs 3), file-header excerpt.
+#            Use when the dispatch is high-stakes and the
+#            extra context-load is worth the token cost.
+#
+# Selected via `--context-pack` CLI flag on `plan`, defaulting to
+# `$CONTEXT_PACK` env var or `normal`.
+CONTEXT_PACK_MODES = ('lean', 'normal', 'full')
+
+
+def file_header_excerpt(file_path, max_chars=2000):
+    """Return the leading docstring + imports of a Lean file.
+
+    For `full` context-pack mode: gives the agent the file's high-level
+    intent (the `/-! ## ... -/` section + import lines), which captures
+    the per-file architectural commitment that target-level docstrings
+    rarely repeat.
+
+    Returns up to `max_chars` characters; truncates mid-section if
+    needed. Returns empty string if the file doesn't exist or can't
+    be read.
+    """
+    try:
+        text = Path(file_path).read_text(encoding='utf-8', errors='replace')
+    except Exception:
+        return ''
+    # Take everything up to the first non-comment / non-import / non-
+    # whitespace declaration. The file header is conventionally the
+    # initial `/-!` docstring block + `import` lines.
+    lines: list[str] = []
+    in_docstring = False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if in_docstring:
+            lines.append(line)
+            if stripped.endswith('-/'):
+                in_docstring = False
+            continue
+        if stripped.startswith('/-!') or stripped.startswith('/--'):
+            in_docstring = True
+            lines.append(line)
+            if stripped.endswith('-/'):
+                in_docstring = False
+            continue
+        if (stripped.startswith('import ') or stripped.startswith('--') or
+                not stripped):
+            lines.append(line)
+            continue
+        # Hit a real declaration → stop.
+        break
+    excerpt = '\n'.join(lines)
+    if len(excerpt) > max_chars:
+        excerpt = excerpt[:max_chars].rsplit('\n', 1)[0] + '\n...'
+    return excerpt
+
+
 def papers_for_file(file_path, limit=3, timeout=10):
     """Return up to N paper titles from Papers/modules matching the
     target's domain (inferred from file path). Empty list on failure."""
@@ -398,6 +464,19 @@ def format_target_block(i, t, signals):
         for p in papers:
             lines.append(f'  - {p[:120]}')
 
+    # QW-14 (session 470): file-header excerpt — present only in
+    # `--context-pack=full` mode (enrich_targets_with_context attaches
+    # `_file_header` only when context_pack == 'full'). Captures the
+    # per-file architectural intent (header docstring + imports) that
+    # target-level docstrings rarely repeat.
+    file_header = t.get('_file_header') or ''
+    if file_header:
+        lines.append('')
+        lines.append('File header excerpt (from `_file_header`):')
+        lines.append('```')
+        lines.append(file_header)
+        lines.append('```')
+
     # Tags (surface permanent-by-design / honest-open-gap / etc.)
     tags = [str(x) for x in (t.get('tags') or []) if x]
     if tags:
@@ -406,20 +485,55 @@ def format_target_block(i, t, signals):
     return '\n'.join(lines)
 
 
-def enrich_targets_with_context(targets):
+def enrich_targets_with_context(targets, context_pack='normal'):
     """Fetch knowledge bundles + domain papers for each target. Mutates.
-    Caches papers per domain to avoid redundant subprocess calls."""
-    domain_papers_cache = {}
+    Caches papers per domain to avoid redundant subprocess calls.
+
+    QW-14 (session 470): the `context_pack` argument switches enrichment
+    density:
+
+      - `lean`:   skip enrichment entirely; clear `_papers` and `_knowledge`
+                  so format_target_block omits the corresponding subsections.
+                  Use when token budget is the binding constraint.
+
+      - `normal`: current default — 3 papers per domain, knowledge bundle.
+
+      - `full`:   5 papers per domain (vs 3), per-file header excerpt
+                  attached to `_file_header`. Pricier dispatch but agents
+                  see the architectural intent of each target's file.
+    """
+    if context_pack == 'lean':
+        for t in targets:
+            t['_papers'] = []
+            t['_knowledge'] = {}
+            t['_file_header'] = ''
+        return targets
+
+    paper_limit = 5 if context_pack == 'full' else 3
+    domain_papers_cache: dict = {}
+    file_header_cache: dict = {}
     for t in targets:
         # Domain papers (keyed by project subtree)
         parts = t['file'].split('/') if t['file'] else []
         domain = (parts[2].lower()
                   if len(parts) >= 3 and parts[0] == 'PhysProof' else '')
         if domain and domain not in domain_papers_cache:
-            domain_papers_cache[domain] = papers_for_file(t['file'])
+            domain_papers_cache[domain] = papers_for_file(
+                t['file'], limit=paper_limit)
         t['_papers'] = domain_papers_cache.get(domain, [])
         # Per-target knowledge bundle
         t['_knowledge'] = target_knowledge_bundle(t['name']) or {}
+        # `full` mode: also attach the file-header excerpt.
+        if context_pack == 'full':
+            fpath = t.get('file')
+            if fpath:
+                if fpath not in file_header_cache:
+                    file_header_cache[fpath] = file_header_excerpt(fpath)
+                t['_file_header'] = file_header_cache[fpath]
+            else:
+                t['_file_header'] = ''
+        else:
+            t['_file_header'] = ''
     return targets
 
 
@@ -1010,10 +1124,18 @@ def cmd_plan(args):
 
     # Session 311: enrich each assignment's targets with knowledge bundles +
     # domain papers before rendering prompts. Shared heartbeat signals.
-    print("  Enriching targets with context (knowledge bundles + papers)...")
+    # QW-14 (session 470): `context_pack` switches enrichment density.
+    context_pack = getattr(args, 'context_pack', None) \
+        or os.environ.get('CONTEXT_PACK', 'normal')
+    if context_pack not in CONTEXT_PACK_MODES:
+        print(f"  WARNING: context_pack='{context_pack}' is not one of "
+              f"{CONTEXT_PACK_MODES}; defaulting to 'normal'.")
+        context_pack = 'normal'
+    print(f"  Enriching targets with context (pack={context_pack})...")
     signals = load_heartbeat_signals()
     for assignment in agents.values():
-        enrich_targets_with_context(assignment['targets'])
+        enrich_targets_with_context(
+            assignment['targets'], context_pack=context_pack)
 
     prompt_dir = Path('.proof-agents')
     prompt_dir.mkdir(exist_ok=True)
@@ -1023,7 +1145,7 @@ def cmd_plan(args):
 
     print(f"  Written: .proof-agents/*.md ({len(agents)} prompt files)")
     print()
-    print("  Ready for dispatch.")
+    print(f"  Ready for dispatch ({context_pack} context).")
     return 0
 
 
@@ -1098,6 +1220,16 @@ def main():
     plan_p.add_argument('--dry-run', action='store_true')
     plan_p.add_argument('--min-score', type=int, default=-100,
                         help='Minimum priority score to include')
+    # QW-14 (session 470): context-pack mode flag.
+    plan_p.add_argument('--context-pack',
+                        choices=list(CONTEXT_PACK_MODES),
+                        default=None,
+                        help='Per-target enrichment density. lean=skip '
+                             'enrichment (cost-aware); normal=session-311 '
+                             'default (knowledge bundles + 3 papers); '
+                             'full=session-470 (5 papers + file-header '
+                             'excerpts). Falls back to $CONTEXT_PACK env '
+                             'var, then "normal".')
 
     prompts_p = sub.add_parser('prompts', help='Print agent prompts')
     prompts_p.add_argument('--agent', help='Specific agent ID')
