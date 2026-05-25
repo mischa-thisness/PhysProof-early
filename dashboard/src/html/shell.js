@@ -11395,6 +11395,132 @@ function renderSysmetricsWidget() {
   return html;
 }
 
+// ── OTS widget (session 469): yellow status card sitting just below the
+//    journal feed in the live view. Mirrors the in-terminal OTS status block
+//    (codename · horizon · session · state · progress · streams · next 3 ·
+//    recent completions · plan/tracker footer). Style derives from the
+//    sysmetrics-widget; accent color swapped to amber/yellow (#fbbf77).
+function renderOtsWidget() {
+  var ots = appData && appData.ots;
+  if (!ots) return '';
+
+  function esc2(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var horizon = ots.current_horizon || 'H?';
+  var horizonInfo = (ots.horizons && ots.horizons[horizon]) || {};
+  var horizonLabel = horizonInfo.label || '';
+  var pct = horizonInfo.pct_complete != null ? horizonInfo.pct_complete : (ots.total ? Math.round(ots.completed / ots.total * 100) : 0);
+  var pctClamped = Math.max(0, Math.min(100, pct));
+  var done = horizonInfo.completed_count != null ? horizonInfo.completed_count : ots.completed;
+  var total = horizonInfo.deliverable_count != null ? horizonInfo.deliverable_count : ots.total;
+  var sessionId = ots.current_session;
+
+  // Compute session-day within horizon span (e.g. "468-497" → day 1/30)
+  var dayLabel = '';
+  if (horizonInfo.span && sessionId) {
+    var span = String(horizonInfo.span).split('-');
+    var start = parseInt(span[0], 10);
+    var sessions = horizonInfo.duration_sessions || (parseInt(span[1], 10) - start + 1);
+    if (!isNaN(start) && !isNaN(sessions)) {
+      var dayNum = Math.max(1, Math.min(sessions, sessionId - start + 1));
+      dayLabel = 'day ' + dayNum + '/' + sessions;
+    }
+  }
+
+  var apState = (ots.autopilot_state || 'unknown').toLowerCase();
+  var apPill = apState === 'executing' ? 'ots-pip' : (apState === 'idle' || apState === 'window_wait' ? 'ots-pip-muted' : 'ots-pip-warn');
+  var budgetState = (ots.budget_state || 'unknown').toLowerCase();
+  var budgetPill = budgetState === 'ok' ? 'ots-pip' : 'ots-pip-warn';
+
+  var html = '<div class="ots-widget">';
+
+  // ── ROW 1: Codename · horizon · session · state · budget ──
+  html += '<div class="ots-row">';
+  html += '<span class="ots-codename" title="OPERATION TRANQUIL STALLMAN — autonomous-runtime tracker">'
+        + esc2(ots.codename || 'OPERATION TRANQUIL STALLMAN') + '</span>';
+  html += '<span class="ots-cell"><span class="ots-label">HORIZON</span>'
+        + '<span class="ots-val">' + esc2(horizon) + (horizonLabel ? ' ' + esc2(horizonLabel) : '') + '</span></span>';
+  if (sessionId) {
+    html += '<span class="ots-cell"><span class="ots-label">SESSION</span>'
+          + '<span class="ots-val">s' + esc2(sessionId) + '</span></span>';
+  }
+  html += '<span class="ots-cell"><span class="ots-label">STATE</span>'
+        + '<span class="' + apPill + '" title="autopilot state machine">autopilot=' + esc2(apState) + '</span>'
+        + '<span class="' + budgetPill + '" title="budget guard">budget=' + esc2(budgetState) + '</span></span>';
+  html += '</div>';
+
+  // ── ROW 2: Horizon progress bar + completion ratio + day-in-horizon ──
+  html += '<div class="ots-row">';
+  html += '<span class="ots-cell" style="flex:1 1 240px">'
+        + '<span class="ots-label">PROGRESS</span>'
+        + '<div class="ots-progress-track" title="' + esc2(done) + '/' + esc2(total) + ' deliverables complete">'
+        + '  <div class="ots-progress-fill" style="width:' + pctClamped + '%"></div>'
+        + '</div>'
+        + '<span class="ots-val">' + Math.round(pctClamped) + '%</span>'
+        + '<span class="ots-val-muted">(' + esc2(done) + '/' + esc2(total) + (dayLabel ? ' &middot; ' + esc2(dayLabel) : '') + ')</span>'
+        + '</span>';
+  // Active streams (compact pip list)
+  if (Array.isArray(ots.active_streams) && ots.active_streams.length) {
+    html += '<span class="ots-cell"><span class="ots-label">STREAMS</span>';
+    ots.active_streams.forEach(function(s) {
+      html += '<span class="ots-pip-muted" title="active stream">' + esc2(s) + '</span>';
+    });
+    html += '</span>';
+  }
+  html += '</div>';
+
+  // ── ROW 3: Next 3 actionable ──
+  if (Array.isArray(ots.next_three) && ots.next_three.length) {
+    html += '<div class="ots-row">';
+    html += '<span class="ots-cell" style="flex:1 1 100%"><span class="ots-label">NEXT</span>';
+    ots.next_three.forEach(function(item, i) {
+      var isFirst = (i === 0);
+      var arrow = isFirst ? '<span class="ots-arrow">&rarr;</span>' : '<span class="ots-arrow" style="opacity:0.4">&middot;</span>';
+      var lockBadge = item.requires_approval ? ' <span class="ots-pip-warn" title="level-4 — requires Mischa approval">L4</span>' : '';
+      var meta = [];
+      if (item.lane) meta.push('lane: ' + item.lane);
+      if (item.est_hours != null) meta.push('est ' + item.est_hours + 'h');
+      html += arrow
+            + '<span class="ots-pip">' + esc2(item.id) + '</span>'
+            + (item.title ? '<span class="ots-next-title" title="' + esc2(item.title) + '">' + esc2(item.title) + '</span>' : '')
+            + (meta.length ? '<span class="ots-next-meta">(' + esc2(meta.join(' &middot; ').replace(/&amp;middot;/g, '&middot;')) + ')</span>' : '')
+            + lockBadge;
+    });
+    html += '</span>';
+    html += '</div>';
+  }
+
+  // ── ROW 4: Recent completions + cross-horizon flags ──
+  var hasRecent = Array.isArray(ots.recently_completed) && ots.recently_completed.length;
+  if (hasRecent) {
+    html += '<div class="ots-row">';
+    html += '<span class="ots-cell"><span class="ots-label">RECENT</span>';
+    ots.recently_completed.forEach(function(r) {
+      html += '<span class="ots-pip-muted">'
+            + '<span class="ots-recent-id">' + esc2(r.id) + '</span>'
+            + (r.session ? ' <span class="ots-recent-sess">s' + esc2(r.session) + '</span>' : '')
+            + '</span>';
+    });
+    html += '</span>';
+    html += '<span class="ots-cell"><span class="ots-label">FLAGS</span>'
+          + '<span class="ots-val-muted">none</span></span>';
+    html += '</div>';
+  }
+
+  // ── Footer: plan + tracker + dashboard link ──
+  html += '<div class="ots-footer">';
+  html += '<span title="autopilot plan document"><span class="ots-label" style="margin-right:4px">PLAN</span><code>' + esc2(ots.plan_path || '.claude/plans/operation-tranquil-stallman.md') + '</code></span>';
+  html += '<span title="deliverable tracker JSON"><span class="ots-label" style="margin-right:4px">TRACKER</span><code>.operation-tranquil-stallman.json</code></span>';
+  html += '</div>';
+
+  html += '</div>';
+  return html;
+}
+
 function renderSessionVitals() {
   return '';
 }
@@ -11984,6 +12110,13 @@ function renderLiveView() {
     }).join('');
   }
   html += '</div>'; // close journal-panel
+
+  // OTS status widget (s469) — sits just below the journal feed.
+  // Yellow variant of the sysmetrics widget, surfacing the OPERATION
+  // TRANQUIL STALLMAN tracker state (horizon · progress · streams ·
+  // next 3 actionable · recent completions). Renders empty string when
+  // appData.ots is absent, so the layout degrades cleanly.
+  html += renderOtsWidget();
 
   var ctxBar = '';
   var ctx = appData && appData.contextUsage;

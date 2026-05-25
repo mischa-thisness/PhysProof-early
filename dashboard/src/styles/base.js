@@ -620,6 +620,40 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .sysmetrics-tags { gap: 4px; flex-wrap: wrap; }
 .sysmetrics-module { font-size: 8px; padding: 1px 5px; background: rgba(160,139,228,0.08); border: 1px solid rgba(160,139,228,0.19); border-radius: 3px; color: #a68ee7; white-space: nowrap; }
 
+/* === OTS widget — OPERATION TRANQUIL STALLMAN sub-journal status card (s469) === */
+/* Yellow variant of sysmetrics-widget. Sits just below the journal panel in the live view. */
+.ots-widget { padding: 6px 16px; border-bottom: 1px solid var(--border); background: var(--bg1); font-size: 9px; }
+.ots-widget.gauge-stale { opacity: 0.5; }
+.ots-row { display: flex; align-items: center; gap: 12px; margin-bottom: 3px; flex-wrap: wrap; }
+.ots-row:last-child { margin-bottom: 0; }
+.ots-row > .ots-cell + .ots-cell,
+.ots-row > .ots-group + .ots-cell,
+.ots-row > .ots-cell + .ots-group,
+.ots-row > .ots-group + .ots-group { border-left: 1px solid var(--border); padding-left: 12px; }
+.ots-cell { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.ots-group { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.ots-label { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #fbbf77; flex-shrink: 0; }
+.ots-val { font-size: 9px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; color: #fbbf77; }
+.ots-val-muted { font-size: 9px; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; color: var(--text2); }
+.ots-codename { font-size: 9px; font-weight: 700; letter-spacing: .08em; color: #fbbf77; text-transform: uppercase; }
+.ots-pip { font-size: 8px; padding: 1px 5px; background: rgba(251,191,119,0.08); border: 1px solid rgba(251,191,119,0.30); border-radius: 3px; color: #fbbf77; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ots-pip-muted { font-size: 8px; padding: 1px 5px; background: rgba(160,139,228,0.05); border: 1px solid rgba(120,120,150,0.20); border-radius: 3px; color: var(--text3); white-space: nowrap; }
+.ots-pip-warn { font-size: 8px; padding: 1px 5px; background: rgba(226,75,74,0.08); border: 1px solid rgba(226,75,74,0.30); border-radius: 3px; color: #e24b4a; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ots-progress-track { flex: 1 1 80px; min-width: 60px; max-width: 200px; height: 6px; background: rgba(251,191,119,0.10); border-radius: 3px; overflow: hidden; position: relative; }
+.ots-progress-fill { height: 100%; background: linear-gradient(90deg, #fbbf77 0%, #fde047 100%); border-radius: 3px; transition: width 0.4s ease; }
+.ots-arrow { color: #fbbf77; font-weight: 700; font-size: 10px; padding: 0 2px; }
+.ots-next-title { color: var(--text2); font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
+.ots-next-meta { color: var(--text3); font-size: 8px; white-space: nowrap; }
+.ots-recent-id { font-family: ui-monospace,SFMono-Regular,monospace; font-size: 9px; color: #fbbf77; }
+.ots-recent-sess { color: var(--text3); font-size: 8px; }
+.ots-footer { font-size: 8px; color: var(--text3); margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--border); display: flex; gap: 12px; flex-wrap: wrap; }
+.ots-footer a, .ots-footer code { color: var(--text2); font-family: ui-monospace,SFMono-Regular,monospace; font-size: 8px; text-decoration: none; }
+.ots-footer a:hover { color: #fbbf77; }
+@media (max-width: 700px) {
+  .ots-row { gap: 8px; }
+  .ots-next-title { max-width: 200px; }
+}
+
 /* === Computational Universe Panel === */
 .universe-panel { flex: 1; min-height: 0; overflow-y: auto; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; padding: 0; display: flex; flex-direction: column; }
 .universe-panel::-webkit-scrollbar { width: 4px; }
