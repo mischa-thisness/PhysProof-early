@@ -11482,6 +11482,42 @@ function renderOtsWidget() {
   }
   html += '</div>';
 
+  // ── ROW 2.5: Budget gauges (OTS-AUTO-7, s469) ──
+  // Two thin progress bars showing 5h-window and 7d-window remaining,
+  // colour-coded amber→green→red against the budget-guard state.
+  if (ots.budgets && (ots.budgets.window_5h || ots.budgets.window_7d)) {
+    var w5h = ots.budgets.window_5h || {};
+    var w7d = ots.budgets.window_7d || {};
+    var p5h = w5h.remaining_pct != null ? Math.max(0, Math.min(100, w5h.remaining_pct)) : null;
+    var p7d = w7d.remaining_pct != null ? Math.max(0, Math.min(100, w7d.remaining_pct)) : null;
+    function budgetColor(p) {
+      if (p == null) return '#5a6c92';
+      if (p < 5) return '#e24b4a';
+      if (p < 20) return '#fbbf77';
+      return '#7df5b8';
+    }
+    html += '<div class="ots-row">';
+    if (p5h != null) {
+      html += '<span class="ots-cell" style="flex:1 1 200px">'
+            + '<span class="ots-label">5h BUDGET</span>'
+            + '<div class="ots-progress-track" title="5-hour rate-limit window remaining">'
+            + '<div class="ots-progress-fill" style="width:' + p5h + '%;background:' + budgetColor(p5h) + '"></div>'
+            + '</div>'
+            + '<span class="ots-val" style="color:' + budgetColor(p5h) + '">' + Math.round(p5h) + '%</span>'
+            + '</span>';
+    }
+    if (p7d != null) {
+      html += '<span class="ots-cell" style="flex:1 1 200px">'
+            + '<span class="ots-label">7d BUDGET</span>'
+            + '<div class="ots-progress-track" title="7-day rate-limit window remaining">'
+            + '<div class="ots-progress-fill" style="width:' + p7d + '%;background:' + budgetColor(p7d) + '"></div>'
+            + '</div>'
+            + '<span class="ots-val" style="color:' + budgetColor(p7d) + '">' + Math.round(p7d) + '%</span>'
+            + '</span>';
+    }
+    html += '</div>';
+  }
+
   // ── ROW 3: Next 3 actionable ──
   if (Array.isArray(ots.next_three) && ots.next_three.length) {
     html += '<div class="ots-row">';

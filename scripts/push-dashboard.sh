@@ -404,6 +404,7 @@ if os.path.isfile('.operation-tranquil-stallman.json'):
             'current_session': _ots_raw.get('current_session'),
             'autopilot_state': _ots_raw.get('autopilot_state', 'unknown'),
             'budget_state': _ots_raw.get('budget_state', 'unknown'),
+            'budgets': _ots_raw.get('budgets', {}),  # OTS-AUTO-7 (s469): 5h + 7d gauge data
             'active_streams': _ots_raw.get('active_streams', []),
             'next_three': _next3_full,
             'recently_completed': [{'id': d.get('id'), 'session': d.get('session_completed')} for d in _recent],
