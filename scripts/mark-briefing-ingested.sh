@@ -11,7 +11,19 @@
 
 set -euo pipefail
 
-FLAGFILE=".briefing-ingested"
+# QW-5 (s469): stamps relocate to .state/stamps/ per the s308 migration plan.
+# We resolve the new path FIRST and fall back to the legacy root location only
+# if the .state/ directory doesn't exist. New runs always write the canonical
+# new path; readers (scripts/_session_active.py, scripts/scope-creep-detect.py)
+# probe the new path first then fall back to the legacy one for back-compat.
+STAMPS_DIR=".state/stamps"
+LEGACY_FLAGFILE=".briefing-ingested"
+if [ -d ".state" ]; then
+    mkdir -p "$STAMPS_DIR"
+    FLAGFILE="$STAMPS_DIR/briefing-ingested"
+else
+    FLAGFILE="$LEGACY_FLAGFILE"
+fi
 
 # Session 308 handshake upgrade — `--verify` mode does NOT create the flag
 # file; it checks whether Claude (or an automated caller) appears to have

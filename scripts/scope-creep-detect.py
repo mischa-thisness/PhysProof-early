@@ -39,7 +39,10 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
 
 ROOT = Path(__file__).resolve().parent.parent
-BRIEFING_INGESTED = ROOT / ".briefing-ingested"
+# QW-5 (s469): stamps moved to .state/stamps/; back-compat fallback to root.
+_BI_NEW = ROOT / ".state" / "stamps" / "briefing-ingested"
+_BI_LEGACY = ROOT / ".briefing-ingested"
+BRIEFING_INGESTED = _BI_NEW if _BI_NEW.is_file() else _BI_LEGACY
 ACTIVITY = ROOT / "JOURNAL" / "activity.log"
 OUT_JSON = ROOT / ".scope-creep.json"
 

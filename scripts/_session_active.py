@@ -39,7 +39,11 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SESSION_ACTIVE = PROJECT_ROOT / ".session-active"
-BRIEFING_FLAG = PROJECT_ROOT / ".briefing-ingested"
+# QW-5 (s469): probe new .state/stamps/ location first, fall back to legacy.
+# mark-briefing-ingested.sh writes the new path when .state/ exists.
+BRIEFING_FLAG_NEW = PROJECT_ROOT / ".state" / "stamps" / "briefing-ingested"
+BRIEFING_FLAG_LEGACY = PROJECT_ROOT / ".briefing-ingested"
+BRIEFING_FLAG = BRIEFING_FLAG_NEW if BRIEFING_FLAG_NEW.is_file() else BRIEFING_FLAG_LEGACY
 SESSION_NUMBER = PROJECT_ROOT / ".session-number"
 
 BRIEFING_MAX_AGE_S = 24 * 3600  # briefings older than a day = stale marker

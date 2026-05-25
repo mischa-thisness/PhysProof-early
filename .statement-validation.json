@@ -1,10 +1,10 @@
 {
-  "generated": "2026-05-24T20:57:03.062045",
+  "generated": "2026-05-24T21:01:31.015333",
   "stats": {
-    "total": 7,
+    "total": 8,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 7,
+    "valid": 8,
     "duplicate_sets": 0
   },
   "results": [
@@ -56,6 +56,16 @@
       "verdict": "VALID",
       "findings": [],
       "extracted_signature": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_axdis_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.axiomDischarged) : Nonempty (correspondence_falsifier_axiom_discharged_to_H2 G classify h_axdis_nonempty) := by",
+      "goal_state": null
+    },
+    {
+      "name": "horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1471,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem horizontalLift_exists_unconditional {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : \u2203 (hp : HorizontalPath \u03c9 \u03b3), hp.lift \u27e80, by norm_num\u27e9 = p\u2080 := by",
       "goal_state": null
     },
     {

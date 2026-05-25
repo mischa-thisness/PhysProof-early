@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-24T20:56:16.522092",
+  "generated": "2026-05-24T21:00:44.110600",
   "stats": {
-    "total": 10,
-    "total_sorry_tokens": 10,
+    "total": 11,
+    "total_sorry_tokens": 11,
     "done": 808,
     "vacuous": 1,
-    "ready": 7,
+    "ready": 8,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -23,9 +23,9 @@
         "done_tokens": 162
       },
       "2": {
-        "open": 0,
+        "open": 1,
         "done": 147,
-        "open_tokens": 0,
+        "open_tokens": 1,
         "done_tokens": 147
       },
       "3": {
@@ -17286,6 +17286,42 @@
       "proof_kind": "genuine"
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1471,
+      "name": "theorem horizontalLift_exists_unconditional",
+      "kind": "theorem",
+      "decl_name": "horizontalLift_exists_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "principal_bundle"
+      ],
+      "blocks": [
+        "curvature",
+        "digital_physics",
+        "gauge_transform"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempt_history": [
         {
           "reason": "",
@@ -17326,7 +17362,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [fail] (from journal)",
-      "line": 1456,
+      "line": 1493,
       "missing_typeclasses": [],
       "name": "theorem horizontalLift_unique",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -17373,7 +17409,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1487,
+      "line": 1524,
       "missing_typeclasses": [],
       "name": "def parallelTransport",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.3.1](https://doi.org/10.1002/9781118165584)",
@@ -17420,7 +17456,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1540,
+      "line": 1577,
       "missing_typeclasses": [],
       "name": "def holonomy",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17466,7 +17502,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 1568,
+      "line": 1605,
       "missing_typeclasses": [],
       "name": "def holonomyGroup",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17513,7 +17549,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] via constant horizontal path + lift uniqueness",
-      "line": 1589,
+      "line": 1626,
       "missing_typeclasses": [],
       "name": "theorem parallelTransport_const_loop",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -17559,7 +17595,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] constant loop",
-      "line": 1627,
+      "line": 1664,
       "missing_typeclasses": [],
       "name": "theorem holonomyGroup_one_mem",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -40019,8 +40055,8 @@
         }
       ],
       "axiom_count": 3,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",

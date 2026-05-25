@@ -91,3 +91,8 @@ report.html
 # .state/: structured ephemeral + durable state (session 308 reorg)
 .state/audits/
 .state/cache/
+# QW-5 (s469): stamps relocated from project root into .state/stamps/
+# (presence-flag files like briefing-ingested, emit-stats-done, etc.).
+# Per-file is ephemeral; keep the directory tracked via .gitkeep.
+.state/stamps/*
+!.state/stamps/.gitkeep

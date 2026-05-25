@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-25T02:56:48.845561+00:00",
+  "generated": "2026-05-25T03:01:17.031668+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -988,6 +988,128 @@
   ],
   "trust_scores": [
     {
+      "node_id": "connection",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "curvature",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "digital_physics",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
+        "compact_simple_classification",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "borchers_wightman_hk_net",
+        "borchers_wightman_hk_gap_transfer",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom",
+        "LieGroupRepIsSmooth.placeholder",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "transferMatrix_spectral_square_root_exists",
+        "constructive_yang_mills_existence_axiom"
+      ]
+    },
+    {
+      "node_id": "exterior_derivative",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "gauge_quotient",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "gauge_transform",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "grand_unification",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "BekensteinVerificationBoundHolds.placeholder",
+        "constructive_yang_mills_existence_axiom",
+        "Spin10",
+        "Spin10.instGroup",
+        "Spin10.instTopologicalSpace",
+        "Spin10.instCompactSimpleLieGroup",
+        "inclSU5_Spin10",
+        "inclPS_Spin10",
+        "ElitzurTheoremHolds.placeholder",
+        "FmsMechanismHolds.placeholder",
+        "compact_simple_classification",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
+        "LieGroupRepIsSmooth.placeholder",
+        "PatiSalamSpinIsomorphismHolds.placeholder",
+        "adjointFieldMap_exists_axiom",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "mathlib_debt_limit_kernel_weak_star",
+        "mathlib_debt_limit_cluster_decomposition",
+        "mathlib_debt_limit_temperedness",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "transferMatrix_spectral_square_root_exists",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "OSHamiltonian_axiom"
+      ]
+    },
+    {
       "node_id": "honest_gaps",
       "trust_level": 6,
       "trust_name": "Open Sorry",
@@ -1043,6 +1165,128 @@
         "borchers_wightman_hk_gap_transfer",
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom"
+      ]
+    },
+    {
+      "node_id": "maxwell",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "neural_approx",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "multivariate_continuous_to_shallow_relu_uat_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
+        "compact_simple_classification",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "borchers_wightman_hk_net",
+        "borchers_wightman_hk_gap_transfer",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom",
+        "LieGroupRepIsSmooth.placeholder",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "transferMatrix_spectral_square_root_exists",
+        "constructive_yang_mills_existence_axiom"
+      ]
+    },
+    {
+      "node_id": "neural_gap_detection",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "hermitian_eigenvalues₀_continuous",
+        "multivariate_continuous_to_shallow_relu_uat_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
+        "compact_simple_classification",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "borchers_wightman_hk_net",
+        "borchers_wightman_hk_gap_transfer",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom",
+        "LieGroupRepIsSmooth.placeholder",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "transferMatrix_spectral_square_root_exists",
+        "constructive_yang_mills_existence_axiom"
+      ]
+    },
+    {
+      "node_id": "neural_verification",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
+        "compact_simple_classification",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "borchers_wightman_hk_net",
+        "borchers_wightman_hk_gap_transfer",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom",
+        "LieGroupRepIsSmooth.placeholder",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "transferMatrix_spectral_square_root_exists",
+        "constructive_yang_mills_existence_axiom"
+      ]
+    },
+    {
+      "node_id": "prediction_equiv",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "courant_fischer_intermediate_k_axiom",
+        "multivariate_continuous_to_shallow_relu_uat_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
+        "compact_simple_classification",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "borchers_wightman_hk_net",
+        "borchers_wightman_hk_gap_transfer",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom",
+        "LieGroupRepIsSmooth.placeholder",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "transferMatrix_spectral_square_root_exists",
+        "constructive_yang_mills_existence_axiom"
       ]
     },
     {
@@ -1132,6 +1376,78 @@
         "correspondence_falsifier_specified_to_H1",
         "correspondence_falsifier_axiom_discharged_to_H2",
         "[open sorry in sheaf_of_sorries]"
+      ]
+    },
+    {
+      "node_id": "uat_it_from_bit",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
+        "compact_simple_classification",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "borchers_wightman_hk_net",
+        "borchers_wightman_hk_gap_transfer",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom",
+        "LieGroupRepIsSmooth.placeholder",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "transferMatrix_spectral_square_root_exists",
+        "constructive_yang_mills_existence_axiom"
+      ]
+    },
+    {
+      "node_id": "ym_action",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "ym_equations",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "ym_mass_gap",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "constructive_yang_mills_existence_axiom",
+        "compact_simple_classification",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
+        "adjointFieldMap_exists_axiom",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "transferMatrix_spectral_square_root_exists",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "OSHamiltonian_axiom"
       ]
     },
     {
@@ -1234,39 +1550,6 @@
         "LawWithoutLawHolds.placeholder",
         "BitCountDeterminesDimensionHolds.placeholder",
         "order_plus_number_eq_geometry"
-      ]
-    },
-    {
-      "node_id": "grand_unification",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "BekensteinVerificationBoundHolds.placeholder",
-        "constructive_yang_mills_existence_axiom",
-        "Spin10",
-        "Spin10.instGroup",
-        "Spin10.instTopologicalSpace",
-        "Spin10.instCompactSimpleLieGroup",
-        "inclSU5_Spin10",
-        "inclPS_Spin10",
-        "ElitzurTheoremHolds.placeholder",
-        "FmsMechanismHolds.placeholder",
-        "compact_simple_classification",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "LieGroupRepIsSmooth.placeholder",
-        "PatiSalamSpinIsomorphismHolds.placeholder",
-        "adjointFieldMap_exists_axiom",
-        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "mathlib_debt_limit_kernel_weak_star",
-        "mathlib_debt_limit_cluster_decomposition",
-        "mathlib_debt_limit_temperedness",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "transferMatrix_spectral_square_root_exists",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "OSHamiltonian_axiom"
       ]
     },
     {
@@ -1518,17 +1801,6 @@
       ]
     },
     {
-      "node_id": "connection",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "compact_simple_classification"
-      ]
-    },
-    {
       "node_id": "constructive_qft_test",
       "trust_level": 3,
       "trust_name": "Physics Standard",
@@ -1563,61 +1835,12 @@
       ]
     },
     {
-      "node_id": "curvature",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "compact_simple_classification"
-      ]
-    },
-    {
-      "node_id": "digital_physics",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "compact_simple_classification",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "cubitt_perez_wolf_encoding",
-        "cubitt_perez_wolf_encoding_computable",
-        "cubitt_perez_wolf_encoding_halting",
-        "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
-        "OSHamiltonian_axiom",
-        "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "transferMatrix_spectral_square_root_exists",
-        "constructive_yang_mills_existence_axiom"
-      ]
-    },
-    {
       "node_id": "epstein_glaser",
       "trust_level": 3,
       "trust_name": "Physics Standard",
       "axioms_in_closure": [
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "exterior_derivative",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "compact_simple_classification"
       ]
     },
     {
@@ -1636,28 +1859,6 @@
       "axioms_in_closure": [
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "gauge_quotient",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "compact_simple_classification"
-      ]
-    },
-    {
-      "node_id": "gauge_transform",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "compact_simple_classification"
       ]
     },
     {
@@ -1712,96 +1913,6 @@
       ]
     },
     {
-      "node_id": "maxwell",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "compact_simple_classification"
-      ]
-    },
-    {
-      "node_id": "neural_approx",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "multivariate_continuous_to_shallow_relu_uat_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "compact_simple_classification",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "cubitt_perez_wolf_encoding",
-        "cubitt_perez_wolf_encoding_computable",
-        "cubitt_perez_wolf_encoding_halting",
-        "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
-        "OSHamiltonian_axiom",
-        "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "transferMatrix_spectral_square_root_exists",
-        "constructive_yang_mills_existence_axiom"
-      ]
-    },
-    {
-      "node_id": "neural_gap_detection",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "hermitian_eigenvalues₀_continuous",
-        "multivariate_continuous_to_shallow_relu_uat_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "compact_simple_classification",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "cubitt_perez_wolf_encoding",
-        "cubitt_perez_wolf_encoding_computable",
-        "cubitt_perez_wolf_encoding_halting",
-        "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
-        "OSHamiltonian_axiom",
-        "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "transferMatrix_spectral_square_root_exists",
-        "constructive_yang_mills_existence_axiom"
-      ]
-    },
-    {
-      "node_id": "neural_verification",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "compact_simple_classification",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "cubitt_perez_wolf_encoding",
-        "cubitt_perez_wolf_encoding_computable",
-        "cubitt_perez_wolf_encoding_halting",
-        "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
-        "OSHamiltonian_axiom",
-        "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "transferMatrix_spectral_square_root_exists",
-        "constructive_yang_mills_existence_axiom"
-      ]
-    },
-    {
       "node_id": "nonlocal_realism",
       "trust_level": 3,
       "trust_name": "Physics Standard",
@@ -1835,33 +1946,6 @@
       "axioms_in_closure": [
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "prediction_equiv",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "courant_fischer_intermediate_k_axiom",
-        "multivariate_continuous_to_shallow_relu_uat_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "compact_simple_classification",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "cubitt_perez_wolf_encoding",
-        "cubitt_perez_wolf_encoding_computable",
-        "cubitt_perez_wolf_encoding_halting",
-        "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
-        "OSHamiltonian_axiom",
-        "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "transferMatrix_spectral_square_root_exists",
-        "constructive_yang_mills_existence_axiom"
       ]
     },
     {
@@ -1980,80 +2064,12 @@
       ]
     },
     {
-      "node_id": "uat_it_from_bit",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "compact_simple_classification",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "cubitt_perez_wolf_encoding",
-        "cubitt_perez_wolf_encoding_computable",
-        "cubitt_perez_wolf_encoding_halting",
-        "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
-        "OSHamiltonian_axiom",
-        "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "transferMatrix_spectral_square_root_exists",
-        "constructive_yang_mills_existence_axiom"
-      ]
-    },
-    {
       "node_id": "wightman",
       "trust_level": 3,
       "trust_name": "Physics Standard",
       "axioms_in_closure": [
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "ym_action",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "compact_simple_classification"
-      ]
-    },
-    {
-      "node_id": "ym_equations",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "compact_simple_classification"
-      ]
-    },
-    {
-      "node_id": "ym_mass_gap",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "constructive_yang_mills_existence_axiom",
-        "compact_simple_classification",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "adjointFieldMap_exists_axiom",
-        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "LieAlgValued2FormIsSmooth.placeholder",
-        "transferMatrix_spectral_square_root_exists",
-        "LieAlgValued1FormIsSmooth.placeholder",
-        "horizontalLift_ode_existence",
-        "horizontalLift_ode_uniqueness",
-        "OSHamiltonian_axiom"
       ]
     },
     {
@@ -3064,7 +3080,7 @@
       "3": 24,
       "4": 68
     },
-    "avg_trust_level": 1.92,
+    "avg_trust_level": 2.11,
     "nodes_total": 243,
     "nodes_at_level_0_1": 148,
     "nodes_at_level_3_plus": 82
