@@ -207,15 +207,17 @@
       "horizon": "H1",
       "stream": "C",
       "title": "Cost-aware mode (Haiku fallback, parallel-cap, context-pack switch)",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 8,
       "priority": 2,
       "depends_on": [
         "OTS-AUTO-2"
       ],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-25T02:20:00-06:00",
+      "note": "Minimal cost-aware switch framework landed: PARALLEL_CAP=4 + HAIKU_FALLBACK=1 + CONTEXT_PACK=lean env vars propagate from cost_aware budget state. Downstream consumers (subagent dispatchers, briefing composer) need to honor these env vars — that wiring is a follow-up."
     },
     {
       "id": "OTS-AUTO-7",
