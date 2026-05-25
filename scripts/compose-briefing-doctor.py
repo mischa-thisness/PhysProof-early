@@ -288,7 +288,14 @@ def main(argv: List[str]) -> int:
                 sys.stderr.write(ln + "\n")
 
     sev = cls["severity"]
-    return 1 if sev in ("critical", "high", "medium", "low") else 2 if sev == "unknown" else 0
+    # Map severity to exit code. "low" doctor verdicts (non-python-stderr) on
+    # an otherwise-healthy log shouldn't fail the gate; reserve non-zero for
+    # genuine actionables (critical/high/medium) and unknown classifications.
+    if sev in ("critical", "high", "medium"):
+        return 1
+    if sev == "unknown":
+        return 2
+    return 0
 
 
 if __name__ == "__main__":
