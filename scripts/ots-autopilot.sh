@@ -164,7 +164,25 @@ check_budget() {
         cost_aware|proof_only)
             ots_update_field ".cost_aware_mode" "true"
             log "cost-aware mode active: $state"
-            emit "budget_warn" "autopilot" "state=$state"
+            # OTS-AUTO-6 (s469): cost-aware mode hooks. When budget-guard
+            # reports cost_aware or proof_only, propagate three switches:
+            #   PARALLEL_CAP=4   — halve the max-parallel-agents ceiling
+            #                      (subagent dispatchers honor this env var)
+            #   HAIKU_FALLBACK=1 — prefer Haiku models where dispatcher
+            #                      supports model selection
+            #   CONTEXT_PACK=lean — switch briefing composer to lean tier
+            #                      (sheds REFERENCE + SELF-AUDIT sidecar
+            #                      sections; BRIEFING_LAZY=1 already lazy-
+            #                      loads REFERENCE so this is the next dial).
+            # These propagate to child processes via export so session-loop
+            # subprocesses inherit them. Persistent state in the tracker so
+            # the next autopilot iteration honours the same setting.
+            export PARALLEL_CAP=4
+            export HAIKU_FALLBACK=1
+            export CONTEXT_PACK=lean
+            ots_update_field ".cost_aware_switches" \
+                '{"parallel_cap":4,"haiku_fallback":true,"context_pack":"lean"}'
+            emit "budget_warn" "autopilot" "state=$state cost-aware switches engaged (PARALLEL_CAP=4 HAIKU_FALLBACK=1 CONTEXT_PACK=lean)"
             return 2
             ;;
         window_wait)
