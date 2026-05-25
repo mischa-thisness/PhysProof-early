@@ -159,6 +159,13 @@ daemons-list:
 briefing-doctor:
 	@python3 scripts/compose-briefing-doctor.py $(ARGS)
 
+# Crash log rotation (QW-7, s469). Extract tracebacks from
+# .composer-crash.log to JSONL records, dedup, retain last N. Run
+# periodically (or wire into make end Phase E) to keep the raw log
+# bounded.
+crash-log-rotate:
+	@python3 scripts/rotate-crash-log.py $(ARGS)
+
 loop:
 	@bash scripts/session-loop.sh $(ACTION) "$(MSG)"
 

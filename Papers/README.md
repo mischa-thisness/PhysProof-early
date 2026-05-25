@@ -4,11 +4,47 @@ Paper sources and per-module HTML renders for the PhysProof project.
 
 ## Paper sources
 
-Two actively-maintained papers, each with TeX + refs.bib + build.sh + compiled HTML:
+Five pillar papers + two standalone papers + two specials. Each has TeX +
+refs.bib + build.sh + compiled HTML. Status banners are updated at every
+substantive revision; the table at the bottom of this section is the
+authoritative ledger.
 
-- **`awareness/`** — *The Participatory Proof* (April 2026, session 257). Introduces the four-condition AWARENESS structural predicate and shows PhysProof satisfies it. Main Lean anchors: [`PhysProof/Foundations/Awareness/Core.lean`](../PhysProof/Foundations/Awareness/Core.lean), [`PhysProof/Foundations/Awareness/PhysProof.lean`](../PhysProof/Foundations/Awareness/PhysProof.lean). Companion figures in `awareness/figures/`. Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness).
+### Standalone
 
-- **`in-verse-elephant/`** — *The In-Verse Elephant, Compiled* (April 2026, session 306). A reply to Curt Jaimungal's *Reverse Elephant* plenary (Mind at Large, 15 April 2026). Compiles Jaimungal's four phenomena (Anamorphosis / Blocked / Cornucopia / Diagonalisation) plus the paper's in-reply fifth (Phantom) into a machine-checkable correspondence with the five-bucket honest-count classifier. Lean anchors in [`PhysProof/Foundations/Metatheory/`](../PhysProof/Foundations/Metatheory/): `RevElephantTaxonomy.lean`, `AwarenessRevElephantBridge.lean`, `SheafOfSorries.lean`, `HonestGaps.lean`.
+- **`awareness/`** — *The Participatory Proof* (V2.1, 2026-05-24, EW-2). Introduces the four-condition AWARENESS structural predicate and shows PhysProof satisfies it. Lean anchors: [`PhysProof/Foundations/Awareness/`](../PhysProof/Foundations/Awareness/). Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Status: **LIVE · V2.1**.
+
+- **`in-verse-elephant/`** — *The In-Verse Elephant, Compiled* (V1.2, 2026-05-24, EW-3). A reply to Curt Jaimungal's *Reverse Elephant* plenary. Compiles five phenomena (Anamorphosis / Blocked / Cornucopia / Diagonalisation / Phantom) into a machine-checkable correspondence with the five-bucket honest-count classifier. Lean anchors in [`PhysProof/Foundations/Metatheory/`](../PhysProof/Foundations/Metatheory/). Published at [physproof.thisness.us/in-verse-elephant](https://physproof.thisness.us/in-verse-elephant). Status: **LIVE · V1.2**.
+
+### Pillar papers (5-pillar attack strategy, see `docs/STRATEGY.md`)
+
+- **`yang-mills/`** — *Yang-Mills Mass Gap — A Constructive Approach* (s447, 296 KB self-contained HTML, 13 sections, 109-node Figure 1, 38 bib entries). The first pillar paper. Status: **LIVE · V1 · published at [physproof.thisness.us/yang-mills](https://physproof.thisness.us/yang-mills)**.
+
+- **`bootstrap/`** — *Digital Physics Bootstrap: It from Bit, Compiled*. Builds the It-from-Bit thesis from the 102-character Brainfuck gap detector. Status: **predraft · CHAPTER-PLAN v1 + 5/5 audits complete · drafting deferred**.
+
+- **`gup/`** — *Generalized Uncertainty Principle and the Mass Gap*. Connects the GUP cutoff to Yang-Mills' mass gap. Status: **predraft · §11 reframe required · CHAPTER-PLAN v1**.
+
+- **`riemann/`** — *Riemann Hypothesis as a Spectral-Bridge Theorem*. Two-track plan (random-matrix and Selberg-zeta). Status: **predraft · §10.5 honest framing · CHAPTER-PLAN v1**.
+
+### Specials
+
+- **`theorem-shorts/`** — Single-theorem one-pagers for citation-stable extraction (one HTML per landed unconditional companion or proved capstone). Status: **growing · regenerated session-by-session**.
+
+- **`validation-as-proof/`** — *Validation as Proof* memo (hyperresearch deep-dive output). Status: **draft · companion to docs/VALIDATION-AS-PROOF.md**.
+
+### Status ledger
+
+| Paper | Latest version | Date | Lean anchors | Deploy |
+|-------|----------------|------|--------------|--------|
+| awareness | V2.1 | 2026-05-24 | `Foundations/Awareness/` (2 files) | LIVE |
+| in-verse-elephant | V1.2 | 2026-05-24 | `Foundations/Metatheory/` (4 files) | LIVE |
+| yang-mills | V1 | 2026-05-10 | 109 YM-scope nodes, dashboard-wired | LIVE |
+| bootstrap | predraft | 2026-05-11 | (audits done, drafting deferred) | not yet |
+| gup | predraft | 2026-05-11 | (audits done, §11 reframe required) | not yet |
+| riemann | predraft | 2026-05-11 | (audits done, two-track plan) | not yet |
+| theorem-shorts | growing | session-by-session | per-theorem | regenerated |
+| validation-as-proof | draft | 2026-05-17 | (memo, no formal anchors) | doc-only |
+
+Banners updated session 469 (EW-10).
 
 ## Per-module HTML renders
 
