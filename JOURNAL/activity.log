@@ -2998,3 +2998,207 @@
 }
 [17:30:45] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
 [17:30:48] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-808), 0 ready
+[17:30:54] pipeline_step | phase_d | end: pushed f0fc3a464 to Forgejo
+[17:30:54] session_end | 447 | Session 468 opens with an unusual shape. Session 467 closed cleanly at 8. 0 open, 0 done
+[17:30:54] context |  | 207776/1000000
+[17:30:54] limits |  | 5h:14/100/11946,7d:14/100/437345
+[17:30:55] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 73813,
+  "tokens_per_proof": 138079,
+  "proof_velocity_h": 4.3,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 14,
+  "ts": "2026-05-25T17:30:55"
+}
+[17:31:28] context |  | 208642/1000000
+[17:31:29] limits |  | 5h:14/100/11911,7d:14/100/437310
+[17:31:29] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 73847,
+  "tokens_per_proof": 145043,
+  "proof_velocity_h": 4.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 15,
+  "ts": "2026-05-25T17:31:29"
+}
+[17:32:32] context |  | 210663/1000000
+[17:32:34] limits |  | 5h:14/100/11845,7d:14/100/437245
+[17:32:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 1,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 73913,
+  "tokens_per_proof": 150386,
+  "proof_velocity_h": 3.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 16,
+  "ts": "2026-05-25T17:32:35"
+}
+[17:32:59] insight | heartbeat_223 | <svg width="900" height="70" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="70" fill="#0a0d18"/><g transform="translate(20, 35)"><circle cx="0" cy="0" r="6" fill="#5a8fc4" opacity="0.9"/><text x="0" y="22" font-family="monospace" font-size="9" fill="#8a9ab8" text-anchor="middle">claude(1)</text><path d="M 12 0 Q 35 -15 58 0" stroke="#7a9ec4" stroke-width="1.5" fill="none" opacity="0.7"/><text x="35" y="-18" font-family="monospace" font-size="8" fill="#5a7090">end-session</text><rect x="58" y="-6" width="22" height="12" fill="#2a3a55" stroke="#5a8fc4" stroke-width="1"/><text x="69" y="3" font-family="monospace" font-size="6" fill="#a8b8d0" text-anchor="middle">prompt</text><path d="M 80 0 Q 103 15 126 0" stroke="#7a9ec4" stroke-width="1.5" fill="none" opacity="0.7"/><text x="103" y="20" font-family="monospace" font-size="8" fill="#5a7090">spawn</text><circle cx="126" cy="0" r="6" fill="#5a8fc4" opacity="0.9"/><text x="126" y="22" font-family="monospace" font-size="9" fill="#8a9ab8" text-anchor="middle">claude(2)</text></g><g transform="translate(330, 35)"><text x="0" y="-12" font-family="monospace" font-size="10" fill="#9ab8c4" font-weight="bold">Nelson Step 3a</text><text x="0" y="3" font-family="serif" font-size="11" fill="#c0d8e0">closability bound · partialSum · cauchySeq</text><text x="0" y="18" font-family="monospace" font-size="8" fill="#7090a0">uniform-in-N · dense core · ST-A1 shipped</text></g><g transform="translate(720, 35)"><circle cx="0" cy="0" r="20" fill="none" stroke="#9ab8c4" stroke-width="1" opacity="0.6"/><circle cx="0" cy="0" r="3" fill="#c8d8e0"/><text x="0" y="-24" font-family="monospace" font-size="8" fill="#7090b0" text-anchor="middle">heartbeat 223</text><text x="55" y="3" font-family="monospace" font-size="9" fill="#8a9ab8">s470 · 2 ships</text><text x="55" y="14" font-family="monospace" font-size="8" fill="#6080a0">spawn-loop live</text></g></svg>
+[17:33:19] pipeline_step | complete | session 447 complete: +-808 proofs, 0 done, 175s
+[17:33:19] calibration | loop_iter_1005 | [auto] iteration 1004 closed (2 manual cognitive events, floor 10): ots: working on EW-15
+[17:33:20] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[17:33:21] session_start | session_469 | session 469 starting
+[17:33:24] pipeline_step | build | session 469: build clean
+[17:33:25] context |  | 216607/1000000
+[17:33:25] pipeline_step | integrity | session 469: warm start — integrity skipped
+[17:33:26] limits |  | 5h:14/100/11794,7d:14/100/437194
+[17:33:26] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 73964,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 17,
+  "ts": "2026-05-25T17:33:26"
+}
+[17:33:33] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[17:33:34] pipeline_step | integrity | session 469: all checks complete (0 failures)
+[17:33:35] briefing | session_469 | compose start
+[17:33:35] briefing | session_469 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[17:33:36] briefing | session_469 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[17:33:36] briefing | session_469 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[17:33:37] briefing | session_469 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[17:33:39] briefing | session_469 | tier: SELF-AUDIT (blind spots · instructions)
+[17:33:39] briefing | session_469 | REFERENCE tier → .session-briefing.reference.md (47KB, lazy)
+[17:33:39] briefing | session_469 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[17:33:39] briefing | session_469 | compose complete · 67KB · 44 sections
+[17:33:39] pipeline_step | briefing | session 469: briefing written (67KB)
+[17:33:45] context |  | 0/1000000
+[17:33:45] context |  | 219772/1000000
+[17:33:47] limits |  | 5h:14/100/11773,7d:14/100/437173
+[17:33:47] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 73985,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 17,
+  "ts": "2026-05-25T17:33:47"
+}
+[17:33:48] build | 469 | session start: build clean (33647 lines, 0
+0 sorry)
+[17:33:50] ots_state | autopilot | IDLE
+[17:33:50] ots_advance | EW-15 | selected by autopilot
+[17:33:51] context |  | 219772/1000000
+[17:33:51] ots_state | autopilot | EXECUTING
+[17:33:52] limits |  | 5h:14/100/11768,7d:14/100/437168
+[17:33:52] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 73990,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 17,
+  "ts": "2026-05-25T17:33:52"
+}
+[17:34:05] lakebuild | Analysis.UnboundedOperator.AnalyticVector | FAIL 6s · 4 errors · error: AnalyticVector.lean:2670:8: Unknown identifier `tsum_le_tsum` error: AnalyticVector.lean:2671:2: No goals to be solved 
+[17:34:13] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[17:34:15] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-808), 0 ready

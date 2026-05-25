@@ -2622,6 +2622,62 @@ lemma AnalyticOrbit.partialSum_cauchySeq
         (t ^ n / (Nat.factorial n : ℂ)) • o.seq n) :=
   (o.tendsto_partialSum_expOrbit t ht).cauchySeq
 
+/-- **Operator-norm-style bound: `expOrbit` is dominated by its bound at
+    a larger `t` inside the radius** (s470, ST-A2, Nelson Step 3b).
+
+    For every analytic orbit `o` and every pair `t₁, t₂ : ℂ` with
+    `‖t₁‖ ≤ ‖t₂‖` and `‖t₂‖ < o.radius`,
+
+        ‖o.expOrbit t₁‖ ≤ ∑' n, ‖o.seq n‖ · ‖t₂‖ⁿ / n!
+
+    The Step-3b strengthening: where Step 3a gave the partial-sum bound
+    in terms of the *same* `t`, this lemma gives an operator-norm-style
+    bound that is monotonic in `‖t‖` — the bound at any smaller `t` is
+    dominated by a fixed larger-t bound inside the radius. This lets
+    downstream operator-norm arguments fix a single `t₂ < R` as the
+    bounding-norm scale and use it uniformly over a neighbourhood of
+    smaller `t₁`'s.
+
+    Sketch of how this feeds operator-norm bounds:
+
+      For `‖t‖ < o.radius / 2`, taking `t₂ = o.radius / 2` (a fixed scale)
+      gives `‖U(t) x‖ ≤ ∑' n, ‖o.seq n‖ · (R/2)ⁿ / n! =: M_o(R/2)`, a
+      finite constant depending only on the orbit and a fixed reference
+      radius. This is the form Stone-reconstruction consumes when
+      defining the candidate bounded extension U(t) on H via the
+      orbit-by-orbit-bounded family of analytic vectors.
+
+    **Proof.** Combine `norm_expOrbit_le` (full-tsum bound at `t₁`)
+    with `tsum_le_tsum` on the non-negative summable series
+    (`‖seq n‖ · ‖t‖ⁿ / n!` is monotonic in `‖t‖` term-wise, since
+    `‖t₁‖ ≤ ‖t₂‖ → ‖t₁‖ⁿ ≤ ‖t₂‖ⁿ` for non-negative powers).
+
+    Charter Layer 1, Nelson Step 3b (boundedness chain into operator
+    norm). -/
+lemma AnalyticOrbit.norm_expOrbit_le_at_larger_t
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    {t₁ t₂ : ℂ} (h_le : ‖t₁‖ ≤ ‖t₂‖) (h_lt : ‖t₂‖ < o.radius) :
+    ‖o.expOrbit t₁‖
+        ≤ ∑' n : ℕ, ‖o.seq n‖ * ‖t₂‖ ^ n / (Nat.factorial n : ℝ) := by
+  -- Step 1: the small-t bound.
+  have h_t1_lt : ‖t₁‖ < o.radius := lt_of_le_of_lt h_le h_lt
+  have h_small := o.norm_expOrbit_le t₁ h_t1_lt
+  -- Step 2: term-wise monotonicity in ‖t‖.
+  have h_summable_t2 :
+      Summable (fun n : ℕ => ‖o.seq n‖ * ‖t₂‖ ^ n / (Nat.factorial n : ℝ)) :=
+    o.summable_at_smaller_radius (norm_nonneg _) h_lt.le
+  refine h_small.trans ?_
+  apply tsum_le_tsum _ ?_ h_summable_t2
+  · intro n
+    have h_norm_nn : 0 ≤ ‖o.seq n‖ := norm_nonneg _
+    have h_pow_le : ‖t₁‖ ^ n ≤ ‖t₂‖ ^ n :=
+      pow_le_pow_left₀ (norm_nonneg _) h_le n
+    have h_fact_pos : 0 < (Nat.factorial n : ℝ) := by
+      exact_mod_cast Nat.factorial_pos n
+    apply div_le_div_of_nonneg_right _ h_fact_pos.le
+    exact mul_le_mul_of_nonneg_left h_pow_le h_norm_nn
+  · exact o.summable_at_smaller_radius (norm_nonneg _) h_t1_lt.le
+
 /-- **The partial-sum approximation error tends to 0** (s453, iter 6).
 
     For every analytic orbit `o` and every `t : ℂ` with `‖t‖ < o.radius`,
