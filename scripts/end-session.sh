@@ -1166,6 +1166,13 @@ if [ "$COMMIT_OK" -eq 0 ]; then
 else
 echo "-> Phase E: Syncing + emitting..."
 
+# Refresh .next-session-prompt.md so the OTS spawn-loop's next iteration
+# (autopilot-spawn-claude.sh feeds this prompt to `claude -p` headless)
+# sees current heartbeat numbers, current session ID, current tracker
+# state. Cheap (<1s) and non-fatal if it fails.
+python3 scripts/refresh-next-session-prompt.py 2>/dev/null \
+    || echo "  next-session-prompt: refresh failed (non-fatal)"
+
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
 if [ "$SID" = "?" ]; then
     echo "WARNING: could not extract session ID from journal path '$LATEST_JOURNAL'" >&2

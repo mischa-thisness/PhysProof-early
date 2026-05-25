@@ -689,13 +689,25 @@ archive:
 # Plan: .claude/plans/perform-a-super-duper-audit-tranquil-stallman.md
 # Codename: OTS. Sibling charter: docs/YANG-MILLS-CONSTRUCTION.md (math lane).
 
-.PHONY: ots-start ots-stop ots-pause ots-resume ots-status ots-skip ots-advance ots-init
+.PHONY: ots-start ots-stop ots-pause ots-resume ots-status ots-skip ots-advance ots-init ots-spawn-loop ots-refresh-prompt
 
 ots-status:
 	@bash scripts/ots-autopilot.sh status
 
 ots-start:
 	@bash scripts/ots-autopilot.sh start
+
+# Launch the autopilot in autonomous spawn-loop mode (session 470).
+# Each EXECUTING iteration spawns a fresh `claude -p` headless process
+# from .next-session-prompt.md. See scripts/autopilot-spawn-claude.sh.
+ots-spawn-loop:
+	@SPAWN_FRESH_CLAUDE=1 bash scripts/ots-autopilot.sh start
+
+# Regenerate .next-session-prompt.md from current state. Hooked into
+# end-session.sh Phase E; also runnable manually to refresh the
+# continuation prompt mid-run.
+ots-refresh-prompt:
+	@python3 scripts/refresh-next-session-prompt.py
 
 ots-stop:
 	@bash scripts/ots-autopilot.sh stop

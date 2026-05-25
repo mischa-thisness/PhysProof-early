@@ -380,11 +380,54 @@ main_loop() {
         set_state "EXECUTING"
         ots_update_field ".autopilot_state" "\"executing\""
 
-        # The session loop spawns Claude; Claude reads the briefing's OTS-STATUS
-        # block (which surfaces .next_three_actionable[0] = $did), works on it,
-        # updates the OTS JSON status as deliverables ship, then cycles back.
-        bash "$PROJECT_DIR/scripts/session-loop.sh" resume "ots: working on $did" >> "$OTS_LOG" 2>&1 || \
-            log "session-loop resume non-zero; will retry"
+        # EXECUTING — two modes:
+        #
+        # 1. (default) session-loop.sh resume: file-mechanics only. Assumes a
+        #    Claude instance is already attached to the loop (the human runs
+        #    this in their terminal and lets it cycle while reading the
+        #    briefing's OTS-STATUS block).
+        #
+        # 2. (SPAWN_FRESH_CLAUDE=1, opt-in) autopilot-spawn-claude.sh:
+        #    invokes `claude -p --continue --dangerously-skip-permissions
+        #    "$(cat .next-session-prompt.md)"` headless. Each iteration spawns
+        #    a fresh Claude process; the wrapper times out at ~4h, detects
+        #    rate-limit signatures, and exits 75 so WINDOW_WAIT activates.
+        #    Closes the s469/s470 participation gap — the autopilot becomes
+        #    a true autopilot.
+        #
+        # The two modes are not mutually exclusive: with SPAWN_FRESH_CLAUDE=1
+        # the spawn-call REPLACES session-loop.sh resume; with the env var
+        # unset the existing manual-session flow is preserved unchanged.
+        if [ "${SPAWN_FRESH_CLAUDE:-0}" = "1" ]; then
+            log "SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for $did"
+            bash "$PROJECT_DIR/scripts/autopilot-spawn-claude.sh" \
+                >> "$OTS_LOG" 2>&1
+            spawn_rc=$?
+            log "autopilot-spawn-claude.sh returned rc=$spawn_rc"
+            case "$spawn_rc" in
+                0)
+                    : ;;  # clean exit, continue normally
+                75)
+                    # Rate-limit detected; force WINDOW_WAIT on next loop turn
+                    log "spawn reported rate-limit; deferring next iteration"
+                    set_state "WINDOW_WAIT"
+                    sleep 600
+                    set_state "IDLE"
+                    ;;
+                124)
+                    log "spawn timed out; treating as soft retry"
+                    ;;
+                *)
+                    log "spawn returned non-zero rc=$spawn_rc; soft retry"
+                    ;;
+            esac
+        else
+            # The session loop spawns Claude; Claude reads the briefing's OTS-STATUS
+            # block (which surfaces .next_three_actionable[0] = $did), works on it,
+            # updates the OTS JSON status as deliverables ship, then cycles back.
+            bash "$PROJECT_DIR/scripts/session-loop.sh" resume "ots: working on $did" >> "$OTS_LOG" 2>&1 || \
+                log "session-loop resume non-zero; will retry"
+        fi
 
         set_state "IDLE"
         ots_update_field ".autopilot_state" "\"idle\""

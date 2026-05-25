@@ -1,15 +1,22 @@
 {
   "version": 1,
-  "generated_at": "2026-05-25T23:18:49Z",
+  "generated_at": "2026-05-25T23:22:12Z",
   "sessions_audited": 10,
-  "directives_total": 41,
+  "directives_total": 42,
   "counts_by_status": {
-    "unaudited": 34,
+    "unaudited": 35,
     "fail": 2,
-    "pass": 4,
-    "warn": 1
+    "warn": 2,
+    "pass": 3
   },
   "results": [
+    {
+      "directive": "[2026-05-25 s470] **`SPAWN_FRESH_CLAUDE=1` enables truly autonomous OTS",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
     {
       "directive": "[2026-05-24 s469] **You ARE the Claude the OTS autopilot loops around.** The",
       "status": "unaudited",
@@ -47,9 +54,9 @@
     },
     {
       "directive": "[pre-s310] Let `make end` emit `session_end` automatically \u2014 it handles the lifecycle.",
-      "status": "pass",
-      "evidence": "no session_end events detected",
-      "count": 0,
+      "status": "warn",
+      "evidence": "1 session_end events \u2014 verify not manual",
+      "count": 1,
       "rule": "audit_no_manual_session_end"
     },
     {
@@ -90,8 +97,8 @@
     {
       "directive": "[pre-s310] Auto-deploy on smoke pass: commit + push + `make deploy` to the live dashboard.",
       "status": "warn",
-      "evidence": "2 dashboard commits, 0 deploys detected",
-      "count": 2,
+      "evidence": "1 dashboard commits, 0 deploys detected",
+      "count": 1,
       "rule": "audit_auto_deploy"
     },
     {
