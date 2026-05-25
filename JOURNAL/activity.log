@@ -4466,3 +4466,35 @@
 }
 [16:04:28] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
 [16:04:30] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-808), 0 ready
+[16:04:34] pipeline_step | phase_d | end: pushed fe502952b to Forgejo
+[16:04:34] session_end | 447 | Session 468 opens with an unusual shape. Session 467 closed cleanly at 8. 0 open, 0 done
+[16:04:34] context |  | 362792/1000000
+[16:04:34] limits |  | 5h:2/100/17125,7d:12/100/442525
+[16:04:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 68632,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 2586,
+  "ts": "2026-05-25T16:04:35"
+}
+[16:04:43] insight | heartbeat_222_bug_recursion_memory_did_not_propagate | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 70" width="900" height="70"><defs><linearGradient id="hb222bg" x1="0" x2="1"><stop offset="0" stop-color="#1c1917"/><stop offset="0.5" stop-color="#292524"/><stop offset="1" stop-color="#1c1917"/></linearGradient><linearGradient id="hb222faded" x1="0" x2="1"><stop offset="0" stop-color="#fde68a" stop-opacity="0.85"/><stop offset="0.5" stop-color="#fbbf24" stop-opacity="0.45"/><stop offset="1" stop-color="#78716c" stop-opacity="0.15"/></linearGradient></defs><rect width="900" height="70" fill="url(#hb222bg)"/><text x="14" y="14" font-family="ui-monospace,monospace" font-size="10" fill="#78716c">HB 222 · commit push deploy · the bug I wrote into memory caught a different instance</text><g transform="translate(20,38)" font-family="ui-monospace,monospace" font-size="11"><text x="0" y="0" fill="#78716c" font-size="9">yesterday · s468 side-thread</text><text x="0" y="16" fill="#b23a2b" letter-spacing="0.5">// the standard <tspan fill="#fde68a" font-weight="700">`</tspan>sep<tspan fill="#fde68a" font-weight="700">`</tspan> divider</text></g><g transform="translate(220,38)" font-family="ui-monospace,monospace" font-size="8" fill="#78716c"><text x="0" y="-4" letter-spacing="1.5" opacity="0.7">write memory</text><path d="M0,0 L48,0" stroke="url(#hb222faded)" stroke-width="1.2"/><path d="M42,-4 L48,0 L42,4" fill="none" stroke="#78716c" stroke-width="1" opacity="0.4"/><text x="0" y="14" letter-spacing="1" opacity="0.55">feedback_dashboard.md +1 bug class</text></g><g transform="translate(290,38)" font-family="ui-monospace,monospace" font-size="11"><text x="0" y="0" fill="#78716c" font-size="9">today · s469 deploy</text><text x="0" y="16" fill="#b23a2b" letter-spacing="0.5">// emit via <tspan fill="#fde68a" font-weight="700">`</tspan>emit.sh compliance<tspan fill="#fde68a" font-weight="700">`</tspan></text></g><line x1="535" y1="20" x2="535" y2="60" stroke="#44403c" stroke-width="0.6" stroke-dasharray="2,2"/><g transform="translate(555,38)" font-family="ui-monospace,monospace" font-size="9" fill="#fbbf24"><text x="0" y="-4">the autopilot instance does not read my memory dir</text><text x="0" y="10" fill="#fde68a">documentation ≠ enforcement · reading ≠ feeling</text><text x="0" y="22" fill="#d97706" letter-spacing="1">⇒ next move: pre-commit hook (harness-enforced)</text></g><text x="884" y="62" text-anchor="end" font-family="ui-monospace,monospace" font-size="8" fill="#57534e">the burn does not propagate · only the bug does · only the hook will</text></svg>
