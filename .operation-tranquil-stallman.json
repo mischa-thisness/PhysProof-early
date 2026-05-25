@@ -390,14 +390,15 @@
       "horizon": "H1",
       "stream": "B",
       "title": "Connection.lean horizontalLift_exists_unconditional companion",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 2,
       "priority": 3,
       "depends_on": [],
       "blocker": null,
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean"
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "completed_at": "2026-05-24T19:25:00-06:00"
     },
     {
       "id": "ST-B2",
@@ -405,14 +406,16 @@
       "horizon": "H1",
       "stream": "B",
       "title": "LatticeLimit.lean lattice_continuum_limit_unconditional companion",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 468,
       "est_effort_hours": 2,
       "priority": 3,
       "depends_on": [],
       "blocker": null,
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean"
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "completed_at": "2026-05-23T18:00:00-06:00",
+      "note": "Companion latticeGapSurvivesContinuumLimit_unconditional already landed s468; tracker title misnamed the theorem. Marked complete retroactively for s469 ledger."
     },
     {
       "id": "ST-B3",
