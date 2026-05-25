@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" font-family="ui-serif,Georgia,serif">
+  <!-- Figure 2: Section 4's four gap closures via AWARENESS conditions A1-A4.
+       EW-4 fig 2, session 469. -->
+  <defs>
+    <linearGradient id="paperBg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF9F3"/>
+      <stop offset="1" stop-color="#F4EFE3"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="460" fill="url(#paperBg2)"/>
+
+  <text x="450" y="38" text-anchor="middle" fill="#1A1A1A" font-size="20" font-weight="600">Section 4's four gap closures</text>
+  <text x="450" y="62" text-anchor="middle" fill="#6A6A6A" font-size="13" font-style="italic">Each Jaimungal gap closes via a specific AWARENESS condition — partial, tractable, non-decorative</text>
+
+  <!-- 2x2 grid of closures -->
+  <g transform="translate(50, 100)">
+    <!-- Formula → Is via A4 -->
+    <g>
+      <rect x="0" y="0" width="390" height="140" fill="#FFFFFF" stroke="#1F6E43" stroke-width="1.5" rx="4"/>
+      <text x="195" y="28" text-anchor="middle" fill="#1F6E43" font-size="14" letter-spacing="2" font-weight="700">FORMULA → IS</text>
+      <text x="195" y="56" text-anchor="middle" fill="#1A1A1A" font-size="15">closes via</text>
+      <text x="195" y="82" text-anchor="middle" fill="#8B6914" font-size="22" font-weight="600">A4 &middot; Empirical Coupling</text>
+      <text x="195" y="112" text-anchor="middle" fill="#3A3A3A" font-size="12" font-style="italic">199 experiments compile every theoretical</text>
+      <text x="195" y="128" text-anchor="middle" fill="#3A3A3A" font-size="12" font-style="italic">claim into a regression test</text>
+    </g>
+
+    <!-- Syntax → Semantics via A1 -->
+    <g transform="translate(410, 0)">
+      <rect x="0" y="0" width="390" height="140" fill="#FFFFFF" stroke="#1F6E43" stroke-width="1.5" rx="4"/>
+      <text x="195" y="28" text-anchor="middle" fill="#1F6E43" font-size="14" letter-spacing="2" font-weight="700">SYNTAX → SEMANTICS</text>
+      <text x="195" y="56" text-anchor="middle" fill="#1A1A1A" font-size="15">closes via</text>
+      <text x="195" y="82" text-anchor="middle" fill="#8B6914" font-size="22" font-weight="600">A1 &middot; Alphabetization Closure</text>
+      <text x="195" y="112" text-anchor="middle" fill="#3A3A3A" font-size="12" font-style="italic">the alphabetizer is a code in its own</text>
+      <text x="195" y="128" text-anchor="middle" fill="#3A3A3A" font-size="12" font-style="italic">alphabet — the mapmaker is internal</text>
+    </g>
+
+    <!-- P → Q via awareness -->
+    <g transform="translate(0, 160)">
+      <rect x="0" y="0" width="390" height="140" fill="#FFFFFF" stroke="#1F6E43" stroke-width="1.5" rx="4"/>
+      <text x="195" y="28" text-anchor="middle" fill="#1F6E43" font-size="14" letter-spacing="2" font-weight="700">P → Q (PARTIAL)</text>
+      <text x="195" y="56" text-anchor="middle" fill="#1A1A1A" font-size="15">closes via</text>
+      <text x="195" y="82" text-anchor="middle" fill="#8B6914" font-size="22" font-weight="600">A1 + A4 jointly</text>
+      <text x="195" y="112" text-anchor="middle" fill="#3A3A3A" font-size="12" font-style="italic">propositional implication relativised to</text>
+      <text x="195" y="128" text-anchor="middle" fill="#3A3A3A" font-size="12" font-style="italic">benchmark-anchored interpretations</text>
+    </g>
+
+    <!-- State → Measurement via A2A3 -->
+    <g transform="translate(410, 160)">
+      <rect x="0" y="0" width="390" height="140" fill="#FFFFFF" stroke="#1F6E43" stroke-width="1.5" rx="4"/>
+      <text x="195" y="28" text-anchor="middle" fill="#1F6E43" font-size="14" letter-spacing="2" font-weight="700">STATE → MEASUREMENT</text>
+      <text x="195" y="56" text-anchor="middle" fill="#1A1A1A" font-size="15">closes via</text>
+      <text x="195" y="82" text-anchor="middle" fill="#8B6914" font-size="22" font-weight="600">A2 + A3 jointly</text>
+      <text x="195" y="112" text-anchor="middle" fill="#3A3A3A" font-size="12" font-style="italic">thermodynamic grounding plus honest</text>
+      <text x="195" y="128" text-anchor="middle" fill="#3A3A3A" font-size="12" font-style="italic">classification makes measurement auditable</text>
+    </g>
+  </g>
+
+  <!-- Bottom: residual permanent gaps -->
+  <g transform="translate(50, 410)">
+    <text x="0" y="0" fill="#B23A2B" font-size="12" font-weight="600">Permanent (§8 admissions):</text>
+    <text x="160" y="0" fill="#6A6A6A" font-size="12">Is → Ought &middot; Predicate → Extension (Williamson) &middot; Vagueness-ontological (Whitehead)</text>
+  </g>
+  <text x="450" y="442" text-anchor="middle" fill="#6A6A6A" font-size="10" font-style="italic">Lean anchor: PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean (s306).</text>
+</svg>
