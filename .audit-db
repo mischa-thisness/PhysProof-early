@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-23T19:14:37.554753",
+  "generated": "2026-05-25T00:50:35.354575",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,10 +7,10 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 233,
+    "files_audited": 236,
     "files_with_findings": 8,
-    "files_clean": 225,
-    "integrity_avg": 95
+    "files_clean": 228,
+    "integrity_avg": 94
   },
   "findings": [
     {
@@ -538,6 +538,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean",
+      "id": "constructor_impossibility_triangle",
+      "label": "Constructor Impossibility Triangle \u2014 No-Cloning / No-Signaling / Mass Gap",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
@@ -1081,6 +1090,16 @@
       "findings": 2,
       "contagion": 2,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "id": "exterior_derivative",
+      "label": "d\u03c9 Exterior Derivative (discrete-index prototype)",
+      "phase": 2,
+      "integrity": 70,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-05-23"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
@@ -1703,7 +1722,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-05-23"
+      "auditDate": "2026-05-25"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1807,7 +1826,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-05-23"
+      "auditDate": "2026-05-25"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

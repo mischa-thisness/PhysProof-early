@@ -300,6 +300,93 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
         });
       }
 
+      // Citation snapshot — physproof.thisness.us/cite/{sha} (EW-12, s469).
+      // Citation-stable URL for a specific commit. The page tells the visitor
+      // what they would cite: project name, commit SHA, forgejo link, BibTeX
+      // template. Stateless — the SHA is the only data. State-time-machine
+      // (sorry counts, axiom ledger at that SHA) is a future iteration that
+      // would need per-SHA snapshots in KV; this iteration ships the
+      // citation surface first.
+      if (path.startsWith("/cite/")) {
+        var citeSha = path.slice("/cite/".length).replace(/\/+$/, "");
+        // Sanity: SHA must be 7-40 hex chars. Reject anything else.
+        if (!/^[0-9a-f]{7,40}$/i.test(citeSha)) {
+          return new Response(
+            "<!doctype html><html><head><meta charset='utf-8'><title>Invalid citation SHA</title></head>" +
+            "<body style='font-family:ui-serif,Georgia,serif;background:#0a0e1d;color:#e7ecff;padding:40px;max-width:680px;margin:auto'>" +
+            "<h1 style='color:#fbbf77'>Invalid citation SHA</h1>" +
+            "<p>Expected a 7-40 character hexadecimal commit SHA. Got: <code>" +
+            citeSha.replace(/[<>&"']/g, "?").slice(0, 60) + "</code></p>" +
+            "<p>Try the canonical citation: <a href='/' style='color:#7df5b8'>physproof.thisness.us</a></p>" +
+            "</body></html>",
+            { status: 400, headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8" }) }
+          );
+        }
+        var citeShaShort = citeSha.slice(0, 8);
+        var forgejoUrl = "https://forgejo.thisness.us/mischa/PhysProof/commit/" + citeSha;
+        var nowIso = new Date().toISOString().slice(0, 10);
+        var citationHtml = "<!doctype html><html><head><meta charset='utf-8'>"
+          + "<title>PhysProof @ " + citeShaShort + " — citation</title>"
+          + "<meta name='description' content='Citation-stable snapshot for PhysProof at commit " + citeShaShort + "'>"
+          + "<style>"
+          + "body{font-family:ui-serif,Georgia,serif;background:#0a0e1d;color:#e7ecff;margin:0;padding:0;min-height:100vh}"
+          + ".wrap{max-width:760px;margin:60px auto;padding:0 24px}"
+          + "h1{color:#fbbf77;font-size:18px;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 8px 0;border-bottom:1px solid #2a3550;padding-bottom:8px}"
+          + ".sub{color:#9fa9c5;font-size:11px;font-style:italic;margin-bottom:32px}"
+          + "h2{color:#a5b4fc;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;margin:28px 0 10px 0}"
+          + "code,pre{font-family:ui-monospace,SFMono-Regular,monospace;font-size:12px;background:#1a1f30;color:#cfd5e8;padding:2px 6px;border-radius:3px}"
+          + "pre{padding:14px;line-height:1.6;overflow-x:auto;border:1px solid #2a3550}"
+          + "a{color:#7df5b8;text-decoration:none}"
+          + "a:hover{text-decoration:underline}"
+          + ".sha{font-family:ui-monospace,SFMono-Regular,monospace;font-size:14px;color:#fbbf77;font-weight:600}"
+          + ".kv{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;margin:14px 0;font-size:13px}"
+          + ".kv-key{color:#9fa9c5;text-transform:uppercase;font-size:10px;letter-spacing:0.05em;align-self:start;padding-top:2px}"
+          + ".kv-val{color:#cfd5e8}"
+          + "footer{margin-top:48px;padding-top:16px;border-top:1px solid #2a3550;color:#5a6c92;font-size:10px}"
+          + "</style></head><body><div class='wrap'>"
+          + "<h1>PhysProof &middot; citation snapshot</h1>"
+          + "<div class='sub'>Citation-stable reference for commit <span class='sha'>" + citeShaShort + "</span> &middot; resolved " + nowIso + "</div>"
+          + "<div class='kv'>"
+          + "<div class='kv-key'>Commit</div><div class='kv-val'><span class='sha'>" + citeSha + "</span></div>"
+          + "<div class='kv-key'>Project</div><div class='kv-val'>PhysProof &mdash; physics, computation, and information, formalized in Lean 4</div>"
+          + "<div class='kv-key'>Authors</div><div class='kv-val'>Mischa &middot; Claude (Anthropic) &middot; cooperative authorship</div>"
+          + "<div class='kv-key'>License</div><div class='kv-val'>CC-BY-SA 4.0 (prose), Apache 2.0 (code), MIT (build harness)</div>"
+          + "<div class='kv-key'>Repository</div><div class='kv-val'><a href='" + forgejoUrl + "'>" + forgejoUrl + "</a></div>"
+          + "<div class='kv-key'>Live</div><div class='kv-val'><a href='/'>https://physproof.thisness.us/</a> (always tip-of-main; pin via this URL)</div>"
+          + "</div>"
+          + "<h2>BibTeX</h2>"
+          + "<pre>@misc{physproof_" + citeShaShort + ",\n"
+          + "  author       = {Mischa and {Claude (Anthropic)}},\n"
+          + "  title        = {{PhysProof: Physics, Computation, and Information, Formalized}},\n"
+          + "  year         = {2026},\n"
+          + "  note         = {Lean 4 library, commit " + citeShaShort + "},\n"
+          + "  howpublished = {\\url{" + forgejoUrl + "}},\n"
+          + "  urldate      = {" + nowIso + "}\n"
+          + "}</pre>"
+          + "<h2>Plain text</h2>"
+          + "<pre>Mischa and Claude (Anthropic). PhysProof: Physics, Computation,\n"
+          + "and Information, Formalized. Lean 4 library, commit " + citeShaShort + ".\n"
+          + "Accessed " + nowIso + ". " + forgejoUrl + "</pre>"
+          + "<h2>What this URL guarantees</h2>"
+          + "<p style='font-size:13px;color:#cfd5e8;line-height:1.6'>"
+          + "<strong style='color:#fbbf77'>Stability.</strong> The URL <code>/cite/" + citeShaShort + "</code> "
+          + "will always render this citation page, regardless of how the project evolves. "
+          + "The dashboard at the root URL reflects tip-of-main; this page pins a specific commit.</p>"
+          + "<p style='font-size:13px;color:#cfd5e8;line-height:1.6'>"
+          + "<strong style='color:#fbbf77'>State at that commit.</strong> To inspect what PhysProof "
+          + "claimed at this exact SHA &mdash; sorry counts, axiom ledger, benchmark coverage &mdash; "
+          + "follow the forgejo link above. <code>.proof-kind-summary.json</code>, <code>.sorry-db</code>, "
+          + "and <code>.axiom-stratification.json</code> at that commit are the authoritative records.</p>"
+          + "<footer>EW-12 &middot; session 469 &middot; minimal citation surface; per-SHA state snapshot is a future iteration.</footer>"
+          + "</div></body></html>";
+        return new Response(citationHtml, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=86400"  // 1 day — citation pages are durable
+          })
+        });
+      }
+
       // Bootstrap pillar paper — "Digital Physics Bootstrap: It from Bit, Compiled" (Papers/bootstrap/)
       if (path === "/bootstrap" || path === "/bootstrap/") {
         return new Response(BOOTSTRAP_PAPER_HTML, {
