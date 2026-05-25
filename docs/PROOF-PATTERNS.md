@@ -40,6 +40,76 @@ Augment the main theorem's return type with a companion property.
 The companion then follows from `bfMultiStep_terminal_eq` (terminal
 states are unique). 6 lines instead of re-deriving the trace.
 
+## 6. Triangle structural-witness template (session 272→469)
+
+When three existing `Validation/` Measurements (or three concrete
+witnesses of any kind) witness the same physical principle from
+distinct angles, lift them to type-level via a `Triangle` structure
+with three named-side fields plus a `canonicalTriangle : Triangle`
+instance, three accessor `rfl` lemmas, and a structural-unity
+theorem that names the shared role.
+
+Worked instances:
+
+- `PhysProof/Foundations/InformationThermodynamics/Triangle.lean`
+  (session 272) — `kT ln 2` fixed point across energy/work/time.
+- `PhysProof/Foundations/Holography/BekensteinBousso.lean`
+  (session 276) — geometric constant `1/4` across the three holographic
+  bounds.
+- `PhysProof/Foundations/Pregeometry/Triangle.lean` (session 280) —
+  minimum discrete quantum ≥ 1 across causal-set / spin-network / LQC.
+- `PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean`
+  (session 469) — the first *negative* through-line: `Task.IsImpossible`
+  shared across no-cloning / no-signaling / mass-gap. Use this as the
+  template for future no-go-theorem families (Bell's theorem, spectral-gap
+  undecidability).
+
+Each Triangle that survives ≥ 2 sessions has been promoted to a
+`Tetrahedron` by adding a structurally-distinct *operational* fourth
+vertex (Moreva 2014 visibility / GW150914 dynamic formation /
+Barbero-Immirzi calibration). The pattern is now a stable template; CLAUDE.md
+documents the criteria for adding a fifth family.
+
+## 7. Honest `_unconditional` companion convention (session 247→469)
+
+When a capstone theorem is conditional-form (takes its conclusion as
+input and projects via tuple) OR axiom-discharged (body invokes an
+axiom whose statement IS the conclusion), keep the original as a
+valid reduction lemma AND add an honest `*_unconditional` companion
+with the same conclusion *without* the smuggled hypothesis (or axiom)
+and `sorry` as the body. The companion is tagged `honest-unconditional`
+in `.sorry-db` and links back to the conditional variant via docstring.
+
+Worked instances (all use the same docstring template):
+
+- `yang_mills_existence_and_mass_gap_unconditional` (the canonical
+  example; conditional-form companion at `Targets/MassGapFromLattice.lean`).
+- `physproof_isAware_unconditional` (s258, axiom-discharged companion).
+- `lattice_to_wightman_unconditional_strong` (s439, strengthened companion).
+- `horizontalLift_exists_unconditional` (s469, EW-5's session — added
+  for the ODE-axiom-discharged `horizontalLift_exists`).
+
+Template (copy verbatim, adapt names):
+
+```lean
+/-- **UNCONDITIONAL <Name> — OPEN.**
+
+    <Honest statement without smuggled hypothesis or axiom.>
+
+    **What would close this companion.** <Named referent — e.g.
+    Picard-Lindelof for the horizontal-lift ODE, charter Layer N>.
+
+    Companion to the conditional-form / axiom-discharged
+    `<original_name>` above (session N). -/
+theorem <name>_unconditional <inputs> : <conclusion> := by
+  sorry
+  -- NOTE: honest companion added session N.
+```
+
+This pattern is the project's primary defence against "headline done
+count" inflation. Run `make conditional-form` and `make axiom-discharge`
+to find capstones missing companions.
+
 ---
 
 ## Encoding hazards — ℂ and Matrix arithmetic
@@ -155,6 +225,75 @@ scalar action and rarely applies in the situations where you reach for
 
 Encountered: session 464 (`gMM_doubleBracket`, factoring `(2i)² = (2i) *
 (2i)` and pushing the `(2i)` outside the outer smul).
+
+---
+
+## Tooling hazards — bash + esbuild traps the linter doesn't catch
+
+These are not Lean hazards; they bite when editing the build harness
+(`scripts/end-session.sh`, `scripts/compose-briefing.py`,
+`dashboard/src/html/shell.js`). Each one will fail *silently or
+misleadingly* — the wrong error message, no error at all, or a
+green build followed by a broken runtime.
+
+### H5. `grep` exit-1 under `set -euo pipefail`
+
+**Symptom:** an end-session.sh / start-session.sh edit adds a new
+`grep` pipeline; the script *appears* to exit cleanly but the
+expected output line never prints. No error message.
+
+**Wrong reflex:** add `echo ENTERING HERE` debug lines and watch
+them disappear one by one.
+
+**Root cause:** `grep` returns exit code 1 when it finds no
+matches. Under `set -euo pipefail`, the pipeline's failure
+propagates to the enclosing assignment and `set -e` exits the
+script *before* the next line runs. No traceback, no error, just
+silent termination.
+
+**Fix:** wrap the grep in a `|| true` guard, or use the
+brace-group form so the `|| true` attaches correctly inside the
+pipeline:
+
+```bash
+SUBSTANTIVE=$(printf "%s\n" "$FILTERED" \
+    | { grep -E '...' || true; } \
+    | head -1)
+```
+
+Encountered: session 469 (vacuous-cycle guard in
+`scripts/end-session.sh` — three deploys of the regex needed
+because the first two silently exited at the assignment line
+without printing the box message; only checking commit-shipped
+versus expected behaviour caught it).
+
+### H6. Backticks in template literals — esbuild + Workers double trap
+
+**Symptom:** `dashboard/src/html/shell.js` or
+`dashboard/src/styles/animations.js` edit lands; `node esbuild.config.mjs`
+either fails with a parse error OR succeeds, and then `wrangler dev`
+crashes at Worker startup with `ReferenceError: ... is not defined`.
+
+**Wrong reflex:** trust the build output. esbuild's pass DOES catch
+backticks in JS comments inside the template literal (because the
+backtick closes the outer `HTML_BODY = \`...\`` template). But esbuild
+DOES NOT catch backticks inside CSS comments embedded in the same
+template literal — the early-closed template just renders the
+following lines as bare JS identifiers, which are syntactically
+legal. The breakage only surfaces when the Worker tries to start.
+
+**Fix:** never use literal backticks inside `HTML_BODY` /
+`HTML_HEAD` template strings — not in JS comments, not in CSS
+comments, not in `el.title` strings. Substitute with
+` | ` separators in prose, or escape as `\``.
+
+**Verification:** after any edit touching template-literal
+content, run `node esbuild.config.mjs && (cd dashboard && wrangler dev --port 0)`
+and watch for ReferenceError in the Worker startup output.
+
+Encountered: session 468 (twice in 30 minutes — once each in
+`shell.js` and `animations.js`). Documented in heartbeat 212 and
+in `memory/feedback_dashboard.md`.
 
 ---
 

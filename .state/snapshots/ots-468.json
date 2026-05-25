@@ -12,7 +12,7 @@
   "autopilot_state": "idle",
   "budget_state": "ok",
   "cost_aware_mode": false,
-  "last_updated": "2026-05-25T03:01:06Z",
+  "last_updated": "2026-05-25T03:06:14Z",
   "last_updated_session": 468,
   "horizons": {
     "H1": {
@@ -532,13 +532,14 @@
       "horizon": "H1",
       "stream": "C",
       "title": ".state/snapshots/ + .state/stamps/ ephemeral dotfile move",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 2,
       "priority": 3,
       "depends_on": [],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-24T19:35:00-06:00"
     },
     {
       "id": "QW-6",
@@ -546,13 +547,14 @@
       "horizon": "H1",
       "stream": "C",
       "title": "compose-briefing-doctor.py crash recovery",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 3,
       "priority": 3,
       "depends_on": [],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-24T19:45:00-06:00"
     },
     {
       "id": "QW-7",
