@@ -12,7 +12,7 @@
   "autopilot_state": "idle",
   "budget_state": "ok",
   "cost_aware_mode": false,
-  "last_updated": "2026-05-25T03:10:29Z",
+  "last_updated": "2026-05-25T03:14:42Z",
   "last_updated_session": 468,
   "horizons": {
     "H1": {
@@ -562,13 +562,14 @@
       "horizon": "H1",
       "stream": "C",
       "title": "composer-crash.log JSONL rotation",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 1,
       "priority": 4,
       "depends_on": [],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-24T20:15:00-06:00"
     },
     {
       "id": "QW-8",
@@ -676,13 +677,15 @@
       "horizon": "H1",
       "stream": "D",
       "title": "MATHLIB-BLOCKERS-REPORT superseded banner",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 0.5,
       "priority": 4,
       "depends_on": [],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-24T20:10:00-06:00",
+      "note": "Banner already landed s397 per docs/MATHLIB-BLOCKERS-REPORT.md head; verified present + comprehensive. Marking complete with no further edit needed."
     },
     {
       "id": "EW-2",
@@ -808,13 +811,14 @@
       "horizon": "H1",
       "stream": "D",
       "title": "Papers/README.md surface 5 papers with status banners",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 0.5,
       "priority": 4,
       "depends_on": [],
-      "blocker": null
+      "blocker": null,
+      "completed_at": "2026-05-24T20:12:00-06:00"
     },
     {
       "id": "EW-11",
