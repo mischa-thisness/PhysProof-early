@@ -2594,6 +2594,34 @@ lemma AnalyticOrbit.tendsto_partialSum_expOrbit
       (nhds (o.expOrbit t)) :=
   (o.hasSum_expOrbit t ht).tendsto_sum_nat
 
+/-- **Cauchy property of the partial-sum sequence on the dense core**
+    (s470, ST-A1, Nelson Step 3a).
+
+    For every analytic orbit `o` and every `t : ℂ` with `‖t‖ < o.radius`,
+    the partial-sum sequence `N ↦ ∑ n ∈ range N, (tⁿ/n!) · seq n` is a
+    Cauchy sequence in `H`.
+
+    The complementary closability lemma to `norm_partialSum_le_tsum`:
+    where the latter bounds each partial sum uniformly, this lemma
+    establishes the partial sums form a convergent (Cauchy) family.
+    In a complete Hilbert space `H` (the `CompleteSpace H` instance
+    in scope here, via the variable block), Cauchy + uniform bound
+    is the closability hypothesis Stone-reconstruction needs.
+
+    **Proof.** A convergent sequence in a metric space is Cauchy; the
+    partial sums converge to `o.expOrbit t` by
+    `tendsto_partialSum_expOrbit`, so they are Cauchy via
+    `Filter.Tendsto.cauchySeq`.
+
+    Charter Layer 1, Nelson Step 3a (closability of partial sums on
+    dense core). -/
+lemma AnalyticOrbit.partialSum_cauchySeq
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius) :
+    CauchySeq (fun N : ℕ => ∑ n ∈ Finset.range N,
+        (t ^ n / (Nat.factorial n : ℂ)) • o.seq n) :=
+  (o.tendsto_partialSum_expOrbit t ht).cauchySeq
+
 /-- **The partial-sum approximation error tends to 0** (s453, iter 6).
 
     For every analytic orbit `o` and every `t : ℂ` with `‖t‖ < o.radius`,
@@ -2701,6 +2729,8 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_kthExpOrbit_le_explicit
 assert_no_sorry UnboundedOperator.AnalyticOrbit.continuousAt_kthExpOrbit
 assert_no_sorry UnboundedOperator.AnalyticOrbit.tendsto_partialSum_expOrbit
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_partialSum_le
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_partialSum_le_tsum
+assert_no_sorry UnboundedOperator.AnalyticOrbit.partialSum_cauchySeq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum
 end PhysProof
 -- ============================================================
