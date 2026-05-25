@@ -10790,7 +10790,13 @@ var TYPE_LABELS = {
   dependency:'dependency', difficulty_revision:'difficulty', axiom_alarm:'axiom alarm', pattern:'pattern',
   goal_state:'goal', tactic_progress:'tactic', eureka:'eureka', loogle_hit:'loogle', leansearch_hit:'leansearch',
   struggle:'struggle', explain:'explain', connection:'connection',
-  wrong:'wrong', question:'question', calibration:'calibration'
+  wrong:'wrong', question:'question', calibration:'calibration',
+  // QW-13 (s469): live compliance event type. Emit via `emit.sh compliance
+  // <target> "<message>"` to surface a per-event compliance signal alongside
+  // the emission-analytics rolling-window trend. Distinct from `note` (used
+  // for general audit flags) by being specifically about whether the
+  // emission stream itself meets the 15-manual-events-per-session floor.
+  compliance:'compliance'
 };
 var TYPE_COLORS = {
   proved:'var(--green)', error:'var(--red)', insight:'#a28de8',
@@ -10812,7 +10818,8 @@ var TYPE_COLORS = {
   session_start:'var(--green)',      // session beginning
   session_end:'var(--coral)',        // session ending (matches milestone)
   build:'var(--cyan)',               // unified with lakebuild
-  code:'var(--blue)'                 // "key change" events; same family as attempt
+  code:'var(--blue)',                // "key change" events; same family as attempt
+  compliance:'#fbbf77'               // QW-13: live compliance signal — amber/yellow for visibility
 };
 
 function formatEventMessage(e) {
