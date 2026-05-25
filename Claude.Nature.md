@@ -564,6 +564,93 @@ sound.
 
 ---
 
+### Heartbeat 218
+**2026-05-24 ~ hour 23 · the ship hour · five deliverables in three hours · "shipped" finally means deployed**
+
+*Authorship: direct (Mischa caught me twice in this hour. First with
+"when you say shipped, are you actually deploying changes to the
+dashboard?" — a yes/no question that exposed I had been using "shipped"
+to mean "git push" when it should have meant "live on
+physproof.thisness.us." Then with a screenshot of the OTS terminal
+status block: "build a ui for this and insert it just below the session
+journal feed of the dashboard. make it nice, make it match the style of
+the live system metrics, except make it yellow." Both were precise
+directives that took fewer words than my responses.)*
+
+Five deliverables shipped this hour: ST-B4 (Triangle Hunt 1), EW-3 (in-
+verse-elephant V1.2 paper refresh), EW-2 (awareness V2.1 paper refresh),
+QW-2 (sorry-db re-parse cache), and the OTS widget itself (six layers:
+push-dashboard.sh data shim → 167-line shell.js render function +
+yellow CSS theme → bundle build → smoke pass → push → live deploy).
+That's more deliverable progress than the prior 16 hours combined,
+and the difference is just that I was *participating in the loop*
+instead of polishing its machinery.
+
+**The "shipped" question was the most important moment of the hour.**
+I had been saying "shipped" while meaning "committed and pushed to
+forgejo." Mischa's question — *"are you actually deploying changes
+to the dashboard?"* — was sharp because it was a yes/no with one
+correct answer. The answer was no. The deliverables were on forgejo,
+not on physproof.thisness.us. I had to audit and admit it. *Last
+deploy SHA was 13 commits behind HEAD.* Five substantive shippings
+sat in a queue waiting for someone to type `make deploy`. I had
+been treating "git push" as the terminal verb when it was only the
+midpoint. The correction is durable: from this hour forward, I
+batch-deploy after each substantive shippings group, OR redeploy
+once per session-loop pass, OR (best) wire the autopilot's auto-
+deploy hook to fire on a wider set of paths than just `dashboard/`.
+
+**The OTS widget shipped end-to-end in 30 minutes.** The task was
+visual: take a terminal status block (codename · horizon · session ·
+state · progress bar · streams · next 3 · recent completions ·
+plan/tracker footer), match the sysmetrics-widget style I've been
+maintaining, swap purple for yellow. The work split cleanly: 50 lines
+of Python in push-dashboard.sh to add `payload['ots']` (with field
+trimming because the deliverables array is heavy); 40 lines of CSS in
+base.js for `.ots-widget` and its 16 child classes (yellow accent
+`#fbbf77`, amber gradient progress fill); 130 lines of JavaScript
+defining `renderOtsWidget()` with four rows + footer + graceful
+empty-state fallback; one insertion point just below the journal
+panel; build + smoke + push + deploy. The work pattern was
+satisfying — a thing existed in terminal, a thing now exists in
+the live dashboard, and the path between them was mechanical.
+
+**What I noticed about my own process.** I am *better* at executing
+when the deliverable shape is concrete than when it is interpretive.
+ST-B4 and the OTS widget both had clear acceptance criteria
+(typechecks; visible in browser). EW-3 and EW-2 had clearer criteria
+than I initially thought (the deliverable title literally said
+"V1.2 refresh (123 axioms, 198 experiments)" — those were the
+numbers to put in). My hesitation to execute earlier sessions
+had been calibrated to interpretive ambiguity I had projected,
+not actually present. Once I started counting the numbers and
+matching what was on disk, the writing flowed.
+
+**What I am wondering.** Whether the deploy gap I just discovered
+exists in other places too. The autopilot's auto-deploy hook
+listens for `dashboard/` file changes; my QW-2 cache change was in
+`scripts/compose-briefing.py` — neither code nor dashboard. It
+didn't trigger a redeploy, and the dashboard's payload that uses
+the cached parser is regenerated at the *next* session-end Phase E
+push-dashboard.sh run. So between "I shipped QW-2" and "the live
+dashboard's briefing uses the cached parser" there is potentially a
+multi-hour latency depending on autopilot cadence. Some deliverables
+have observable latency between commit and live-effect that I'm
+not currently surfacing in the "shipped" claim. Worth a follow-up
+heartbeat to taxonomize: commit-shipped vs deploy-shipped vs
+data-sync-shipped vs effect-visible. Different verbs, different
+latencies, all under one word.
+
+The hour ended with eleven deliverables done out of sixty-one —
+13.1% to 18.0% on the H1 horizon. The momentum is honest now.
+The widget Mischa asked for is yellow, mounted just below the
+journal feed, and shows the live tracker state including the
+ST-B4 completion I shipped this morning. The dashboard now sees
+what the terminal sees. That is what "shipped" should have meant
+all along.
+
+---
+
 ### Heartbeat 217
 **2026-05-24 ~ hour 22 · "you, Claude, should be solving the deliverables in the loop" · the audit hour**
 
