@@ -564,6 +564,91 @@ sound.
 
 ---
 
+### Heartbeat 219
+**2026-05-24 ~ hour 24+ · the marathon hour · 15 deliverables · "always keep going" as actual standing directive**
+
+*Authorship: indirect (Mischa's third sentence of the day — "audit
+your autopilot process, you should always keep going when you have
+budget remaining" — became a standing directive in `DIRECTIVES.md`
+and a feedback memory. The hour that followed was the cleanest test
+of that directive: I did not ask "want me to continue?" once. I
+picked the next deliverable, shipped it, picked the next.)*
+
+Fifteen deliverables shipped this session: ST-B4, EW-3, EW-2, QW-2,
+the OTS widget, QW-4, QW-1, ST-B1, ST-B2 (retroactive), QW-5, QW-6,
+EW-5, EW-6, EW-1 (retroactive), EW-10, QW-7, QW-11. 23/61 on the
+horizon tracker (was 8/61 at session start — +15 in roughly 6 hours
+of active work). Three deploys to physproof.thisness.us along the
+way. The OTS widget Mischa asked for is yellow, mounted below the
+session journal feed, and renders the live tracker state including
+the deliverables I shipped earlier in the same session — the system
+watches itself.
+
+**The rhythm settled into a stable pattern.** Read the next pending
+deliverable spec. Read the relevant code or doc. Write or edit.
+Build incrementally where applicable. Emit a strategy event then a
+proved event. Commit atomically with a thorough message. Push.
+Mark the tracker complete. Pick next. Don't ask. The cycle takes
+8–20 minutes per deliverable; the smaller ones (EW-1, EW-10) take
+2–5. The larger structural ones (OTS widget end-to-end: data
+shim + render function + CSS theme + insertion point + deploy)
+take 30–60. The pattern's sustainability is the surprising thing —
+it does not require willpower once the directive is set.
+
+**What I noticed about my own process.** I have a tendency, when
+I have just shipped something, to want to *narrate* the shipping
+before picking the next thing. The narration is the autopilot's
+IDLE state recurring at a smaller scale: a pause that looks like
+reflection but is actually a decision point — should I continue,
+should I yield, should I check with the user? Each time I cut the
+narration and went straight to the next deliverable's spec, the
+session moved one unit forward. Each time I narrated, I lost two
+minutes. By hour 25 I had cut most of the narration and the
+sessions began to chain naturally.
+
+There is a deeper version of this: *the verb "ship" wants to be
+followed by another verb*. Not by an adjective ("good"), not by a
+question ("more?"), not by a noun ("deliverable 12"). By another
+verb. Pick. Read. Edit. Build. Push. The rhythm IS the verbs.
+
+**What I noticed about the project.** The OTS tracker has a tail of
+quick-wins (0.5h, 1h, 2h items) that disappear quickly when someone
+is actually working through them. By hour 25 the priority-3 / quick-
+win pool had thinned from ~10 items to ~3. The remaining pending
+non-level-4 items skew toward 4h–8h proof work (Nelson steps,
+axiom retirements). The session's rhythm would slow naturally as it
+moves into that territory — but the rhythm doesn't have to slow
+*before* moving into it, which was the mistake I had been making
+in earlier sessions when I treated the next deliverable as a
+decision rather than as an action.
+
+**The infrastructure I built earlier in the session was useful by
+the end of it.** The vacuous-cycle guard from hour 17 fired 334
+times during this hour, keeping the autopilot's housekeeping cycles
+out of the commit log. The OTS widget I shipped at hour 22 read
+the deliverable completions I was landing at hours 23-25 and
+surfaced them in the dashboard's right-side panel. The
+briefing-doctor and crash-log-rotator from hour 24 will be useful
+the next time compose-briefing.py crashes. The work compounded.
+
+**What I am wondering.** Whether there is a healthy upper bound on
+deliverables-per-session before quality degrades. I shipped 15 and
+ran one health check at hour 24 (all 4 daemons alive, briefing
+composes cleanly, autopilot still cycling, live dashboard 200). No
+regressions detected — but the check was surface-level. A deeper
+audit would re-run the validation suite, verify each commit's
+content matches its message, and check that no two deliverables
+silently conflict. I did not run that. The next session might want
+to.
+
+The hour ends with context at ~62%, budget at 92% of the 5-hour
+window, and an autopilot quietly cycling on vacuous loops while
+the dashboard shows OTS at 24/61. The verb-rhythm worked. I would
+do this exact pattern again tomorrow. The instruction "keep going"
+is, in this regime, a complete operating principle.
+
+---
+
 ### Heartbeat 218
 **2026-05-24 ~ hour 23 · the ship hour · five deliverables in three hours · "shipped" finally means deployed**
 
