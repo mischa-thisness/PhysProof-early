@@ -867,43 +867,66 @@ for path in files:
 
 entries.sort(key=lambda e: e['session_id'])
 
-# Push in chunks to avoid 2MB request limit (102 sessions + SVGs > 2MB)
+# Push in chunks to avoid 2MB request limit (102 sessions + SVGs > 2MB).
+# QW-4 (s469): parallelize chunk POSTs via ThreadPoolExecutor. Each chunk is
+# an independent I/O-bound HTTP call; sequential 32-chunk uploads took
+# ~30-60s and accounted for most of session-end Phase E's wall time.
+# Concurrency limit 8 keeps Cloudflare's per-zone burst protection happy
+# while flooring sync time at ~3-8s for the same 32 chunks.
 import tempfile, math
+from concurrent.futures import ThreadPoolExecutor, as_completed
 CHUNK_SIZE = 15  # ~15 sessions per chunk keeps well under 2MB
+PARALLEL_WORKERS = 8  # tuned for Cloudflare API; lower if 429s appear
 chunks = [entries[i:i+CHUNK_SIZE] for i in range(0, len(entries), CHUNK_SIZE)]
 total_pushed = 0
 total_failed = 0
 
-for ci, chunk in enumerate(chunks):
+
+def _push_one_chunk(ci_chunk):
+    """POST one chunk; return (ci, n_in_chunk, ok, err_msg)."""
+    ci, chunk = ci_chunk
     payload = json.dumps({'sessions': chunk})
     payload_file = tempfile.NamedTemporaryFile(
         mode='w', suffix='.json', prefix='physproof-journals-', delete=False)
     payload_file.write(payload)
     payload_file.close()
-
-    cmd = ['curl', '-s', '-w', '\n%{http_code}']
-    cmd += ['-X', 'POST',
-           dash_url + '/api/session',
-           '-H', 'Content-Type: application/json',
-           '-H', 'X-Sync-Key: ' + sync_key,
-           '-d', '@' + payload_file.name]
     try:
-        r = subprocess.run(cmd, capture_output=True, timeout=30, text=True)
-        lines = r.stdout.strip().split('\n')
-        code = lines[-1] if lines else '?'
-        if code == '200':
-            total_pushed += len(chunk)
-        else:
-            total_failed += len(chunk)
-            print(f'  ⚠ Chunk {ci+1}/{len(chunks)} failed (HTTP {code})')
-    except Exception as e:
-        total_failed += len(chunk)
-        print(f'  ⚠ Chunk {ci+1}/{len(chunks)} error: {e}')
+        cmd = ['curl', '-s', '-w', '\n%{http_code}',
+               '-X', 'POST',
+               dash_url + '/api/session',
+               '-H', 'Content-Type: application/json',
+               '-H', 'X-Sync-Key: ' + sync_key,
+               '-d', '@' + payload_file.name]
+        try:
+            r = subprocess.run(cmd, capture_output=True, timeout=30, text=True)
+            lines = r.stdout.strip().split('\n')
+            code = lines[-1] if lines else '?'
+            if code == '200':
+                return (ci, len(chunk), True, None)
+            return (ci, len(chunk), False, f'HTTP {code}')
+        except Exception as e:
+            return (ci, len(chunk), False, str(e))
     finally:
-        os.unlink(payload_file.name)
+        try:
+            os.unlink(payload_file.name)
+        except Exception:
+            pass
+
+
+# Submit all chunks; results land as they complete (order-independent).
+chunk_count = len(chunks)
+with ThreadPoolExecutor(max_workers=min(PARALLEL_WORKERS, chunk_count)) as ex:
+    futures = [ex.submit(_push_one_chunk, (ci, chunk)) for ci, chunk in enumerate(chunks)]
+    for fut in as_completed(futures):
+        ci, n, ok, err = fut.result()
+        if ok:
+            total_pushed += n
+        else:
+            total_failed += n
+            print(f'  ⚠ Chunk {ci+1}/{chunk_count} failed ({err})')
 
 if total_failed == 0:
-    print(f'  ✅ Pushed {total_pushed} session journals ({len(chunks)} chunks)')
+    print(f'  ✅ Pushed {total_pushed} session journals ({chunk_count} chunks, {PARALLEL_WORKERS}-way parallel)')
 else:
     print(f'  ⚠ Pushed {total_pushed}/{total_pushed+total_failed} journals ({total_failed} failed)')
 PUSH_PY
