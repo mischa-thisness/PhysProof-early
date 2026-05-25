@@ -10796,7 +10796,8 @@ var TYPE_LABELS = {
   // the emission-analytics rolling-window trend. Distinct from `note` (used
   // for general audit flags) by being specifically about whether the
   // emission stream itself meets the 15-manual-events-per-session floor.
-  compliance:'compliance'
+  compliance:'compliance',
+  ots_advance:'OTS advance'  // OTS-INT-2 (s469): autopilot picked next deliverable
 };
 var TYPE_COLORS = {
   proved:'var(--green)', error:'var(--red)', insight:'#a28de8',
@@ -10819,7 +10820,8 @@ var TYPE_COLORS = {
   session_end:'var(--coral)',        // session ending (matches milestone)
   build:'var(--cyan)',               // unified with lakebuild
   code:'var(--blue)',                // "key change" events; same family as attempt
-  compliance:'#fbbf77'               // QW-13: live compliance signal — amber/yellow for visibility
+  compliance:'#fbbf77',              // QW-13: live compliance signal — amber/yellow for visibility
+  ots_advance:'#fbbf77'              // OTS-INT-2 (s469): autopilot deliverable transitions — amber to match OTS widget
 };
 
 function formatEventMessage(e) {
@@ -11443,7 +11445,7 @@ function renderOtsWidget() {
   var budgetState = (ots.budget_state || 'unknown').toLowerCase();
   var budgetPill = budgetState === 'ok' ? 'ots-pip' : 'ots-pip-warn';
 
-  var html = '<div class="ots-widget">';
+  var html = '<div id="ots-widget" class="ots-widget">';
 
   // ── ROW 1: Codename · horizon · session · state · budget ──
   html += '<div class="ots-row">';
