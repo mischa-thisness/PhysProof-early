@@ -3202,3 +3202,505 @@
 }
 [20:24:05] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
 [20:24:07] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-808), 0 ready
+[20:24:11] pipeline_step | phase_d | end: pushed 308605c52 to Forgejo
+[20:24:11] session_end | 447 | Session 468 opens with an unusual shape. Session 467 closed cleanly at 8. 0 open, 0 done
+[20:24:11] context |  | 379261/1000000
+[20:24:12] limits |  | 5h:2/100/17147,7d:9/100/513347
+[20:24:13] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 40098,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 1359,
+  "ts": "2026-05-24T20:24:13"
+}
+[20:24:47] context |  | 387707/1000000
+[20:24:48] limits |  | 5h:2/100/17111,7d:9/100/513311
+[20:24:49] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 40134,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 1360,
+  "ts": "2026-05-24T20:24:49"
+}
+[20:25:51] context |  | 398523/1000000
+[20:25:53] limits |  | 5h:2/100/17047,7d:9/100/513247
+[20:25:53] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 40198,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 1361,
+  "ts": "2026-05-24T20:25:53"
+}
+[20:26:16] proved | EW-3 | in-verse-elephant V1.2 refresh shipped. Counts updated 771→818 (+47 decls), 681→719 (+38 genuine), 65→68 (+3 axiom-discharged), 0→1 vacuous, 5→3 stuck (FockSpace closed s328-329 in-house). Axiom ledger 133→123 (-10, retirement wins). Benchmark 176→199 (+23 experiments across 7 domains). V1.2 changelog added.
+[20:26:17] insight | celebration_EW-3 | <svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="celebGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="celebTextFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0e1008" stop-opacity="0.85"/>
+      <stop offset="0.7" stop-color="#0e1008" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#0e1008" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="celebMsgFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0e1008" stop-opacity="0"/>
+      <stop offset="0.4" stop-color="#0e1008" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#0e1008" stop-opacity="0.85"/>
+    </linearGradient>
+    <style>
+      @keyframes celebSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <rect width="900" height="70" fill="#0e1008" rx="4"/>
+
+  <!-- Art (bloom) — fills the entire 900x70 canvas -->
+  <path d="M 72,37 Q 80,36 88,37 Q 80,38 72,37" fill="#ff8844" opacity="0.39" stroke="#ff8844" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.39" dur="6.0s" begin="0.0s" fill="freeze"/>
+</path>
+<path d="M 72,37 Q 77,41 77,47 Q 72,42 72,37" fill="#88ff44" opacity="0.30" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.30" dur="4.2s" begin="0.0s" fill="freeze"/>
+</path>
+<path d="M 72,37 Q 67,40 60,41 Q 65,38 72,37" fill="#bbff77" opacity="0.38" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.38" dur="5.4s" begin="0.0s" fill="freeze"/>
+</path>
+<path d="M 72,37 Q 65,35 59,32 Q 67,33 72,37" fill="#88ff44" opacity="0.24" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.24" dur="4.7s" begin="0.0s" fill="freeze"/>
+</path>
+<path d="M 72,37 Q 71,31 77,26 Q 77,32 72,37" fill="#bbff77" opacity="0.37" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.37" dur="4.8s" begin="0.0s" fill="freeze"/>
+</path>
+<circle cx="72" cy="37" r="4.0" fill="#88ff44" opacity="0.9" filter="url(#celebGlow)"/>
+<path d="M 247,42 Q 256,41 266,43 Q 256,44 247,42" fill="#bbff77" opacity="0.17" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.17" dur="4.8s" begin="0.3s" fill="freeze"/>
+</path>
+<path d="M 247,42 Q 256,46 260,52 Q 251,48 247,42" fill="#ff8844" opacity="0.18" stroke="#ff8844" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.18" dur="4.7s" begin="0.3s" fill="freeze"/>
+</path>
+<path d="M 247,42 Q 249,48 243,54 Q 242,48 247,42" fill="#bbff77" opacity="0.37" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.37" dur="3.3s" begin="0.3s" fill="freeze"/>
+</path>
+<path d="M 247,42 Q 241,45 232,46 Q 239,43 247,42" fill="#ff8844" opacity="0.15" stroke="#ff8844" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.15" dur="5.6s" begin="0.3s" fill="freeze"/>
+</path>
+<path d="M 247,42 Q 240,42 233,40 Q 241,40 247,42" fill="#88ff44" opacity="0.40" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.40" dur="3.5s" begin="0.3s" fill="freeze"/>
+</path>
+<path d="M 247,42 Q 242,38 241,32 Q 247,37 247,42" fill="#88ff44" opacity="0.40" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.40" dur="3.1s" begin="0.3s" fill="freeze"/>
+</path>
+<path d="M 247,42 Q 250,37 259,33 Q 255,39 247,42" fill="#bbff77" opacity="0.45" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.45" dur="5.6s" begin="0.3s" fill="freeze"/>
+</path>
+<circle cx="247" cy="42" r="3.1" fill="#88ff44" opacity="0.9" filter="url(#celebGlow)"/>
+<path d="M 476,33 Q 485,32 496,34 Q 485,35 476,33" fill="#ff8844" opacity="0.43" stroke="#ff8844" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.43" dur="5.1s" begin="0.6s" fill="freeze"/>
+</path>
+<path d="M 476,33 Q 491,36 501,44 Q 485,41 476,33" fill="#ff8844" opacity="0.21" stroke="#ff8844" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.21" dur="4.8s" begin="0.6s" fill="freeze"/>
+</path>
+<path d="M 476,33 Q 485,42 484,52 Q 474,43 476,33" fill="#88ff44" opacity="0.31" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.31" dur="4.7s" begin="0.6s" fill="freeze"/>
+</path>
+<path d="M 476,33 Q 474,39 466,43 Q 469,37 476,33" fill="#bbff77" opacity="0.41" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.41" dur="4.9s" begin="0.6s" fill="freeze"/>
+</path>
+<path d="M 476,33 Q 464,39 448,40 Q 461,34 476,33" fill="#88ff44" opacity="0.26" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.26" dur="4.8s" begin="0.6s" fill="freeze"/>
+</path>
+<path d="M 476,33 Q 463,33 452,29 Q 466,30 476,33" fill="#ff8844" opacity="0.31" stroke="#ff8844" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.31" dur="5.5s" begin="0.6s" fill="freeze"/>
+</path>
+<path d="M 476,33 Q 468,30 465,24 Q 473,28 476,33" fill="#88ff44" opacity="0.34" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.34" dur="5.1s" begin="0.6s" fill="freeze"/>
+</path>
+<path d="M 476,33 Q 475,24 485,16 Q 485,26 476,33" fill="#bbff77" opacity="0.43" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.43" dur="3.7s" begin="0.6s" fill="freeze"/>
+</path>
+<path d="M 476,33 Q 484,28 497,25 Q 489,31 476,33" fill="#ff8844" opacity="0.44" stroke="#ff8844" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.44" dur="3.7s" begin="0.6s" fill="freeze"/>
+</path>
+<circle cx="476" cy="33" r="3.0" fill="#88ff44" opacity="0.9" filter="url(#celebGlow)"/>
+<path d="M 644,30 Q 655,29 667,31 Q 654,33 644,30" fill="#ff8844" opacity="0.18" stroke="#ff8844" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.18" dur="5.0s" begin="0.9s" fill="freeze"/>
+</path>
+<path d="M 644,30 Q 650,35 650,41 Q 644,36 644,30" fill="#88ff44" opacity="0.16" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.16" dur="4.8s" begin="0.9s" fill="freeze"/>
+</path>
+<path d="M 644,30 Q 637,35 627,36 Q 634,32 644,30" fill="#88ff44" opacity="0.37" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.37" dur="6.0s" begin="0.9s" fill="freeze"/>
+</path>
+<path d="M 644,30 Q 637,29 631,26 Q 639,27 644,30" fill="#88ff44" opacity="0.44" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.44" dur="5.8s" begin="0.9s" fill="freeze"/>
+</path>
+<path d="M 644,30 Q 644,26 649,22 Q 648,27 644,30" fill="#88ff44" opacity="0.29" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.29" dur="3.2s" begin="0.9s" fill="freeze"/>
+</path>
+<circle cx="644" cy="30" r="3.7" fill="#88ff44" opacity="0.9" filter="url(#celebGlow)"/>
+<path d="M 802,22 Q 810,20 820,22 Q 810,23 802,22" fill="#bbff77" opacity="0.27" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.27" dur="3.6s" begin="1.2s" fill="freeze"/>
+</path>
+<path d="M 802,22 Q 809,25 811,31 Q 804,27 802,22" fill="#ff8844" opacity="0.39" stroke="#ff8844" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.39" dur="5.8s" begin="1.2s" fill="freeze"/>
+</path>
+<path d="M 802,22 Q 800,25 795,28 Q 797,24 802,22" fill="#88ff44" opacity="0.38" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.38" dur="3.9s" begin="1.2s" fill="freeze"/>
+</path>
+<path d="M 802,22 Q 796,23 790,22 Q 796,21 802,22" fill="#bbff77" opacity="0.44" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.44" dur="4.0s" begin="1.2s" fill="freeze"/>
+</path>
+<path d="M 802,22 Q 794,18 791,13 Q 799,17 802,22" fill="#bbff77" opacity="0.41" stroke="#bbff77" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.41" dur="3.3s" begin="1.2s" fill="freeze"/>
+</path>
+<path d="M 802,22 Q 803,19 807,16 Q 806,19 802,22" fill="#88ff44" opacity="0.19" stroke="#88ff44" stroke-width="0.5">
+  <animate attributeName="opacity" values="0;0.19" dur="3.6s" begin="1.2s" fill="freeze"/>
+</path>
+<circle cx="802" cy="22" r="2.4" fill="#88ff44" opacity="0.9" filter="url(#celebGlow)"/>
+<circle cx="701" cy="25" r="0.6" fill="#bbff77" opacity="0.63">
+  <animate attributeName="cy" values="25;22;25" dur="3.6s" begin="1.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="624" cy="50" r="0.3" fill="#bbff77" opacity="0.32">
+  <animate attributeName="cy" values="50;47;50" dur="4.1s" begin="2.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="877" cy="40" r="1.0" fill="#bbff77" opacity="0.56">
+  <animate attributeName="cy" values="40;37;40" dur="5.2s" begin="2.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="775" cy="64" r="0.8" fill="#bbff77" opacity="0.60">
+  <animate attributeName="cy" values="64;61;64" dur="5.5s" begin="1.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="201" cy="14" r="1.1" fill="#bbff77" opacity="0.44">
+  <animate attributeName="cy" values="14;11;14" dur="4.6s" begin="1.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="189" cy="12" r="1.1" fill="#bbff77" opacity="0.51">
+  <animate attributeName="cy" values="12;9;12" dur="4.8s" begin="2.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="124" cy="47" r="0.9" fill="#bbff77" opacity="0.45">
+  <animate attributeName="cy" values="47;44;47" dur="4.5s" begin="2.4s" repeatCount="indefinite"/>
+</circle>
+<circle cx="78" cy="53" r="0.5" fill="#bbff77" opacity="0.49">
+  <animate attributeName="cy" values="53;50;53" dur="3.4s" begin="0.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="122" cy="25" r="0.6" fill="#bbff77" opacity="0.61">
+  <animate attributeName="cy" values="25;22;25" dur="5.6s" begin="0.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="140" cy="49" r="0.7" fill="#bbff77" opacity="0.67">
+  <animate attributeName="cy" values="49;46;49" dur="4.7s" begin="1.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="234" cy="44" r="0.6" fill="#bbff77" opacity="0.36">
+  <animate attributeName="cy" values="44;41;44" dur="5.0s" begin="1.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="881" cy="13" r="0.9" fill="#bbff77" opacity="0.49">
+  <animate attributeName="cy" values="13;10;13" dur="4.3s" begin="1.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="62" cy="33" r="0.6" fill="#bbff77" opacity="0.30">
+  <animate attributeName="cy" values="33;30;33" dur="4.3s" begin="1.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="511" cy="6" r="0.9" fill="#bbff77" opacity="0.35">
+  <animate attributeName="cy" values="6;3;6" dur="3.4s" begin="0.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="665" cy="57" r="0.3" fill="#bbff77" opacity="0.31">
+  <animate attributeName="cy" values="57;54;57" dur="3.1s" begin="1.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="594" cy="49" r="0.8" fill="#bbff77" opacity="0.58">
+  <animate attributeName="cy" values="49;46;49" dur="4.2s" begin="2.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="512" cy="11" r="0.3" fill="#bbff77" opacity="0.61">
+  <animate attributeName="cy" values="11;8;11" dur="3.2s" begin="1.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="550" cy="13" r="1.0" fill="#bbff77" opacity="0.47">
+  <animate attributeName="cy" values="13;10;13" dur="4.5s" begin="2.6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="356" cy="62" r="0.9" fill="#bbff77" opacity="0.54">
+  <animate attributeName="cy" values="62;59;62" dur="3.6s" begin="1.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="575" cy="15" r="1.1" fill="#bbff77" opacity="0.48">
+  <animate attributeName="cy" values="15;12;15" dur="4.7s" begin="0.7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="537" cy="50" r="0.7" fill="#bbff77" opacity="0.52">
+  <animate attributeName="cy" values="50;47;50" dur="4.7s" begin="1.2s" repeatCount="indefinite"/>
+</circle>
+<circle cx="526" cy="17" r="0.9" fill="#bbff77" opacity="0.51">
+  <animate attributeName="cy" values="17;14;17" dur="5.5s" begin="2.5s" repeatCount="indefinite"/>
+</circle>
+<circle cx="245" cy="11" r="0.3" fill="#bbff77" opacity="0.50">
+  <animate attributeName="cy" values="11;8;11" dur="3.8s" begin="1.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="784" cy="14" r="0.4" fill="#bbff77" opacity="0.34">
+  <animate attributeName="cy" values="14;11;14" dur="3.7s" begin="0.0s" repeatCount="indefinite"/>
+</circle>
+<circle cx="538" cy="35" r="0.4" fill="#bbff77" opacity="0.31">
+  <animate attributeName="cy" values="35;32;35" dur="3.9s" begin="2.1s" repeatCount="indefinite"/>
+</circle>
+<circle cx="50" cy="11" r="0.4" fill="#bbff77" opacity="0.33">
+  <animate attributeName="cy" values="11;8;11" dur="3.1s" begin="0.3s" repeatCount="indefinite"/>
+</circle>
+<circle cx="624" cy="38" r="0.7" fill="#bbff77" opacity="0.56">
+  <animate attributeName="cy" values="38;35;38" dur="3.0s" begin="0.9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="808" cy="17" r="0.9" fill="#bbff77" opacity="0.60">
+  <animate attributeName="cy" values="17;14;17" dur="5.2s" begin="2.5s" repeatCount="indefinite"/>
+</circle>
+
+  <!-- Text overlay: subtle gradient backdrops keep labels legible without blocking the art -->
+  <rect x="0" y="0" width="320" height="70" fill="url(#celebTextFade)"/>
+  <text x="12" y="16" fill="#88ff44" font-size="11" font-family="monospace" font-weight="bold" letter-spacing="1.5" opacity="0.95">PROVED</text>
+  <text x="12" y="34" fill="#f8f8f2" font-size="10" font-family="monospace" opacity="0.92">EW-3</text>
+  <text x="12" y="52" fill="#ff8844" font-size="8" font-family="monospace" opacity="0.78">UNKNOWN · unblocks 0 sorrys</text>
+
+  <rect x="620" y="0" width="280" height="70" fill="url(#celebMsgFade)"/>
+  <text x="888" y="40" fill="#bbff77" font-size="10" font-family="monospace" opacity="0.7" font-style="italic" text-anchor="end">axioms tremble</text>
+</svg>
+[20:26:41] pipeline_step | complete | session 447 complete: +-808 proofs, 0 done, 177s
+[20:26:41] calibration | loop_iter_507 | [auto] iteration 506 closed (1 manual cognitive events, floor 10): ots: working on EW-2
+[20:26:42] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[20:26:43] session_start | session_469 | session 469 starting
+[20:26:45] pipeline_step | build | session 469: build clean
+[20:26:46] context |  | 401416/1000000
+[20:26:47] pipeline_step | integrity | session 469: warm start — integrity skipped
+[20:26:48] limits |  | 5h:4/100/16992,7d:9/100/513191
+[20:26:48] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 40254,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 1362,
+  "ts": "2026-05-24T20:26:48"
+}
+[20:26:55] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[20:26:56] pipeline_step | integrity | session 469: all checks complete (0 failures)
+[20:26:56] briefing | session_469 | compose start
+[20:26:56] briefing | session_469 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[20:26:57] briefing | session_469 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[20:26:57] briefing | session_469 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[20:26:58] briefing | session_469 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[20:27:00] briefing | session_469 | tier: SELF-AUDIT (blind spots · instructions)
+[20:27:00] briefing | session_469 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[20:27:00] briefing | session_469 | REFERENCE tier → .session-briefing.reference.md (45KB, lazy)
+[20:27:00] briefing | session_469 | compose complete · 74KB · 44 sections
+[20:27:00] pipeline_step | briefing | session 469: briefing written (74KB)
+[20:27:03] context |  | 0/1000000
+[20:27:04] context |  | 410141/1000000
+[20:27:05] limits |  | 5h:4/100/16975,7d:9/100/513174
+[20:27:05] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 40270,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 1362,
+  "ts": "2026-05-24T20:27:05"
+}
+[20:27:06] build | 469 | session start: build clean (33646 lines, 0
+0 sorry)
+[20:27:07] ots_state | autopilot | IDLE
+[20:27:08] ots_advance | EW-2 | selected by autopilot
+[20:27:08] context |  | 410141/1000000
+[20:27:09] ots_state | autopilot | EXECUTING
+[20:27:09] limits |  | 5h:4/100/16971,7d:9/100/513170
+[20:27:10] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 40275,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 1362,
+  "ts": "2026-05-24T20:27:10"
+}
+[20:27:28] pulse | autopilot | alive state=EXECUTING budget=ok 02:27:28Z
+[20:27:31] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[20:27:33] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-808), 0 ready
+[20:27:35] pipeline_step | vacuous_guard | vacuous cycle — commit+push skipped (state noise only)
+[20:27:36] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[20:27:36] session_start | session_469 | session 469 starting
+[20:27:37] pipeline_step | build | session 469: build clean
+[20:27:39] pipeline_step | integrity | session 469: warm start — integrity skipped
+[20:27:47] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[20:27:48] pipeline_step | integrity | session 469: all checks complete (0 failures)
+[20:27:48] briefing | session_469 | compose start
+[20:27:48] briefing | session_469 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[20:27:49] briefing | session_469 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[20:27:49] briefing | session_469 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[20:27:50] briefing | session_469 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[20:27:52] briefing | session_469 | tier: SELF-AUDIT (blind spots · instructions)
+[20:27:52] briefing | session_469 | REFERENCE tier → .session-briefing.reference.md (45KB, lazy)
+[20:27:52] briefing | session_469 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[20:27:52] briefing | session_469 | compose complete · 74KB · 44 sections
+[20:27:52] pipeline_step | briefing | session 469: briefing written (74KB)
+[20:27:56] context |  | 0/1000000
+[20:27:57] context |  | 416518/1000000
+[20:27:58] limits |  | 5h:4/100/16921,7d:9/100/513120
+[20:27:59] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 40324,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 1363,
+  "ts": "2026-05-24T20:27:59"
+}
+[20:27:59] build | 469 | session start: build clean (33646 lines, 0
+0 sorry)
+[20:28:01] ots_state | autopilot | IDLE
+[20:28:02] ots_advance | EW-2 | selected by autopilot
+[20:28:02] context |  | 416518/1000000
+[20:28:03] ots_state | autopilot | EXECUTING
+[20:28:04] limits |  | 5h:4/100/16916,7d:9/100/513115
+[20:28:04] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 10,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 40330,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468
+  ],
+  "session_elapsed_min": 1363,
+  "ts": "2026-05-24T20:28:04"
+}
+[20:28:25] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[20:28:27] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-808), 0 ready
