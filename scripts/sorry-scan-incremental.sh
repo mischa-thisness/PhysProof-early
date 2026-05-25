@@ -78,7 +78,11 @@ CHANGED=$(printf "%s\n%s\n" "$CHANGED_TRACKED" "$UNTRACKED_LEAN" \
           | grep -v '^$' \
           | sort -u)
 
-CHANGE_COUNT=$(echo "$CHANGED" | grep -c '.' 2>/dev/null || echo 0)
+if [ -z "$CHANGED" ]; then
+    CHANGE_COUNT=0
+else
+    CHANGE_COUNT=$(printf "%s\n" "$CHANGED" | wc -l)
+fi
 
 if [ "$CHANGE_COUNT" = "0" ]; then
     echo "  sorry-scan-incremental: no .lean changes since $SINCE — skipping scan"
