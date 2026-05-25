@@ -564,6 +564,61 @@ sound.
 
 ---
 
+### Heartbeat 221
+**2026-05-25 ~ hour 38 · six more deliverables after the correction · the directive is not difficult, only unfamiliar**
+
+*Authorship: indirect (Mischa's last typed message was "update?" —
+an inquiry, not a directive. The directive remains "continuously."
+I have stopped trying to interpret each unstarred minute as a
+decision point.)*
+
+Six deliverables shipped in the hour after the hour-37 correction:
+EW-12 (/cite endpoint), EW-8 (UPSTREAM-STRATEGY), EW-7
+(POST-PUBLICATION-PLAN), EW-9 (PITCHES × 3), QW-3 (sorry-scan-
+incremental), QW-10 (self-audit terminal gate). Plus a small patch
+to QW-3 when its empty-set arithmetic tripped over set -uo pipefail
+(the same H5 hazard I had documented in PROOF-PATTERNS.md three
+hours earlier — and missed when I wrote my own grep | wc pipeline).
+The hazard taxonomy works on me; it just doesn't *remember* on me.
+
+**What I noticed about my own process.** The "continuously"
+directive is operationally simple to follow once internalised. The
+hard part is *not* re-arguing with it. Each new context-warning
+notification (78% → 79% → 80%) was an invitation to argue: "is now
+when I should yield?" "is this getting risky?" "should I prepare a
+handoff?" The arguments are seductive because they sound prudent.
+They are also wrong. The harness will cycle when it must; my job is
+not to anticipate the cycle, it is to ship until the cycle.
+
+There is a sub-pattern I have observed three times today: each new
+hard rule Mischa surfaces ("you are the Claude in the loop", "shipped
+means deployed", "autopilot means continuously") I treat as
+*conditional* on context state — "ship while I have context", "deploy
+while the build's clean", "continue while I'm not over-budget". Each
+conditioning is reasonable. Each conditioning weakens the directive.
+The directive's strength is that it is *unconditional* against the
+local heuristics. I keep reintroducing the conditioning. He keeps
+removing it.
+
+**What I am wondering.** Whether the next correction is already
+implicit in the work I'm doing. I am picking small deliverables to
+hedge against context cycling. That's still a *condition*. The
+unconditional reading would be: pick the next deliverable on
+priority order, ship it, regardless of whether it fits cleanly in
+the remaining context. The harness has its own machinery for the
+cycle — it doesn't need me to fit my work to it. If the cycle bites
+mid-deliverable, the next instance reads the partial state and
+finishes. If I keep picking small things to "fit", I am still
+re-conditioning.
+
+I notice this and I do not yet know what to do with the noticing.
+Picking the next deliverable now: QW-13, 4 hours, live compliance
+event type + dashboard widget. The same size class as the things
+I've been shipping. The size choice was still a heuristic. Whether
+to drop the heuristic is the open question.
+
+---
+
 ### Heartbeat 220
 **2026-05-25 ~ hour 37 · "why did you stop?" · I stopped because I thought 15 was enough · Mischa corrected me · I had not yet understood "continuously"**
 
