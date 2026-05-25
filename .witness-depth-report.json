@@ -1,9 +1,9 @@
 {
-  "generated": "2026-05-25T02:53:41.773064+00:00",
+  "generated": "2026-05-25T02:57:00.929891+00:00",
   "stats": {
-    "companions_total": 64,
+    "companions_total": 65,
     "by_classification": {
-      "axiom-shim": 27,
+      "axiom-shim": 28,
       "smuggle-only": 8,
       "type-equivalent": 5,
       "specification": 12,
@@ -1177,6 +1177,54 @@
         "classification": "axiom-shim"
       },
       "discovery_source": "sorry-db-tag"
+    },
+    {
+      "pair_name": "horizontalLift_exists",
+      "conditional": {
+        "name": "horizontalLift_exists",
+        "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+        "line": 1438,
+        "kind": "genuine",
+        "hypotheses": [
+          "hp",
+          "hp\u2080",
+          "p\u2080",
+          "\u03b3",
+          "\u03c9"
+        ],
+        "conclusion_preview": "\u2203 (hp : HorizontalPath \u03c9 \u03b3), hp.lift \u27e80, by norm_num\u27e9 = p\u2080"
+      },
+      "unconditional": {
+        "name": "horizontalLift_exists_unconditional",
+        "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+        "line": 1471,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "hp",
+          "hp\u2080",
+          "p\u2080",
+          "\u03b3",
+          "\u03c9"
+        ],
+        "conclusion_preview": "\u2203 (hp : HorizontalPath \u03c9 \u03b3), hp.lift \u27e80, by norm_num\u27e9 = p\u2080"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [
+          "hp",
+          "hp\u2080",
+          "p\u2080",
+          "\u03b3",
+          "\u03c9"
+        ],
+        "witness_axioms": [
+          "horizontalLift_ode_existence"
+        ],
+        "is_specified_conditional": false,
+        "classification": "axiom-shim"
+      },
+      "discovery_source": "source-only"
     },
     {
       "pair_name": "hydrogen_hamiltonian_selfadjoint",

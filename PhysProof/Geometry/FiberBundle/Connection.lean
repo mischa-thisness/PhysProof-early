@@ -1446,6 +1446,43 @@ theorem horizontalLift_exists
   obtain ⟨σ, h_start, h_covers, h_horiz⟩ := horizontalLift_ode_existence ω γ p₀ hp₀
   exact ⟨⟨σ, h_covers, h_horiz⟩, h_start⟩
 
+/-- **UNCONDITIONAL existence of the horizontal lift — OPEN.**
+
+    Same conclusion as `horizontalLift_exists` (above), but with no
+    appeal to `horizontalLift_ode_existence`. This is the honest open
+    admission that PhysProof has not yet formalised the ODE-existence
+    theory required to discharge the Mathlib-debt axiom on which
+    `horizontalLift_exists` rests.
+
+    **What would close this companion.** The Picard-Lindelof existence
+    theorem for the horizontal-lift ODE on the trivialisation chart,
+    plus the equivariant patching across overlapping trivialisations,
+    plus a compactness argument on the unit interval to ensure the
+    local solutions extend to all of `[0,1]`. The PhysProof Yang-Mills
+    construction charter (`docs/YANG-MILLS-CONSTRUCTION.md`, session
+    397) commits this work to Layer 4 (~600 LOC) of the in-house
+    analysis stack alongside the Wightman reconstruction prerequisites.
+
+    Companion to the axiom-discharged `horizontalLift_exists` above
+    (ST-B1, session 469). Tagged `honest-unconditional` in `.sorry-db`.
+
+    REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 (the ODE
+    existence step). -/
+theorem horizontalLift_exists_unconditional
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    (ω : ConnectionForm G P M PB)
+    (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
+    (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) :
+    ∃ (hp : HorizontalPath ω γ), hp.lift ⟨0, by norm_num⟩ = p₀ := by
+  sorry
+  -- NOTE: honest companion added session 469 (ST-B1). The conditional
+  -- `horizontalLift_exists` above is axiom-discharged via
+  -- `horizontalLift_ode_existence`; this companion is the honest
+  -- restatement that retires when Picard-Lindelof + equivariant
+  -- patching land in PhysProof's analysis stack (charter Layer 4).
+
 /-- Uniqueness of horizontal lifts: if two horizontal paths lift the same base path
     and start at the same point, they agree everywhere.
 
