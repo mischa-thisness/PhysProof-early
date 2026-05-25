@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-24T17:38:21.760404",
+  "generated": "2026-05-24T20:20:00.128778",
   "stats": {
     "total": 10,
     "total_sorry_tokens": 10,
@@ -37147,6 +37147,63 @@
           "title": "Boyle 2022: It from Bit \u2014 how does information shape the structures in the universe?",
           "url": "https://arxiv.org/abs/2209.11968",
           "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean",
+      "id": "constructor_impossibility_triangle",
+      "label": "Constructor Impossibility Triangle \u2014 No-Cloning / No-Signaling / Mass Gap",
+      "domain": "information_theory",
+      "phase": 9,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "constructor_task",
+        "constructor_info_medium",
+        "mass_gap_impossible"
+      ],
+      "desc": "Fourth Triangle family in PhysProof's structural-foundations catalogue. Three constructor-theoretic impossibilities \u2014 quantum no-cloning (Wootters-Zurek 1982), no-signaling (relativistic causality), and the Yang-Mills mass gap as task impossibility (Deutsch 2013 / Jaffe-Witten 2000) \u2014 each restating a physical law as a class of impossible tasks. Parallels session-272's InformationThermodynamics/Triangle (energy/time/work at the kT ln 2 fixed point), session-276's Holography/BekensteinBousso (geometric constant 1/4), and session-280's Pregeometry/Triangle (minimum discrete quantum). Pattern: three impossibility witnesses + structure + canonical instance + accessor rfls + distinctness + structural-unity commentary.",
+      "relevance": "A consistent pattern has emerged across four distinct physics families. Each Triangle takes three witnesses that share a structural role and makes their unity visible at the Lean type level. For info-thermo, holography, and pregeometry the unity is a numerical fixed point. For the constructor-theoretic Triangle the unity is a *negative* statement: \"the laws of physics rule out a certain class of tasks.\" This is Wheeler's \"It from Bit\" in operational form \u2014 physical reality emerges from the structure of yes/no answers to \"is this task possible?\". The three sides are the canonical no-go theorems each constructor-theory introduction names (Deutsch 2013, Marletto-Deutsch 2015): one for information, one for relativity, one for quantum field theory.",
+      "diffRationale": "Wraps the existing `FundamentalImpossibility` inductive (declared session 252 in MassGapAsImpossibility.lean) as a Triangle structure with three named sides, plus a canonical instance \u27e8noCloning, noSignaling, massGap\u27e9, three accessor rfls, two distinctness theorems via DecidableEq, one structural-unity theorem witnessing all three as values of the same impossibility type, and a fourth-vertex Tetrahedron extension reserved for the operational vertex (Bell-test no-signaling experiments, deferred to a follow-up). All proofs close by rfl, decide, or trivial case analysis. Zero sorrys, zero axioms.",
+      "ref": "Deutsch (2013), Marletto & Deutsch (2015), Wootters & Zurek (1982), Jaffe & Witten (2000)",
+      "url": "https://arxiv.org/abs/1210.7439",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Deutsch, Constructor Theory (2013)",
+          "url": "https://arxiv.org/abs/1210.7439",
+          "type": "paper"
+        },
+        {
+          "title": "Marletto & Deutsch, Constructor Theory of Information (2015)",
+          "url": "https://arxiv.org/abs/1405.5563",
+          "type": "paper"
+        },
+        {
+          "title": "Wootters & Zurek, A Single Quantum Cannot Be Cloned (1982)",
+          "url": "https://doi.org/10.1038/299802a0",
+          "type": "paper"
+        },
+        {
+          "title": "Jaffe & Witten, Yang-Mills and Mass Gap (2000)",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "No-cloning theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/No-cloning_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "No-communication theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/No-communication_theorem",
+          "type": "wiki"
         }
       ],
       "axiom_count": 0,

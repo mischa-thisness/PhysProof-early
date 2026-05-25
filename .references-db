@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-24T17:38:45.956671",
+  "generated": "2026-05-24T20:20:24.065764",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -3389,6 +3389,67 @@
         }
       ],
       "narrative": "This is the capstone file of the Computable Physics infrastructure, proving that every\nphysical prediction about a finite-dimensional quantum system can be computed to arbitrary\nprecision without Classical.choice. The argument chains five prior results: the Bekenstein\nbound limits any bounded-region system to finitely many distinguishable states, rational\nHermitian matrices have computable eigenvalues (FiniteDimSpectral.lean), eigenvalue\ncomputations produce CertifiedApprox certificates, CertifiedApprox values can be computed\nby BF programs (via the Turing completeness chain), and the BF computation itself is a\nphysical system subject to the same analysis (Landauer's principle). The bootstrap theorem\ndigital_physics_prediction_bootstrap closes the self-referential loop: the computation of\na physical prediction is itself a physical process with positive energy cost and bounded\ninformation content, and that process's predictions are self-consistently computable. This\nformalizes Wheeler's \"It from Bit\" closure at the deepest level -- physics predicting\nphysics predicting physics, with the fixed point guaranteed by Landauer and Bekenstein."
+    },
+    "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Deutsch, \"Constructor Theory\", Synthese 190, 4331-4359 (2013)",
+          "url": "https://arxiv.org/abs/1210.7439",
+          "doi": "10.1007/s11229-013-0279-z",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Constructor theory reformulates physics as a theory of possible vs impossible transformations. Tasks and constructors replace dynamical laws as the fundamental objects.",
+          "urls": [
+            "https://arxiv.org/abs/1210.7439"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Marletto & Deutsch, \"Constructor Theory of Information\", Proc. R. Soc. A 471, 20150883 (2015)",
+          "url": "https://arxiv.org/abs/1405.5563",
+          "doi": "10.1098/rspa.2015.0883",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Constructor-theoretic axiomatization of information. Distinguishes classical (copyable) from quantum (non-copyable) information via impossibility of cloning.",
+          "urls": [
+            "https://arxiv.org/abs/1405.5563"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Wootters & Zurek, \"A Single Quantum Cannot Be Cloned\", Nature 299, 802 (1982)",
+          "url": "https://www.nature.com/articles/299802a0",
+          "doi": "10.1038/299802a0",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Foundational no-cloning theorem. Linearity of quantum mechanics forbids a universal cloning device.",
+          "urls": [
+            "https://www.nature.com/articles/299802a0"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Jaffe & Witten, \"Quantum Yang-Mills Theory\" (Clay millennium-prize description, 2000)",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Official problem statement for the Yang-Mills mass gap Clay millennium prize. Existence of a non-trivial quantum Yang-Mills theory on R^4 with positive mass gap.",
+          "urls": [
+            "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf"
+          ]
+        }
+      ],
+      "narrative": "This file establishes the fourth Triangle family in PhysProof Foundations.\nWraps the existing `FundamentalImpossibility` inductive type (declared in\nMassGapAsImpossibility.lean) as a typed Triangle of three constructor-\ntheoretic impossibilities. Two of the three sides have concrete witness\ntheorems in adjacent files (no-cloning in InformationMedium.lean, mass\ngap in MassGapAsImpossibility.lean); the third side (no-signaling) is\nrepresented at the type-symbol level pending a Task-level formalization\ndeferred to a follow-up alongside an operational Tetrahedron vertex\n(Bell-test no-signaling rate-bound experiments).\n\nDiffers from the first three Triangle families in that the shared\n\"through-line\" is a *negative* structural property (`Task.IsImpossible`)\nrather than a positive numerical value. Both are legitimate Triangle\nforms; the negative form is novel here and may be the template for\nfuture families built on no-go theorems (Bell's theorem, the spectral-\ngap undecidability, etc.).\n\nZero sorrys, zero axioms. All proofs close by rfl, decide, or trivial\ncase-distinction on the `FundamentalImpossibility` enum."
     },
     "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean": {
       "references": [
@@ -15823,11 +15884,11 @@
     }
   },
   "stats": {
-    "files_with_references": 221,
-    "files_with_narratives": 220,
-    "total_entries": 1053,
+    "files_with_references": 222,
+    "files_with_narratives": 221,
+    "total_entries": 1057,
     "by_type": {
-      "PAPER": 863,
+      "PAPER": 867,
       "TEXTBOOK": 180,
       "EXPERIMENT": 3,
       "OPEN": 7

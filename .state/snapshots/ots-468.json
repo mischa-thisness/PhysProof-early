@@ -12,7 +12,7 @@
   "autopilot_state": "idle",
   "budget_state": "ok",
   "cost_aware_mode": false,
-  "last_updated": "2026-05-24T23:38:44Z",
+  "last_updated": "2026-05-25T02:20:22Z",
   "last_updated_session": 468,
   "horizons": {
     "H1": {
@@ -52,7 +52,7 @@
     "D-external"
   ],
   "next_three_actionable": [
-    "ST-B4",
+    "EW-2",
     "OTS-INT-1",
     "OTS-INT-3"
   ],
@@ -437,14 +437,15 @@
       "horizon": "H1",
       "stream": "B",
       "title": "Triangle Hunt 1: Constructor-theoretic ImpossibilityTriangle.lean",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 469,
       "est_effort_hours": 12,
       "priority": 2,
       "depends_on": [],
       "blocker": null,
-      "file": "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean"
+      "file": "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean",
+      "completed_at": "2026-05-24T17:50:00-06:00"
     },
     {
       "id": "ST-B5",

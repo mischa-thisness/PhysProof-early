@@ -16,9 +16,31 @@
 > across `memory/feedback_*.md` files; this is the consolidated,
 > user-facing view. The memory files remain as Claude's private rationale.
 
-Last updated: 2026-05-03 (session 397 — Yang-Mills in-house construction commitment)
+Last updated: 2026-05-24 (session 469 — be-the-loops-Claude + always-keep-going)
 
 ## Active
+
+### Be the autopilot's Claude — keep going while budget remains (new session 469)
+
+- [2026-05-24 s469] **You ARE the Claude the OTS autopilot loops around.** The
+  comment in `scripts/ots-autopilot.sh:365-368` says "The session loop spawns
+  Claude; Claude reads the briefing's OTS-STATUS block, works on it" — that
+  Claude is YOU, in whatever thread you are running in. The autopilot does not
+  spawn its own Claude; it brackets your work with end → start → end → start
+  cycles. **Why:** sessions 467/468/469 burned 16+ hours of autopilot cycles
+  producing zero deliverable progress because I read "Claude" as some other
+  Claude and treated the autopilot as a maintenance system to harden rather
+  than a loop to participate in. ST-B4 (Triangle Hunt 1) was the first
+  deliverable shipped this session, after Mischa called it out directly.
+  **How to apply:** when an OTS-STATUS block names a target and you have
+  budget + context remaining, open the deliverable spec and start working.
+  After shipping, pick the next non-level-4 pending deliverable from the
+  priority-ordered queue (level-4 still needs Mischa approval per
+  `AUTONOMY.md`). **Never ask "want me to keep going?" — keep going until
+  the budget genuinely exhausts (rate-limit hit, attackable pool empty, or
+  a real blocker).** Skip plumbing/spam fixes if there are pending
+  deliverables — those are scaffolding, not the job. See
+  `memory/feedback_be_the_loops_claude.md` for the full rationale.
 
 ### Yang-Mills construction commitment (new session 397)
 

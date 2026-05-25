@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-24T23:38:55.291518+00:00",
+  "generated": "2026-05-25T02:20:33.391748+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -1196,6 +1196,16 @@
         "transferMatrix_spectral_square_root_exists",
         "adjointFieldMap_exists_axiom",
         "OSHamiltonian_axiom",
+        "stones_theorem_bijection_nontrivial_axiom"
+      ]
+    },
+    {
+      "node_id": "constructor_impossibility_triangle",
+      "trust_level": 4,
+      "trust_name": "Physics Extended",
+      "axioms_in_closure": [
+        "ConstructorRetainsAbility.placeholder",
+        "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
@@ -3054,9 +3064,9 @@
       "3": 24,
       "4": 68
     },
-    "avg_trust_level": 1.91,
-    "nodes_total": 242,
+    "avg_trust_level": 1.92,
+    "nodes_total": 243,
     "nodes_at_level_0_1": 148,
-    "nodes_at_level_3_plus": 81
+    "nodes_at_level_3_plus": 82
   }
 }
