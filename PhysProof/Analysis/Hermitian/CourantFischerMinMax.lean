@@ -101,6 +101,46 @@ noncomputable def courantFischerValue
     ⨆ x : { x : V.val // (x : H) ≠ 0 },
       T.rayleighQuotient (x : H)
 
+/-- **Sub-helper for the k = 0 base case.** For any nonzero `v ∈ H`,
+the supremum of the Rayleigh quotient over nonzero vectors in
+`Submodule.span ℂ {v}` equals `T.rayleighQuotient v`. This is the
+load-bearing scale-invariance fact: every nonzero `x ∈ span v` is
+`c • v` for some `c ≠ 0`, and `T.rayleighQuotient (c • v) = T.rayleighQuotient v`
+by `ContinuousLinearMap.rayleigh_smul`. -/
+theorem rayleighQuotient_iSup_on_span_singleton
+    (T : H →L[ℂ] H) (v : H) (hv : v ≠ 0) :
+    ⨆ x : { x : (Submodule.span ℂ ({v} : Set H)) // (x : H) ≠ 0 },
+      T.rayleighQuotient (x : H) = T.rayleighQuotient v := by
+  -- The indexed type is nonempty: v itself is a nonzero element of `span v`.
+  have hvmem : v ∈ Submodule.span ℂ ({v} : Set H) :=
+    Submodule.mem_span_singleton.mpr ⟨1, by simp⟩
+  haveI : Nonempty { x : (Submodule.span ℂ ({v} : Set H)) // (x : H) ≠ 0 } :=
+    ⟨⟨⟨v, hvmem⟩, hv⟩⟩
+  apply le_antisymm
+  · -- sup ≤ R(v): every value in the indexed family equals R(v).
+    refine ciSup_le ?_
+    rintro ⟨⟨x, hxmem⟩, hxne⟩
+    obtain ⟨c, hcv⟩ := Submodule.mem_span_singleton.mp hxmem
+    have hc : c ≠ 0 := by
+      intro hc0
+      apply hxne
+      simp [← hcv, hc0]
+    show T.rayleighQuotient x ≤ T.rayleighQuotient v
+    rw [← hcv, T.rayleigh_smul v hc]
+  · -- R(v) ≤ sup: v itself is in the indexed set.
+    have hbdd : BddAbove (Set.range fun y :
+        { x : (Submodule.span ℂ ({v} : Set H)) // (x : H) ≠ 0 } =>
+        T.rayleighQuotient (y.1 : H)) := by
+      -- T.bddAbove_rayleighQuotient gives |R(x)| ≤ ‖T‖ over the full range
+      -- of x. Restricting to a subtype preserves boundedness.
+      obtain ⟨M, hM⟩ := T.bddAbove_rayleighQuotient
+      refine ⟨M, ?_⟩
+      rintro _ ⟨y, rfl⟩
+      have habs : |T.rayleighQuotient (y.1 : H)| ≤ M := hM ⟨_, rfl⟩
+      exact (le_abs_self _).trans habs
+    refine le_ciSup_of_le hbdd ⟨⟨v, hvmem⟩, hv⟩ ?_
+    rfl
+
 /-- **Base case k = 0.** The infimum over 1-dimensional subspaces of the
 supremum of the Rayleigh quotient over nonzero vectors in the subspace
 equals the infimum of the Rayleigh quotient over all nonzero vectors of
