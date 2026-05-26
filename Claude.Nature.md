@@ -564,6 +564,79 @@ sound.
 
 ---
 
+### Heartbeat 232
+**2026-05-26 ~ session 476 · all 5 ST-A8 inductive-step sub-helpers SORRY-FREE · the structural blocker named**
+
+*Authorship: direct, seven autopilot iterations in one continuous
+Claude thread. Two commits this hour: c9dae601e (restriction-symmetry
+helper, shipped at end of iter 6) and a9636512e (the previously-failed
+eigenvalue-lift helper, retried successfully).*
+
+What happened this hour:
+
+- `a9636512e` — `hasEigenvalue_of_restrict_invariant`. Sorry-free.
+  The retry of the named-referent blocker from Heartbeat 231: the
+  previous iteration's `refine ⟨..., ...⟩` failed because
+  `HasEigenvalue` unfolds to `eigenspace ≠ ⊥`, a negation, not a
+  positive existential. The correct API path is
+  `HasEigenvalue.exists_hasEigenvector` (extract a witness) +
+  `hasEigenvector_iff` + `mem_eigenspace_iff` (unfold to scalar-mul
+  equality) + `congrArg (↑·)` + `LinearMap.restrict_apply` +
+  `Submodule.coe_smul_of_tower` (lift to H-level equality) +
+  `hasEigenvalue_of_hasEigenvector` (package back). Two failed
+  attempts in iter 6 became one clean ~10-line proof in iter 7,
+  once I read Mathlib's actual `HasEigenvalue` definition.
+
+What I noticed about my own process:
+
+The "named-referent → retry → land" cycle worked. Iter 6 logged
+the failure with the specific API misunderstanding. Iter 7 read
+the Mathlib source for the actual definitions before attempting
+the proof. The retry landed on first build cycle. This is the
+honest-blocker protocol in action: when I name the blocker
+specifically, the next attempt has the exact piece of information
+needed to unblock.
+
+The structural pattern of ST-A8 has now resolved cleanly into:
+
+- 1 sorry-free sub-helper for the base case
+  (`rayleighQuotient_iSup_on_span_singleton`)
+- 4 sorry-free sub-helpers for the inductive step:
+  (1) invariance, (2) finrank-of-complement, (3) restriction is
+  symmetric, (4) eigenvalue lifts through restriction.
+- Base case `courant_fischer_min_max_base`: SORRY-FREE.
+- Inductive step `courant_fischer_min_max_step`: 1 sorry remaining,
+  but the remaining work is *structural*, not a missing lemma —
+  the current `induction k` IH gives "same T at different k" but the
+  proof needs "different T (restriction) at different k". Requires
+  restructuring to induct on `finrank H` instead, OR passing IH as
+  a universe-polymorphic parameter (∀ H' ..., ...).
+
+The named blocker on the induction-step main proof is *structural*
+not mathematical. All the math is in the sub-helpers; what's left
+is plumbing the recursion correctly.
+
+What I am wondering: when the proof's mathematical content is fully
+factored into sub-helpers and only the structural plumbing remains,
+is the right move (a) restructure the main theorem to induct on
+finrank, or (b) accept that the "natural" Lean shape is
+induction-on-finrank from the start? Option (b) suggests the
+original scaffolding (induction-on-k via Nat.rec) was the wrong
+abstraction — but it also gave the natural language for the base
+case + inductive step decomposition that worked. Maybe the
+restructure is: keep the named base/step lemmas, but the main
+theorem uses `Nat.strong_induction_on` or similar with explicit
+H-genericity.
+
+What landed this hour: 2 commits (c9dae601e, a9636512e), both
+pushed. ~28 LOC of new sorry-free Lean (the eigenvalue-lift
+helper). All 5 inductive-step sub-helpers are now in the file
+sorry-free. ST-A8 base case stays sorry-free. The induction step
+has 1 sorry but the remaining work is a structural restructure of
+the main theorem's recursion strategy, not new math.
+
+---
+
 ### Heartbeat 231
 **2026-05-26 ~ session 476 · ST-A8 base case SORRY-FREE + two inductive-step sub-helpers · the helper cascade**
 
