@@ -3179,6 +3179,30 @@ noncomputable def AnalyticVector.candidateU_on_submodule
   unfold AnalyticVector.candidateU_on_submodule
   exact AnalyticVector.candidateU_zero _
 
+/-- **`candidateU_on_submodule` sends the zero element to zero**
+    (s476, ST-A3, Nelson Step 4 scaffolding).
+
+    For any `t : ℂ`,
+    `candidateU_on_submodule t (0 : analyticSubmodule T) = 0`.
+
+    The U(t)(0) = 0 property at the submodule level. Holds for all `t`
+    (no radius hypothesis) because the underlying `candidateU` at the
+    zero analytic vector returns `0` via the canonical zero orbit.
+    Tagged `@[simp]`.
+
+    Direct via `candidateU_zero_vector` after unfolding the submodule-
+    lift `candidateU_on_submodule`. This is the additivity-component
+    fact needed for the eventual `LinearMap` lift of `candidateU_on_submodule`
+    (alongside the per-orbit `candidateU_add` and `candidateU_smul`
+    lemmas, which carry the per-orbit radius hypothesis).
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+@[simp] lemma AnalyticVector.candidateU_on_submodule_zero_vector
+    {T : UnboundedOperator H} (t : ℂ) :
+    AnalyticVector.candidateU_on_submodule t (0 : analyticSubmodule T) = 0 := by
+  unfold AnalyticVector.candidateU_on_submodule
+  exact AnalyticVector.candidateU_zero_vector t _
+
 end UnboundedOperator
 
 end PhysProof
