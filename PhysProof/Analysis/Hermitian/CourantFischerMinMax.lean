@@ -246,16 +246,40 @@ theorem courant_fischer_min_max_base
   -- `T.rayleighQuotient x = RCLike.re ⟪Tx, x⟫ / ‖x‖²` definitionally).
   convert hMathlib using 2
 
+/-- **Sub-helper for the inductive step.** If `v₀` is an eigenvector
+of the self-adjoint operator `T` (i.e., `T v₀ = μ • v₀` for some
+`μ : ℂ`), then `T` preserves the orthogonal complement of
+`Submodule.span ℂ {v₀}`. This is the structural fact that makes the
+orthogonal-complement restriction in the Courant-Fischer induction
+step well-defined: `T|_{(span v₀)ᗮ}` is a genuine operator on
+`(span v₀)ᗮ`. -/
+theorem selfAdjoint_invariant_orthogonalComplement_of_eigenvector
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T)
+    {v₀ : H} {μ : ℂ} (hev : T v₀ = μ • v₀) {x : H}
+    (hx : x ∈ (Submodule.span ℂ ({v₀} : Set H))ᗮ) :
+    T x ∈ (Submodule.span ℂ ({v₀} : Set H))ᗮ := by
+  -- Rewrite both the hypothesis and goal to inner-product form.
+  rw [Submodule.mem_orthogonal_singleton_iff_inner_right] at hx
+  rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
+  -- `⟪v₀, T x⟫ = ⟪T v₀, x⟫ = ⟪μ • v₀, x⟫ = conj μ * ⟪v₀, x⟫ = 0`.
+  -- Use adjoint_inner_right + hsa.adjoint_eq to bridge through the CLM
+  -- adjoint, which keeps the application form `T x` (no LM coercion).
+  rw [show (inner ℂ v₀ (T x) : ℂ) = inner ℂ (T v₀) x from by
+        rw [← T.adjoint_inner_right, hsa.adjoint_eq],
+      hev, inner_smul_left, hx, mul_zero]
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
 
 Strategy: orthogonal-complement restriction. Pick an eigenvector `v₀`
 for the smallest eigenvalue of `T` (Mathlib provides this via
-`eigenvectorBasis`). Restrict `T` to `(span v₀)ᗮ` and apply the
-inductive hypothesis to the restricted operator. The bidirectional
-inequality lifting `inf-sup` from the restricted space to `H` uses the
-subspace-poset interleaving lemma (Cauchy interlacing). -/
+`eigenvectorBasis`). Restrict `T` to `(span v₀)ᗮ` (well-defined by
+`selfAdjoint_invariant_orthogonalComplement_of_eigenvector` above)
+and apply the inductive hypothesis to the restricted operator. The
+bidirectional inequality lifting `inf-sup` from the restricted space
+to `H` uses the subspace-poset interleaving lemma (Cauchy
+interlacing). -/
 theorem courant_fischer_min_max_step
     (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (k : ℕ)
     (_hk : k + 1 < Module.finrank ℂ H) :
