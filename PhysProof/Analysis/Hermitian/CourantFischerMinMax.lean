@@ -268,6 +268,25 @@ theorem selfAdjoint_invariant_orthogonalComplement_of_eigenvector
         rw [← T.adjoint_inner_right, hsa.adjoint_eq],
       hev, inner_smul_left, hx, mul_zero]
 
+/-- **Sub-helper for the inductive step.** For a nonzero `v₀ ∈ H`,
+the orthogonal complement of `Submodule.span ℂ {v₀}` has dimension
+`finrank ℂ H - 1`. Composes Mathlib's `finrank_add_finrank_orthogonal`
+(which gives `finrank K + finrank Kᗮ = finrank E`) with
+`finrank_span_singleton` (which gives `finrank (span v₀) = 1` when
+`v₀ ≠ 0`). -/
+theorem finrank_orthogonal_span_singleton
+    {v₀ : H} (hv₀ : v₀ ≠ 0) :
+    Module.finrank ℂ ((Submodule.span ℂ ({v₀} : Set H))ᗮ) =
+      Module.finrank ℂ H - 1 := by
+  have hsum :
+      Module.finrank ℂ (Submodule.span ℂ ({v₀} : Set H)) +
+        Module.finrank ℂ (Submodule.span ℂ ({v₀} : Set H))ᗮ =
+      Module.finrank ℂ H :=
+    (Submodule.span ℂ ({v₀} : Set H)).finrank_add_finrank_orthogonal
+  have hspan : Module.finrank ℂ (Submodule.span ℂ ({v₀} : Set H)) = 1 := by
+    simp [finrank_span_singleton hv₀]
+  omega
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
