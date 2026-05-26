@@ -147,22 +147,24 @@ def file_header_excerpt(file_path, max_chars=2000):
     except Exception:
         return ''
     # Take everything up to the first non-comment / non-import / non-
-    # whitespace declaration. The file header is conventionally the
-    # initial `/-!` docstring block + `import` lines.
+    # whitespace declaration. The file header is conventionally a
+    # leading block-comment (`/-`, `/-!`, `/--`, or `/- @dashboard` per
+    # PhysProof convention) plus `import` lines.
     lines: list[str] = []
-    in_docstring = False
+    in_block_comment = False
     for line in text.splitlines():
         stripped = line.strip()
-        if in_docstring:
+        if in_block_comment:
             lines.append(line)
             if stripped.endswith('-/'):
-                in_docstring = False
+                in_block_comment = False
             continue
-        if stripped.startswith('/-!') or stripped.startswith('/--'):
-            in_docstring = True
+        if stripped.startswith('/-'):
+            in_block_comment = True
             lines.append(line)
-            if stripped.endswith('-/'):
-                in_docstring = False
+            # Single-line `/- ... -/` block — close immediately.
+            if stripped.endswith('-/') and len(stripped) > 3:
+                in_block_comment = False
             continue
         if (stripped.startswith('import ') or stripped.startswith('--') or
                 not stripped):
