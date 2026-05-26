@@ -808,46 +808,13 @@ theorem truncation_eigenvalue_upper_bound
   -- element `⟨(x : H), hx⟩`.
   exact ciInf_le (rayleighQuotient_bddBelow T) (⟨(x : H), hx⟩)
 
-/-- **Mathlib-debt axiom (session 396).** Hard direction of Courant-Fischer
-    min-max for intermediate `k`: for a self-adjoint continuous operator
-    `T` on a finite-dim complex Hilbert space `H` and any
-    `k < finrank ℂ H`, the inf over `(k+1)`-dim subspaces `V` of the sup
-    of the Rayleigh quotient over nonzero `x ∈ V` is itself an eigenvalue
-    of `T`.
-
-    **Mathlib referent.** Reed & Simon Vol IV, Thm XIII.1; Bhatia
-    *Matrix Analysis* Thm III.1.2. Mathlib v4.30.0-rc1 has the
-    `k = 0` (smallest) case via
-    `LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional` and
-    the `k = finrank − 1` (largest) case via
-    `...hasEigenvalue_iSup_of_finiteDimensional`, both formulated
-    over the unrestricted nonzero-vector Rayleigh quotient. The
-    intermediate-`k` min-max characterization (inf over `(k+1)`-dim
-    subspaces of the sup of Rayleigh) is absent from Mathlib v4.30.
-
-    **Tracking.** Listed in `mathlibDebtItems` at
-    `PhysProof/Axioms/MathLibDebt.lean`. Retires when Mathlib gains the
-    intermediate-`k` Courant-Fischer characterization, at which point
-    this axiom becomes a derived theorem (~200 LOC: induction on `k`
-    via `LinearMap.IsSymmetric.eigenvectorBasis` and orthogonal-complement
-    restriction). Discharges
-    `truncation_eigenvalue_upper_bound_unconditional` below.
-
-    **Honesty boundary.** The session 394 reformulation removed the
-    pre-394 vacuous existential `∃ lam : ℝ, lam = X` and produced an
-    honest `HasEigenvalue` claim. The s396 axiom-discharge mirrors the
-    s394 `clebschGordan_equivariant_iso_inhabited_axiom` pattern: a
-    named Mathlib-debt axiom replaces a `sorry` so the gap is visible
-    in `#print axioms`, retirable, and tracked. -/
-axiom courant_fischer_intermediate_k_axiom
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    [FiniteDimensional ℂ H]
-    (T : H →L[ℂ] H) (_hsa : IsSelfAdjoint T)
-    (k : ℕ) (_hk : k < Module.finrank ℂ H) :
-    Module.End.HasEigenvalue (T : H →ₗ[ℂ] H)
-      (((⨅ V : { V : Submodule ℂ H // Module.finrank ℂ V = k + 1 },
-          ⨆ x : { x : V.val // (x : H) ≠ 0 },
-            T.rayleighQuotient (x : H)) : ℝ) : ℂ)
+-- `courant_fischer_intermediate_k_axiom` RETIRED s476.
+-- The L2 Mathlib-debt axiom for the intermediate-k Courant-Fischer
+-- min-max was closed sorry-free in
+-- `PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean` via
+-- `courant_fischer_min_max` (commit 6c4432411). The theorem
+-- `truncation_eigenvalue_upper_bound_unconditional` below now references
+-- the proved theorem directly (commit ba8181d59).
 
 /-- **UNCONDITIONAL Courant-Fischer min-max — axiom-discharged (session 396).**
 

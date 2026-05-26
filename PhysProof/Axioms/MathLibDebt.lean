@@ -632,31 +632,16 @@ def mathlibDebtItems : List String :=
       --   Consumed by `Foundations.InformationThermodynamics.MargolusLevitin`
       --   to discharge the structural ML inequality powering the Lloyd
       --   ultimate-laptop ceiling.
-    "courant_fischer_intermediate_k_axiom",
-      -- Session 396 addition. Hard direction of Courant-Fischer min-max
-      -- for intermediate k: for a self-adjoint continuous operator T on a
-      -- finite-dim complex Hilbert space H and any k < finrank ℂ H, the
-      -- inf over (k+1)-dim subspaces V of the sup of the Rayleigh quotient
-      -- over nonzero x ∈ V is itself an eigenvalue of T. Reference:
-      -- Reed & Simon Vol IV Thm XIII.1; Bhatia *Matrix Analysis* Thm III.1.2.
-      -- Mathlib v4.30 has k=0 (smallest, via
-      -- `hasEigenvalue_iInf_of_finiteDimensional`) and k=finrank-1
-      -- (largest, via `hasEigenvalue_iSup_of_finiteDimensional`); the
-      -- intermediate-k subspace-restricted min-max characterization is
-      -- absent.
-      -- Charter (s397, in-house) retirement plan:
-      --   * PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean (NEW,
-      --     ~200 LOC, charter Layer 1): induction on k via `eigenvectorBasis`
-      --     + orthogonal-complement restriction. Composes Mathlib's
-      --     k=0 / k=finrank-1 cases as base + induction step. Builds
-      --     in the same file scoped above for hermitian_eigenvalues₀_continuous;
-      --     these two L2 axioms share the SAME in-house build target —
-      --     a "build-queue dependency bonus" via collision-on-file.
-      --   Discharges `truncation_eigenvalue_upper_bound_unconditional`
-      --   (s394 reformulation closure: pre-394 vacuous existential
-      --   reformulated to honest HasEigenvalue claim; s396 axiom-
-      --   discharge mirrors s394's clebschGordanDecomp pattern).
-      --   Consumed by `Foundations/ComputableAnalysis/FiniteDimSpectral.lean`.
+    -- RETIRED s476: `courant_fischer_intermediate_k_axiom` was the L2
+    -- Mathlib-debt axiom for the intermediate-k Courant-Fischer min-max.
+    -- Closed sorry-free in `PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean`
+    -- via the `courant_fischer_min_max` theorem (commit 6c4432411 closed
+    -- `courant_fischer_min_max_step` via `le_antisymm` of 20 sub-helpers
+    -- spanning ≤ and ≥ directions; the induction tail closes the
+    -- intermediate-k case). `truncation_eigenvalue_upper_bound_unconditional`
+    -- in `Foundations/ComputableAnalysis/FiniteDimSpectral.lean` now
+    -- references the proved theorem directly (commit ba8181d59). Charter
+    -- Layer 1 entry retired in 21 commits across 7 spawn-loop iterations.
     "nelson_analytic_vector_ess_self_adjoint_axiom",
       -- Session 422 addition. Nelson 1959 / Reed-Simon Vol II Thm X.39.
       -- Every symmetric unbounded operator T on a Hilbert space with a
