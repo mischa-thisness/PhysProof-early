@@ -3142,6 +3142,43 @@ lemma AnalyticVector.hasDerivAt_candidateU
   rw [h_eq]
   exact o.hasDerivAt_expOrbit_general t ht
 
+/-- **The candidate `U(t)` as a function on the analytic submodule**
+    (s476, ST-A3, Nelson Step 4 scaffolding).
+
+    Plain (set-)function wrapper: for `(x : analyticSubmodule T)`,
+    extract the underlying analytic-vector witness via
+    `mem_analyticSubmodule_iff` and apply `AnalyticVector.candidateU t`.
+    `noncomputable` because the underlying `candidateU` is.
+
+    This is the bridge from the per-vector API (parameterised by an
+    `AnalyticVector T x` proof) to the submodule-element API
+    (subtype of `analyticSubmodule T`). The latter is the form that
+    `LinearMap` consumes. Linearity proofs are the next ST-A3 step
+    (they need the radius-uniformity argument that the per-vector
+    `candidateU_add` / `candidateU_smul` lemmas state at the per-orbit
+    convergence level).
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+noncomputable def AnalyticVector.candidateU_on_submodule
+    {T : UnboundedOperator H} (t : ℂ)
+    (x : analyticSubmodule T) : H :=
+  AnalyticVector.candidateU t (mem_analyticSubmodule_iff.mp x.property)
+
+/-- **`candidateU_on_submodule` at `t = 0` returns the underlying
+    vector** (s476, ST-A3, Nelson Step 4 scaffolding).
+
+    For `(x : analyticSubmodule T)`,
+    `candidateU_on_submodule 0 x = x.val`. The U(0) = id property at
+    the submodule level. Tagged `@[simp]`.
+
+    Direct via `candidateU_zero`. Charter Layer 1, Nelson Step 4
+    scaffolding. -/
+@[simp] lemma AnalyticVector.candidateU_on_submodule_zero
+    {T : UnboundedOperator H} (x : analyticSubmodule T) :
+    AnalyticVector.candidateU_on_submodule 0 x = x.val := by
+  unfold AnalyticVector.candidateU_on_submodule
+  exact AnalyticVector.candidateU_zero _
+
 end UnboundedOperator
 
 end PhysProof
@@ -3177,5 +3214,6 @@ assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_norm_le_at_half_radi
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_zero_vector
 assert_no_sorry UnboundedOperator.AnalyticVector.continuousOn_candidateU_on_ball
 assert_no_sorry UnboundedOperator.AnalyticVector.hasDerivAt_candidateU
+assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_on_submodule_zero
 end PhysProof
 -- ============================================================
