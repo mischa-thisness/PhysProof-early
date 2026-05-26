@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-26T10:55:45.922653",
+  "generated": "2026-05-26T15:37:44.441453",
   "stats": {
-    "total": 13,
-    "total_sorry_tokens": 13,
-    "done": 808,
+    "total": 11,
+    "total_sorry_tokens": 11,
+    "done": 810,
     "vacuous": 1,
-    "ready": 10,
+    "ready": 8,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 2,
-        "done": 162,
-        "open_tokens": 2,
-        "done_tokens": 162
+        "open": 0,
+        "done": 164,
+        "open_tokens": 0,
+        "done_tokens": 164
       },
       "2": {
         "open": 1,
@@ -3739,13 +3739,13 @@
     },
     {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 113,
+      "line": 153,
       "name": "theorem courant_fischer_min_max_base",
       "kind": "theorem",
       "decl_name": "courant_fischer_min_max_base",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Base case k = 0.** The infimum over 1-dimensional subspaces of the supremum of the Rayleigh quotient over nonzero vectors in the subspace equals the infimum of the Rayleigh quotient over all nonzero",
       "strategy": "",
       "reference": "",
@@ -3754,9 +3754,9 @@
       "blocks": [
         "spectral_truncation"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 3,
+      "last_attempt": "2026-05-26T11:32:04.840209",
+      "last_attempt_notes": "[success] le_antisymm + ciInf_le + le_ciInf + BddBelow lifted via neg_abs_le + Nonempty from Nontrivial H + \u21a5V SetLike coercion: 75 LOC closure. The convert+hInfEq factoring (4d8f177a1) made the proof modular; the helper (547848fbf) did the inner sup; this commit (7c57db8f6) closes the outer iInf reparameter. Half of ST-A8 done.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3766,18 +3766,42 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 476,
+          "strategy": "wire Mathlib k=0 hypothesis (hasEigenvalue_iInf_of_finiteDimensional)",
+          "result": "partial",
+          "reason": "Mathlib hypothesis extracted via IsSelfAdjoint.isSymmetric + hasEigenvalue_iInf_of_finiteDimensional. Closure pending the inf-equality between courantFischerValue T 0 and Mathlib's \u2a05 x : { x // x \u2260 0 }, RCLike.re \u27eaT x, x\u27eb / \u2016x\u2016^2 \u2014 requires \u2a05/\u2a06/Submodule API wrangling per file docstring base-case plan.",
+          "timestamp": "2026-05-26T11:00:14.530515"
+        },
+        {
+          "session": 476,
+          "strategy": "set+sorry skeleton with le_antisymm + Mathlib inner-product notation probe",
+          "result": "fail",
+          "reason": "\u27ea..., ...\u27eb_\u2102 subscript not valid syntax (need _\ud835\udd5c with scope). RCLike.re takes inner-product as AddMonoidHom argument. Reverted set/skeleton; documented named lemmas (rayleigh_smul + finrank_eq_one_iff_of_nonzero + bddAbove_rayleighQuotient) for next attempt.",
+          "timestamp": "2026-05-26T11:09:52.499597"
+        },
+        {
+          "session": 476,
+          "strategy": "le_antisymm + ciInf_le + le_ciInf + BddBelow lifted via neg_abs_le + Nonempty from Nontrivial H + \u21a5V SetLike coercion",
+          "result": "success",
+          "reason": "75 LOC closure. The convert+hInfEq factoring (4d8f177a1) made the proof modular; the helper (547848fbf) did the inner sup; this commit (7c57db8f6) closes the outer iInf reparameter. Half of ST-A8 done.",
+          "timestamp": "2026-05-26T11:32:04.840209"
+        }
+      ],
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 136,
+      "line": 1398,
       "name": "theorem courant_fischer_min_max_step",
       "kind": "theorem",
       "decl_name": "courant_fischer_min_max_step",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
-      "description": "**Inductive step k \u2192 k+1.** Assuming the min-max holds at index `k` for any self-adjoint operator on any finite-dim complex Hilbert space, it holds at index `k+1` on `H`.  Strategy: orthogonal-complem",
+      "sorry_count": 0,
+      "description": "",
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
@@ -3785,9 +3809,9 @@
       "blocks": [
         "spectral_truncation"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 9,
+      "last_attempt": "2026-05-26T14:54:53.375901",
+      "last_attempt_notes": "[partial] decomposition:\u2265-direction-5-of-6-pieces-landed: Spawn 6 of s476's spawn-loop. 5 sub-helpers for \u2265 direction landed (8429f3041..8ec9cf2f6): finrank_span_top_eigenvectors, eigenvalues_in_top_range_ge_bottom, weighted_average_ge_min, rayleighQuotient_top_witness_ge_bottom (explicit-c), rayleighQuotient_ge_bottom_on_top_eigenspan (generalized). REMAINING: courantFischerValue_ge_top assembly via (a) le_ciInf (b) for each (k+2)-dim V exhibit V \u2293 U nontrivial where U = top-(n-k-1) eigenspan, via Submodule.finrank_sup_add_finrank_inf_eq + finrank_le_finrank_of_le pigeonhole (c) pick nonzero w \u2208 V \u2293 U (d) chain R(w) \u2265 eigenvalues \u27e8n-k-2, _\u27e9 (from rayleighQuotient_ge_bottom_on_top_eigenspan applied at m = n-k-1, so m-1 = n-k-2) (e) R(w) \u2264 sup-R over V via le_ciSup_of_le (f) needs BddAbove of inner sup. ~80 LOC. Then le_antisymm with courantFischerValue_le_top (3cb428910) closes hCF.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3797,7 +3821,73 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 476,
+          "strategy": "induction-on-k IH structure incompatible with cross-space recursion onto T' : (span v\u2080)\u22a5 \u2192L (span v\u2080)\u22a5",
+          "result": "fail",
+          "reason": "Current courant_fischer_min_max uses induction on k passing _ih as same-T-different-k. Induction step needs recursion onto a DIFFERENT operator T' on a DIFFERENT space (span v\u2080)\u22a5. Requires restructure: either induct on finrank H (strong induction over dimension), or pass IH as a universe-polymorphic parameter (\u2200 H' [...]). All 5 inductive-step sub-helpers shipped (invariance, finrank, restriction-symmetry, eigenvalue-lift, inner-sup-collapse). Main proof composition is ~50 LOC structural refactor pending.",
+          "timestamp": "2026-05-26T11:49:02.439527"
+        },
+        {
+          "session": 476,
+          "strategy": "Path C (eigenvectorBasis bypass) \u2014 no recursion, no cross-space IH",
+          "result": "partial",
+          "reason": "Structurally closed via hT.hasEigenvalue_eigenvalues hn_def at index finrank - 1 - (k+1) (Mathlib's descending sort). Only remaining sorry: hCF : courantFischerValue T (k+1) = hT.eigenvalues hn_def i. This is the substantive Cauchy-Fischer math content \u2014 the equality between the inf-of-sup-of-Rayleigh expression and the specific eigenvalue. Solvable via eigenvectorBasis decomposition: any vector x = \u03a3 c\u1d62 b\u1d62 has R(x) as a convex combination of eigenvalues, plus a dimension-intersection argument.",
+          "timestamp": "2026-05-26T12:06:53.252262"
+        },
+        {
+          "session": 476,
+          "strategy": "decomposition:witness-subspace-finrank-helper-landed",
+          "result": "partial",
+          "reason": "finrank_span_bottom_eigenvectors landed sorry-free in f70daa3e8 \u2014 provides the (k+1)-dim witness for the hCF \u2264 direction; remaining hCF math is sup-Rayleigh = eigenvalue on this subspace",
+          "timestamp": "2026-05-26T13:51:32.091571"
+        },
+        {
+          "session": 476,
+          "strategy": "decomposition:rayleighQuotient-eigenvectorBasis-WALL-CLOSED",
+          "result": "partial",
+          "reason": "rayleighQuotient_eigenvectorBasis (0adbad096) closes the inner-product algebra wall via simp [inner_self_eq_norm_sq_to_K]. Combined with 3 other sub-helpers landed this iteration. Next: T-of-sum lemma + sup-Rayleigh-on-span = max-eigenvalue.",
+          "timestamp": "2026-05-26T14:04:31.468873"
+        },
+        {
+          "session": 476,
+          "strategy": "decomposition:all-rayleigh-pieces-landed",
+          "result": "partial",
+          "reason": "9 sub-helpers shipped this iteration (3 spawn-loops): finrank_span, antitonicity, T_invariance, R(e)=\u03bb (wall closed via simp), generator bound, T_sum, inner_sum, inner_T_sum, norm_sq_sum. The Rayleigh quotient on the witness span = \u03a3 \u03bb_i \u2016c_i\u2016\u00b2 / \u03a3 \u2016c_i\u2016\u00b2 is decomposable from these. Next: real-\u03bb conj-mul simplification + sup-Rayleigh-bound assembly.",
+          "timestamp": "2026-05-26T14:26:30.849626"
+        },
+        {
+          "session": 476,
+          "strategy": "decomposition:rayleigh-decomposable-from-10-helpers",
+          "result": "partial",
+          "reason": "ITERATION SUMMARY: 10 sub-helpers landed (f70daa3e8..b3a8695b4). The Rayleigh quotient on the bottom-(k+1) eigenspan witness now decomposes as R(x) = (\u03a3 \u03bb_j \u2016c_j\u2016\u00b2) / (\u03a3 \u2016c_j\u2016\u00b2) via named lemmas: norm_sq_sum_eigenvectorBasis (denom) + re_inner_T_sum_eigenvectorBasis_self (numer). Each \u03bb_j \u2264 top via eigenvalues_in_bottom_range_le_top. NEXT: assemble R(x) \u2264 top via Finset.sum_le_sum + div_le_iff (when \u2016x\u2016\u00b2 > 0). Then witness it in the hCF \u2264 direction. The \u2265 direction (Cauchy interlacing) is a separate piece.",
+          "timestamp": "2026-05-26T14:30:30.201843"
+        },
+        {
+          "session": 476,
+          "strategy": "decomposition:rayleigh-generalized-iInf-witness-next",
+          "result": "partial",
+          "reason": "ITERATION SUMMARY (4 spawns, 14 commits): all algebraic pieces sorry-free. The bound R(x) \u2264 top eigenvalue holds for ANY x \u2208 bottom-(k+1) eigenspan (b32b5f101). NEXT: the courantFischerValue \u2264 direction via ciInf_le with V\u2080 = bottom-(k+2)-eigenspan witness. The BddBelow boilerplate pattern is at courant_fischer_min_max_base lines 181-205; adapt with finrank = (k+1)+1 = k+2 instead of 0+1. Then ciSup_le using the just-landed generalization. Then close via Antisymm with the \u2265 direction (Cauchy interlacing \u2014 separate, not yet attempted).",
+          "timestamp": "2026-05-26T14:39:25.739876"
+        },
+        {
+          "session": 476,
+          "strategy": "decomposition:\u2264-direction-CLOSED-sorry-free",
+          "result": "partial",
+          "reason": "ITERATION COMPLETE (5 spawns, 15 source commits). The \u2264 direction of the hCF inf-equality is now a sorry-free theorem courantFischerValue_le_top (3cb428910). 14 sub-helpers chain into the final 72-line assembly. REMAINING: the \u2265 direction (Cauchy interlacing pigeonhole). Two paths: (a) symmetric construction with top-eigenspan + same chain, or (b) reduction via -T (negating T swaps top/bottom eigenvalues, reduces \u2265 to \u2264). Path (b) likely cheaper if Mathlib's eigenvalues respect negation correctly.",
+          "timestamp": "2026-05-26T14:42:36.119314"
+        },
+        {
+          "session": 476,
+          "strategy": "decomposition:\u2265-direction-5-of-6-pieces-landed",
+          "result": "partial",
+          "reason": "Spawn 6 of s476's spawn-loop. 5 sub-helpers for \u2265 direction landed (8429f3041..8ec9cf2f6): finrank_span_top_eigenvectors, eigenvalues_in_top_range_ge_bottom, weighted_average_ge_min, rayleighQuotient_top_witness_ge_bottom (explicit-c), rayleighQuotient_ge_bottom_on_top_eigenspan (generalized). REMAINING: courantFischerValue_ge_top assembly via (a) le_ciInf (b) for each (k+2)-dim V exhibit V \u2293 U nontrivial where U = top-(n-k-1) eigenspan, via Submodule.finrank_sup_add_finrank_inf_eq + finrank_le_finrank_of_le pigeonhole (c) pick nonzero w \u2208 V \u2293 U (d) chain R(w) \u2265 eigenvalues \u27e8n-k-2, _\u27e9 (from rayleighQuotient_ge_bottom_on_top_eigenspan applied at m = n-k-1, so m-1 = n-k-2) (e) R(w) \u2264 sup-R over V via le_ciSup_of_le (f) needs BddAbove of inner sup. ~80 LOC. Then le_antisymm with courantFischerValue_le_top (3cb428910) closes hCF.",
+          "timestamp": "2026-05-26T14:50:38.166104"
+        }
+      ],
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -4973,7 +5063,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1838,
+      "line": 1966,
       "name": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
@@ -5068,7 +5158,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2084,
+      "line": 2212,
       "name": "lemma AnalyticOrbit.hasDerivAt_expOrbit_general",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
@@ -10046,7 +10136,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 10 lines. ext + simp unfolds conjTranspose, then explicit `show` to align double coercion \u211a\u2192\u211d\u2192\u2102 with Complex.ofReal for conj_ofReal. H.sym gives entry symmetry.",
-      "line": 421,
+      "line": 422,
       "missing_typeclasses": [],
       "name": "theorem RatHermitian.isHermitian",
       "reference": "",
@@ -10081,7 +10171,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T19:29:11.656706",
       "last_attempt_notes": "",
-      "line": 483,
+      "line": 484,
       "missing_typeclasses": [],
       "name": "def RatHermitian.computableEigenvalues",
       "reference": "Yap, Fundamental Problems of Algorithmic Algebra (2000), Ch. 6",
@@ -10141,7 +10231,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 578,
+      "line": 579,
       "name": "theorem bisectLimit_is_eigenvalue",
       "kind": "theorem",
       "decl_name": "bisectLimit_is_eigenvalue",
@@ -10176,7 +10266,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 607,
+      "line": 608,
       "name": "theorem bisectNth_converges_to_ith",
       "kind": "theorem",
       "decl_name": "bisectNth_converges_to_ith",
@@ -10276,7 +10366,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] definition filled as eigs[1] - eigs[0] via ComputableReal.sub. Structurally correct, inherits from computableEigenvalues.",
-      "line": 675,
+      "line": 676,
       "missing_typeclasses": [],
       "name": "def RatHermitian.computableSpectralGap",
       "reference": "",
@@ -10326,7 +10416,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 799,
+      "line": 800,
       "name": "theorem truncation_eigenvalue_upper_bound",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound",
@@ -10364,7 +10454,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 881,
+      "line": 849,
       "name": "theorem truncation_eigenvalue_upper_bound_unconditional",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound_unconditional",
@@ -10418,7 +10508,7 @@
           "timestamp": "2026-05-03T19:50:27.163354"
         }
       ],
-      "proof_kind": "axiom_discharged"
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
@@ -13467,7 +13557,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13503,7 +13594,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13539,7 +13631,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13582,7 +13675,8 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.534750"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13625,7 +13719,8 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.602770"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13668,7 +13763,8 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.667987"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13711,7 +13807,8 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.731016"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13754,7 +13851,8 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.795359"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -17372,7 +17470,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -22550,7 +22649,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -24936,7 +25036,8 @@
           "reason": "The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).",
           "timestamp": "2026-05-24T09:20:41.923180"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -35513,8 +35614,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
@@ -37174,7 +37275,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -47516,5 +47617,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

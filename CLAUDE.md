@@ -725,7 +725,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-25T20:34:32-06:00 -->
+<!-- Last updated: 2026-05-26T15:38:07-06:00 -->
 
 ## Current Project State
 
@@ -734,7 +734,7 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 11
-- Done: 808 (genuine proofs)
+- Done: 810 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
 - Ready: 8
 - Blocked: 0
@@ -760,7 +760,7 @@ Build completed successfully.
 ### Next Priority
 ============================================================
   Top 5 proof targets
-  Total: 11 open | 808 done | 3 stuck
+  Total: 11 open | 810 done | 3 stuck
 ============================================================
 
  → 1. theorem horizontalLift_exists_unconditional

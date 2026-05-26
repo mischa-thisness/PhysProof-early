@@ -1,7 +1,7 @@
 {
-  "generated": "2026-05-26T02:34:28.907501+00:00",
-  "total_axioms": 167,
-  "total_findings": 67,
+  "generated": "2026-05-26T21:38:03.630988+00:00",
+  "total_axioms": 166,
+  "total_findings": 66,
   "findings": [
     {
       "theorem": "simply_connected",
@@ -46,33 +46,25 @@
     {
       "theorem": "bisectLimit_is_eigenvalue",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 578,
+      "line": 579,
       "axiom": "bisectLimit_is_eigenvalue_axiom",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:568",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:569",
       "proof_preview": "bisectLimit_is_eigenvalue_axiom H hn i"
     },
     {
       "theorem": "bisectNth_converges_to_ith",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 607,
+      "line": 608,
       "axiom": "bisectNth_converges_to_ith_axiom",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:593",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:594",
       "proof_preview": "bisectNth_converges_to_ith_axiom H hn i eigenvalues_sorted     hsorted hspec hcount"
-    },
-    {
-      "theorem": "truncation_eigenvalue_upper_bound_unconditional",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 881,
-      "axiom": "courant_fischer_intermediate_k_axiom",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:841",
-      "proof_preview": "courant_fischer_intermediate_k_axiom T hsa k hk"
     },
     {
       "theorem": "margolus_levitin_action_lower_bound",
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 175,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1311",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1296",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-26T02:34:26.917701+00:00",
+  "generated": "2026-05-26T21:38:01.630326+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -284,7 +284,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1311,
+      "line": 1296,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -293,14 +293,6 @@
       "name": "PhysProof.CybenkoLemma1.relu_discriminatory_axiom",
       "file": "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean",
       "line": 154,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.courant_fischer_intermediate_k_axiom",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 841,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -2535,7 +2527,6 @@
     ],
     "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [],
     "PhysProof.CybenkoLemma1.relu_discriminatory_axiom": [],
-    "PhysProof.courant_fischer_intermediate_k_axiom": [],
     "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom": [],
     "PhysProof.hermitian_eigenvalues\u2080_continuous": [],
     "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [],
@@ -3015,14 +3006,14 @@
     ]
   },
   "stats": {
-    "total_axioms": 123,
+    "total_axioms": 122,
     "total_experiments": 55,
     "axioms_with_experiment_coverage": 35,
-    "coverage_pct": 28.5,
-    "axioms_with_any_usage": 62,
-    "reachable_coverage_pct": 50.4,
+    "coverage_pct": 28.7,
+    "axioms_with_any_usage": 61,
+    "reachable_coverage_pct": 50.0,
     "dead_axioms": 61,
-    "reserved_axioms": 27,
+    "reserved_axioms": 26,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -3033,7 +3024,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 121,
+        "count": 120,
         "covered": 35
       },
       "placeholder": {

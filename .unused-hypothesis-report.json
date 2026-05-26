@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-26T02:34:28.166241+00:00",
+  "generated": "2026-05-26T21:38:02.900245+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -370,6 +370,18 @@
       "proof_preview": "by   apply resolventSet_mem_of_dist_lt A (\u2191s : \u2102) hs_res (\u2191s' : \u2102)         have hdist : \u2016(\u2191s' : \u2102) - (\u2191s : \u2102)\u2016 = |s' - s| := by     rw [\u2190 Complex.ofReal_sub]; e"
     },
     {
+      "name": "eigenvalues_in_top_range_ge_bottom",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 1180,
+      "unused": [
+        "hm",
+        "hm_pos"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "proof_preview": "by         refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_   show (j : \u2115) \u2264 m - 1   have : (j : \u2115) < m := j.i"
+    },
+    {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 5879,
@@ -420,7 +432,7 @@
     {
       "name": "AnalyticOrbit.expOrbit_term_deriv_norm_le",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1412,
+      "line": 1540,
       "unused": [
         "hr_nn"
       ],
@@ -431,7 +443,7 @@
     {
       "name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2084,
+      "line": 2212,
       "unused": [
         "ht"
       ],
@@ -442,7 +454,7 @@
     {
       "name": "AnalyticOrbit.hasDerivAt_shift_expOrbit_general",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2218,
+      "line": 2346,
       "unused": [
         "ht"
       ],
@@ -453,7 +465,7 @@
     {
       "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1838,
+      "line": 1966,
       "unused": [
         "hh"
       ],
@@ -552,7 +564,7 @@
     {
       "name": "bisectInterval_sub_interval",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 219,
+      "line": 220,
       "unused": [
         "hle"
       ],
@@ -563,7 +575,7 @@
     {
       "name": "bisectStepsNeeded_mono",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 357,
+      "line": 358,
       "unused": [
         "hw"
       ],
@@ -581,6 +593,17 @@
       "total_hypotheses": 7,
       "confidence": "low",
       "proof_preview": "by      have hperm_inv : \u2200 \u03c3 : Equiv.Perm (Fin d), \u2200 i,       prob (\u03c3 i) = prob i := by     intro \u03c3 i     exact henv_axiom \u03c3 (fun k => heq (\u03c3 k) k) i      have "
+    },
+    {
+      "name": "bottom_eigenspace_is_T_invariant",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 524,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by   have hT := hsa.isSymmetric      set V := Submodule.span \u2102     (Set.range fun (j : Fin (k + 1)) =>       hT.eigenvectorBasis (rfl : Module.finrank \u2102 H = Mod"
     },
     {
       "name": "cluster_expansion_exponentialDecay",
@@ -638,6 +661,28 @@
       "proof_preview": "by   refine \u27e81, 0, 0, 0, 0, ?_\u27e9   intro x _ i      show |reluMLP 0 0 0 0 x i - ((0 : C((Fin n \u2192 \u211d), \u211d)) : (Fin n \u2192 \u211d) \u2192 \u211d) x| \u2264 \u03b5   simp [reluMLP, relu]   linar"
     },
     {
+      "name": "courantFischerValue_ge_top",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 1309,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by      set n := Module.finrank \u2102 H with hn_def   haveI : Nonempty { V : Submodule \u2102 H // Module.finrank \u2102 V = k + 1 + 1 } := by     refine \u27e8\u27e8Submodule.span \u2102  "
+    },
+    {
+      "name": "courantFischerValue_le_top",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 1066,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by      set V\u2080 : Submodule \u2102 H := Submodule.span \u2102     (Set.range fun (j : Fin ((k + 1) + 1)) =>       hsa.isSymmetric.eigenvectorBasis         (rfl : Module.fi"
+    },
+    {
       "name": "cybenkoMLP_eq_PL_of_le",
       "file": "PhysProof/Targets/NeuralVerification.lean",
       "line": 410,
@@ -693,6 +738,17 @@
       "proof_preview": "by   simp [diagonal, mulVec, dotProduct, Fintype.sum_prod_type]"
     },
     {
+      "name": "eigenvalues_in_bottom_range_le_top",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 484,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by            refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_      show Module.finrank \u2102 H - 1 - k \u2264 Module.f"
+    },
+    {
       "name": "energy_ratio",
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
       "line": 211,
@@ -713,6 +769,28 @@
       "total_hypotheses": 4,
       "confidence": "low",
       "proof_preview": "by      obtain \u27e8k, hk\u27e9 := pow_unbounded_of_one_lt ((C + 1) / \u03b5) (by norm_num : (1 : \u211d) < 4)      refine \u27e8k, ?_\u27e9      have h_pow_eq : (2 : \u211d)^(-(2 * k : \u2124)) = (4"
+    },
+    {
+      "name": "finrank_span_bottom_eigenvectors",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 428,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by   have hT : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa.isSymmetric         have h_inj : Function.Injective       (fun j : Fin (k + 1) =>         (\u27e8Module.finrank \u2102 H"
+    },
+    {
+      "name": "finrank_span_top_eigenvectors",
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "line": 1141,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by   have hT : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa.isSymmetric   have h_inj : Function.Injective       (fun j : Fin m =>         (\u27e8j, by omega\u27e9 : Fin (Module.fin"
     },
     {
       "name": "gapDetectorBitmap_correct",
@@ -1189,10 +1267,10 @@
     }
   ],
   "stats": {
-    "total_findings": 105,
+    "total_findings": 112,
     "findings_with_3plus": 7,
     "high_confidence": 20,
-    "low_confidence": 85,
+    "low_confidence": 92,
     "high_confidence_3plus": 3
   }
 }

@@ -23,6 +23,7 @@ auditDate: 2026-05-26
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # Courant-Fischer min-max for intermediate k
@@ -1501,3 +1502,11 @@ theorem courant_fischer_min_max
 #check @courantFischerValue
 
 end PhysProof.Analysis.Hermitian
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Analysis.Hermitian
+assert_no_sorry courant_fischer_min_max_base
+assert_no_sorry courant_fischer_min_max_step
+end PhysProof.Analysis.Hermitian
+-- ============================================================

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-25T20:04:08.864423",
+  "generated": "2026-05-26T15:37:10.150960",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 236,
+    "files_audited": 237,
     "files_with_findings": 8,
-    "files_clean": 228,
+    "files_clean": 229,
     "integrity_avg": 94
   },
   "findings": [
@@ -241,6 +241,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "id": "courant_fischer_min_max",
+      "label": "Courant-Fischer min-max",
+      "phase": 1,
+      "integrity": 60,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-05-26"
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
@@ -1722,7 +1732,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-05-25"
+      "auditDate": "2026-05-26"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1826,7 +1836,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-05-25"
+      "auditDate": "2026-05-26"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
