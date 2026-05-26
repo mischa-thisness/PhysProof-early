@@ -2889,6 +2889,47 @@ lemma AnalyticOrbit.expOrbit_eq_of_same_basepoint
   unfold AnalyticOrbit.expOrbit
   rw [AnalyticOrbit.seq_eq_of_same_basepoint o₁ o₂]
 
+/-- **Candidate orbit-evolution at an analytic vector** (s476, ST-A3,
+    Nelson Step 4 scaffolding).
+
+    For an unbounded operator `T`, a complex parameter `t : ℂ`, and a
+    proof `hx : AnalyticVector T x` that `x : H` is an analytic vector,
+    the candidate evolution value `candidateU t hx : H` is
+    `(Classical.choice hx).expOrbit t` — pick *any* orbit witnessing
+    analyticity at `x` and evaluate its `expOrbit t`.
+
+    The value does not depend on which orbit `Classical.choice`
+    extracts: orbit-uniqueness (`expOrbit_eq_of_same_basepoint`) makes
+    `candidateU` orbit-choice-independent. See `candidateU_eq` for the
+    characterization.
+
+    This is the per-vector scaffolding for the global candidate `U(t)`
+    map that Stone-reconstruction extends from the dense analytic
+    submodule to all of `H`. Charter Layer 1, Nelson Step 4
+    scaffolding. -/
+noncomputable def AnalyticVector.candidateU {T : UnboundedOperator H}
+    (t : ℂ) {x : H} (hx : AnalyticVector T x) : H :=
+  (Classical.choice hx).expOrbit t
+
+/-- **Characterization of `AnalyticVector.candidateU` via any orbit
+    witness** (s476, ST-A3, Nelson Step 4 scaffolding).
+
+    For any orbit `o : AnalyticOrbit T x`, the candidate value at the
+    induced analytic-vector witness `⟨o⟩ : AnalyticVector T x` equals
+    `o.expOrbit t`. The orbit-independence is realised here: even
+    though `Classical.choice` might extract a *different* orbit than
+    `o`, both produce the same `expOrbit t` value by
+    `AnalyticOrbit.expOrbit_eq_of_same_basepoint`.
+
+    This is the working lemma downstream proofs use to reduce
+    `candidateU` to concrete orbit machinery. Charter Layer 1,
+    Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.candidateU_eq {T : UnboundedOperator H} (t : ℂ)
+    {x : H} (o : AnalyticOrbit T x) :
+    AnalyticVector.candidateU t (⟨o⟩ : AnalyticVector T x) = o.expOrbit t := by
+  unfold AnalyticVector.candidateU
+  exact AnalyticOrbit.expOrbit_eq_of_same_basepoint _ o t
+
 end UnboundedOperator
 
 end PhysProof
@@ -2916,5 +2957,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_expOrbit_le_at_half_radius
 assert_no_sorry UnboundedOperator.AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum
 assert_no_sorry UnboundedOperator.AnalyticOrbit.seq_eq_of_same_basepoint
 assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_eq_of_same_basepoint
+assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_eq
 end PhysProof
 -- ============================================================
