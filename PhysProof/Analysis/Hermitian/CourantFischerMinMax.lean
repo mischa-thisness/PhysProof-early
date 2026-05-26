@@ -881,6 +881,32 @@ theorem re_inner_T_sum_eigenvectorBasis_self
     Complex.ofReal_im]
   ring
 
+/-- **Sub-helper: generic weighted-average ≤ max** (s476, ST-A8).
+
+For nonnegative weights `w_i` with positive total, the weighted average
+`Σ a_i w_i / Σ w_i` is bounded above by any upper bound on `a_i`.
+
+Direct from `Finset.sum_le_sum` (pointwise `a_i w_i ≤ M w_i`) and
+`div_le_iff` (positive denominator).
+
+Used in the Rayleigh-quotient assembly: with `a_i = λ_{idx i}` and
+`w_i = ‖c_i‖²`, weighted-average bound + `eigenvalues_in_bottom_range_le_top`
+gives `R(x) ≤ top eigenvalue` on the witness eigenspan.
+
+Charter Layer 1, ST-A8 inductive-step sub-helper. -/
+private lemma weighted_average_le_max
+    {ι : Type*} (s : Finset ι) (a w : ι → ℝ) (M : ℝ)
+    (h_a : ∀ i ∈ s, a i ≤ M) (h_w : ∀ i ∈ s, 0 ≤ w i)
+    (h_pos : 0 < ∑ i ∈ s, w i) :
+    (∑ i ∈ s, a i * w i) / (∑ i ∈ s, w i) ≤ M := by
+  rw [div_le_iff₀ h_pos]
+  calc (∑ i ∈ s, a i * w i)
+      ≤ ∑ i ∈ s, M * w i := by
+        apply Finset.sum_le_sum
+        intro i hi
+        exact mul_le_mul_of_nonneg_right (h_a i hi) (h_w i hi)
+    _ = M * ∑ i ∈ s, w i := by rw [← Finset.mul_sum]
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
