@@ -334,8 +334,37 @@ PROTOCOL
         echo "║  SESSION LOOP — iteration $ITER (warm restart)                ║"
         echo "╚══════════════════════════════════════════════════════════════╝"
 
-        # Check/generate journal for current session
-        CURRENT_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sed 's|JOURNAL/session-0*||; s|\.md$||' | grep -E '^[0-9]+$' | wc -l)
+        # Check/generate journal for current session.
+        #
+        # CURRENT_SESSION must reflect the session number that
+        # start-session.sh actually allocated, not the count of committed
+        # journals. The previous `wc -l` implementation was the root
+        # cause of the "sessions 469/470 lost their journals" pattern
+        # (see JOURNAL/session-470.md § "What we advanced" + JOURNAL/
+        # session-469.md preamble): `wc -l` returns 468 whenever the
+        # highest committed journal is session-468.md, so the loop
+        # asks `generate-auto-journal.py --session 468`, finds 468.md
+        # already exists, skips, and never creates a stub for session
+        # 469. End-session.sh subsequently has nothing to stage. The
+        # session counter in `.session-number` advances every iteration
+        # via start-session.sh, but the file system never catches up.
+        #
+        # Fix (s470): read `.session-number` (authoritative bookkeeping
+        # written by start-session.sh:88) when available; fall back to
+        # the previous `wc -l` heuristic only if the file is missing.
+        if [ -f .session-number ]; then
+            CURRENT_SESSION=$(cat .session-number 2>/dev/null \
+                | grep -E '^[0-9]+$' | head -1)
+        fi
+        if [ -z "${CURRENT_SESSION:-}" ]; then
+            # Fallback: max session number on disk (NOT count — `wc -l`
+            # was the original bug). Honest about non-contiguous gaps.
+            CURRENT_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null \
+                | sed 's|JOURNAL/session-0*||; s|\.md$||' \
+                | grep -E '^[0-9]+$' \
+                | sort -n | tail -1 || echo 1)
+            CURRENT_SESSION=${CURRENT_SESSION:-1}
+        fi
         EXPECTED_JOURNAL="JOURNAL/session-$(printf '%03d' "$CURRENT_SESSION").md"
         if [ ! -f "$EXPECTED_JOURNAL" ]; then
             echo ""
@@ -451,8 +480,22 @@ PROTOCOL
         echo "║  SESSION LOOP — final end (iteration $LOOP_ITERATION)            ║"
         echo "╚══════════════════════════════════════════════════════════════╝"
 
-        # Check/generate journal for current session
-        CURRENT_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sed 's|JOURNAL/session-0*||; s|\.md$||' | grep -E '^[0-9]+$' | wc -l)
+        # Check/generate journal for current session.
+        # s470: read `.session-number` (authoritative bookkeeping written
+        # by start-session.sh:88); fall back to max session-NNN on disk
+        # if missing. Same fix as the resume branch above — see that
+        # branch's comment block for the full failure mode.
+        if [ -f .session-number ]; then
+            CURRENT_SESSION=$(cat .session-number 2>/dev/null \
+                | grep -E '^[0-9]+$' | head -1)
+        fi
+        if [ -z "${CURRENT_SESSION:-}" ]; then
+            CURRENT_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null \
+                | sed 's|JOURNAL/session-0*||; s|\.md$||' \
+                | grep -E '^[0-9]+$' \
+                | sort -n | tail -1 || echo 1)
+            CURRENT_SESSION=${CURRENT_SESSION:-1}
+        fi
         EXPECTED_JOURNAL="JOURNAL/session-$(printf '%03d' "$CURRENT_SESSION").md"
         if [ ! -f "$EXPECTED_JOURNAL" ]; then
             echo ""
