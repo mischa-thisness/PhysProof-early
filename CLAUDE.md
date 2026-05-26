@@ -725,7 +725,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-25T18:59:18-06:00 -->
+<!-- Last updated: 2026-05-25T19:18:08-06:00 -->
 
 ## Current Project State
 
@@ -755,17 +755,16 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       468 sessions
+       470 sessions
 
 ### Next Priority
-### Previous predictions
+**Next session priorities (per the spawn-loop's refreshed prompt):**
 
-Session 467 closed with five plausible plays:
-1. Re-rate Curvature.lean — **DONE** (Agent A, +4 to 76)
-2. Killing form on Cartan plane — **DONE** (Agent B, 4 thm, K(T₃)=-3)
-3. Root vectors as complex eigenvectors — *deferred*
-4. dω exterior derivative discrete prototype — **DONE** (Agent C, 4 thm)
-5. Confidence frontier mechanical wins — **DONE** (Agents D/E/F/G, 11 companions across 4 files)
+1. **ST-A3 full** — the Stone-reconstruction extension-by-density.
+   Build a `candidateUnitary` function on `H` via `Classical.choice` on
+   analytic-vector orbit data; prove `‖candidateUnitary t x‖ ≤ M(t) ‖x‖`
+   on the dense core; extend by density to a bounded operator on H;
+   apply `stones_theorem_reverse` to get the generator. ~80 LOC, the
+   bridge between this session's bound and the full self-adjoint extension.
 
-Four of five predictions landed in one parallel hour. Root vectors as
-complex
+2. *
