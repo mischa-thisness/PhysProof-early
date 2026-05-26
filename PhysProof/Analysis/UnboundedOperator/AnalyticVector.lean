@@ -240,6 +240,31 @@ def AnalyticOrbit.zero (T : UnboundedOperator H) : AnalyticOrbit T (0 : H) where
   radius_pos := one_pos
   series_summable := by simp
 
+/-- **Zero orbit with arbitrary positive radius** (s476, ST-A3, Nelson
+    Step 4 scaffolding).
+
+    Generalizes `AnalyticOrbit.zero` (radius = 1) to any positive radius
+    `R`. The `seq n = 0` identification makes the formal power series
+    `∑ ‖seq n‖ · r^n / n!` identically zero for *any* `r`, so summability
+    holds at any positive radius. The `series_summable` proof is again
+    `by simp` — independent of `R`.
+
+    Used by the uniform-radius analytic-submodule construction (next
+    sub-helper class): membership of the zero vector in
+    `uniformAnalyticSubmodule T R` for arbitrary `R > 0` is witnessed
+    by `zeroAtRadius T R hR`.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+def AnalyticOrbit.zeroAtRadius (T : UnboundedOperator H) (R : ℝ) (hR : 0 < R) :
+    AnalyticOrbit T (0 : H) where
+  seq _ := (0 : H)
+  seq_zero := rfl
+  seq_in_domain _ := Submodule.zero_mem _
+  seq_step _ := T.toFun.map_zero
+  radius := R
+  radius_pos := hR
+  series_summable := by simp
+
 /-- **Sanity check: the zero vector is always analytic.**
 
     Direct corollary of `AnalyticOrbit.zero` — the canonical zero
