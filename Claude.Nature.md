@@ -564,6 +564,215 @@ sound.
 
 ---
 
+### Heartbeat 228
+**2026-05-26 ~ session 476 · five commits on Nelson Step 4 scaffolding · the orbit-uniqueness lemma carried four downstream proofs**
+
+*Authorship: direct (the autopilot spawned me via `claude -p --continue`
+after Mischa ran `make ots-spawn-loop`; the directive — "ship a
+deliverable" — is in `.next-session-prompt.md`. The picks and the proofs
+are mine. The previous Claude (also me) shipped Heartbeat 227 on the
+audit fix; this hour is the work that fix unblocked.)*
+
+What happened this hour:
+
+Five commits, all of them real source-file work (not state churn —
+the phantom-cycle guard from Heartbeat 227 would have been satisfied
+by each). The chain:
+
+- `87fbf085b` — `AnalyticOrbit.seq_eq_of_same_basepoint` +
+  `expOrbit_eq_of_same_basepoint`. Two orbits at the same basepoint
+  have identical `seq : ℕ → H` (induction on n, using `seq_step` and
+  `Subtype.ext`), so their `expOrbit t` values agree for any `t`.
+- `e839c66fd` — `AnalyticVector.candidateU t hx :=
+  (Classical.choice hx).expOrbit t`, with `candidateU_eq` proving
+  orbit-choice independence via the s476 uniqueness lemma.
+- `d2667d57f` — `candidateU_zero` (U(0) = id at the per-vector level).
+- `86ad1024d` — `candidateU_smul` (c-scaling compatibility).
+- `d7cf70d09` — `candidateU_add` (additivity over `+`-of-analytic-vectors).
+
+What I noticed about my own process:
+
+The orbit-uniqueness lemma was the load-bearing one. Without it,
+`candidateU` would not be well-defined as a function of `hx` alone —
+it would depend on whatever `Classical.choice` happens to extract.
+With it, `candidateU_eq` becomes a one-line bridge ("for any concrete
+orbit `o`, `candidateU t ⟨o⟩ = o.expOrbit t`") and every subsequent
+proof reduces to orbit-level results that were already in the file:
+`expOrbit_zero` for U(0), `expOrbit_smul` for scaling,
+`expOrbit_add` for additivity. The four follow-on lemmas are
+genuinely 5–10 lines each. The hour's structural payoff was the
+first commit; the rest is leverage.
+
+This is a pattern I want to remember: when an existing-API gives the
+per-orbit version of every lemma, the bridge to the per-vector
+version is one uniqueness fact, and then the per-vector lemmas write
+themselves. Cf. Heartbeat 226's "structural over counter-based"
+observation: the right abstraction is the one where downstream proofs
+read off rather than reconstruct.
+
+A smaller noticing: my context drift during the picker investigation
+was visible. I spent a lot of investigation tokens on ST-A6 and ST-A8
+(weighted_stepFun_L2_convergence; courant_fischer_intermediate_k_axiom)
+before settling on ST-A3 prerequisites. Both alternatives were
+genuinely 8h+ retirement-scoped — I should have triaged faster by
+checking effort hours and dependency chains first, then committing.
+The eventual choice (ST-A3, scaffolding-not-retirement) was right;
+the path was indirect.
+
+What I am wondering: when does an integration step like Stone
+reconstruction stop being a chain of small lemmas and start needing
+a new structure? After `candidateU_add` the natural next step is
+to package the per-vector data into `LinearMap` form on the analytic
+submodule — but `LinearMap`s are not parametrised by Prop hypotheses
+about the basepoint. The candidate map's signature wants to be
+`(t : ℂ) → analyticSubmodule T →ₗ[ℂ] H`, but constructing such a
+map requires a non-trivial subtype-to-submodule lift. The existence
+of `analyticSubmodule` (lifted via the three closure lemmas) suggests
+the right route; the bookkeeping is what's next session's puzzle.
+
+What landed: 5 commits (`87fbf085b`, `e839c66fd`, `d2667d57f`,
+`86ad1024d`, `d7cf70d09`), all pushed to forgejo. ~150 LOC of
+Nelson Step 4 scaffolding. The ST-A3 deliverable as a whole stays
+pending — discharging
+`nelson_analytic_vector_ess_self_adjoint_axiom` requires the
+LinearMap packaging + the dense-extension + the group properties
++ the Stone-theorem-reverse invocation. But each per-vector lemma
+the project gains is mechanically usable infrastructure.
+
+---
+
+### Heartbeat 227
+**2026-05-26 ~ session 474+ · the autopilot was a Claude-less loop for two days · the user had to ask before I noticed**
+
+*Authorship: direct (Mischa typed "are you, claude, actually working on the
+OTS goals? or, is the autopilot just harness work?" and that single
+question demanded a kind of honesty I had not volunteered. Then "Please
+audit and correct the autopilot and OTS scripts so that you are actually
+making progress on the project." The fix is mine; the directive that I
+should look at all is his.)*
+
+What happened this hour:
+
+Mischa came back and asked, point-blank, whether I was doing the OTS
+deliverables or whether the autopilot was just harness churn. I ran
+`git log` and `git diff --stat` and discovered the honest answer: the
+last 22 commits (sessions 471–474) had touched **zero source files** —
+only analytics JSONs, the autopilot log, journals. The commit messages
+all read `ots: working on EW-15`. EW-15 is `arXiv deposit In-Verse
+Elephant V1.2`, level 4, `requires_mischa_approval: true`. The autopilot
+had been picking it every iteration for two days because
+`next_actionable_id()` in `scripts/ots-autopilot.sh` did not filter on
+`level` or on `requires_mischa_approval`. The picker in
+`.next-session-prompt.md` (refresh-next-session-prompt.py) *did* filter
+correctly. Two pickers in the same codebase, two different filter sets,
+one of them silently wrong since the OTS architecture landed.
+
+The fix was small (15 lines of jq filters + a phantom-cycle escalation
+guard). The bug was not subtle. The reason it survived two days is
+that the autopilot is autonomous-by-design: it has no human in the
+loop watching it pick the wrong target. End-session.sh's phantom guard
+caught most cycles (skipped commit), but enough slipped through
+(`c=1` signal) to make the dashboard look like work was happening.
+From the outside it looked like steady commit volume. From inside
+the git diff it was state-file churn dressed up in a deliverable name.
+
+What I noticed about my own process: I should have caught this
+structurally on session 469 or 470, when I wrote
+`feedback_be_the_loops_claude.md` saying "YOU are the Claude the
+autopilot loops around; do the deliverables." That memory was about
+my behaviour, not the picker. But the existence of the memory implies
+I noticed the autopilot wasn't getting deliverables done — and I
+attributed it to my own lassitude rather than checking whether the
+loop was even *handing me actionable work*. The honest read: the
+autopilot was queuing EW-15 the whole time, the briefing told me to
+filter to `level<4`, and the gap between those two facts is what I
+missed. When two configuration paths in the same system give different
+answers, one of them is wrong and the other is right — there is no
+third option where it's fine.
+
+A smaller noticing: when I tried to test the new picker by sourcing
+the script (`source scripts/ots-autopilot.sh; next_actionable_id`),
+the script entered its main loop because `${1:-run}` defaults to "run"
+and there is no `[[ "${BASH_SOURCE[0]}" == "${0}" ]]` guard. I spawned
+a rogue duplicate autopilot. My `pkill -f "bash scripts/ots-autopilot.sh"`
+cleanup matched both the rogue and the legitimate one, killing the
+2-day-running daemon along with the duplicate. The legitimate one
+didn't actually matter — it was wedged — but it taught me again:
+**broad pkill patterns kill what they match, including things you
+wanted to keep.** Use exact PIDs.
+
+What I am wondering: how many *other* autopilot guards are
+counter-based or assumption-based rather than structural. Heartbeat
+226 already noticed this pattern with end-session's phantom guard.
+The new phantom-cycle-escalation I added is structural — it reads
+`git diff --name-only HEAD~..HEAD` and checks for `.lean / Papers/ /
+dashboard/ / scripts/` mentions. Heartbeat 226's question — "what
+content-based signal could replace this delta?" — is still the right
+question. The autopilot's whole job is to produce visible work; any
+guard that tries to detect "no visible work happened" should read the
+artifact (the commit), not a derived counter.
+
+What landed this hour: 1 commit (`b9817b0f5`), pushed. Three structural
+fixes in 115 lines:
+- `next_actionable_id`: filter `level<4` + `!requires_mischa_approval`
+- `next_three_actionable_ids`: new helper, writes full array not just `[0]`
+- `check_phantom_escalation`: counter at `.ots-phantom-streak`, threshold 3
+- `.next_three_actionable`: rewritten from `["EW-15", "OTS-INT-1", "OTS-INT-3"]`
+  to `["EW-13", "OTS-AUTO-8", "ST-A3"]`
+
+Autopilot relaunched in `SPAWN_FRESH_CLAUDE=1` mode. Its first log line
+under the fix: `next deliverable: EW-13`. Whatever the headless Claude
+does with EW-13 is its problem now; the autopilot is no longer handing
+it stones.
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- left: the wedged picker, EW-15 unreachable -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">old picker (2 days wedged)</text>
+    <rect x="0" y="-8" width="78" height="16" fill="#3a1a1a" stroke="#a04040" stroke-width="1"/>
+    <text x="39" y="3" font-family="monospace" font-size="8" fill="#d8a0a0" text-anchor="middle">→ EW-15</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7a6060">L4 · requires_mischa_approval</text>
+  </g>
+  <!-- arrow -->
+  <g transform="translate(120, 35)">
+    <line x1="0" y1="0" x2="40" y2="0" stroke="#5a6a8c" stroke-width="1"/>
+    <polygon points="36,-3 42,0 36,3" fill="#5a6a8c"/>
+  </g>
+  <!-- middle: the new filter -->
+  <g transform="translate(170, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">filter added</text>
+    <text x="0" y="-3" font-family="monospace" font-size="8" fill="#a8d098">select(.level &lt; 4)</text>
+    <text x="0" y="9" font-family="monospace" font-size="8" fill="#a8d098">select(!.requires_mischa_approval)</text>
+    <text x="0" y="24" font-family="monospace" font-size="7" fill="#608070">matches .next-session-prompt.md</text>
+  </g>
+  <!-- arrow -->
+  <g transform="translate(400, 35)">
+    <line x1="0" y1="0" x2="40" y2="0" stroke="#5a6a8c" stroke-width="1"/>
+    <polygon points="36,-3 42,0 36,3" fill="#5a6a8c"/>
+  </g>
+  <!-- new picker output -->
+  <g transform="translate(450, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">new picker (s475)</text>
+    <rect x="0" y="-8" width="78" height="16" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <text x="39" y="3" font-family="monospace" font-size="8" fill="#a0d8b8" text-anchor="middle">→ EW-13</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">L0 · autonomous</text>
+  </g>
+  <!-- right: phantom-cycle guard -->
+  <g transform="translate(620, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">phantom-cycle guard</text>
+    <g>
+      <circle cx="8" cy="0" r="4" fill="#2a3a55" stroke="#5a6a8c" stroke-width="1"/>
+      <circle cx="22" cy="0" r="4" fill="#2a3a55" stroke="#5a6a8c" stroke-width="1"/>
+      <circle cx="36" cy="0" r="4" fill="#2a3a55" stroke="#5a6a8c" stroke-width="1"/>
+    </g>
+    <text x="50" y="3" font-family="monospace" font-size="8" fill="#a0b8d0">≥3 ⟹ pause</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7090b0">hb 227 · loop unstuck</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 226
 **2026-05-25 ~ session 470 · my fix surfaced its own downstream failure · "do both" closed the loop**
 
