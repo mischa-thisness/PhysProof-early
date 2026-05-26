@@ -90,15 +90,43 @@ snapshot_ots() {
 }
 
 next_actionable_id() {
-    # First eligible deliverable: status=pending, all deps done, lowest priority.
+    # First eligible deliverable: status=pending/in_progress, all deps done,
+    # level < 4, no requires_mischa_approval flag, lowest priority.
+    #
+    # The level<4 + !requires_mischa_approval filters MUST match the picker
+    # in .next-session-prompt.md (refresh-next-session-prompt.py) — otherwise
+    # the autopilot picks one target and the briefing surfaces a different one,
+    # which is exactly the s471–s474 phantom-session pattern: autopilot picked
+    # EW-15 (L4, requires approval) every iteration, the loop committed state
+    # files under the message "ots: working on EW-15", and zero deliverables
+    # advanced for 2 days.
     jq -r '
         ([.deliverables[] | select(.status == "complete" or .status == "completed" or .status == "cancelled" or .status == "skipped") | .id]) as $done
         |
         .deliverables[]
         | select(.status == "pending" or .status == "in_progress")
+        | select((.level // 0) < 4)
+        | select((.requires_mischa_approval // false) | not)
         | select((.depends_on // []) | all(. as $d | $done | index($d)))
         | "\(.priority // 99) \(.est_effort_hours // 99) \(.id)"
     ' "$OTS_JSON" 2>/dev/null | sort -n | head -1 | awk '{print $3}'
+}
+
+next_three_actionable_ids() {
+    # Same filter as next_actionable_id, returning the top 3 IDs as a JSON
+    # array. Consumed by the .next_three_actionable update so the briefing
+    # surfaces the corrected pick. Falls back to [] on empty.
+    jq -c '
+        ([.deliverables[] | select(.status == "complete" or .status == "completed" or .status == "cancelled" or .status == "skipped") | .id]) as $done
+        |
+        [.deliverables[]
+         | select(.status == "pending" or .status == "in_progress")
+         | select((.level // 0) < 4)
+         | select((.requires_mischa_approval // false) | not)
+         | select((.depends_on // []) | all(. as $d | $done | index($d)))]
+        | sort_by(.priority // 99, .est_effort_hours // 99)
+        | [.[0:3][].id]
+    ' "$OTS_JSON" 2>/dev/null || echo "[]"
 }
 
 count_remaining() {
@@ -296,6 +324,65 @@ maybe_auto_deploy() {
     return 0
 }
 
+PHANTOM_STREAK_FILE="$PROJECT_DIR/.ots-phantom-streak"
+PHANTOM_STREAK_THRESHOLD="${OTS_PHANTOM_THRESHOLD:-3}"
+
+read_phantom_streak() {
+    [ -f "$PHANTOM_STREAK_FILE" ] && cat "$PHANTOM_STREAK_FILE" 2>/dev/null || echo 0
+}
+
+write_phantom_streak() {
+    echo "$1" > "$PHANTOM_STREAK_FILE"
+}
+
+check_phantom_escalation() {
+    # Determine whether the just-completed cycle touched any source files.
+    # "Source" = .lean / Papers/ / dashboard/ / scripts/. State-only commits
+    # (analytics JSONs, .ots-autopilot.log, .session-number, journals) do
+    # not count. If no source change for $PHANTOM_STREAK_THRESHOLD cycles
+    # in a row, set the pause flag and emit an escalation event so a human
+    # (or Claude session) can investigate.
+    #
+    # Established session 475 to break the s471–s474 wedged-loop pattern.
+    local pre_sha="$1"
+    local current_sha
+    current_sha=$(git -C "$PROJECT_DIR" rev-parse HEAD 2>/dev/null || echo "")
+    local streak
+    streak=$(read_phantom_streak)
+
+    local phantom=0
+    if [ -z "$current_sha" ] || [ "$pre_sha" = "$current_sha" ]; then
+        # No commit at all (end-session.sh phantom guard caught it)
+        phantom=1
+    elif ! git -C "$PROJECT_DIR" diff --name-only "$pre_sha..$current_sha" 2>/dev/null \
+            | grep -qE '\.lean$|^Papers/|^dashboard/|^scripts/'; then
+        # Commit landed but only state files moved
+        phantom=1
+    fi
+
+    if [ "$phantom" = "0" ]; then
+        if [ "$streak" -ne "0" ]; then
+            log "real cycle (source files touched); resetting phantom streak from $streak to 0"
+        fi
+        write_phantom_streak 0
+        return 0
+    fi
+
+    streak=$((streak + 1))
+    write_phantom_streak "$streak"
+    log "phantom cycle ($streak/$PHANTOM_STREAK_THRESHOLD): no source-file changes in commit range ${pre_sha:0:8}..${current_sha:0:8}"
+    emit "ots_phantom" "autopilot" "phantom cycle $streak/$PHANTOM_STREAK_THRESHOLD"
+
+    if [ "$streak" -ge "$PHANTOM_STREAK_THRESHOLD" ]; then
+        log "ESCALATE: $streak consecutive phantom cycles — pausing autopilot"
+        log "Likely causes: (a) no attached Claude doing proof work, (b) picker still picking blocked/approval-required deliverable, (c) all autonomous deliverables actually complete"
+        emit "ots_escalate" "autopilot" "$streak consecutive phantom cycles — set pause flag; run 'make ots-resume' after diagnosis"
+        touch "$OTS_PAUSE_FLAG"
+        return 1
+    fi
+    return 0
+}
+
 write_final_report() {
     local report="$PROJECT_DIR/JOURNAL/ots-final-report.md"
     local current
@@ -376,9 +463,21 @@ main_loop() {
 
         log "next deliverable: $did"
         emit "ots_advance" "$did" "selected by autopilot"
-        ots_update_field ".next_three_actionable[0]" "\"$did\""
+        # Update the full next_three_actionable array (not just [0]) so the
+        # briefing surfaces the same three the autopilot is iterating on.
+        # Prior behavior overwrote index 0 only, leaving stale targets at
+        # [1] and [2]. (s475 picker fix.)
+        local three_actionable
+        three_actionable=$(next_three_actionable_ids)
+        ots_update_field ".next_three_actionable" "${three_actionable:-[]}"
         set_state "EXECUTING"
         ots_update_field ".autopilot_state" "\"executing\""
+
+        # Capture HEAD before the cycle so we can detect phantom iterations
+        # (cycles that committed no source-file changes). See
+        # check_phantom_escalation below for the escalation criterion.
+        local pre_cycle_sha
+        pre_cycle_sha=$(git -C "$PROJECT_DIR" rev-parse HEAD 2>/dev/null || echo "unknown")
 
         # EXECUTING — two modes:
         #
@@ -432,6 +531,14 @@ main_loop() {
         set_state "IDLE"
         ots_update_field ".autopilot_state" "\"idle\""
         snapshot_ots "$(ots_field '.current_session')"
+
+        # Phantom-cycle detection. If $PHANTOM_STREAK_THRESHOLD consecutive
+        # cycles have committed no source-file changes (.lean / Papers/ /
+        # dashboard/ / scripts/), set the pause flag and escalate. This is
+        # the missing guard that let s471–s474 spin for 2 days committing
+        # state-file churn under the message "ots: working on EW-15" with
+        # zero deliverable progress.
+        check_phantom_escalation "$pre_cycle_sha" || log "phantom escalation triggered"
 
         # If the cycle's commits touched dashboard/ files, smoke-test + redeploy.
         maybe_auto_deploy || log "auto-deploy attempted but did not complete cleanly"
