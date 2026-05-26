@@ -351,16 +351,51 @@ theorem courant_fischer_min_max_step
     Module.End.HasEigenvalue (T : H →ₗ[ℂ] H)
       ((courantFischerValue T (k + 1) : ℝ) : ℂ) := by
   sorry
-  -- NOTE: ST-A8 inductive step (s476 scaffold). Plan: extract a unit
-  -- eigenvector v₀ for the smallest eigenvalue via
-  -- `LinearMap.IsSymmetric.hasEigenvector_eigenvectorBasis`; build the
-  -- restricted operator T' : (span v₀)ᗮ →L (span v₀)ᗮ via
-  -- `ContinuousLinearMap.comp` with the orthogonal projection and
-  -- inclusion; verify T' is self-adjoint (T preserves (span v₀)ᗮ
-  -- because T·v₀ ∈ span v₀, hence ⟪T x, v₀⟫ = ⟪x, T·v₀⟫ = 0 for
-  -- x ∈ (span v₀)ᗮ); apply induction hypothesis to T' at index k. The
-  -- subspace-monotonicity of inf-sup completes via Cauchy interlacing
-  -- (Reed-Simon IV, Lemma XIII.1.2).
+  -- NOTE: ST-A8 inductive step. The 5 sub-helpers above provide all
+  -- mathematical content needed; what's left is the recursion plumbing
+  -- + the Cauchy-interlacing inf-equality.
+  --
+  -- The blocker (h232): `induction k` in `courant_fischer_min_max` below
+  -- gives IH = "same T at smaller k", but the proof needs IH = "smaller
+  -- T (the restriction) at smaller k". Three viable restructure paths:
+  --
+  --   (A) Add an explicit IH parameter to this step lemma:
+  --       `(ih : ∀ {H' : Type _} [_ : NormedAddCommGroup H'] ..., ...)`
+  --       and pass it from the main theorem via `Nat.strong_induction`
+  --       on `finrank H`. Most direct; requires universe-polymorphic
+  --       IH binding.
+  --
+  --   (B) Rewrite `courant_fischer_min_max` as a single recursive
+  --       theorem with `termination_by Module.finrank ℂ H` and
+  --       `decreasing_by` showing `finrank (span v₀)ᗮ < finrank H`
+  --       (composes `finrank_orthogonal_span_singleton` with finrank
+  --       positivity). The step lemma is inlined.
+  --
+  --   (C) Bypass induction entirely: use `hT.eigenvectorBasis` to
+  --       exhibit an explicit eigenvalue `hT.eigenvalues hn i` for
+  --       `i = (finrank - 1) - k` (descending sort) and prove
+  --       `courantFischerValue T k = hT.eigenvalues hn i`. Then
+  --       `hT.hasEigenvalue_eigenvalues` closes directly. Pushes the
+  --       math into the inf-equality proof; uses the same 5
+  --       sub-helpers + the eigenvectorBasis decomposition of any
+  --       vector x = Σ cᵢ bᵢ.
+  --
+  -- Once the recursion is in place, the actual content of the step
+  -- proof composes:
+  --   selfAdjoint_invariant_orthogonalComplement_of_eigenvector
+  --     (T preserves (span v₀)ᗮ when v₀ is an eigenvector)
+  --   + finrank_orthogonal_span_singleton
+  --     (finrank ((span v₀)ᗮ) = finrank H - 1)
+  --   + isSymmetric_restrict_orthogonalComplement_of_eigenvector
+  --     (T.restrict is symmetric)
+  --   + IH on T' at index k
+  --   + hasEigenvalue_of_restrict_invariant
+  --     (lift eigenvalue back to T on H)
+  --   + Cauchy-interlacing inf-equality
+  --     (courantFischerValue T (k+1) = courantFischerValue T' k).
+  --
+  -- The Cauchy-interlacing piece is the remaining substantive math;
+  -- the other five pieces are sorry-free above.
 
 /-- **Courant-Fischer min-max (intermediate k).** For a self-adjoint
 operator `T` on a finite-dimensional complex Hilbert space `H`, the
