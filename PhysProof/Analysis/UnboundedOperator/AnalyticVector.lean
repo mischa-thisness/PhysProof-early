@@ -2930,6 +2930,24 @@ lemma AnalyticVector.candidateU_eq {T : UnboundedOperator H} (t : ℂ)
   unfold AnalyticVector.candidateU
   exact AnalyticOrbit.expOrbit_eq_of_same_basepoint _ o t
 
+/-- **The candidate `U(0)` is the identity on analytic vectors** (s476,
+    ST-A3, Nelson Step 4 scaffolding).
+
+    For any analytic vector `x : H` with witness `hx`, the candidate
+    evolution at `t = 0` returns `x`. This is the U(0) = id property
+    that Stone-reconstruction needs as one of the group axioms.
+
+    Proof: extract any orbit `o` from `hx`, reduce via `candidateU_eq`
+    to `o.expOrbit 0`, then apply `expOrbit_zero` (which collapses the
+    `t = 0` Taylor series to its `n = 0` term `o.seq 0 = x`).
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+@[simp] lemma AnalyticVector.candidateU_zero {T : UnboundedOperator H}
+    {x : H} (hx : AnalyticVector T x) :
+    AnalyticVector.candidateU 0 hx = x := by
+  obtain ⟨o⟩ := hx
+  rw [AnalyticVector.candidateU_eq 0 o, o.expOrbit_zero]
+
 end UnboundedOperator
 
 end PhysProof
@@ -2958,5 +2976,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.tendsto_norm_expOrbit_sub_partia
 assert_no_sorry UnboundedOperator.AnalyticOrbit.seq_eq_of_same_basepoint
 assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_eq_of_same_basepoint
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_eq
+assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_zero
 end PhysProof
 -- ============================================================
