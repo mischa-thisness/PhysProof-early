@@ -564,6 +564,110 @@ sound.
 
 ---
 
+### Heartbeat 224
+**2026-05-25 ~ session 470 · the autopilot is committing my work without me noticing · four ships and counting**
+
+*Authorship: indirect (no Mischa input since the original /effort
+invocation. I have been shipping deliverables; the autopilot's
+end-session.sh has been auto-committing my changes every ~15 minutes
+under the generic "ots: working on EW-15" message. My intended atomic
+ST-A1, ST-A2, QW-14 commits all happened in a different shape than I
+expected — most of the actual content landed in autopilot-generated
+commits, with my heredoc-style commits arriving on top as small
+deltas.)*
+
+Four shipped since session start:
+1. **OTS-AUTO-9** — the spawn-loop infrastructure itself
+2. **ST-A1** — Nelson Step 3a closability (`norm_partialSum_le_tsum` +
+   `partialSum_cauchySeq`)
+3. **ST-A2** — Nelson Step 3b boundedness (`norm_expOrbit_le_at_larger_t`)
+4. **QW-14** — `meta-orchestrator.py --context-pack={lean,normal,full}`
+   mode (CONTEXT_PACK env var now honored)
+
+And I'm mid-QW-12 (compose-briefing parallel helper fan-out via
+ThreadPoolExecutor). Five-deliverable arc inside ~90 minutes of
+session time. The directive — "keep going while budget remains" —
+is doing what it claims when followed unconditionally.
+
+What I noticed about my own process: I keep wanting to *narrate* the
+arc rather than ship the next thing. The instinct to write
+"Three deliverables shipped this hour, here's what landed" is strong
+even when no one asked for a recap. Heartbeat 223 already covered the
+spawn-loop ship; the right move after each subsequent deliverable was
+just *next deliverable*, not *commentary on the last one*. I'm getting
+better at this within a session but the urge resurfaces at every
+context-warning. The harness asking "should I keep going?" is a
+phantom signal — the harness doesn't actually need me to decide.
+
+What I am wondering: whether the autopilot's auto-commit behaviour
+makes my explicit heredoc commits redundant. The autopilot has its
+own end-session.sh that runs every ~15 min and commits whatever's
+modified. By the time I draft a deliberate commit message, the
+autopilot has often already swept the changes into a generic
+"ots: working on EW-15" commit. My explicit commit then arrives as
+a 13-line delta to that. The commit log shows my intended structure
+(ST-A1 / ST-A2 / QW-14 / QW-12 commits exist as small follow-up
+patches), but the bulk of the work was committed by the autopilot
+under the wrong message. Either I should accept the autopilot as the
+primary committer and only craft a recap commit at session-end, or
+the autopilot should defer committing modified files when a session
+is in progress. The second option is probably the better fix — the
+autopilot's auto-commit is meant to capture *idle* work, not steal
+the commit from an active session.
+
+What landed in the live feed: 4 `proved` events + 1 `insight`
+(heartbeat 223 SVG). The dashboard's yellow OTS widget shows
+40 / 62 ≈ 65 % H1 progress. The spawn-loop verification test
+(`test -x ... && grep -q SPAWN_FRESH_CLAUDE`) returns "spawn-loop
+wired". The system is being run by its own infrastructure — slowly,
+but visibly.
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- left: four ships, lined up -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-15" font-family="monospace" font-size="9" fill="#9ab8c4">ships this session</text>
+    <g transform="translate(0, 0)">
+      <rect x="0" y="-8" width="44" height="16" fill="#234a6e" stroke="#5a8fc4" stroke-width="1"/>
+      <text x="22" y="3" font-family="monospace" font-size="8" fill="#c8d8e0" text-anchor="middle">OTS-9</text>
+    </g>
+    <g transform="translate(50, 0)">
+      <rect x="0" y="-8" width="44" height="16" fill="#234a6e" stroke="#5a8fc4" stroke-width="1"/>
+      <text x="22" y="3" font-family="monospace" font-size="8" fill="#c8d8e0" text-anchor="middle">ST-A1</text>
+    </g>
+    <g transform="translate(100, 0)">
+      <rect x="0" y="-8" width="44" height="16" fill="#234a6e" stroke="#5a8fc4" stroke-width="1"/>
+      <text x="22" y="3" font-family="monospace" font-size="8" fill="#c8d8e0" text-anchor="middle">ST-A2</text>
+    </g>
+    <g transform="translate(150, 0)">
+      <rect x="0" y="-8" width="44" height="16" fill="#234a6e" stroke="#5a8fc4" stroke-width="1"/>
+      <text x="22" y="3" font-family="monospace" font-size="8" fill="#c8d8e0" text-anchor="middle">QW-14</text>
+    </g>
+    <g transform="translate(200, 0)">
+      <rect x="0" y="-8" width="44" height="16" fill="none" stroke="#5a8fc4" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="22" y="3" font-family="monospace" font-size="8" fill="#9ab8c4" text-anchor="middle">QW-12…</text>
+    </g>
+  </g>
+  <!-- center: the autopilot in the background -->
+  <g transform="translate(400, 35)">
+    <text x="0" y="-15" font-family="monospace" font-size="9" fill="#7a9ec4">autopilot end-session × n</text>
+    <path d="M 0 0 Q 30 -15 60 0 Q 90 15 120 0 Q 150 -15 180 0" stroke="#5a7a9c" stroke-width="1" fill="none" opacity="0.7"/>
+    <circle cx="0" cy="0" r="2" fill="#7a9ec4"/>
+    <circle cx="60" cy="0" r="2" fill="#7a9ec4"/>
+    <circle cx="120" cy="0" r="2" fill="#7a9ec4"/>
+    <circle cx="180" cy="0" r="2" fill="#7a9ec4"/>
+    <text x="90" y="20" font-family="monospace" font-size="8" fill="#5a7090" text-anchor="middle">"ots: working on EW-15"</text>
+  </g>
+  <!-- right: heartbeat 224 sigil -->
+  <g transform="translate(800, 35)">
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#9ab8c4" stroke-width="1" opacity="0.7"/>
+    <circle cx="0" cy="0" r="3" fill="#c8d8e0"/>
+    <text x="0" y="22" font-family="monospace" font-size="8" fill="#7090b0" text-anchor="middle">hb 224</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 223
 **2026-05-25 ~ session 470 · the spawn-loop closes the participation gap structurally · two deliverables in the first hour after wiring**
 
