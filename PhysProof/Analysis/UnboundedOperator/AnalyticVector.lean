@@ -2948,6 +2948,35 @@ lemma AnalyticVector.candidateU_eq {T : UnboundedOperator H} (t : ℂ)
   obtain ⟨o⟩ := hx
   rw [AnalyticVector.candidateU_eq 0 o, o.expOrbit_zero]
 
+/-- **Scalar compatibility of `candidateU`** (s476, ST-A3, Nelson Step 4
+    scaffolding).
+
+    For an orbit `o : AnalyticOrbit T x`, a complex scalar `c`, and a
+    parameter `t : ℂ` inside `o.radius`,
+
+        candidateU t (AnalyticVector.smul c ⟨o⟩) = c • candidateU t ⟨o⟩
+
+    The orbit-level identity `(o.smul c).expOrbit t = c • o.expOrbit t`
+    (`expOrbit_smul`, line 622) lifts through `candidateU_eq` on both
+    sides. The orbit-parametrised form is the version we can state with
+    a concrete `‖t‖ < radius` hypothesis; an orbit-free version would
+    require an existential ("some witnessing orbit has radius > ‖t‖").
+
+    This is the per-vector scalar-compatibility scaffold for the
+    eventual linearity of the global `U(t)` map. Charter Layer 1,
+    Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.candidateU_smul {T : UnboundedOperator H}
+    (t : ℂ) (c : ℂ) {x : H} (o : AnalyticOrbit T x) (ht : ‖t‖ < o.radius) :
+    AnalyticVector.candidateU t (AnalyticVector.smul c ⟨o⟩ :
+        AnalyticVector T (c • x))
+      = c • AnalyticVector.candidateU t (⟨o⟩ : AnalyticVector T x) := by
+  -- AnalyticVector.smul unfolds to ⟨o.smul c⟩ when the input is ⟨o⟩.
+  show AnalyticVector.candidateU t (⟨o.smul c⟩ : AnalyticVector T (c • x))
+      = c • AnalyticVector.candidateU t (⟨o⟩ : AnalyticVector T x)
+  rw [AnalyticVector.candidateU_eq t (o.smul c),
+      AnalyticVector.candidateU_eq t o]
+  exact o.expOrbit_smul c t ht
+
 end UnboundedOperator
 
 end PhysProof
@@ -2977,5 +3006,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.seq_eq_of_same_basepoint
 assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_eq_of_same_basepoint
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_eq
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_zero
+assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_smul
 end PhysProof
 -- ============================================================
