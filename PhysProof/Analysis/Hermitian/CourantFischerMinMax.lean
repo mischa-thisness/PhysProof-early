@@ -173,12 +173,19 @@ theorem courant_fischer_min_max_base
   --   - ≥ direction: for each 1-dim V, pick any nonzero v ∈ V; R(v) ≥
   --     the inf-over-nonzero in H, and the sup-over-nonzero in V ≥ R(v).
   --
-  -- Implementation note (s476 attempt 2): writing the inf-equality
-  -- requires careful ⨅/⨆ wrangling via `le_ciInf`/`ciInf_le` plus
-  -- boundedness witnesses for the Rayleigh quotient (which exists by
-  -- `bddAbove_rayleighQuotient`/the dual). Closed as a focused sorry
-  -- pending that wrangling — the proof reduces to `convert hMathlib`
-  -- after the inf-equality is in hand.
+  -- Implementation note (s476 attempt 3): the sub-helper
+  -- `rayleighQuotient_iSup_on_span_singleton` (above, sorry-free) does
+  -- the inner-sup half. The remaining step is the
+  -- iInf-over-1-dim-Submodule ↔ iInf-over-nonzero-vector reparameter:
+  --
+  --   ⨅ V : { V : Submodule ℂ H // finrank V = 1 }, R(generator of V)
+  --     = ⨅ x : { x : H // x ≠ 0 }, R(x)
+  --
+  -- via le_antisymm using `Submodule.span ℂ {x}` (1-dim by
+  -- `finrank_eq_one_iff_of_nonzero` whenever x ≠ 0) for the ≤
+  -- direction and any nonzero vector in V for the ≥ direction.
+  -- Closed as a focused sorry pending that reparameter; the proof
+  -- reduces to `convert hMathlib` after the inf-equality is in hand.
   sorry
 
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
