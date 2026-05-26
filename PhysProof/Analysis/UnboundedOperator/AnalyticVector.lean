@@ -3102,6 +3102,46 @@ lemma AnalyticVector.continuousOn_candidateU_on_ball
   rw [h_eq]
   exact o.continuousOn_expOrbit_ball
 
+/-- **Derivative of `candidateU` in `t`** (s476, ST-A3, Nelson Step 4
+    scaffolding).
+
+    For an orbit `o : AnalyticOrbit T x` and `t : ℂ` with
+    `‖t‖ < o.radius / 2`:
+
+        HasDerivAt (fun s ↦ candidateU s ⟨o⟩) ((o.shift).expOrbit t) t
+
+    The derivative at `t` equals the evolution of the shifted orbit
+    (whose basepoint is `T x = o.seq 1`) at the same `t`. This is the
+    Heisenberg-equation seed: with the `i` absorbed into the complex
+    parameter, `d/dt U(t) x = T (U(t) x)` at the orbit-shifted basepoint.
+
+    **Proof.** `candidateU s ⟨o⟩ = o.expOrbit s` pointwise (via
+    `candidateU_eq` + `funext`), so the candidateU function literally
+    equals `o.expOrbit` as a function. The existing
+    `hasDerivAt_expOrbit_general` (line 2084, s439) discharges directly.
+
+    **Significance.** The differentiability of the candidate `U(t)` in
+    `t` is one of the structural facts that, together with the group
+    property and unitarity, eventually identifies the generator of the
+    one-parameter group as `i · T` (closure of `T`). The half-radius
+    domain `‖t‖ < o.radius / 2` is the standard Nelson convention
+    (each derivative consumes a factor of 2 in convergence radius).
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.hasDerivAt_candidateU
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius / 2) :
+    HasDerivAt
+      (fun s : ℂ => AnalyticVector.candidateU s (⟨o⟩ : AnalyticVector T x))
+      ((o.shift).expOrbit t) t := by
+  have h_eq :
+      (fun s : ℂ => AnalyticVector.candidateU s (⟨o⟩ : AnalyticVector T x))
+        = o.expOrbit := by
+    funext s
+    exact AnalyticVector.candidateU_eq s o
+  rw [h_eq]
+  exact o.hasDerivAt_expOrbit_general t ht
+
 end UnboundedOperator
 
 end PhysProof
@@ -3136,5 +3176,6 @@ assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_add
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_norm_le_at_half_radius
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_zero_vector
 assert_no_sorry UnboundedOperator.AnalyticVector.continuousOn_candidateU_on_ball
+assert_no_sorry UnboundedOperator.AnalyticVector.hasDerivAt_candidateU
 end PhysProof
 -- ============================================================
