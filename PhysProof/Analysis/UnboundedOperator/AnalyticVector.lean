@@ -2680,6 +2680,71 @@ lemma AnalyticOrbit.norm_expOrbit_le_at_larger_t
   apply div_le_div_of_nonneg_right _ h_fact_pos.le
   exact mul_le_mul_of_nonneg_left h_pow_le h_norm_nn
 
+/-- **Uniform-in-t operator-norm bound at half radius** (s470, ST-A3,
+    Nelson Step 4 scaffolding).
+
+    For every analytic orbit `o`, every `t : ℂ` with `‖t‖ ≤ o.radius / 2`,
+
+        ‖o.expOrbit t‖ ≤ ∑' n, ‖o.seq n‖ · (o.radius / 2)ⁿ / n!
+
+    The right-hand side is a *fixed* constant depending only on the orbit
+    (specifically, the absolute-series of the orbit evaluated at the
+    half-radius reference point). The bound holds uniformly for every
+    `t` in the closed half-radius ball, giving an operator-norm-style
+    statement on the analytic-vector core.
+
+    Specialised form of `norm_expOrbit_le_at_larger_t` at the canonical
+    reference scale `t₂ = o.radius / 2`. The half-radius choice is
+    arbitrary — any fixed `t₂ < o.radius` would work — but `radius/2`
+    is the standard convention in Reed-Simon's Stone-reconstruction
+    treatment and matches the `shift_radius` recurrence used elsewhere
+    in this file.
+
+    **Significance for Stone reconstruction.** The candidate unitary
+    `U(t)` from the analytic core must satisfy a uniform-in-t operator-
+    norm bound on neighbourhoods of zero for the strong continuity
+    argument (and ultimately the Stone-theorem-reverse invocation).
+    This lemma is the per-orbit version of that bound; combined with
+    density of the analytic-vector core
+    (`HasDenseAnalyticVectors T`), the global U(t) inherits a uniform
+    operator-norm bound on `‖t‖ ≤ R/2` for the radius `R` of an
+    appropriate orbit covering.
+
+    **Proof.** Direct corollary of `norm_expOrbit_le_at_larger_t` at
+    `t₂ = (o.radius / 2 : ℝ) • (1 : ℂ)`. The `‖t₂‖ < o.radius` is
+    `radius/2 < radius` for positive radius; the `‖t₁‖ ≤ ‖t₂‖` is
+    the half-radius hypothesis on `t`.
+
+    Charter Layer 1, Nelson Step 4 (Stone reconstruction) scaffolding. -/
+lemma AnalyticOrbit.norm_expOrbit_le_at_half_radius
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    {t : ℂ} (ht : ‖t‖ ≤ o.radius / 2) :
+    ‖o.expOrbit t‖
+        ≤ ∑' n : ℕ,
+            ‖o.seq n‖ * (o.radius / 2) ^ n / (Nat.factorial n : ℝ) := by
+  -- Construct the reference scalar `t₂ : ℂ` with `‖t₂‖ = o.radius/2`.
+  -- Use the direct ℝ → ℂ coercion (`Complex.ofReal`) to avoid the
+  -- scoped-vs-canonical `SMul ℝ ℂ` hazard from PROOF-PATTERNS.md.
+  set R : ℝ := o.radius with hR_def
+  have hR_pos : 0 < R := o.radius_pos
+  have hR2_pos : (0 : ℝ) < R / 2 := by positivity
+  set t₂ : ℂ := ((R / 2 : ℝ) : ℂ) with ht2_def
+  -- Norm of `t₂`: `‖((R/2 : ℝ) : ℂ)‖ = |R/2| = R/2`.
+  have h_norm_t2 : ‖t₂‖ = R / 2 := by
+    rw [ht2_def, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hR2_pos]
+  -- `‖t‖ ≤ ‖t₂‖`: rewrite the RHS using `h_norm_t2`.
+  have h_le : ‖t‖ ≤ ‖t₂‖ := h_norm_t2 ▸ ht
+  -- `‖t₂‖ < R`: `R/2 < R` since `R > 0`.
+  have h_lt : ‖t₂‖ < o.radius := by
+    rw [h_norm_t2]
+    have : R / 2 < R := by linarith
+    exact this
+  -- Apply the monotonicity bound.
+  have h_bound := o.norm_expOrbit_le_at_larger_t h_le h_lt
+  -- Rewrite the RHS to use `R / 2` (= `‖t₂‖`) directly.
+  rw [h_norm_t2] at h_bound
+  exact h_bound
+
 /-- **The partial-sum approximation error tends to 0** (s453, iter 6).
 
     For every analytic orbit `o` and every `t : ℂ` with `‖t‖ < o.radius`,
@@ -2790,6 +2855,7 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_partialSum_le
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_partialSum_le_tsum
 assert_no_sorry UnboundedOperator.AnalyticOrbit.partialSum_cauchySeq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_expOrbit_le_at_larger_t
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_expOrbit_le_at_half_radius
 assert_no_sorry UnboundedOperator.AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum
 end PhysProof
 -- ============================================================
