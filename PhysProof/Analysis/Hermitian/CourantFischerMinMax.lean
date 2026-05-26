@@ -287,6 +287,24 @@ theorem finrank_orthogonal_span_singleton
     simp [finrank_span_singleton hv₀]
   omega
 
+/-- **Sub-helper for the inductive step.** The restriction of a
+self-adjoint `T` to the orthogonal complement of the span of one
+of its eigenvectors is itself symmetric (i.e., self-adjoint in the
+`LinearMap.IsSymmetric` sense). Composes
+`selfAdjoint_invariant_orthogonalComplement_of_eigenvector` (the
+invariance fact) with Mathlib's
+`LinearMap.IsSymmetric.restrict_invariant`. -/
+theorem isSymmetric_restrict_orthogonalComplement_of_eigenvector
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T)
+    {v₀ : H} {μ : ℂ} (hev : T v₀ = μ • v₀) :
+    LinearMap.IsSymmetric
+      ((T : H →ₗ[ℂ] H).restrict
+        (p := (Submodule.span ℂ ({v₀} : Set H))ᗮ)
+        (fun _ hx =>
+          selfAdjoint_invariant_orthogonalComplement_of_eigenvector
+            T hsa hev hx)) :=
+  hsa.isSymmetric.restrict_invariant _
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
