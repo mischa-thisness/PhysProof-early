@@ -795,6 +795,45 @@ theorem inner_T_sum_eigenvectorBasis_self
     (hT.eigenvectorBasis _).orthonormal.comp _ h_inj
   exact h_orth.inner_sum _ _ s
 
+/-- **Sub-helper: `‖Σ c_i • e_{idx i}‖² = Σ ‖c_i‖²`** (s476, ST-A8).
+
+The Parseval norm-square identity for a finite linear combination of
+eigenvectorBasis elements over an injective indexing. Directly from
+`inner_sum_eigenvectorBasis_self` (Parseval inner product) combined with
+`inner_self_eq_norm_sq` (`‖x‖² = re ⟨x, x⟩`) and `RCLike.conj_mul`
+(`conj z * z = ‖z‖²`).
+
+Chain:
+  `‖Σ c_i v_i‖²`
+  = `re ⟨Σ c_i v_i, Σ c_i v_i⟩`               (inner_self_eq_norm_sq, reversed)
+  = `re (Σ (conj c_i) * c_i)`                  (inner_sum_eigenvectorBasis_self)
+  = `Σ re ((conj c_i) * c_i)`                  (`map_sum` on `RCLike.re`)
+  = `Σ re (((‖c_i‖² : ℝ) : ℂ))`                (`RCLike.conj_mul`)
+  = `Σ ‖c_i‖²`                                 (`RCLike.ofReal_re`)
+
+Provides `‖x‖²` for `x` in the witness eigenspan — the denominator of
+the Rayleigh quotient that downstream proofs reduce to `Σ ‖c_i‖²`.
+
+Charter Layer 1, ST-A8 inductive-step sub-helper. -/
+theorem norm_sq_sum_eigenvectorBasis
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T)
+    {ι : Type*} (s : Finset ι)
+    (idx : ι → Fin (Module.finrank ℂ H))
+    (h_inj : Function.Injective idx)
+    (c : ι → ℂ) :
+    ‖∑ i ∈ s, c i • hsa.isSymmetric.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i)‖ ^ 2
+      = ∑ i ∈ s, ‖c i‖ ^ 2 := by
+  have hT := hsa.isSymmetric
+  -- ‖x‖² = re ⟨x, x⟩ via the InnerProductSpace class field.
+  rw [@InnerProductSpace.norm_sq_eq_re_inner ℂ H _ _ _ _,
+      inner_sum_eigenvectorBasis_self T hsa s idx h_inj c]
+  -- re (Σ conj(c_i) * c_i) = Σ re (conj(c_i) * c_i) = Σ ‖c_i‖²
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  -- conj(c_i) * c_i = (↑‖c_i‖)² (cast to ℂ); re of that cast = ‖c_i‖².
+  simp [RCLike.conj_mul, ← Complex.ofReal_pow]
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
