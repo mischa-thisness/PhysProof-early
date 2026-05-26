@@ -1261,6 +1261,38 @@ theorem rayleighQuotient_top_witness_ge_bottom
   rw [ContinuousLinearMap.reApplyInnerSelf_apply, h_num, h_norm_sq]
   exact weighted_average_ge_min Finset.univ _ _ _ h_bound h_nn h_pos
 
+/-- **Generalization: Rayleigh quotient of any nonzero `x` in the
+top-`m` eigenspan is bounded below by the smallest eigenvalue in the
+range** (s476, ST-A8 ≥ direction).
+
+Mirror of `rayleighQuotient_le_top_on_bottom_eigenspan`. Bridges from
+the explicit-coefficient version (`rayleighQuotient_top_witness_ge_bottom`)
+to the general-membership form via `Submodule.mem_span_range_iff_exists_fun`.
+
+Charter Layer 1, ST-A8 ≥ direction sub-helper. -/
+theorem rayleighQuotient_ge_bottom_on_top_eigenspan
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (m : ℕ)
+    (hm : m ≤ Module.finrank ℂ H) (hm_pos : 0 < m)
+    {x : H}
+    (hx_mem : x ∈ Submodule.span ℂ
+      (Set.range fun (j : Fin m) =>
+        hsa.isSymmetric.eigenvectorBasis
+          (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+          ⟨j, by omega⟩))
+    (hx_ne : x ≠ 0) :
+    hsa.isSymmetric.eigenvalues
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨m - 1, by omega⟩
+      ≤ T.rayleighQuotient x := by
+  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp hx_mem
+  rw [← hc]
+  have hx_sum_ne :
+      (∑ j : Fin m, c j • hsa.isSymmetric.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨j, by omega⟩) ≠ 0 := by
+    rw [hc]; exact hx_ne
+  exact rayleighQuotient_top_witness_ge_bottom T hsa m hm hm_pos c hx_sum_ne
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
