@@ -126,8 +126,31 @@ def read_section(name: str, fallback: str = "") -> str:
     return fallback
 
 
-def run_helper(script: str, *args: str, timeout: int = 30) -> str:
-    """Run a Python helper; return stdout. Never raise — degrade to '(helper failed)'."""
+# QW-12 (session 470): parallel helper fan-out cache.
+#
+# compose-briefing.py invokes ~20 helper scripts via run_helper() to
+# assemble section content. Each helper takes seconds; running them
+# serially adds wall-clock latency to every briefing compose. Several
+# helpers (`papers-coverage-audit.py`, `briefing-self-audit.py`,
+# `cross-session-digest.py`) are individually 5-30s.
+#
+# warmup_helpers_parallel() pre-runs a list of expected helpers
+# concurrently via ThreadPoolExecutor (threads suit I/O-bound subprocess
+# work; ProcessPoolExecutor's overhead doesn't help here because each
+# call already forks a python3 subprocess). Results are cached by
+# (script, args) key; subsequent run_helper() calls return the cached
+# stdout instantly.
+#
+# The cache is per-invocation (not persisted). Helpers not pre-warmed
+# fall through to the original serial path — no behaviour change for
+# unwarmed callers.
+_HELPER_CACHE: Dict[Tuple[str, Tuple[str, ...]], str] = {}
+
+
+def _execute_helper(script: str, args: Tuple[str, ...], timeout: int) -> str:
+    """The serial executor extracted as a private helper so both
+    `run_helper` and `warmup_helpers_parallel` share a single
+    code path for the actual subprocess invocation + error handling."""
     cmd = ["python3", str(PROJECT_DIR / "scripts" / script), *args]
     try:
         r = subprocess.run(
@@ -148,6 +171,69 @@ def run_helper(script: str, *args: str, timeout: int = 30) -> str:
         return f"_(helper `{script}` not installed)_"
     except Exception as exc:
         return f"_(helper `{script}` crashed: {exc})_"
+
+
+def warmup_helpers_parallel(
+    helpers: List[Tuple[str, Tuple[str, ...], int]],
+    max_workers: int = 6,
+) -> Dict[Tuple[str, Tuple[str, ...]], str]:
+    """Run multiple helpers concurrently; populate `_HELPER_CACHE`.
+
+    Each element of `helpers` is `(script, args_tuple, timeout)`. Use
+    threads because the per-helper work is I/O-bound (subprocess wait).
+    `max_workers` defaults to 6 to match the project's parallel-agent
+    sweet spot from `docs/PARALLEL-SESSIONS.md`.
+
+    Honours the `BRIEFING_NO_PARALLEL=1` env var as a kill-switch: when
+    set, warmup degrades to a serial loop so users can isolate parallel-
+    related issues. Subsequent `run_helper` calls behave identically
+    either way (the cache is populated; only the wall-clock differs).
+    """
+    if not helpers:
+        return {}
+    # Kill-switch: fall back to serial when explicitly requested.
+    if os.environ.get("BRIEFING_NO_PARALLEL"):
+        for script, args, timeout in helpers:
+            _HELPER_CACHE[(script, tuple(args))] = _execute_helper(
+                script, tuple(args), timeout)
+        return dict(_HELPER_CACHE)
+
+    # Local import so the module loads cleanly even on python distros
+    # that lack concurrent.futures (none do these days, but the import
+    # being local also pinpoints the dependency for readers).
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    workers = min(max_workers, len(helpers))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {
+            pool.submit(_execute_helper, script, tuple(args), timeout):
+                (script, tuple(args))
+            for script, args, timeout in helpers
+        }
+        for fut in as_completed(futures):
+            key = futures[fut]
+            try:
+                _HELPER_CACHE[key] = fut.result()
+            except Exception as exc:
+                _HELPER_CACHE[key] = f"_(helper crashed in pool: {exc})_"
+    return dict(_HELPER_CACHE)
+
+
+def run_helper(script: str, *args: str, timeout: int = 30) -> str:
+    """Run a Python helper; return stdout. Never raise — degrade to '(helper failed)'.
+
+    QW-12 (session 470): cache-first. If a previous
+    `warmup_helpers_parallel` call pre-ran this `(script, args)` pair,
+    return the cached stdout instantly. Otherwise fall through to a
+    serial subprocess (original behaviour preserved)."""
+    key = (script, tuple(args))
+    cached = _HELPER_CACHE.get(key)
+    if cached is not None:
+        return cached
+    result = _execute_helper(script, tuple(args), timeout)
+    # Populate cache so a second call within this invocation is free.
+    _HELPER_CACHE[key] = result
+    return result
 
 
 def fingerprint(text: str) -> str:
