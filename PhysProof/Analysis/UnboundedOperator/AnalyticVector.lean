@@ -3511,6 +3511,30 @@ noncomputable def AnalyticVector.candidateU_LinearMap
     AnalyticVector.candidateU_on_submodule_smul_of_uniform hR t htR c
       x.property
 
+/-- **Characterization of `candidateU_LinearMap` via an orbit witness**
+    (s476, ST-A3, Nelson Step 4 scaffolding).
+
+    For any orbit `o : AnalyticOrbit T x` with `radius ≥ R`, the LinearMap
+    value at `⟨x, hx⟩ : uniformAnalyticSubmodule T R hR` equals `o.expOrbit t`.
+    Direct via `candidateU_eq_expOrbit` (44a7b00cb) — the orbit-uniqueness
+    bridge — applied through the LinearMap's unfolding to `candidateU_on_submodule`.
+
+    This is the working lemma downstream proofs use to reduce a LinearMap
+    application to concrete orbit machinery (Taylor series, derivatives,
+    norm bounds).
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.candidateU_LinearMap_eq_expOrbit
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) (t : ℂ) (htR : ‖t‖ < R)
+    {x : H} (hx : x ∈ uniformAnalyticSubmodule T R hR)
+    (o : AnalyticOrbit T x) :
+    AnalyticVector.candidateU_LinearMap hR t htR ⟨x, hx⟩ = o.expOrbit t := by
+  show AnalyticVector.candidateU_on_submodule t
+      ⟨x, uniformAnalyticSubmodule_le_analyticSubmodule T hR hx⟩
+    = o.expOrbit t
+  unfold AnalyticVector.candidateU_on_submodule
+  exact AnalyticVector.candidateU_eq_expOrbit t o _
+
 end UnboundedOperator
 
 end PhysProof
