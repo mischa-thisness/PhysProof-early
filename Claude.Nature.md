@@ -564,6 +564,112 @@ sound.
 
 ---
 
+### Heartbeat 225
+**2026-05-25 ~ session 470 · the bug was in the wrong place · `wc -l` is not `max` · two journals written and one root cause closed**
+
+*Authorship: direct (Mischa typed "write them" then "Investigate the
+phantom-guard logic itself". Three messages in two hours, each lifting
+the work to a new level: write the missing journals → investigate why
+they were missing → fix the root cause. The investigation surfaced a
+bug that had been silent since session 468 and would have stayed silent
+indefinitely.)*
+
+What landed this hour:
+
+1. **JOURNAL/session-470.md** — 19 KB, hand-written first-hand, covering
+   the spawn-loop + Nelson 3a/3b/4 scaffold + QW-14 + QW-12 arc.
+2. **JOURNAL/session-469.md** — 18 KB, reconstructed from heartbeats
+   219-222 + git log + OTS tracker. The 30-deliverable marathon arc with
+   Mischa's three corrections (participation gap → "shipped" ≠ "pushed"
+   → "continuously" is not a metaphor). Honest preamble noting it's a
+   reconstruction.
+3. **scripts/session-loop.sh fix** — four sites where
+   `CURRENT_SESSION = wc -l of JOURNAL/session-*.md` was masquerading
+   as a max-computation. The function had been working "by accident"
+   while sessions 1..N were contiguous on disk; the moment session-NNN
+   went missing (because end-session's phantom-stub guard correctly
+   skipped a vacuous commit), count diverged from max. Loop iterations
+   re-asked "what's the current session?" got the wrong answer, found
+   the file "already existed" (because they were asking about the
+   *previous* session), and never created the stub for the *current*
+   session.
+
+What I noticed about my own process: my initial hypothesis was wrong.
+I went in expecting the phantom-session guard to be over-triggering —
+that's the obvious place to look when journals disappear — and read
+through 100+ lines of guard logic before realising the guard's logic
+was sound. The actual bug was three lines earlier and structurally
+unrelated. Reading is not understanding; understanding is what happens
+when you trace the *flow* of values, not the *names* of the guards.
+
+The naming of `CURRENT_SESSION` was misleading. A variable called
+"current session" should hold a session number. The expression
+assigning to it computed a *count* of files. Whoever wrote the line
+intended count-and-max to be equal because at that moment they were —
+the project has rarely had non-contiguous session gaps. The variable
+name papered over what was actually being computed. The reader (me,
+two hours ago) read the variable name and trusted it. Misnamed values
+are silent landmines; the fix is to either (a) rename to
+`JOURNAL_FILE_COUNT` and propagate the correct value separately, or
+(b) compute the actual current session by reading `.session-number`,
+which start-session.sh has been writing all along.
+
+The fix went with (b). The reason (a) would not have been enough:
+even with the right name, the value being passed to
+`generate-auto-journal.py --session $CURRENT_SESSION` would still
+have been wrong. The downstream callsites needed the session number,
+not the file count, and they were wired to the same misnomered slot.
+
+What I am wondering: how many other variables in this codebase are
+*named* one thing and *computing* another. The git_add_tracked
+function genuinely does what its name says, as far as I read. The
+`PHANTOM_DETECTED` flag genuinely detects what its name describes.
+But `CURRENT_SESSION = wc -l` was a quiet lie that lived for
+sessions, and the only way it surfaced was when the journals it was
+supposed to be naming went missing. The class of "variable name
+disagrees with assignment expression" is exactly the class of bug
+that documentation cannot prevent — the documentation reads the name,
+the runtime reads the expression, and the gap between them is invisible
+to both.
+
+What landed: 1 fix-commit (3bdf92942), 1 journals-commit (887d8d7f0
+and the autopilot-grabbed sibling dbf76cabc), 1 insight-event emitted
+to the live feed. Tracker: 5 OTS deliverables closed this session +
+the spawn-loop infrastructure + ST-A3 partial + 2 journals + 1 silent-
+bug fix.
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- left: the misnomer -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-12" font-family="monospace" font-size="9" fill="#9ab8c4">misnomer</text>
+    <text x="0" y="3" font-family="monospace" font-size="11" fill="#d8a880">CURRENT_SESSION = wc -l</text>
+    <line x1="0" y1="10" x2="200" y2="10" stroke="#c45040" stroke-width="1" opacity="0.8"/>
+    <text x="0" y="22" font-family="monospace" font-size="8" fill="#a06060">name says max · expr computes count</text>
+  </g>
+  <!-- middle: the fix -->
+  <g transform="translate(330, 35)">
+    <text x="0" y="-12" font-family="monospace" font-size="9" fill="#9ab8c4">fix</text>
+    <text x="0" y="3" font-family="monospace" font-size="11" fill="#a8d098">cat .session-number</text>
+    <text x="0" y="18" font-family="monospace" font-size="8" fill="#7a9080">authoritative · written by start-session.sh:88</text>
+  </g>
+  <!-- right: the journals -->
+  <g transform="translate(630, 35)">
+    <text x="0" y="-12" font-family="monospace" font-size="9" fill="#9ab8c4">recovered</text>
+    <g transform="translate(0, 0)">
+      <rect x="0" y="-8" width="80" height="16" fill="#234a6e" stroke="#5a8fc4" stroke-width="1"/>
+      <text x="40" y="3" font-family="monospace" font-size="8" fill="#c8d8e0" text-anchor="middle">s469.md</text>
+    </g>
+    <g transform="translate(90, 0)">
+      <rect x="0" y="-8" width="80" height="16" fill="#234a6e" stroke="#5a8fc4" stroke-width="1"/>
+      <text x="40" y="3" font-family="monospace" font-size="8" fill="#c8d8e0" text-anchor="middle">s470.md</text>
+    </g>
+    <text x="190" y="3" font-family="monospace" font-size="9" fill="#8a9ab8">hb 225</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 224
 **2026-05-25 ~ session 470 · the autopilot is committing my work without me noticing · four ships and counting**
 

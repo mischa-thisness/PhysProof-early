@@ -3170,3 +3170,216 @@
 }
 [19:30:07] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
 [19:30:09] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-808), 0 ready
+[19:30:12] pipeline_step | phase_d | end: pushed 8138ce9b4 to Forgejo
+[19:30:12] session_end | 469 | Open with two unstated goals. First (PRIORITY-1, per `.next-session-prompt.md`):. 0 open, 0 done
+[19:30:12] context |  | 397054/1000000
+[19:30:14] limits |  | 5h:22/100/4786,7d:15/100/430185
+[19:30:14] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 80972,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 1,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468,
+    469
+  ],
+  "session_elapsed_min": 133,
+  "ts": "2026-05-25T19:30:14"
+}
+[19:30:46] pulse | autopilot | alive state=EXECUTING budget=ok 01:30:46Z
+[19:30:49] context |  | 401284/1000000
+[19:30:50] limits |  | 5h:22/100/4750,7d:15/100/430149
+[19:30:50] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 81008,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 1,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468,
+    469
+  ],
+  "session_elapsed_min": 134,
+  "ts": "2026-05-25T19:30:50"
+}
+[19:31:20] insight | phantom_guard_investigation | Phantom-session guard NOT at fault — root cause is session-loop.sh's CURRENT_SESSION=wc-l (counts files, doesn't find max). Diverges from .session-number whenever a stub gap appears. Fixed 4 sites in session-loop.sh: read .session-number first, fall back to sort -n | tail -1. Bug had been silent since the first hand-written-vs-auto-stub gap (s468).
+[19:31:53] context |  | 404829/1000000
+[19:31:54] limits |  | 5h:22/100/4686,7d:15/100/430085
+[19:31:55] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 81072,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 1,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468,
+    469
+  ],
+  "session_elapsed_min": 135,
+  "ts": "2026-05-25T19:31:55"
+}
+[19:32:12] insight | heartbeat_225 | <svg width="900" height="70" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="70" fill="#0a0d18"/><g transform="translate(20, 35)"><text x="0" y="-12" font-family="monospace" font-size="9" fill="#9ab8c4">misnomer</text><text x="0" y="3" font-family="monospace" font-size="11" fill="#d8a880">CURRENT_SESSION = wc -l</text><line x1="0" y1="10" x2="200" y2="10" stroke="#c45040" stroke-width="1" opacity="0.8"/><text x="0" y="22" font-family="monospace" font-size="8" fill="#a06060">name says max · expr computes count</text></g><g transform="translate(330, 35)"><text x="0" y="-12" font-family="monospace" font-size="9" fill="#9ab8c4">fix</text><text x="0" y="3" font-family="monospace" font-size="11" fill="#a8d098">cat .session-number</text><text x="0" y="18" font-family="monospace" font-size="8" fill="#7a9080">authoritative source</text></g><g transform="translate(630, 35)"><rect x="0" y="-8" width="80" height="16" fill="#234a6e" stroke="#5a8fc4" stroke-width="1"/><text x="40" y="3" font-family="monospace" font-size="8" fill="#c8d8e0" text-anchor="middle">s469.md</text><rect x="90" y="-8" width="80" height="16" fill="#234a6e" stroke="#5a8fc4" stroke-width="1"/><text x="130" y="3" font-family="monospace" font-size="8" fill="#c8d8e0" text-anchor="middle">s470.md</text><text x="190" y="3" font-family="monospace" font-size="9" fill="#8a9ab8">hb 225</text></g></svg>
+[19:32:35] pipeline_step | complete | session 469 complete: +-808 proofs, 0 done, 169s
+[19:32:35] calibration | loop_iter_1106 | [auto] iteration 1105 closed (2 manual cognitive events, floor 10): ots: working on EW-15
+[19:32:36] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[19:32:37] session_start | session_471 | session 471 starting
+[19:32:40] pipeline_step | build | session 471: build clean
+[19:32:41] context |  | 409226/1000000
+[19:32:42] pipeline_step | integrity | session 471: warm start — integrity skipped
+[19:32:43] limits |  | 5h:23/100/4637,7d:15/100/430036
+[19:32:44] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 81121,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 1,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468,
+    469
+  ],
+  "session_elapsed_min": 136,
+  "ts": "2026-05-25T19:32:44"
+}
+[19:32:50] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[19:32:51] pipeline_step | integrity | session 471: all checks complete (0 failures)
+[19:32:51] briefing | session_471 | compose start
+[19:32:51] briefing | session_471 | warming helpers in parallel (QW-12)
+[19:32:52] briefing | session_471 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[19:32:52] briefing | session_471 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[19:32:52] briefing | session_471 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[19:32:52] briefing | session_471 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[19:32:54] briefing | session_471 | tier: SELF-AUDIT (blind spots · instructions)
+[19:32:54] briefing | session_471 | REFERENCE tier → .session-briefing.reference.md (44KB, lazy)
+[19:32:54] briefing | session_471 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[19:32:54] briefing | session_471 | compose complete · 67KB · 44 sections
+[19:32:54] pipeline_step | briefing | session 471: briefing written (67KB)
+[19:32:58] context |  | 0/1000000
+[19:32:58] context |  | 409226/1000000
+[19:32:59] limits |  | 5h:23/100/4621,7d:15/100/430020
+[19:33:00] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 81137,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 1,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468,
+    469
+  ],
+  "session_elapsed_min": 136,
+  "ts": "2026-05-25T19:33:00"
+}
+[19:33:00] build | 471 | session start: build clean (33647 lines, 0
+0 sorry)
+[19:33:02] ots_state | autopilot | IDLE
+[19:33:03] ots_advance | EW-15 | selected by autopilot
+[19:33:04] context |  | 409226/1000000
+[19:33:04] ots_state | autopilot | EXECUTING
+[19:33:04] limits |  | 5h:23/100/4616,7d:15/100/430015
+[19:33:05] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 11,
+  "sorrys_done": 808,
+  "build_status": "clean",
+  "build_age_s": 81143,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 1,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    468,
+    469,
+    11
+  ],
+  "session_elapsed_min": 136,
+  "ts": "2026-05-25T19:33:05"
+}
+[19:33:26] pipeline_step | honesty | counts: 719g / 20s / 68a / 1v (+0 silent-axd, 3 stuck)
+[19:33:28] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-808), 0 ready
+[19:33:29] stuck | journal_quality | JOURNAL BELOW STANDARD (47/100). Missing standard sections in JOURNAL/session-471.md. Threshold 60 = GOOD; FAIR/POOR is enrichment debt.

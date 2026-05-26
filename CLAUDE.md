@@ -725,7 +725,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-25T19:30:10-06:00 -->
+<!-- Last updated: 2026-05-25T19:33:28-06:00 -->
 
 ## Current Project State
 
@@ -755,16 +755,18 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       470 sessions
+       471 sessions
 
 ### Next Priority
-**Next session priorities (per the spawn-loop's refreshed prompt):**
+============================================================
+  Top 5 proof targets
+  Total: 11 open | 808 done | 3 stuck
+============================================================
 
-1. **ST-A3 full** — the Stone-reconstruction extension-by-density.
-   Build a `candidateUnitary` function on `H` via `Classical.choice` on
-   analytic-vector orbit data; prove `‖candidateUnitary t x‖ ≤ M(t) ‖x‖`
-   on the dense core; extend by density to a bounded operator on H;
-   apply `stones_theorem_reverse` to get the generator. ~80 LOC, the
-   bridge between this session's bound and the full self-adjoint extension.
+ → 1. theorem horizontalLift_exists_unconditional
+      PhysProof/Geometry/FiberBundle/Connection.lean:1471
+      Difficulty: unknown  |  Unblocks: 3  |  Attempts: 0
 
-2. *
+   2. theorem haagKastler_is_lcqft_on_minkowski_unconditional
+      PhysProof/Physics/QFT/Axioms/LCQFT.lean:393
+      Difficulty: unknown  |  Unblocks
