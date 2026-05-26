@@ -3045,6 +3045,31 @@ lemma AnalyticVector.candidateU_norm_le_at_half_radius
   rw [AnalyticVector.candidateU_eq t o]
   exact o.norm_expOrbit_le_at_half_radius ht
 
+/-- **The candidate `U(t)` sends the zero analytic vector to zero**
+    (s476, ST-A3, Nelson Step 4 scaffolding).
+
+    `candidateU t h0 = 0` for any witness `h0 : AnalyticVector T 0`
+    and any `t : ℂ`. Holds for all `t` (no radius hypothesis) because
+    the canonical zero orbit `AnalyticOrbit.zero T` has all
+    `seq n = 0`, making every term of the Taylor series vanish.
+
+    By proof-irrelevance of Props (`AnalyticVector` is definitionally
+    `Nonempty (...)`), any witness `h0` is equal to `⟨AnalyticOrbit.zero T⟩`,
+    so `candidateU_eq` applies. The orbit-uniqueness lemma is what
+    makes this orbit choice harmless.
+
+    Necessary for `candidateU` to be a linear map on the analytic
+    submodule. Tagged `@[simp]` so downstream linearity proofs unfold
+    automatically. Charter Layer 1, Nelson Step 4 scaffolding. -/
+@[simp] lemma AnalyticVector.candidateU_zero_vector
+    {T : UnboundedOperator H} (t : ℂ)
+    (h0 : AnalyticVector T (0 : H)) :
+    AnalyticVector.candidateU t h0 = 0 := by
+  show AnalyticVector.candidateU t (⟨AnalyticOrbit.zero T⟩ :
+        AnalyticVector T 0) = 0
+  rw [AnalyticVector.candidateU_eq t (AnalyticOrbit.zero T)]
+  exact AnalyticOrbit.expOrbit_zero_orbit T t
+
 end UnboundedOperator
 
 end PhysProof
@@ -3077,5 +3102,6 @@ assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_zero
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_smul
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_add
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_norm_le_at_half_radius
+assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_zero_vector
 end PhysProof
 -- ============================================================
