@@ -653,6 +653,56 @@ theorem rayleighQuotient_at_generator_le_top
   rw [rayleighQuotient_eigenvectorBasis T hsa _ _]
   exact eigenvalues_in_bottom_range_le_top T hsa k hk j
 
+/-- **Sub-helper: `T` distributes over a finite sum of scaled
+eigenvectorBasis elements** (s476, ST-A8).
+
+For any indexing `idx : ι → Fin n` and scalar coefficients `c : ι → ℂ`,
+applying `T` to the sum `∑ c_i • eigenvectorBasis hn (idx i)` distributes
+coefficient-wise, with each basis vector picking up its eigenvalue:
+
+    T (∑ c_i • e_{idx i}) = ∑ c_i • (λ_{idx i} : ℂ) • e_{idx i}
+
+The diagonalization of `T` in the eigenbasis, lifted from the
+per-vector form `apply_eigenvectorBasis` to a finite linear combination.
+
+Heartbeat 235's lesson applied: the previous attempt this iteration
+failed on `rw [map_smul]` (CLM/LinearMap syntactic mismatch). The fix
+is `simp_rw`, which uses defeq matching to bridge the CLM application
+form `T (c • x)` to the LinearMap form `(T : H →ₗ[ℂ] H) (c • x)` that
+`map_smul` expects.
+
+Used in the Rayleigh-quotient calculation on the witness eigenspan:
+for `x = Σ c_i • e_i` in the bottom-eigenspan, `T x = Σ c_i • λ_i • e_i`,
+which together with orthonormality reduces `⟨T x, x⟩` to `Σ |c_i|² λ_i`.
+
+Charter Layer 1, ST-A8 inductive-step sub-helper. -/
+theorem T_sum_eigenvectorBasis_smul
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T)
+    {ι : Type*} (s : Finset ι)
+    (idx : ι → Fin (Module.finrank ℂ H))
+    (c : ι → ℂ) :
+    T (∑ i ∈ s, c i • hsa.isSymmetric.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i))
+      = ∑ i ∈ s,
+          c i •
+            ((hsa.isSymmetric.eigenvalues
+                (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i) : ℝ) : ℂ) •
+              hsa.isSymmetric.eigenvectorBasis
+                (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i) := by
+  have hT := hsa.isSymmetric
+  classical
+  -- Finset induction: empty case is T 0 = 0; insert case distributes.
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha, map_add, map_smul, ih]
+    -- Goal: c a • T (basis (idx a)) + Σ_s ... = c a • ↑λ_a • basis (idx a) + Σ_s ...
+    -- Peel the outer addition + the c a • _ scalar; the residual is the
+    -- per-vector eigenvalue equation. `exact` bridges the CLM/LinearMap
+    -- defeq that blocks syntactic `rw`.
+    congr 2
+    exact hT.apply_eigenvectorBasis _ (idx a)
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
