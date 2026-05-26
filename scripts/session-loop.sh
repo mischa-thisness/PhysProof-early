@@ -179,8 +179,21 @@ case "$ACTION" in
         bash scripts/start-session.sh
         bash scripts/start-daemons.sh 2>/dev/null || true
 
-        # Write loop state
-        write_loop_state "$(printf '%03d' "$(ls -1 JOURNAL/session-*.md 2>/dev/null | sed 's|JOURNAL/session-0*||; s|\.md$||' | grep -E '^[0-9]+$' | wc -l)")" "true" 1
+        # Write loop state.
+        # s470 fix: use .session-number (authoritative, set by
+        # start-session.sh) rather than `wc -l` on JOURNAL/, which
+        # confuses count with max session number whenever stub gaps
+        # appear. Falls back to filesystem max if .session-number is
+        # missing.
+        LOOP_STATE_SID=$(cat .session-number 2>/dev/null \
+            | grep -E '^[0-9]+$' | head -1)
+        if [ -z "${LOOP_STATE_SID:-}" ]; then
+            LOOP_STATE_SID=$(ls -1 JOURNAL/session-*.md 2>/dev/null \
+                | sed 's|JOURNAL/session-0*||; s|\.md$||' \
+                | grep -E '^[0-9]+$' \
+                | sort -n | tail -1 || echo 1)
+        fi
+        write_loop_state "$(printf '%03d' "${LOOP_STATE_SID:-1}")" "true" 1
 
         # Write autonomous loop protocol for Claude to follow
         cat > .session-loop-protocol.md << 'PROTOCOL'
@@ -465,8 +478,18 @@ PROTOCOL
         bash scripts/start-session.sh --warm
         bash scripts/start-daemons.sh 2>/dev/null || true
 
-        # Update loop state
-        write_loop_state "$(printf '%03d' "$(ls -1 JOURNAL/session-*.md 2>/dev/null | sed 's|JOURNAL/session-0*||; s|\.md$||' | grep -E '^[0-9]+$' | wc -l)")" "true" "$ITER"
+        # Update loop state.
+        # s470 fix: same .session-number-first lookup as the resume
+        # branch above. Avoids the wc-l count-vs-max confusion.
+        LOOP_STATE_SID=$(cat .session-number 2>/dev/null \
+            | grep -E '^[0-9]+$' | head -1)
+        if [ -z "${LOOP_STATE_SID:-}" ]; then
+            LOOP_STATE_SID=$(ls -1 JOURNAL/session-*.md 2>/dev/null \
+                | sed 's|JOURNAL/session-0*||; s|\.md$||' \
+                | grep -E '^[0-9]+$' \
+                | sort -n | tail -1 || echo 1)
+        fi
+        write_loop_state "$(printf '%03d' "${LOOP_STATE_SID:-1}")" "true" "$ITER"
 
         echo ""
         echo "  Loop iteration $ITER ready — do proof work, then: bash scripts/session-loop.sh resume \"what you did\""
