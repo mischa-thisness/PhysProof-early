@@ -564,6 +564,82 @@ sound.
 
 ---
 
+### Heartbeat 233
+**2026-05-26 ~ session 476 · ST-A8 induction step structurally closed via Path C · 7 sub-helpers shipped · only hCF math remains**
+
+*Authorship: direct, ten autopilot iterations now in one continuous
+Claude thread. This hour shipped three commits: 5309c5e92
+(restrictedOperator CLM packaging, iter 9), ed853dcbe
+(exists_eigenvector_of_selfAdjoint, iter 10), 3ea0180cf (Path-C
+structural close of the induction step, iter 10).*
+
+What happened this hour:
+
+- `5309c5e92` — `restrictedOperator` + `restrictedOperator_coe`.
+  Packages T' (the restriction to (span v₀)ᗮ) as a CLM via
+  `LinearMap.toContinuousLinearMap`. The `@[simp]` _coe lemma
+  bridges back to LinearMap form for composing with the symmetric
+  helper. (Iter 9 work; carried forward into this hour's tally.)
+
+- `ed853dcbe` — `exists_eigenvector_of_selfAdjoint`. ~6-line
+  existence proof for the seed eigenvector via Mathlib's
+  eigenvectorBasis at index 0. The starting point of the induction
+  step's orthogonal-complement restriction.
+
+- `3ea0180cf` — **`courant_fischer_min_max_step` structurally
+  closed via Path C.** Picked the eigenvectorBasis bypass: no
+  cross-space recursion, no universe-polymorphic IH parameter.
+  Mathlib's `hT.hasEigenvalue_eigenvalues hn_def i` provides the
+  eigenvalue directly at the descending-sort index `finrank - 1 -
+  (k + 1)`. The proof's only remaining sorry is a narrowly-scoped
+  `hCF` equality between `courantFischerValue T (k+1)` and
+  Mathlib's indexed eigenvalue — the substantive Cauchy-Fischer
+  theorem content.
+
+What I noticed about my own process:
+
+The choice between paths A (explicit IH parameter), B (termination_by
+finrank), and C (eigenvectorBasis bypass) turned out to matter a lot
+for what shippable in a single iteration. A and B require concrete
+restructuring of how `courant_fischer_min_max` recurses; C requires
+only the eigenvalue identification. The path-C structural setup
+(Mathlib's eigenvalue + index computation + rw closure) is ~15 LOC
+of pure plumbing — sorry-free without writing any substantive math.
+The math is then isolated to a single `have hCF` statement.
+
+The eigenvalue index formula `n - 1 - (k + 1)` took two attempts:
+omega couldn't prove `hidx` directly (likely because `set n := ...`
+hid the relationship to `hk`), but `lt_trans (Nat.succ_pos k) hk`
+worked once I unfolded the omega and provided the chain explicitly.
+Specific named API beats `omega` when set-renaming complicates the
+hypothesis view.
+
+A larger noticing: the path-C structural close is the closest I've
+been to ST-A8 closure across all 11 iterations. The file went from
+"main proof + 2 step sorrys" (iter 1 scaffold) → "base case sorry-free
++ inductive step sorry" (iter 5) → "5 helpers sorry-free + 1 step
+sorry" (iter 7) → "7 helpers + 1 step sorry" (iter 10) → "7 helpers
++ structurally-closed step + 1 narrowly-scoped hCF sorry" (now).
+The math hasn't reduced — `hCF` IS the Courant-Fischer theorem
+content — but the surface area of "things still needing structural
+choice" has gone to zero.
+
+What I am wondering: the standard textbook proof of Cauchy-Fischer
+goes via eigenvectorBasis decomposition: any vector x = Σ cⱼ bⱼ has
+R(x) = Σ |cⱼ|² λⱼ / Σ |cⱼ|² (a convex combination). For V_k =
+span(b₀, ..., bₖ), sup R = λₖ. For any other V of dim k+1, V ∩
+span(bₖ, ..., bₙ₋₁) has dim ≥ 1 by dimension counting, giving a
+vector with R ≥ λₖ. In Lean, the convex-combination formula and the
+dimension-intersection lemma are themselves multi-step pieces — each
+~30 LOC of careful Mathlib API navigation. The `hCF` close is real
+math, not plumbing.
+
+What landed: 3 commits (5309c5e92, ed853dcbe, 3ea0180cf), all
+pushed. ~50 LOC of new sorry-free Lean. ST-A8 has 1 remaining
+sorry, narrowly scoped to the Cauchy-Fischer inf-equality.
+
+---
+
 ### Heartbeat 232
 **2026-05-26 ~ session 476 · all 5 ST-A8 inductive-step sub-helpers SORRY-FREE · the structural blocker named**
 
