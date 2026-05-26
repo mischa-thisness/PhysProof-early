@@ -1140,6 +1140,37 @@ theorem finrank_span_top_eigenvectors
         _ h_inj).linearIndependent
   rw [finrank_span_eq_card h_lin, Fintype.card_fin]
 
+/-- **Sub-helper: eigenvalues in the top-`m` range are bounded below by
+the smallest one** (s476, ST-A8 ≥ direction).
+
+Mirror of `eigenvalues_in_bottom_range_le_top`: for descending-sorted
+eigenvalues, every eigenvalue at index `⟨j, _⟩` for `j ∈ Fin m` (with
+`0 < m`) is at least the eigenvalue at index `⟨m - 1, _⟩` (the smallest
+in the top-`m` range, closer to the bottom of the descending sort).
+
+Direct from `LinearMap.IsSymmetric.eigenvalues_antitone` (eigenvalues
+descending) + nat arithmetic: `j ≤ m - 1` (from `j < m, 0 < m`), so
+`eigenvalues ⟨m-1, _⟩ ≤ eigenvalues ⟨j, _⟩` by antitone.
+
+Charter Layer 1, ST-A8 ≥ direction sub-helper. -/
+theorem eigenvalues_in_top_range_ge_bottom
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (m : ℕ)
+    (hm : m ≤ Module.finrank ℂ H) (hm_pos : 0 < m)
+    (j : Fin m) :
+    hsa.isSymmetric.eigenvalues
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨m - 1, by omega⟩
+      ≤ hsa.isSymmetric.eigenvalues
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨j, by omega⟩ := by
+  -- Antitone f : a ≤ b → f b ≤ f a. Take a = ⟨j, _⟩, b = ⟨m-1, _⟩;
+  -- need a ≤ b, i.e., j ≤ m - 1 (from j < m, 0 < m).
+  refine hsa.isSymmetric.eigenvalues_antitone
+    (rfl : Module.finrank ℂ H = Module.finrank ℂ H) ?_
+  show (j : ℕ) ≤ m - 1
+  have : (j : ℕ) < m := j.isLt
+  omega
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
