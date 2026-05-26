@@ -2832,6 +2832,63 @@ lemma AnalyticOrbit.norm_kthExpOrbit_le_explicit
   intro n
   rw [h_seq n]
 
+/-- **Orbit sequence is uniquely determined by the basepoint** (s476,
+    ST-A3, Nelson Step 4 prerequisite).
+
+    Any two `AnalyticOrbit T x` instances have the same underlying
+    sequence `seq : ℕ → H`, because `seq 0 = x` and
+    `seq (n+1) = T (seq n)` (via `seq_step`) determine `seq` by
+    induction on `n`.
+
+    The differing data between two orbits sharing a basepoint is the
+    `radius` field (and the corresponding `series_summable` witness)
+    — different choices of convergence radius are admissible, but the
+    underlying orbit sequence is fixed by the basepoint and the
+    operator.
+
+    Used by `expOrbit_eq_of_same_basepoint`: orbit-independence of the
+    evolution map. The orbit-independence result is what lets
+    downstream Stone-reconstruction define a candidate
+    `U(t) : analyticSubmodule T → H` via any choice of orbit per
+    analytic vector — the choice does not matter.
+
+    Charter Layer 1, Nelson Step 4 prerequisite. -/
+lemma AnalyticOrbit.seq_eq_of_same_basepoint
+    {T : UnboundedOperator H} {x : H}
+    (o₁ o₂ : AnalyticOrbit T x) :
+    o₁.seq = o₂.seq := by
+  funext n
+  induction n with
+  | zero => rw [o₁.seq_zero, o₂.seq_zero]
+  | succ k ih =>
+    rw [← o₁.seq_step k, ← o₂.seq_step k]
+    congr 1
+    exact Subtype.ext ih
+
+/-- **The orbit-evolution map `expOrbit` depends only on the basepoint,
+    not on the orbit's choice of radius** (s476, ST-A3, Nelson Step 4
+    prerequisite).
+
+    A direct corollary of `seq_eq_of_same_basepoint`: since `expOrbit`
+    is defined purely as `∑' n, (tⁿ/n!) • o.seq n` and `seq` is
+    uniquely determined by the basepoint, the evolution map agrees on
+    any two orbits sharing a basepoint, for any `t : ℂ`.
+
+    This is the orbit-independence lemma that justifies defining a
+    candidate `U(t)` on the analytic submodule by picking any orbit
+    representative per analytic vector. The lemma holds for all `t`
+    (no radius hypothesis): outside both orbits' convergence balls
+    Mathlib's tsum returns `0` for both, agreement is trivially
+    preserved.
+
+    Charter Layer 1, Nelson Step 4 prerequisite. -/
+lemma AnalyticOrbit.expOrbit_eq_of_same_basepoint
+    {T : UnboundedOperator H} {x : H}
+    (o₁ o₂ : AnalyticOrbit T x) (t : ℂ) :
+    o₁.expOrbit t = o₂.expOrbit t := by
+  unfold AnalyticOrbit.expOrbit
+  rw [AnalyticOrbit.seq_eq_of_same_basepoint o₁ o₂]
+
 end UnboundedOperator
 
 end PhysProof
@@ -2857,5 +2914,7 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.partialSum_cauchySeq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_expOrbit_le_at_larger_t
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_expOrbit_le_at_half_radius
 assert_no_sorry UnboundedOperator.AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum
+assert_no_sorry UnboundedOperator.AnalyticOrbit.seq_eq_of_same_basepoint
+assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_eq_of_same_basepoint
 end PhysProof
 -- ============================================================
