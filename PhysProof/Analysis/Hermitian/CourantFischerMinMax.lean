@@ -1022,6 +1022,78 @@ theorem rayleighQuotient_le_top_on_bottom_eigenspan
     rw [hc]; exact hx_ne
   exact rayleighQuotient_bottom_witness_le_top T hsa k hk c hx_sum_ne
 
+/-- **Main: `courantFischerValue T (k+1) ≤ eigenvalues hn ⟨n-k-2, _⟩`**
+(s476, ST-A8 ≤ direction closure).
+
+The ≤ direction of the `hCF` inf-equality. Witness V₀ = span of bottom
+(k+2) eigenvectors, finrank = k+2 (via `finrank_span_bottom_eigenvectors`
+applied at parameter `k+1`); apply `ciInf_le` with V₀ as the witness;
+then `ciSup_le` using `rayleighQuotient_le_top_on_bottom_eigenspan` to
+bound R(x) for each nonzero `x ∈ V₀`.
+
+The BddBelow witness for the outer iInf mirrors the pattern in
+`courant_fischer_min_max_base` (lines ~181-205): use
+`T.bddAbove_rayleighQuotient` (giving `|R(x)| ≤ ‖T‖`), then for each
+candidate subspace V (Nontrivial since finrank ≥ 1), pick a nonzero
+witness w ∈ V and chain `R(w) ≤ ⨆ R(·) on V \ {0}` with
+`R(w) ≥ -‖T‖` via `neg_abs_le`.
+
+Charter Layer 1, ST-A8 ≤ direction closure. -/
+theorem courantFischerValue_le_top
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (k : ℕ)
+    (hk : k + 1 < Module.finrank ℂ H) :
+    courantFischerValue T (k + 1)
+      ≤ hsa.isSymmetric.eigenvalues
+          (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+          ⟨Module.finrank ℂ H - 1 - (k + 1), by omega⟩ := by
+  -- Witness V₀ = span of bottom (k+2) eigenvectors; finrank = (k+1)+1.
+  set V₀ : Submodule ℂ H := Submodule.span ℂ
+    (Set.range fun (j : Fin ((k + 1) + 1)) =>
+      hsa.isSymmetric.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨Module.finrank ℂ H - 1 - j, by omega⟩) with hV₀_def
+  have hV₀_dim : Module.finrank ℂ V₀ = (k + 1) + 1 :=
+    finrank_span_bottom_eigenvectors T hsa (k + 1) (by omega)
+  -- BddBelow for the outer iInf (mirror of base-case pattern).
+  have hbddBelow :
+      BddBelow (Set.range fun V : { V : Submodule ℂ H //
+          Module.finrank ℂ V = (k + 1) + 1 } =>
+        ⨆ x : { x : V.val // (x : H) ≠ 0 }, T.rayleighQuotient (x : H)) := by
+    obtain ⟨M, hM⟩ := T.bddAbove_rayleighQuotient
+    refine ⟨-M, ?_⟩
+    rintro _ ⟨V, rfl⟩
+    haveI : Nontrivial V.val :=
+      Module.nontrivial_of_finrank_pos (by rw [V.2]; omega)
+    obtain ⟨w, hw⟩ : ∃ w : V.val, w ≠ 0 := exists_ne 0
+    have hwH_ne : (w : H) ≠ 0 := fun h => hw (Subtype.ext h)
+    have hbdd_inner :
+        BddAbove (Set.range fun y : { x : V.val // (x : H) ≠ 0 } =>
+          T.rayleighQuotient (y.1 : H)) := by
+      refine ⟨M, ?_⟩
+      rintro _ ⟨y, rfl⟩
+      exact (le_abs_self _).trans (hM ⟨_, rfl⟩)
+    have hge : T.rayleighQuotient (w : H) ≤
+        ⨆ x : { x : V.val // (x : H) ≠ 0 }, T.rayleighQuotient (x : H) :=
+      le_ciSup_of_le hbdd_inner ⟨w, hwH_ne⟩ le_rfl
+    have habs : |T.rayleighQuotient (w : H)| ≤ M := hM ⟨_, rfl⟩
+    have := neg_abs_le (T.rayleighQuotient (w : H))
+    linarith
+  -- Apply ciInf_le with V₀ as the witness.
+  refine (ciInf_le hbddBelow ⟨V₀, hV₀_dim⟩).trans ?_
+  -- Reduce the inner sup over V₀ to per-element bound + ciSup_le.
+  -- Nonempty witness for the inner-sup subtype (needed by ciSup_le).
+  haveI : Nontrivial V₀ :=
+    Module.nontrivial_of_finrank_pos (by rw [hV₀_dim]; omega)
+  haveI : Nonempty { x : V₀ // (x : H) ≠ 0 } := by
+    obtain ⟨w, hw⟩ : ∃ w : V₀, w ≠ 0 := exists_ne 0
+    exact ⟨⟨w, fun h => hw (Subtype.ext h)⟩⟩
+  refine ciSup_le ?_
+  rintro ⟨⟨x, hx_mem⟩, hx_ne⟩
+  -- `hx_ne : ↑⟨x, hx_mem⟩ ≠ 0` simplifies to `x ≠ 0` via Submodule.coe_mk.
+  have hx_ne_H : x ≠ 0 := by simpa using hx_ne
+  exact rayleighQuotient_le_top_on_bottom_eigenspan T hsa (k + 1) (by omega)
+    hx_mem hx_ne_H
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
