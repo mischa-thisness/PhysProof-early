@@ -3479,6 +3479,38 @@ lemma AnalyticVector.candidateU_on_submodule_add_of_uniform
   exact AnalyticVector.candidateU_on_submodule_add t a b
     (lt_of_lt_of_le htR ha) (lt_of_lt_of_le htR hb) _ _ _
 
+/-- **The candidate `U(t)` as a `ℂ`-linear map on `uniformAnalyticSubmodule T R hR`**
+    (s476, ST-A3, Nelson Step 4 scaffolding).
+
+    For `0 < R` and `‖t‖ < R`, the candidate evolution lifts to a
+    bona-fide `LinearMap` from the uniform-radius analytic submodule
+    into `H`. Linearity is automatic — both `map_add'` and `map_smul'`
+    follow directly from the unconditional lemmas
+    `candidateU_on_submodule_{add, smul}_of_uniform` (55abecf73).
+
+    This is the THIRD-stage scaffolding for the Stone reconstruction:
+      Stage 1 (per-orbit): `candidateU` defined on `AnalyticVector` witnesses.
+      Stage 2 (submodule): `candidateU_on_submodule` on `analyticSubmodule T`
+                           with radius-conditional linearity.
+      Stage 3 (uniform-radius LinearMap, this def): unconditional linear
+                           map on `uniformAnalyticSubmodule T R hR` for
+                           `‖t‖ < R`.
+      Stage 4 (next): bounded extension to `H` via density-of-union of
+                      `uniformAnalyticSubmodule T R hR` as `R → 0⁺`.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+noncomputable def AnalyticVector.candidateU_LinearMap
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) (t : ℂ) (htR : ‖t‖ < R) :
+    uniformAnalyticSubmodule T R hR →ₗ[ℂ] H where
+  toFun x := AnalyticVector.candidateU_on_submodule t
+    ⟨x.val, uniformAnalyticSubmodule_le_analyticSubmodule T hR x.property⟩
+  map_add' x y :=
+    AnalyticVector.candidateU_on_submodule_add_of_uniform hR t htR
+      x.property y.property
+  map_smul' c x :=
+    AnalyticVector.candidateU_on_submodule_smul_of_uniform hR t htR c
+      x.property
+
 end UnboundedOperator
 
 end PhysProof
