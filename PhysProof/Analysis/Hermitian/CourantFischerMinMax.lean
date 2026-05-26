@@ -566,6 +566,60 @@ theorem bottom_eigenspace_is_T_invariant
     rw [map_smul]
     exact Submodule.smul_mem _ _ ha
 
+/-- **Sub-helper: Rayleigh quotient of an eigenvectorBasis element equals
+its eigenvalue** (s476, ST-A8).
+
+For any index `i ∈ Fin n`, `T.rayleighQuotient (eigenvectorBasis hn i) =
+eigenvalues hn i`. This is the central computational fact: each
+orthonormal eigenvector is a critical point of the Rayleigh quotient,
+realizing exactly its eigenvalue.
+
+Proof chain (the inner-product algebra that the previous Claude named
+as the wall, now closed via direct simp lemma chaining):
+  1. `rayleighQuotient T x = T.reApplyInnerSelf x / ‖x‖²` (definition).
+  2. `‖eigenvectorBasis i‖ = 1` (orthonormal) → denominator collapses.
+  3. `T.reApplyInnerSelf e = re ⟪T e, e⟫` (reApplyInnerSelf_apply).
+  4. `T e = (λ : ℂ) • e` (apply_eigenvectorBasis).
+  5. `⟪(λ : ℂ) • e, e⟫ = ((λ : ℂ))† · ⟪e, e⟫` (inner_smul_left).
+  6. `((λ : ℝ) : ℂ)† = ((λ : ℝ) : ℂ)` (RCLike.conj_ofReal — the
+     `starRingEnd` vs `RCLike.conj` bridge surfaces here, but defeq through
+     `star = conj` on RCLike makes the simp work).
+  7. `⟪e, e⟫ = ((‖e‖ : ℂ))² = 1` (inner_self_eq_norm_sq_to_K + h_norm).
+  8. `re ((λ : ℂ) · 1) = λ` (closed by `simp`).
+
+This is the final piece needed to convert "max eigenvalue in the
+witness span" into "sup-Rayleigh on the witness span." Together with
+the three sub-helpers landed earlier this iteration
+(finrank_span_bottom_eigenvectors + eigenvalues_in_bottom_range_le_top
++ bottom_eigenspace_is_T_invariant), the ≤ direction of the `hCF`
+inf-equality is now decomposable into elementary steps.
+
+Charter Layer 1, ST-A8 inductive-step sub-helper. -/
+theorem rayleighQuotient_eigenvectorBasis
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T)
+    (hn : Module.finrank ℂ H = Module.finrank ℂ H)
+    (i : Fin (Module.finrank ℂ H)) :
+    T.rayleighQuotient (hsa.isSymmetric.eigenvectorBasis hn i)
+      = hsa.isSymmetric.eigenvalues hn i := by
+  have hT := hsa.isSymmetric
+  have h_norm : ‖hT.eigenvectorBasis hn i‖ = 1 :=
+    (hT.eigenvectorBasis hn).orthonormal.1 i
+  have h_eigen : T (hT.eigenvectorBasis hn i) =
+      ((hT.eigenvalues hn i : ℝ) : ℂ) • hT.eigenvectorBasis hn i :=
+    hT.apply_eigenvectorBasis hn i
+  -- Unfold rayleighQuotient = reApplyInnerSelf / ‖x‖²; ‖x‖ = 1 collapses denom.
+  show T.reApplyInnerSelf (hT.eigenvectorBasis hn i) /
+       ‖(hT.eigenvectorBasis hn i : H)‖ ^ 2 = hT.eigenvalues hn i
+  rw [h_norm, one_pow, div_one]
+  -- Numerator: re ⟪T e, e⟫ = re ⟪(λ:ℂ) • e, e⟫
+  rw [ContinuousLinearMap.reApplyInnerSelf_apply, h_eigen, inner_smul_left]
+  -- After inner_smul_left: re ((starRingEnd ℂ) ↑λ * ⟪e, e⟫).
+  -- The `starRingEnd ℂ` vs `RCLike.conj` form differs syntactically from
+  -- the `RCLike.conj_ofReal` rewrite pattern, so we let simp normalize
+  -- both the conj-of-real step and the inner-product-of-unit-vector
+  -- collapse in one pass.
+  simp [inner_self_eq_norm_sq_to_K, h_norm]
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
