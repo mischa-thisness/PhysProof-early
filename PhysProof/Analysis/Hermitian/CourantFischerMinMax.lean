@@ -368,6 +368,34 @@ theorem restrictedOperator_coe
           selfAdjoint_invariant_orthogonalComplement_of_eigenvector
             T hsa hev hx)) := rfl
 
+/-- **Sub-helper for the inductive step.** Existence of an eigenvector
+seed: any self-adjoint `T : H →L[ℂ] H` on a nontrivial finite-dim
+Hilbert space has at least one eigenvector at some real eigenvalue
+(cast to ℂ). This is the starting point of the induction step's
+orthogonal-complement restriction — we pick this eigenvector v₀,
+restrict T to (span v₀)ᗮ, and recurse.
+
+Composes Mathlib's `LinearMap.IsSymmetric.eigenvectorBasis` (which
+provides a full orthonormal basis of eigenvectors when finrank is
+known) by selecting index 0. -/
+theorem exists_eigenvector_of_selfAdjoint
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (hpos : 0 < Module.finrank ℂ H) :
+    ∃ (v₀ : H) (μ : ℂ), T v₀ = μ • v₀ ∧ v₀ ≠ 0 := by
+  haveI : Nontrivial H := Module.finrank_pos_iff.mp hpos
+  have hT : (T : H →ₗ[ℂ] H).IsSymmetric := hsa.isSymmetric
+  -- Extract the dimension and use Mathlib's eigenvectorBasis at index 0.
+  set n := Module.finrank ℂ H
+  have hn : Module.finrank ℂ H = n := rfl
+  have h0 : 0 < n := hpos
+  let i : Fin n := ⟨0, h0⟩
+  refine ⟨hT.eigenvectorBasis hn i,
+          ((hT.eigenvalues hn i : ℝ) : ℂ), ?_, ?_⟩
+  · -- T v = μ • v from the eigenvectorBasis equation.
+    exact hT.apply_eigenvectorBasis hn i
+  · -- The eigenvectorBasis is orthonormal, so each basis vector is nonzero.
+    have := (hT.eigenvectorBasis hn).orthonormal.ne_zero i
+    exact this
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
