@@ -585,6 +585,26 @@ def uniformAnalyticSubmodule (T : UnboundedOperator H) (R : ℝ) (hR : 0 < R) :
   add_mem' := uniformAnalyticVectorSet_add_mem
   smul_mem' c _ hx := uniformAnalyticVectorSet_smul_mem c hx
 
+/-- **Every uniform-radius analytic vector is an analytic vector**
+    (s476, ST-A3).
+
+    The witnessing orbit at radius `R` directly provides the
+    `AnalyticVector` witness. -/
+lemma UniformAnalyticVector.toAnalyticVector
+    {T : UnboundedOperator H} {R : ℝ} {x : H}
+    (hx : UniformAnalyticVector T R x) : AnalyticVector T x := by
+  obtain ⟨o, _⟩ := hx
+  exact ⟨o⟩
+
+/-- **The uniform-radius submodule is contained in the analytic submodule**
+    (s476, ST-A3).
+
+    Direct via `UniformAnalyticVector.toAnalyticVector`. -/
+lemma uniformAnalyticSubmodule_le_analyticSubmodule
+    (T : UnboundedOperator H) {R : ℝ} (hR : 0 < R) :
+    uniformAnalyticSubmodule T R hR ≤ analyticSubmodule T :=
+  fun _ hx => UniformAnalyticVector.toAnalyticVector hx
+
 /-- **Step 1 of the Nelson-axiom retirement: power-series convergence on
     the orbit.**
 
