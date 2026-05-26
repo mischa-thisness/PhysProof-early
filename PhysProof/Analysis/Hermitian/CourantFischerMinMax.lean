@@ -396,6 +396,70 @@ theorem exists_eigenvector_of_selfAdjoint
     have := (hT.eigenvectorBasis hn).orthonormal.ne_zero i
     exact this
 
+/-- **Witness-subspace dimension for the Courant-Fischer ≤ direction**
+(s476, ST-A8 sub-helper).
+
+The span of the BOTTOM `(k+1)` eigenvectors of a self-adjoint operator —
+in Mathlib's descending eigenvalue convention, the indices
+`finrank - 1 - k` through `finrank - 1` of `hT.eigenvectorBasis` — has
+dimension exactly `k + 1`. This is the witness subspace direction of the
+`hCF : courantFischerValue T (k+1) = hT.eigenvalues hn_def i` inf-equality
+in `courant_fischer_min_max_step`: the (k+2)-th smallest eigenvalue is
+achievable by the (k+1)-dimensional span of the bottom k+1 eigenvectors,
+so the Courant-Fischer infimum (which ranges over ALL (k+1)-dim subspaces)
+is at most that eigenvalue.
+
+The remaining ≤-direction work (after this lemma) is to show the
+sup-Rayleigh over this specific subspace equals the eigenvalue
+`hT.eigenvalues hn (finrank - 1 - (k+1))`. That step uses
+`apply_eigenvectorBasis` (each `eigenvectorBasis i` is an eigenvector
+of `T` at `eigenvalues i`) and the orthonormality of the eigenbasis to
+diagonalize the Rayleigh quotient on the witness subspace.
+
+**Proof.** The eigenvectorBasis is orthonormal. The descending-tail
+index map `j ↦ ⟨n - 1 - j, _⟩` is injective on `Fin (k+1)` because
+nat subtraction is order-reversing on `[0, n-1]` (using
+`k + 1 ≤ n` so `n - 1 ≥ k`). Composing the orthonormal family with the
+injection gives an orthonormal family on `Fin (k+1)`, hence
+linearly independent, hence the span has finrank equal to the
+cardinality of the index set, which is `k + 1`.
+
+Charter Layer 1, ST-A8 inductive-step sub-helper. -/
+theorem finrank_span_bottom_eigenvectors
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (k : ℕ)
+    (hk : k + 1 ≤ Module.finrank ℂ H) :
+    Module.finrank ℂ
+      (Submodule.span ℂ
+        (Set.range fun (j : Fin (k + 1)) =>
+          hsa.isSymmetric.eigenvectorBasis
+            (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+            ⟨Module.finrank ℂ H - 1 - j, by omega⟩))
+      = k + 1 := by
+  have hT : (T : H →ₗ[ℂ] H).IsSymmetric := hsa.isSymmetric
+  -- The descending-tail index injection: j ↦ ⟨n - 1 - j, _⟩, valid because
+  -- k + 1 ≤ n so each j ∈ Fin (k+1) maps within Fin n.
+  have h_inj : Function.Injective
+      (fun j : Fin (k + 1) =>
+        (⟨Module.finrank ℂ H - 1 - j, by omega⟩ :
+          Fin (Module.finrank ℂ H))) := by
+    intro a b hab
+    simp only [Fin.mk.injEq] at hab
+    apply Fin.ext
+    omega
+  -- Bind LinearIndependent with the EXPLICIT lambda type matching the
+  -- goal. `.comp _ h_inj` returns `Orthonormal _ (f ∘ g)`; the explicit
+  -- target type forces defeq-unification of `(f ∘ g) j` with `f (g j)`
+  -- (proof-irrelevance of the Fin bound makes the omega-proofs match).
+  have h_lin : LinearIndependent ℂ (fun (j : Fin (k + 1)) =>
+      hT.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨Module.finrank ℂ H - 1 - j, by omega⟩) :=
+    ((hT.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)).orthonormal.comp
+        _ h_inj).linearIndependent
+  -- LinearIndependent on Fin (k+1) → finrank (span (range)) = k + 1.
+  rw [finrank_span_eq_card h_lin, Fintype.card_fin]
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
