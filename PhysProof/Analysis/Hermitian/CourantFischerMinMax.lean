@@ -834,6 +834,53 @@ theorem norm_sq_sum_eigenvectorBasis
   -- conj(c_i) * c_i = (↑‖c_i‖)² (cast to ℂ); re of that cast = ‖c_i‖².
   simp [RCLike.conj_mul, ← Complex.ofReal_pow]
 
+/-- **Sub-helper: re ⟨T x, x⟩ for x = Σ c_i • e_{idx i} collapses to a
+real weighted sum of eigenvalues** (s476, ST-A8).
+
+For the bottom-eigenspan witness vector `x = ∑ c_i • e_{idx i}`,
+
+  re ⟨T x, x⟩ = ∑ λ_{idx i} * ‖c_i‖²
+
+This is the numerator of the Rayleigh quotient in diagonal form: a
+real weighted sum of eigenvalues, with weights `‖c_i‖²`. Combined with
+`norm_sq_sum_eigenvectorBasis` (denominator `Σ ‖c_i‖²`), the Rayleigh
+quotient on the witness span is exposed as a weighted average of
+eigenvalues — which is bounded above by `max λ_{idx i}`.
+
+Proof: chains `inner_T_sum_eigenvectorBasis_self` (gives inner product
+as `Σ conj(c_i * (λ:ℂ)) * c_i`) with `simp` to simplify the conjugation
+on real-cast (`map_mul`, `RCLike.conj_ofReal`, `RCLike.conj_mul`)
+and the re-of-real (`Complex.ofReal_pow`, `Complex.mul_re`,
+`Complex.ofReal_im`, etc.). The `← Complex.ofReal_pow` arrow plays the
+same role as in `norm_sq_sum_eigenvectorBasis` — pushing `(↑r)^n` to
+`↑(r^n)` so `re ∘ ofReal` collapses.
+
+Charter Layer 1, ST-A8 inductive-step sub-helper. -/
+theorem re_inner_T_sum_eigenvectorBasis_self
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T)
+    {ι : Type*} (s : Finset ι)
+    (idx : ι → Fin (Module.finrank ℂ H))
+    (h_inj : Function.Injective idx)
+    (c : ι → ℂ) :
+    RCLike.re (inner ℂ
+      (T (∑ i ∈ s, c i • hsa.isSymmetric.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i)))
+      (∑ i ∈ s, c i • hsa.isSymmetric.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i)))
+      = ∑ i ∈ s,
+          hsa.isSymmetric.eigenvalues
+            (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i)
+          * ‖c i‖ ^ 2 := by
+  rw [inner_T_sum_eigenvectorBasis_self T hsa s idx h_inj c, map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  -- Goal: re (conj (c_i * (λ:ℂ)) * c_i) = λ * ‖c_i‖²
+  -- simp expands conj-of-product + conj-of-real + complex-mul-re to
+  -- the form (re² + im²) * λ; sq_norm + normSq_apply gives ‖c_i‖² = re² + im².
+  simp [map_mul, Complex.conj_ofReal, Complex.sq_norm, Complex.normSq_apply,
+    Complex.mul_re, Complex.conj_re, Complex.conj_im, Complex.ofReal_re,
+    Complex.ofReal_im]
+  ring
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
