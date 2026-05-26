@@ -2930,6 +2930,29 @@ lemma AnalyticVector.candidateU_eq {T : UnboundedOperator H} (t : ℂ)
   unfold AnalyticVector.candidateU
   exact AnalyticOrbit.expOrbit_eq_of_same_basepoint _ o t
 
+/-- **`candidateU` equals `o.expOrbit t` for ANY orbit witness at `x`**
+    (s476, ST-A3, Nelson Step 4 scaffolding).
+
+    Strengthening of `candidateU_eq`: holds for any `hx : AnalyticVector T x`
+    (not just the specific witness `⟨o⟩` built from `o`). Direct via the
+    same `unfold candidateU` + `expOrbit_eq_of_same_basepoint` chain — the
+    orbit-uniqueness lemma applies between any two orbits at the same
+    basepoint, regardless of how the witness `hx` was constructed.
+
+    This is the form that downstream submodule-level proofs need: given a
+    `⟨x, hx⟩ : analyticSubmodule T` and an explicit orbit `o` (constructed
+    separately, e.g., from a sum or scalar-multiple), reduce
+    `candidateU_on_submodule t ⟨x, hx⟩` to `o.expOrbit t` without
+    requiring `hx = ⟨o⟩`.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.candidateU_eq_expOrbit
+    {T : UnboundedOperator H} (t : ℂ) {x : H} (o : AnalyticOrbit T x)
+    (hx : AnalyticVector T x) :
+    AnalyticVector.candidateU t hx = o.expOrbit t := by
+  unfold AnalyticVector.candidateU
+  exact AnalyticOrbit.expOrbit_eq_of_same_basepoint _ o t
+
 /-- **The candidate `U(0)` is the identity on analytic vectors** (s476,
     ST-A3, Nelson Step 4 scaffolding).
 
