@@ -3416,6 +3416,69 @@ lemma AnalyticVector.candidateU_on_submodule_add
       AnalyticVector.candidateU_eq_expOrbit t b _]
   exact AnalyticOrbit.expOrbit_add a b t ha hb
 
+/-- **Unconditional submodule-level smul on the uniform-radius submodule**
+    (s476, ST-A3, Nelson Step 4 scaffolding).
+
+    For `‖t‖ < R` and `x ∈ uniformAnalyticSubmodule T R hR`,
+
+      candidateU_on_submodule t ⟨c • x, _⟩ = c • candidateU_on_submodule t ⟨x, _⟩
+
+    No explicit orbit hypothesis needed — the uniform-radius witness
+    automatically provides an orbit with `radius ≥ R > ‖t‖`. Lifts the
+    radius-conditional `candidateU_on_submodule_smul` (26840c750) to
+    an unconditional form parameterised by the uniform-radius bound.
+
+    Composes:
+      * Extract orbit `o` from `hx : x ∈ uniformAnalyticSubmodule ...`
+        with `R ≤ o.radius`.
+      * Combine `‖t‖ < R ≤ o.radius` via `lt_of_lt_of_le`.
+      * Apply the radius-conditional smul lemma.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.candidateU_on_submodule_smul_of_uniform
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) (t : ℂ) (htR : ‖t‖ < R)
+    (c : ℂ) {x : H} (hx : x ∈ uniformAnalyticSubmodule T R hR) :
+    AnalyticVector.candidateU_on_submodule t
+        ⟨c • x,
+          uniformAnalyticSubmodule_le_analyticSubmodule T hR
+            (uniformAnalyticVectorSet_smul_mem c hx)⟩
+      = c • AnalyticVector.candidateU_on_submodule t
+        ⟨x, uniformAnalyticSubmodule_le_analyticSubmodule T hR hx⟩ := by
+  obtain ⟨o, ho⟩ := hx
+  exact AnalyticVector.candidateU_on_submodule_smul t c o
+    (lt_of_lt_of_le htR ho) _ _
+
+/-- **Unconditional submodule-level additivity on the uniform-radius
+    submodule** (s476, ST-A3, Nelson Step 4 scaffolding).
+
+    For `‖t‖ < R` and `x, y ∈ uniformAnalyticSubmodule T R hR`,
+
+      candidateU_on_submodule t ⟨x + y, _⟩
+        = candidateU_on_submodule t ⟨x, _⟩ + candidateU_on_submodule t ⟨y, _⟩
+
+    Mirror of `candidateU_on_submodule_smul_of_uniform`: extract orbits
+    `a, b` from both uniform witnesses with `R ≤ a.radius`, `R ≤ b.radius`;
+    apply the radius-conditional `candidateU_on_submodule_add`.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.candidateU_on_submodule_add_of_uniform
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) (t : ℂ) (htR : ‖t‖ < R)
+    {x y : H}
+    (hx : x ∈ uniformAnalyticSubmodule T R hR)
+    (hy : y ∈ uniformAnalyticSubmodule T R hR) :
+    AnalyticVector.candidateU_on_submodule t
+        ⟨x + y,
+          uniformAnalyticSubmodule_le_analyticSubmodule T hR
+            (uniformAnalyticVectorSet_add_mem hx hy)⟩
+      = AnalyticVector.candidateU_on_submodule t
+          ⟨x, uniformAnalyticSubmodule_le_analyticSubmodule T hR hx⟩
+        + AnalyticVector.candidateU_on_submodule t
+          ⟨y, uniformAnalyticSubmodule_le_analyticSubmodule T hR hy⟩ := by
+  obtain ⟨a, ha⟩ := hx
+  obtain ⟨b, hb⟩ := hy
+  exact AnalyticVector.candidateU_on_submodule_add t a b
+    (lt_of_lt_of_le htR ha) (lt_of_lt_of_le htR hb) _ _ _
+
 end UnboundedOperator
 
 end PhysProof
