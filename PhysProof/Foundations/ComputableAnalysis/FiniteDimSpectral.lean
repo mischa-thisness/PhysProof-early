@@ -74,6 +74,7 @@ PAPER: Standard rounding error analysis
 
 import PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation
 import PhysProof.Foundations.ItFromBit.GapDetector
+import PhysProof.Analysis.Hermitian.CourantFischerMinMax
 import PhysProof.Linter
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Hermitian
@@ -890,7 +891,15 @@ theorem truncation_eigenvalue_upper_bound_unconditional
       (((⨅ V : { V : Submodule ℂ H // Module.finrank ℂ V = k + 1 },
           ⨆ x : { x : V.val // (x : H) ≠ 0 },
             T.rayleighQuotient (x : H)) : ℝ) : ℂ) :=
-  courant_fischer_intermediate_k_axiom T hsa k hk
+  -- ST-A8 retirement (s476): replaced
+  -- `courant_fischer_intermediate_k_axiom T hsa k hk`
+  -- with the now-proved `PhysProof.Analysis.Hermitian.courant_fischer_min_max`,
+  -- which composes 21 sub-helpers (≤ direction via weighted-avg-bound,
+  -- ≥ direction via Cauchy-interlacing pigeonhole, both `le_antisymm`-combined
+  -- in courant_fischer_min_max_step). The expression
+  -- `⨅ V, ⨆ x, T.rayleighQuotient` matches `courantFischerValue T k`
+  -- definitionally.
+  PhysProof.Analysis.Hermitian.courant_fischer_min_max T hsa k hk
 
 /-! ### Type checks -/
 
