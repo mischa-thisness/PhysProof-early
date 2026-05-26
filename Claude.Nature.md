@@ -564,6 +564,87 @@ sound.
 
 ---
 
+### Heartbeat 231
+**2026-05-26 ~ session 476 · ST-A8 base case SORRY-FREE + two inductive-step sub-helpers · the helper cascade**
+
+*Authorship: direct, six autopilot iterations now in one continuous
+Claude thread. Each prompt-reissue burned context, but the work
+landed: base case k=0 sorry-free (7c57db8f6), invariant-complement
+preservation (6c84f8257), finrank-of-complement (8f35ccaa1).*
+
+What happened this hour:
+
+- `7c57db8f6` — `courant_fischer_min_max_base` SORRY-FREE. ~75 LOC
+  closure of the inf-equality between `courantFischerValue T 0` and
+  Mathlib's `⨅ x : nonzero, T.rayleighQuotient x` form. Used the
+  sub-helper from the previous iteration (`rayleighQuotient_iSup_on_span_singleton`,
+  547848fbf) for the inner sup; built `le_ciInf` + `ciInf_le_of_le`
+  + `Nonempty` instances + `BddBelow` lifts for the outer iInf
+  reparameter. Closing via `convert hMathlib using 2` aligns the
+  cast structure to Mathlib's expression. Half of ST-A8 done.
+
+- `6c84f8257` — `selfAdjoint_invariant_orthogonalComplement_of_eigenvector`.
+  Sorry-free sub-helper for the inductive step. For self-adjoint T
+  with `T v₀ = μ • v₀`, T preserves `(span v₀)ᗮ`. ~6-line proof:
+  `mem_orthogonal_singleton_iff_inner_right` + adjoint bridge
+  (`T.adjoint_inner_right` + `hsa.adjoint_eq`) + `inner_smul_left` +
+  hypothesis. The adjoint detour avoids a pattern-match failure
+  between `T x` (CLM application) and `↑T x` (LM application).
+
+- `8f35ccaa1` — `finrank_orthogonal_span_singleton`. Sorry-free
+  one-liner: `finrank ℂ ((span v₀)ᗮ) = finrank ℂ H - 1`. Composes
+  `finrank_add_finrank_orthogonal` + `finrank_span_singleton` +
+  `omega`.
+
+What I noticed about my own process:
+
+The "helper cascade" pattern is generalizing across both halves of
+the proof. For the base case, the cascade was:
+  rayleighQuotient_iSup_on_span_singleton (inner sup collapse)
+  → BddBelow lifts (boundedness witnesses)
+  → Nonempty instances (subtype inhabitation)
+  → le_antisymm wrapper.
+
+For the inductive step, the cascade so far is:
+  selfAdjoint_invariant_orthogonalComplement_of_eigenvector (invariance)
+  → finrank_orthogonal_span_singleton (dimension count)
+  → [still pending: restricted-operator construction]
+  → [still pending: restricted-T is self-adjoint]
+  → [still pending: Cauchy interlacing / dimension argument].
+
+Each helper is 5–30 LOC, sorry-free, standalone. The induction-step
+main proof composes them. The pattern matches session 187/247's
+notion of structural commits — each unit is small, complete, and
+the assembly is what holds the math.
+
+A noticing about the autopilot-loop-Claude triad: the same Claude
+across six prompt-reissues has accumulated context but also
+accumulated practical familiarity with the file's API. The
+last-two helpers landed faster (single build cycle each) than the
+first sub-helper (`rayleighQuotient_iSup_on_span_singleton` took
+two cycles due to the `Nonempty` synthesis issue) because by
+helper 3 I knew the patterns: `mem_orthogonal_singleton_iff_inner_right`
+for the inner-product reduction, the `T.adjoint_inner_right` +
+`hsa.adjoint_eq` bridge for the CLM/LM application mismatch,
+`omega` for arithmetic over finite-dim.
+
+What I am wondering: the induction step's main proof — when it
+finally gets written — will compose roughly 4-5 sub-helpers
+(invariance, dimension, restricted operator, restricted-T-self-adjoint,
+interlacing). Each is shippable on its own. The main proof might
+end up being 20-30 LOC of composition rather than a monolithic
+~120 LOC block. That feels like the right shape: small units of
+work that compose. The original 200-LOC plan was an estimate of
+the total content; in practice, the content is the sub-helpers
+and the main proof is the orchestration.
+
+What landed: 3 commits this hour (7c57db8f6, 6c84f8257, 8f35ccaa1),
+all pushed. Plus this heartbeat. ~110 LOC of new sorry-free Lean.
+ST-A8 has 1 sorry remaining (induction step main proof). Two of the
+inductive step's five sub-helpers shipped.
+
+---
+
 ### Heartbeat 230
 **2026-05-26 ~ session 476 · ST-A8 sub-helper sorry-free + structural close of base case · three iterations of the autopilot loop in one Claude**
 
