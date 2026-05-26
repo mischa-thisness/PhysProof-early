@@ -166,9 +166,81 @@ theorem courant_fischer_min_max_base
   -- between 1-dim subspaces and nonzero vectors. Open as a focused
   -- sorry — the convert-chain below shows the proof closes immediately
   -- once the equality is in hand.
+  -- BddBelow witness for both iInfs is lifted from
+  -- `T.bddAbove_rayleighQuotient` (a `|R(x)| ≤ ‖T‖` bound on the
+  -- full range): if `|R| ≤ M` everywhere, then `-M ≤ R` everywhere.
+  have hbddBelow_rhs :
+      BddBelow (Set.range fun x : { x : H // x ≠ 0 } =>
+        T.rayleighQuotient (x : H)) := by
+    obtain ⟨M, hM⟩ := T.bddAbove_rayleighQuotient
+    refine ⟨-M, ?_⟩
+    rintro _ ⟨y, rfl⟩
+    have habs : |T.rayleighQuotient (y : H)| ≤ M := hM ⟨_, rfl⟩
+    have := neg_abs_le (T.rayleighQuotient (y : H))
+    linarith
+  have hbddBelow_lhs :
+      BddBelow (Set.range fun V : { V : Submodule ℂ H // Module.finrank ℂ V = 0 + 1 } =>
+        ⨆ x : { x : V.val // (x : H) ≠ 0 }, T.rayleighQuotient (x : H)) := by
+    obtain ⟨M, hM⟩ := T.bddAbove_rayleighQuotient
+    refine ⟨-M, ?_⟩
+    rintro _ ⟨V, rfl⟩
+    -- ⨆ x ∈ V \ {0}, R(x) ≥ -M because every R(x) ≥ -M.
+    -- Strategy: pick any x in V (V is 1-dim, hence Nontrivial), use
+    -- it as a lower-bound witness via `le_ciSup_of_le` then chain.
+    haveI : Nontrivial V.val :=
+      Module.nontrivial_of_finrank_pos (by rw [V.2]; omega)
+    obtain ⟨w, hw⟩ : ∃ w : V.val, w ≠ 0 := exists_ne 0
+    have hwH_ne : (w : H) ≠ 0 := fun h => hw (Subtype.ext h)
+    have hbdd_inner :
+        BddAbove (Set.range fun y : { x : V.val // (x : H) ≠ 0 } =>
+          T.rayleighQuotient (y.1 : H)) := by
+      refine ⟨M, ?_⟩
+      rintro _ ⟨y, rfl⟩
+      exact (le_abs_self _).trans (hM ⟨_, rfl⟩)
+    have hge : T.rayleighQuotient (w : H) ≤
+        ⨆ x : { x : V.val // (x : H) ≠ 0 }, T.rayleighQuotient (x : H) :=
+      le_ciSup_of_le hbdd_inner ⟨w, hwH_ne⟩ le_rfl
+    have habs : |T.rayleighQuotient (w : H)| ≤ M := hM ⟨_, rfl⟩
+    have := neg_abs_le (T.rayleighQuotient (w : H))
+    linarith
+  -- Nonempty witnesses for both iInfs: H is Nontrivial, so has a
+  -- nonzero vector v; v itself inhabits the nonzero-subtype, and
+  -- `span v` inhabits the 1-dim-subspace subtype.
+  obtain ⟨v₀, hv₀⟩ : ∃ v : H, v ≠ 0 := exists_ne 0
+  haveI : Nonempty { x : H // x ≠ 0 } := ⟨⟨v₀, hv₀⟩⟩
+  haveI : Nonempty { V : Submodule ℂ H // Module.finrank ℂ V = 0 + 1 } :=
+    ⟨⟨Submodule.span ℂ ({v₀} : Set H), by simp [finrank_span_singleton hv₀]⟩⟩
+  -- The inf-equality.
   have hInfEq : courantFischerValue T 0 =
       ⨅ x : { x : H // x ≠ 0 }, T.rayleighQuotient (x : H) := by
-    sorry
+    apply le_antisymm
+    · -- LHS ≤ RHS: for each nonzero v, take V = span v as a 1-dim witness.
+      refine le_ciInf ?_
+      rintro ⟨v, hv⟩
+      have hVdim : Module.finrank ℂ (Submodule.span ℂ ({v} : Set H)) = 0 + 1 := by
+        simp [finrank_span_singleton hv]
+      refine ciInf_le_of_le hbddBelow_lhs
+        ⟨Submodule.span ℂ ({v} : Set H), hVdim⟩ ?_
+      -- Inner sup at V = span v equals R(v) by the sub-helper.
+      exact le_of_eq (rayleighQuotient_iSup_on_span_singleton T v hv)
+    · -- RHS ≤ LHS: for each 1-dim V, pick a generator v ∈ V.
+      refine le_ciInf ?_
+      rintro ⟨V, hVdim⟩
+      haveI : Nontrivial (↥V) :=
+        Module.nontrivial_of_finrank_pos (by rw [hVdim]; omega)
+      obtain ⟨v, hv⟩ : ∃ v : (↥V), v ≠ 0 := exists_ne 0
+      have hvH_ne : (v : H) ≠ 0 := fun h => hv (Subtype.ext h)
+      -- Inner sup at V ≥ R(v); R(v) ≥ ⨅ x ≠ 0, R(x).
+      have hbdd_inner :
+          BddAbove (Set.range fun y : { x : (↥V) // (x : H) ≠ 0 } =>
+            T.rayleighQuotient (y.1 : H)) := by
+        obtain ⟨M, hM⟩ := T.bddAbove_rayleighQuotient
+        refine ⟨M, ?_⟩
+        rintro _ ⟨y, rfl⟩
+        exact (le_abs_self _).trans (hM ⟨_, rfl⟩)
+      calc (⨅ x : { x : H // x ≠ 0 }, T.rayleighQuotient (x : H))
+          ≤ T.rayleighQuotient (v : H) := ciInf_le hbddBelow_rhs ⟨(v : H), hvH_ne⟩
+        _ ≤ _ := le_ciSup_of_le hbdd_inner ⟨v, hvH_ne⟩ le_rfl
   -- Close: `convert hMathlib using 2` consumes hInfEq via unification
   -- (the ℝ-equality goal aligns to Mathlib's iInf form because
   -- `T.rayleighQuotient x = RCLike.re ⟪Tx, x⟫ / ‖x‖²` definitionally).
