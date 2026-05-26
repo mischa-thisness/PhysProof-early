@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-25T01:13:38.108440",
+  "generated": "2026-05-25T20:04:08.111382",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -4061,30 +4061,58 @@
       "signature": "lemma AnalyticOrbit.norm_partialSum_le {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (N : \u2115) : \u2016\u2211 n \u2208 Finset.range N, (t ^ n / (Nat.factorial n : \u2102)) \u2022 o.seq n\u2016 \u2264 \u2211 n \u2208 Finset.range N, \u2016o.seq n\u2016 * \u2016t\u2016 ^ n / (Nat.factorial n : \u211d)",
       "hash": "349a5ac6b87d3849"
     },
+    "AnalyticOrbit.norm_partialSum_le_tsum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 2551,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.norm_partialSum_le_tsum {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius) (N : \u2115) : \u2016\u2211 n \u2208 Finset.range N, (t ^ n / (Nat.factorial n : \u2102)) \u2022 o.seq n\u2016 \u2264 \u2211' n : \u2115, \u2016o.seq n\u2016 * \u2016t\u2016 ^ n / (Nat.factorial n : \u211d)",
+      "hash": "3c180621363da30d"
+    },
     "AnalyticOrbit.tendsto_partialSum_expOrbit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2532,
+      "line": 2587,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.tendsto_partialSum_expOrbit {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius) : Filter.Tendsto (fun N : \u2115 => \u2211 n \u2208 Finset.range N, (t ^ n / (Nat.factorial n : \u2102)) \u2022 o.seq n) Filter.atTop (nhds (o.expOrbit t))",
       "hash": "23bdd2ed34490c28"
     },
+    "AnalyticOrbit.partialSum_cauchySeq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 2618,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.partialSum_cauchySeq {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius) : CauchySeq (fun N : \u2115 => \u2211 n \u2208 Finset.range N, (t ^ n / (Nat.factorial n : \u2102)) \u2022 o.seq n)",
+      "hash": "99e41ac1707024d9"
+    },
+    "AnalyticOrbit.norm_expOrbit_le_at_larger_t": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 2657,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.norm_expOrbit_le_at_larger_t {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) {t\u2081 t\u2082 : \u2102} (h_le : \u2016t\u2081\u2016 \u2264 \u2016t\u2082\u2016) (h_lt : \u2016t\u2082\u2016 < o.radius) : \u2016o.expOrbit t\u2081\u2016 \u2264 \u2211' n : \u2115, \u2016o.seq n\u2016 * \u2016t\u2082\u2016 ^ n / (Nat.factorial n : \u211d)",
+      "hash": "ef8637256210df0b"
+    },
+    "AnalyticOrbit.norm_expOrbit_le_at_half_radius": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 2719,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.norm_expOrbit_le_at_half_radius {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) {t : \u2102} (ht : \u2016t\u2016 \u2264 o.radius / 2) : \u2016o.expOrbit t\u2016 \u2264 \u2211' n : \u2115, \u2016o.seq n\u2016 * (o.radius / 2) ^ n / (Nat.factorial n : \u211d)",
+      "hash": "c1b1f0a9271ac415"
+    },
     "AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2556,
+      "line": 2762,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius) : Filter.Tendsto (fun N : \u2115 => \u2016o.expOrbit t - \u2211 n \u2208 Finset.range N, (t ^ n / (Nat.factorial n : \u2102)) \u2022 o.seq n\u2016) Filter.atTop (nhds 0)",
       "hash": "41a1cfa6da4e62a4"
     },
     "AnalyticOrbit.continuousAt_kthExpOrbit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2587,
+      "line": 2793,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.continuousAt_kthExpOrbit {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : \u2115) (t : \u2102) (ht : \u2016t\u2016 < o.radius / 2 ^ (k + 1)) : ContinuousAt (o.kthExpOrbit k) t",
       "hash": "b463cddde07f6698"
     },
     "AnalyticOrbit.norm_kthExpOrbit_le_explicit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2614,
+      "line": 2820,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.norm_kthExpOrbit_le_explicit {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : \u2115) (t : \u2102) (ht : \u2016t\u2016 < o.radius / 2 ^ k) : \u2016o.kthExpOrbit k t\u2016 \u2264 \u2211' n : \u2115, \u2016o.seq (n + k)\u2016 * \u2016t\u2016 ^ n / (Nat.factorial n : \u211d)",
       "hash": "8c45ffa5ab5f048b"

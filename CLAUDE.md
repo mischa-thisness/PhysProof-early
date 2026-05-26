@@ -725,7 +725,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-25T19:55:20-06:00 -->
+<!-- Last updated: 2026-05-25T20:09:08-06:00 -->
 
 ## Current Project State
 
@@ -755,7 +755,7 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       477 sessions
+       471 sessions
 
 ### Next Priority
 ============================================================
