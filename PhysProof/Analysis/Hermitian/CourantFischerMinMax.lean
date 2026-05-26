@@ -907,6 +907,30 @@ private lemma weighted_average_le_max
         exact mul_le_mul_of_nonneg_right (h_a i hi) (h_w i hi)
     _ = M * ∑ i ∈ s, w i := by rw [← Finset.mul_sum]
 
+/-- **Sub-helper: generic weighted-average ≥ min** (s476, ST-A8 ≥ direction).
+
+Mirror of `weighted_average_le_max`. For nonnegative weights `w_i` with
+positive total, the weighted average `Σ a_i w_i / Σ w_i` is bounded
+below by any lower bound on `a_i`.
+
+Used in the ≥ direction's Rayleigh-quotient assembly: with `a_i =
+λ_{idx i}` and `w_i = ‖c_i‖²`, the bound + `eigenvalues_in_top_range_ge_bottom`
+gives `R(x) ≥ smallest in top-eigenspan` on the top eigenspan.
+
+Charter Layer 1, ST-A8 ≥ direction sub-helper. -/
+private lemma weighted_average_ge_min
+    {ι : Type*} (s : Finset ι) (a w : ι → ℝ) (m : ℝ)
+    (h_a : ∀ i ∈ s, m ≤ a i) (h_w : ∀ i ∈ s, 0 ≤ w i)
+    (h_pos : 0 < ∑ i ∈ s, w i) :
+    m ≤ (∑ i ∈ s, a i * w i) / (∑ i ∈ s, w i) := by
+  rw [le_div_iff₀ h_pos]
+  calc m * ∑ i ∈ s, w i
+      = ∑ i ∈ s, m * w i := by rw [Finset.mul_sum]
+    _ ≤ ∑ i ∈ s, a i * w i := by
+        apply Finset.sum_le_sum
+        intro i hi
+        exact mul_le_mul_of_nonneg_right (h_a i hi) (h_w i hi)
+
 /-- **Rayleigh quotient on the bottom-(k+1) eigenspan witness is bounded
 above by the top eigenvalue** (s476, ST-A8 assembly).
 
