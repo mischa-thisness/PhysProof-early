@@ -703,6 +703,50 @@ theorem T_sum_eigenvectorBasis_smul
     congr 2
     exact hT.apply_eigenvectorBasis _ (idx a)
 
+/-- **Sub-helper: inner product of a sum-of-eigenvectors with itself**
+(s476, ST-A8).
+
+For an injective indexing `idx : ι → Fin n` into the eigenvectorBasis,
+the inner product of a finite linear combination with itself collapses
+to a sum of squared coefficient norms (cast to ℂ):
+
+  ⟪∑ c_i • e_{idx i}, ∑ c_i • e_{idx i}⟫ = ∑ (conj (c_i) * c_i)
+
+Direct corollary of Mathlib's `Orthonormal.inner_sum`: the composition
+of `OrthonormalBasis.orthonormal` with the injective `idx` is itself an
+orthonormal family on `ι`, and Mathlib's lemma evaluates the inner
+product of two such sums.
+
+The RHS is the unconjugated form `Σ conj (c_i) * c_i`; the further
+simplification to `Σ ‖c_i‖²` (real-valued) is a separate `RCLike.conj_mul`
+step that downstream lemmas can apply when convenient.
+
+Used in the Rayleigh-quotient calculation on the witness eigenspan:
+combined with `T_sum_eigenvectorBasis_smul` (which gives `T x` as a
+sum of scaled eigenvectors), this lemma evaluates the inner product
+`⟨T x, x⟩` for `x` in the witness span.
+
+Charter Layer 1, ST-A8 inductive-step sub-helper. -/
+theorem inner_sum_eigenvectorBasis_self
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T)
+    {ι : Type*} (s : Finset ι)
+    (idx : ι → Fin (Module.finrank ℂ H))
+    (h_inj : Function.Injective idx)
+    (c : ι → ℂ) :
+    (inner ℂ
+      (∑ i ∈ s, c i • hsa.isSymmetric.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i))
+      (∑ i ∈ s, c i • hsa.isSymmetric.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i)))
+      = ∑ i ∈ s, (starRingEnd ℂ) (c i) * c i := by
+  have hT := hsa.isSymmetric
+  -- The composed eigenbasis-via-idx family is orthonormal.
+  have h_orth : Orthonormal ℂ (fun i : ι =>
+      hT.eigenvectorBasis (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i)) :=
+    (hT.eigenvectorBasis _).orthonormal.comp _ h_inj
+  -- Direct Mathlib application.
+  exact h_orth.inner_sum c c s
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
