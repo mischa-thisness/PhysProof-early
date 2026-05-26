@@ -620,6 +620,39 @@ theorem rayleighQuotient_eigenvectorBasis
   -- collapse in one pass.
   simp [inner_self_eq_norm_sq_to_K, h_norm]
 
+/-- **Sub-helper: Rayleigh quotient at a witness generator is bounded by
+the top eigenvalue** (s476, ST-A8).
+
+For any index `j ∈ Fin (k + 1)`, the Rayleigh quotient at the
+generator `eigenvectorBasis ⟨n - 1 - j, _⟩` is at most
+`eigenvalues hn ⟨n - 1 - k, _⟩` (the top of the witness range).
+
+Direct composition of the two prior sub-helpers:
+  - `rayleighQuotient_eigenvectorBasis`: `R(e_{idx j}) = eigenvalues ⟨n-1-j, _⟩`
+  - `eigenvalues_in_bottom_range_le_top`: `eigenvalues ⟨n-1-j, _⟩ ≤ eigenvalues ⟨n-1-k, _⟩`
+
+Combined: `R(e_{idx j}) ≤ eigenvalues ⟨n-1-k, _⟩`.
+
+This is the per-generator form of the bound. Lifting it to arbitrary
+`x` in the witness span requires the sum-of-eigenvalues / orthonormal-
+expansion calculation (next sub-helper); for the generators
+themselves, the bound is immediate via composition.
+
+Charter Layer 1, ST-A8 inductive-step sub-helper. -/
+theorem rayleighQuotient_at_generator_le_top
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (k : ℕ)
+    (hk : k + 1 ≤ Module.finrank ℂ H)
+    (j : Fin (k + 1)) :
+    T.rayleighQuotient
+        (hsa.isSymmetric.eigenvectorBasis
+          (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+          ⟨Module.finrank ℂ H - 1 - j, by omega⟩)
+      ≤ hsa.isSymmetric.eigenvalues
+          (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+          ⟨Module.finrank ℂ H - 1 - k, by omega⟩ := by
+  rw [rayleighQuotient_eigenvectorBasis T hsa _ _]
+  exact eigenvalues_in_bottom_range_le_top T hsa k hk j
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
