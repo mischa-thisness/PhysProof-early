@@ -1094,6 +1094,52 @@ theorem courantFischerValue_le_top
   exact rayleighQuotient_le_top_on_bottom_eigenspan T hsa (k + 1) (by omega)
     hx_mem hx_ne_H
 
+/-- **Sub-helper: top-eigenvector span dimension** (s476, ST-A8 ≥ direction).
+
+Mirror of `finrank_span_bottom_eigenvectors`. The span of the top `m`
+eigenvectors of a self-adjoint operator — Mathlib's descending convention,
+indices `0` through `m - 1` — has dimension exactly `m`.
+
+Used in the Cauchy-interlacing argument for the ≥ direction of `hCF`:
+for any (k+2)-dim subspace V and top (n - k - 1) eigenvectors span U,
+`finrank V + finrank U = (k+2) + (n-k-1) = n + 1 > n`, so the
+intersection V ⊓ U is nontrivial. Picking a nonzero x ∈ V ⊓ U gives
+`x ∈ U`, where the Rayleigh quotient is bounded below by the smallest
+eigenvalue in U = `eigenvalues hn ⟨n - k - 2, _⟩` — the target of the
+`hCF` ≥ direction.
+
+Proof is the mechanical mirror of the bottom version: orthonormality
+of the eigenvectorBasis composed with the injective top-tail index map
+`j ↦ ⟨j, _⟩ : Fin m → Fin n` gives linear independence, then
+`finrank_span_eq_card` closes.
+
+Charter Layer 1, ST-A8 ≥ direction sub-helper. -/
+theorem finrank_span_top_eigenvectors
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (m : ℕ)
+    (hm : m ≤ Module.finrank ℂ H) :
+    Module.finrank ℂ
+      (Submodule.span ℂ
+        (Set.range fun (j : Fin m) =>
+          hsa.isSymmetric.eigenvectorBasis
+            (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+            ⟨j, by omega⟩))
+      = m := by
+  have hT : (T : H →ₗ[ℂ] H).IsSymmetric := hsa.isSymmetric
+  have h_inj : Function.Injective
+      (fun j : Fin m =>
+        (⟨j, by omega⟩ : Fin (Module.finrank ℂ H))) := by
+    intro a b hab
+    simp only [Fin.mk.injEq] at hab
+    exact Fin.ext hab
+  have h_lin : LinearIndependent ℂ (fun (j : Fin m) =>
+      hT.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨j, by omega⟩) :=
+    ((hT.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)).orthonormal.comp
+        _ h_inj).linearIndependent
+  rw [finrank_span_eq_card h_lin, Fintype.card_fin]
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
