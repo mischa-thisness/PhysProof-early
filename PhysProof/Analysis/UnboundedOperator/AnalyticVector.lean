@@ -502,6 +502,89 @@ lemma dense_analyticSubmodule_iff_hasDense (T : UnboundedOperator H) :
     Dense ((analyticSubmodule T : Set H)) ↔ HasDenseAnalyticVectors T :=
   Iff.rfl
 
+/-- **Uniformly analytic at radius `R`** (s476, ST-A3, Nelson Step 4
+    scaffolding).
+
+    A vector `x` is uniformly analytic at radius `R` if it has a
+    witnessing `AnalyticOrbit` whose convergence radius is at least
+    `R`. Strictly stronger than `AnalyticVector` (which only requires
+    *some* positive radius witness).
+
+    Used as the carrier of the uniform-radius analytic submodule
+    (`uniformAnalyticSubmodule`), on which the candidate evolution
+    `candidateU` becomes UNCONDITIONALLY linear for `‖t‖ < R`
+    (sidestepping the per-orbit radius hypothesis in
+    `candidateU_on_submodule_smul` / `_add`).
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+def UniformAnalyticVector (T : UnboundedOperator H) (R : ℝ) (x : H) : Prop :=
+  ∃ o : AnalyticOrbit T x, R ≤ o.radius
+
+/-- **The set of uniformly analytic vectors at radius `R`.** -/
+def uniformAnalyticVectorSet (T : UnboundedOperator H) (R : ℝ) : Set H :=
+  { x : H | UniformAnalyticVector T R x }
+
+/-- **The zero vector is uniformly analytic at any positive radius**
+    (s476, ST-A3).
+
+    Witnessed by `AnalyticOrbit.zeroAtRadius T R hR` (91f9fc08a), which
+    has `radius := R` by construction.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma zero_mem_uniformAnalyticVectorSet (T : UnboundedOperator H) {R : ℝ}
+    (hR : 0 < R) : (0 : H) ∈ uniformAnalyticVectorSet T R :=
+  ⟨AnalyticOrbit.zeroAtRadius T R hR, le_refl R⟩
+
+/-- **Closure of `uniformAnalyticVectorSet T R` under scalar
+    multiplication** (s476, ST-A3).
+
+    `AnalyticOrbit.smul c` preserves the radius (`radius := o.radius`),
+    so if `o` witnesses uniform analyticity at radius `R`, so does
+    `o.smul c`.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma uniformAnalyticVectorSet_smul_mem {T : UnboundedOperator H} {R : ℝ}
+    {x : H} (c : ℂ) (hx : x ∈ uniformAnalyticVectorSet T R) :
+    c • x ∈ uniformAnalyticVectorSet T R := by
+  obtain ⟨o, ho⟩ := hx
+  exact ⟨o.smul c, ho⟩
+
+/-- **Closure of `uniformAnalyticVectorSet T R` under addition**
+    (s476, ST-A3).
+
+    `AnalyticOrbit.add a b` has `radius := min a.radius b.radius`, so if
+    both `a, b` have radius `≥ R`, the combined orbit also has
+    `radius ≥ R` (via `le_min`).
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma uniformAnalyticVectorSet_add_mem {T : UnboundedOperator H} {R : ℝ}
+    {x y : H} (hx : x ∈ uniformAnalyticVectorSet T R)
+    (hy : y ∈ uniformAnalyticVectorSet T R) :
+    x + y ∈ uniformAnalyticVectorSet T R := by
+  obtain ⟨a, ha⟩ := hx
+  obtain ⟨b, hb⟩ := hy
+  exact ⟨a.add b, le_min ha hb⟩
+
+/-- **Uniform-radius analytic submodule** (s476, ST-A3).
+
+    The set of vectors uniformly analytic at radius `R`, packaged as a
+    `Submodule ℂ H`. For `R > 0`, contains the zero vector (via
+    `zeroAtRadius`), is closed under addition (radius = min) and scalar
+    multiplication (radius preserved).
+
+    On this submodule, `candidateU_on_submodule t` is unconditionally
+    linear for any `‖t‖ < R` — the per-orbit radius hypothesis in
+    `candidateU_on_submodule_smul` / `_add` is automatically satisfied
+    by any witnessing orbit.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+def uniformAnalyticSubmodule (T : UnboundedOperator H) (R : ℝ) (hR : 0 < R) :
+    Submodule ℂ H where
+  carrier := uniformAnalyticVectorSet T R
+  zero_mem' := zero_mem_uniformAnalyticVectorSet T hR
+  add_mem' := uniformAnalyticVectorSet_add_mem
+  smul_mem' c _ hx := uniformAnalyticVectorSet_smul_mem c hx
+
 /-- **Step 1 of the Nelson-axiom retirement: power-series convergence on
     the orbit.**
 
