@@ -410,10 +410,35 @@ inequality lifting `inf-sup` from the restricted space to `H` uses
 the subspace-poset interleaving lemma (Cauchy interlacing). -/
 theorem courant_fischer_min_max_step
     (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (k : ℕ)
-    (_hk : k + 1 < Module.finrank ℂ H) :
+    (hk : k + 1 < Module.finrank ℂ H) :
     Module.End.HasEigenvalue (T : H →ₗ[ℂ] H)
       ((courantFischerValue T (k + 1) : ℝ) : ℂ) := by
-  sorry
+  -- Path C (eigenvectorBasis bypass) structural setup. Open the
+  -- Mathlib eigenvalue decomposition of T; exhibit the desired
+  -- eigenvalue at the specific index. The inf-equality to that
+  -- eigenvalue (`hCF`) is the remaining substantive math piece.
+  have hpos : 0 < Module.finrank ℂ H := lt_trans (Nat.succ_pos k) hk
+  haveI : Nontrivial H := Module.finrank_pos_iff.mp hpos
+  have hT : (T : H →ₗ[ℂ] H).IsSymmetric := hsa.isSymmetric
+  -- Mathlib's eigenvalues are sorted decreasingly. The (k+2)-th
+  -- smallest = the (k+1)-th from the bottom = descending-index
+  -- `finrank - 1 - (k + 1) = finrank - k - 2`.
+  have hn_def : Module.finrank ℂ H = Module.finrank ℂ H := rfl
+  have hidx : Module.finrank ℂ H - 1 - (k + 1) < Module.finrank ℂ H := by
+    have : k + 1 < Module.finrank ℂ H := hk
+    omega
+  let i : Fin (Module.finrank ℂ H) :=
+    ⟨Module.finrank ℂ H - 1 - (k + 1), hidx⟩
+  -- The eigenvalue exhibit.
+  have heigen : Module.End.HasEigenvalue (T : H →ₗ[ℂ] H)
+      ((hT.eigenvalues hn_def i : ℝ) : ℂ) :=
+    hT.hasEigenvalue_eigenvalues hn_def i
+  -- The Cauchy-Fischer inf-equality: this is the remaining math.
+  have hCF : courantFischerValue T (k + 1) = hT.eigenvalues hn_def i := by
+    sorry
+  rw [show ((courantFischerValue T (k + 1) : ℝ) : ℂ) =
+         ((hT.eigenvalues hn_def i : ℝ) : ℂ) from by rw [hCF]]
+  exact heigen
   -- NOTE: ST-A8 inductive step. The 5 sub-helpers above provide all
   -- mathematical content needed; what's left is the recursion plumbing
   -- + the Cauchy-interlacing inf-equality.
