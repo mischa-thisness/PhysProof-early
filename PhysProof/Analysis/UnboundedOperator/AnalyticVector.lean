@@ -2977,6 +2977,42 @@ lemma AnalyticVector.candidateU_smul {T : UnboundedOperator H}
       AnalyticVector.candidateU_eq t o]
   exact o.expOrbit_smul c t ht
 
+/-- **Additivity of `candidateU` over sums of analytic vectors** (s476,
+    ST-A3, Nelson Step 4 scaffolding).
+
+    For two orbits `a : AnalyticOrbit T x` and `b : AnalyticOrbit T y`
+    and `t : ℂ` inside both `a.radius` and `b.radius`:
+
+        candidateU t (AnalyticVector.add ⟨a⟩ ⟨b⟩)
+          = candidateU t ⟨a⟩ + candidateU t ⟨b⟩
+
+    The orbit-level identity `(a.add b).expOrbit t = a.expOrbit t +
+    b.expOrbit t` (`expOrbit_add`, line 581) lifts through `candidateU_eq`
+    on both sides. The orbit-parametrised form is the version that
+    states the convergence hypotheses concretely.
+
+    Completes the linearity ingredients (additivity + scalar
+    compatibility + identity at zero) for `candidateU` at the
+    per-vector level. The full linear-map packaging on the analytic
+    submodule is the next step; this lemma is the additivity
+    component. Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.candidateU_add {T : UnboundedOperator H}
+    (t : ℂ) {x y : H}
+    (a : AnalyticOrbit T x) (b : AnalyticOrbit T y)
+    (ha : ‖t‖ < a.radius) (hb : ‖t‖ < b.radius) :
+    AnalyticVector.candidateU t (AnalyticVector.add ⟨a⟩ ⟨b⟩ :
+        AnalyticVector T (x + y))
+      = AnalyticVector.candidateU t (⟨a⟩ : AnalyticVector T x)
+          + AnalyticVector.candidateU t (⟨b⟩ : AnalyticVector T y) := by
+  -- AnalyticVector.add unfolds to ⟨a.add b⟩ when both inputs are explicit.
+  show AnalyticVector.candidateU t (⟨a.add b⟩ : AnalyticVector T (x + y))
+      = AnalyticVector.candidateU t (⟨a⟩ : AnalyticVector T x)
+          + AnalyticVector.candidateU t (⟨b⟩ : AnalyticVector T y)
+  rw [AnalyticVector.candidateU_eq t (a.add b),
+      AnalyticVector.candidateU_eq t a,
+      AnalyticVector.candidateU_eq t b]
+  exact AnalyticOrbit.expOrbit_add a b t ha hb
+
 end UnboundedOperator
 
 end PhysProof
@@ -3007,5 +3043,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_eq_of_same_basepoint
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_eq
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_zero
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_smul
+assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_add
 end PhysProof
 -- ============================================================
