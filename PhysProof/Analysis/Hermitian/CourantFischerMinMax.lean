@@ -305,6 +305,34 @@ theorem isSymmetric_restrict_orthogonalComplement_of_eigenvector
             T hsa hev hx)) :=
   hsa.isSymmetric.restrict_invariant _
 
+/-- **Sub-helper for the inductive step.** Eigenvalues lift through
+restriction: if `μ` is an eigenvalue of `T.restrict hV` (the
+restriction of `T` to an invariant subspace `V`), then `μ` is also
+an eigenvalue of `T` itself on the ambient space. This is the
+direction we need for the induction step: the IH gives an eigenvalue
+of the restricted operator `T|_{(span v₀)ᗮ}`, which lifts to an
+eigenvalue of `T` on `H`. -/
+theorem hasEigenvalue_of_restrict_invariant
+    {T : H →ₗ[ℂ] H} {V : Submodule ℂ H}
+    (hV : ∀ v ∈ V, T v ∈ V) {μ : ℂ}
+    (hμ : Module.End.HasEigenvalue (T.restrict hV) μ) :
+    Module.End.HasEigenvalue T μ := by
+  -- Extract a V-eigenvector w of the restricted operator.
+  obtain ⟨w, hw⟩ := hμ.exists_hasEigenvector
+  rw [Module.End.hasEigenvector_iff] at hw
+  obtain ⟨hwmem, hwne⟩ := hw
+  rw [Module.End.mem_eigenspace_iff] at hwmem
+  -- Lift to an H-eigenvector at the same eigenvalue.
+  refine Module.End.hasEigenvalue_of_hasEigenvector (x := (w : H)) ?_
+  rw [Module.End.hasEigenvector_iff]
+  refine ⟨?_, ?_⟩
+  · rw [Module.End.mem_eigenspace_iff]
+    -- T (w : H) = ((T.restrict hV) w : H) = (μ • w : H) = μ • (w : H)
+    have h := congrArg ((↑·) : V → H) hwmem
+    simpa [LinearMap.restrict_apply, Submodule.coe_smul_of_tower] using h
+  · intro h
+    exact hwne (Subtype.ext h)
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
