@@ -3226,6 +3226,68 @@ noncomputable def AnalyticVector.candidateU_on_submodule
   unfold AnalyticVector.candidateU_on_submodule
   exact AnalyticVector.candidateU_zero_vector t _
 
+/-- **Submodule-level smul compatibility** (s476, ST-A3, Nelson Step 4
+    scaffolding).
+
+    Given an explicit orbit `o : AnalyticOrbit T x` with `‖t‖ < o.radius`,
+    membership proofs for `x` and `c • x` in `analyticSubmodule T`, the
+    candidate evolution distributes over scalar multiplication at the
+    submodule level:
+
+      candidateU_on_submodule t ⟨c • x, _⟩ = c • candidateU_on_submodule t ⟨x, _⟩
+
+    Uses the new `candidateU_eq_expOrbit` bridge (44a7b00cb) to reduce
+    both sides to their respective `expOrbit` evaluations regardless of
+    which orbit witness the underlying `mem_analyticSubmodule_iff.mp`
+    extracts via `Classical.choice`. The per-orbit identity
+    `(o.smul c).expOrbit t = c • o.expOrbit t` (`expOrbit_smul`) closes.
+
+    The explicit orbit hypothesis is the radius-conditional form. Full
+    LinearMap structure on `analyticSubmodule` requires a uniform-radius
+    construction (next sub-helper class).
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.candidateU_on_submodule_smul
+    {T : UnboundedOperator H} (t : ℂ) (c : ℂ) {x : H}
+    (o : AnalyticOrbit T x) (ht : ‖t‖ < o.radius)
+    (hx : x ∈ analyticSubmodule T) (hcx : c • x ∈ analyticSubmodule T) :
+    AnalyticVector.candidateU_on_submodule t ⟨c • x, hcx⟩
+      = c • AnalyticVector.candidateU_on_submodule t ⟨x, hx⟩ := by
+  unfold AnalyticVector.candidateU_on_submodule
+  rw [AnalyticVector.candidateU_eq_expOrbit t (o.smul c) _,
+      AnalyticVector.candidateU_eq_expOrbit t o _]
+  exact o.expOrbit_smul c t ht
+
+/-- **Submodule-level additivity** (s476, ST-A3, Nelson Step 4
+    scaffolding).
+
+    Given explicit orbits `a : AnalyticOrbit T x`, `b : AnalyticOrbit T y`
+    with `‖t‖` strictly inside both convergence balls, plus the relevant
+    submodule membership proofs:
+
+      candidateU_on_submodule t ⟨x + y, _⟩
+        = candidateU_on_submodule t ⟨x, _⟩ + candidateU_on_submodule t ⟨y, _⟩
+
+    Mirror of `candidateU_on_submodule_smul`: use the `candidateU_eq_expOrbit`
+    bridge to reduce both sides to per-orbit `expOrbit` evaluations, then
+    apply the orbit-level `expOrbit_add` identity.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.candidateU_on_submodule_add
+    {T : UnboundedOperator H} (t : ℂ) {x y : H}
+    (a : AnalyticOrbit T x) (b : AnalyticOrbit T y)
+    (ha : ‖t‖ < a.radius) (hb : ‖t‖ < b.radius)
+    (hx : x ∈ analyticSubmodule T) (hy : y ∈ analyticSubmodule T)
+    (hxy : x + y ∈ analyticSubmodule T) :
+    AnalyticVector.candidateU_on_submodule t ⟨x + y, hxy⟩
+      = AnalyticVector.candidateU_on_submodule t ⟨x, hx⟩
+          + AnalyticVector.candidateU_on_submodule t ⟨y, hy⟩ := by
+  unfold AnalyticVector.candidateU_on_submodule
+  rw [AnalyticVector.candidateU_eq_expOrbit t (a.add b) _,
+      AnalyticVector.candidateU_eq_expOrbit t a _,
+      AnalyticVector.candidateU_eq_expOrbit t b _]
+  exact AnalyticOrbit.expOrbit_add a b t ha hb
+
 end UnboundedOperator
 
 end PhysProof
