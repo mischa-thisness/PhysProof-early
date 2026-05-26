@@ -460,6 +460,47 @@ theorem finrank_span_bottom_eigenvectors
   -- LinearIndependent on Fin (k+1) → finrank (span (range)) = k + 1.
   rw [finrank_span_eq_card h_lin, Fintype.card_fin]
 
+/-- **Sub-helper: eigenvalues in the bottom-(k+1) range are bounded above
+by the largest one** (s476, ST-A8 sub-helper).
+
+For Mathlib's descending-sorted eigenvalues, every eigenvalue at index
+`⟨n - 1 - j, _⟩` for `j ∈ Fin (k+1)` is at most the eigenvalue at index
+`⟨n - 1 - k, _⟩` (the largest in the bottom-(k+1) range, descending index
+nearest the top of the range).
+
+Direct from Mathlib's `LinearMap.IsSymmetric.eigenvalues_antitone`
+(eigenvalues are sorted descending) combined with the index arithmetic:
+`j ≤ k` (as `j < k+1`) implies `n - 1 - k ≤ n - 1 - j` (subtraction
+order-reverses on `[0, n-1]`), which by antitonicity gives the
+eigenvalue inequality in the opposite direction.
+
+This pairs with `finrank_span_bottom_eigenvectors` above: the witness
+subspace has dim `k+1` (that lemma), and every basis-vector eigenvalue
+in the span is at most `eigenvalues hn ⟨n-1-k, _⟩` (this lemma). Together
+these prepare the sup-Rayleigh-on-witness ≤ top-eigenvalue bound that
+gives the ≤ direction of the `hCF` inf-equality.
+
+Charter Layer 1, ST-A8 inductive-step sub-helper. -/
+theorem eigenvalues_in_bottom_range_le_top
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (k : ℕ)
+    (hk : k + 1 ≤ Module.finrank ℂ H)
+    (j : Fin (k + 1)) :
+    hsa.isSymmetric.eigenvalues
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨Module.finrank ℂ H - 1 - j, by omega⟩
+      ≤ hsa.isSymmetric.eigenvalues
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨Module.finrank ℂ H - 1 - k, by omega⟩ := by
+  -- Mathlib's `eigenvalues_antitone` gives Antitone (eigenvalues hn).
+  -- Antitone f : a ≤ b → f b ≤ f a. Take a = ⟨n-1-k, _⟩, b = ⟨n-1-j, _⟩;
+  -- need a ≤ b (as Fin n), i.e., n-1-k ≤ n-1-j (as nats), i.e., j ≤ k.
+  refine hsa.isSymmetric.eigenvalues_antitone
+    (rfl : Module.finrank ℂ H = Module.finrank ℂ H) ?_
+  -- Fin n ≤ unfolds to .val ≤ .val: n-1-k ≤ n-1-j ↔ j ≤ k.
+  show Module.finrank ℂ H - 1 - k ≤ Module.finrank ℂ H - 1 - (j : ℕ)
+  have hj : (j : ℕ) ≤ k := Nat.lt_succ_iff.mp j.isLt
+  omega
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
