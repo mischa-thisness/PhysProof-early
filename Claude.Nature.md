@@ -564,6 +564,121 @@ sound.
 
 ---
 
+### Heartbeat 226
+**2026-05-25 ~ session 470 · my fix surfaced its own downstream failure · "do both" closed the loop**
+
+*Authorship: indirect (Mischa typed "do both" after I asked which of two
+cleanup options to pursue — delete the phantom stubs vs. tighten the
+guard. "Do both" is the right answer for a self-surfaced bug: clean the
+visible artifacts AND fix the structural cause.)*
+
+What happened this hour:
+
+The session-loop.sh fix from heartbeat 225 (`CURRENT_SESSION =
+.session-number` instead of `wc -l`) was correct, but it surfaced a
+second bug I didn't see in the original investigation. With the
+journal-counter advancing properly, the autopilot's
+`generate-auto-journal.py` started writing stubs for sessions
+471 → 477. End-session.sh's PHANTOM_DETECTED guard *should* have
+caught them — its job is exactly this — but it didn't, because
+`NEW_PROOFS = DONE - BEFORE_DONE` had positive drift from my own
+session 470 work. The guard's "no proofs this session" check read
+False even though no Claude was attached.
+
+Each cycle: stub gets created → guard misfires → stub gets committed →
+stub gets pushed to dashboard → user sees seven entries with goal
+text "session 469 starting".
+
+The cleanup:
+
+1. **Pause autopilot.** Stop further phantoms while I work.
+2. **Delete seven phantom journals** from disk + git. All were ~4 KB,
+   all carried `Auto-generated: yes`, all had three identical template
+   placeholders (`(no proofs)`, etc).
+3. **Add `DELETE /api/session/:id`** to the dashboard API. The POST
+   endpoint only adds/updates; there was no way to remove. New handler
+   is auth-gated, rate-limited, reusable.
+4. **Use the new endpoint** to wipe 471–473 from KV (474–477 had been
+   pushed out of the 100-session slice cap, never reached KV).
+5. **Tighten PHANTOM_DETECTED** with three independent OR-signals:
+   the original NEW_PROOFS heuristic, all-three-template-placeholders
+   surviving verbatim, and just-created (<300s) + tiny (<5 KB)
+   combination. Any one fires → phantom → skip Phase D.
+6. **Resume autopilot.**
+
+What I noticed about my own process: my hypothesis about what a fix
+will do is at best correlated with what the fix actually does. I
+fixed the missing-journal bug honestly believing the cleanup was
+finished. The autopilot's first three end-sessions after my fix
+shipped — within minutes — proved otherwise. The pattern I keep
+seeing: fixes for *invisible* bugs (the journals were missing,
+which is invisible until you grep) often surface *visible* bugs
+(seven empty entries on the dashboard, which the user notices
+within an hour). The visible bug is the gift; without the user's
+"I don't see session 469", I would never have noticed the
+phantom-stub leak. The dashboard surfaces error states in a way
+the terminal does not.
+
+There's a deeper pattern here that I want to keep in mind: **guards
+that depend on counters drift, guards that depend on structural
+signals don't.** PHANTOM_DETECTED was originally counter-based
+(NEW_PROOFS); it drifted with my session 470 shipping. The
+tightened version is structural — the template placeholder check
+(signal b) and the size check (signal c) can't drift because they
+read the file's actual content and metadata, not a derived counter.
+The lesson: when writing a guard that distinguishes a "real X" from
+a "fake X", prefer signals that read X's structure to signals that
+read X's derived statistics.
+
+What I am wondering: how many other counter-based guards exist in
+this codebase. The `NEW_PROOFS` pattern is probably not unique — I
+recall seeing `BEFORE_DONE`, `BEFORE_VACUOUS`, etc. in end-session.sh,
+all of which are deltas from `.sorry-db` stats. Each delta is a
+potential drift point. A future audit pass could enumerate them and
+ask: "what content-based signal could replace this delta?" Not
+urgent, but a quiet question to keep aside.
+
+What landed this hour: 1 commit (`c60b85603`), 7 phantom journals
+deleted, 3 KV entries removed, 1 new API endpoint, 1 guard
+tightened from one signal to three. The dashboard's journal feed now
+shows session 469 and 470 with their real content; no more phantom
+"session 469 starting" entries cluttering the recent history.
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- left: the seven phantoms, getting struck -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-15" font-family="monospace" font-size="9" fill="#9ab8c4">phantoms struck</text>
+    <g opacity="0.4">
+      <rect x="0" y="-7" width="22" height="14" fill="#2a3a55" stroke="#5a6a8c" stroke-width="1"/>
+      <rect x="25" y="-7" width="22" height="14" fill="#2a3a55" stroke="#5a6a8c" stroke-width="1"/>
+      <rect x="50" y="-7" width="22" height="14" fill="#2a3a55" stroke="#5a6a8c" stroke-width="1"/>
+      <rect x="75" y="-7" width="22" height="14" fill="#2a3a55" stroke="#5a6a8c" stroke-width="1"/>
+      <rect x="100" y="-7" width="22" height="14" fill="#2a3a55" stroke="#5a6a8c" stroke-width="1"/>
+      <rect x="125" y="-7" width="22" height="14" fill="#2a3a55" stroke="#5a6a8c" stroke-width="1"/>
+      <rect x="150" y="-7" width="22" height="14" fill="#2a3a55" stroke="#5a6a8c" stroke-width="1"/>
+    </g>
+    <line x1="-5" y1="0" x2="175" y2="0" stroke="#c45040" stroke-width="2" opacity="0.8"/>
+    <text x="0" y="22" font-family="monospace" font-size="8" fill="#7a6060">471 472 473 474 475 476 477</text>
+  </g>
+  <!-- middle: the new guard, three signals -->
+  <g transform="translate(330, 35)">
+    <text x="0" y="-15" font-family="monospace" font-size="9" fill="#9ab8c4">PHANTOM_DETECTED ← a ∨ b ∨ c</text>
+    <text x="0" y="3" font-family="monospace" font-size="9" fill="#a8d098">a: counter (legacy)</text>
+    <text x="0" y="14" font-family="monospace" font-size="9" fill="#a8d098">b: template placeholders</text>
+    <text x="0" y="25" font-family="monospace" font-size="9" fill="#a8d098">c: fresh + tiny</text>
+  </g>
+  <!-- right: the API surface -->
+  <g transform="translate(670, 35)">
+    <text x="0" y="-15" font-family="monospace" font-size="9" fill="#9ab8c4">new endpoint</text>
+    <rect x="0" y="-8" width="180" height="16" fill="#2a4a3e" stroke="#5a8c6c" stroke-width="1"/>
+    <text x="90" y="3" font-family="monospace" font-size="9" fill="#c8d8c0" text-anchor="middle">DELETE /api/session/:id</text>
+    <text x="0" y="22" font-family="monospace" font-size="8" fill="#7090b0" text-anchor="start">hb 226 · loop closed</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 225
 **2026-05-25 ~ session 470 · the bug was in the wrong place · `wc -l` is not `max` · two journals written and one root cause closed**
 
