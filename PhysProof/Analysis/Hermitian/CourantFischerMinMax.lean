@@ -111,17 +111,22 @@ sup over nonzero x ∈ V of `R(x)` = `R(v₀)`. So the inf over 1-dim V
 collapses to the inf over nonzero generators, which equals the inf
 over all nonzero vectors of `H`. -/
 theorem courant_fischer_min_max_base
-    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (_hpos : 0 < Module.finrank ℂ H) :
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (hpos : 0 < Module.finrank ℂ H) :
     Module.End.HasEigenvalue (T : H →ₗ[ℂ] H)
       ((courantFischerValue T 0 : ℝ) : ℂ) := by
+  haveI : Nontrivial H := Module.finrank_pos_iff.mp hpos
+  have hT : (T : H →ₗ[ℂ] H).IsSymmetric := hsa.isSymmetric
+  -- Mathlib's k = 0 (smallest eigenvalue) theorem yields the Rayleigh-inf
+  -- as an eigenvalue of T (cast to ℂ via the RCLike ℝ → ℂ coercion).
+  have hMathlib := hT.hasEigenvalue_iInf_of_finiteDimensional
+  -- Reduce courantFischerValue T 0 to the Mathlib Rayleigh-inf form via
+  -- the 1-dim-subspace ↔ nonzero-vector correspondence + Rayleigh
+  -- scale-invariance. The inf-equality is the load-bearing step and
+  -- remains open as a focused sorry pending the ⨅/⨆/Submodule API
+  -- wrangling described in the file docstring (ST-A8 base-case plan).
+  -- Once closed, the proof completes via `convert hMathlib` on the
+  -- equality of the inf expressions.
   sorry
-  -- NOTE: ST-A8 base case (s476 scaffold). Plan: rewrite
-  -- `courantFischerValue T 0` via scale-invariance to
-  -- `⨅ x : { x : H // x ≠ 0 }, T.rayleighQuotient x`, then apply
-  -- `LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional`
-  -- after extracting `hT.isSymmetric` from `hsa`. The inf-conversion
-  -- is the load-bearing step; see `finrank_eq_one_iff_of_nonzero` and
-  -- `rayleigh_smul` for the primitives.
 
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
