@@ -333,6 +333,41 @@ theorem hasEigenvalue_of_restrict_invariant
   · intro h
     exact hwne (Subtype.ext h)
 
+/-- **Sub-helper for the inductive step.** Package the restriction
+of a self-adjoint `T : H →L[ℂ] H` to the orthogonal complement of
+an eigenvector's span as a CLM. Composes
+`selfAdjoint_invariant_orthogonalComplement_of_eigenvector` (the
+invariance), `LinearMap.restrict` (the LinearMap restriction), and
+`LinearMap.toContinuousLinearMap` (the finite-dim auto-promotion).
+
+This is the constructed `T'` that the induction step (via either
+restructure path A or B) recurses on. -/
+noncomputable def restrictedOperator
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T)
+    {v₀ : H} {μ : ℂ} (hev : T v₀ = μ • v₀) :
+    ((Submodule.span ℂ ({v₀} : Set H))ᗮ) →L[ℂ]
+      ((Submodule.span ℂ ({v₀} : Set H))ᗮ) :=
+  LinearMap.toContinuousLinearMap
+    ((T : H →ₗ[ℂ] H).restrict
+      (p := (Submodule.span ℂ ({v₀} : Set H))ᗮ)
+      (fun _ hx =>
+        selfAdjoint_invariant_orthogonalComplement_of_eigenvector
+          T hsa hev hx))
+
+/-- The restricted operator agrees with the underlying LinearMap
+restriction. Definitional unfold of `restrictedOperator` against
+`LinearMap.toContinuousLinearMap` + `LinearMap.restrict`. -/
+@[simp]
+theorem restrictedOperator_coe
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T)
+    {v₀ : H} {μ : ℂ} (hev : T v₀ = μ • v₀) :
+    ((restrictedOperator T hsa hev : _ →L[ℂ] _) : _ →ₗ[ℂ] _) =
+      ((T : H →ₗ[ℂ] H).restrict
+        (p := (Submodule.span ℂ ({v₀} : Set H))ᗮ)
+        (fun _ hx =>
+          selfAdjoint_invariant_orthogonalComplement_of_eigenvector
+            T hsa hev hx)) := rfl
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
@@ -340,11 +375,11 @@ it holds at index `k+1` on `H`.
 Strategy: orthogonal-complement restriction. Pick an eigenvector `v₀`
 for the smallest eigenvalue of `T` (Mathlib provides this via
 `eigenvectorBasis`). Restrict `T` to `(span v₀)ᗮ` (well-defined by
-`selfAdjoint_invariant_orthogonalComplement_of_eigenvector` above)
-and apply the inductive hypothesis to the restricted operator. The
-bidirectional inequality lifting `inf-sup` from the restricted space
-to `H` uses the subspace-poset interleaving lemma (Cauchy
-interlacing). -/
+`selfAdjoint_invariant_orthogonalComplement_of_eigenvector` above
+and packaged as a CLM by `restrictedOperator`) and apply the
+inductive hypothesis to the restricted operator. The bidirectional
+inequality lifting `inf-sup` from the restricted space to `H` uses
+the subspace-poset interleaving lemma (Cauchy interlacing). -/
 theorem courant_fischer_min_max_step
     (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (k : ℕ)
     (_hk : k + 1 < Module.finrank ℂ H) :
