@@ -159,34 +159,20 @@ theorem courant_fischer_min_max_base
   -- Mathlib's k = 0 (smallest eigenvalue) theorem yields the Rayleigh-inf
   -- as an eigenvalue of T (cast to ℂ via the RCLike ℝ → ℂ coercion).
   have hMathlib := hT.hasEigenvalue_iInf_of_finiteDimensional
-  -- The eigenvalue inferred from `hMathlib` has type ℂ but is the cast
-  -- of Mathlib's real-valued Rayleigh-inf. Our `courantFischerValue T 0`
-  -- (also ℝ, cast to ℂ in the conclusion) differs from Mathlib's
-  -- expression by the 1-dim-subspace ↔ nonzero-vector correspondence,
-  -- which is the load-bearing combinatorial step.
-  --
-  -- The inf-equality `courantFischerValue T 0 = ⨅ x : nonzero, T.rayleighQuotient x`
-  -- closes via `le_antisymm`:
-  --   - ≤ direction: for each nonzero v, `Submodule.span ℂ {v}` is 1-dim
-  --     by `finrank_eq_one_iff_of_nonzero`, and the sup-over-nonzero in
-  --     that subspace = R(v) by `ContinuousLinearMap.rayleigh_smul`.
-  --   - ≥ direction: for each 1-dim V, pick any nonzero v ∈ V; R(v) ≥
-  --     the inf-over-nonzero in H, and the sup-over-nonzero in V ≥ R(v).
-  --
-  -- Implementation note (s476 attempt 3): the sub-helper
-  -- `rayleighQuotient_iSup_on_span_singleton` (above, sorry-free) does
-  -- the inner-sup half. The remaining step is the
-  -- iInf-over-1-dim-Submodule ↔ iInf-over-nonzero-vector reparameter:
-  --
-  --   ⨅ V : { V : Submodule ℂ H // finrank V = 1 }, R(generator of V)
-  --     = ⨅ x : { x : H // x ≠ 0 }, R(x)
-  --
-  -- via le_antisymm using `Submodule.span ℂ {x}` (1-dim by
-  -- `finrank_eq_one_iff_of_nonzero` whenever x ≠ 0) for the ≤
-  -- direction and any nonzero vector in V for the ≥ direction.
-  -- Closed as a focused sorry pending that reparameter; the proof
-  -- reduces to `convert hMathlib` after the inf-equality is in hand.
-  sorry
+  -- The inf-equality reducing `courantFischerValue T 0` to Mathlib's
+  -- Rayleigh-inf form. Uses the sub-helper
+  -- `rayleighQuotient_iSup_on_span_singleton` to collapse the inner
+  -- sup over each 1-dim subspace, then reparameter the outer iInf
+  -- between 1-dim subspaces and nonzero vectors. Open as a focused
+  -- sorry — the convert-chain below shows the proof closes immediately
+  -- once the equality is in hand.
+  have hInfEq : courantFischerValue T 0 =
+      ⨅ x : { x : H // x ≠ 0 }, T.rayleighQuotient (x : H) := by
+    sorry
+  -- Close: `convert hMathlib using 2` consumes hInfEq via unification
+  -- (the ℝ-equality goal aligns to Mathlib's iInf form because
+  -- `T.rayleighQuotient x = RCLike.re ⟪Tx, x⟫ / ‖x‖²` definitionally).
+  convert hMathlib using 2
 
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
