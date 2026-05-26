@@ -1748,6 +1748,33 @@ def compose() -> str:
     target_id = f"session_{SESSION_ID}"
     emit("briefing", target_id, "compose start", depth=2)
 
+    # QW-12 (session 470): pre-run the expensive serial helpers in parallel
+    # before composition starts. Each helper still gets invoked from its
+    # section function via `run_helper(...)`, but the call returns from the
+    # cache instantly because we warmed it here. Subsection functions
+    # remain unchanged — no per-section refactor needed. Saves ~30s of
+    # wall-clock on a cold compose (varies with helper-runtime mix).
+    emit("briefing", target_id, "warming helpers in parallel (QW-12)")
+    warmup_helpers_parallel([
+        ("ots-status.py", ("--format=briefing",), 30),
+        ("budget-capsule.py", (), 30),
+        ("regime-detect.py", ("--write-json", str(PROJECT_DIR / ".regime.json")), 30),
+        ("governance-state.py", (), 30),
+        ("directive-audit.py", ("--brief", "--sessions", "10"), 30),
+        ("extract-heartbeat-digest.py", ("--last", "20"), 30),
+        ("extract-carryforward.py", ("--last", "20", "--top", "24"), 30),
+        ("plausible-plays.py", (), 30),
+        ("papers-index.py", ("--summary",), 30),
+        ("papers-coverage-audit.py", ("--summary",), 15),
+        ("strategy-card.py", (), 30),
+        ("mathlib-blocker-inventory.py", (), 30),
+        ("axiom-target-deps.py", (), 30),
+        ("cross-session-digest.py",
+         ("--last-sessions", "80", "--top", "20"), 120),
+        ("docs-excerpts.py", (), 10),
+        ("briefing-self-audit.py", (), 30),
+    ])
+
     # ── BRIEF layer ────────────────────────────────────────────────────────
     emit("briefing", target_id, "tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)")
     brief_blocks: List[Tuple[str, str]] = []
