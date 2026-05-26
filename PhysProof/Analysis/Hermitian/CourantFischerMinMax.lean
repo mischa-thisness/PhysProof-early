@@ -747,6 +747,54 @@ theorem inner_sum_eigenvectorBasis_self
   -- Direct Mathlib application.
   exact h_orth.inner_sum c c s
 
+/-- **Sub-helper: `⟨T x, x⟩` for `x` a sum of eigenvectorBasis elements**
+(s476, ST-A8).
+
+Chains `T_sum_eigenvectorBasis_smul` (T distributes) with the
+`smul_smul` collapse and `Orthonormal.inner_sum` (Parseval), giving the
+diagonal form of the quadratic form `⟨T x, x⟩` in the eigenbasis:
+
+  ⟨T (Σ c_i • e_{idx i}), Σ c_i • e_{idx i}⟩
+    = Σ (conj (c_i * λ_{idx i})) * c_i
+
+The RHS is the unconjugated form. For real eigenvalues `λ_i`, the
+inner conjugate collapses to `λ_i * conj(c_i) * c_i = λ_i * ‖c_i‖²`
+via further simp; that simplification is a separate downstream step.
+
+This is the central calculation for the Courant-Fischer ≤ direction:
+the Rayleigh quotient on the witness span is a weighted average of
+eigenvalues, weighted by the squared coefficient norms.
+
+Charter Layer 1, ST-A8 inductive-step sub-helper. -/
+theorem inner_T_sum_eigenvectorBasis_self
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T)
+    {ι : Type*} (s : Finset ι)
+    (idx : ι → Fin (Module.finrank ℂ H))
+    (h_inj : Function.Injective idx)
+    (c : ι → ℂ) :
+    (inner ℂ
+      (T (∑ i ∈ s, c i • hsa.isSymmetric.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i)))
+      (∑ i ∈ s, c i • hsa.isSymmetric.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i)))
+      = ∑ i ∈ s,
+          (starRingEnd ℂ)
+            (c i * ((hsa.isSymmetric.eigenvalues
+                (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i) : ℝ) : ℂ))
+          * c i := by
+  have hT := hsa.isSymmetric
+  -- Step 1: T x distributes over the sum, with each basis vector picking
+  -- up its eigenvalue.
+  rw [T_sum_eigenvectorBasis_smul T hsa s idx c]
+  -- After: inner ℂ (Σ c_i • λ_i • basis) (Σ c_j • basis)
+  -- Step 2: collapse c_i • λ_i • basis to (c_i * λ_i) • basis via smul_smul.
+  simp_rw [smul_smul]
+  -- Step 3: apply Orthonormal.inner_sum on the composed eigenbasis.
+  have h_orth : Orthonormal ℂ (fun i : ι =>
+      hT.eigenvectorBasis (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx i)) :=
+    (hT.eigenvectorBasis _).orthonormal.comp _ h_inj
+  exact h_orth.inner_sum _ _ s
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
