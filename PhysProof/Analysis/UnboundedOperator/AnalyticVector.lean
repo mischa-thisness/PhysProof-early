@@ -3070,6 +3070,38 @@ lemma AnalyticVector.candidateU_norm_le_at_half_radius
   rw [AnalyticVector.candidateU_eq t (AnalyticOrbit.zero T)]
   exact AnalyticOrbit.expOrbit_zero_orbit T t
 
+/-- **Continuity of `candidateU` in `t` on the orbit's open ball**
+    (s476, ST-A3, Nelson Step 4 scaffolding).
+
+    For an orbit `o : AnalyticOrbit T x`, the function
+    `t ↦ candidateU t ⟨o⟩` is continuous on the open ball
+    `{t : ℂ | ‖t‖ < o.radius}`.
+
+    By `candidateU_eq`, the function equals `o.expOrbit` pointwise (no
+    radius hypothesis needed for the equation), so the existing
+    `continuousOn_expOrbit_ball` (line 1191) discharges directly.
+
+    **Significance.** Strong continuity of the candidate `U(t)` at each
+    point of the dense analytic submodule is one of the
+    `StronglyContUnitaryGroup` properties that `stones_theorem_reverse`
+    consumes. This lemma is the per-orbit pointwise component; the
+    global strong-continuity statement on the extended `U(t)` follows
+    from density + the uniform-bound continuous-extension lift.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.continuousOn_candidateU_on_ball
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    ContinuousOn (fun t : ℂ =>
+        AnalyticVector.candidateU t (⟨o⟩ : AnalyticVector T x))
+      (Metric.ball (0 : ℂ) o.radius) := by
+  have h_eq :
+      (fun t : ℂ => AnalyticVector.candidateU t (⟨o⟩ : AnalyticVector T x))
+        = o.expOrbit := by
+    funext t
+    exact AnalyticVector.candidateU_eq t o
+  rw [h_eq]
+  exact o.continuousOn_expOrbit_ball
+
 end UnboundedOperator
 
 end PhysProof
@@ -3103,5 +3135,6 @@ assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_smul
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_add
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_norm_le_at_half_radius
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_zero_vector
+assert_no_sorry UnboundedOperator.AnalyticVector.continuousOn_candidateU_on_ball
 end PhysProof
 -- ============================================================
