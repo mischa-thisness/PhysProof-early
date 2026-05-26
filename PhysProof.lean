@@ -117,6 +117,9 @@ import PhysProof.Analysis.PerronFrobenius
 -- Analysis: Measure theory in-house build queue (charter Layer 3)
 import PhysProof.Analysis.Measure.SignedRiesz
 
+-- Analysis: Hermitian operators in-house build queue (charter Layer 1)
+import PhysProof.Analysis.Hermitian.CourantFischerMinMax
+
 -- Analysis: Functional Integrals & Spectral Gap Structure
 import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
 import PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity
