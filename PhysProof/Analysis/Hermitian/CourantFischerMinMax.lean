@@ -982,6 +982,46 @@ theorem rayleighQuotient_bottom_witness_le_top
   rw [ContinuousLinearMap.reApplyInnerSelf_apply, h_num, h_norm_sq]
   exact weighted_average_le_max Finset.univ _ _ _ h_bound h_nn h_pos
 
+/-- **Generalization: Rayleigh quotient of any nonzero `x` in the
+bottom-(k+1) eigenspan is bounded above by the top eigenvalue**
+(s476, ST-A8).
+
+The non-explicit-coefficient version of
+`rayleighQuotient_bottom_witness_le_top`. For any `x` in the span (not
+just those given explicitly as `Σ c_j • generator`), `R(x) ≤ top
+eigenvalue`. Bridge via Mathlib's `Submodule.mem_span_range_iff_exists_fun`:
+any element of `span (range v)` over a `Fintype`-indexed `v` can be
+written as `Σ c_i • v_i` for some `c : Fintype → R`.
+
+This is what the sup-Rayleigh-over-V₀ ≤ top step of `hCF`'s ≤ direction
+needs: for the iInf witness `V₀ : Submodule ℂ H`, we need to show that
+every nonzero `x ∈ V₀` satisfies `R(x) ≤ top`, then `ciSup_le` gives
+`sup-R over V₀ ≤ top`.
+
+Charter Layer 1, ST-A8 inductive-step sub-helper. -/
+theorem rayleighQuotient_le_top_on_bottom_eigenspan
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (k : ℕ)
+    (hk : k + 1 ≤ Module.finrank ℂ H)
+    {x : H}
+    (hx_mem : x ∈ Submodule.span ℂ
+      (Set.range fun (j : Fin (k + 1)) =>
+        hsa.isSymmetric.eigenvectorBasis
+          (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+          ⟨Module.finrank ℂ H - 1 - j, by omega⟩))
+    (hx_ne : x ≠ 0) :
+    T.rayleighQuotient x
+      ≤ hsa.isSymmetric.eigenvalues
+          (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+          ⟨Module.finrank ℂ H - 1 - k, by omega⟩ := by
+  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp hx_mem
+  rw [← hc]
+  have hx_sum_ne :
+      (∑ j : Fin (k + 1), c j • hsa.isSymmetric.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨Module.finrank ℂ H - 1 - j, by omega⟩) ≠ 0 := by
+    rw [hc]; exact hx_ne
+  exact rayleighQuotient_bottom_witness_le_top T hsa k hk c hx_sum_ne
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
