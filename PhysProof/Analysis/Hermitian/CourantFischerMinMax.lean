@@ -501,6 +501,71 @@ theorem eigenvalues_in_bottom_range_le_top
   have hj : (j : ℕ) ≤ k := Nat.lt_succ_iff.mp j.isLt
   omega
 
+/-- **Sub-helper: the bottom-(k+1) eigenvector span is T-invariant** (s476).
+
+For a self-adjoint `T`, the span of the bottom `(k+1)` eigenvectors is
+preserved under `T`: every vector in the span maps to another vector in
+the span.
+
+Proof by `Submodule.span_induction` on `x ∈ V`:
+* **Base** (x is a generator `eigenvectorBasis ⟨n-1-j, _⟩`): `T x = λ • x`
+  by `apply_eigenvectorBasis`, and `λ • x ∈ V` because V is a submodule
+  containing x.
+* **Zero, addition, scalar mult**: closure follows from linearity of T
+  and the submodule structure.
+
+This is the structural fact that makes the Rayleigh quotient on the
+witness subspace well-behaved: `⟨T x, x⟩` for `x ∈ V` stays inside V's
+inner-product structure, and the spectral theorem can be applied to
+the restriction `T|_V`. Companion to `selfAdjoint_invariant_orthogonalComplement_of_eigenvector`
+above (which handles the orthogonal complement direction).
+
+Charter Layer 1, ST-A8 inductive-step sub-helper. -/
+theorem bottom_eigenspace_is_T_invariant
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (k : ℕ)
+    (hk : k + 1 ≤ Module.finrank ℂ H)
+    {x : H}
+    (hx : x ∈ Submodule.span ℂ
+      (Set.range fun (j : Fin (k + 1)) =>
+        hsa.isSymmetric.eigenvectorBasis
+          (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+          ⟨Module.finrank ℂ H - 1 - j, by omega⟩)) :
+    T x ∈ Submodule.span ℂ
+      (Set.range fun (j : Fin (k + 1)) =>
+        hsa.isSymmetric.eigenvectorBasis
+          (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+          ⟨Module.finrank ℂ H - 1 - j, by omega⟩) := by
+  have hT := hsa.isSymmetric
+  -- The target submodule
+  set V := Submodule.span ℂ
+    (Set.range fun (j : Fin (k + 1)) =>
+      hT.eigenvectorBasis (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨Module.finrank ℂ H - 1 - j, by omega⟩) with hV_def
+  -- Span induction on x ∈ V.
+  refine Submodule.span_induction ?_ ?_ ?_ ?_ hx
+  · -- Base: x is a generator `eigenvectorBasis ⟨n-1-j, _⟩`.
+    rintro _ ⟨j, rfl⟩
+    -- T (eigenvectorBasis ⟨n-1-j, _⟩) = λ_j • eigenvectorBasis ⟨n-1-j, _⟩.
+    have h_eigen := hT.apply_eigenvectorBasis
+      (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+      ⟨Module.finrank ℂ H - 1 - j, by omega⟩
+    -- λ • (generator) ∈ V since the generator is in V (as range member ⊆ span).
+    rw [show T (hT.eigenvectorBasis _ _) =
+        ((hT.eigenvalues _ _ : ℝ) : ℂ) • hT.eigenvectorBasis _ _ from h_eigen]
+    refine Submodule.smul_mem _ _ ?_
+    exact Submodule.subset_span ⟨j, rfl⟩
+  · -- Zero: T 0 = 0 ∈ V.
+    rw [map_zero]
+    exact Submodule.zero_mem _
+  · -- Addition: T (a + b) = T a + T b, sum of V-members is in V.
+    intro a b _ _ ha hb
+    rw [map_add]
+    exact Submodule.add_mem _ ha hb
+  · -- Scalar mult: T (c • a) = c • T a, scalar mult preserves V-membership.
+    intro c a _ ha
+    rw [map_smul]
+    exact Submodule.smul_mem _ _ ha
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
