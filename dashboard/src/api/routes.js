@@ -457,6 +457,31 @@ export async function handleApiRequest(request, env, path, url) {
         return new Response(JSON.stringify({ ok: false, error: "Session not found" }), { status: 404, headers: apiHeaders });
       }
 
+      // DELETE /api/session/:id — remove a session from KV (s470).
+      //
+      // Needed for cleaning up phantom auto-stub journals that the
+      // session-loop's auto-generator emitted before end-session.sh's
+      // PHANTOM_DETECTED guard was tightened. Auth-gated (X-Sync-Key);
+      // rate-limited. Returns 404 if the session ID isn't present.
+      // No-op if the session is already absent.
+      if (path.startsWith("/api/session/") && request.method === "DELETE") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const rlErr = checkRateLimit("/api/session-delete");
+        if (rlErr) return rlErr;
+        const sid = path.replace("/api/session/", "");
+        const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
+        const before = sessions.length;
+        const filtered = sessions.filter(function(s) {
+          return !(String(s.id) === sid || String(parseInt(s.id, 10)) === sid);
+        });
+        if (filtered.length === before) {
+          return new Response(JSON.stringify({ ok: false, error: "Session not found" }), { status: 404, headers: apiHeaders });
+        }
+        await env.PHYSPROOF.put("sessions", JSON.stringify(filtered));
+        return Response.json({ ok: true, id: sid, removed: before - filtered.length }, { headers: apiHeaders });
+      }
+
       if (path === "/api/claude-md") {
         const claudeMd = await env.PHYSPROOF.get("claude-md") || "No CLAUDE.md synced yet.";
         return new Response(claudeMd, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });

@@ -1038,24 +1038,85 @@ fi
 # proof work occurred since the session started. Skip the commit+push so
 # the next start-session.sh's phantom-guard can reuse the session number.
 # Opt out with ALLOW_PHANTOM_COMMIT=1 for debugging.
+#
+# s470 tightening: the original `STUB_AGE < 900 AND NEW_PROOFS == 0`
+# pair was unreliable. NEW_PROOFS is `DONE - BEFORE_DONE` (line ~420);
+# whenever a real-Claude session shipped sorry-free lemmas, the next
+# autopilot cycle's BEFORE_DONE inherits the bumped value, so NEW_PROOFS
+# can stay > 0 across multiple subsequent vacuous cycles. This bypassed
+# the guard and let auto-stub journals (sessions 471–477, deleted s470)
+# get committed and pushed to the dashboard.
+#
+# The tightened guard combines THREE signals — any one of them firing
+# is sufficient to classify the journal as a phantom:
+#
+#   (a) STUB_AGE < 900 AND NEW_PROOFS == 0
+#       (the original heuristic — preserved for backward compat).
+#
+#   (b) The stub body still contains the auto-generator's template
+#       placeholder phrases verbatim. `generate-auto-journal.py`
+#       inserts "(no proofs)", "(no partial progress recorded)",
+#       and "(no calibration data this session)" when the activity
+#       log is empty for the section. A journal with all three
+#       intact is structurally phantom regardless of any counter.
+#
+#   (c) STUB_AGE < 300 AND total file size < 5 KB
+#       (the size + freshness combo. A real session journal carrying
+#       at least one substantive subsection runs well past 5 KB. A
+#       just-created auto-stub with only template content stays
+#       under 4.5 KB. The 300 s window prevents this from misfiring
+#       on a deliberately-brief journal written by Claude.)
+#
+# All three checks are independent ORs. Any opt-out via
+# ALLOW_PHANTOM_COMMIT=1 is still respected.
 PHANTOM_DETECTED=0
 if [ -n "$LATEST_JOURNAL" ] && grep -q 'Auto-generated: yes' "$LATEST_JOURNAL" 2>/dev/null; then
     if [ "${ALLOW_PHANTOM_COMMIT:-0}" != "1" ]; then
-        # Check for real proof activity since session start
         STUB_AGE=$(( $(date +%s) - $(stat -c%Y "$LATEST_JOURNAL" 2>/dev/null || echo 0) ))
-        # Count proved events in the last session window (use loop state if present)
+        STUB_SIZE=$(stat -c%s "$LATEST_JOURNAL" 2>/dev/null || echo 0)
         PROVED_THIS_SESSION="${NEW_PROOFS:-0}"
+
+        # Signal (a): original NEW_PROOFS heuristic.
+        PHANTOM_SIG_A=0
         if [ "$STUB_AGE" -lt 900 ] && [ "${PROVED_THIS_SESSION:-0}" -eq 0 ]; then
+            PHANTOM_SIG_A=1
+        fi
+
+        # Signal (b): structural template placeholders still present.
+        # Count how many of the three canonical placeholders survive.
+        PHANTOM_TEMPLATE_HITS=0
+        for needle in '(no proofs)' '(no partial progress recorded)' '(no calibration data this session)'; do
+            if grep -qF "$needle" "$LATEST_JOURNAL" 2>/dev/null; then
+                PHANTOM_TEMPLATE_HITS=$((PHANTOM_TEMPLATE_HITS + 1))
+            fi
+        done
+        PHANTOM_SIG_B=0
+        # All three placeholders present → the auto-stub was committed
+        # without enrichment. Two-of-three is fragile (a Claude that
+        # only filled in proofs but left the calibration default would
+        # be misflagged); insist on all three.
+        if [ "$PHANTOM_TEMPLATE_HITS" -ge 3 ]; then
+            PHANTOM_SIG_B=1
+        fi
+
+        # Signal (c): just-created + tiny file.
+        PHANTOM_SIG_C=0
+        if [ "$STUB_AGE" -lt 300 ] && [ "$STUB_SIZE" -lt 5120 ]; then
+            PHANTOM_SIG_C=1
+        fi
+
+        if [ "$PHANTOM_SIG_A" -eq 1 ] || [ "$PHANTOM_SIG_B" -eq 1 ] || [ "$PHANTOM_SIG_C" -eq 1 ]; then
             echo ""
             echo "  ╔══════════════════════════════════════════════════════════╗"
             echo "  ║  ⚠  PHANTOM SESSION DETECTED — skipping commit+push     ║"
             echo "  ║  $LATEST_JOURNAL is an auto-stub, no proofs.            "
+            echo "  ║  Signals: a=$PHANTOM_SIG_A b=$PHANTOM_SIG_B c=$PHANTOM_SIG_C  age=${STUB_AGE}s size=${STUB_SIZE}B"
             echo "  ║  Next start-session will reuse this session number.     ║"
             echo "  ║  (override with ALLOW_PHANTOM_COMMIT=1)                 ║"
             echo "  ╚══════════════════════════════════════════════════════════╝"
             echo ""
             PHANTOM_DETECTED=1
-            bash scripts/emit.sh pipeline_step "phantom_guard" "phantom session detected — skipping commit (stub age ${STUB_AGE}s, 0 proofs)" 2>/dev/null || true
+            bash scripts/emit.sh pipeline_step "phantom_guard" "phantom detected — sig:a=$PHANTOM_SIG_A,b=$PHANTOM_SIG_B,c=$PHANTOM_SIG_C age=${STUB_AGE}s size=${STUB_SIZE}B" 2>/dev/null || true
         fi
     fi
 fi
