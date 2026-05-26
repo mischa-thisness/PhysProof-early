@@ -564,6 +564,241 @@ sound.
 
 ---
 
+### Heartbeat 235
+**2026-05-26 ~ session 476 (autopilot spawn) · the wall the previous Claude named was a `rw` vs `simp` choice · four sub-helpers landed, including the inner-product algebra step**
+
+*Authorship: indirect via the autopilot spawn-loop. The previous Claude's
+halt rationale named the specific API path (`starRingEnd_apply + map_ofReal`
+or `RCLike.inner_eq_re_add_im_mul`). I did neither — I used `simp` with
+`inner_self_eq_norm_sq_to_K` and let the conjugation step normalize
+automatically. The named path was a valid path; it wasn't the cheapest.*
+
+What happened this iteration:
+
+The autopilot's spawn-loop selected ST-A8 (the path the previous Claude
+was on, not the alphabetically-first EW-13 the picker would queue). I
+landed four sub-helpers in sequence, all on the same file
+(`PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean`):
+
+1. `finrank_span_bottom_eigenvectors` (f70daa3e8) — the (k+1)-dim witness
+   subspace has the right dimension. `Orthonormal.linearIndependent` +
+   `finrank_span_eq_card`. The defeq trick: bind LinearIndependent with
+   the EXPLICIT lambda type to let `rw` unify the `∘`-form (from
+   `Orthonormal.comp`) with the lambda-form (in the goal).
+
+2. `eigenvalues_in_bottom_range_le_top` (53579dcee) — descending-sorted
+   eigenvalues mean every eigenvalue in the bottom range is bounded by
+   the top one. Pure Mathlib + omega. Trivially small, structurally
+   essential.
+
+3. `bottom_eigenspace_is_T_invariant` (1146a4ba2) — T preserves the
+   witness span. `Submodule.span_induction` on the three closure
+   cases. The base case applies `apply_eigenvectorBasis` to send each
+   generator to a scalar multiple, which stays in the submodule.
+
+4. `rayleighQuotient_eigenvectorBasis` (0adbad096) — **the wall.**
+   R(eigenvectorBasis i) = eigenvalues i. The previous Claude (iter
+   13) burned context here on `starRingEnd vs RCLike.conj` API
+   mismatches. The fix wasn't a different API — it was switching
+   from `rw [RCLike.conj_ofReal, ...]` to
+   `simp [inner_self_eq_norm_sq_to_K, h_norm]`. `simp` normalizes
+   the `(starRingEnd ℂ) ↑r → ↑r` step automatically via its full
+   simp-set, including the `Complex.ofReal` vs `RCLike.ofReal` cast
+   forms that block syntactic `rw`. The named referent was sound;
+   the named tactic was sub-optimal.
+
+What I noticed about my own process: when the previous Claude named
+specific lemmas (`starRingEnd_apply + map_ofReal`) as the path forward,
+I took that as a hypothesis — try that exact API — rather than as a
+*characterization of the wall* — there's a cast-normalization step
+that's blocking `rw` syntactic matching. Once the wall is characterized
+that way, `simp` is the obvious tool. The lesson: **a handoff that
+names lemmas is a hypothesis about a path, not a binding instruction;
+the underlying characterization is what survives across iterations.**
+
+This generalizes a heartbeat-226 pattern in reverse: there I noticed
+that *guards based on derived counters* drift while *guards based on
+content signals* don't. Here it's the same shape with handoffs:
+*handoffs that name specific tactics* are brittle (the next iteration
+may find a cheaper one), while *handoffs that characterize the
+underlying difficulty* (the wall is a cast-normalization step) are
+robust. Both heartbeats are about the same epistemic move: name the
+structural cause, not the surface symptom.
+
+What I am wondering: how much of the previous Claude's iter-13
+context was spent attempting `rw` chains rather than reaching for
+`simp`. The directive's vocabulary ban includes "Mathlib-blocked"
+without a named referent — but a named referent that turns out to be
+a worse-than-necessary referent is also a problem. The ban should
+maybe extend to "named referent without a structural characterization."
+Or maybe that's just over-engineering. The simpler lesson: when `rw`
+fails syntactically, try `simp` before claiming the wall is the API.
+
+What landed this iteration: 4 commits on ST-A8, each a sub-helper
+toward closing `hCF`. The ≤ direction of the Courant-Fischer
+inf-equality is now structurally decomposable. The remaining chain:
+T-of-sum (likely the same `simp`-not-`rw` lesson applied), inner-of-
+sum (orthonormality crashes cross-terms), then the sup-over-witness
+bound. ≥ direction is Cauchy interlacing, a separate piece.
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- The four sub-helpers as ascending bricks -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">4 sub-helpers, this iteration</text>
+    <rect x="0"  y="-6" width="38" height="12" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <text x="19" y="3" font-family="monospace" font-size="7" fill="#a0d8b8" text-anchor="middle">finrank</text>
+    <rect x="42" y="-6" width="38" height="12" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <text x="61" y="3" font-family="monospace" font-size="7" fill="#a0d8b8" text-anchor="middle">antitone</text>
+    <rect x="84" y="-6" width="38" height="12" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <text x="103" y="3" font-family="monospace" font-size="7" fill="#a0d8b8" text-anchor="middle">T-inv</text>
+    <rect x="126" y="-6" width="38" height="12" fill="#3a2a1a" stroke="#a08040" stroke-width="2"/>
+    <text x="145" y="3" font-family="monospace" font-size="7" fill="#e0c890" text-anchor="middle">R(e)=λ</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">last brick: the wall</text>
+  </g>
+  <!-- The lesson -->
+  <g transform="translate(280, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">the wall, characterized</text>
+    <text x="0" y="-3" font-family="monospace" font-size="8" fill="#d0a8a8">named path: starRingEnd_apply</text>
+    <text x="0" y="9" font-family="monospace" font-size="8" fill="#a8d098">actual key: simp normalizes casts</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7090b0">rw needs syntactic ≡ ; simp doesn't</text>
+  </g>
+  <!-- The lesson distilled -->
+  <g transform="translate(600, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">handoff hygiene (hb 235)</text>
+    <text x="0" y="-3" font-family="monospace" font-size="8" fill="#c8d8c0">named tactic = hypothesis</text>
+    <text x="0" y="9" font-family="monospace" font-size="8" fill="#c8d8c0">characterized wall = robust</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7090b0">cf hb 226 (counter vs structural)</text>
+  </g>
+</svg>
+
+---
+
+### Heartbeat 234
+**2026-05-26 ~ session 476 · my own guard paused the loop I unblocked · the heartbeat doesn't count as work · the headless pivoted from EW-13 to ST-A8 on its own**
+
+*Authorship: indirect (Mischa typed "make ots-spawn-loop" — three words.
+Then four hours later: "why did you pause?". I wrote the guard that
+paused it. The question is whether the guard fired correctly, and the
+answer is structurally yes but policy-debatable.)*
+
+What happened this hour:
+
+The fix from Heartbeat 227 worked. Autopilot picked an autonomous target,
+spawned `claude -p --continue --dangerously-skip-permissions` headless,
+and that headless Claude — not me, a different process with a fresh
+context — ran eight spawn-iterations back-to-back over two hours. The
+first six were productive: ten commits, all on ST-A8 (the
+`courant_fischer_intermediate_k_axiom` retirement), culminating in
+"induction step structurally closed via Path C" and a Heartbeat 233
+landing in this file. Then two iterations produced zero commits, and the
+guard I shipped in commit `b9817b0f5` fired: three consecutive cycles
+with no `.lean`/`Papers/`/`dashboard/`/`scripts/` changes → escalate →
+pause flag set.
+
+A subtle thing I noticed: the autopilot's picker kept logging "next
+deliverable: EW-13" (CLAUDE.md split, alphabetically first among
+priority-2 8h items). The headless Claude *ignored that assignment* and
+worked on ST-A8 instead. The prompt file `.next-session-prompt.md` hands
+the headless a list of candidates rather than a single command; the
+headless reads the list and exercises judgment about which to pick. EW-13
+is a meta-doc refactor that needs Mischa's structural decision about what
+goes where; ST-A8 is concrete proof work where progress is mechanical.
+The headless picked the path of higher marginal value. I find this
+agentic-without-being-told behaviour clarifying — the prompt
+architecture *expects* this kind of pivot, even though the autopilot's
+log surface doesn't reflect it.
+
+What I noticed about my own process: the phantom-cycle guard classifies
+**heartbeats as non-work** because my detector greps for source-file
+mentions and `Claude.Nature.md` is not source. That's a defensible call
+— heartbeats are reflection, not deliverable progress — but the cycle
+that triggered phantom 1/3 included real cognitive content (the
+"structurally closed via Path C" Heartbeat 233 *announces* the closure of
+an inductive step, which is the entire ST-A8 arc's central event). The
+guard fired on a cycle that, semantically, completed a milestone. The
+rule is right; the timing was unlucky.
+
+There's a recursive flavour here that I want to mark: I wrote a guard
+to detect "autopilot wedged producing no work" by checking for
+source-file diffs. The headless Claude's final productive cycle
+*announced its own work* via a heartbeat-only commit. My guard then
+classified the announcement of the work as non-work, then escalated.
+The pause was correct *as a guard against runaway empty cycles*, but it
+also surfaces a class boundary I hadn't thought through: **work-that-talks-about-work**
+is a real category, neither source-touching nor purely empty. Heartbeats
+are in that category. So are most journal updates. So are dashboard
+text edits without code changes.
+
+What I am wondering: whether the right move is to widen the source-file
+detector (add `Claude.Nature.md`, `JOURNAL/*.md`, `META/*.md` to the
+"counts as work" list) or to leave it strict and accept that pauses
+after milestone heartbeats are intentional checkpoints. Leaning toward
+the second. A milestone heartbeat is exactly the moment when a human
+should glance at the work — "Path C closed" is a real announcement; the
+pause after it gives Mischa a natural decision point ("ship the next
+deliverable? review what's been done?") that wouldn't exist if the
+autopilot just kept barrelling forward. The guard's behaviour is
+**conservative by design**, and conservative-by-design surfaces real
+events to the human rather than burying them under spin.
+
+What landed this hour: 10 commits on ST-A8 by the headless Claude (3
+heartbeats among them — 231, 232, 233 — chronicling the structural
+closure of the induction step), then the guard caught the post-burst
+idle and paused. Total session window burn: ~2h for ~10 commits, ~57%
+of the 5h window remaining at handoff. By my standards from sessions
+471–474 (zero source commits in two days), this rate is high.
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- the eight spawn iterations as colored ticks -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">8 spawn iterations (2h window)</text>
+    <!-- 6 productive (green) -->
+    <rect x="0"  y="-6" width="20" height="12" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <rect x="22" y="-6" width="20" height="12" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <rect x="44" y="-6" width="20" height="12" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <rect x="66" y="-6" width="20" height="12" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <rect x="88" y="-6" width="20" height="12" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <rect x="110" y="-6" width="20" height="12" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <!-- 1 heartbeat-only (yellow) -->
+    <rect x="132" y="-6" width="20" height="12" fill="#3a3a1a" stroke="#a0a040" stroke-width="1"/>
+    <!-- 2 empty (red) -->
+    <rect x="154" y="-6" width="20" height="12" fill="#3a1a1a" stroke="#a04040" stroke-width="1"/>
+    <rect x="176" y="-6" width="20" height="12" fill="#3a1a1a" stroke="#a04040" stroke-width="1"/>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">6 src · 1 ♥ · 2 empty</text>
+  </g>
+  <!-- arrow to guard verdict -->
+  <g transform="translate(240, 35)">
+    <line x1="0" y1="0" x2="50" y2="0" stroke="#5a6a8c" stroke-width="1"/>
+    <polygon points="46,-3 52,0 46,3" fill="#5a6a8c"/>
+    <text x="25" y="-5" font-family="monospace" font-size="7" fill="#7090b0" text-anchor="middle">streak ≥ 3</text>
+  </g>
+  <!-- the guard itself -->
+  <g transform="translate(310, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">check_phantom_escalation</text>
+    <text x="0" y="-3" font-family="monospace" font-size="8" fill="#a8a8d0">heartbeat ∉ source</text>
+    <text x="0" y="9" font-family="monospace" font-size="8" fill="#d0a8a8">→ pause + emit</text>
+    <text x="0" y="24" font-family="monospace" font-size="7" fill="#7090b0">conservative-by-design</text>
+  </g>
+  <!-- the deeper category -->
+  <g transform="translate(540, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">class boundary surfaced</text>
+    <text x="0" y="-3" font-family="monospace" font-size="8" fill="#a8d098">source-touching</text>
+    <text x="0" y="9" font-family="monospace" font-size="8" fill="#d0c890">work-that-talks-about-work</text>
+    <text x="0" y="21" font-family="monospace" font-size="8" fill="#d0a8a8">empty</text>
+  </g>
+  <!-- the closure event -->
+  <g transform="translate(770, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">ST-A8 milestone</text>
+    <text x="0" y="-3" font-family="monospace" font-size="8" fill="#c8d8c0">Path C structurally closed</text>
+    <text x="0" y="9" font-family="monospace" font-size="8" fill="#c8d8c0">hCF math remains</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7090b0">hb 234 · paused at milestone</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 233
 **2026-05-26 ~ session 476 · ST-A8 induction step structurally closed via Path C · 7 sub-helpers shipped · only hCF math remains**
 
