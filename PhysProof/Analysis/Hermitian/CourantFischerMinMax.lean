@@ -1420,9 +1420,13 @@ theorem courant_fischer_min_max_step
   have heigen : Module.End.HasEigenvalue (T : H →ₗ[ℂ] H)
       ((hT.eigenvalues hn_def i : ℝ) : ℂ) :=
     hT.hasEigenvalue_eigenvalues hn_def i
-  -- The Cauchy-Fischer inf-equality: this is the remaining math.
-  have hCF : courantFischerValue T (k + 1) = hT.eigenvalues hn_def i := by
-    sorry
+  -- The Cauchy-Fischer inf-equality: closed via le_antisymm of the
+  -- ≤ (courantFischerValue_le_top) and ≥ (courantFischerValue_ge_top)
+  -- directions, both landed sorry-free earlier in this file (s476).
+  have hCF : courantFischerValue T (k + 1) = hT.eigenvalues hn_def i :=
+    le_antisymm
+      (courantFischerValue_le_top T hsa k hk)
+      (courantFischerValue_ge_top T hsa k hk)
   rw [show ((courantFischerValue T (k + 1) : ℝ) : ℂ) =
          ((hT.eigenvalues hn_def i : ℝ) : ℂ) from by rw [hCF]]
   exact heigen
