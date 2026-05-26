@@ -1195,6 +1195,72 @@ theorem eigenvalues_in_top_range_ge_bottom
   have : (j : ℕ) < m := j.isLt
   omega
 
+/-- **Rayleigh quotient on the top-`m` eigenspan witness is bounded
+below by the smallest eigenvalue in the range** (s476, ST-A8 ≥ direction).
+
+Mirror of `rayleighQuotient_bottom_witness_le_top` for the top
+eigenspan. For any nonzero linear combination
+
+  x = ∑ c_j • eigenvectorBasis ⟨j, _⟩    (j ∈ Fin m, top-`m` indices)
+
+the Rayleigh quotient is bounded below by `eigenvalues hn ⟨m-1, _⟩`,
+the smallest eigenvalue in the top-`m` range.
+
+Proof structure mirrors `rayleighQuotient_bottom_witness_le_top`:
+chains `norm_sq_sum_eigenvectorBasis` (denominator), `re_inner_T_sum_eigenvectorBasis_self`
+(numerator), `eigenvalues_in_top_range_ge_bottom` (per-summand bound),
+`weighted_average_ge_min` (the bound). Differs only in:
+  - idx is `fun j => ⟨j, _⟩` (top-tail) instead of `⟨n-1-j, _⟩`.
+  - Direction is reversed: ≥ instead of ≤.
+
+Charter Layer 1, ST-A8 ≥ direction main witness lemma. -/
+theorem rayleighQuotient_top_witness_ge_bottom
+    (T : H →L[ℂ] H) (hsa : IsSelfAdjoint T) (m : ℕ)
+    (hm : m ≤ Module.finrank ℂ H) (hm_pos : 0 < m)
+    (c : Fin m → ℂ)
+    (hx_ne : (∑ j : Fin m, c j • hsa.isSymmetric.eigenvectorBasis
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨j, by omega⟩) ≠ 0) :
+    hsa.isSymmetric.eigenvalues
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨m - 1, by omega⟩
+      ≤ T.rayleighQuotient
+        (∑ j : Fin m, c j • hsa.isSymmetric.eigenvectorBasis
+          (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+          ⟨j, by omega⟩) := by
+  set idx : Fin m → Fin (Module.finrank ℂ H) :=
+    fun j => ⟨j, by omega⟩ with h_idx_def
+  have h_inj : Function.Injective idx := by
+    intro a b hab
+    simp only [h_idx_def, Fin.mk.injEq] at hab
+    exact Fin.ext hab
+  set x : H := ∑ j : Fin m, c j • hsa.isSymmetric.eigenvectorBasis
+      (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx j) with h_x_def
+  have h_norm_sq : ‖x‖ ^ 2 = ∑ j : Fin m, ‖c j‖ ^ 2 :=
+    norm_sq_sum_eigenvectorBasis T hsa Finset.univ idx h_inj c
+  have h_num : RCLike.re (inner ℂ (T x) x) =
+      ∑ j : Fin m,
+        hsa.isSymmetric.eigenvalues
+          (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx j)
+        * ‖c j‖ ^ 2 :=
+    re_inner_T_sum_eigenvectorBasis_self T hsa Finset.univ idx h_inj c
+  have h_pos : 0 < ∑ j : Fin m, ‖c j‖ ^ 2 := by
+    rw [← h_norm_sq]
+    exact pow_pos (norm_pos_iff.mpr hx_ne) 2
+  have h_bound : ∀ j ∈ (Finset.univ : Finset (Fin m)),
+      hsa.isSymmetric.eigenvalues
+        (rfl : Module.finrank ℂ H = Module.finrank ℂ H)
+        ⟨m - 1, by omega⟩
+        ≤ hsa.isSymmetric.eigenvalues
+            (rfl : Module.finrank ℂ H = Module.finrank ℂ H) (idx j) := by
+    intro j _
+    exact eigenvalues_in_top_range_ge_bottom T hsa m hm hm_pos j
+  have h_nn : ∀ j ∈ (Finset.univ : Finset (Fin m)), (0 : ℝ) ≤ ‖c j‖ ^ 2 := by
+    intro _ _; exact sq_nonneg _
+  show _ ≤ T.reApplyInnerSelf x / ‖(x : H)‖ ^ 2
+  rw [ContinuousLinearMap.reApplyInnerSelf_apply, h_num, h_norm_sq]
+  exact weighted_average_ge_min Finset.univ _ _ _ h_bound h_nn h_pos
+
 /-- **Inductive step k → k+1.** Assuming the min-max holds at index `k`
 for any self-adjoint operator on any finite-dim complex Hilbert space,
 it holds at index `k+1` on `H`.
