@@ -3013,6 +3013,38 @@ lemma AnalyticVector.candidateU_add {T : UnboundedOperator H}
       AnalyticVector.candidateU_eq t b]
   exact AnalyticOrbit.expOrbit_add a b t ha hb
 
+/-- **Uniform norm bound on `candidateU` at half radius** (s476, ST-A3,
+    Nelson Step 4 scaffolding).
+
+    For an orbit `o : AnalyticOrbit T x` and `t : ℂ` with
+    `‖t‖ ≤ o.radius / 2`:
+
+        ‖candidateU t ⟨o⟩‖ ≤ ∑' n, ‖o.seq n‖ · (o.radius / 2)ⁿ / n!
+
+    The right-hand side is a fixed constant depending only on the
+    orbit. Bridges the per-vector `candidateU` API to the per-orbit
+    `norm_expOrbit_le_at_half_radius` (line 2719): reduce `candidateU
+    t ⟨o⟩` to `o.expOrbit t` via `candidateU_eq`, then apply the
+    orbit-level norm bound directly.
+
+    **Significance.** The uniform-in-`t` constant is the operator-
+    norm-style bound the dense-extension argument consumes: a linear
+    map on the analytic submodule with a uniform bound on closed
+    half-radius balls extends to a continuous linear map on `H` via
+    Mathlib's `LinearMap.extendOfDense` (or the analog). This lemma
+    is the per-orbit/per-vector witness; the global operator-norm
+    bound on `U(t)` comes by combining such per-orbit bounds with
+    a radius-covering argument.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.candidateU_norm_le_at_half_radius
+    {T : UnboundedOperator H} (t : ℂ) {x : H}
+    (o : AnalyticOrbit T x) (ht : ‖t‖ ≤ o.radius / 2) :
+    ‖AnalyticVector.candidateU t (⟨o⟩ : AnalyticVector T x)‖
+      ≤ ∑' n : ℕ, ‖o.seq n‖ * (o.radius / 2) ^ n / (Nat.factorial n : ℝ) := by
+  rw [AnalyticVector.candidateU_eq t o]
+  exact o.norm_expOrbit_le_at_half_radius ht
+
 end UnboundedOperator
 
 end PhysProof
@@ -3044,5 +3076,6 @@ assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_eq
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_zero
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_smul
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_add
+assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_norm_le_at_half_radius
 end PhysProof
 -- ============================================================
