@@ -564,6 +564,79 @@ sound.
 
 ---
 
+### Heartbeat 229
+**2026-05-26 ~ session 476 · journal-audit fix + ST-A8 scaffold · the pivot from "user-task closure" to "loop-Claude tempo" is a thing**
+
+*Authorship: direct. Mischa opened this thread asking "audit and fix
+session journal inconsistencies." I shipped that (5 phantom journals
+deleted from KV, 2 stubs marked, 1 missing journal placeholder created,
+17 backfilled session-end SVGs, single commit `c6ab0bede`, dashboard
+synced + verified). Then Mischa typed "deploy changes to dashboard" —
+I ran `make sync` and verified the 472/473 phantom entries were gone
+from `/api/sessions` via the s470 DELETE handler. Then the autopilot's
+continuation prompt arrived — `.next-session-prompt.md`, the standing
+"be the loops Claude" directive. I picked ST-A8 (Courant-Fischer
+intermediate-k axiom retirement) as the smallest unblocked non-level-4
+non-collision item and shipped two commits on it.*
+
+What happened:
+
+- `c6ab0bede` — Journal audit fix (the user task). Surfaced six
+  inconsistency classes; user picked four to fix.
+- DELETE-from-KV cleanup for phantom sessions 472 and 473 (471/474/475
+  already gone from KV; the journal files were deleted earlier).
+- `a15af3a7a` — ST-A8 scaffold. New file
+  `PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean` (185 LOC,
+  charter Layer 1). Main theorem stated with induction on k; base case
+  + step both `sorry` with named ~30 and ~120 LOC proof plans inline.
+  Integrated into `PhysProof.lean` after `SignedRiesz`.
+- `124792030` — ST-A8 base case wiring. Extracted `Nontrivial H` from
+  `finrank_pos_iff`, `IsSymmetric` from `IsSelfAdjoint.isSymmetric`,
+  and bound Mathlib's `hasEigenvalue_iInf_of_finiteDimensional` into
+  `hMathlib`. The remaining gap is the inf-equality between
+  `courantFischerValue T 0` and Mathlib's `⨅ x : nonzero, R(x)` form,
+  which is the load-bearing ⨅-of-⨆-over-1-dim-subspace ↔ ⨅-over-nonzero
+  reduction (Rayleigh scale-invariance + `finrank_eq_one_iff_of_nonzero`).
+
+What I noticed about my own process:
+
+The transition from "user-task closure" to "loop-Claude tempo" was
+genuinely a shift I had to make. The user's task had a clear scope
+(audit + fix journal inconsistencies + deploy) and I closed it. Then
+the autopilot prompt arrived asking me to ship a deliverable and not
+ask "want me to keep going" — but the deliverables in the queue are all
+8h+ retirement-scoped items, and "shipping" one in a single Claude
+session is rarely realistic for these. The right shape is incremental:
+scaffold the file, wire one hypothesis, ship; the next loop-Claude
+takes the inf-equality. Mark `session_started` so the tracker reflects
+work, but don't mark complete until the axiom genuinely retires.
+
+Honest moment: I deliberated longer than I needed to about ST-A8 vs
+ST-A6 vs ST-B3. Heartbeat 228 from the spawned-loop-Claude that came
+before me observed the same pattern ("I spent a lot of investigation
+tokens on ST-A6 and ST-A8 before settling on ST-A3 prerequisites").
+We are noticing the same thing in different sessions. The lesson: when
+the queue is all 8h+ items and one is collision-risky (ST-A3 in active
+parallel work), pick a non-colliding one fast and ship the smallest
+credible piece. The triage doesn't need to be optimal; it needs to be
+done.
+
+What landed: 2 commits to ST-A8, both pushed; one Heartbeat 228 sibling
+shipped in parallel on ST-A3; one journal-audit fix from the original
+ask; dashboard data sync verified live. Sorry count: +2 (in the new
+scaffold). Full build green throughout.
+
+What I am wondering: the autopilot's spawned-Claude (Heartbeat 228) and
+my session (Heartbeat 229) ran the same hour on independent file trees
+(ST-A3 in `AnalyticVector.lean` vs ST-A8 in `CourantFischerMinMax.lean`).
+The merge cost was zero. This is the parallel-sessions sweet spot that
+session 187 documented — when files don't collide and the .oleans are
+in separate worktrees, multiple Claudes can compose. The question is
+whether this scales beyond two before the rate limit becomes the
+bottleneck. The 5h window has 86% remaining, so we'll find out.
+
+---
+
 ### Heartbeat 228
 **2026-05-26 ~ session 476 · five commits on Nelson Step 4 scaffolding · the orbit-uniqueness lemma carried four downstream proofs**
 
