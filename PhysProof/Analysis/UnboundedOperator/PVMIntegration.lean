@@ -3395,6 +3395,29 @@ theorem integralBounded_adjoint_continuous (E : ProjectionValuedMeasure H)
     hRHS.congr (fun n => (hstep_eq n).symm)
   exact tendsto_nhds_unique hLHS hRHS'
 
+/-- **Continuous-f variant of `integralBounded_adjoint_continuous`**
+    (s498, ST-A6 Artifact 7). Adjoint identity on the axiom-free CLM
+    path: the inner product of `integralBoundedContinuous E f` with
+    its argument switched equals the inner product through the
+    conjugate function.
+
+    Proof: rewrite both `integralBoundedContinuous` calls via the
+    s498 Artifact 2 agreement theorem, then apply
+    `integralBounded_adjoint_continuous`. -/
+theorem integralBoundedContinuous_adjoint
+    (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hfc : Continuous f) (x y : H) :
+    @inner ℂ H _ (integralBoundedContinuous E f hf hfc x) y =
+    @inner ℂ H _ x
+      (integralBoundedContinuous E (fun t => starRingEnd ℂ (f t))
+        (conj_bdd hf) (continuous_star.comp hfc) y) := by
+  rw [integralBoundedContinuous_eq_integralBounded E f hf hfc,
+      integralBoundedContinuous_eq_integralBounded E
+        (fun t => starRingEnd ℂ (f t)) (conj_bdd hf)
+        (continuous_star.comp hfc)]
+  exact integralBounded_adjoint_continuous E f hf hfc x y
+
 private def truncFun (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
   fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0
 
