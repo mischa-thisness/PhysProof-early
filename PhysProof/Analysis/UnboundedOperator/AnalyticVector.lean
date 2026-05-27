@@ -4787,6 +4787,40 @@ lemma AnalyticOrbit.diagonal_partialSum_terms_nonneg
     exact add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)
   · exact o.re_inner_x_seq_two_n_nonneg hsym n
 
+/-- **Diagonal partial-sum sum equals `∑ n ‖a n‖² · ‖o.seq n‖²`**
+    (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain).
+
+      ∑ n ∈ range N, (conj(a n) · a n).re · (⟨x, o.seq (2 * n)⟩).re
+        = ∑ n ∈ range N, ‖a n‖² · ‖o.seq n‖²
+
+    Both factors simplify:
+    - `(conj(a n) · a n).re = a.re² + a.im² = ‖a n‖²`
+    - `(⟨x, o.seq (2 * n)⟩).re = ‖o.seq n‖²` (norm_sq_seq_eq_re_inner_shift)
+
+    **Significance.** The diagonal contribution to the partial-sum-norm²
+    has a clean ℓ²-style form: a sum of `‖a n‖² · ‖seq n‖²` products.
+    This is the *non-cancelling* part of the partial-sum-norm² — the
+    minimum the partial-sum² can be (bounded below by the diagonal
+    alone). The off-diagonals can cancel into it; for real t and
+    `a n = (it)^n / n!`, the off-diagonal cancellation eventually
+    reduces the full sum to ‖x‖² in the N → ∞ limit.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — diagonal sum
+    closed form). -/
+lemma AnalyticOrbit.diagonal_partialSum_sum_eq
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) (N : ℕ) :
+    ∑ n ∈ Finset.range N,
+        (starRingEnd ℂ (a n) * a n).re *
+          (@inner ℂ H _ x (o.seq (2 * n))).re
+      = ∑ n ∈ Finset.range N, ‖a n‖ ^ 2 * ‖o.seq n‖ ^ 2 := by
+  refine Finset.sum_congr rfl (fun n _ => ?_)
+  -- (conj(a n) * a n).re = ‖a n‖² via mul_conj + ofReal_re + normSq_eq_norm
+  have hca : ((starRingEnd ℂ (a n) * a n).re : ℝ) = ‖a n‖ ^ 2 := by
+    rw [mul_comm, Complex.mul_conj, Complex.ofReal_re, Complex.sq_norm]
+  -- (⟨x, seq (2n)⟩).re = ‖seq n‖²
+  rw [hca, ← o.norm_sq_seq_eq_re_inner_shift hsym n]
+
 end UnboundedOperator
 
 end PhysProof
@@ -4865,5 +4899,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_s
 assert_no_sorry UnboundedOperator.AnalyticOrbit.re_inner_sum_smul_seq_sum_smul
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_real
 assert_no_sorry UnboundedOperator.AnalyticOrbit.diagonal_partialSum_terms_nonneg
+assert_no_sorry UnboundedOperator.AnalyticOrbit.diagonal_partialSum_sum_eq
 end PhysProof
 -- ============================================================
