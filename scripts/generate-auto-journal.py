@@ -114,8 +114,14 @@ def _event_display(event, limit=150):
     return (event.get('context') or '').strip()[:limit]
 
 
-def extract_session_events(activity_path, session_start_time=None):
-    """Extract relevant events from activity.log for this session."""
+def extract_session_events(activity_path, session_num=None):
+    """Extract relevant events from activity.log for this session.
+
+    If session_num is given, only include events after the first
+    `session_start | session_<num>` line in the log (Bug D fix:
+    bound the activity-log scan to the current session so the Bug D
+    fallback for proved events doesn't pull in earlier sessions'
+    work)."""
     events = {'proved': [], 'stuck': [], 'insight': [], 'strategy': [],
               'discovery': [], 'attempt': [], 'error': [], 'other': []}
 
@@ -124,8 +130,18 @@ def extract_session_events(activity_path, session_start_time=None):
 
     line_re = re.compile(r'^\[(\d{2}:\d{2}:\d{2})\]\s+(\S+)\s*\|\s*(.*?)\s*\|\s*(.*)')
 
+    # If session_num is given, find the first session_start line for it
+    # and start ingesting from the next line onward.
+    session_started = session_num is None
+    if session_num is not None:
+        start_re = re.compile(rf'session_start\s*\|\s*session_0*{int(session_num)}\b')
+
     with open(activity_path) as f:
         for line in f:
+            if not session_started:
+                if start_re.search(line):
+                    session_started = True
+                continue
             m = line_re.match(line.rstrip())
             if not m:
                 continue
@@ -198,9 +214,10 @@ def generate_journal(session_num, dry_run=False):
         print(f"Journal {output_path} already exists — skipping")
         return
 
-    # Gather data
+    # Gather data — pass session_num so activity-log extraction bounds
+    # itself to events after this session's first session_start marker.
     changes = diff_sorry_db('.session-start-sorry-db', '.sorry-db')
-    events = extract_session_events('JOURNAL/activity.log')
+    events = extract_session_events('JOURNAL/activity.log', session_num=session_num)
     git = get_git_context()
     next_targets = get_next_targets()
 
@@ -226,9 +243,20 @@ def generate_journal(session_num, dry_run=False):
             break
     sections.append(f'## Goal\n\n{goal or "(auto-session — targets selected by next-target.py)"}\n')
 
-    # What we proved — enriched with strategy and attempt history
+    # What we proved — enriched with strategy and attempt history.
+    # Bug D fix (META/journal-audit-2026-05-26.md): the sorry-db diff
+    # only catches transitions from sorry->done. Theorems landed
+    # directly (no prior `sorry` entry) never appear in `changes['proved']`,
+    # which is why 21 corrupt stubs all reported "No sorrys proved" while
+    # activity.log carried 40 proved events. Fall back to / union with
+    # the activity-log proved events whose decl names aren't already
+    # listed via the sorry-db diff.
     sections.append('## What we proved\n')
-    if proved:
+    proved_names = {s.get('decl_name', s.get('name', '')) for s in proved}
+    activity_proved = [e for e in events.get('proved', [])
+                       if e.get('context') and e['context'] not in proved_names]
+
+    if proved or activity_proved:
         for s in proved:
             name = s.get('decl_name', s.get('name', '?'))
             diff = s.get('difficulty', '?')
@@ -257,6 +285,15 @@ def generate_journal(session_num, dry_run=False):
                 line += f'. Unblocks: {", ".join(blocks[:3])}'
                 if len(blocks) > 3:
                     line += f' (+{len(blocks)-3} more)'
+            sections.append(line)
+
+        # Direct-landed theorems (no prior sorry entry) — from activity.log
+        for e in activity_proved:
+            name = e['context']
+            payload = (e.get('payload') or '').strip()
+            line = f'- `{name}` — PROVED (direct, no prior sorry)'
+            if payload:
+                line += f'. {payload[:150]}'
             sections.append(line)
     elif stats['net_proved'] > 0:
         sections.append(f'{stats["net_proved"]} sorrys proved (names not in snapshot diff)')
