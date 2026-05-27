@@ -4028,6 +4028,61 @@ lemma candidateU_LinearMap_factor_inclusion
       = AnalyticVector.candidateU_on_submodule t
           ⟨x, uniformAnalyticSubmodule_le_analyticSubmodule T hR hx⟩ := rfl
 
+/-! ### Step 5 — symmetric-T inner-product machinery (s498) -/
+
+/-- **Inner-product shift identity for symmetric T** (s498, ST-A3,
+    Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    For a symmetric unbounded operator `T` and an analytic orbit
+    `o : AnalyticOrbit T x`,
+
+        ⟨o.seq n, o.seq m⟩ = ⟨x, o.seq (n + m)⟩
+
+    Proof by induction on `n`. Base case `n = 0`: `seq 0 = x` (by
+    `seq_zero`), so the equality holds by reflexivity after rewriting
+    `0 + m = m`. Inductive step uses three rewrites:
+
+      ⟨seq (n+1), seq m⟩ = ⟨T (seq n), seq m⟩    (by ← seq_step n)
+                          = ⟨seq n, T (seq m)⟩    (by hsym at ⟨seq n, _⟩, ⟨seq m, _⟩)
+                          = ⟨seq n, seq (m+1)⟩    (by seq_step m)
+                          = ⟨x, seq (n + (m+1))⟩  (by IH at (m+1))
+                          = ⟨x, seq ((n+1) + m)⟩  (by Nat arithmetic)
+
+    The symmetry `⟨T x, y⟩ = ⟨x, T y⟩` is the only place `hsym` is used.
+
+    **Significance for Stone reconstruction.** This is the FIRST
+    symmetry-using lemma in this file (s498). It is the load-bearing
+    inner-product identity for the partial-sum isometry computation:
+    `‖∑_n (it)ⁿ/n! · seq n‖² = ⟨∑_n (it)ⁿ/n! · seq n, ∑_m (it)ᵐ/m! · seq m⟩`
+    expands by bilinearity into a double sum of `⟨seq n, seq m⟩` terms,
+    which this lemma collapses to a single index `n+m`. The eventual
+    Bessel-style identity ultimately uses this collapse to telescope
+    the partial-sum norm in terms of orbit data on the form
+    `⟨x, e^{i(t-conj t)T} x⟩ = ‖x‖²` for real `t`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain). -/
+lemma AnalyticOrbit.inner_seq_shift
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (n m : ℕ) :
+    @inner ℂ H _ (o.seq n) (o.seq m) = @inner ℂ H _ x (o.seq (n + m)) := by
+  induction n generalizing m with
+  | zero =>
+    rw [Nat.zero_add, o.seq_zero]
+  | succ n ih =>
+    -- ⟨seq (n+1), seq m⟩ = ⟨T (seq n), seq m⟩
+    rw [show o.seq (n + 1) = T.toFun ⟨o.seq n, o.seq_in_domain n⟩ from
+          (o.seq_step n).symm]
+    -- = ⟨seq n, T (seq m)⟩ via symmetry
+    rw [hsym ⟨o.seq n, o.seq_in_domain n⟩ ⟨o.seq m, o.seq_in_domain m⟩]
+    -- = ⟨seq n, seq (m+1)⟩
+    rw [show (T.toFun ⟨o.seq m, o.seq_in_domain m⟩ : H) = o.seq (m + 1) from
+          o.seq_step m]
+    -- = ⟨x, seq (n + (m+1))⟩ by IH at m+1
+    rw [ih (m + 1)]
+    -- = ⟨x, seq ((n+1) + m)⟩ by Nat arithmetic
+    congr 2
+    omega
+
 end UnboundedOperator
 
 end PhysProof
@@ -4083,5 +4138,6 @@ assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_proof_irrelevance
 assert_no_sorry UnboundedOperator.continuous_candidateU_LinearMap_zero
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_factor_inclusion
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_apply_eq
+assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_shift
 end PhysProof
 -- ============================================================
