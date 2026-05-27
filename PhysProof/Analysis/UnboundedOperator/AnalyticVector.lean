@@ -3740,6 +3740,33 @@ lemma candidateU_LinearMap_apply_norm_le_via_orbit
   rw [AnalyticVector.candidateU_LinearMap_eq_expOrbit hR t ht hx o]
   exact o.norm_expOrbit_le_at_half_radius ho
 
+/-- **The range of `candidateU_LinearMap` at `t = 0` is the submodule itself**
+    (s498, ST-A3, Nelson Step 4 scaffolding).
+
+        LinearMap.range (candidateU_LinearMap hR 0 htR)
+          = uniformAnalyticSubmodule T R hR
+
+    Direct corollary of `candidateU_LinearMap_zero` (LinearMap-level
+    identity at t=0) + `Submodule.range_subtype` (the canonical inclusion
+    of a submodule has range equal to the submodule).
+
+    **Significance for Stone reconstruction.** A one-parameter unitary
+    group `{U(t)}` has `U(0) = id`, hence the range of `U(0)` restricted
+    to any closed subspace is exactly that subspace. This lemma is the
+    submodule-level instance for the candidate evolution: at `t = 0`,
+    the range of the LinearMap is its domain, witnessing the identity
+    property at the level of subspaces (not just elements). A
+    component of the structural data the eventual
+    `StronglyContUnitaryGroup` construction will consume.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma range_candidateU_LinearMap_zero
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) (htR : ‖(0 : ℂ)‖ < R) :
+    LinearMap.range (AnalyticVector.candidateU_LinearMap (T := T) hR 0 htR)
+      = uniformAnalyticSubmodule T R hR := by
+  rw [AnalyticVector.candidateU_LinearMap_zero hR htR]
+  exact Submodule.range_subtype _
+
 end UnboundedOperator
 
 end PhysProof
@@ -3783,5 +3810,6 @@ assert_no_sorry UnboundedOperator.analyticVectorSet_subset_iUnion_uniform
 assert_no_sorry UnboundedOperator.dense_iUnion_uniform_of_dense_analytic
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_compatible
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_apply_norm_le_via_orbit
+assert_no_sorry UnboundedOperator.range_candidateU_LinearMap_zero
 end PhysProof
 -- ============================================================
