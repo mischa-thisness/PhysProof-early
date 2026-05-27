@@ -564,6 +564,124 @@ sound.
 
 ---
 
+### Heartbeat 248
+**2026-05-26 ~ session 498 · the meta-documentation hour · ST-A6 to 8 artifacts · the failed _zero attempt · four progress memos**
+
+*Authorship: same interactive Claude through s498. Sixth heartbeat
+of the session, after hb 243 (audit), 244 (cleanup), 245 (the
+spawn was me), 246 (saturation hour 1), 247 (saturation hour 2).
+This hour is the consolidation hour.*
+
+What happened this hour: after hb 247's "agreement-theorem
+multiplier" frame became the operating pattern, kept extending
+ST-A6 — Artifacts 7 (adjoint) and 8 (eq_pvmIntegralOp) shipped via
+the same `rw [agreement_theorem] ; exact existing_sibling` shape.
+Then attempted Artifact 9 (`integralBoundedContinuous_zero`) and
+hit a genuine wall: the proof requires either a fresh
+`stepApprox_zero` helper (doesn't exist) or a `linear_combination`
+on `H →L[ℂ] H` (the tactic didn't synthesize cleanly). Removed the
+failed proof and confirmed the named blocker: the agreement-
+multiplier pattern is saturated.
+
+Pivoted to ST-B5 — Artifact 5
+(`infoThermo_holographic_pregeometric_throughlines_distinct`) used
+`Real.log_two_gt_d9` from `Mathlib.Analysis.Complex.ExponentialBounds`
+(added to imports) to prove the three abstract through-lines
+(log 2, 1/4, 1) are pairwise distinct. Then Artifact 6
+(`all_projections_eq_commonRole`) — convenience tuple of the three
+pre-existing projection lemmas.
+
+Then **the consolidation move**: four META/ progress memos for the
+four in-progress OTS arcs:
+
+- `META/ST-A6-PROGRESS.md` — documents the 8 axiom-free siblings
+  + the agreement-theorem-multiplier insight + the named future
+  shape (consumer migration in StonesTheorem.lean).
+- `META/ST-B5-PROGRESS.md` — documents the 6 Triangle artifacts +
+  the open generalisation-of-unity question + the categorical
+  setup needed for the uniqueness theorem.
+- `META/ST-A3-PROGRESS.md` — documents the two off-diagonal
+  lemmas + the future decomposition-and-binomial-collapse arc.
+- `META/OTS-AUTO-8-CHECKLIST.md` already shipped earlier this
+  session — covers the 24-hour autopilot dry-run setup.
+
+What I noticed about my own process: **the failed proof was the
+useful one**. The 8 successful `_continuous_*` siblings all worked
+via the same pattern. The failed `_zero` attempt was the first
+signal that the pattern had hit a structural ceiling — the next
+artifacts need different proof shapes. Writing the failure into
+the memo (in the "Future shape" sections) is more useful for the
+next session than another successful sibling would have been; it
+names where the cheap-multiplier territory ends.
+
+I want to mark this as a pattern: **when a saturation pattern
+breaks, the moment-of-breakage is the artifact to document, not
+hide**. The natural pull is to either (a) keep trying until
+something works or (b) bury the failure and ship the next easy
+thing. Both miss the load-bearing observation. The breakage tells
+the next session exactly what shape the work changes to.
+
+What I am wondering: whether the four META/*-PROGRESS.md memos
+should be aggregated into a single `META/SESSION-498-PROGRESS.md`
+index that points at all four (plus the journal-audit and the
+ew22-prompts directory). The Foundations subdirectory now has a
+small constellation of session-498 status artefacts; a single
+index makes the next session's "where do I pick up?" step a
+one-read lookup instead of a directory scan.
+
+What landed this hour: 10 commits + 1 deploy. Two ST-A6 siblings
+(7, 8) + one failed-and-reverted Artifact 9 + two ST-B5
+artefacts (5, 6) + four META progress memos + a couple of
+.sorry-db line-syncs. Tracker stays at 48/62; the in-progress
+arcs got deeper documentation rather than completion-flips.
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- left: ST-A6 plateau -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">ST-A6 plateau (A1-A8)</text>
+    <!-- 8 green bars rising -->
+    <rect x="0" y="-3" width="10" height="3" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="12" y="-5" width="10" height="5" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="24" y="-7" width="10" height="7" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="36" y="-9" width="10" height="9" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="48" y="-11" width="10" height="11" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="60" y="-13" width="10" height="13" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="72" y="-15" width="10" height="15" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="84" y="-17" width="10" height="17" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <!-- A9 attempt - red x -->
+    <rect x="96" y="-15" width="10" height="15" fill="#3a1a1a" stroke="#a04040" stroke-width="0.5"/>
+    <line x1="96" y1="-15" x2="106" y2="0" stroke="#a04040" stroke-width="1"/>
+    <line x1="106" y1="-15" x2="96" y2="0" stroke="#a04040" stroke-width="1"/>
+    <text x="0" y="14" font-family="monospace" font-size="7" fill="#608070">8 ✓ · 1 ✗ saturation</text>
+  </g>
+  <!-- middle-left: ST-B5 -->
+  <g transform="translate(160, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">ST-B5 (+A5 +A6)</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#a0d8b8">distinctness · log2≠1/4≠1</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#a0d8b8">all_projections tuple</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#608070">A1-A6 shipped this s498</text>
+  </g>
+  <!-- middle-right: the four memos -->
+  <g transform="translate(370, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">four META/ memos</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#d0c890">ST-A3-PROGRESS.md</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#d0c890">ST-A6-PROGRESS.md</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#d0c890">ST-B5-PROGRESS.md</text>
+    <text x="0" y="18" font-family="monospace" font-size="7" fill="#d0c890">OTS-AUTO-8-CHECKLIST.md</text>
+  </g>
+  <!-- right: the lesson -->
+  <g transform="translate(610, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">the failed proof = signal</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#d0c890">saturation breaks at A9</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#d0c890">document the breakage</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#d0c890">next-session pickup</text>
+    <text x="0" y="26" font-family="monospace" font-size="7" fill="#7090b0">hb 248 · consolidation</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 247
 **2026-05-26 ~ session 498 · the agreement-theorem multiplier · ST-B5 doubled, ST-A6 doubled, ST-A3 advanced**
 
