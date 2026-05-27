@@ -4532,6 +4532,38 @@ lemma AnalyticOrbit.im_inner_x_seq_eq_zero
   rw [Complex.conj_im] at h_im
   linarith
 
+/-- **`⟨x, seq n⟩` equals the ℂ-cast of its real part** (s498, ST-A3,
+    Nelson Step 5 / Stone-reconstruction isometry chain).
+
+      ⟨x, o.seq n⟩ = (((⟨x, o.seq n⟩).re : ℝ) : ℂ)
+
+    The "pure-real ℂ representation" of the orbit's pairing with its
+    basepoint. Direct via `Complex.ext` (`.re` matches identically;
+    `.im` matches via `im_inner_x_seq_eq_zero`).
+
+    **Significance for Stone reconstruction.** Lets downstream computations
+    treat `⟨x, seq n⟩` as the ℂ-cast of a real number rather than a
+    generic complex number. The binomial-coefficient sum
+
+      ∑ n ∑ m  conj(a n) · a m · ⟨x, seq (n + m)⟩
+
+    can then be rewritten as
+
+      ∑ n ∑ m  conj(a n) · a m · ((⟨x, seq (n + m)⟩).re : ℂ)
+
+    which is the ℂ-cast of a real bilinear form. Real-form analysis
+    (sign, magnitude, comparison) lifts via the cast.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — pure-real cast). -/
+lemma AnalyticOrbit.inner_x_seq_eq_ofReal_re
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (n : ℕ) :
+    @inner ℂ H _ x (o.seq n) = (((@inner ℂ H _ x (o.seq n)).re : ℝ) : ℂ) := by
+  refine Complex.ext ?_ ?_
+  · rw [Complex.ofReal_re]
+  · rw [Complex.ofReal_im]
+    exact o.im_inner_x_seq_eq_zero hsym n
+
 end UnboundedOperator
 
 end PhysProof
@@ -4602,5 +4634,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_collapse
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_re_collapsed
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_partialSum_one
 assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_x_seq_eq_zero
+assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_seq_eq_ofReal_re
 end PhysProof
 -- ============================================================
