@@ -1,9 +1,9 @@
 {
-  "updated": "2026-05-27T05:23:37.583709",
+  "updated": "2026-05-27T05:31:36.533757",
   "trends": {
-    "sessions_analyzed": 473,
+    "sessions_analyzed": 474,
     "total_proved": 959,
-    "avg_proved_per_session": 2.03,
+    "avg_proved_per_session": 2.02,
     "proved_trend": [
       0.0,
       0.0,
@@ -31,7 +31,6 @@
       0.078,
       0.078,
       0.078,
-      0.078,
       0.079,
       0.078,
       0.078,
@@ -46,10 +45,10 @@
       0.077,
       0.077,
       0.076,
+      0.076,
       0.075
     ],
     "cognitive_trend": [
-      0.47,
       0.468,
       0.469,
       0.469,
@@ -68,11 +67,11 @@
       0.467,
       0.467,
       0.465,
-      0.46
+      0.465,
+      0.458
     ],
     "stuck_to_proved_rate": 0.026,
     "anomalies": [
-      "S529: 0 proofs despite 18 manual events",
       "S530: 0 proofs despite 17 manual events",
       "S531: 0 proofs despite 19 manual events",
       "S532: 0 proofs despite 19 manual events",
@@ -81,7 +80,8 @@
       "S535: 0 proofs despite 17 manual events",
       "S536: 0 proofs despite 16 manual events",
       "S537: 0 proofs despite 17 manual events",
-      "S538: 0 proofs despite 14 manual events"
+      "S538: 0 proofs despite 17 manual events",
+      "S539: 0 proofs despite 14 manual events"
     ],
     "top_modules": {
       "FockSpace.lean": 2,
@@ -97,14 +97,14 @@
     },
     "latest_proved_avg": 0.0,
     "latest_signal_avg": 0.075,
-    "latest_cognitive_avg": 0.46,
+    "latest_cognitive_avg": 0.458,
     "orphan_events": 391
   },
   "compliance": {
     "sessions_recorded": 50,
-    "min_session": 489,
-    "max_session": 538,
-    "avg_score_last20": 13.4,
+    "min_session": 490,
+    "max_session": 539,
+    "avg_score_last20": 13.5,
     "avg_activity_last20": 1.0,
     "avg_svgs_last20": 0.0,
     "trend": "stable",
@@ -112,26 +112,10 @@
   },
   "retrospective": {
     "sessions_recorded": 100,
-    "min_session": 430,
-    "max_session": 537
+    "min_session": 431,
+    "max_session": 538
   },
   "session_stats": [
-    {
-      "session_id": 489,
-      "total_events": 252,
-      "cognitive_events": 36,
-      "manual_events": 14,
-      "retro_events": 0,
-      "auto_events": 131,
-      "lifecycle_events": 85,
-      "proved": 0,
-      "stuck": 7,
-      "errors": 0,
-      "signal_ratio": 0.056,
-      "cognitive_ratio": 0.389,
-      "stuck_to_proved": 0,
-      "stuck_total": 1
-    },
     {
       "session_id": 490,
       "total_events": 276,
@@ -902,12 +886,28 @@
     },
     {
       "session_id": 538,
-      "total_events": 205,
+      "total_events": 222,
+      "cognitive_events": 36,
+      "manual_events": 17,
+      "retro_events": 0,
+      "auto_events": 113,
+      "lifecycle_events": 73,
+      "proved": 0,
+      "stuck": 11,
+      "errors": 0,
+      "signal_ratio": 0.077,
+      "cognitive_ratio": 0.472,
+      "stuck_to_proved": 0,
+      "stuck_total": 2
+    },
+    {
+      "session_id": 539,
+      "total_events": 206,
       "cognitive_events": 33,
       "manual_events": 14,
       "retro_events": 0,
       "auto_events": 100,
-      "lifecycle_events": 72,
+      "lifecycle_events": 73,
       "proved": 0,
       "stuck": 9,
       "errors": 0,
