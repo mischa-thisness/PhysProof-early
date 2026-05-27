@@ -109,6 +109,7 @@ def score_journal(filepath):
         '**Corrupt auto-generated stub.**',
         '**Missing journal placeholder.**',
         '**Phantom-stub journal.**',
+        '**Empty autopilot-cycle stub.**',
     )
     head = content[:2000]
     for marker in skip_markers:

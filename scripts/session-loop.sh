@@ -343,6 +343,36 @@ PROTOCOL
         read_loop_state || true
         ITER=$((LOOP_ITERATION + 1))
 
+        # ── F1.2 — Empty-cycle gating ───────────────────────────────
+        # If nothing happened since the last tick (no commits, no proofs,
+        # < 30 min wall-clock), don't run the full end→start cycle. Just
+        # record the skip, bump the empty-streak counter (F1.3 reads it),
+        # and exit 0. The session number does NOT advance.
+        if ! loop_cycle_is_meaningful; then
+            STREAK_FILE=".session-loop-empty-streak"
+            STREAK=$(( $(cat "$STREAK_FILE" 2>/dev/null || echo 0) + 1 ))
+            echo "$STREAK" > "$STREAK_FILE"
+            echo "  ⏭  Empty cycle — no work since last tick (streak: $STREAK)."
+            echo "     HEAD=$(git rev-parse --short HEAD 2>/dev/null), done=${LOOP_TICK_DONE_COUNT}, age=${LOOP_AGE_S:-?}s"
+            bash scripts/emit.sh pipeline_step "loop_empty_skip" \
+                "iteration $ITER skipped — no work signals (streak=$STREAK)" 2>/dev/null || true
+            # F1.3 — back off / halt the autopilot via the streak counter.
+            # ots-autopilot.sh reads this file and slows / stops accordingly.
+            if [ "$STREAK" -ge 10 ]; then
+                echo "  ⚠ Empty-cycle streak hit 10 — halting loop."
+                log_stop_reason "empty_cycle_streak_halt" "10 consecutive empty cycles since last work"
+                bash scripts/emit.sh stuck "autopilot_empty_streak" \
+                    "10 consecutive empty cycles — halting (was: $MSG)" 2>/dev/null || true
+                rm -f .session-loop-state.json .session-loop-yield .session-start-sorry-db
+                exit 1
+            fi
+            # Re-arm the yield sentinel so the autopilot loops again.
+            : > .session-loop-yield
+            exit 0
+        fi
+        # Reset the empty-streak counter — meaningful work happened.
+        rm -f .session-loop-empty-streak
+
         echo "╔══════════════════════════════════════════════════════════════╗"
         echo "║  SESSION LOOP — iteration $ITER (warm restart)                ║"
         echo "╚══════════════════════════════════════════════════════════════╝"

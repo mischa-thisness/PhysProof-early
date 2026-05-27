@@ -171,6 +171,39 @@ check_pause_flag() {
     return 1
 }
 
+# F1.3 — empty-cycle streak backoff.
+# session-loop.sh writes .session-loop-empty-streak when a resume action
+# is suppressed for lack of work signals. The autopilot honors the streak:
+# streak ≥ 5  → exponential backoff (2-10 min sleeps before next attempt).
+# streak ≥ 10 → set pause flag, emit stuck event, autopilot suspends.
+# Returns 0 when a sleep was performed (caller should `continue`).
+# Returns 1 when no backoff is required.
+# (META/journal-system-deep-audit-2026-05-27.md)
+check_empty_streak() {
+    local streak_file="$PROJECT_DIR/.session-loop-empty-streak"
+    [ -f "$streak_file" ] || return 1
+    local streak
+    streak=$(cat "$streak_file" 2>/dev/null | head -1 | grep -E '^[0-9]+$' || echo 0)
+    streak=${streak:-0}
+    if [ "$streak" -ge 10 ]; then
+        log "empty-cycle streak hit $streak — engaging pause flag"
+        emit "stuck" "autopilot_empty_streak" \
+            "$streak consecutive empty cycles — pausing autopilot for human review"
+        touch "$OTS_PAUSE_FLAG"
+        set_state "BLOCKED"
+        return 0
+    fi
+    if [ "$streak" -ge 5 ]; then
+        # Backoff: 120s per streak unit above 4. streak=5 → 120s, 9 → 600s.
+        local backoff=$(( (streak - 4) * 120 ))
+        log "empty-cycle streak=$streak — backoff sleep ${backoff}s"
+        emit "ots_state" "autopilot" "empty-streak=$streak backoff=${backoff}s"
+        sleep "$backoff"
+        return 0
+    fi
+    return 1
+}
+
 check_stop_flag() {
     if [ -f "$OTS_STOP_FLAG" ]; then
         log "stop flag set; exiting cleanly"
@@ -430,6 +463,11 @@ main_loop() {
 
         # Honor manual pause
         if check_pause_flag; then continue; fi
+
+        # F1.3 — honor empty-cycle streak before doing anything expensive.
+        # Backoff (or pause) on accumulated empty cycles so the autopilot
+        # stops thrashing when no work signals arrive.
+        if check_empty_streak; then continue; fi
 
         # Terminal states
         if check_completion; then break; fi

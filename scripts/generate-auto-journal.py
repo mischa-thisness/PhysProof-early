@@ -121,14 +121,29 @@ def extract_session_events(activity_path, session_num=None):
     `session_start | session_<num>` line in the log (Bug D fix:
     bound the activity-log scan to the current session so the Bug D
     fallback for proved events doesn't pull in earlier sessions'
-    work)."""
+    work).
+
+    F2.2 (META/journal-system-deep-audit-2026-05-27.md): multi-line
+    event-aware parsing. The activity log mixes single-line events
+    `[HH:MM:SS] type | context | payload` with multi-line emissions
+    where the payload itself spans multiple lines (SVG XML, multi-line
+    JSON). Before F2.2 this parser line-grepped and missed everything
+    after the opener; the result was that downstream consumers truncated
+    100-char SVG fragments into prose bullets (Bug C). F2.2 buffers
+    continuation lines (those NOT starting with an event-opener) into
+    the most recent event's payload, then truncates at [:200] only at
+    flush time.
+    """
     events = {'proved': [], 'stuck': [], 'insight': [], 'strategy': [],
               'discovery': [], 'attempt': [], 'error': [], 'other': []}
 
     if not os.path.exists(activity_path):
         return events
 
+    # Two opener forms: short [HH:MM:SS] and ISO [YYYY-MM-DDTHH:MM:SS].
     line_re = re.compile(r'^\[(\d{2}:\d{2}:\d{2})\]\s+(\S+)\s*\|\s*(.*?)\s*\|\s*(.*)')
+    iso_opener_re = re.compile(r'^\[\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}')
+    opener_re = re.compile(r'^\[(?:\d{2}:\d{2}:\d{2}|\d{4}-\d{2}-\d{2}T)')
 
     # If session_num is given, find the first session_start line for it
     # and start ingesting from the next line onward.
@@ -136,30 +151,81 @@ def extract_session_events(activity_path, session_num=None):
     if session_num is not None:
         start_re = re.compile(rf'session_start\s*\|\s*session_0*{int(session_num)}\b')
 
+    # F2.2 — accumulate continuation lines into the most recent event.
+    NOISE_TYPES = ('vitals', 'context', 'limits', 'inverter',
+                   'sysmetrics', 'pipeline_step', 'lakebuild')
+    current_event = None    # dict reference into one of the events buckets
+    current_bucket = None   # name of the bucket holding current_event
+    payload_parts = []      # accumulator for multi-line payloads
+
+    def _flush_current():
+        nonlocal current_event, current_bucket, payload_parts
+        if current_event is not None and payload_parts:
+            joined = '\n'.join(payload_parts).strip()
+            # Truncate at the boundary so memory stays bounded but the
+            # full event shape is visible to consumers that need to
+            # detect SVG / JSON payloads.
+            current_event['payload'] = joined[:2000]
+        current_event = None
+        current_bucket = None
+        payload_parts = []
+
     with open(activity_path) as f:
-        for line in f:
+        for raw_line in f:
+            line = raw_line.rstrip('\n')
             if not session_started:
                 if start_re.search(line):
                     session_started = True
                 continue
-            m = line_re.match(line.rstrip())
-            if not m:
-                continue
-            time_str, event_type, context, payload = m.groups()
-            if event_type in events:
-                events[event_type].append({
+
+            # Is this an event opener?
+            if opener_re.match(line):
+                # Flush the previous event before starting a new one.
+                _flush_current()
+
+                # ISO openers are heartbeat/timestamp lines from some
+                # daemons — we don't dispatch them into typed buckets,
+                # but the opener still terminates any prior accumulation.
+                if iso_opener_re.match(line):
+                    continue
+
+                m = line_re.match(line)
+                if not m:
+                    continue
+                time_str, event_type, context, payload = m.groups()
+
+                if event_type in events:
+                    bucket = event_type
+                elif event_type not in NOISE_TYPES:
+                    bucket = 'other'
+                else:
+                    bucket = None  # noise — drop the event
+
+                if bucket is None:
+                    continue
+
+                ev = {
                     'time': time_str,
                     'context': context.strip(),
-                    'payload': payload.strip()[:200],
-                })
-            elif event_type not in ('vitals', 'context', 'limits', 'inverter',
-                                     'sysmetrics', 'pipeline_step', 'lakebuild'):
-                events['other'].append({
-                    'time': time_str,
-                    'type': event_type,
-                    'context': context.strip(),
-                    'payload': payload.strip()[:200],
-                })
+                    'payload': '',  # filled by _flush_current
+                }
+                if bucket == 'other':
+                    ev['type'] = event_type
+
+                events[bucket].append(ev)
+                current_event = ev
+                current_bucket = bucket
+                payload_parts = [payload.strip()] if payload else []
+            else:
+                # Continuation line — append to the currently-buffered event.
+                if current_event is not None:
+                    payload_parts.append(line)
+                # Otherwise: orphan line (e.g. JSON fragment left from a
+                # broken rotation, or text before any event opener).
+                # Drop silently.
+
+        # Final flush
+        _flush_current()
 
     return events
 
@@ -204,7 +270,71 @@ def get_next_targets():
         return ''
 
 
-def generate_journal(session_num, dry_run=False):
+def _has_meaningful_work(stats, git, events):
+    """F1.1 — Decide whether this cycle has enough work to justify a journal stub.
+
+    A cycle is meaningful if ANY of:
+      - At least one net proof landed (`stats['net_proved'] > 0`)
+      - At least one non-housekeeping git commit happened in this session window
+      - At least one cognitive event fired (proved/insight/discovery/pivot/stuck/
+        strategy/calibration with a real context)
+
+    Returns (is_meaningful, reason_str). The reason_str is logged on skip
+    so a human running the script by hand sees why nothing was written.
+    """
+    if stats.get('net_proved', 0) > 0:
+        return True, f"net_proved={stats['net_proved']}"
+
+    # Git commits in this session that are not pure-bookkeeping
+    housekeeping_re = re.compile(
+        r'^(ots autopilot cycle|.sorry-db|session-loop|chore|state|loop iter|.*resync|.*sync)\b',
+        re.IGNORECASE,
+    )
+    real_commits = [
+        line for line in git.get('log', [])
+        if line and not housekeeping_re.search(line.split(' ', 1)[-1] if ' ' in line else line)
+    ]
+    if real_commits:
+        return True, f"real_commits={len(real_commits)}"
+
+    # Cognitive events — filter to substantive ones only
+    cognitive_buckets = ('proved', 'insight', 'discovery', 'strategy',
+                         'calibration', 'connection', 'pattern', 'explain',
+                         'milestone')
+    cog_count = 0
+    for bucket in cognitive_buckets:
+        for e in events.get(bucket, []):
+            ctx = (e.get('context') or '').strip()
+            payload = (e.get('payload') or '').strip()
+            # Skip machine-emitted heartbeats and celebrations (SVG payloads)
+            if ctx.startswith(('heartbeat_', 'celebration_', 'briefing_')):
+                continue
+            if payload.startswith('<svg') or payload.startswith('{'):
+                continue
+            # Skip the autogen seed "session NNN starting"
+            if re.match(r'^\s*session\s+\d+\s+starting\s*$', payload, re.IGNORECASE):
+                continue
+            cog_count += 1
+    if cog_count > 0:
+        return True, f"cognitive_events={cog_count}"
+
+    # Also accept `stuck` events as meaningful — they capture genuine
+    # attempted-and-failed work that deserves a journal record. But
+    # filter out the housekeeping stuck contexts that fire from the
+    # session-end pipeline against the very journal we are about to write.
+    stuck_noise = {'journal_quality', 'ots_spawn', 'emission_compliance',
+                   'false_statement_detected'}
+    real_stuck = [
+        e for e in events.get('stuck', [])
+        if (e.get('context') or '').strip() not in stuck_noise
+    ]
+    if real_stuck:
+        return True, f"real_stuck={len(real_stuck)}"
+
+    return False, "no_work_signals"
+
+
+def generate_journal(session_num, dry_run=False, allow_empty=False):
     """Generate a complete session journal from artifacts."""
     session_id = f'{session_num:03d}'
     date_str = datetime.now().strftime('%Y-%m-%d')
@@ -223,6 +353,15 @@ def generate_journal(session_num, dry_run=False):
 
     stats = changes['stats']
     proved = changes['proved']
+
+    # F1.1 — no-work-no-stub gate. Skip the write entirely if this cycle
+    # has zero work signals. Prevents the phantom-cycle stub pollution
+    # documented in META/journal-system-deep-audit-2026-05-27.md.
+    is_meaningful, reason = _has_meaningful_work(stats, git, events)
+    if not is_meaningful and not allow_empty and not dry_run:
+        print(f"Auto-journal SKIP {output_path} — no work signals ({reason}). "
+              f"Pass --allow-empty to force write.")
+        return
 
     # Build journal sections
     sections = []
@@ -518,8 +657,11 @@ def main():
     parser = argparse.ArgumentParser(description='Auto-generate session journal from artifacts')
     parser.add_argument('--session', type=int, required=True, help='Session number')
     parser.add_argument('--dry-run', action='store_true', help='Print to stdout instead of writing')
+    parser.add_argument('--allow-empty', action='store_true',
+                        help='F1.1 — force write even when no work signals are detected '
+                             '(default: skip empty cycles to avoid stub pollution)')
     args = parser.parse_args()
-    generate_journal(args.session, dry_run=args.dry_run)
+    generate_journal(args.session, dry_run=args.dry_run, allow_empty=args.allow_empty)
 
 
 if __name__ == '__main__':

@@ -108,8 +108,20 @@ check_lean_changes() {
 # ── Loop state ───────────────────────────────────────────────────────
 
 write_loop_state() {
-    # Write session loop state for warm-start optimization
+    # Write session loop state for warm-start optimization.
+    # F1.2 — also record HEAD sha + done-count at tick time for
+    # empty-cycle gating (META/journal-system-deep-audit-2026-05-27.md).
     local session_id="$1" build_clean="$2" iteration="${3:-0}"
+    local head_sha done_count
+    head_sha=$(git rev-parse HEAD 2>/dev/null || echo "")
+    done_count=$(python3 -c "
+import json
+try:
+    d = json.load(open('.sorry-db'))
+    print(sum(1 for s in d.get('sorrys',[]) if s.get('status')=='done'))
+except Exception:
+    print(0)
+" 2>/dev/null || echo 0)
     python3 -c "
 import json, time
 state = {
@@ -117,6 +129,8 @@ state = {
     'last_session_id': '$session_id',
     'last_build_clean': $( [ "$build_clean" = "true" ] && echo "True" || echo "False" ),
     'loop_iteration': $iteration,
+    'last_tick_head_sha': '$head_sha',
+    'last_tick_done_count': $done_count,
 }
 with open('.session-loop-state.json', 'w') as f:
     json.dump(state, f, indent=2)
@@ -124,9 +138,11 @@ with open('.session-loop-state.json', 'w') as f:
 }
 
 read_loop_state() {
-    # Read loop state. Sets global variables: LOOP_LAST_END, LOOP_SESSION_ID, LOOP_BUILD_CLEAN, LOOP_ITERATION
+    # Read loop state. Sets global variables: LOOP_LAST_END, LOOP_SESSION_ID,
+    # LOOP_BUILD_CLEAN, LOOP_ITERATION, LOOP_TICK_HEAD_SHA, LOOP_TICK_DONE_COUNT.
     if [ ! -f "$PROJECT_DIR/.session-loop-state.json" ]; then
         LOOP_LAST_END=0; LOOP_SESSION_ID=""; LOOP_BUILD_CLEAN=false; LOOP_ITERATION=0
+        LOOP_TICK_HEAD_SHA=""; LOOP_TICK_DONE_COUNT=0
         return 1
     fi
     eval "$(python3 -c "
@@ -139,5 +155,47 @@ print(f'LOOP_SESSION_ID={s.get(\"last_session_id\", \"\")}')
 print(f'LOOP_BUILD_CLEAN={\"true\" if s.get(\"last_build_clean\") else \"false\"}')
 print(f'LOOP_ITERATION={s.get(\"loop_iteration\", 0)}')
 print(f'LOOP_AGE_S={age}')
-" 2>/dev/null)" || { LOOP_LAST_END=0; LOOP_SESSION_ID=""; LOOP_BUILD_CLEAN=false; LOOP_ITERATION=0; return 1; }
+print(f'LOOP_TICK_HEAD_SHA={s.get(\"last_tick_head_sha\", \"\")}')
+print(f'LOOP_TICK_DONE_COUNT={s.get(\"last_tick_done_count\", 0)}')
+" 2>/dev/null)" || {
+        LOOP_LAST_END=0; LOOP_SESSION_ID=""; LOOP_BUILD_CLEAN=false; LOOP_ITERATION=0
+        LOOP_TICK_HEAD_SHA=""; LOOP_TICK_DONE_COUNT=0
+        return 1
+    }
+}
+
+# ── F1.2 — Empty-cycle gating ───────────────────────────────────────
+# Returns 0 if this cycle is meaningful (work happened since last tick),
+# 1 if it is an empty cycle that should be suppressed.
+#
+# Inputs from read_loop_state(): LOOP_TICK_HEAD_SHA, LOOP_TICK_DONE_COUNT,
+# LOOP_LAST_END.
+#
+# Decision: cycle is meaningful if ANY of:
+#   - HEAD has moved since last tick (a commit happened)
+#   - done count has gone up (a proof landed)
+#   - 30+ minutes have passed since last tick (force a periodic refresh)
+loop_cycle_is_meaningful() {
+    local cur_head cur_done now_age
+    cur_head=$(git rev-parse HEAD 2>/dev/null || echo "")
+    cur_done=$(python3 -c "
+import json
+try:
+    d = json.load(open('.sorry-db'))
+    print(sum(1 for s in d.get('sorrys',[]) if s.get('status')=='done'))
+except Exception:
+    print(0)
+" 2>/dev/null || echo 0)
+    now_age=${LOOP_AGE_S:-99999}
+
+    if [ -n "${LOOP_TICK_HEAD_SHA:-}" ] && [ "$cur_head" != "${LOOP_TICK_HEAD_SHA:-}" ]; then
+        return 0
+    fi
+    if [ "${cur_done:-0}" -gt "${LOOP_TICK_DONE_COUNT:-0}" ] 2>/dev/null; then
+        return 0
+    fi
+    if [ "${now_age:-0}" -ge 1800 ] 2>/dev/null; then
+        return 0
+    fi
+    return 1
 }
