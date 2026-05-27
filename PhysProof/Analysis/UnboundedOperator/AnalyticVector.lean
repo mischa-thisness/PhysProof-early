@@ -4429,6 +4429,43 @@ lemma AnalyticOrbit.norm_sq_sum_smul_seq_eq_collapsed
         (∑ n ∈ Finset.range N, a n • o.seq n)).symm.trans
     (o.inner_sum_smul_seq_sum_smul_eq_shifted hsym a a N N)
 
+/-- **Real-form partial-sum-norm² formula (collapsed)** (s498, ST-A3,
+    Nelson Step 5 / Stone-reconstruction isometry chain).
+
+      ‖∑ n ∈ range N, a n • o.seq n‖²
+        = (∑ n ∈ range N, ∑ m ∈ range N,
+              conj(a n) · a m · ⟨x, o.seq (n + m)⟩).re
+
+    Real-form companion of `norm_sq_sum_smul_seq_eq_collapsed`
+    (cf57fa9a3, ℂ-cast form). Takes the real part of both sides of
+    the ℂ-cast equality; the LHS `((↑‖v‖)²).re = ‖v‖²` falls out via
+    `Complex.ofReal_pow` (push power inside cast) +
+    `Complex.ofReal_re` (cast of real → real part).
+
+    **Significance.** The real-form is the more user-friendly statement
+    for downstream computations that ultimately want `‖partialSum‖² ≤
+    ‖x‖²` or `‖partialSum‖² = ‖x‖²` (real-valued comparisons). The
+    binomial-coefficient telescoping that follows will operate on
+    the .re of the double sum, exploiting the fact that the imaginary
+    part vanishes for real `t` by the conj-symmetry of `aₙ = (it)^n/n!`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — real-form
+    climactic identity). -/
+lemma AnalyticOrbit.norm_sq_sum_smul_seq_eq_re_collapsed
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) (N : ℕ) :
+    ‖∑ n ∈ Finset.range N, a n • o.seq n‖ ^ 2
+      = (∑ n ∈ Finset.range N, ∑ m ∈ Finset.range N,
+          starRingEnd ℂ (a n) * a m *
+            @inner ℂ H _ x (o.seq (n + m))).re := by
+  have h := o.norm_sq_sum_smul_seq_eq_collapsed hsym a N
+  have h_re := congrArg Complex.re h
+  -- (↑r)² = ↑(r²) via Complex.ofReal_pow
+  rw [show (((↑‖∑ n ∈ Finset.range N, a n • o.seq n‖ : ℂ)) ^ 2 : ℂ) =
+        ((‖∑ n ∈ Finset.range N, a n • o.seq n‖ ^ 2 : ℝ) : ℂ) by push_cast; ring,
+      Complex.ofReal_re] at h_re
+  exact h_re
+
 end UnboundedOperator
 
 end PhysProof
@@ -4496,5 +4533,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_sum_smul_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_collapsed
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_re_collapsed
 end PhysProof
 -- ============================================================
