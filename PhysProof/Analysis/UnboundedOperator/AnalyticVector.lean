@@ -4168,6 +4168,35 @@ lemma AnalyticOrbit.norm_sq_seq_eq_re_inner_shift
       @inner_self_eq_norm_sq_to_K ℂ H _ _ _ (o.seq n)]
   norm_cast
 
+/-- **The even-shifted inner product `⟨x, seq (2n)⟩` is real** (s498,
+    ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    For a symmetric `T` and an analytic orbit `o : AnalyticOrbit T x`,
+
+        (⟨x, o.seq (2 * n)⟩).im = 0
+
+    Direct via `inner_seq_self_eq` (which collapses to `⟨seq n, seq n⟩`)
+    + `inner_self_eq_norm_sq_to_K` (which makes the self-inner product
+    a real cast `(‖v‖² : ℂ)`) + `Complex.ofReal_im` (real-cast has zero
+    imaginary part).
+
+    **Significance for Stone reconstruction.** The orbit value at
+    *even* indices `2n` pairs with `x` to produce real numbers. This
+    is the symmetric-T analog of the spectral fact that `⟨v, T^{2n} v⟩`
+    is real. Combined with `norm_sq_seq_eq_re_inner_shift`, we have
+    `⟨x, seq (2n)⟩ = ‖seq n‖² : ℂ` (purely real, equal to the orbit
+    norm). The eventual Bessel-style identity uses this to telescope
+    the partial-sum norm.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain). -/
+lemma AnalyticOrbit.im_inner_x_seq_two_n_eq_zero
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (n : ℕ) :
+    (@inner ℂ H _ x (o.seq (2 * n))).im = 0 := by
+  rw [← o.inner_seq_self_eq hsym n,
+      @inner_self_eq_norm_sq_to_K ℂ H _ _ _ (o.seq n)]
+  norm_cast
+
 end UnboundedOperator
 
 end PhysProof
@@ -4227,5 +4256,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_shift
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_eq_of_add_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_self_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_seq_eq_re_inner_shift
+assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_x_seq_two_n_eq_zero
 end PhysProof
 -- ============================================================
