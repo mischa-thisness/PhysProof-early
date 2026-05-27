@@ -1291,6 +1291,8 @@ def s_mandatory_docs() -> str:
     root_always_load = [
         ("AUTONOMY.md", "collaboration contract — 5 initiative levels + 10 invariants"),
         ("DIRECTIVES.md", "Mischa's standing operational directives (precedence over CLAUDE.md defaults)"),
+        ("PROTOCOLS.md", "workflow rules (split from CLAUDE.md in s498 EW-13): honest-count, blockers, effort, contagion, coding, parallel scaling, file-confidence, parallel-agent"),
+        ("OPERATIONS.md", "lifecycle / dashboard / deploy (split from CLAUDE.md in s498 EW-13): emission protocol, intelligence layer, autonomous loop, innovation tooling, papers coverage, lifecycle wiring"),
     ]
 
     out = [
