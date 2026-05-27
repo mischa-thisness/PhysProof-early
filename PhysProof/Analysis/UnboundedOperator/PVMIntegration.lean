@@ -2611,6 +2611,41 @@ private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
         rw [key, div_le_div_iff₀ h2C1 two_pos]
         nlinarith
 
+/-- **Continuous-f variant of `stepApprox_convergence` (session 498, ST-A6).**
+
+For bounded continuous `f`, the step approximations `stepApprox E f n` converge
+pointwise on `H`. Same conclusion as `stepApprox_convergence` but with
+`Continuous f` in place of `Measurable f`.
+
+**Why this exists.** `stepApprox_convergence` (measurable-f) routes through
+`cauchySeq_stepApprox_measurable_fixed`, which depends on the
+`weighted_stepFun_L2_convergence` axiom (Mathlib-debt: Lebesgue
+differentiation for finite Borel measures on ℝ). This continuous-f variant
+routes through `cauchySeq_stepApprox` (line 2299), which is **axiom-free**
+— the Cauchy property follows from Heine-Cantor uniform continuity on each
+compact spectral window.
+
+**Retirement role.** ST-A6 (session 498): downstream consumers of
+`stepApprox_convergence` whose `f` is in fact continuous (or known to admit
+a continuous representative) can be migrated to this variant, shrinking the
+axiom's consumer set. The measurable-f path remains for genuinely
+measurable consumers (ST-A7 territory: the averaged Lebesgue-differentiation
+route).
+
+**Proof.** Reduce to `CauchySeq` via `cauchySeq_tendsto_of_complete`
+(complete-space hypothesis on `H`), then invoke the axiom-free
+`cauchySeq_stepApprox`. -/
+theorem stepApprox_convergence_continuous (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hfc : Continuous f) :
+    ∀ x, ∃ l, Filter.Tendsto
+      (fun n => (stepApprox E f n) x) Filter.atTop (nhds l) := by
+  intro x
+  apply cauchySeq_tendsto_of_complete
+  obtain ⟨C, hC_bound⟩ := hf_bdd
+  have hC_nn : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hC_bound 0)
+  exact cauchySeq_stepApprox E f C hC_nn hC_bound hfc x
+
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hf_meas : Measurable f) :
