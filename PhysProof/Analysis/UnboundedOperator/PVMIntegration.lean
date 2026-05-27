@@ -2653,6 +2653,60 @@ noncomputable def integralBounded (E : ProjectionValuedMeasure H)
   have hconv := stepApprox_convergence E f hf_bdd hf_meas
   InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
 
+/-- **Continuous-f variant of `integralBounded` (session 498, ST-A6 Artifact 2).**
+
+For bounded continuous `f`, builds the same continuous linear map as
+`integralBounded` but via the axiom-free convergence route. Where
+`integralBounded` routes through `stepApprox_convergence` (and hence
+through the `weighted_stepFun_L2_convergence` axiom for the measurable-f
+case), `integralBoundedContinuous` routes through
+`stepApprox_convergence_continuous` (axiom-free, via Heine-Cantor + the
+already-proved `cauchySeq_stepApprox`).
+
+**Retirement role.** This is Artifact 2 of ST-A6. Downstream operator-
+level theorems whose `f` is in fact continuous can swap
+`integralBounded E f hf_bdd hfc.measurable` for
+`integralBoundedContinuous E f hf_bdd hfc` to obtain the same operator
+through the axiom-free path. The agreement is witnessed by
+`integralBoundedContinuous_eq_integralBounded` below.
+
+**The two defs produce equal continuous linear maps** because both
+unfold to `InnerProductSpace.continuousLinearMapOfBilin` of the same
+`sesquilinearFormOfBounded` — only the *proof of convergence* used to
+build the form differs, and by proof-irrelevance the resulting bilinear
+form (and hence the CLM) is identical.
+
+Charter Layer 1, in-house QFT construction (Yang-Mills charter §1). -/
+noncomputable def integralBoundedContinuous (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hfc : Continuous f) :
+    H →L[ℂ] H :=
+  have hconv := stepApprox_convergence_continuous E f hf_bdd hfc
+  InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
+
+/-- **Agreement of `integralBoundedContinuous` with `integralBounded`.**
+
+For bounded continuous `f`, the axiom-free path produces the same
+continuous linear map as the measurable-f path. The two defs differ
+only in which convergence proof they use to build the same
+`sesquilinearFormOfBounded`; by proof-irrelevance on the convergence
+hypothesis, the resulting CLMs are equal.
+
+Session 498, ST-A6 Artifact 2. -/
+theorem integralBoundedContinuous_eq_integralBounded
+    (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hfc : Continuous f) :
+    integralBoundedContinuous E f hf_bdd hfc
+      = integralBounded E f hf_bdd hfc.measurable := by
+  -- Both defs unfold to InnerProductSpace.continuousLinearMapOfBilin
+  -- of sesquilinearFormOfBounded E f hf_bdd <some_convergence_proof>.
+  -- The convergence proofs differ (axiom-free vs axiom-using) but
+  -- the bilinear form depends on the proof only by proof-irrelevance,
+  -- so the resulting CLMs coincide.
+  unfold integralBoundedContinuous integralBounded
+  rfl
+
 theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     {hf_meas : Measurable f}
