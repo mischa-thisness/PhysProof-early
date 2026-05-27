@@ -3705,6 +3705,41 @@ lemma candidateU_LinearMap_compatible
       = AnalyticVector.candidateU_LinearMap hR₁ t (lt_of_lt_of_le htR₂ h)
           ⟨x, hx₁⟩ := rfl
 
+/-- **Per-orbit norm bound on the LinearMap value** (s498, ST-A3,
+    Nelson Step 4 scaffolding).
+
+    For any witnessing orbit `o : AnalyticOrbit T x` of an element of the
+    uniform-radius submodule and any `t : ℂ` with `‖t‖ ≤ o.radius / 2`,
+
+        ‖candidateU_LinearMap hR t ht ⟨x, hx⟩‖
+          ≤ ∑' n, ‖o.seq n‖ · (o.radius / 2)ⁿ / n!
+
+    Lifts the orbit-level `norm_expOrbit_le_at_half_radius` (line 2719)
+    through the LinearMap orbit-characterization
+    `candidateU_LinearMap_eq_expOrbit`. The RHS is a fixed constant
+    depending only on the orbit data; for fixed `x`, choosing different
+    orbits yields different bounds.
+
+    **Significance for Stone reconstruction.** The Stage 4 extension to
+    `H` via `LinearMap.extendOfDense` (or analog) requires the LinearMap
+    to be bounded (continuous). The per-orbit bound is the load-bearing
+    inequality: from it, the *operator-norm* bound follows by
+    1. fixing a uniform `R` and `‖t‖ ≤ R/2`,
+    2. for each `x ∈ uniformAnalyticSubmodule T R hR`, picking any
+       witnessing orbit `o` with `R ≤ o.radius`,
+    3. using the orbit's seq-norms to bound `‖U(t) x‖` in terms of
+       quantities ultimately controlled by `‖x‖` via symmetry of `T`.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma candidateU_LinearMap_apply_norm_le_via_orbit
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) (t : ℂ) (ht : ‖t‖ < R)
+    {x : H} (hx : x ∈ uniformAnalyticSubmodule T R hR)
+    (o : AnalyticOrbit T x) (ho : ‖t‖ ≤ o.radius / 2) :
+    ‖AnalyticVector.candidateU_LinearMap hR t ht ⟨x, hx⟩‖
+      ≤ ∑' n : ℕ, ‖o.seq n‖ * (o.radius / 2) ^ n / (Nat.factorial n : ℝ) := by
+  rw [AnalyticVector.candidateU_LinearMap_eq_expOrbit hR t ht hx o]
+  exact o.norm_expOrbit_le_at_half_radius ho
+
 end UnboundedOperator
 
 end PhysProof
@@ -3747,5 +3782,6 @@ assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_le_of_le
 assert_no_sorry UnboundedOperator.analyticVectorSet_subset_iUnion_uniform
 assert_no_sorry UnboundedOperator.dense_iUnion_uniform_of_dense_analytic
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_compatible
+assert_no_sorry UnboundedOperator.candidateU_LinearMap_apply_norm_le_via_orbit
 end PhysProof
 -- ============================================================
