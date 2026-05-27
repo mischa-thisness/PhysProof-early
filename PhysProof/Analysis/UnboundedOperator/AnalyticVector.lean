@@ -4197,6 +4197,38 @@ lemma AnalyticOrbit.im_inner_x_seq_two_n_eq_zero
       @inner_self_eq_norm_sq_to_K ℂ H _ _ _ (o.seq n)]
   norm_cast
 
+/-- **`⟨x, seq (2n)⟩` is the real-cast of `‖seq n‖²`** (s498, ST-A3,
+    Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    For a symmetric `T` and an analytic orbit `o : AnalyticOrbit T x`,
+
+        ⟨x, o.seq (2 * n)⟩ = ((‖o.seq n‖² : ℝ) : ℂ)
+
+    Combines `norm_sq_seq_eq_re_inner_shift` (real part) +
+    `im_inner_x_seq_two_n_eq_zero` (imaginary part = 0) via
+    `Complex.ext`. The packaged ℂ-level equality is the natural form
+    for inserting into computations that expect the inner product as
+    a complex number.
+
+    **Significance for Stone reconstruction.** This is the *complete*
+    characterization of the orbit's even-indexed pairing with the
+    basepoint: a purely real complex number whose value is the orbit
+    norm-squared at index `n`. In particular, `⟨x, seq 0⟩ = ‖x‖²`
+    (the n=0 case, since `seq 0 = x` and `‖x‖² = ⟨x, x⟩`). This
+    grounding is the t=0 endpoint of the partial-sum isometry
+    `‖U(t) x‖² = ‖x‖²` (which holds for real `t` by symmetric-T).
+
+    Charter Layer 1, Nelson Step 5 (isometry chain). -/
+lemma AnalyticOrbit.inner_x_seq_two_n_eq_norm_sq
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (n : ℕ) :
+    @inner ℂ H _ x (o.seq (2 * n)) = ((‖o.seq n‖ ^ 2 : ℝ) : ℂ) := by
+  refine Complex.ext ?_ ?_
+  · rw [Complex.ofReal_re]
+    exact (o.norm_sq_seq_eq_re_inner_shift hsym n).symm
+  · rw [Complex.ofReal_im]
+    exact o.im_inner_x_seq_two_n_eq_zero hsym n
+
 end UnboundedOperator
 
 end PhysProof
@@ -4257,5 +4289,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_eq_of_add_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_self_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_seq_eq_re_inner_shift
 assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_x_seq_two_n_eq_zero
+assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_seq_two_n_eq_norm_sq
 end PhysProof
 -- ============================================================
