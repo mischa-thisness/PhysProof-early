@@ -4390,6 +4390,45 @@ lemma AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted
     Finset.sum_congr rfl (fun m _ => ?_))
   rw [o.inner_seq_shift hsym n m]
 
+/-- **Partial-sum norm-squared as a collapsed double sum** (s498, ST-A3,
+    Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    For a symmetric `T` and an analytic orbit `o : AnalyticOrbit T x`,
+    the norm-squared of the Taylor-coefficient partial sum is a finite
+    double sum of `⟨x, seq (n+m)⟩` terms:
+
+      ((‖∑ n ∈ range N, a n • o.seq n‖² : ℝ) : ℂ)
+        = ∑ n ∈ range N, ∑ m ∈ range N,
+            conj(a n) · a m · ⟨x, o.seq (n + m)⟩
+
+    Direct via `inner_self_eq_norm_sq_to_K` (bridges the norm² to the
+    self-inner-product) + `inner_sum_smul_seq_sum_smul_eq_shifted`
+    (the collapsed bilinear expansion at `a = b`, `N = M`).
+
+    **Significance for Stone reconstruction.** This is the *climactic
+    identity* of the bilinear-expansion arc. The LHS is a real
+    quantity (norm²) cast to ℂ; the RHS is a finite double sum of
+    complex values that nonetheless equals a real ℂ-value. The next
+    move — the binomial-coefficient telescoping — exploits this by
+    reindexing the double sum to `k = n + m` and identifying the
+    bracketed coefficient `(∑_{n+m=k} conj(a n) · a m)`. For real `t`
+    with `a n = (it)^n / n!`, the conj-symmetry produces the
+    `(t + t)^k = (2t)^k` Cauchy-product-style identity that telescopes
+    each k ≥ 1 contribution to a value computable from the orbit's
+    formal series structure.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — climactic
+    bilinear identity). -/
+lemma AnalyticOrbit.norm_sq_sum_smul_seq_eq_collapsed
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) (N : ℕ) :
+    (((‖∑ n ∈ Finset.range N, a n • o.seq n‖ : ℝ) : ℂ)) ^ 2
+      = ∑ n ∈ Finset.range N, ∑ m ∈ Finset.range N,
+          starRingEnd ℂ (a n) * a m * @inner ℂ H _ x (o.seq (n + m)) :=
+  (@inner_self_eq_norm_sq_to_K ℂ H _ _ _
+        (∑ n ∈ Finset.range N, a n • o.seq n)).symm.trans
+    (o.inner_sum_smul_seq_sum_smul_eq_shifted hsym a a N N)
+
 end UnboundedOperator
 
 end PhysProof
@@ -4456,5 +4495,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_sum_smul_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_collapsed
 end PhysProof
 -- ============================================================
