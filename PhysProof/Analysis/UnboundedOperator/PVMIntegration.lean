@@ -2724,6 +2724,20 @@ theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
   rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
   rfl
 
+/-- **Continuous-f variant of `integralBounded_eq_pvmIntegralOp`**
+    (s498, ST-A6 Artifact 8). The axiom-free `integralBoundedContinuous`
+    coincides with `pvmIntegralOp` for bounded continuous f. -/
+theorem integralBoundedContinuous_eq_pvmIntegralOp
+    (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hfc : Continuous f)
+    (hconv : ∀ x, ∃ l, Filter.Tendsto
+        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
+    integralBoundedContinuous E f hf_bdd hfc = pvmIntegralOp E f hf_bdd hconv := by
+  rw [integralBoundedContinuous_eq_integralBounded E f hf_bdd hfc]
+  exact integralBounded_eq_pvmIntegralOp E f hf_bdd
+    (hf_meas := hfc.measurable) hconv
+
 theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f)
     (x : H) :
