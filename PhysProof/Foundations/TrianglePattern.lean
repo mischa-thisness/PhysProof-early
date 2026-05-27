@@ -127,6 +127,16 @@ theorem rho3_eq_commonRole : T.ρ₃ T.v₃ = T.commonRole := by
   show T.ρ₃ T.v₃ = T.ρ₁ T.v₁
   rw [T.unity.1, T.unity.2]
 
+/-- **All three projections hit `commonRole`** (s498, ST-B5 Artifact 6).
+    Convenience packaging of `rho1/2/3_eq_commonRole` as a single
+    tuple. Useful for case-analysis on the through-line: any inhabitant
+    of the proof produces all three projection equalities at once. -/
+theorem all_projections_eq_commonRole :
+    T.ρ₁ T.v₁ = T.commonRole
+  ∧ T.ρ₂ T.v₂ = T.commonRole
+  ∧ T.ρ₃ T.v₃ = T.commonRole :=
+  ⟨T.rho1_eq_commonRole, T.rho2_eq_commonRole, T.rho3_eq_commonRole⟩
+
 end TriangleFamily
 
 /-- A small numerical-through-line example: three pairs of natural
