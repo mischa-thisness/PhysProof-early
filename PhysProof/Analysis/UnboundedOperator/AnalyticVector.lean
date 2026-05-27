@@ -4925,6 +4925,65 @@ lemma AnalyticOrbit.double_sum_diagonal_plus_offdiagonal
   intro n hn
   exact (Finset.add_sum_erase _ _ hn).symm
 
+/-- **Bilinear partial-sum double-sum decomposition** (s498 cont,
+    ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    Specialises `double_sum_diagonal_plus_offdiagonal` to the
+    bilinear form
+    `F n m = (conj(aₙ) · aₘ).re · (⟨x, seq(n+m)⟩).re`,
+    substitutes the diagonal `n = m` contribution via
+    `diagonal_partialSum_sum_eq`:
+
+      ∑ n ∈ range N, ∑ m ∈ range N,
+          (conj(aₙ) · aₘ).re · (⟨x, seq(n+m)⟩).re
+        = (∑ n ∈ range N, ‖aₙ‖² · ‖seq n‖²)
+          + (∑ n ∈ range N, ∑ m ∈ (range N).erase n,
+              (conj(aₙ) · aₘ).re · (⟨x, seq(n+m)⟩).re)
+
+    **Significance.** This is the structurally-complete form of
+    the partial-sum norm² real-form expansion that the AnalyticOrbit
+    Step-5 chain has been building toward. Combined with the
+    swap-invariance (`bilinear_sum_swap_invariant`), the off-
+    diagonal contribution can be halved into the strict-upper
+    triangle, which is where the binomial-collapse for
+    `a n = (it)^n / n!` lives.
+
+    **Proof.** Apply `double_sum_diagonal_plus_offdiagonal`, then
+    `diagonal_partialSum_sum_eq` after bridging `seq(n+n) = seq(2*n)`
+    via `Nat.two_mul`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — bilinear
+    decomposition closed form). -/
+lemma AnalyticOrbit.bilinear_sum_decomposition
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) (N : ℕ) :
+    (∑ n ∈ Finset.range N, ∑ m ∈ Finset.range N,
+        (starRingEnd ℂ (a n) * a m).re *
+          (@inner ℂ H _ x (o.seq (n + m))).re)
+      = (∑ n ∈ Finset.range N, ‖a n‖ ^ 2 * ‖o.seq n‖ ^ 2)
+        + (∑ n ∈ Finset.range N, ∑ m ∈ (Finset.range N).erase n,
+            (starRingEnd ℂ (a n) * a m).re *
+              (@inner ℂ H _ x (o.seq (n + m))).re) := by
+  rw [AnalyticOrbit.double_sum_diagonal_plus_offdiagonal N
+        (fun n m => (starRingEnd ℂ (a n) * a m).re *
+          (@inner ℂ H _ x (o.seq (n + m))).re)]
+  congr 1
+  -- Goal: ∑ n, (conj a n · a n).re · ⟨x, seq(n+n)⟩.re = ∑ n, ‖a n‖² · ‖seq n‖²
+  -- Bridge seq(n+n) = seq(2*n) via Nat.two_mul, then apply diagonal_partialSum_sum_eq.
+  have hbridge : (fun n => (starRingEnd ℂ (a n) * a n).re *
+                            (@inner ℂ H _ x (o.seq (n + n))).re)
+               = (fun n => (starRingEnd ℂ (a n) * a n).re *
+                            (@inner ℂ H _ x (o.seq (2 * n))).re) := by
+    funext n; rw [Nat.two_mul]
+  rw [show (∑ n ∈ Finset.range N, (starRingEnd ℂ (a n) * a n).re *
+              (@inner ℂ H _ x (o.seq (n + n))).re)
+        = (∑ n ∈ Finset.range N, (starRingEnd ℂ (a n) * a n).re *
+              (@inner ℂ H _ x (o.seq (2 * n))).re) from by
+      apply Finset.sum_congr rfl
+      intro n _
+      rw [Nat.two_mul]]
+  exact o.diagonal_partialSum_sum_eq hsym a N
+
 end UnboundedOperator
 
 end PhysProof
