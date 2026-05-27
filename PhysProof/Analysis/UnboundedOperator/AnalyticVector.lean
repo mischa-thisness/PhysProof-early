@@ -4308,6 +4308,48 @@ lemma AnalyticOrbit.inner_seq_sum_smul_eq
   refine Finset.sum_congr rfl (fun n _ => ?_)
   rw [inner_smul_right]
 
+/-- **Full bilinear expansion: inner product of two partial sums collapses
+    to a double sum of seq-inner-products** (s498, ST-A3, Nelson Step 5 /
+    Stone-reconstruction isometry chain).
+
+    For an analytic orbit `o : AnalyticOrbit T x` and coefficient
+    sequences `a, b : ℕ → ℂ`,
+
+      ⟨∑ n ∈ range N, a n • o.seq n,  ∑ m ∈ range M, b m • o.seq m⟩
+        = ∑ n ∈ range N, ∑ m ∈ range M,
+            conj(a n) · b m · ⟨o.seq n, o.seq m⟩
+
+    Two-step composition of `inner_sum_smul_seq_eq` (left-factor
+    expansion) and `inner_seq_sum_smul_eq` (right-factor expansion).
+    The inner sum's factor of `conj(a n)` is `Finset.mul_sum`-folded
+    into the m-summand.
+
+    **Significance for Stone reconstruction.** This is the *standard*
+    bilinear-expansion form for the partial-sum norm-squared:
+    setting `b = a`, `M = N`, the LHS is `⟨partialSum, partialSum⟩
+    = ‖partialSum‖²`. The double sum on the RHS then collapses via
+    `inner_seq_shift` (symmetric T) to a single sum
+
+      ‖partialSum t N‖² = ∑ k ≤ 2(N-1),  (∑_{n+m=k} conj(t^n/n!) · t^m/m!) · ⟨x, seq k⟩
+
+    which is the binomial-style coefficient pattern producing
+    `‖U(t)x‖² = ‖x‖²` for real t.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain). -/
+lemma AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (a b : ℕ → ℂ) (N M : ℕ) :
+    @inner ℂ H _
+        (∑ n ∈ Finset.range N, a n • o.seq n)
+        (∑ m ∈ Finset.range M, b m • o.seq m)
+      = ∑ n ∈ Finset.range N, ∑ m ∈ Finset.range M,
+          starRingEnd ℂ (a n) * b m * @inner ℂ H _ (o.seq n) (o.seq m) := by
+  rw [o.inner_sum_smul_seq_eq a N]
+  refine Finset.sum_congr rfl (fun n _ => ?_)
+  rw [o.inner_seq_sum_smul_eq _ b M, Finset.mul_sum]
+  refine Finset.sum_congr rfl (fun m _ => ?_)
+  ring
+
 end UnboundedOperator
 
 end PhysProof
@@ -4372,5 +4414,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_seq_two_n_eq_norm_sq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.re_inner_x_seq_two_n_nonneg
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_sum_smul_eq
+assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq
 end PhysProof
 -- ============================================================
