@@ -196,6 +196,47 @@ noncomputable def infoThermoFamilyAbstract : TriangleFamily.{0, 0, 0, 0} where
 theorem infoThermoFamilyAbstract_commonRole :
     infoThermoFamilyAbstract.commonRole = Real.log 2 := rfl
 
+/-- **Holographic through-line witnessed at the meta-level**
+    (session 498, ST-B5 Artifact 3).
+
+    The holographic Triangle (s276,
+    `Foundations/Holography/BekensteinBousso.lean`) witnesses three
+    holographic bounds at the geometric constant `1/4`:
+    - Weak-gravity bound (Bekenstein 1973)
+    - Covariant Bousso bound (Bousso 1999)
+    - Horizon-saturation ratio (Bekenstein-Hawking 1975)
+
+    All three normalise to the same dimensionless `1/4` (entropy per
+    unit area in natural units). This `TriangleFamily` records the
+    bare structural claim without depending on the heavy
+    BekensteinBousso module — three identity functions on `(1 : ℝ) / 4`.
+
+    Pairs with `infoThermoFamilyAbstract` (s498 Artifact 2) to show
+    the `TriangleFamily` shape captures positive-numerical-through-line
+    Triangle families in general. The pregeometric Triangle's
+    minimum-quantum (`≥ 1`) and the constructor-impossibility
+    Triangle's type-membership variants are deferred — the latter
+    needs a generalised `unity` predicate the current structure
+    doesn't yet support (see TrianglePattern.lean docstring §
+    "Design").
+
+    Charter Layer 1, structural-foundations meta-theorem. -/
+noncomputable def holographicFamilyAbstract : TriangleFamily.{0, 0, 0, 0} where
+  V₁ := Unit
+  V₂ := Unit
+  V₃ := Unit
+  Role := ℝ
+  ρ₁ := fun _ => (1 : ℝ) / 4
+  ρ₂ := fun _ => (1 : ℝ) / 4
+  ρ₃ := fun _ => (1 : ℝ) / 4
+  v₁ := ()
+  v₂ := ()
+  v₃ := ()
+  unity := ⟨rfl, rfl⟩
+
+theorem holographicFamilyAbstract_commonRole :
+    holographicFamilyAbstract.commonRole = (1 : ℝ) / 4 := rfl
+
 /-- **UNCONDITIONAL non-iso uniqueness — OPEN.**
 
     Given a fixed Role type `R` and a fixed value `target : R`, any two
