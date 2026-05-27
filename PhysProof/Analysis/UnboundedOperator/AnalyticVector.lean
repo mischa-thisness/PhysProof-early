@@ -3589,6 +3589,35 @@ lemma AnalyticVector.candidateU_LinearMap_zero
   refine LinearMap.ext fun ⟨x, hx⟩ => ?_
   exact AnalyticVector.candidateU_LinearMap_apply_zero hR htR hx
 
+/-- **The uniform-radius analytic submodule is antitone in the radius `R`**
+    (s498, ST-A3, Nelson Step 4 scaffolding).
+
+    For `R₂ ≤ R₁`,
+
+        uniformAnalyticSubmodule T R₁ hR₁ ≤ uniformAnalyticSubmodule T R₂ hR₂
+
+    A larger radius constraint admits fewer vectors; smaller `R` gives a
+    bigger submodule. Direct from the witness clause `R ≤ o.radius`:
+    if `R₁ ≤ o.radius` and `R₂ ≤ R₁`, then `R₂ ≤ o.radius` by
+    transitivity.
+
+    **Significance for Stone reconstruction.** Stage 4 of the
+    candidateU scaffolding extends the LinearMap from each uniform-radius
+    submodule to all of `H` via density of the union
+    `⋃_{R > 0} uniformAnalyticSubmodule T R hR`. The union is a directed
+    union (antitone in `R`), so its closure equals the closure of any
+    single member-submodule near `R = 0⁺`. This antitonicity is the
+    structural lemma that makes the directed union well-defined for the
+    density argument.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma uniformAnalyticSubmodule_le_of_le {T : UnboundedOperator H} {R₁ R₂ : ℝ}
+    (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) (h : R₂ ≤ R₁) :
+    uniformAnalyticSubmodule T R₁ hR₁ ≤ uniformAnalyticSubmodule T R₂ hR₂ := by
+  intro x hx
+  obtain ⟨o, ho⟩ := hx
+  exact ⟨o, le_trans h ho⟩
+
 end UnboundedOperator
 
 end PhysProof
@@ -3627,5 +3656,6 @@ assert_no_sorry UnboundedOperator.AnalyticVector.hasDerivAt_candidateU
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_on_submodule_zero
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_LinearMap_apply_zero
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_LinearMap_zero
+assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_le_of_le
 end PhysProof
 -- ============================================================
