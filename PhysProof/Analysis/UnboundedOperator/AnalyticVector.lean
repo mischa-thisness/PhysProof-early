@@ -3912,6 +3912,20 @@ lemma analyticVectorSet_eq_iUnion_uniform (T : UnboundedOperator H) :
     (analyticVectorSet_subset_iUnion_uniform T)
     (iUnion_uniformAnalyticVectorSet_subset T)
 
+/-- **Coercion: `uniformAnalyticSubmodule` carrier is `uniformAnalyticVectorSet`**
+    (s498, ST-A3, Nelson Step 4 scaffolding).
+
+    The Submodule lift's underlying `Set H` is definitionally equal to
+    the predicate-form `uniformAnalyticVectorSet T R`. Mirrors the
+    existing `analyticSubmodule_coe` (line 482); tagged `@[simp]` so
+    Submodule-flavoured goals reduce automatically to the bare-set
+    form when convenient.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+@[simp] lemma uniformAnalyticSubmodule_coe
+    (T : UnboundedOperator H) {R : ℝ} (hR : 0 < R) :
+    (uniformAnalyticSubmodule T R hR : Set H) = uniformAnalyticVectorSet T R := rfl
+
 end UnboundedOperator
 
 end PhysProof
@@ -3962,5 +3976,6 @@ assert_no_sorry UnboundedOperator.exists_uniformAnalyticSubmodule_le_both
 assert_no_sorry UnboundedOperator.uniformAnalyticVectorSet_subset_analyticVectorSet
 assert_no_sorry UnboundedOperator.iUnion_uniformAnalyticVectorSet_subset
 assert_no_sorry UnboundedOperator.analyticVectorSet_eq_iUnion_uniform
+assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_coe
 end PhysProof
 -- ============================================================
