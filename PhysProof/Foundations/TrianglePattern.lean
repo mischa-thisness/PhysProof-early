@@ -120,9 +120,11 @@ def commonRole : T.Role := T.ρ₁ T.v₁
 theorem rho1_eq_commonRole : T.ρ₁ T.v₁ = T.commonRole := rfl
 
 /-- `ρ₂ v₂ = commonRole` via `unity.1`. -/
+@[simp]
 theorem rho2_eq_commonRole : T.ρ₂ T.v₂ = T.commonRole := T.unity.1.symm
 
 /-- `ρ₃ v₃ = commonRole` via `unity.1 + unity.2`. -/
+@[simp]
 theorem rho3_eq_commonRole : T.ρ₃ T.v₃ = T.commonRole := by
   show T.ρ₃ T.v₃ = T.ρ₁ T.v₁
   rw [T.unity.1, T.unity.2]
