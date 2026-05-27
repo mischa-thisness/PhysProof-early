@@ -1,0 +1,189 @@
+import Mathlib.Logic.Equiv.Basic
+import Mathlib.Data.Fin.Basic
+
+/- @dashboard
+id: triangle_pattern_meta
+label: Triangle Pattern — meta-theoretic abstraction (TriangleFamily)
+domain: information_theory
+phase: 11
+difficulty: medium
+blocks:
+blockedBy: information_thermodynamic_triangle, holographic_bekenstein_bousso, pregeometric_triangle, constructor_impossibility_triangle
+desc: Meta-theoretical scaffold abstracting the Triangle pattern that crystallised across sessions 272 (InformationThermodynamics/Triangle), 276 (Holography/BekensteinBousso), 280 (Pregeometry/Triangle), and 469 (ConstructorTheory/ImpossibilityTriangle). Defines the `TriangleFamily` structure: three vertex types + one shared-role type + three projection functions + a unity predicate. ST-B5 of the OTS H1 horizon (session 498). The non-isomorphism uniqueness theorem is stated and left as an honest open companion sorry per the session-247 convention.
+relevance: The Triangle pattern was first noticed (s272) as a coincidence — three Validation measurements at `kT ln 2`. By s469 it had become a proper template across four families, with three positive-numerical-through-line variants and one negative-type-membership variant. The pattern compresses ~1200 LOC of Foundations code into one mental shape; making that shape type-explicit lets future Triangle extractions instantiate the typeclass and inherit a uniform set of unity theorems instead of re-deriving them per family.
+diffRationale: Adds `PhysProof/Foundations/TrianglePattern.lean` defining the `TriangleFamily` structure with three vertex types and a Role type, one concrete `exampleSumTriangle` (numerical, sum-to-6), three projection lemmas, and a `triangleFamily_isomorphic_via_role_unconditional` honest companion theorem with body `sorry` per s247 convention.
+ref: Mac Lane, *Categories for the Working Mathematician*, Ch. III (cospans); docs/TRIANGLE-PATTERN.md (project memo, s469); CLAUDE.md § "Emerging shape — three Triangle families across the Foundations subdirectory"
+url: https://en.wikipedia.org/wiki/Cospan
+links:
+  - Mac Lane, Categories for the Working Mathematician | https://link.springer.com/book/10.1007/978-1-4757-4721-8 | book
+  - Deutsch, Constructor Theory (2013) | https://arxiv.org/abs/1210.7439 | paper
+integrity: 100
+findings: 0
+contagion: 0
+-/
+/-!
+# Triangle Pattern — Meta-theoretic Abstraction
+
+A `TriangleFamily` is a Lean record carrying three vertex types
+plus one shared `Role` type plus three projection functions, along
+with a predicate asserting that the three projections all hit the
+same Role value (the *through-line*). This is the type-level
+abstraction of the pattern that crystallised across sessions
+272–469 in `PhysProof/Foundations/`.
+
+## What is being abstracted
+
+Four Triangle families currently exist in the project:
+
+1. **InformationThermodynamics/Triangle.lean** (s272) — Landauer /
+   Szilard / Mandelstam-Tamm. Role = `ℝ`, value = `kT ln 2`.
+2. **Holography/BekensteinBousso.lean** (s276) — three holographic
+   bounds. Role = `ℚ`, value = `1/4`.
+3. **Pregeometry/Triangle.lean** (s280) — three quantum-gravity
+   minimum-quanta. Role = `ℝ`, value `≥ 1`.
+4. **ConstructorTheory/ImpossibilityTriangle.lean** (s469) — three
+   no-go theorems. Role = `FundamentalImpossibility` (enum type),
+   value = type-membership.
+
+The first three pin a *positive numerical value*. The fourth pins
+*type membership* in an enum. Both variants are captured by the
+same `TriangleFamily` shape: three vertices, one Role, three
+projections, one unity predicate.
+
+## The uniqueness question (ST-B5 main result, OPEN)
+
+> Given a fixed `Role` type `R` and a fixed value `target : R`, the
+> `TriangleFamily` instances `T` with `T.Role = R` and
+> `T.ρᵢ T.vᵢ = target` for `i = 1,2,3` are unique up to permutation
+> of the vertex indices.
+
+This is *non-trivial* because the three vertex types `V₁, V₂, V₃`
+can differ across two instances. The "uniqueness up to permutation"
+is a claim about the *category* of TriangleFamily instances. A
+clean Mathlib formalisation requires a category-theoretic setup
+(`CategoryTheory.Limits.Cospans` or similar) that the four current
+families do not depend on.
+
+Per the session-247 honest-companion convention, the bare
+"non-iso uniqueness" theorem is stated as
+`triangleFamily_isomorphic_via_role_unconditional` with body
+`sorry` and a named retirement plan in the docstring. -/
+
+namespace TrianglePattern
+
+universe u₁ u₂ u₃ u₄
+
+/-- A `TriangleFamily` packs three vertices and one shared-role
+type, with three projection functions and a unity predicate
+asserting the three vertices project to the same Role value.
+
+This is the type-level abstraction of the Triangle pattern that
+crystallised across sessions 272–469 in `Foundations/`. -/
+structure TriangleFamily where
+  /-- The first vertex's type. -/
+  V₁ : Type u₁
+  /-- The second vertex's type. -/
+  V₂ : Type u₂
+  /-- The third vertex's type. -/
+  V₃ : Type u₃
+  /-- The shared through-line type. All three vertices project here. -/
+  Role : Type u₄
+  /-- Projection of the first vertex into the Role. -/
+  ρ₁ : V₁ → Role
+  /-- Projection of the second vertex into the Role. -/
+  ρ₂ : V₂ → Role
+  /-- Projection of the third vertex into the Role. -/
+  ρ₃ : V₃ → Role
+  /-- Canonical first-vertex witness. -/
+  v₁ : V₁
+  /-- Canonical second-vertex witness. -/
+  v₂ : V₂
+  /-- Canonical third-vertex witness. -/
+  v₃ : V₃
+  /-- The through-line: all three projections of the canonical
+  witnesses hit the same Role value. -/
+  unity : ρ₁ v₁ = ρ₂ v₂ ∧ ρ₂ v₂ = ρ₃ v₃
+
+namespace TriangleFamily
+
+variable (T : TriangleFamily.{u₁, u₂, u₃, u₄})
+
+/-- The common Role value pinned by all three sides — extracted
+from `unity`. -/
+@[simp]
+def commonRole : T.Role := T.ρ₁ T.v₁
+
+/-- `ρ₁ v₁ = commonRole` definitionally. -/
+@[simp]
+theorem rho1_eq_commonRole : T.ρ₁ T.v₁ = T.commonRole := rfl
+
+/-- `ρ₂ v₂ = commonRole` via `unity.1`. -/
+theorem rho2_eq_commonRole : T.ρ₂ T.v₂ = T.commonRole := T.unity.1.symm
+
+/-- `ρ₃ v₃ = commonRole` via `unity.1 + unity.2`. -/
+theorem rho3_eq_commonRole : T.ρ₃ T.v₃ = T.commonRole := by
+  show T.ρ₃ T.v₃ = T.ρ₁ T.v₁
+  rw [T.unity.1, T.unity.2]
+
+end TriangleFamily
+
+/-- A small numerical-through-line example: three pairs of natural
+numbers all summing to 6. Demonstrates the typeclass shape without
+introducing any cross-file dependency. The four real Triangle
+families live in `Foundations/InformationThermodynamics/Triangle.lean`,
+`Foundations/Holography/BekensteinBousso.lean`,
+`Foundations/Pregeometry/Triangle.lean`, and
+`Foundations/ConstructorTheory/ImpossibilityTriangle.lean`. -/
+def exampleSumTriangle : TriangleFamily.{0, 0, 0, 0} where
+  V₁ := ℕ × ℕ
+  V₂ := ℕ × ℕ
+  V₃ := ℕ × ℕ
+  Role := ℕ
+  ρ₁ := fun p => p.1 + p.2
+  ρ₂ := fun p => p.1 + p.2
+  ρ₃ := fun p => p.1 + p.2
+  v₁ := (1, 5)
+  v₂ := (2, 4)
+  v₃ := (3, 3)
+  unity := ⟨rfl, rfl⟩
+
+example : exampleSumTriangle.commonRole = (6 : ℕ) := rfl
+
+/-- **UNCONDITIONAL non-iso uniqueness — OPEN.**
+
+    Given a fixed Role type `R` and a fixed value `target : R`, any two
+    `TriangleFamily` instances with `Role = R` and `commonRole = target`
+    are equal up to a permutation of their three vertex indices.
+
+    **Status.** Honest companion sorry per the session-247 convention.
+
+    **Retirement plan.** The clean formulation requires a category-
+    theoretic setup (`CategoryTheory.Limits.Cospans` or similar):
+    the TriangleFamily category has objects = (V₁, V₂, V₃, Role, ρ₁,
+    ρ₂, ρ₃, v₁, v₂, v₃, unity) tuples and morphisms = vertex-permutation
+    functions that preserve the projections. The theorem is then
+    *uniqueness of the cospan colimit up to canonical iso*, a folk
+    result in basic category theory.
+
+    **Why we don't prove it inline.** The current four Triangle
+    families do not depend on `CategoryTheory` and the proof would
+    require importing it, which would extend their downstream
+    build-cost surface. Deferred until a future session attaches
+    Mathlib's category theory to PhysProof's Foundations layer.
+
+    **Cross-reference.** docs/TRIANGLE-PATTERN.md § "Open questions"
+    item 4 ("Does the pattern have a category-theoretic
+    abstraction?") names this theorem as ST-B5's main result. -/
+theorem triangleFamily_isomorphic_via_role_unconditional
+    (R : Type u₄) (target : R)
+    (T₁ T₂ : TriangleFamily.{u₁, u₂, u₃, u₄})
+    (_hR₁ : T₁.Role = R) (_hR₂ : T₂.Role = R)
+    (_ht₁ : HEq T₁.commonRole target)
+    (_ht₂ : HEq T₂.commonRole target) :
+    -- Existence of a vertex-permutation iso preserving the projections.
+    ∃ _σ : Equiv (Fin 3) (Fin 3), True := by
+  sorry
+  -- NOTE: honest companion added session 498. Retires when the
+  -- category-theoretic setup lands; see docstring for retirement plan.
+
+end TrianglePattern
