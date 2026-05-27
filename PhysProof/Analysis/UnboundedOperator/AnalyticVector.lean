@@ -4747,6 +4747,46 @@ lemma AnalyticOrbit.norm_sq_sum_smul_seq_eq_real
         (∑ n ∈ Finset.range N, a n • o.seq n)]
   norm_cast
 
+/-- **Diagonal contributions to `‖partialSum‖²` are non-negative**
+    (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain).
+
+      0 ≤ ∑ n ∈ range N, (conj(a n) · a n).re · (⟨x, o.seq (2 * n)⟩).re
+
+    Each summand factors as a product of two non-negatives:
+    - `(conj(a n) · a n).re = ‖a n‖²` (by `Complex.normSq` / `mul_conj`)
+    - `(⟨x, o.seq (2 * n)⟩).re ≥ 0` (by `re_inner_x_seq_two_n_nonneg`,
+      a72e6199c)
+
+    Hence each term is `≥ 0`, and the sum of non-negatives is non-negative
+    (`Finset.sum_nonneg`).
+
+    **Significance for Stone reconstruction.** Splitting the partial-
+    sum-norm² formula into diagonal (n = m) and off-diagonal terms,
+    the diagonal contributes a non-negative quantity. The off-diagonal
+    terms can be positive OR negative (depending on the coefficients
+    and orbit values), and the eventual binomial-coefficient telescoping
+    exploits cancellations between off-diagonal terms across different
+    (n, m) pairs to derive the limit identity `‖U(t) x‖² = ‖x‖²` for
+    real t.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — diagonal positivity). -/
+lemma AnalyticOrbit.diagonal_partialSum_terms_nonneg
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) (N : ℕ) :
+    0 ≤ ∑ n ∈ Finset.range N,
+          (starRingEnd ℂ (a n) * a n).re *
+            (@inner ℂ H _ x (o.seq (2 * n))).re := by
+  apply Finset.sum_nonneg
+  intro n _
+  -- (conj a · a).re = ‖a‖², non-negative.
+  -- (⟨x, seq (2n)⟩).re ≥ 0 by re_inner_x_seq_two_n_nonneg.
+  apply mul_nonneg
+  · -- (conj(a n) * a n).re = a.re² + a.im² ≥ 0
+    rw [Complex.mul_re, Complex.conj_re, Complex.conj_im,
+        neg_mul, sub_neg_eq_add]
+    exact add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)
+  · exact o.re_inner_x_seq_two_n_nonneg hsym n
+
 end UnboundedOperator
 
 end PhysProof
@@ -4824,5 +4864,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_seq_eq_ofReal_re
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted_ofReal
 assert_no_sorry UnboundedOperator.AnalyticOrbit.re_inner_sum_smul_seq_sum_smul
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_real
+assert_no_sorry UnboundedOperator.AnalyticOrbit.diagonal_partialSum_terms_nonneg
 end PhysProof
 -- ============================================================
