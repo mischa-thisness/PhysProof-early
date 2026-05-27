@@ -314,6 +314,19 @@ def stepApprox (E : ProjectionValuedMeasure H)
     let val := (ik : ℝ) / N
     (f val) • (E.proj (Ico val (val + 1/N))).toClm)
 
+/-- **Step approximation of the zero function is the zero CLM**
+    (s498, ST-A6 enabling helper). For `f = fun _ => 0`, every
+    summand of `stepApprox` is `0 • E(I_k).toClm = 0`, so the sum
+    of zeros is the zero CLM. Closes by `simp [stepApprox]`.
+
+    Enabler for `integralBoundedContinuous_zero` in
+    `PVMIntegration.lean` (the failed ST-A6 Artifact 9 attempt in
+    session 498 was blocked by the absence of this helper). -/
+@[simp]
+theorem stepApprox_zero (E : ProjectionValuedMeasure H) (n : ℕ) :
+    stepApprox E (fun _ => (0 : ℂ)) n = 0 := by
+  simp [stepApprox]
+
 /-- stepApprox only depends on f at the sample points val_k ∈ [-n, n).
 If f and g agree at all sample points, then stepApprox E f n = stepApprox E g n. -/
 theorem stepApprox_congr (E : ProjectionValuedMeasure H)

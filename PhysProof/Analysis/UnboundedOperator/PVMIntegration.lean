@@ -3264,6 +3264,40 @@ theorem integralBoundedContinuous_add (E : ProjectionValuedMeasure H)
         (hfc.add hgc)]
   exact integralBounded_add E f g hf hg
 
+/-- **`integralBoundedContinuous` of the zero function is the zero CLM**
+    (s498, ST-A6 Artifact 9). Closes a gap from the
+    agreement-theorem-multiplier saturation point: no existing
+    measurable-f `integralBounded_zero` theorem exists to reduce
+    to, so this is proved directly via the `stepApprox_zero`
+    helper (added to `SpectralMeasure.lean` in the same session).
+
+    **Proof.** Step approximations of the zero function are all
+    the zero CLM (by `stepApprox_zero`). The convergence theorem
+    (s498 ST-A6 Artifact 3) says these converge to
+    `integralBoundedContinuous E 0 ... x`. The sequence is
+    constantly `0 ∈ H`, so its limit is `0`. By uniqueness of
+    limits, `integralBoundedContinuous E 0 ... x = 0`.
+
+    Charter Layer 1, ST-A6 Artifact 9. -/
+theorem integralBoundedContinuous_zero (E : ProjectionValuedMeasure H) :
+    integralBoundedContinuous E (fun _ => (0 : ℂ)) ⟨0, fun _ => by simp⟩
+        continuous_const
+      = 0 := by
+  ext x
+  have htend := integralBoundedContinuous_tendsto_stepApprox E
+    (fun _ => (0 : ℂ)) ⟨0, fun _ => by simp⟩ continuous_const x
+  -- stepApprox E 0 n x = 0 for all n
+  have heq : (fun n => (stepApprox E (fun _ => (0 : ℂ)) n) x)
+           = (fun _ : ℕ => (0 : H)) := by
+    funext n
+    rw [stepApprox_zero]
+    rfl
+  rw [heq] at htend
+  -- Now htend says the constant-zero sequence converges to the value.
+  -- By uniqueness of limits, the value is 0.
+  simp only [ContinuousLinearMap.zero_apply]
+  exact tendsto_nhds_unique htend tendsto_const_nhds
+
 /-- Step approximation adjoint identity:
 ⟨stepApprox(f,n)(x), y⟩ = ⟨x, stepApprox(f̄,n)(y)⟩.
 
