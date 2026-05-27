@@ -4633,6 +4633,43 @@ lemma AnalyticOrbit.inner_seq_seq_eq_ofReal_re
   · rw [Complex.ofReal_im]
     exact o.im_inner_seq_seq_eq_zero hsym n m
 
+/-- **Bilinear expansion with the orbit inner products in pure-real cast form**
+    (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain).
+
+      ⟨∑ n ∈ range N, a n • o.seq n,  ∑ m ∈ range M, b m • o.seq m⟩
+        = ∑ n ∑ m  conj(a n) · b m · ((⟨x, o.seq (n + m)⟩).re : ℂ)
+
+    Substitutes the pure-real ℂ-cast (`inner_x_seq_eq_ofReal_re`,
+    5329d567c) into the symmetric-T collapsed bilinear expansion
+    (`inner_sum_smul_seq_sum_smul_eq_shifted`, b3ced3e34).
+
+    **Significance.** Re-expresses the double sum so that the only
+    ℂ-valued factors are the coefficient products `conj(a n) · b m`;
+    the orbit-inner-product factors are now ℝ-cast values. The eventual
+    real-form extraction is then a direct `.re`-distribution over the
+    finset sum, with no `.im`-induced cancellation needed.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — pure-real
+    bilinear). -/
+lemma AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted_ofReal
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x)
+    (a b : ℕ → ℂ) (N M : ℕ) :
+    @inner ℂ H _
+        (∑ n ∈ Finset.range N, a n • o.seq n)
+        (∑ m ∈ Finset.range M, b m • o.seq m)
+      = ∑ n ∈ Finset.range N, ∑ m ∈ Finset.range M,
+          starRingEnd ℂ (a n) * b m *
+            (((@inner ℂ H _ x (o.seq (n + m))).re : ℝ) : ℂ) := by
+  rw [o.inner_sum_smul_seq_sum_smul_eq_shifted hsym a b N M]
+  refine Finset.sum_congr rfl (fun n _ =>
+    Finset.sum_congr rfl (fun m _ => ?_))
+  -- The rw on inner_x_seq_eq_ofReal_re replaces ALL occurrences of
+  -- `⟨x, seq (n+m)⟩`, including the one nested inside the RHS's
+  -- `(...).re`. We then collapse the double cast `↑(↑r).re` to `↑r`
+  -- via Complex.ofReal_re.
+  conv_lhs => rw [o.inner_x_seq_eq_ofReal_re hsym (n + m)]
+
 end UnboundedOperator
 
 end PhysProof
@@ -4707,5 +4744,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_seq_eq_ofReal_re
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_partialSum_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_seq_seq_eq_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_seq_eq_ofReal_re
+assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted_ofReal
 end PhysProof
 -- ============================================================
