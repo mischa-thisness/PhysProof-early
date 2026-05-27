@@ -4710,6 +4710,43 @@ lemma AnalyticOrbit.re_inner_sum_smul_seq_sum_smul
   -- (z * ↑r).re = z.re * r via Complex.mul_re + ofReal_re/im simp.
   simp [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im]
 
+/-- **Real-form partial-sum-norm² formula (all-real summands)**
+    (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain).
+
+      ‖∑ n ∈ range N, a n • o.seq n‖²
+        = ∑ n ∑ m  (conj(a n) · a m).re · (⟨x, o.seq (n + m)⟩).re
+
+    The *final-form* real-valued partial-sum-norm² identity. Composes:
+    - `re_inner_sum_smul_seq_sum_smul` (62dba14bc, real-form bilinear at
+      a = b, N = M)
+    - `inner_self_eq_norm_sq_to_K` (Mathlib, bridges `inner v v` to
+      `↑(‖v‖²)`)
+    - `norm_cast` (collapses the resulting `(↑r)^p.re` form)
+
+    **Significance for Stone reconstruction.** All summands are real
+    products (coefficient .re × orbit-inner-product .re); no ℂ casts,
+    no .im terms. This is the form the eventual binomial-coefficient
+    telescoping operates on. For `a n = (it)^n / n!` with real `t`,
+    `conj(a n) · a m = (-it)^n · (it)^m / (n! · m!) = (-1)^n · i^(n+m)
+    · t^(n+m) / (n! · m!)` — the .re of which is non-trivial when
+    `n + m` is even and oscillating but reachable by combinatorial
+    identity when `n + m` is odd. The full telescoping is the
+    next-iteration work.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — real-form
+    final identity). -/
+lemma AnalyticOrbit.norm_sq_sum_smul_seq_eq_real
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) (N : ℕ) :
+    ‖∑ n ∈ Finset.range N, a n • o.seq n‖ ^ 2
+      = ∑ n ∈ Finset.range N, ∑ m ∈ Finset.range N,
+          (starRingEnd ℂ (a n) * a m).re *
+            (@inner ℂ H _ x (o.seq (n + m))).re := by
+  rw [← o.re_inner_sum_smul_seq_sum_smul hsym a a N N,
+      @inner_self_eq_norm_sq_to_K ℂ H _ _ _
+        (∑ n ∈ Finset.range N, a n • o.seq n)]
+  norm_cast
+
 end UnboundedOperator
 
 end PhysProof
@@ -4786,5 +4823,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_seq_seq_eq_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_seq_eq_ofReal_re
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted_ofReal
 assert_no_sorry UnboundedOperator.AnalyticOrbit.re_inner_sum_smul_seq_sum_smul
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_real
 end PhysProof
 -- ============================================================
