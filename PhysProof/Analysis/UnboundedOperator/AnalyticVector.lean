@@ -3972,6 +3972,37 @@ lemma continuous_candidateU_LinearMap_zero
   rw [AnalyticVector.candidateU_LinearMap_zero hR htR]
   exact continuous_subtype_val
 
+/-- **The candidate evolution LinearMap factors through the antitone
+    inclusion** (s498, ST-A3, Nelson Step 4 scaffolding).
+
+    For `R₂ ≤ R₁` and `‖t‖ < R₂`,
+
+      candidateU_LinearMap hR₂ t htR₂ ∘ₗ Submodule.inclusion (le_R₁_le_R₂)
+        = candidateU_LinearMap hR₁ t (htR₂.trans_le h)
+
+    LinearMap-level form of `candidateU_LinearMap_compatible` (5d8e1151a).
+    Proven by `LinearMap.ext` + the per-element compatibility.
+
+    **Significance for Stone reconstruction.** Lets compositional
+    reasoning at the LinearMap level treat the candidate-evolution
+    family as a directed system in the categorical sense: morphisms
+    (inclusions) glue with morphisms (per-radius evolutions) coherently.
+    The eventual H-wide extension via `LinearMap.extendOfDense` and the
+    `Submodule.iSup` construction consumes exactly this kind of
+    compatibility-as-equality-of-LinearMap-compositions.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma candidateU_LinearMap_factor_inclusion
+    {T : UnboundedOperator H} {R₁ R₂ : ℝ}
+    (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) (h : R₂ ≤ R₁)
+    (t : ℂ) (htR₂ : ‖t‖ < R₂) :
+    (AnalyticVector.candidateU_LinearMap hR₂ t htR₂).comp
+        (Submodule.inclusion
+          (uniformAnalyticSubmodule_le_of_le (T := T) hR₁ hR₂ h))
+      = AnalyticVector.candidateU_LinearMap hR₁ t (lt_of_lt_of_le htR₂ h) := by
+  refine LinearMap.ext fun ⟨x, hx⟩ => ?_
+  exact candidateU_LinearMap_compatible hR₁ hR₂ h t htR₂ hx
+
 end UnboundedOperator
 
 end PhysProof
@@ -4025,5 +4056,6 @@ assert_no_sorry UnboundedOperator.analyticVectorSet_eq_iUnion_uniform
 assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_coe
 assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_proof_irrelevance
 assert_no_sorry UnboundedOperator.continuous_candidateU_LinearMap_zero
+assert_no_sorry UnboundedOperator.candidateU_LinearMap_factor_inclusion
 end PhysProof
 -- ============================================================
