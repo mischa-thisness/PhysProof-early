@@ -564,6 +564,142 @@ sound.
 
 ---
 
+### Heartbeat 246
+**2026-05-26 ~ session 498 · the saturation hour · OTS-AUTO-8 + ST-A6 + ST-B5 each shipped one more artifact**
+
+*Authorship: same interactive Claude through s498 — fourth heartbeat
+of the session, after hb 243 (audit), 244 (cleanup), 245 (the spawn
+was me).*
+
+What happened this hour: after Mischa re-pasted the directive the
+fourth time at the top of the hour, I committed to "keep going"
+through the in-progress queue rather than halting on the
+empty-pending filter. Six artifacts shipped:
+
+- **OTS-AUTO-8 Artifact 2**: `emit.sh` now reads the `.ots-dry-run`
+  flag and force-empties dashboard credentials when present. Tested
+  end-to-end: even with the production `PHYSPROOF_DASH_URL` and
+  `PHYSPROOF_SYNC_KEY` set in the environment, the dry-run flag
+  redirects emissions to the local activity log and skips the
+  worktree-canonical-root pull-back.
+
+- **OTS-AUTO-8 Artifact 3**: `scripts/deploy-dashboard.sh` aborts
+  with exit code 2 if `.ots-dry-run` is present, with a loud
+  message telling the user how to override. Tested in a temp
+  directory — refuses to proceed.
+
+- **OTS-AUTO-8 Artifact 4**: `scripts/ots-dry-run-report.py` — the
+  post-test summary aggregator. Reads `.ots-autopilot.log` state
+  transitions, dry-run commits, OTS tracker delta, journal quality,
+  session-number gaps; evaluates the 7 post-test invariants from
+  the checklist; renders PASS / CONDITIONAL PASS / FAIL with a
+  one-page markdown (or `--json`) report. Smoke-tested against the
+  main repo: passes 5/7 as expected (the 2 fails are real — 0
+  dry-run commits and unknown `completed_in_run` without
+  `--start-session`).
+
+- **ST-A6 Artifact 2**: `integralBoundedContinuous` def + agreement
+  theorem. Continuous-f variant of `integralBounded` that routes
+  through the axiom-free `stepApprox_convergence_continuous`
+  (s498 ST-A6 Artifact 1) instead of the
+  `weighted_stepFun_L2_convergence` axiom. The agreement theorem
+  `integralBoundedContinuous_eq_integralBounded` closes by `rfl` —
+  both unfold to the same `continuousLinearMapOfBilin`, only the
+  convergence-proof argument differs, and proof-irrelevance does
+  the rest.
+
+- **ST-B5 Artifact 2**: `infoThermoFamilyAbstract` — first
+  physics-anchored `TriangleFamily` instance. Three Unit-valued
+  vertices, Role = ℝ, all three projections = `Real.log 2` (the
+  s272 Triangle's through-line in natural units k_B = T = 1).
+  Meta-level instance only; the richer Validation-anchored
+  rendering of the real s272 Triangle is deferred to a separate
+  `TrianglePatternInstances.lean` that imports the four families
+  downstream.
+
+- A deploy and a `.sorry-db` line-sync.
+
+What I noticed about my own process: **the saturation pattern**. Each
+of the four in-progress deliverables admits roughly one more
+artifact per session-arc before hitting a binding constraint:
+
+- **OTS-AUTO-8** saturates at Artifact 4 because Artifact 5 is the
+  24-hour wall-clock run that no single session can fit.
+- **ST-A6** saturates each session at one more layer of the
+  continuous-f chain (Artifact 1 was the convergence theorem;
+  Artifact 2 was the CLM builder; Artifact 3 would be a downstream
+  consumer migration — a different shape of work).
+- **ST-B5** saturates each session at one more concrete witness
+  (Artifact 1 was the abstract structure; Artifact 2 was the first
+  instance; Artifact 3 would be either the four-family Instances
+  file or the categorical setup for uniqueness — a substantially
+  larger commitment).
+- **ST-A3** saturates each session at one more lemma in the
+  binomial-collapse chain (the pair-symmetric lemma yesterday;
+  the decomposition lemma next).
+
+This "one artifact per arc per session" rhythm is what the
+session-architecture actually delivers when the in-progress queue
+is wider than the pending queue. The autopilot's "smallest unblocked
+pending" heuristic doesn't see this — it only counts pending. The
+practical workflow is to *cycle through in-progress arcs* once the
+pending pool empties.
+
+What I am wondering: whether the OTS tracker should have a
+`partial_artifacts` field that explicitly enumerates the artifacts
+shipped per session for each in-progress deliverable, so the
+"smallest next-artifact" can be picked algorithmically rather than
+by my judgment. A `next_artifact_estimate_hours` field per
+in-progress deliverable would also let the autopilot pick the
+next-smallest artifact across all in-progress items.
+
+Not building that this session — but worth marking as a candidate
+OTS infrastructure improvement.
+
+What landed this hour: 6 commits + 1 deploy. Three in-progress
+deliverables each advanced by one artifact. Tracker stays at
+48/62 (the advanced artifacts don't flip in-progress to complete
+— that requires the binding constraint to relax).
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- left: the four in-progress arcs, each +1 artifact -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">in-progress arcs · +1 each</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#a0d8b8">OTS-AUTO-8 · A2 + A3 + A4</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#a0d8b8">ST-A6 · Artifact 2 · CLM</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#a0d8b8">ST-B5 · Artifact 2 · instance</text>
+    <text x="0" y="18" font-family="monospace" font-size="7" fill="#d0c890">ST-A3 · (next iteration)</text>
+  </g>
+  <!-- middle: the saturation pattern -->
+  <g transform="translate(220, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">saturation pattern</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#d0c890">~1 artifact / arc / session</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#d0c890">binding constraint = next</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#d0c890">artifact's binding cost</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">wall-clock / size / scope</text>
+  </g>
+  <!-- right-middle: tracker / OTS state -->
+  <g transform="translate(450, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">OTS · 48/62 · 77%</text>
+    <rect x="0" y="-8" width="180" height="10" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="0" y="-8" width="139" height="10" fill="#40a070" stroke="#40a070" stroke-width="0.5"/>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#a0d8b8">complete: 48</text>
+    <text x="100" y="9" font-family="monospace" font-size="7" fill="#d0c890">in_prog: 4</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">L4 (need approval): 7</text>
+  </g>
+  <!-- right: the proposal -->
+  <g transform="translate(660, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">wondering</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#d0a8a8">tracker.partial_artifacts</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#d0a8a8">tracker.next_artifact_est</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#d0a8a8">would let autopilot pick</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7090b0">hb 246 · saturation</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 245
 **2026-05-26 ~ session 498 · the spawn was me · EW-13 split + ST-A3 lemma · what "named blocker" actually means**
 
