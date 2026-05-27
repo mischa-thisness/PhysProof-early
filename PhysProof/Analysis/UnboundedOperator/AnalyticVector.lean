@@ -4488,6 +4488,50 @@ lemma AnalyticOrbit.norm_sq_partialSum_one
     ‖∑ n ∈ Finset.range 1, a n • o.seq n‖ ^ 2 = ‖a 0‖ ^ 2 * ‖x‖ ^ 2 := by
   simp [Finset.sum_range_one, norm_smul, o.seq_zero, mul_pow]
 
+/-- **`⟨x, o.seq n⟩` is REAL for every `n`** (s498, ST-A3, Nelson Step 5
+    / Stone-reconstruction isometry chain).
+
+    Generalization of `im_inner_x_seq_two_n_eq_zero` from `2n` to ALL
+    `n`. For a symmetric `T` and an analytic orbit `o : AnalyticOrbit T x`,
+
+        (⟨x, o.seq n⟩).im = 0
+
+    Proof structure:
+    - `inner_seq_shift` at (n, 0) + `seq_zero`: `⟨seq n, x⟩ = ⟨x, seq n⟩`
+    - `inner_conj_symm`: `⟨seq n, x⟩ = conj ⟨x, seq n⟩`
+    - Combining: `conj ⟨x, seq n⟩ = ⟨x, seq n⟩`, so `⟨x, seq n⟩.im = 0`.
+
+    **Significance for Stone reconstruction.** The orbit's *every*
+    pairing with the basepoint is real (not just at even indices).
+    This is a strictly stronger fact than what I previously had — the
+    spectral consequence that ALL moments `⟨x, T^n x⟩` of a symmetric
+    operator T are real. In hindsight this is well-known (it follows
+    from the spectral resolution of T), but the in-house derivation
+    via `inner_seq_shift` + conj-symmetry is direct and doesn't require
+    the spectral theorem.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — generalized
+    real-pairing). -/
+lemma AnalyticOrbit.im_inner_x_seq_eq_zero
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (n : ℕ) :
+    (@inner ℂ H _ x (o.seq n)).im = 0 := by
+  -- (n, 0) shift: ⟨seq n, seq 0⟩ = ⟨x, seq (n + 0)⟩, then seq 0 = x.
+  have h_swap : @inner ℂ H _ (o.seq n) x = @inner ℂ H _ x (o.seq n) := by
+    have := o.inner_seq_shift hsym n 0
+    rw [Nat.add_zero, o.seq_zero] at this
+    exact this
+  -- Conj-symmetry: conj ⟨x, seq n⟩ = ⟨seq n, x⟩.
+  have h_conj : starRingEnd ℂ (@inner ℂ H _ x (o.seq n))
+              = @inner ℂ H _ (o.seq n) x := inner_conj_symm (o.seq n) x
+  -- Combining: ⟨x, seq n⟩ = conj ⟨x, seq n⟩, so it's real.
+  have h_eq : starRingEnd ℂ (@inner ℂ H _ x (o.seq n))
+            = @inner ℂ H _ x (o.seq n) := h_conj.trans h_swap
+  -- Apply Complex.im to z = conj z to get -z.im = z.im, hence im = 0.
+  have h_im := congrArg Complex.im h_eq
+  rw [Complex.conj_im] at h_im
+  linarith
+
 end UnboundedOperator
 
 end PhysProof
@@ -4557,5 +4601,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_s
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_collapsed
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_re_collapsed
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_partialSum_one
+assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_x_seq_eq_zero
 end PhysProof
 -- ============================================================
