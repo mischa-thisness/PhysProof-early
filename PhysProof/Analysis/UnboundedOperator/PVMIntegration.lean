@@ -3234,6 +3234,22 @@ theorem integralBounded_add (E : ProjectionValuedMeasure H)
   -- By uniqueness of limits in Hausdorff spaces
   exact tendsto_nhds_unique hfg_conv hfg_eq_sum
 
+/-- **Continuous-f variant of `integralBounded_add`** (s498,
+    ST-A6 Artifact 6). For bounded continuous f, g, the axiom-free
+    integral is additive in the function argument. -/
+theorem integralBoundedContinuous_add (E : ProjectionValuedMeasure H)
+    (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C)
+    (hfc : Continuous f) (hgc : Continuous g) :
+    integralBoundedContinuous E (f + g) (add_bdd hf hg) (hfc.add hgc)
+      = integralBoundedContinuous E f hf hfc
+        + integralBoundedContinuous E g hg hgc := by
+  rw [integralBoundedContinuous_eq_integralBounded E f hf hfc,
+      integralBoundedContinuous_eq_integralBounded E g hg hgc,
+      integralBoundedContinuous_eq_integralBounded E (f + g) (add_bdd hf hg)
+        (hfc.add hgc)]
+  exact integralBounded_add E f g hf hg
+
 /-- Step approximation adjoint identity:
 ⟨stepApprox(f,n)(x), y⟩ = ⟨x, stepApprox(f̄,n)(y)⟩.
 
