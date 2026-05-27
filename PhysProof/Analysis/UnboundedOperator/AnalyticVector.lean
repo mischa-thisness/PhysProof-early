@@ -4564,6 +4564,20 @@ lemma AnalyticOrbit.inner_x_seq_eq_ofReal_re
   · rw [Complex.ofReal_im]
     exact o.im_inner_x_seq_eq_zero hsym n
 
+/-- **Partial-sum-norm² at N = 0 is zero (trivial)** (s498, ST-A3, Nelson
+    Step 5 / Stone-reconstruction isometry chain).
+
+      ‖∑ n ∈ range 0, a n • o.seq n‖² = 0
+
+    The empty sum is `0 : H`, whose norm² is 0. Closes via `simp`.
+    Sanity-check companion of `norm_sq_partialSum_one` (29c759805).
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — N=0 sanity check). -/
+@[simp] lemma AnalyticOrbit.norm_sq_partialSum_zero
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) :
+    ‖∑ n ∈ Finset.range 0, a n • o.seq n‖ ^ 2 = 0 := by
+  simp
+
 end UnboundedOperator
 
 end PhysProof
@@ -4635,5 +4649,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_re_colla
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_partialSum_one
 assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_x_seq_eq_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_seq_eq_ofReal_re
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_partialSum_zero
 end PhysProof
 -- ============================================================
