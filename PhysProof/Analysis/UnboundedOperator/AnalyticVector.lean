@@ -3767,6 +3767,49 @@ lemma range_candidateU_LinearMap_zero
   rw [AnalyticVector.candidateU_LinearMap_zero hR htR]
   exact Submodule.range_subtype _
 
+/-- **The kernel of `candidateU_LinearMap` at `t = 0` is trivial**
+    (s498, ST-A3, Nelson Step 4 scaffolding).
+
+        LinearMap.ker (candidateU_LinearMap hR 0 htR) = ⊥
+
+    Direct corollary of `candidateU_LinearMap_zero` (t=0 LinearMap is
+    `Submodule.subtype`) + `Submodule.ker_subtype` (Mathlib: the
+    canonical inclusion has trivial kernel).
+
+    **Significance for Stone reconstruction.** The candidate `U(0)`
+    has no non-zero element mapped to zero. This is the kernel-side
+    of the identity property complementing
+    `range_candidateU_LinearMap_zero`. Together they establish that
+    `candidateU_LinearMap hR 0 htR` is an isomorphism from the
+    submodule onto its image (= the submodule itself).
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma ker_candidateU_LinearMap_zero
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) (htR : ‖(0 : ℂ)‖ < R) :
+    LinearMap.ker (AnalyticVector.candidateU_LinearMap (T := T) hR 0 htR) = ⊥ := by
+  rw [AnalyticVector.candidateU_LinearMap_zero hR htR]
+  exact Submodule.ker_subtype _
+
+/-- **`candidateU_LinearMap` at `t = 0` is injective** (s498, ST-A3,
+    Nelson Step 4 scaffolding).
+
+    Direct corollary of `ker_candidateU_LinearMap_zero` via
+    `LinearMap.ker_eq_bot` (a linear map is injective iff its kernel
+    is trivial).
+
+    **Significance for Stone reconstruction.** Injectivity of `U(0)`
+    is the first algebraic property of the would-be one-parameter
+    unitary group. The group property `U(s+t) = U(s) ∘ U(t)`
+    eventually forces every `U(t)` to be invertible (with inverse
+    `U(-t)`); the t=0 injectivity is the base case.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma candidateU_LinearMap_zero_injective
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) (htR : ‖(0 : ℂ)‖ < R) :
+    Function.Injective (AnalyticVector.candidateU_LinearMap (T := T) hR 0 htR) := by
+  rw [← LinearMap.ker_eq_bot]
+  exact ker_candidateU_LinearMap_zero hR htR
+
 end UnboundedOperator
 
 end PhysProof
@@ -3811,5 +3854,7 @@ assert_no_sorry UnboundedOperator.dense_iUnion_uniform_of_dense_analytic
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_compatible
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_apply_norm_le_via_orbit
 assert_no_sorry UnboundedOperator.range_candidateU_LinearMap_zero
+assert_no_sorry UnboundedOperator.ker_candidateU_LinearMap_zero
+assert_no_sorry UnboundedOperator.candidateU_LinearMap_zero_injective
 end PhysProof
 -- ============================================================
