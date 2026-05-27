@@ -1,5 +1,20 @@
 # Session 490 — 2026-05-26
 
+> **Corrupt auto-generated stub.** This journal was produced by a
+> broken `scripts/generate-auto-journal.py` (Bugs A+B+C, fixed in
+> commit `a022f48de`). The "What we advanced" section recursively
+> embedded `journal_quality` complaints, the SVG payloads of
+> celebration / heartbeat events bled into prose, and the Goal line
+> drifted off-by-N because the strategy-event filter was broken.
+>
+> Real session content for this period lives in `JOURNAL/activity.log`
+> and the git log; do not trust the auto-generated body below.
+>
+> Preserved for numbering continuity per project policy. Identified
+> in the 2026-05-26 journal audit (see
+> `META/journal-audit-2026-05-26.md`).
+
+
 ## Goal
 
 session 485 starting
