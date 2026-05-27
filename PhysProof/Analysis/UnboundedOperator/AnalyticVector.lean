@@ -3535,6 +3535,60 @@ lemma AnalyticVector.candidateU_LinearMap_eq_expOrbit
   unfold AnalyticVector.candidateU_on_submodule
   exact AnalyticVector.candidateU_eq_expOrbit t o _
 
+/-- **At `t = 0`, the LinearMap value collapses to the input vector**
+    (s498, ST-A3, Nelson Step 4 scaffolding).
+
+    Point-wise specialization of `candidateU_LinearMap_eq_expOrbit` at
+    `t = 0`. For any `⟨x, hx⟩ : uniformAnalyticSubmodule T R hR`,
+
+        candidateU_LinearMap hR 0 htR ⟨x, hx⟩ = x
+
+    The proof obtains any witnessing orbit `o` from `hx`, applies the
+    orbit-reduction bridge, then collapses `o.expOrbit 0 = o.seq 0 = x`
+    via `expOrbit_zero`.
+
+    **Significance for Stone reconstruction.** This is the identity
+    element of the would-be one-parameter group `{U(t)}_t∈ℝ`: at
+    `t = 0`, the evolution acts as identity. Combined with the
+    forthcoming group property `U(s+t) = U(s) ∘ U(t)`, this lemma will
+    discharge the `e_one = id` identity in the eventual
+    `StronglyContUnitaryGroup` construction.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+@[simp] lemma AnalyticVector.candidateU_LinearMap_apply_zero
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) (htR : ‖(0 : ℂ)‖ < R)
+    {x : H} (hx : x ∈ uniformAnalyticSubmodule T R hR) :
+    AnalyticVector.candidateU_LinearMap hR 0 htR ⟨x, hx⟩ = x := by
+  -- Unfold the LinearMap to its underlying `candidateU_on_submodule 0 _`,
+  -- which is `@[simp]`-resolved by `candidateU_on_submodule_zero`.
+  show AnalyticVector.candidateU_on_submodule 0
+      ⟨x, uniformAnalyticSubmodule_le_analyticSubmodule T hR hx⟩ = x
+  exact AnalyticVector.candidateU_on_submodule_zero _
+
+/-- **The candidate `U(0)` LinearMap is the canonical inclusion of the
+    submodule into `H`** (s498, ST-A3, Nelson Step 4 scaffolding).
+
+    LinearMap-level strengthening of `candidateU_LinearMap_apply_zero`:
+
+        candidateU_LinearMap hR 0 htR = (uniformAnalyticSubmodule T R hR).subtype
+
+    The equality is at the level of `LinearMap`s, not just point-wise
+    values. Proven via `LinearMap.ext` + the point-wise specialization.
+
+    **Significance.** Establishes the identity element of the
+    one-parameter group at the LinearMap level (rather than per-vector).
+    The forthcoming group composition `U(s+t) = U(s) ∘ U(t)` will be
+    stated similarly as a LinearMap equality; this lemma is the `e = id`
+    base case.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma AnalyticVector.candidateU_LinearMap_zero
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) (htR : ‖(0 : ℂ)‖ < R) :
+    AnalyticVector.candidateU_LinearMap (T := T) hR 0 htR
+      = (uniformAnalyticSubmodule T R hR).subtype := by
+  refine LinearMap.ext fun ⟨x, hx⟩ => ?_
+  exact AnalyticVector.candidateU_LinearMap_apply_zero hR htR hx
+
 end UnboundedOperator
 
 end PhysProof
@@ -3571,5 +3625,7 @@ assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_zero_vector
 assert_no_sorry UnboundedOperator.AnalyticVector.continuousOn_candidateU_on_ball
 assert_no_sorry UnboundedOperator.AnalyticVector.hasDerivAt_candidateU
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_on_submodule_zero
+assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_LinearMap_apply_zero
+assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_LinearMap_zero
 end PhysProof
 -- ============================================================
