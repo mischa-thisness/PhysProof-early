@@ -4229,6 +4229,32 @@ lemma AnalyticOrbit.inner_x_seq_two_n_eq_norm_sq
   · rw [Complex.ofReal_im]
     exact o.im_inner_x_seq_two_n_eq_zero hsym n
 
+/-- **The even-shifted inner product is non-negative** (s498, ST-A3,
+    Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    For a symmetric `T` and an analytic orbit `o : AnalyticOrbit T x`,
+
+        0 ≤ (⟨x, o.seq (2 * n)⟩).re
+
+    Direct via `norm_sq_seq_eq_re_inner_shift` (the real part equals
+    `‖seq n‖²`) + `sq_nonneg` (squares of reals are non-negative).
+
+    **Significance for Stone reconstruction.** The orbit's even-indexed
+    pairing with the basepoint is not just real but *non-negative* —
+    a positive Toeplitz-style structure. The partial-sum norm-squared
+    `‖∑ aₙ seq n‖²` is a non-negative real (always, by inner-product
+    positivity), and this lemma exposes the structural reason: each
+    diagonal contribution `|aₙ|² ⟨seq n, seq n⟩ = |aₙ|² ‖seq n‖²` is
+    non-negative, and the off-diagonals telescope via `inner_seq_shift`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain). -/
+lemma AnalyticOrbit.re_inner_x_seq_two_n_nonneg
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (n : ℕ) :
+    0 ≤ (@inner ℂ H _ x (o.seq (2 * n))).re := by
+  rw [← o.norm_sq_seq_eq_re_inner_shift hsym n]
+  exact sq_nonneg _
+
 end UnboundedOperator
 
 end PhysProof
@@ -4290,5 +4316,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_self_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_seq_eq_re_inner_shift
 assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_x_seq_two_n_eq_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_seq_two_n_eq_norm_sq
+assert_no_sorry UnboundedOperator.AnalyticOrbit.re_inner_x_seq_two_n_nonneg
 end PhysProof
 -- ============================================================
