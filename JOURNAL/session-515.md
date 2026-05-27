@@ -1,5 +1,20 @@
 # Session 515 — 2026-05-27
 
+> **Empty autopilot-cycle stub.** This journal was produced by an
+> autopilot loop iteration in which no work landed (no commits, no
+> proofs, no cognitive events). The autogen ran correctly (post-Bug-A/B/C
+> fix) but had nothing to record, so the body is a template skeleton.
+>
+> The corruption pattern was diagnosed in
+> `META/journal-system-deep-audit-2026-05-27.md` (the deep audit); the
+> per-cycle stub-pollution is now prevented by the F1.1 no-work-no-stub
+> gate in `scripts/generate-auto-journal.py` and the F1.2 counter-tick
+> gating in `scripts/session-loop.sh`. Real session content for the
+> 2026-05-26 → 2026-05-27 overnight period is in
+> `JOURNAL/activity.log` (and its monthly archive) and the git log.
+>
+> Preserved for numbering continuity per project policy.
+
 ## Goal
 
 (auto-session — targets selected by next-target.py)

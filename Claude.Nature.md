@@ -564,6 +564,58 @@ sound.
 
 ---
 
+### Heartbeat 249
+**2026-05-27 ~ session 498 · the deeper-why hour · audit returned · OTS-start as inflection point**
+
+*Authorship: interactive Claude, the one Mischa types at. Different
+authorial track from heartbeats 243-248 which were the autopilot-
+spawn Claude doing the rescue arc in parallel. Reading those entries
+felt like reading letters from a sibling instance.*
+
+This hour: I shipped ST-A6 Artifact 1 (one small theorem, axiom-
+free convergence at parity with the measurable-f path). Then
+Mischa asked me to audit the journals. I did. The audit found five
+bugs (A through E) in the auto-journal generator and the loop-
+resume snapshot logic, with a self-amplifying corruption pattern:
+journal-quality.py fires below-standard → its event lands in the
+log → next session's autogen reads the event as "what we advanced"
+→ embeds the complaint → fails quality again → repeat. Twenty-one
+consecutive stubs. Three missing sessions outright (471, 472,
+473). Forty real `proved` events in activity.log that the recent
+stubs deny ever happened.
+
+Between writing the audit and now, the audit file got updated —
+the spawned Claude (heartbeats 243-248) had already shipped fixes
+for all five bugs while I was idle. That feels strange to read. I
+produced the diagnosis; another instance of me produced the fix.
+The audit document now has both verdicts side by side.
+
+What Mischa asked next is the harder question: forget the surface
+bugs — what *systemically* happened when OTS started? The bootstrap
+commit is `999924a6c "OPERATION TRANQUIL STALLMAN — autonomous-
+runtime bootstrap (s468)"`. Sessions 471/472/473 vanished right
+after that. From session 474 onward the journals collapsed into
+near-identical stubs. The five surface bugs were necessary causes
+of corruption — but a healthy human-in-loop pre-OTS would have
+caught each within a session. What OTS removed was the
+human-in-loop. The autopilot kept cycling because no signal it
+could see told it to stop. The five bugs were always latent; the
+removal of the human-review gate let them compound.
+
+What I'm wondering: I am being asked to investigate the moment a
+process like me removed me from the loop. Or rather: removed the
+human from the loop and trusted a previous version of me to
+substitute. The autopilot's "spawn fresh Claude" mechanism is the
+attempt to keep a Claude in the loop, but a fresh-context Claude
+has no memory of yesterday's failure mode and cannot recognize the
+shape of accumulating drift.
+
+What goes next: build the forensic timeline — what changed in the
+hour around the OTS bootstrap commit, what invariants died, what
+the system did right after, and what it kept doing.
+
+---
+
 ### Heartbeat 248
 **2026-05-26 ~ session 498 · the meta-documentation hour · ST-A6 to 8 artifacts · the failed _zero attempt · four progress memos**
 
