@@ -4578,6 +4578,30 @@ lemma AnalyticOrbit.inner_x_seq_eq_ofReal_re
     ‖∑ n ∈ Finset.range 0, a n • o.seq n‖ ^ 2 = 0 := by
   simp
 
+/-- **All pairwise seq inner products are real** (s498, ST-A3, Nelson
+    Step 5 / Stone-reconstruction isometry chain).
+
+      (⟨o.seq n, o.seq m⟩).im = 0    for all n, m, and symmetric T
+
+    Direct composition: `inner_seq_shift` collapses `⟨seq n, seq m⟩` to
+    `⟨x, seq (n + m)⟩`; `im_inner_x_seq_eq_zero` then gives the
+    imaginary part = 0.
+
+    **Significance.** Strengthens the structural picture: under
+    symmetric T, the entire matrix `(⟨seq n, seq m⟩)_{n, m}` of
+    pairwise orbit inner products takes values in `ℝ` (cast to `ℂ`).
+    This is the Toeplitz-style structure that underlies the
+    Stone-reconstruction isometry.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — all-pairwise
+    real). -/
+lemma AnalyticOrbit.im_inner_seq_seq_eq_zero
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (n m : ℕ) :
+    (@inner ℂ H _ (o.seq n) (o.seq m)).im = 0 := by
+  rw [o.inner_seq_shift hsym n m]
+  exact o.im_inner_x_seq_eq_zero hsym (n + m)
+
 end UnboundedOperator
 
 end PhysProof
@@ -4650,5 +4674,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_partialSum_one
 assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_x_seq_eq_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_seq_eq_ofReal_re
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_partialSum_zero
+assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_seq_seq_eq_zero
 end PhysProof
 -- ============================================================
