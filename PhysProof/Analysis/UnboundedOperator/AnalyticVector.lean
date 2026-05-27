@@ -3810,6 +3810,40 @@ lemma candidateU_LinearMap_zero_injective
   rw [← LinearMap.ker_eq_bot]
   exact ker_candidateU_LinearMap_zero hR htR
 
+/-- **The family of uniform-radius submodules is upward-directed**
+    (s498, ST-A3, Nelson Step 4 scaffolding).
+
+    For any two positive radii `R₁, R₂`, the witness `R := min R₁ R₂`
+    is positive, smaller than both, and the antitonicity lemma
+    (`uniformAnalyticSubmodule_le_of_le`) shows that both `S(R₁)` and
+    `S(R₂)` embed into `S(R)`. Hence the family
+    `{uniformAnalyticSubmodule T R hR}_{R > 0}` is upward-directed under
+    submodule containment.
+
+    **Significance for Stone reconstruction.** The directed-system
+    structure feeds `Submodule.iSup`-style reasoning: the supremum of
+    the family equals the union (as a set, then lifted as a submodule),
+    so density of the union (`dense_iUnion_uniform_of_dense_analytic`)
+    gives density of the supremum. The eventual H-wide extension of
+    `candidateU_LinearMap` via `LinearMap.extendOfDense` consumes
+    exactly this directed-density structure.
+
+    The witness `min R₁ R₂` is the canonical "common refinement" of
+    two analytic-vector data — combining two analytic vectors at radii
+    `R₁, R₂` produces an analytic vector at the smaller radius
+    `min R₁ R₂`, while preserving membership of each component.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma exists_uniformAnalyticSubmodule_le_both
+    {T : UnboundedOperator H} {R₁ R₂ : ℝ} (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) :
+    ∃ (R : ℝ) (hR : 0 < R),
+      R ≤ R₁ ∧ R ≤ R₂ ∧
+      uniformAnalyticSubmodule T R₁ hR₁ ≤ uniformAnalyticSubmodule T R hR ∧
+      uniformAnalyticSubmodule T R₂ hR₂ ≤ uniformAnalyticSubmodule T R hR := by
+  refine ⟨min R₁ R₂, lt_min hR₁ hR₂, min_le_left _ _, min_le_right _ _, ?_, ?_⟩
+  · exact uniformAnalyticSubmodule_le_of_le hR₁ (lt_min hR₁ hR₂) (min_le_left _ _)
+  · exact uniformAnalyticSubmodule_le_of_le hR₂ (lt_min hR₁ hR₂) (min_le_right _ _)
+
 end UnboundedOperator
 
 end PhysProof
@@ -3856,5 +3890,6 @@ assert_no_sorry UnboundedOperator.candidateU_LinearMap_apply_norm_le_via_orbit
 assert_no_sorry UnboundedOperator.range_candidateU_LinearMap_zero
 assert_no_sorry UnboundedOperator.ker_candidateU_LinearMap_zero
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_zero_injective
+assert_no_sorry UnboundedOperator.exists_uniformAnalyticSubmodule_le_both
 end PhysProof
 -- ============================================================
