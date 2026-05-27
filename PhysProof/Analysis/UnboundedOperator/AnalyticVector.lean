@@ -3671,6 +3671,40 @@ lemma dense_iUnion_uniform_of_dense_analytic
     Dense (⋃ R ∈ Set.Ioi (0 : ℝ), uniformAnalyticVectorSet T R) :=
   hd.mono (analyticVectorSet_subset_iUnion_uniform T)
 
+/-- **`candidateU_LinearMap` is compatible across radii on the shared
+    domain** (s498, ST-A3, Nelson Step 4 scaffolding).
+
+    For `R₂ ≤ R₁` and `‖t‖ < R₂`, the LinearMap at radius `R₂` applied to
+    an element of the smaller domain `uniformAnalyticSubmodule T R₁ hR₁`
+    (which is contained in `uniformAnalyticSubmodule T R₂ hR₂` by
+    antitonicity) agrees with the LinearMap at radius `R₁` on the same
+    element.
+
+    Both sides reduce to `candidateU_on_submodule t ⟨x, _⟩ : H` where
+    the `_` is a proof of `x ∈ analyticSubmodule T`. Since
+    `candidateU_on_submodule` is `Subtype.val`-driven (it depends only
+    on the underlying vector, not the membership proof), the two sides
+    are definitionally equal.
+
+    **Significance for Stone reconstruction.** The Stage 4 extension to
+    `H` constructs a global LinearMap on the directed union
+    `⋃_{R > 0} uniformAnalyticSubmodule T R hR` by gluing the per-radius
+    LinearMaps. Such a glue is well-defined only if the per-radius maps
+    agree on intersections — exactly this lemma. Combined with
+    `uniformAnalyticSubmodule_le_of_le`, this makes the directed-union
+    construction structurally clean.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma candidateU_LinearMap_compatible
+    {T : UnboundedOperator H} {R₁ R₂ : ℝ}
+    (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) (h : R₂ ≤ R₁)
+    (t : ℂ) (htR₂ : ‖t‖ < R₂)
+    {x : H} (hx₁ : x ∈ uniformAnalyticSubmodule T R₁ hR₁) :
+    AnalyticVector.candidateU_LinearMap hR₂ t htR₂
+        ⟨x, uniformAnalyticSubmodule_le_of_le hR₁ hR₂ h hx₁⟩
+      = AnalyticVector.candidateU_LinearMap hR₁ t (lt_of_lt_of_le htR₂ h)
+          ⟨x, hx₁⟩ := rfl
+
 end UnboundedOperator
 
 end PhysProof
@@ -3712,5 +3746,6 @@ assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_LinearMap_zero
 assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_le_of_le
 assert_no_sorry UnboundedOperator.analyticVectorSet_subset_iUnion_uniform
 assert_no_sorry UnboundedOperator.dense_iUnion_uniform_of_dense_analytic
+assert_no_sorry UnboundedOperator.candidateU_LinearMap_compatible
 end PhysProof
 -- ============================================================
