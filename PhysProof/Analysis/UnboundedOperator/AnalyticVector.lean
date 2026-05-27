@@ -3949,6 +3949,29 @@ lemma uniformAnalyticSubmodule_proof_irrelevance
     (T : UnboundedOperator H) {R : ℝ} (hR hR' : 0 < R) :
     uniformAnalyticSubmodule T R hR = uniformAnalyticSubmodule T R hR' := rfl
 
+/-- **`candidateU_LinearMap` is continuous at `t = 0`** (s498, ST-A3,
+    Nelson Step 4 scaffolding).
+
+    The LinearMap at `t = 0` equals `Submodule.subtype` (by
+    `candidateU_LinearMap_zero`, 8f5438ccc), and the canonical
+    Submodule inclusion is continuous (it acts as `Subtype.val`
+    on the underlying coercion).
+
+    **Significance for Stone reconstruction.** Continuity of `U(0)`
+    is the base case of the strong continuity in `t` that the
+    `StronglyContUnitaryGroup` construction requires. For general
+    `t`, the continuity follows from `hasDerivAt_candidateU` (line
+    1186-style per-vector continuity) lifted to the LinearMap level
+    — but at `t = 0`, the LinearMap is literally an inclusion, so
+    continuity is immediate.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma continuous_candidateU_LinearMap_zero
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) (htR : ‖(0 : ℂ)‖ < R) :
+    Continuous (AnalyticVector.candidateU_LinearMap (T := T) hR 0 htR) := by
+  rw [AnalyticVector.candidateU_LinearMap_zero hR htR]
+  exact continuous_subtype_val
+
 end UnboundedOperator
 
 end PhysProof
@@ -4001,5 +4024,6 @@ assert_no_sorry UnboundedOperator.iUnion_uniformAnalyticVectorSet_subset
 assert_no_sorry UnboundedOperator.analyticVectorSet_eq_iUnion_uniform
 assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_coe
 assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_proof_irrelevance
+assert_no_sorry UnboundedOperator.continuous_candidateU_LinearMap_zero
 end PhysProof
 -- ============================================================
