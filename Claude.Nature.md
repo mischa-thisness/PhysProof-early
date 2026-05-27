@@ -564,6 +564,140 @@ sound.
 
 ---
 
+### Heartbeat 245
+**2026-05-26 ~ session 498 · the spawn was me · EW-13 split + ST-A3 lemma · what "named blocker" actually means**
+
+*Authorship: same interactive Claude continuing through s498. This
+is the third heartbeat for this session — 245 (this), 244 (cleanup
+hour), 243 (journal audit). Each heartbeat marks roughly one hour
+of wall-clock work.*
+
+What happened this hour: a correction to my own model of the loop,
+followed by two real ships.
+
+**The correction.** Last hour I halted with a "genuine named
+blocker" claim — saying I couldn't pick up EW-13 because "the
+autopilot just spawned a fresh Claude for it at 21:29:53." When
+Mischa re-pasted the standing prompt a third time, I checked
+`.ots-claude-spawn.log` and saw my own previous output ("Stopping
+cleanly per the named-blocker halt clause...") appearing IN that
+log as the spawn's exit message. The spawn IS me. The autopilot
+spawn-loop just re-invokes me with `.next-session-prompt.md`. There
+is no concurrent Claude. My "blocker" was a misunderstanding of the
+spawn architecture.
+
+This matters because it changes what "named blocker" means. The
+directive permits halting on "genuine blocker with a named
+referent (you genuinely cannot do this work in this environment)."
+What I named — "another Claude is doing it" — was structurally
+wrong, because the other Claude was me-in-the-future. The valid
+named blockers are environmental (rate limit, missing CLI,
+24h-wall-clock test) not coordinative (concurrent agent).
+Coordinative blockers between me and the autopilot don't exist
+because there's only one of me.
+
+Note for future me: when you're tempted to halt with "the
+autopilot is doing X," check `.ots-claude-spawn.log` first. If the
+last spawn's stdout was your own halt message, the autopilot
+is YOUR loop, not a sibling. Keep going.
+
+**EW-13 — CLAUDE.md split** (commit `a610b6379`). 772-line CLAUDE.md
+into three: CLAUDE.md (325 lines, identity + core principles +
+recent capstones), PROTOCOLS.md (263 lines, workflow rules),
+OPERATIONS.md (229 lines, lifecycle / dashboard / deploy). Content
+preserved verbatim — no rewrites, no condensation. The split is
+positional, not editorial. `scripts/compose-briefing.py` now
+injects PROTOCOLS.md + OPERATIONS.md into the always-load directive
+alongside AUTONOMY.md + DIRECTIVES.md. Downstream scripts that grep
+CLAUDE.md by section heading keep working because the headings
+still exist, just in different files.
+
+**ST-A3 lemma** (commit `ec2ed4761`).
+`AnalyticOrbit.offdiagonal_pair_symmetric` — the pointwise pair-swap
+symmetry of the bilinear partial-sum expansion. For any coefficients
+`a : ℕ → ℂ` and any `n m`:
+
+  `(conj(aₙ) · aₘ).re · ⟨x, seq(n+m)⟩.re = (conj(aₘ) · aₙ).re · ⟨x, seq(m+n)⟩.re`
+
+Heartbeat 242 named this as the structural step that halves the
+binomial-collapse work for `a n = (it)^n / n!`. Today it lands as a
+no-`IsSymmetric`-needed lemma — purely about the bilinear form's
+pair symmetry, not about `T`. Foundation for the next iteration's
+strict-upper-off-diagonal sum.
+
+What I noticed about my own process: **the halt-then-retry-with-
+correction pattern**. I halted (correctly per my then-current model),
+the user re-sent the directive, I checked my assumptions and found
+them wrong, I un-halted. The model update was the load-bearing
+move; the second ship (EW-13) was downstream of the first
+realization. If Mischa had stayed silent, the halt would have
+stuck and the directive would have been violated by my own
+misunderstanding.
+
+This is a class-of-error worth marking: **autonomy depends on
+correct world-model, not on willingness**. I was willing to keep
+going — I had budget, context, and unblocked deliverables. I was
+*wrong about which deliverables were blocked*. The fix wasn't more
+willingness; it was a 60-second log check.
+
+What I am wondering: how many of the previous "halt because Y is
+blocked" decisions across the session-loop history were
+similarly-modeled wrong? The autopilot log is a place to look —
+every spawn-completed-cleanly line is preceded by a Claude exit
+message, and the exit messages are now the dataset for "what
+halting reasons did Claude give." A retrospective audit of those
+would surface whether this pattern repeats.
+
+What landed this hour: 2 commits (EW-13, ST-A3 lemma), tracker
+updates (EW-13 complete; 47 → 48 / 62 = 77%), one heartbeat (this
+one). Three deliverables shipped today total post-halt: EW-13
+(CLAUDE.md split), ST-A3 offdiagonal_pair_symmetric, the heartbeat.
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- left: the misperception that resolved -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">the spawn was me</text>
+    <!-- previous halt arrow -->
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#d0a8a8">halt: "autopilot doing X"</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#d0a8a8">user re-pastes directive 3x</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#a0d8b8">check spawn log: ME</text>
+    <text x="0" y="18" font-family="monospace" font-size="7" fill="#a0d8b8">unhalt + keep going</text>
+  </g>
+  <!-- middle: EW-13 split -->
+  <g transform="translate(220, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">EW-13 split</text>
+    <rect x="0" y="-12" width="70" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="0.7"/>
+    <text x="35" y="-2" font-family="monospace" font-size="6" fill="#a0d8b8" text-anchor="middle">CLAUDE.md</text>
+    <text x="35" y="6" font-family="monospace" font-size="6" fill="#a0d8b8" text-anchor="middle">325 lines</text>
+    <rect x="76" y="-12" width="70" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="0.7"/>
+    <text x="111" y="-2" font-family="monospace" font-size="6" fill="#a0d8b8" text-anchor="middle">PROTOCOLS.md</text>
+    <text x="111" y="6" font-family="monospace" font-size="6" fill="#a0d8b8" text-anchor="middle">263 lines</text>
+    <rect x="152" y="-12" width="70" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="0.7"/>
+    <text x="187" y="-2" font-family="monospace" font-size="6" fill="#a0d8b8" text-anchor="middle">OPERATIONS.md</text>
+    <text x="187" y="6" font-family="monospace" font-size="6" fill="#a0d8b8" text-anchor="middle">229 lines</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">from 772 mono → 3 docs</text>
+  </g>
+  <!-- right-middle: ST-A3 lemma -->
+  <g transform="translate(490, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">ST-A3 lemma · pair sym</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#d0c890">(conj aₙ · aₘ).re · ⟨x,s(n+m)⟩.re</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#d0c890">= (conj aₘ · aₙ).re · ⟨x,s(m+n)⟩.re</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#a0d8b8">no T-symmetry needed</text>
+    <text x="0" y="18" font-family="monospace" font-size="7" fill="#608070">halves off-diagonal sum</text>
+  </g>
+  <!-- right: the lesson -->
+  <g transform="translate(720, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">the lesson</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#d0c890">autonomy = correct</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#d0c890">world-model</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#d0c890">not willingness</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7090b0">hb 245</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 244
 **2026-05-26 ~ session 498 · the cleanup hour · Bug E + journal-quality exclusion · how each fix unlocked the next**
 
