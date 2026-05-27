@@ -4255,6 +4255,38 @@ lemma AnalyticOrbit.re_inner_x_seq_two_n_nonneg
   rw [← o.norm_sq_seq_eq_re_inner_shift hsym n]
   exact sq_nonneg _
 
+/-- **Bilinear-expansion (left factor): `⟨∑ aₙ • seq n, y⟩ = ∑ conj(aₙ) · ⟨seq n, y⟩`**
+    (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    Direct chain of two Mathlib identities:
+    - `sum_inner` distributes `inner (∑ ·) ·` over the finset sum;
+    - `inner_smul_left` factors out the `conj`-twisted scalar from
+      each inner product summand.
+
+    **Significance for Stone reconstruction.** This is the LEFT
+    factor of the partial-sum-norm² bilinear expansion. The full
+    expansion
+
+      ⟨partialSum t N, partialSum t N⟩
+        = ∑ n ∑ m conj(t^n/n!) · (t^m/m!) · ⟨seq n, seq m⟩
+
+    requires both this lemma (left factor) and its right-factor
+    counterpart, plus `inner_seq_shift` to collapse `⟨seq n, seq m⟩
+    = ⟨x, seq (n+m)⟩` for symmetric T. The eventual isometry
+    `‖U(t) x‖² = ‖x‖²` for real `t` falls out of the binomial
+    coefficient pattern in the resulting `(t · conj t)^k` terms.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain). -/
+lemma AnalyticOrbit.inner_sum_smul_seq_eq
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (a : ℕ → ℂ) (N : ℕ) (y : H) :
+    @inner ℂ H _ (∑ n ∈ Finset.range N, a n • o.seq n) y
+      = ∑ n ∈ Finset.range N,
+          starRingEnd ℂ (a n) * @inner ℂ H _ (o.seq n) y := by
+  rw [sum_inner]
+  refine Finset.sum_congr rfl (fun n _ => ?_)
+  rw [inner_smul_left]
+
 end UnboundedOperator
 
 end PhysProof
@@ -4317,5 +4349,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_seq_eq_re_inner_shift
 assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_x_seq_two_n_eq_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_seq_two_n_eq_norm_sq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.re_inner_x_seq_two_n_nonneg
+assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_eq
 end PhysProof
 -- ============================================================
