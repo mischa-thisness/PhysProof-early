@@ -3618,6 +3618,34 @@ lemma uniformAnalyticSubmodule_le_of_le {T : UnboundedOperator H} {R₁ R₂ : �
   obtain ⟨o, ho⟩ := hx
   exact ⟨o, le_trans h ho⟩
 
+/-- **Every analytic vector lies in some uniform-radius vector set**
+    (s498, ST-A3, Nelson Step 4 scaffolding).
+
+        analyticVectorSet T ⊆ ⋃ R > 0, uniformAnalyticVectorSet T R
+
+    Each analytic vector `x` comes equipped with at least one witnessing
+    orbit `o : AnalyticOrbit T x` (by `AnalyticVector T x = Nonempty _`).
+    That orbit has its own positive radius `o.radius`, and `x` is
+    uniformly analytic at radius `o.radius` (the radius itself is the
+    qualifying constant). Direct via `Set.mem_iUnion₂` after orbit
+    extraction.
+
+    **Significance for Stone reconstruction.** Stage 4 needs density of
+    the union `⋃_{R > 0} uniformAnalyticSubmodule T R hR` in `H`. The
+    density hypothesis `HasDenseAnalyticVectors T` is stated on
+    `analyticVectorSet T`; this containment lifts the density from the
+    analytic-vector set to the union of uniform-radius submodules,
+    which is the actual carrier of the candidate `U(t)` family.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma analyticVectorSet_subset_iUnion_uniform (T : UnboundedOperator H) :
+    analyticVectorSet T ⊆ ⋃ R ∈ Set.Ioi (0 : ℝ), uniformAnalyticVectorSet T R := by
+  intro x hx
+  obtain ⟨o⟩ := hx
+  refine Set.mem_iUnion₂.mpr ⟨o.radius, ?_, ?_⟩
+  · exact Set.mem_Ioi.mpr o.radius_pos
+  · exact ⟨o, le_refl _⟩
+
 end UnboundedOperator
 
 end PhysProof
@@ -3657,5 +3685,6 @@ assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_on_submodule_zero
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_LinearMap_apply_zero
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_LinearMap_zero
 assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_le_of_le
+assert_no_sorry UnboundedOperator.analyticVectorSet_subset_iUnion_uniform
 end PhysProof
 -- ============================================================
