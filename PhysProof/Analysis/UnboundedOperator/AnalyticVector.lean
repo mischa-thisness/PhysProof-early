@@ -4670,6 +4670,46 @@ lemma AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted_ofReal
   -- via Complex.ofReal_re.
   conv_lhs => rw [o.inner_x_seq_eq_ofReal_re hsym (n + m)]
 
+/-- **Real-form bilinear expansion of inner of two partial sums**
+    (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain).
+
+      (⟨∑ a n • o.seq n,  ∑ b m • o.seq m⟩).re
+        = ∑ n ∑ m  (conj(a n) · b m).re · (⟨x, o.seq (n + m)⟩).re
+
+    Real-form companion of `inner_sum_smul_seq_sum_smul_eq_shifted_ofReal`.
+    Takes `.re` of both sides; uses `Complex.re_sum` (distribute .re over
+    finset sum) and `Complex.mul_ofReal_re` ((z · ↑r).re = z.re · r) at
+    each term.
+
+    **Significance.** The eventual binomial-coefficient telescoping
+    operates on this real-form expression. The orbit-inner-product
+    factor `(⟨x, seq (n+m)⟩).re` is a real number depending only on
+    `n + m`; combined with the coefficient factor `(conj(a n) · b m).re`,
+    each summand is a real product. For `a n = (it)^n / n!` with real t,
+    the coefficient factor's structure follows the binomial expansion
+    of `(2t)^k / k!`-style terms, which telescope under the analytic-
+    orbit summability to yield the limit isometry `‖U(t) x‖² = ‖x‖²`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — real-form
+    climactic identity). -/
+lemma AnalyticOrbit.re_inner_sum_smul_seq_sum_smul
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x)
+    (a b : ℕ → ℂ) (N M : ℕ) :
+    (@inner ℂ H _
+        (∑ n ∈ Finset.range N, a n • o.seq n)
+        (∑ m ∈ Finset.range M, b m • o.seq m)).re
+      = ∑ n ∈ Finset.range N, ∑ m ∈ Finset.range M,
+          (starRingEnd ℂ (a n) * b m).re *
+            (@inner ℂ H _ x (o.seq (n + m))).re := by
+  rw [o.inner_sum_smul_seq_sum_smul_eq_shifted_ofReal hsym a b N M,
+      Complex.re_sum]
+  refine Finset.sum_congr rfl (fun n _ => ?_)
+  rw [Complex.re_sum]
+  refine Finset.sum_congr rfl (fun m _ => ?_)
+  -- (z * ↑r).re = z.re * r via Complex.mul_re + ofReal_re/im simp.
+  simp [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im]
+
 end UnboundedOperator
 
 end PhysProof
@@ -4745,5 +4785,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_partialSum_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_seq_seq_eq_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_seq_eq_ofReal_re
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted_ofReal
+assert_no_sorry UnboundedOperator.AnalyticOrbit.re_inner_sum_smul_seq_sum_smul
 end PhysProof
 -- ============================================================
