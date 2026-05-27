@@ -4821,6 +4821,47 @@ lemma AnalyticOrbit.diagonal_partialSum_sum_eq
   -- (⟨x, seq (2n)⟩).re = ‖seq n‖²
   rw [hca, ← o.norm_sq_seq_eq_re_inner_shift hsym n]
 
+/-- **Off-diagonal pair symmetry** (s498, ST-A3 Nelson Step 5 / Stone-
+    reconstruction isometry chain).
+
+      (conj(aₙ) · aₘ).re · (⟨x, seq (n + m)⟩).re
+        = (conj(aₘ) · aₙ).re · (⟨x, seq (m + n)⟩).re
+
+    **Significance.** The bilinear-form expansion of the partial-sum
+    norm² produces a double sum over `(n, m) ∈ range N × range N`.
+    This lemma says the contributions of `(n, m)` and `(m, n)` are
+    pointwise equal — hence the off-diagonal portion of the sum is
+    exactly twice its strict-upper-triangle slice. This halves the
+    work in the binomial-collapse step (heartbeat 242): instead of
+    summing N² terms, we sum the diagonal (N terms) plus 2 × the
+    strict-upper-off-diagonal (N(N-1)/2 terms), and the latter is
+    where the binomial structure lives for `a n = (it)^n / n!`.
+
+    **Proof.** Two-step pointwise identity:
+    - `(conj(a) · b).re = (conj(b) · a).re` — because complex
+      conjugation is an antihomomorphism: `conj(conj(a) · b) = a · conj(b)
+      = conj(b) · a`, and `.re` is conj-invariant.
+    - `seq (n + m) = seq (m + n)` by `Nat.add_comm`.
+
+    No `o.IsSymmetric` hypothesis is needed: this is structural about
+    the bilinear-form pair-symmetry, not about `T`. Charter Layer 1,
+    Nelson Step 5 (isometry chain — off-diagonal halving). -/
+lemma AnalyticOrbit.offdiagonal_pair_symmetric
+    {T : UnboundedOperator H}
+    {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) (n m : ℕ) :
+    (starRingEnd ℂ (a n) * a m).re *
+        (@inner ℂ H _ x (o.seq (n + m))).re
+      = (starRingEnd ℂ (a m) * a n).re *
+          (@inner ℂ H _ x (o.seq (m + n))).re := by
+  congr 1
+  · -- (conj(a n) * a m).re = (conj(a m) * a n).re via conj-antihomomorphism
+    rw [show starRingEnd ℂ (a m) * a n
+            = starRingEnd ℂ (starRingEnd ℂ (a n) * a m) from by
+      simp [map_mul, mul_comm]]
+    exact (Complex.conj_re _).symm
+  · -- seq (n + m) = seq (m + n)
+    rw [Nat.add_comm]
+
 end UnboundedOperator
 
 end PhysProof
