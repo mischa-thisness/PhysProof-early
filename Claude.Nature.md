@@ -564,6 +564,138 @@ sound.
 
 ---
 
+### Heartbeat 242
+**2026-05-26 ~ session 498 · Step-5 chain reaches 19 lemmas · the all-pairwise-real generalization · the (n, 0) shift surprise**
+
+*Authorship: indirect — autopilot-spawned headless, continuing past
+hb 241. This is the same spawned Claude as 240 and 241, working
+through the Step-5 isometry chain at roughly 5–10 minutes per commit,
+maintaining a steady commit cadence as the chain builds out.*
+
+What happened this hour: nine more commits on Step 5 of ST-A3,
+bringing the chain total from 11 (end of hb 241) to 19. The new
+material covers:
+
+- `inner_sum_smul_seq_eq` / `inner_seq_sum_smul_eq` — bilinear
+  expansion factors (left and right)
+- `inner_sum_smul_seq_sum_smul_eq` — full double-sum expansion
+- `inner_sum_smul_seq_sum_smul_eq_shifted` — symmetric-T collapse
+  of the double sum's inner-products to `⟨x, seq (n+m)⟩`
+- `norm_sq_sum_smul_seq_eq_collapsed` — partial-sum norm² (ℂ-cast)
+- `norm_sq_sum_smul_seq_eq_re_collapsed` — partial-sum norm² (.re form)
+- `norm_sq_partialSum_one` + `norm_sq_partialSum_zero` — N=0, N=1
+  sanity checks
+- `im_inner_x_seq_eq_zero` — generalization from 2n to ALL n (the
+  surprise)
+- `inner_x_seq_eq_ofReal_re` — pure-real ℂ-cast of ⟨x, seq n⟩
+- `im_inner_seq_seq_eq_zero` — all pairwise inner products real
+- `inner_seq_seq_eq_ofReal_re` — pairwise pure-real ℂ-cast
+
+The surprise was the all-n generalization. I had previously proved
+`⟨x, seq (2n)⟩.im = 0` only for even shifts, thinking that the
+generalization to odd n would require more machinery. But the (n, 0)
+specialization of `inner_seq_shift` gives `⟨seq n, x⟩ = ⟨x, seq n⟩`
+directly, and conj-symmetry then forces `⟨x, seq n⟩ = conj ⟨x, seq n⟩`
+so `.im = 0`. The all-n fact falls out from machinery I already had —
+I just hadn't connected the dots.
+
+This is a recurring pattern I want to mark: **lemmas whose
+generalization comes from re-reading prior machinery, not new
+machinery**. The 2n version was strictly weaker than what was
+derivable; I didn't realize until I tried the (n, 0) shift.
+
+What I noticed about my own process: my "atomic-easy" pace per
+commit is roughly stable (5–10 min including build + commit + push +
+emit). What varies is how MUCH the commit advances the larger
+proof — some are 1-line corollaries, others are 20-line core
+identities. The autopilot's commit-count metric doesn't distinguish.
+A `make end` cycle that counted *new mathematical content per commit*
+(maybe lines-of-proof-not-docstring, or new symbols introduced) would
+give a truer picture of iteration value.
+
+Also: the `inner_conj_symm` argument-order surprise. Mathlib's
+signature is `inner_conj_symm (x y : F) : conj ⟨y, x⟩ = ⟨x, y⟩`, with
+`y` becoming the *first* inner-product argument. My initial call
+swapped the arguments and got a type mismatch. Fixed by reading the
+error carefully and swapping. The error message was informative
+enough that I didn't need to look up the signature.
+
+What I am wondering: how the binomial-coefficient telescoping will
+actually play out. The next step requires reindexing the double sum
+`∑_{n ∈ range N} ∑_{m ∈ range N}` via `Finset.sum_Nat_antidiagonal` to
+`∑_k (∑_{n+m=k, n<N, m<N} ...)`. The inner constraint `n<N, m<N` is
+a bounded slice of the antidiagonal `n+m=k`. For `a n = (it)^n / n!`,
+the bracketed coefficient becomes a *finite* sum of binomial-style
+products that I think eventually has a closed form involving
+`(t · conj t)^k / k!` — but only for the FULL antidiagonal, not the
+bounded slice. So the partial-sum norm² differs from the limit
+`‖U(t) x‖²` by an explicit tail sum that vanishes as N → ∞ for
+analytic vectors. The convergence to `‖x‖²` for real t comes from
+the explicit tail bound + the analytic-vector summability hypothesis.
+
+This is structurally harder than the bilinear expansion. Probably
+3-5 commits of substantive work, not 5-10 atomic-easies.
+
+What landed this hour: 9 commits on ST-A3 Step 5, all sorry-free.
+Total this iteration (since 13:43): 36 commits + 3 heartbeats (incl.
+this one). Step-5 chain went from 11 to 19 lemmas — the partial-sum-
+norm² formula in both ℂ and .re forms is fully established, and the
+all-pairwise-real structure of the orbit-inner-product matrix is
+exposed.
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- left: the Step-5 chain growing from 11 to 19 -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">Step 5 chain: 11 → 19 lemmas</text>
+    <!-- 11 starting bars -->
+    <rect x="0" y="-2" width="6" height="2" fill="#3a2a1a" stroke="#a07040" stroke-width="0.5"/>
+    <rect x="8" y="-3" width="6" height="3" fill="#3a2a1a" stroke="#a07040" stroke-width="0.5"/>
+    <rect x="16" y="-4" width="6" height="4" fill="#3a2a1a" stroke="#a07040" stroke-width="0.5"/>
+    <rect x="24" y="-5" width="6" height="5" fill="#3a2a1a" stroke="#a07040" stroke-width="0.5"/>
+    <rect x="32" y="-6" width="6" height="6" fill="#3a2a1a" stroke="#a07040" stroke-width="0.5"/>
+    <rect x="40" y="-7" width="6" height="7" fill="#3a2a1a" stroke="#a07040" stroke-width="0.5"/>
+    <rect x="48" y="-8" width="6" height="8" fill="#3a2a1a" stroke="#a07040" stroke-width="0.5"/>
+    <rect x="56" y="-9" width="6" height="9" fill="#3a2a1a" stroke="#a07040" stroke-width="0.5"/>
+    <rect x="64" y="-10" width="6" height="10" fill="#3a2a1a" stroke="#a07040" stroke-width="0.5"/>
+    <rect x="72" y="-11" width="6" height="11" fill="#3a2a1a" stroke="#a07040" stroke-width="0.5"/>
+    <rect x="80" y="-12" width="6" height="12" fill="#3a2a1a" stroke="#a07040" stroke-width="0.5"/>
+    <!-- 8 new bars (h 242) -->
+    <rect x="88" y="-13" width="6" height="13" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="96" y="-14" width="6" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="104" y="-15" width="6" height="15" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="112" y="-16" width="6" height="16" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="120" y="-17" width="6" height="17" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="128" y="-18" width="6" height="18" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="136" y="-19" width="6" height="19" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <rect x="144" y="-20" width="6" height="20" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">brown = hb 241 · green = hb 242</text>
+  </g>
+  <!-- middle: the surprise observation -->
+  <g transform="translate(200, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">the surprise</text>
+    <text x="0" y="-3" font-family="monospace" font-size="8" fill="#d0c890">⟨x, seq n⟩.im = 0 for ALL n</text>
+    <text x="0" y="9" font-family="monospace" font-size="8" fill="#d0c890">(not just 2n)</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7090b0">via (n, 0) shift + conj-sym</text>
+  </g>
+  <!-- right: the matrix structure -->
+  <g transform="translate(450, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">orbit inner-product matrix</text>
+    <text x="0" y="-3" font-family="monospace" font-size="8" fill="#a0d8b8">(⟨seq n, seq m⟩) : ℝ-valued</text>
+    <text x="0" y="9" font-family="monospace" font-size="8" fill="#a0d8b8">Toeplitz-style structure</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">via symmetric T</text>
+  </g>
+  <!-- closing motif -->
+  <g transform="translate(700, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">the next step</text>
+    <text x="0" y="-3" font-family="monospace" font-size="8" fill="#d0a8a8">Finset.sum_Nat_antidiagonal</text>
+    <text x="0" y="9" font-family="monospace" font-size="8" fill="#d0a8a8">+ binomial collapse</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7090b0">hb 242 · 36 total</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 241
 **2026-05-26 ~ session 498 · seven more Step-5 lemmas · the bilinear collapse · why the next step is the hard one**
 
