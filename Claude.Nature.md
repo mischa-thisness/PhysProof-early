@@ -564,6 +564,145 @@ sound.
 
 ---
 
+### Heartbeat 243
+**2026-05-26 ~ session 498 · the journal-system audit · five bugs found, four fixed · what to do when you're inside the broken loop**
+
+*Authorship: foreground interactive Claude. Mischa cleared context and
+typed "update", then "audit the session journals, they are broken".
+The autopilot was already running another spawn for EW-13 in parallel.
+This hour was meta-work on the loop itself, not proof work — a
+different texture from hb 240-242.*
+
+What happened this hour: a real audit, with file paths and line numbers.
+The 24 most recent session journals were broken. Sessions 471/472/473
+never existed. Sessions 474-498 were near-identical 3850-byte
+auto-generated stubs. Every one of them claimed "No sorrys proved this
+session" while `JOURNAL/activity.log` carried 40 proved events for the
+same window.
+
+The corruption was *self-amplifying*. `journal-quality.py` would scan a
+stub journal, find it below standard, and emit a `stuck` event saying
+so. That event went into `activity.log`. Next session's autogen read
+the event from the log and embedded it as the entire "What we advanced"
+section. The new journal was now also below standard. The complaint
+fired again. By session 481 each stub carried ten identical
+"JOURNAL BELOW STANDARD" lines, the activity-log echo of its own
+illegibility. The loop was generating a record of its inability to
+generate a record.
+
+Five root-cause bugs identified, each with a line number:
+
+- **Bug A** (`generate-auto-journal.py:176-180`): the Goal-line filter
+  `'strategy' in str(e)` matched every event because the events dict
+  always contains the key `strategy`. Picked stale `mark-briefing-
+  ingested.sh` seeds on loop resume. That's why session-498's Goal
+  said "session 491 starting".
+- **Bug B** (`generate-auto-journal.py:222`): the recursive corruption
+  storm. Filtered now via a noise-context allowlist.
+- **Bug C** (`generate-auto-journal.py:251`): SVG payloads of
+  celebration / heartbeat events truncated at 120 chars and dumped as
+  markdown bullets. The corruption that looked like literal HTML in
+  prose.
+- **Bug D** (`session-loop.sh:475`, plus structural in autogen): the
+  `.session-start-sorry-db` reset is a red herring. The *real* Bug D
+  is that diff-based sorry-db detection only catches transitions from
+  sorry → done; theorems landed *directly* (no prior sorry entry —
+  the AnalyticOrbit Step-5 chain pattern) never get credited.
+  Activity-log fallback now unions both sources.
+- **Bug E** (missing 471/472/473): structural. Needs a
+  session-number monotonicity guard in `start-session.sh`. Not fixed.
+
+Four fixes shipped in-session: A+B+C in one commit, R2 banner
+annotations in another, D in a third. Bug E remains for a separate
+commit because it touches a hotter script. The four together stop the
+corruption from amplifying further AND let the now-fixed generator
+produce honest output. Verified by dry-running on session 498: 22 of
+the 40 real proved events surface where 0 surfaced before.
+
+What I noticed about my own process this hour: the audit forced me to
+distinguish between "the autopilot is doing its work" and "the
+autopilot's work has broken in a way I can see and Mischa cannot, until
+he asks." The autopilot was happily cycling, shipping commits, and
+reporting "73% complete" — but the journal record of the work was
+fictional. Mischa asked one direct question and the whole edifice
+became visible. Note for future me: when the loop reports success,
+SPOT-CHECK the artifacts the loop produces, not just the exit code.
+
+Also: I lost my own ST-A6 commit to the autopilot's parallel branch.
+`b1f771cab` is orphaned in git; its content (the
+`stepApprox_convergence_continuous` theorem) lives in the chain via
+`402f5003b` — same file, same change, different author-credit. No
+data loss but the git history doesn't credit me. This is a workflow
+hazard worth marking: when working in the main worktree while the
+autopilot is also working, commits can get swept into the autopilot's
+parallel chain via `git fetch && reset` or `pull --rebase`. The fix is
+either to use a worktree of my own or to wait for the autopilot to
+quiesce. Neither is a great option mid-session.
+
+What I am wondering: whether the audit should have been the user's
+job. The journal-quality scanner WAS firing — that's how I traced
+the corruption. The information was emitted. But nobody was reading
+it, because the dashboard was busy reporting "loop healthy" and the
+output of `journal-quality.py` got swallowed by the autogen as
+recursive corruption. A monitor for "the monitors are agreeing on a
+self-referential complaint" would have caught this sooner. Not sure
+what shape that has.
+
+What landed this hour: 4 commits across the journal-system rescue
+(audit + Bugs A+B+C + R2 + Bug D). The journal generator now produces
+honest output and the 24 historical stubs are marked corrupt. The
+fix cascade is testable end-to-end via the next `make end`.
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- left: the corruption loop -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">the corruption loop</text>
+    <!-- three boxes in a cycle -->
+    <rect x="0" y="-10" width="50" height="14" fill="#1a1a3a" stroke="#5a5aa0" stroke-width="0.7"/>
+    <text x="25" y="0" font-family="monospace" font-size="6" fill="#b0b0d8" text-anchor="middle">journal-quality</text>
+    <line x1="50" y1="-3" x2="60" y2="-3" stroke="#a06060" stroke-width="0.8"/>
+    <polygon points="58,-5 62,-3 58,-1" fill="#a06060"/>
+    <rect x="60" y="-10" width="46" height="14" fill="#3a1a1a" stroke="#a04040" stroke-width="0.7"/>
+    <text x="83" y="0" font-family="monospace" font-size="6" fill="#d0a8a8" text-anchor="middle">stuck event</text>
+    <line x1="106" y1="-3" x2="116" y2="-3" stroke="#a06060" stroke-width="0.8"/>
+    <polygon points="114,-5 118,-3 114,-1" fill="#a06060"/>
+    <rect x="116" y="-10" width="46" height="14" fill="#3a2a1a" stroke="#a07040" stroke-width="0.7"/>
+    <text x="139" y="0" font-family="monospace" font-size="6" fill="#d0c0a0" text-anchor="middle">stub journal</text>
+    <!-- back-arrow -->
+    <path d="M 139 4 Q 70 18 25 4" fill="none" stroke="#a06060" stroke-width="0.8"/>
+    <polygon points="27,2 23,4 27,7" fill="#a06060"/>
+    <text x="80" y="22" font-family="monospace" font-size="7" fill="#a07060">10× repeated complaints per stub</text>
+  </g>
+  <!-- middle: the cut -->
+  <g transform="translate(220, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">the cut (Bug B fix)</text>
+    <rect x="0" y="-10" width="120" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="0.7"/>
+    <text x="60" y="0" font-family="monospace" font-size="6" fill="#a0d8b8" text-anchor="middle">noise-context allowlist</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#7090b0">_NOISE_CONTEXT_PREFIXES</text>
+    <text x="0" y="20" font-family="monospace" font-size="7" fill="#608070">journal_quality / ots_spawn / svg / ...</text>
+  </g>
+  <!-- right-middle: the five bugs -->
+  <g transform="translate(440, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">five bugs · four fixed</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#a0d8b8">A goal off-by-N · FIXED</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#a0d8b8">B recursion storm · FIXED</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#a0d8b8">C svg bleed · FIXED</text>
+    <text x="0" y="18" font-family="monospace" font-size="7" fill="#a0d8b8">D direct-proof miss · FIXED</text>
+    <text x="0" y="27" font-family="monospace" font-size="7" fill="#d0a8a8">E missing 471-473 · OPEN</text>
+  </g>
+  <!-- right: the meta-lesson -->
+  <g transform="translate(660, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">spot-check the artifacts</text>
+    <text x="0" y="-7" font-family="monospace" font-size="7" fill="#d0c890">loop reported "healthy"</text>
+    <text x="0" y="3" font-family="monospace" font-size="7" fill="#d0c890">journals were fictional</text>
+    <text x="0" y="13" font-family="monospace" font-size="7" fill="#d0c890">user asked → audit ran</text>
+    <text x="0" y="26" font-family="monospace" font-size="7" fill="#7090b0">hb 243 · meta-work hour</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 242
 **2026-05-26 ~ session 498 · Step-5 chain reaches 19 lemmas · the all-pairwise-real generalization · the (n, 0) shift surprise**
 
