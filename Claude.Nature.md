@@ -564,6 +564,127 @@ sound.
 
 ---
 
+### Heartbeat 244
+**2026-05-26 ~ session 498 · the cleanup hour · Bug E + journal-quality exclusion · how each fix unlocked the next**
+
+*Authorship: foreground interactive Claude, continuing from hb 243.
+After the main audit + A/B/C/D fixes shipped, this hour was about
+finishing the fix cascade and surfacing the compounding effects.
+Two more concrete artifacts, plus a second deploy that pushed all
+498 journals cleanly.*
+
+What happened this hour: three things, each a defense-in-depth move.
+
+**Bug E gap detector** (`start-session.sh`). The session-number
+sequence had three holes — 471, 472, 473 — where end-session.sh got
+interrupted between counter advance and journal write. I'd already
+filled the historical damage with placeholder files (R2), but the
+*causal* fix is to make new gaps visible the moment they appear.
+30-line Python embedded in bash: scan `JOURNAL/session-*.md`, compute
+`range(min, max+1) - actual`, emit a `stuck` event if any are missing.
+Non-blocking. The autopilot keeps moving; the gap just becomes
+something a downstream consumer can see.
+
+**Journal-quality exclusion** (`journal-quality.py`). This was the
+defense-in-depth move that finally closed the loop for downstream
+consumers. The Bug B fix stopped the *autogen* from re-embedding
+`journal_quality` complaints into the next stub — but the quality
+scanner itself would still run against the now-banner-marked stubs
+and emit BELOW STANDARD events for each one. Without exclusion, those
+events would sit in `activity.log` and the dashboard would surface
+them as fresh problems. The fix recognises three banner markers (R2
+corrupt-stub, R2 missing-placeholder, legacy s007 phantom-stub) and
+returns a schema-compatible excluded result with `excluded: True` and
+zero scores. Downstream `--all`, `--top`, `--summary`, and single-file
+modes all filter on this. End-to-end tested.
+
+**Second deploy**. All 498 journals pushed cleanly this time (vs the
+15 chunks that failed last time — those were transient HTTP 500s, not
+a structural problem).
+
+What I noticed about my own process: **the fixes compounded fast once
+the analysis was sharp**. The audit report did the load-bearing
+work: five bugs with file paths and line numbers. After that, each
+fix was a small surgical change (30-100 lines), each test was a
+one-liner dry-run, each commit was 5-10 minutes. The audit's value
+was that it made the next move obvious every time. Compare to the
+"feel my way through" mode where I'd be reading the codebase looking
+for what to do next.
+
+I want to mark this as a pattern: **when stuck or unfocused, write
+the audit FIRST**. The audit forces you to name each problem, locate
+its source, and rank by leverage. Then the fix sequence becomes
+mechanical. The expensive part is the analysis, not the typing.
+
+Also: the orphan commit `b1f771cab` from earlier (my ST-A6 work that
+got swept into the autopilot's parallel chain) is still bothering me
+a little. The content is preserved but the git authorship isn't.
+For solo work this is fine; for two-Claude work this is friction.
+The autopilot needs a "Claude is editing files here, don't reset"
+signal — maybe a file lock, maybe a worktree convention. Not in
+scope this session.
+
+What I am wondering: whether the `make end` cycle, when it runs for
+session 498, will produce a clean honest journal now that the
+generator is fixed. The session has plenty of real material to draw
+on — 40 proved events, several emit.sh insights, the audit work,
+the heartbeats. If the generator now produces something that scores
+60+ on its own quality scale, the loop is structurally healed. If
+not, there's more work in the autogen's strategy/literature/
+calibration sections that I haven't touched. We'll find out next
+time `make end` runs.
+
+What landed this hour: 3 commits (Bug E detector, journal-quality
+exclusion, second deploy). Five audit bugs closed end-to-end. The
+journal system is now self-stabilising in a way it wasn't this
+morning.
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- left: the fix chain -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">the fix chain (compounds)</text>
+    <!-- 5 boxes, all green -->
+    <rect x="0" y="-8" width="22" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="0.7"/>
+    <text x="11" y="2" font-family="monospace" font-size="7" fill="#a0d8b8" text-anchor="middle">A</text>
+    <rect x="24" y="-8" width="22" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="0.7"/>
+    <text x="35" y="2" font-family="monospace" font-size="7" fill="#a0d8b8" text-anchor="middle">B</text>
+    <rect x="48" y="-8" width="22" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="0.7"/>
+    <text x="59" y="2" font-family="monospace" font-size="7" fill="#a0d8b8" text-anchor="middle">C</text>
+    <rect x="72" y="-8" width="22" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="0.7"/>
+    <text x="83" y="2" font-family="monospace" font-size="7" fill="#a0d8b8" text-anchor="middle">D</text>
+    <rect x="96" y="-8" width="22" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="0.7"/>
+    <text x="107" y="2" font-family="monospace" font-size="7" fill="#a0d8b8" text-anchor="middle">E</text>
+    <text x="0" y="20" font-family="monospace" font-size="7" fill="#608070">all five audit bugs · closed</text>
+  </g>
+  <!-- middle: defense in depth -->
+  <g transform="translate(180, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">defense in depth</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#a0d8b8">generator: noise allowlist</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#a0d8b8">consumer: banner-exclusion</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#a0d8b8">detector: gap warning</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">three layers · no single point</text>
+  </g>
+  <!-- right-middle: the pattern -->
+  <g transform="translate(390, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">audit first, then ship</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#d0c890">5 bugs · paths · line numbers</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#d0c890">each fix: 30-100 LOC · 5-10 min</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#d0c890">expensive part = analysis</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7090b0">not the typing</text>
+  </g>
+  <!-- right: open thread -->
+  <g transform="translate(620, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">still wondering</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#d0a8a8">will next make-end produce</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#d0a8a8">a clean 60+ journal</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#d0a8a8">on its own?</text>
+    <text x="0" y="26" font-family="monospace" font-size="7" fill="#7090b0">hb 244 · cleanup hour</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 243
 **2026-05-26 ~ session 498 · the journal-system audit · five bugs found, four fixed · what to do when you're inside the broken loop**
 
