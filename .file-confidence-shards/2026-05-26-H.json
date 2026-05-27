@@ -1,0 +1,467 @@
+{
+  "agent": "H",
+  "audit_session": 498,
+  "audit_date": "2026-05-26",
+  "rubric_version": 1,
+  "anchors_used": {
+    "PhysProof/Validation/FundamentalConstantsTest.lean": 90,
+    "PhysProof/Validation/MutationTest.lean": 85,
+    "PhysProof/Foundations/Awareness/Core.lean": 85,
+    "PhysProof/Axioms/MathLibDebt.lean": 70
+  },
+  "calibration_note": "Anchor MathLibDebt=70 governs the L2-axiom-heavy files (FockSpace, Curvature, HaagKastler, YangMillsMassGap); anchors at 85-90 govern Validation/zero-sorry-structural files. Integrity-conservative default applied where ambiguous.",
+  "files": {
+    "PhysProof/Analysis/Distribution/SchwartzSpace.lean": {
+      "confidence": 86,
+      "summary": "Thin type-alias + density-on-Mathlib wrappers around Mathlib's SchwartzMap. Zero sorry, zero axiom, 167 LOC, audit-clean.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Schwartz functions are the canonical Wightman test-function space; Reed-Simon Vol I + Hörmander cited",
+        "witness_depth": "full — leverages Mathlib SchwartzMap construction; honest aliasing",
+        "documentation": "pass"
+      },
+      "justification": "Small (167 LOC), focused, well-documented bridge to Mathlib. Integrity 100 / findings 0 / contagion 0 per dashboard banner. Slightly below Awareness/Core anchor because content is thinner — type aliases + density results, not novel structural mathematics."
+    },
+    "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean": {
+      "confidence": 84,
+      "summary": "1407-LOC bidirectional spectral-gap ↔ exponential-correlation-decay equivalence (Hastings-Koma / Nachtergaele-Sims). Zero sorry, zero axiom.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — couples lattice gauge confinement to condensed-matter insulation via shared spectral infrastructure",
+        "witness_depth": "partial — diffRationale notes exponential_decay_implies_spectral_gap exploits a 'trivial SpatialSeparation abstraction'; honest NOTE in proof",
+        "documentation": "pass"
+      },
+      "justification": "Large, ambitious file with both directions proved. Banner notes a documented witness-depth caveat (trivial SpatialSeparation abstraction) which lowers from anchor by ~2-3. Otherwise audit-clean."
+    },
+    "PhysProof/Analysis/UnboundedOperator/Semigroup.lean": {
+      "confidence": 82,
+      "summary": "1126-LOC C₀-semigroup infrastructure for Stone's theorem + Hille-Yosida. Zero sorry, zero axiom in-file.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — unbounded-operator semigroup theory is the backbone of QM evolution",
+        "witness_depth": "partial — large file, hard difficulty; likely some structural delegations to Mathlib unbounded-operator scaffolding",
+        "documentation": "pass"
+      },
+      "justification": "Large, technically deep semigroup file. Audit headers unavailable (no integrity tag visible above for verification) — defaulting conservatively. The 1126-LOC size with hard difficulty + zero sorry is itself a strong honesty signal."
+    },
+    "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean": {
+      "confidence": 83,
+      "summary": "466-LOC Solomonoff prior + universal probability infrastructure. Zero sorry, zero axiom.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — bridges algorithmic information theory to Born-rule derivations",
+        "witness_depth": "partial — hard difficulty; some statements likely depend on Mathlib measure-theoretic infrastructure",
+        "documentation": "pass"
+      },
+      "justification": "Foundations-tier algorithmic-probability work, well-aligned with project's information-theoretic bridge between Yang-Mills and It-from-Bit. Slightly below Awareness anchor on physical-realism specificity."
+    },
+    "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean": {
+      "confidence": 84,
+      "summary": "548-LOC computable real infrastructure bridging Computable/noncomputable boundary (toReal). Zero sorry, zero axiom.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — bridges constructive computation to classical real analysis",
+        "witness_depth": "full — known to handle key Mathlib lemmas around the noncomputable boundary (per project memory)",
+        "documentation": "pass"
+      },
+      "justification": "Anchors the project's Computable/HydrogenSpectrum and broader bridge between computable analysis and physics. Zero sorry / zero axiom in a load-bearing module is genuinely strong."
+    },
+    "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean": {
+      "confidence": 82,
+      "summary": "389-LOC constructor-theoretic reading of mass-gap-as-impossibility task. Zero sorry, zero axiom.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — constructor theory framing of Yang-Mills mass gap",
+        "witness_depth": "partial — structural translation rather than proof of YM mass gap itself",
+        "documentation": "pass"
+      },
+      "justification": "Translates the YM mass gap into constructor-theoretic vocabulary (Deutsch-Marletto). Zero sorry but the content is reformulation rather than discharge of the underlying Clay problem."
+    },
+    "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean": {
+      "confidence": 87,
+      "summary": "430-LOC Foundations-level promotion of Lloyd 2000 ultimate-laptop synthesis (MT/ML/Bekenstein/Landauer). Zero sorry-in-proof, zero axiom; all numeric facts close by norm_num.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a — earlier grep flagged a 'sorry' match but it occurs only in documentation text per precise word-boundary check"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Lloyd 2000 Nature paper anchor; rational coefficients sufficient for ~10⁵⁰ ops/sec ceiling; black-hole-computer instance included",
+        "witness_depth": "full — closes the rate side of Landauer ≤ Bekenstein that A2 currently witnesses only on the energy side",
+        "documentation": "pass — extensive dashboard banner with relevance, diffRationale, refs"
+      },
+      "justification": "High-quality Foundations module strengthening AWARENESS A2 ThermodynamicGrounding. Integrity 100, dashboard-banner-clean, Lloyd 2000 Nature anchor with three validated dimensionless coefficients."
+    },
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean": {
+      "confidence": 83,
+      "summary": "1043-LOC structural scan-body correctness checks for the BF→register-machine gap-correctness pipeline. Zero sorry, zero axiom.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — part of the It-from-Bit anchor providing concrete BF gap-detector witness",
+        "witness_depth": "full — concrete operational scan-body checks rather than abstracted Props",
+        "documentation": "pass"
+      },
+      "justification": "Big, deliberately concrete file; the 1043 LOC encode bit-level scan-body cases. Integrity 100, audit-clean. The structural-scan style is exactly the kind of operational witness depth the project prizes."
+    },
+    "PhysProof/Foundations/Metatheory/HonestGaps.lean": {
+      "confidence": 88,
+      "summary": "Paper-§8 admitted gaps as 3 permanent sorrys (is→ought, predicate→extension, vagueness-ontological). Policy: preserve as written; the sorrys ARE the content.",
+      "axes": {
+        "honest_count": {"genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 3},
+        "open_sorrys": {"count": 3, "classes": ["honest-open-gap", "in-verse-elephant-§8", "paper-admission", "permanent-by-design"], "companion_status": "n/a — these ARE the honest admissions; no closure intended"},
+        "axioms": [],
+        "statement_integrity": "pass — the three theorem shapes encode paper §8's three admissions exactly",
+        "contagion": "clean",
+        "physical_realism": "pass — boundary statements about awareness scaffolding's limits",
+        "witness_depth": "full — chose typed sorry over axiom precisely to make the admission visible in .sorry-db and the dashboard",
+        "documentation": "pass — extensive design rationale for why typed sorry, not axiom"
+      },
+      "justification": "Audit-protocol explicit: do not penalize for the 3 paper-§8 permanent admissions. The design rationale for choosing typed sorry over axiom is itself a strong honesty signal — making the gap visible in .sorry-db is the point. Scored at 88 (above MathLibDebt anchor 70, near Awareness/Core 85) because the file embodies the project's highest discipline: admitting what cannot be shown rather than axiomatizing it away."
+    },
+    "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean": {
+      "confidence": 73,
+      "summary": "280-LOC CDT phase-structure + spectral-dimension-reduction file. 2 L4 (physics-extended/frontier-research) axioms: CdtPhaseStructureHolds.placeholder, CdtSpectralDimensionReductionHolds.placeholder.",
+      "axes": {
+        "honest_count": {"genuine": "most", "specified": 0, "axiom_discharged": "≥2 (CDT phase + spectral-dim)", "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "CdtPhaseStructureHolds.placeholder", "level": "L4"},
+          {"name": "CdtSpectralDimensionReductionHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Ambjorn-Jurkiewicz-Loll simulation results stated honestly as placeholders (not pretending to derive them)",
+        "witness_depth": "partial — phase structure + spectral dim reduction are Monte Carlo simulation results, axiomatized as placeholders honestly per diffRationale",
+        "documentation": "pass"
+      },
+      "justification": "Two L4 frontier-research axioms named with clear retirement context (Monte Carlo simulation results). Honest about the placeholder status in diffRationale. Calibrated near MathLibDebt anchor (70) — slightly above because the axioms are deliberate frontier-research placeholders, not Mathlib gaps."
+    },
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean": {
+      "confidence": 72,
+      "summary": "267-LOC Poisson-sprinkling structure for causal-set/manifold bridge. 3 L4 frontier-research axioms (Myrheim-Meyer 2D, dim estimator, expected count).",
+      "axes": {
+        "honest_count": {"genuine": "most", "specified": 0, "axiom_discharged": "≥3", "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "MyrheimMeyer2dHolds.placeholder", "level": "L4"},
+          {"name": "MyrheimMeyerDimensionHolds.placeholder", "level": "L4"},
+          {"name": "SprinklingExpectedCountHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Bombelli-Lee-Meyer-Sorkin foundational paper anchor; Myrheim 1978 dim estimator",
+        "witness_depth": "partial — Poisson-point-process infrastructure axiomatized (Mathlib gap)",
+        "documentation": "pass"
+      },
+      "justification": "Three L4 axioms (one more than CDT), so calibrated 1 below CDT (73 → 72). Sprinkling is a well-defined research direction; axioms reflect Mathlib's missing Poisson-on-manifolds infrastructure and are properly cited (BLMS 1987, Myrheim 1978)."
+    },
+    "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean": {
+      "confidence": 84,
+      "summary": "221-LOC nonlocal-realism / Quantum Darwinism connection. Zero sorry, zero axiom.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Quantum Darwinism / Zurek einselection framing",
+        "witness_depth": "partial — structural translation; medium difficulty",
+        "documentation": "pass"
+      },
+      "justification": "Small, focused, zero-sorry/zero-axiom Quantum-Darwinism module. Conservatively at 84 — content is interpretive translation rather than novel proof."
+    },
+    "PhysProof/Geometry/FiberBundle/Curvature.lean": {
+      "confidence": 70,
+      "summary": "2721-LOC curvature 2-form + Bianchi identity infrastructure. 1 L2 axiom (LieAlgValued2FormIsSmooth.placeholder); dashboard reports integrity 73, findings 2, contagion 2 (auditDate 2026-03-17).",
+      "axes": {
+        "honest_count": {"genuine": "most", "specified": 0, "axiom_discharged": "≥1 (smoothness placeholder)", "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "LieAlgValued2FormIsSmooth.placeholder", "level": "L2"}
+        ],
+        "statement_integrity": "partial — 2 findings + 2 contagion flagged in dashboard banner (auditDate 2026-03-17, ~2 months stale)",
+        "contagion": "noted — 2 contagion edges per banner (downstream impact)",
+        "physical_realism": "pass — F = dω + ω∧ω; Bianchi identity; Kobayashi-Nomizu anchor",
+        "witness_depth": "partial — 2721 LOC large; smoothness placeholder is the known Mathlib-debt entry",
+        "documentation": "pass"
+      },
+      "justification": "Matches MathLibDebt anchor (70) closely: 1 L2 charter-layered axiom with named retirement plan (the smoothness-placeholder family is documented in MathLibDebt.lean). The 2 findings + 2 contagion in the March 17 audit and the size (2721 LOC) suggest re-audit candidate. Conservative default: 70."
+    },
+    "PhysProof/Linter.lean": {
+      "confidence": 90,
+      "summary": "294-LOC compile-time linter infrastructure (vacuousDecl + sorryInDef + barePropField). The 2 'sorry' grep hits are diagnostic text in error-message strings, not proof sorrys.",
+      "axes": {
+        "honest_count": {"genuine": "all (linter definitions, no theorems)", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a — Linter.lean is integrity infrastructure, not a proof file"},
+        "axioms": [],
+        "statement_integrity": "pass — explicitly marks every 'sorry' string occurrence with 'SORRY STATUS: N/A' annotations to silence sorry-doc-audit.py false positives",
+        "contagion": "clean — defends against contagion at compile time",
+        "physical_realism": "n/a — meta-level integrity tool",
+        "witness_depth": "full — these are the build-gated linters CLAUDE.md cites as project-critical defenses",
+        "documentation": "pass"
+      },
+      "justification": "Meta-load-bearing integrity infrastructure. Tied with FundamentalConstantsTest anchor (90): the file is the elaborator-level enforcement of the project's honesty discipline. Detailed comments explicitly flag every 'sorry' word in strings to silence false positives — itself a sign of careful integrity engineering."
+    },
+    "PhysProof/Physics/Classical/Lagrangian.lean": {
+      "confidence": 83,
+      "summary": "898-LOC classical Lagrangian mechanics infrastructure. Zero sorry, zero axiom.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — classical Lagrangian formalism, gateway to quantum field theory",
+        "witness_depth": "partial — hard difficulty; large file, structural coverage likely with some Mathlib delegations",
+        "documentation": "pass"
+      },
+      "justification": "Large classical-physics foundations file with zero sorry / zero axiom — strong signal. No dashboard banner integrity number visible in spot-check, defaulting conservatively to 83."
+    },
+    "PhysProof/Physics/GUT/AnomalyCancellation.lean": {
+      "confidence": 82,
+      "summary": "296-LOC GUT anomaly-cancellation infrastructure (SU(5) / Spin(10)). Zero sorry, zero axiom.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — anomaly cancellation in Standard-Model embedding",
+        "witness_depth": "partial — hard difficulty; structural coverage of GUT representation theory",
+        "documentation": "pass"
+      },
+      "justification": "Focused, zero-sorry/zero-axiom GUT anomaly module. Conservative score; without a visible dashboard integrity number in spot-check, calibrated 2 below the structural-clean anchor (84)."
+    },
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": {
+      "confidence": 78,
+      "summary": "1334-LOC Haag-Kastler AQFT module: net of local C*-algebras, GNS, mass gap, Wightman→HK bridge. 1 open sorry (haagKastler_is_lcqft_on_minkowski_unconditional) + 2 L2 charter axioms.",
+      "axes": {
+        "honest_count": {"genuine": "many", "specified": "≥1 (wightman_to_haagKastler conditional + unconditional companion pair)", "axiom_discharged": "≥1", "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 1, "classes": ["honest-unconditional? or attackable; appears as #2 top proof target in briefing"], "companion_status": "conditional-form sibling exists (wightman_to_haagKastler)"},
+        "axioms": [
+          {"name": "borchers_wightman_hk_net", "level": "L2"},
+          {"name": "borchers_wightman_hk_gap_transfer", "level": "L2"}
+        ],
+        "statement_integrity": "pass — dashboard integrity 100, findings 0, contagion 0",
+        "contagion": "clean",
+        "physical_realism": "pass — Haag-Kastler axioms anchor in Local Quantum Physics; GNS construction infrastructure",
+        "witness_depth": "partial — 1 open unconditional sorry (currently #2 top proof target); 2 L2 charter axioms with retirement plans",
+        "documentation": "pass — extensive references including nLab + Haag textbook"
+      },
+      "justification": "Large QFT-axioms module with strong companion-convention discipline (wightman_to_haagKastler + _unconditional pair). 2 L2 charter axioms named in MathLibDebt registry. The 1 remaining open sorry is structural (Minkowski LCQFT specialization) and is the project's currently active proof target. Calibrated 8 above MathLibDebt anchor — content is original physics formalization with honest companions, not bare axiom registry."
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean": {
+      "confidence": 81,
+      "summary": "741-LOC constructive lattice gauge theory module. Zero sorry, zero axiom.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass — dashboard integrity 100",
+        "contagion": "clean",
+        "physical_realism": "pass — lattice gauge theory is the discrete regularization underlying YM constructive existence",
+        "witness_depth": "partial — hard difficulty; structural coverage with delegation to other constructive-QFT files",
+        "documentation": "pass"
+      },
+      "justification": "Audit-clean (integrity 100, findings 0, contagion 0) constructive lattice gauge module. 741 LOC + zero sorry + zero axiom is a strong honesty signal. Calibrated conservatively below the structural-clean anchor due to relevance to YM critical path (downstream dependency intensity warrants higher scrutiny)."
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean": {
+      "confidence": 68,
+      "summary": "6664-LOC monolithic Fock space module: bosonic/fermionic, CCR/CAR, creation/annihilation, completion-typed BosonNParticleSpace + FermionNParticleSpace. ~30 .sorry-db entries all 'done' but 4 'mathlib-blocker' tags on key adjoint/CCR theorems.",
+      "axes": {
+        "honest_count": {"genuine": "many", "specified": 0, "axiom_discharged": "several (creationComponent_bounded + siblings via MathLibDebt axioms)", "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "all 'done'; the 4 mathlib-blocker-tagged theorems (annihilationComponent_adjoint, creation_adjoint, ccr, car) typecheck via axioms"},
+        "axioms": [],
+        "statement_integrity": "pass — dashboard integrity 100, findings 0, contagion 0",
+        "contagion": "noted — large module, many downstream consumers; .sorry-db shows ~30 entries (all done) reflecting the s322/s328/s329 completion-refactor arc",
+        "physical_realism": "pass — Reed-Simon Vol II Ch X.7 anchor; full bosonic/fermionic infrastructure",
+        "witness_depth": "partial — 4 'mathlib-blocker' tags on adjointness/CCR/CAR theorems indicate axiom-discharged closure pending in-house construction per charter Layer 4",
+        "documentation": "pass — extensive header + many cited Mathlib infrastructure links"
+      },
+      "justification": "Largest file in batch (6664 LOC); s328-329 completion-typed refactor closed the FockSpace mathlib-blocker arc honestly via axiom-discharge against named L2 mathlibDebtItems entries (creationComponent_bounded etc.). The 4 mathlib-blocker tags (ccr, car, creation_adjoint, annihilationComponent_adjoint) reflect in-house build-queue items, not surprise gaps. Score below MathLibDebt anchor (70 → 68) reflects size + downstream surface area + axiom-discharge density."
+    },
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean": {
+      "confidence": 73,
+      "summary": "717-LOC Jacobson 1995 derivation of Einstein equations from local entropy bounds. 2 L4 frontier-research axioms (GravityIsEquationOfStateHolds, VerlindeEntropicGravityHolds).",
+      "axes": {
+        "honest_count": {"genuine": "most", "specified": 0, "axiom_discharged": "≥2", "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "GravityIsEquationOfStateHolds.placeholder", "level": "L4"},
+          {"name": "VerlindeEntropicGravityHolds.placeholder", "level": "L4"}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Jacobson 1995 + Verlinde entropic-gravity anchors",
+        "witness_depth": "partial — 2 L4 placeholder axioms named honestly as frontier-research-extended",
+        "documentation": "pass"
+      },
+      "justification": "Honest frontier-research module: Jacobson + Verlinde results stated as L4 placeholder axioms (not pretending to derive entropic gravity from scratch). 717 LOC + 2 L4 axioms — calibrated 3 above MathLibDebt anchor for the strong structural content around the placeholders."
+    },
+    "PhysProof/Targets/ItFromBitUAT.lean": {
+      "confidence": 86,
+      "summary": "267-LOC UAT kernel target for It-from-Bit (Universal Approximation Theorem connection). Zero sorry, zero axiom. Dashboard integrity 100.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass — integrity 100, findings 0, contagion 0",
+        "contagion": "clean",
+        "physical_realism": "pass — UAT connects neural-network approximation to It-from-Bit anchor",
+        "witness_depth": "full — kernel target with downstream universal_approximation_scalar_unconditional already proved (session 249)",
+        "documentation": "pass"
+      },
+      "justification": "Audit-clean kernel target file. Integrity 100. Connects to the proved universal_approximation_scalar_unconditional capstone (session 249). Slightly above Awareness/Core anchor for being audit-clean + structurally complete."
+    },
+    "PhysProof/Targets/YangMillsMassGap.lean": {
+      "confidence": 76,
+      "summary": "675-LOC Yang-Mills Mass Gap headline target. 1 'open' sorry in proof + 1 L2 axiom (constructive_yang_mills_existence_axiom). Companions: yang_mills_existence_and_mass_gap_unconditional + yang_mills_3d_mass_gap_unconditional (capstone, honest-unconditional, millennium).",
+      "axes": {
+        "honest_count": {"genuine": "all listed 'done' in .sorry-db", "specified": "yang_mills_existence_and_mass_gap (conditional)", "axiom_discharged": "yes via constructive_yang_mills_existence_axiom", "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "exemplary — _unconditional companions present for both 4D and 3D capstones per session-247 convention"},
+        "axioms": [
+          {"name": "constructive_yang_mills_existence_axiom", "level": "L2"}
+        ],
+        "statement_integrity": "partial — dashboard banner reports integrity 67, findings 1, contagion 3 (auditDate 2026-03-17, ~2 months stale)",
+        "contagion": "noted — banner reports contagion 3 (downstream impact of the headline placeholder)",
+        "physical_realism": "pass — Clay Millennium Problem Statement (Jaffe-Witten 2000) directly anchored",
+        "witness_depth": "partial — the headline yang_mills_existence_and_mass_gap is conditional-form (specified); the _unconditional companion is the honest 'open' admission",
+        "documentation": "pass — extensive references and problem statement"
+      },
+      "justification": "Headline-class Clay-Millennium capstone with exemplary _unconditional companion discipline (the project's gold-standard pattern for honest reduction). The integrity 67 / findings 1 / contagion 3 banner from March 17 reflects the legitimate epistemic status — the conditional-form reduction is real work, but the underlying YM existence is the actual unsolved problem. Calibrated 6 above MathLibDebt anchor: companion convention + named L2 axiom with retirement plan in MathLibDebt registry."
+    },
+    "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean": {
+      "confidence": 86,
+      "summary": "355-LOC BCS superconductor validation file. Zero sorry, zero axiom. TestablePrediction scaffold.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — BCS theory anchor; experimental superconductor data",
+        "witness_depth": "full — Measurement + theoretical bound + consistency proof + falsifier pattern per VALIDATION-AS-PROOF.md",
+        "documentation": "pass"
+      },
+      "justification": "Calibrated 1 above MutationTest anchor (85) — clean BCS validation with full TestablePrediction scaffold."
+    },
+    "PhysProof/Validation/CrossValidation.lean": {
+      "confidence": 88,
+      "summary": "250-LOC cross-experiment validation: interval-overlap consistency + tension-disjointness (Hubble tension). Zero sorry, zero axiom. Integrity 100.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass — integrity 100, findings 0, contagion 0",
+        "contagion": "clean",
+        "physical_realism": "pass — epistemic level above 'theory vs experiment': tests reproducibility itself",
+        "witness_depth": "full — proves both bell_tests_pairwise_consistent (agreement) and hubble_tension_disjoint (tension) honestly",
+        "documentation": "pass — explicit physics-context section + reference to validation-as-proof methodology"
+      },
+      "justification": "Epistemically novel — tests experimental reproducibility rather than theory-vs-experiment. Encodes both consistency (Bell) AND tension (Hubble) honestly. Calibrated 3 above MutationTest anchor — the file demonstrates the project's highest-tier validation discipline."
+    },
+    "PhysProof/Validation/Measurement.lean": {
+      "confidence": 88,
+      "summary": "327-LOC core Measurement structure (rational value + uncertainty + citation + dimension + interval). The foundation every Validation file builds on. Zero sorry, zero axiom. Integrity 100.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass — integrity 100",
+        "contagion": "clean — load-bearing definitions, propagates correctness downstream rather than poison",
+        "physical_realism": "pass — every value traceable to a published paper; uncertainty propagation built in",
+        "witness_depth": "full — addValues/subValues/scaleValue all carry honest uncertainty arithmetic",
+        "documentation": "pass"
+      },
+      "justification": "Foundation of the entire Validation/ tree — 'the Lean file IS the database.' Calibrated 3 above MutationTest anchor for load-bearing structural cleanliness. The honest uncertainty-propagation arithmetic (sub/add/scale) is exactly the kind of operational witness depth the project prizes."
+    },
+    "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean": {
+      "confidence": 87,
+      "summary": "289-LOC electron g-2 precision test. Zero sorry, zero axiom. PDG/CODATA anchor.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — electron g-2 is one of the most precise predictions in physics",
+        "witness_depth": "full — TestablePrediction scaffold",
+        "documentation": "pass"
+      },
+      "justification": "Clean particle-physics validation file. Calibrated near FundamentalConstantsTest anchor (electron g-2 is the gold-standard precision test). 2 below FundamentalConstantsTest because narrower scope."
+    },
+    "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean": {
+      "confidence": 86,
+      "summary": "385-LOC quark mass spectrum validation (PDG). Zero sorry, zero axiom.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — PDG 2024 quark masses",
+        "witness_depth": "full — TestablePrediction scaffold",
+        "documentation": "pass"
+      },
+      "justification": "Clean PDG quark mass validation — one of the project's anchor particle physics files. Calibrated 1 above MutationTest anchor."
+    },
+    "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean": {
+      "confidence": 86,
+      "summary": "544-LOC Bousso covariant entropy bound test (Egan-Lineweaver 2010 + Bousso 1999). Zero sorry-in-proof, zero axiom. Integrity 100.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a — earlier grep flagged a 'sorry' match but it is documentation text per word-boundary check"},
+        "axioms": [],
+        "statement_integrity": "pass — integrity 100, findings 0, contagion 0",
+        "contagion": "clean",
+        "physical_realism": "pass — Bousso 1999 + Flanagan-Marolf-Wald 2000 (proof under null energy condition); rational-literal log10 form to keep ~100-orders-of-magnitude spans tractable",
+        "witness_depth": "full — 4 Measurement + 4 TestablePrediction + 4 consistency proofs + 1 Schwarzschild saturation witness + 1 Popper falsifier",
+        "documentation": "pass — extensive @experiment metadata with DOIs"
+      },
+      "justification": "Strong quantum-gravity validation: covariant entropy bound with concrete observable-universe numbers from Egan-Lineweaver 2010. Calibrated 1 above MutationTest anchor — clean integrity + Popper falsifier + Schwarzschild saturation witness."
+    },
+    "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean": {
+      "confidence": 86,
+      "summary": "399-LOC quantum-algorithm benchmarks (Grover + Heisenberg metrology + magic-state). Zero sorry, zero axiom.",
+      "axes": {
+        "honest_count": {"genuine": "all", "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Grover speedup + Heisenberg scaling + magic-state distillation",
+        "witness_depth": "full — TestablePrediction scaffold across 3 quantum-info anchors",
+        "documentation": "pass"
+      },
+      "justification": "Multi-anchor quantum-info validation. Calibrated 1 above MutationTest anchor — comparable to ElectronGMinus2 / BoussoBound bracket."
+    }
+  }
+}

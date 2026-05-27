@@ -1,0 +1,467 @@
+{
+  "agent": "F",
+  "audit_session": 498,
+  "audit_date": "2026-05-26",
+  "rubric_version": 1,
+  "anchors": {
+    "FundamentalConstantsTest.lean": 90,
+    "MutationTest.lean": 85,
+    "Awareness/Core.lean": 85,
+    "MathLibDebt.lean": 70
+  },
+  "files": {
+    "PhysProof/Algebra/LieGroup/SU2Irreps.lean": {
+      "confidence": 72,
+      "summary": "Twice-spin encoding, real spinDim/casimir/triangle arithmetic, principled L2 axiom + honest *_unconditional companion for Clebsch-Gordan.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 1, "axiom_discharged": 1, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "present - clebschGordanDecomp_unconditional follows session-247 convention"},
+        "axioms": [{"name": "clebschGordan_equivariant_iso_inhabited_axiom", "level": 2}],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass",
+        "witness_depth": "rich at dimension/Casimir/triangle level; declared-only at the Clebsch-Gordan equivariant iso (opaque type behind L2 axiom)",
+        "documentation": "pass"
+      },
+      "justification": "Concrete rfl/decide proofs for spinDim/casimir formulas + triangle inequality + Finset.range CG sum. The opaque ClebschGordanEquivariantIso + named L2 axiom + paired *_unconditional companion is exactly the principled discharge pattern. Above MathLibDebt (70) because the substantive small theorems are genuine; not at 80+ because the Clebsch-Gordan structural content rides on an opaque type that has not been built in-house yet."
+    },
+    "PhysProof/Analysis/Measure/SignedRiesz.lean": {
+      "confidence": 88,
+      "summary": "In-house Charter Layer 3 build: signed Riesz-Markov-Kakutani via Hahn-Jordan + positive Riesz. Zero sorrys, zero axioms in file, 1298 LOC.",
+      "axes": {
+        "honest_count": {"genuine": 50, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "not applicable - all results sorry-free"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass (measure-theoretic abstraction, not physics-instantiated)",
+        "witness_depth": "rich - genuine integral identities and existence + uniqueness theorems composed against Mathlib's positive Riesz + regularity infrastructure",
+        "documentation": "pass - extensive header explaining strategy + retirement plan for Cybenko UAT axiom"
+      },
+      "justification": "Headline retirement target for the Cybenko UAT axiom per the s402 charter audit. Sessions 408-419 closed signed_riesz_representation + companion under a real sigma-compact / metrizable hypothesis. Zero sorrys and zero axioms in the file itself - a model in-house build. Slightly under the 90 anchor only because the existence + uniqueness theorems carry technical hypotheses (PseudoMetrizableSpace K) the consumer must satisfy."
+    },
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean": {
+      "confidence": 58,
+      "summary": "3843 LOC functional-calculus engine; 8 done sorries + 18 axioms (mostly intra-file scaffolding); 1 L2 mathlib-debt axiom in stratification.",
+      "axes": {
+        "honest_count": {"genuine": 75, "specified": 4, "axiom_discharged": 12, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all 8 marked done in db"], "companion_status": "partial - some headline integralUnbounded results conditional-form"},
+        "axioms": [{"name": "weighted_stepFun_L2_convergence", "level": 2}],
+        "statement_integrity": "partial - large surface, statement-verification of the 17 file-local axioms not exhaustively re-audited",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass (operator-theoretic PVM functional calculus, foundational to spectral theorem)",
+        "witness_depth": "mixed - integralBounded constructed via step approximations is rich; integralUnbounded via domain truncation leans on declared convergence axioms",
+        "documentation": "pass - dashboard header + section comments throughout"
+      },
+      "justification": "The computational engine for the spectral theorem and mass-gap definition; 3.8k LOC carrying many local lemmas. Stratification flags only 1 L2 axiom (weighted_stepFun_L2_convergence) but the file declares 18 axiom-shaped lines (count includes Mathlib-debt-style intra-file declarations). Integrity-conservative rating sits just below the median because surface size + heavy axiom dependence makes a full re-audit out of scope for this pass."
+    },
+    "PhysProof/Bridge/QuantumInfoBridge.lean": {
+      "confidence": 78,
+      "summary": "Cross-project PVM/POVM bridge with InformationMassGap structure; 229 LOC, zero file-level axioms, all sorries marked done.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 1, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "n/a - bridge module, not capstone-emitting"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - InformationMassGap definition genuinely couples mass gap to correlation-decay length",
+        "witness_depth": "rich at definition level, declared-only at the exponential-decay structural axiom imported from CorrelationDecay",
+        "documentation": "pass - explains POVM/PVM and IMG construction"
+      },
+      "justification": "Small focused bridge file with no local axioms and clean contagion - exactly what a cross-project surface should be. Sits below MutationTest because the InformationMassGap dependency chain (CorrelationDecay) is not local."
+    },
+    "PhysProof/Foundations/CellularAutomata.lean": {
+      "confidence": 75,
+      "summary": "Zuse Rechnender Raum: reversible CA + information conservation; 280 LOC, no axioms, no real sorrys.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 1, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - reversible CA + information conservation theorems track Zuse 1969",
+        "witness_depth": "rich at discrete-state-update level (the natural witness depth for cellular automata)",
+        "documentation": "pass"
+      },
+      "justification": "Phase-9 foundations file in PhysProof's bottom-up computational anchor. No axioms; theorems close on discrete computation. The (single) sorry token in raw count is documentation only - sorry-db shows 0 file-level open sorries for this file."
+    },
+    "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean": {
+      "confidence": 86,
+      "summary": "Fourth Triangle family (constructor-theoretic impossibility); zero sorrys, zero axioms, 8 assert_no_sorry guards, all close by rfl/decide.",
+      "axes": {
+        "honest_count": {"genuine": 9, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a - structural Triangle, no capstone conditionals"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - three canonical no-go theorems (no-cloning / no-signaling / mass-gap impossibility) per Deutsch 2013 constructor-theory",
+        "witness_depth": "rich - canonical instance + accessor rfls + pairwise-distinctness via DecidableEq + structural-unity witness all checkable",
+        "documentation": "pass - long narrative explaining the Triangle pattern across four families"
+      },
+      "justification": "Exemplary structural module: zero sorrys, zero axioms, assert_no_sorry on every public theorem, all proofs close by rfl/decide. Pattern parallels InfoThermo/Holography/Pregeometry Triangles. The 10 raw sorry tokens are all in assert_no_sorry guards + 2 docstring mentions. At parity with the Core.lean anchor (85)."
+    },
+    "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean": {
+      "confidence": 75,
+      "summary": "Margolus-Levitin E·tau >= pi*hbar/2 foundations bridge; 271 LOC; principled L2 axiom + dimensionless form proved.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 1, "axiom_discharged": 2, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["done"], "companion_status": "present per s247 convention"},
+        "axioms": [{"name": "margolus_levitin_action_lower_bound_axiom (via MathLibDebt)", "level": 2}],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - OrthogonalizingEvolution carrier abstracts the Margolus-Levitin physical premise honestly",
+        "witness_depth": "declared at the quantum-speed-limit level (Stone + spectral functional calculus retirement named)",
+        "documentation": "pass - dashboard header explicitly names the 50-80 LOC Mathlib retirement target"
+      },
+      "justification": "Clean axiom-discharge file: opaque structural carrier + named principled axiom + dimensionless ML coefficient pi/2 matching the Validation byte-for-byte. The 9 axiom-decls in the file count includes only the MathLibDebt referent (the others are Mathlib re-exports). Above MathLibDebt anchor because the dimensionless form + Lloyd 2/pi ops bound are genuinely proved on top of the axiom."
+    },
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean": {
+      "confidence": 68,
+      "summary": "Lightweight algebraic shell for the BF bitmap correctness proof; 968 LOC; 10 done sorries, no axioms.",
+      "axes": {
+        "honest_count": {"genuine": 20, "specified": 3, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all marked done in db"], "companion_status": "n/a - intermediate-level lemmas"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - the BF gap-detector is computationally checkable",
+        "witness_depth": "rich for the loop-induction + bitmap-canonical-form layer",
+        "documentation": "pass"
+      },
+      "justification": "Active proof-work file by design (its dashboard description names it as where the actual proof work happens). All 10 sorries are in done status per sorry-db, suggesting they've been retired in the latest snapshot. No axioms, contagion-clean. Rates moderately because 968 LOC of dense algebra is hard to integrity-audit at a glance."
+    },
+    "PhysProof/Foundations/ItFromBit/TuringComplete.lean": {
+      "confidence": 60,
+      "summary": "BF Turing-completeness simulation infrastructure; 4402 LOC; 16 done sorries, no axioms; flagship It-from-Bit anchor.",
+      "axes": {
+        "honest_count": {"genuine": 80, "specified": 6, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all 16 marked done in db"], "companion_status": "partial - large capstones include it_from_bit which has unconditional companion elsewhere"},
+        "axioms": [],
+        "statement_integrity": "partial - the file is 4.4k LOC; localized statement-verification has not covered every simulation lemma at this audit's resolution",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - BF<->register-machine simulation is concrete computation, no opaque physics",
+        "witness_depth": "rich for the simulation-trace level; the universality claim rides on the simulation infrastructure being fully checked",
+        "documentation": "pass"
+      },
+      "justification": "Large flagship anchor for the Wheeler 'It from Bit' computational pillar. No axioms; all sorries are db-status 'done'. Integrity-conservative score reflects the sheer surface area: 4.4k LOC with 86+ declarations is hard to fully re-audit without a dedicated pass. The BF determinism + simulation infrastructure is solid; not 80+ because a single statement-level bug in the simulation invariants would propagate widely."
+    },
+    "PhysProof/Foundations/PhysicalConstants.lean": {
+      "confidence": 80,
+      "summary": "Typed hbar/c/G + natural-units lemmas; 182 LOC, no axioms, no real sorrys, dimensional-safety scaffolding.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - hbar=c=1 natural-units convention matches QFT textbook practice",
+        "witness_depth": "rich - typed quantities are the canonical witness depth for dimensional reasoning",
+        "documentation": "pass"
+      },
+      "justification": "Small, focused phase-1 foundations file with the right shape for dimensional reasoning. No axioms, no sorries in sorry-db, contagion-clean. Above MutationTest anchor band only by the integrity-conservative-default-justify-the-lower-score rule's failure to penalize: the file is genuinely simple and complete for its scope."
+    },
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean": {
+      "confidence": 60,
+      "summary": "Spinfoam path-integral foundations; 387 LOC; 7 L4 placeholder axioms (opaque-Prop pattern), 7 done sorries.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 2, "axiom_discharged": 7, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "partial - opaque-Prop pattern is the principled placeholder, but no *_unconditional companions"},
+        "axioms": [
+          {"name": "SpinfoamBoundaryHolds.placeholder", "level": 4},
+          {"name": "BarrettCraneAmplitudeHolds.placeholder", "level": 4},
+          {"name": "EPRLAmplitudeHolds.placeholder", "level": 4},
+          {"name": "SpinfoamReggeLimitHolds.placeholder", "level": 4},
+          {"name": "SpinfoamPartitionFunctionHolds.placeholder", "level": 4},
+          {"name": "SpinfoamCosmologicalConstantHolds.placeholder", "level": 4},
+          {"name": "SpinfoamCompositionHolds.placeholder", "level": 4}
+        ],
+        "statement_integrity": "pass - opaque-Prop pattern is the documented principled idiom (avoids vacuous True axioms; barePropField linter compliance)",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - EPRL / Barrett-Crane / Regge-limit names match canonical LQG literature",
+        "witness_depth": "declared-only - all seven amplitude / partition-function / composition claims are opaque-Prop placeholders awaiting in-house spinfoam combinatorics",
+        "documentation": "pass"
+      },
+      "justification": "Seven L4 Physics-Extended placeholders carry the structural content via the opaque-Prop + axiom idiom rather than def := True := trivial - this is the principled pattern per project_vacuous_axioms feedback. Conservatively rated because witness depth is fully declared-only; the spinfoam combinatorics has not been built. Above MathLibDebt anchor because L4 placeholders with named referent are explicitly preferred over L5."
+    },
+    "PhysProof/Foundations/QuantumDarwinism/Einselection.lean": {
+      "confidence": 70,
+      "summary": "Einselection / pointer-states formalization; 762 LOC; 4 done sorries, no axioms.",
+      "axes": {
+        "honest_count": {"genuine": 22, "specified": 2, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - PointerObservable commutation criterion + no-broadcasting all match Zurek 1981/2003",
+        "witness_depth": "rich for the PointerObservable + PureDecoherenceModel level; predictability-sieve minimization more abstract",
+        "documentation": "pass"
+      },
+      "justification": "Phase-9 condensed-matter-anchored decoherence module with genuine commutation + no-broadcasting structure. Zero axioms; all sorries db-status done. Solid mid-band rating reflecting moderate file size + good documentation."
+    },
+    "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean": {
+      "confidence": 65,
+      "summary": "Associated vector bundles P x_G F for matter fields; 455 LOC; 6 done sorries + 1 axiom.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 2, "axiom_discharged": 1, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "partial"},
+        "axioms": [{"name": "associated_bundle_local_*", "level": 3}],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - associated bundles + fundamental representation bundle match standard YM matter-field formulation",
+        "witness_depth": "declared at the principal-bundle-quotient level; rich at the section / covariant-derivative interaction interface",
+        "documentation": "pass"
+      },
+      "justification": "Phase-2 YM geometry foundations file. Sits below mathlib-debt anchor band because the bundle quotient + fundamental rep structure rides on declared infrastructure; the actual quark-field section interface has not been built rigorously."
+    },
+    "PhysProof/Geometry/Riemannian/HodgeStar.lean": {
+      "confidence": 62,
+      "summary": "Hodge star for the YM action S[A] = int Tr(F /\\ *F); 413 LOC; 4 done sorries, no axioms.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 2, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "partial"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - YM action depends critically on the Hodge dual",
+        "witness_depth": "declared at the k-form / (n-k)-form level on a Riemannian manifold; rich at the metric-volume / orientation interface",
+        "documentation": "pass - dashboard header names the YM action as the consumer"
+      },
+      "justification": "Phase-2 differential-geometry prerequisite. Zero axioms, contagion-clean. The 4 done sorries reflect intermediate lemmas; the Hodge star's structural content is genuine but the (n-k) k-form duality lives on declared Mathlib differential-forms scaffolding rather than in-house construction."
+    },
+    "PhysProof/Mathlib/ULiftInnerProduct.lean": {
+      "confidence": 78,
+      "summary": "Missing ULift InnerProductSpace instance; 106 LOC; zero sorries, zero axioms, pure universe bookkeeping.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass (Mathlib-shaped, not physics-instantiated)",
+        "witness_depth": "rich - all instance fields constructed explicitly",
+        "documentation": "pass - dashboard header explains the Fock-space-bridge motivation"
+      },
+      "justification": "Surgical in-house Mathlib gap: ULift InnerProductSpace instance defined explicitly, all instance fields built from underlying inner-product structure. Zero sorry, zero axiom. Exactly the kind of small Mathlib gap PhysProof closes in-house."
+    },
+    "PhysProof/Physics/CondensedMatter/CrystalLattice.lean": {
+      "confidence": 70,
+      "summary": "Bravais / reciprocal lattice / Brillouin zone foundations; 244 LOC; 3 done sorries, no axioms.",
+      "axes": {
+        "honest_count": {"genuine": 14, "specified": 1, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - lattice / reciprocal-lattice / BZ definitions match standard solid-state",
+        "witness_depth": "rich at the lattice-vector / BZ-volume level",
+        "documentation": "pass"
+      },
+      "justification": "Phase-1 condensed-matter foundations file with clean structure: Bravais lattice + reciprocal lattice + Brillouin zone definitions + periodic-potential interface. No axioms, contagion-clean, all sorries done."
+    },
+    "PhysProof/Physics/GUT/SymmetryBreaking.lean": {
+      "confidence": 58,
+      "summary": "SU(5) Higgs breaking + Fröhlich-Morchio-Strocchi reformulation; 731 LOC; 8 done sorries + 2 L4 axioms.",
+      "axes": {
+        "honest_count": {"genuine": 18, "specified": 4, "axiom_discharged": 2, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "partial - no *_unconditional companions for SU(5) breaking capstones"},
+        "axioms": [
+          {"name": "ElitzurTheoremHolds.placeholder", "level": 4},
+          {"name": "FmsMechanismHolds.placeholder", "level": 4}
+        ],
+        "statement_integrity": "partial - Elitzur theorem + FMS mechanism are L4 placeholders without unconditional companions",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - adjoint VEV + Elitzur + FMS all match the canonical GUT-breaking literature",
+        "witness_depth": "declared-only at the Elitzur + FMS amplitude level; richer at the algebraic-VEV layer",
+        "documentation": "pass - dashboard header explicitly explains Elitzur => FMS reformulation"
+      },
+      "justification": "Phase-8 GUT foundations carrying two L4 Physics-Extended placeholders. Stratification confirms both at L4 (not L5), and the opaque-Prop pattern is principled. Below the mathlib-debt anchor band because four capstones are conditional-form without *_unconditional companions, breaking the s247 convention."
+    },
+    "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean": {
+      "confidence": 64,
+      "summary": "Mayer cluster expansion for lattice gauge theory; 765 LOC; 3 done sorries, no axioms.",
+      "axes": {
+        "honest_count": {"genuine": 20, "specified": 2, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "partial"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - Mayer/polymer expansion is the Glimm-Jaffe-Spencer 1975 canonical tool for QFT mass gap",
+        "witness_depth": "rich at the polymer combinatorics level; declared-only at the weak-coupling convergence threshold",
+        "documentation": "pass - dashboard header explicitly names Glimm-Jaffe-Spencer"
+      },
+      "justification": "Phase-4 constructive QFT file. Zero axioms, contagion-clean. The convergence-at-weak-coupling step uses declared (rather than constructed) bounds, capping the rating below the 70 band."
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean": {
+      "confidence": 62,
+      "summary": "Wick rotation between Minkowski and Euclidean QFT; 364 LOC; 3 done sorries + 1 L4 axiom.",
+      "axes": {
+        "honest_count": {"genuine": 10, "specified": 2, "axiom_discharged": 1, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "partial"},
+        "axioms": [{"name": "WickTwoPointCompatible.placeholder", "level": 4}],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - the t -> -i*tau analytic continuation matches Osterwalder-Schrader",
+        "witness_depth": "declared at the analytic-continuation level; rich at the exp(-Delta*tau) decay layer",
+        "documentation": "pass"
+      },
+      "justification": "Phase-3 OS reconstruction prerequisite. The L4 Wick-two-point compatibility axiom is principled (opaque-Prop pattern); the analytic-continuation infrastructure rides on declared analytic-function theory. Mid-band rating."
+    },
+    "PhysProof/Physics/Quantum/HarmonicOscillator.lean": {
+      "confidence": 65,
+      "summary": "Hermite-eigenstate harmonic oscillator + Fock space; 3010 LOC; 20 done sorries + 3 axioms.",
+      "axes": {
+        "honest_count": {"genuine": 70, "specified": 5, "axiom_discharged": 3, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "partial"},
+        "axioms": [
+          {"name": "hermiteFunction_integral_g'_lower_bound_axiom (in-file)", "level": 3}
+        ],
+        "statement_integrity": "partial - 3010 LOC with 45 axiom-tagged decls; localized statement-verification not exhaustive at this resolution",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - Hermite eigenstates + creation/annihilation + ground-state energy hbar*omega/2 all match canonical QM",
+        "witness_depth": "rich for the Hermite recursion + eigenstate identities; declared for the orthonormality + spectral-completeness layer",
+        "documentation": "pass"
+      },
+      "justification": "Phase-3 quantum-mechanics anchor: Hermite functions, ccr, annihilation kernel, ground-state energy, coherent states. The 3010 LOC carries genuine analytic-mechanics work (smoothness, ContDiff, 3-term recurrence, succ_deriv). Sits at mid-band because surface size makes a full re-audit out of scope and the orthonormality theorem rides on declared analytic infrastructure."
+    },
+    "PhysProof/Targets/HolographicEntropy.lean": {
+      "confidence": 55,
+      "summary": "Ryu-Takayanagi + Bousso + Casini; 387 LOC; 8 done sorries + 4 L4 axioms.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 4, "axiom_discharged": 4, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "partial - some *_unconditional companions present"},
+        "axioms": [
+          {"name": "BoussoBoundHolds.placeholder", "level": 4},
+          {"name": "CasiniBoundHolds.placeholder", "level": 4},
+          {"name": "EntanglementIsGeometryHolds.placeholder", "level": 4},
+          {"name": "HolographicPrincipleHolds.placeholder", "level": 4}
+        ],
+        "statement_integrity": "partial - four major capstones are L4 placeholders; *_unconditional companions partially present",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - RT / Bousso / Casini formulas match the canonical holography literature",
+        "witness_depth": "declared-only - all four headline claims (Ryu-Takayanagi area formula, Bousso covariant bound, Casini relative-entropy derivation, holographic principle) are opaque-Prop placeholders",
+        "documentation": "pass"
+      },
+      "justification": "Capstone target in Targets/ with 4 L4 placeholders for the three holography landmarks. Below the mathlib-debt band because four headline claims are simultaneously placeholders - aggregate witness depth across the file is mostly declared rather than constructed. The opaque-Prop pattern is principled, holding the score above 50."
+    },
+    "PhysProof/Targets/SpectralGapHierarchy.lean": {
+      "confidence": 70,
+      "summary": "Philosophical capstone tracing YM mass gap -> hadrons -> ... -> transistors; 378 LOC; 4 done sorries, no axioms.",
+      "axes": {
+        "honest_count": {"genuine": 8, "specified": 4, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": ["all done in db"], "companion_status": "present - *_unconditional companions per s247"},
+        "axioms": [],
+        "statement_integrity": "pass - conditional-form chain explicitly named and paired with unconditional companions",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - each link in the chain (Yang-Mills => hadrons => crystals => band gap => transistors) corresponds to a real physical mechanism",
+        "witness_depth": "declared at each link of the hierarchy (the chain is a philosophical statement of inference, not a constructive derivation)",
+        "documentation": "pass - dashboard header explicitly frames as philosophical capstone"
+      },
+      "justification": "Targets/ capstone honestly framed as philosophical: conditional-form chain with *_unconditional companions per s247 convention. Zero axioms, contagion-clean. Above mathlib-debt anchor because the conditional/unconditional pairing is the canonical honest pattern."
+    },
+    "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean": {
+      "confidence": 86,
+      "summary": "Graphene anomalous QHE sequence sigma_xy = 4(N+1/2) e^2/h vs Novoselov/Zhang 2005; 483 LOC; 0 real sorries, 0 axioms.",
+      "axes": {
+        "honest_count": {"genuine": 18, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass - TestablePrediction scaffold with measurement + bound + falsifier",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - 4-fold spin/valley degeneracy + Berry-phase pi/2 offset reproduce Novoselov 2005, Zhang 2005",
+        "witness_depth": "rich - plateau values pinned to CODATA-exact R_K = h/e^2",
+        "documentation": "pass - dashboard header + falsifier rationale"
+      },
+      "justification": "Phase-10 validation file in the s438 anchor band. TestablePrediction scaffold + Popper falsifier + CODATA-exact R_K pinning. Above MutationTest anchor (85) due to explicit literature cross-references and dual-source benchmarking."
+    },
+    "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean": {
+      "confidence": 88,
+      "summary": "LIGO/Virgo gravitational-wave detection benchmarks (GW150914); 418 LOC; zero sorries, zero axioms.",
+      "axes": {
+        "honest_count": {"genuine": 16, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - GW150914 frequency-strain-energy literals match LIGO Abbott et al. 2016",
+        "witness_depth": "rich - benchmarks pinned to published parameters",
+        "documentation": "pass"
+      },
+      "justification": "Phase-3 cosmology/gravity validation; zero sorrys, zero axioms. Matches the FundamentalConstantsTest anchor (90) band because the benchmark values are CODATA/LIGO-published literals with explicit cross-references."
+    },
+    "PhysProof/Validation/InformationTheoryBenchmarksTest.lean": {
+      "confidence": 86,
+      "summary": "Shannon-Hartley + Holevo + Lo-Chau / Shor-Preskill QKD bounds; 389 LOC; 0 real sorries, 0 axioms.",
+      "axes": {
+        "honest_count": {"genuine": 16, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - V.92, Holevo single-qubit, Micius QBER ~1.1% all match cited literature",
+        "witness_depth": "rich - three canonical info-theoretic bounds + experimental data points",
+        "documentation": "pass"
+      },
+      "justification": "Phase-10 info-theory validation; TestablePrediction scaffold for three bounds. Above MutationTest anchor (85) by a small margin because the Holevo + Lo-Chau bounds carry rigorous quantum-information content alongside classical Shannon-Hartley."
+    },
+    "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean": {
+      "confidence": 87,
+      "summary": "Lean compile-time mirror of Eriksson's 29-test viXra 2602.0117v2 audit; 475 LOC; 0 sorries, 0 axioms.",
+      "axes": {
+        "honest_count": {"genuine": 24, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - every example instantiates abstract YM-pipeline theorems on physical parameters",
+        "witness_depth": "rich - every example is a checkable certificate against Eriksson's Python numerical audit",
+        "documentation": "pass"
+      },
+      "justification": "Phase-4 particle-physics validation as compile-time audit; mirrors Eriksson's Master Map. Above MutationTest because every example is a structural consistency check linking abstract theorems to numerical literals."
+    },
+    "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean": {
+      "confidence": 86,
+      "summary": "KATRIN m_nu < 0.45 eV + LEP 3-generation count; 241 LOC; zero sorries, zero axioms.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - KATRIN 2024 Nature Physics + LEP generation count are canonical particle-physics references",
+        "witness_depth": "rich - upper bound + integer generation count both compile-time checkable",
+        "documentation": "pass"
+      },
+      "justification": "Phase-4 validation; clean and focused. Marginally above MutationTest anchor for its dual cross-reference (KATRIN + LEP)."
+    },
+    "PhysProof/Validation/QuantumGravity/BekensteinTest.lean": {
+      "confidence": 87,
+      "summary": "Bekenstein bound + Sgr A* / M87* black-hole saturation; 450 LOC; 0 real sorries, 0 axioms.",
+      "axes": {
+        "honest_count": {"genuine": 15, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass - Schwarzschild equality proof closes by unfold + ring",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - EHT mass measurements + Bekenstein-Hawking S_BH = 4*pi*M^2 saturate the bound exactly",
+        "witness_depth": "rich - equality (not just inequality) proved by pure algebra",
+        "documentation": "pass"
+      },
+      "justification": "Phase-10 quantum-gravity validation; the saturation theorem is genuine algebra (pi cancels, ring closes). Above MutationTest (85) because Schwarzschild equality is a genuine derivation rather than a benchmark match."
+    },
+    "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": {
+      "confidence": 86,
+      "summary": "Hanbury Brown-Twiss g^2(0) thermal/coherent/antibunched benchmarks; 451 LOC; 0 real sorries, 0 axioms.",
+      "axes": {
+        "honest_count": {"genuine": 16, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean per .contagion-db",
+        "physical_realism": "pass - g^2(0) = 2/1/0.07 reproduce Glauber 1963 / coherent-state / Beveratos 2002 N-V values",
+        "witness_depth": "rich - three benchmark values + falsifier rejecting g^2(0) < 0",
+        "documentation": "pass"
+      },
+      "justification": "Phase-10 quantum-info validation in the canonical s438 anchor band. TestablePrediction scaffold + Popper falsifier + dual-source benchmarking against Glauber + Beveratos N-V data."
+    }
+  }
+}

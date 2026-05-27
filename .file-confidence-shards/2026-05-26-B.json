@@ -1,0 +1,458 @@
+{
+  "agent": "B",
+  "audit_session": 498,
+  "audit_date": "2026-05-26",
+  "rubric_version": 1,
+  "files": {
+    "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": {
+      "confidence": 82,
+      "summary": "Large (1446 LOC) MatrixLieGroup foundations with 15 theorems, 0 sorrys, 0 axioms, broad SU(N)/U(N) coverage.",
+      "axes": {
+        "honest_count": 85,
+        "open_sorrys": 95,
+        "axioms": 90,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level: gauge group infrastructure used downstream; concrete matrix manipulations rather than placeholder Props",
+        "documentation": "pass"
+      },
+      "justification": "Sorry-free file with substantial 1446-LOC mathematics covering matrix Lie groups SU(N), SO(N), U(N). No project-level axioms introduced, 15 theorems sit at intended witness depth. Slightly below anchor 85 because the LieAlgebra/group connection rests on Mathlib infrastructure rather than full in-house exponential/log construction."
+    },
+    "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean": {
+      "confidence": 78,
+      "summary": "Gaussian measure construction (863 LOC) with 15 theorems, no sorrys, no project axioms, supports OS reconstruction path.",
+      "axes": {
+        "honest_count": 82,
+        "open_sorrys": 95,
+        "axioms": 85,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level for Bochner integral over Gaussian; some downstream specializations remain placeholder Props in the constructive QFT capstone path",
+        "documentation": "pass"
+      },
+      "justification": "Healthy intermediate-tier file: 15 theorems, 0 sorrys, 0 axioms. Some structural definitions stand at the typed-signature level for downstream OS reconstruction; the witness depth is honest about what is constructed (finite-dimensional Gaussian) vs assumed at the boundary. Documentation header explicit."
+    },
+    "PhysProof/Analysis/UnboundedOperator/Adjoint.lean": {
+      "confidence": 88,
+      "summary": "Hellinger-Toeplitz, le_adjoint_adjoint, and 5 more theorems on adjoints of unbounded operators; sorry-free.",
+      "axes": {
+        "honest_count": 92,
+        "open_sorrys": 92,
+        "axioms": 95,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level: adjoint domain handling correct, symmetric vs self-adjoint distinction enforced",
+        "documentation": "pass"
+      },
+      "justification": "584 LOC of nontrivial unbounded-operator theory — Hellinger-Toeplitz is the hardest #1-failure-mode theorem in formal QM. All 7 theorems sorry-free. Slightly above MutationTest anchor because operator-domain handling is well executed at intended depth."
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean": {
+      "confidence": 80,
+      "summary": "Massive (2960 LOC) spectral theorem development with 17 theorems, no sorrys, no axioms.",
+      "axes": {
+        "honest_count": 82,
+        "open_sorrys": 95,
+        "axioms": 85,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "PVM integration and unitary one-parameter group reflect the Stone-theorem road; some intermediate steps rely on Mathlib unboundedness scaffolding",
+        "documentation": "pass"
+      },
+      "justification": "Long workhorse file. 0 sorrys, 0 axioms, 17 theorems give measured progress on Stone's theorem + spectral resolution. The size (2960 LOC) carries some risk of subtle gaps not detected by detectors; integrity-conservative default puts it below SpectralTheorem-anchor adjacent score."
+    },
+    "PhysProof/Foundations/Awareness/A4Invariance.lean": {
+      "confidence": 85,
+      "summary": "A4 invariance theorem under benchmark revision, single sorry-free theorem closed session 309.",
+      "axes": {
+        "honest_count": 95,
+        "open_sorrys": 95,
+        "axioms": 95,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level: structural property of AWARENESS A4 condition under measurement updates",
+        "documentation": "pass"
+      },
+      "justification": "Small (188 LOC), focused, 1 theorem, sorry-free, no axioms. Anchored at Core.lean level — same family (Awareness/), structurally tight, documented and recently closed (session 309). Maintains parity with Core.lean anchor at 85."
+    },
+    "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean": {
+      "confidence": 80,
+      "summary": "Finite-dim spectral theorem in computable analysis layer; 19 theorems, 894 LOC, sorry-free.",
+      "axes": {
+        "honest_count": 85,
+        "open_sorrys": 95,
+        "axioms": 90,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level for finite-dim; bridges computable to noncomputable across toReal boundary",
+        "documentation": "pass"
+      },
+      "justification": "Sorry-free finite-dim spectral file with 19 theorems. Bridges computable/noncomputable layers honestly. Solid foundational building block."
+    },
+    "PhysProof/Foundations/Convention.lean": {
+      "confidence": 92,
+      "summary": "Metric signature, Levi-Civita, sign conventions; 3 theorems, 0 sorrys, 0 axioms, 233 LOC of pure bookkeeping.",
+      "axes": {
+        "honest_count": 98,
+        "open_sorrys": 98,
+        "axioms": 98,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level: matrix signature, symm, square=I all proved",
+        "documentation": "pass"
+      },
+      "justification": "Cleanest possible foundation file: sign conventions, Minkowski metric properties, all 3 theorems proved. No risk, no axioms, integrity 100/contagion 0 in dashboard metadata. Above FundamentalConstantsTest anchor because nothing is at frontier depth."
+    },
+    "PhysProof/Foundations/ItFromBit/Compiler.lean": {
+      "confidence": 86,
+      "summary": "BF compiler glue, 392 LOC, no sorrys, no theorems (definitions + native_decide checks).",
+      "axes": {
+        "honest_count": 92,
+        "open_sorrys": 95,
+        "axioms": 95,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level: pure List BFInstruction transformers, native_decide sanity",
+        "documentation": "pass"
+      },
+      "justification": "Computable compiler glue with pure transformers and native_decide sanity checks. The one 'sorry' match was in a docstring; actual file is sorry-free. Documentation strong."
+    },
+    "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean": {
+      "confidence": 70,
+      "summary": "Hardware-faithfulness bridging BF abstract semantics to silicon; 2 theorems, 121 LOC.",
+      "axes": {
+        "honest_count": 75,
+        "open_sorrys": 95,
+        "axioms": 85,
+        "statement_integrity": "partial",
+        "contagion": "clean",
+        "physical_realism": "partial",
+        "witness_depth": "declared-level: HardwareSpec is an abstract spec; faithful execution is asserted, not constructed",
+        "documentation": "pass"
+      },
+      "justification": "Short scaffolding file claiming hardware-software bridge. Real witness depth is intentionally shallow (HardwareSpec is a typed spec, not a model). Integrity-conservative default — the philosophical claim is bigger than the formal content. Good documentation acknowledges this."
+    },
+    "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean": {
+      "confidence": 78,
+      "summary": "Paper-§5 five-to-four correspondence theorem; 6 theorems all rfl-exhibited, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 85,
+        "open_sorrys": 95,
+        "axioms": 95,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-level: bijection holds by construction; content is in the exhibit docstrings, not the rfl proofs (paper acknowledges this explicitly)",
+        "documentation": "pass"
+      },
+      "justification": "Honest 'tautology of construction' acknowledged by paper §5 and CLAUDE.md. 6 theorems formally checked, but witness depth is declared — the phenomenon mapping is defined to make the bijection hold. Score reflects honesty about that vs. the substantive nature of the result."
+    },
+    "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean": {
+      "confidence": 62,
+      "summary": "Rideout-Sorkin classical sequential growth model, 3 theorems, 1 L4 axiom, 1 axiom-discharged theorem.",
+      "axes": {
+        "honest_count": 65,
+        "open_sorrys": 90,
+        "axioms": 60,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "partial",
+        "witness_depth": "declared-level: rideoutSorkinClassification is axiom-discharged against RideoutSorkinClassificationHolds.placeholder (L4 physics-extended)",
+        "documentation": "pass"
+      },
+      "justification": "Pregeometry module with 1 L4 frontier axiom and 1 axiom-discharged theorem (rideoutSorkinClassification). Honest about depth via opaque+axiom pattern. Lower confidence because the headline classification result rests on a single named placeholder rather than constructive proof."
+    },
+    "PhysProof/Foundations/Pregeometry/Triangle.lean": {
+      "confidence": 82,
+      "summary": "Pregeometric Triangle structure (causal-set, spin-network, LQC-bounce) with 14 theorems, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 88,
+        "open_sorrys": 95,
+        "axioms": 92,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level: Triangle structure (3 vertices) shared 'minimum discrete quantum ≥ 1' role formalized",
+        "documentation": "pass"
+      },
+      "justification": "Triangle pattern session 280–281 module: 14 theorems, sorry-free, no axioms. Witnesses the structural pattern across three physics families with a meaningful shared role. Documentation strong."
+    },
+    "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean": {
+      "confidence": 72,
+      "summary": "Quantum Darwinism redundancy / mutual information plateau; 4 theorems, 595 LOC, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 78,
+        "open_sorrys": 95,
+        "axioms": 88,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "partial",
+        "witness_depth": "declared-to-intended: redundancy plateau and mutual-information bounds are at the right type but some bounds are typed-signature stubs",
+        "documentation": "pass"
+      },
+      "justification": "Solid mid-tier file. 4 theorems for a long file suggests definitional-heavy. No sorrys/axioms is good; some scaffolding around plateau still at declared depth. Integrity-conservative — physical realism not fully fleshed out for plateau."
+    },
+    "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean": {
+      "confidence": 60,
+      "summary": "Very short (111 LOC) gauge quotient stub with 0 theorems, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 70,
+        "open_sorrys": 95,
+        "axioms": 95,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "partial",
+        "witness_depth": "declared-level: definitions only, no theorem content yet",
+        "documentation": "partial"
+      },
+      "justification": "Skeletal file: no theorems, just type-level definitions for gauge quotient. Honest about scope but content-light. Integrity-conservative default lowers confidence given zero proven obligations."
+    },
+    "PhysProof/Mathlib/IteratedTensor.lean": {
+      "confidence": 86,
+      "summary": "Iterated tensor product infrastructure, 1413 LOC, 45 theorems, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 90,
+        "open_sorrys": 95,
+        "axioms": 95,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level: full iterated tensor construction with universal property",
+        "documentation": "pass"
+      },
+      "justification": "Solid 45-theorem in-house Mathlib-style supplement. Sorry-free, no axioms, broad coverage. The in-house construction directly feeds Fock-space and gauge-group infrastructure per the charter."
+    },
+    "PhysProof/Physics/Classical/Noether.lean": {
+      "confidence": 80,
+      "summary": "Noether's theorem (classical), 769 LOC, 4 theorems, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 85,
+        "open_sorrys": 95,
+        "axioms": 92,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level for classical Noether; quantum Noether is downstream",
+        "documentation": "pass"
+      },
+      "justification": "Classical Noether well-developed: 4 theorems in 769 LOC indicates definition-heavy file with substantive conservation-law content. Sorry-free, axiom-free."
+    },
+    "PhysProof/Physics/GUT/GeorgiGlashow.lean": {
+      "confidence": 77,
+      "summary": "Georgi-Glashow SU(5) GUT, 10 theorems, 623 LOC, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 82,
+        "open_sorrys": 95,
+        "axioms": 88,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level for SU(5) structure; particle content embedding formalized",
+        "documentation": "pass"
+      },
+      "justification": "Healthy GUT file: 10 theorems on Georgi-Glashow SU(5), sorry-free. Physical realism captured at the structural level (charge assignments, embeddings)."
+    },
+    "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean": {
+      "confidence": 78,
+      "summary": "OS axioms with hasMassGap definition; 5 theorems, 812 LOC, no open sorrys (the 1 match was in a docstring).",
+      "axes": {
+        "honest_count": 82,
+        "open_sorrys": 92,
+        "axioms": 88,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level for OS axiom structure; reconstruction is in MassGapFromOS.lean downstream",
+        "documentation": "pass"
+      },
+      "justification": "Core OS-axioms module. 5 theorems, sorry-free in source (one 'sorry' string is in a comment). Defines the framework cleanly; downstream reconstruction theorems live elsewhere."
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean": {
+      "confidence": 72,
+      "summary": "Constructive RG flow scaffolding, 6 theorems, 594 LOC, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 78,
+        "open_sorrys": 95,
+        "axioms": 90,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "partial",
+        "witness_depth": "declared-to-intended mix: RG flow definitions in place, fixed-point existence is structural rather than constructed",
+        "documentation": "pass"
+      },
+      "justification": "Constructive RG infrastructure: 6 theorems for ~600 LOC. Honest about scope — fixed points / beta function shapes at declared depth, no axioms. Frontier physics so integrity-conservative."
+    },
+    "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean": {
+      "confidence": 70,
+      "summary": "Epstein-Glaser causal perturbation theory scaffolding, 3 theorems, 375 LOC.",
+      "axes": {
+        "honest_count": 75,
+        "open_sorrys": 95,
+        "axioms": 92,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "partial",
+        "witness_depth": "declared-level for causal splitting / inductive renormalization; the heavy lifting lives downstream",
+        "documentation": "pass"
+      },
+      "justification": "Foundational scaffolding for Epstein-Glaser; 3 theorems honest about being declarative. No sorrys/axioms is good but witness depth is the scaffolding level."
+    },
+    "PhysProof/Physics/Quantum/WheelerDeWitt.lean": {
+      "confidence": 58,
+      "summary": "Wheeler-DeWitt with 6 frontier L4 axioms + 6 theorems (3 axiom-discharged); short (281 LOC) for that ambition.",
+      "axes": {
+        "honest_count": 60,
+        "open_sorrys": 80,
+        "axioms": 50,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "partial",
+        "witness_depth": "declared-level: 3 of 6 theorems (wdw_vs_stone, page_wootters_mechanism, hartle_hawking_no_boundary) axiom-discharge against L4 placeholders",
+        "documentation": "pass"
+      },
+      "justification": "Honest scaffolding of frontier quantum cosmology: 6 L4 placeholder axioms with 3 axiom-discharged theorems. Each opaque+axiom is principled (visible to #print axioms) but the headline results rest on those placeholders. Statement integrity passes; physical realism partial. Lower confidence reflects axiom-heaviness."
+    },
+    "PhysProof/Targets/MassGapFromOS.lean": {
+      "confidence": 75,
+      "summary": "Yang-Mills capstone via OS reconstruction; 695 LOC, 10 theorems including unconditional companion, sorry-free source.",
+      "axes": {
+        "honest_count": 80,
+        "open_sorrys": 90,
+        "axioms": 85,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "declared-to-intended: ymOSTheory sorry-free, ym_exponential_decay millennium-adjacent (now closed per docstring), unconditional companion present",
+        "documentation": "pass"
+      },
+      "justification": "Yang-Mills OS-reconstruction module on the critical Clay path. The 1 'sorry' match in grep is in the diffRationale comment; the file itself satisfies assert_no_sorry for ymOSTheory and 10+ named declarations. Solid documentation. Slightly below anchor because the witness depth on the millennium-adjacent theorems is the load-bearing question."
+    },
+    "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean": {
+      "confidence": 82,
+      "summary": "Casimir + QHE Validation file; 6 theorems, 290 LOC, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 88,
+        "open_sorrys": 95,
+        "axioms": 92,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level: TestablePrediction scaffold with measurement + bound + consistency + Popper falsifier",
+        "documentation": "pass"
+      },
+      "justification": "Validation/ template followed cleanly — measurement, theoretical bound, consistency proof, Popper falsifier. 6 theorems, sorry-free. Close to MutationTest anchor (85) and FundamentalConstantsTest anchor (90)."
+    },
+    "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean": {
+      "confidence": 84,
+      "summary": "EHT M87/SgrA* black-hole shadow validation; 12 theorems, 449 LOC, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 88,
+        "open_sorrys": 95,
+        "axioms": 92,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level: 12 theorems give multi-aspect coverage of EHT shadow measurements",
+        "documentation": "pass"
+      },
+      "justification": "Strong Validation file with 12 theorems covering EHT shadow predictions across both M87 and SgrA*. Sorry-free, axiom-free, follows TestablePrediction scaffold."
+    },
+    "PhysProof/Validation/Falsifiability.lean": {
+      "confidence": 90,
+      "summary": "Popper falsifiability pattern via modus tollens; 2 theorems, 165 LOC, dashboard integrity 100/contagion 0.",
+      "axes": {
+        "honest_count": 95,
+        "open_sorrys": 98,
+        "axioms": 98,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level: thin wrapper around mt, fully proved",
+        "documentation": "pass"
+      },
+      "justification": "Tight, fully realized module: 2 theorems via direct mt application, sorry-free, integrity 100 per dashboard metadata. Anchors falsifiability across the Validation/ suite. At FundamentalConstantsTest anchor level."
+    },
+    "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean": {
+      "confidence": 80,
+      "summary": "Page-Wootters time-emergence validation; 11 theorems, 454 LOC, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 85,
+        "open_sorrys": 95,
+        "axioms": 90,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level: 11 theorems formalize page-wootters predictions vs Moreva 2014 measurement",
+        "documentation": "pass"
+      },
+      "justification": "Strong Validation file: 11 theorems on page-wootters time emergence, Moreva 2014 reference. Sorry-free, axiom-free. Approaches MutationTest anchor level."
+    },
+    "PhysProof/Validation/ParticlePhysics/GUTTest.lean": {
+      "confidence": 75,
+      "summary": "GUT proton-decay validation; only 1 theorem, 162 LOC, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 80,
+        "open_sorrys": 95,
+        "axioms": 92,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level for single proton-lifetime bound vs SK observation",
+        "documentation": "pass"
+      },
+      "justification": "Minimal but valid Validation file: 1 theorem on SK proton-lifetime bound vs SU(5) prediction. Sorry-free and axiom-free, but small theorem count limits confidence below larger Validation siblings."
+    },
+    "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean": {
+      "confidence": 86,
+      "summary": "Top-quark mass and width validation; 10 theorems, 318 LOC, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 92,
+        "open_sorrys": 95,
+        "axioms": 95,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level: PDG 2024 top mass + width consistency + falsifier",
+        "documentation": "pass"
+      },
+      "justification": "Dense Validation file: 10 theorems for 318 LOC, mass + width + decays + Tevatron/LHC cross-references. Strong PDG grounding. Approaches FundamentalConstantsTest anchor at 90."
+    },
+    "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean": {
+      "confidence": 80,
+      "summary": "LQC big-bounce validation; 11 theorems, 374 LOC, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 85,
+        "open_sorrys": 95,
+        "axioms": 90,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level for LQC bounce density bound predictions",
+        "documentation": "pass"
+      },
+      "justification": "Solid Quantum-Gravity Validation file: 11 theorems for big-bounce critical density predictions, sorry-free, axiom-free. Aligns with Pregeometry Triangle's LQC vertex."
+    },
+    "PhysProof/Validation/QuantumInfo/TeleportationTest.lean": {
+      "confidence": 78,
+      "summary": "Quantum teleportation fidelity validation; 4 theorems, 232 LOC, 0 sorrys, 0 axioms.",
+      "axes": {
+        "honest_count": 85,
+        "open_sorrys": 95,
+        "axioms": 92,
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "intended-level for teleportation fidelity bounds vs experimental F ≈ 0.85+",
+        "documentation": "pass"
+      },
+      "justification": "Smaller Validation file: 4 theorems on quantum teleportation fidelity, sorry-free, axiom-free. Below MutationTest anchor because theorem count is modest, but structure is correct."
+    }
+  }
+}

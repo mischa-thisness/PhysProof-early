@@ -1,0 +1,488 @@
+{
+  "agent": "D",
+  "audit_session": 498,
+  "audit_date": "2026-05-26",
+  "rubric_version": 1,
+  "files": {
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": {
+      "confidence": 72,
+      "summary": "SO(n)/SU(n) connectivity + center finiteness + simple-Lie-group classification scaffold; 10 L3 axioms for G_2/E_8 type-and-instance carriers.",
+      "axes": {
+        "honest_count": {"genuine": "many", "specified": 0, "axiom_discharged": 5, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a (status=done)"},
+        "axioms": [
+          {"name": "G_2", "level": 3}, {"name": "E_8", "level": 3},
+          {"name": "instTopologicalSpaceG_2", "level": 3}, {"name": "instGroupG_2", "level": 3},
+          {"name": "instT2SpaceG_2", "level": 3}, {"name": "instCompactSimpleLieGroupG_2", "level": 3},
+          {"name": "instTopologicalSpaceE_8", "level": 3}, {"name": "instGroupE_8", "level": 3},
+          {"name": "instT2SpaceE_8", "level": 3}, {"name": "instCompactSimpleLieGroupE_8", "level": 3}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean (per .sorry-db all done)",
+        "physical_realism": "pass",
+        "witness_depth": "G_2/E_8 carriers declared via axiom (no concrete construction); SU(n)/SO(n) machinery proper",
+        "documentation": "pass"
+      },
+      "justification": "3321 LOC. .sorry-db lists 5 entries — all status=done (mathlib-blocker class retired via in-house). 10 mathlib-debt axioms instantiating G_2/E_8 as opaque carriers — honest L3 axiom posture. 14 assert_no_sorry guards. Below MathLibDebt anchor (70) for the type-carrier-as-axiom posture; above for the genuine SU(n)/SO(n) Lie content."
+    },
+    "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean": {
+      "confidence": 80,
+      "summary": "1512 LOC min-max principle development; 28 theorems including base/step lemmas of Courant-Fischer.",
+      "axes": {
+        "honest_count": {"genuine": 26, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "finite-dim base + induction step both proved; intermediate-k blocked on courant_fischer_intermediate_k_axiom upstream (lives in MathLibDebt, not here)",
+        "documentation": "pass"
+      },
+      "justification": "Substantive Hermitian min-max content. Both flagged sorry-db entries (base + step) marked done. Only 2 assert_no_sorry guards but that's modest given count of theorems; the file is anchor for spectral-theory uses cited in s396 truncation_eigenvalue retirement."
+    },
+    "PhysProof/Analysis/UnboundedOperator/Basic.lean": {
+      "confidence": 78,
+      "summary": "Foundational unbounded-operator extensionality and constructors; small focused module.",
+      "axes": {
+        "honest_count": {"genuine": 9, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full at the basic-ext level it covers",
+        "documentation": "pass"
+      },
+      "justification": "296 LOC, 1 sorry-db entry (ext, done). Foundational building block consumed downstream by StonesTheorem and Wightman work. 2 assert_no_sorry guards."
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": {
+      "confidence": 78,
+      "summary": "Stone's theorem with reverse direction sorry-free in-house and forward direction discharged against named L2 mathlib-debt axiom.",
+      "axes": {
+        "honest_count": {"genuine": 49, "specified": 0, "axiom_discharged": 1, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "stones_theorem_unconditional present (honest-unconditional)"},
+        "axioms": [{"name": "stones_theorem_bijection_nontrivial_axiom", "level": 2}],
+        "statement_integrity": "pass",
+        "contagion": "clean (per .sorry-db all done; transitive sorry comments noted but tagged appropriately)",
+        "physical_realism": "pass",
+        "witness_depth": "reverse direction sorry-free in-house, forward via single named L2 axiom; honest companion present",
+        "documentation": "pass — diffRationale block extensive"
+      },
+      "justification": "2651 LOC. 14 sorry-db entries — all status=done. Substantial spectral-measure machinery (~200 lines sorry-free for the reverse direction explicitly noted in docs). 18 assert_no_sorry guards. Honest-unconditional capstone companion convention respected. Single named mathlib-debt axiom retains honest visibility."
+    },
+    "PhysProof/Foundations/Awareness/FixedPoint.lean": {
+      "confidence": 82,
+      "summary": "Kleene SRT anchor for AWARENESS paper §7 V2 — distinguishes representability (A1) from fixed-point claim; companion convention respected.",
+      "axes": {
+        "honest_count": {"genuine": 2, "specified": 0, "axiom_discharged": 1, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "explicit _unconditional companion at declared witness"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — paper §7 distinct from §A1 explicitly",
+        "witness_depth": "declared (stub interp); INTENDED witness routed through Mathlib SRT + ItFromBit bridge documented",
+        "documentation": "pass — explicit V1→V2 audit motivation, witness-depth note"
+      },
+      "justification": "137 LOC, 1 sorry-db done. Companion convention exemplary — both conditional and _unconditional close at DECLARED witness level after s314 retirement; INTENDED witness explicitly named in docstring. Near Awareness/Core (85) since smaller scope and similar discipline."
+    },
+    "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean": {
+      "confidence": 78,
+      "summary": "Neural gap-detection bridge with Hermitian eigenvalue continuity axiom; 1831 LOC substantial computable-analysis content.",
+      "axes": {
+        "honest_count": {"genuine": 37, "specified": 0, "axiom_discharged": 2, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a (no .sorry-db entries)"},
+        "axioms": [{"name": "hermitian_eigenvalues_continuous", "level": 2}],
+        "statement_integrity": "pass",
+        "contagion": "clean — not present in .sorry-db",
+        "physical_realism": "pass",
+        "witness_depth": "small-n cases concretely; continuity axiomatized at general-n",
+        "documentation": "pass"
+      },
+      "justification": "1831 LOC, 20 assert_no_sorry guards, named L2 axiom with explicit retirement plan in docstring. Conservative score given the size and single substantial axiom carrying provable Mathlib lemma."
+    },
+    "PhysProof/Foundations/Holography/AreaTheorem.lean": {
+      "confidence": 86,
+      "summary": "Hawking 1971 area theorem witnessed via GW150914 mass-squared arithmetic; zero sorrys, zero axioms.",
+      "axes": {
+        "honest_count": {"genuine": 11, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — explicit M_f² > M_1² + M_2² physical content",
+        "witness_depth": "full at the arithmetic-witness level; 62.2² > 36² + 29² closes by norm_num",
+        "documentation": "pass — extensive dashboard block, full Hawking 1971 / LIGO-Virgo 2016 / Isi 2020 citations"
+      },
+      "justification": "284 LOC, 0 sorrys (zero in .sorry-db, none in source), 0 axioms. Strong physics anchor (s276–s278 holographic triangle 4th vertex). At Awareness/Core (85) tier — clean closed module, well-cited."
+    },
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean": {
+      "confidence": 84,
+      "summary": "Frame-condition shard of BF gap-detector correctness; scan-loop pointwise preservation proofs split from Computation module.",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — BF execution semantics",
+        "witness_depth": "full at frame-condition level",
+        "documentation": "pass"
+      },
+      "justification": "190 LOC, 0 sorrys, 0 axioms. Surgical split from GapCorrectnessComputation to reduce native_decide compile pressure (exit 134 mitigation). Clean self-contained subsidiary."
+    },
+    "PhysProof/Foundations/ItFromBit/ItFromBit.lean": {
+      "confidence": 78,
+      "summary": "Philosophical capstone: hasGap_iff proved; it_from_bit meta-theorem closed pending gap-detector correctness.",
+      "axes": {
+        "honest_count": {"genuine": 3, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "honest convention (paper-anchored)"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean — sorry-db entry done; status changes since s306",
+        "physical_realism": "pass — Wheeler's thesis literalised",
+        "witness_depth": "full at the FiniteSpectrum decidability witness",
+        "documentation": "pass — Wheeler reference + Cubitt-Perez-Garcia-Wolf etc."
+      },
+      "justification": "357 LOC, 1 sorry-db done. The grep-counted 'sorry' tokens are in docstrings narrating the proof history. 1 assert_no_sorry. Headline capstone for the bottom-up direction; honest documentation of remaining provable-vs-stated distinction."
+    },
+    "PhysProof/Foundations/Metatheory/Soundness.lean": {
+      "confidence": 70,
+      "summary": "Lean4Lean metatheorem axioms + kernel→BF bridge; 6 L2 axioms reference upstream Lean4Lean proofs.",
+      "axes": {
+        "honest_count": {"genuine": 1, "specified": 0, "axiom_discharged": 3, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "IsDefEq", "level": 2}, {"name": "IsDefEq.closedN'", "level": 2},
+          {"name": "IsDefEq.weakN", "level": 2}, {"name": "IsDefEq.isType", "level": 2},
+          {"name": "IsDefEq.uniq", "level": 2}, {"name": "typeCheck_sound", "level": 2}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean (per .sorry-db all done)",
+        "physical_realism": "pass — kernel/BF bridge",
+        "witness_depth": "stated at metatheoretic level via L2 mathlib-debt axioms referencing Lean4Lean (Carneiro 2024)",
+        "documentation": "pass — full Lean4Lean reference"
+      },
+      "justification": "499 LOC, 3 sorry-db entries all done, 6 L2 axioms with explicit Lean4Lean PR references. At MathLibDebt anchor (70) for the axiom-heavy posture — honest L2 mathlib-debt with named external proofs."
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean": {
+      "confidence": 68,
+      "summary": "Causal-set faithful embedding; Hauptvermutung + Malament + Kleitman-Rothschild stated as L4 placeholder axioms.",
+      "axes": {
+        "honest_count": {"genuine": 2, "specified": 0, "axiom_discharged": 3, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "axiom-discharged tagged"},
+        "axioms": [
+          {"name": "HauptvermutungHolds.placeholder", "level": 4},
+          {"name": "MalamentTheoremHolds.placeholder", "level": 4},
+          {"name": "KleitmanRothschildHolds.placeholder", "level": 4}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "axiom-discharged — sorry-db tagged",
+        "physical_realism": "pass — explicit Malament 1977 + Bombelli-Meyer references",
+        "witness_depth": "DECLARED: type signatures pin frontier-research conjectures; INTENDED: actual proofs require Lorentzian-geometry Mathlib infrastructure not yet present",
+        "documentation": "pass"
+      },
+      "justification": "221 LOC. 3 sorry-db entries done via axiom-discharge against 3 L4 placeholders. 3 assert_no_sorry guards. Below MathLibDebt anchor (70) because three L4 placeholder axioms for conjecture-level claims (Hauptvermutung is an open conjecture) put the file in the lower band of axiom-discharged status. Documentation is good."
+    },
+    "PhysProof/Foundations/Probability/MartinLofRandomness.lean": {
+      "confidence": 76,
+      "summary": "Martin-Löf randomness + Schnorr's theorem direction + Kraft counting; 783 LOC, schwerpunkt on incompressibility bridge.",
+      "axes": {
+        "honest_count": {"genuine": 36, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass — flagged S statements all done",
+        "contagion": "clean (sorry-db done)",
+        "physical_realism": "pass — quantum randomness ↔ algorithmic randomness bridge",
+        "witness_depth": "Schnorr ← direction proved; → vacuously stated honestly",
+        "documentation": "pass — Martin-Löf 1966 + Schnorr 1971 + Li-Vitanyi references"
+      },
+      "justification": "783 LOC, 3 sorry-db entries all done. 0 axioms. No assert_no_sorry guards (modest tooling), but extensive content and clean .sorry-db. Conservative due to lack of guards relative to size."
+    },
+    "PhysProof/Foundations/ReversibleComputation.lean": {
+      "confidence": 76,
+      "summary": "Fredkin gate bijection + Bennett reversibility; Landauer↔Bennett pairing.",
+      "axes": {
+        "honest_count": {"genuine": 9, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean (sorry-db done)",
+        "physical_realism": "pass — Bennett 1973 / Fredkin-Toffoli 1982",
+        "witness_depth": "Fredkin bijectivity full; Bennett reversibility statement-level",
+        "documentation": "pass"
+      },
+      "justification": "339 LOC, 1 sorry-db done. 1 assert_no_sorry. Reversible-computing thermodynamic complement to Landauer cleanly stated."
+    },
+    "PhysProof/Geometry/FiberBundle/KillingForm.lean": {
+      "confidence": 84,
+      "summary": "Killing form on su(3) Cartan plane; three pinned values via direct computation, no sorrys/axioms.",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — explicit Mercedes-star Cartan story, normalisation discussion",
+        "witness_depth": "full at Cartan-plane level; non-Cartan diagonal explicitly NOT covered (honest in doc)",
+        "documentation": "pass — explicit 'what this file does NOT yet do' section"
+      },
+      "justification": "153 LOC, 0 sorrys, 0 axioms. Self-contained brick for s468 iter B. Honest about non-Cartan gap. No assert_no_sorry guard but small focused module so the gap is structural rather than a hygiene issue."
+    },
+    "PhysProof/Mathlib/SchurHadamard.lean": {
+      "confidence": 80,
+      "summary": "Verbatim backport of Mathlib PR #37297 Schur product theorem for Hadamard product.",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "n/a (pure math backport)",
+        "witness_depth": "full — verbatim upstream",
+        "documentation": "pass — PR cite + retirement plan"
+      },
+      "justification": "189 LOC, 0 sorrys, 0 axioms. Mathlib PR #37297 verbatim by TJHeeringa. Clean utility backport with explicit retirement plan. No assert_no_sorry guards but the file's status is transient by design."
+    },
+    "PhysProof/Physics/CondensedMatter/BandGap.lean": {
+      "confidence": 82,
+      "summary": "Band gap = mass gap bridge with SSH + silicon instantiations; eigenspace projection + finite-dim PVM.",
+      "axes": {
+        "honest_count": {"genuine": 7, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean (sorry-db all done)",
+        "physical_realism": "pass — SSH + silicon instantiations explicit",
+        "witness_depth": "full at finite-dim SSH; declared at L²-Bloch",
+        "documentation": "pass"
+      },
+      "justification": "983 LOC, 5 sorry-db done. 5 assert_no_sorry guards. Milestone module identifying HasBandGap with HasMassGap. Eigenspace projection + finite-dim PVM substantive non-trivial content."
+    },
+    "PhysProof/Physics/GUT/Spin10Model.lean": {
+      "confidence": 70,
+      "summary": "Spin(10) GUT model with 6 L3 axioms for the carrier; Baez-Huerta commutativity proved as milestone.",
+      "axes": {
+        "honest_count": {"genuine": 4, "specified": 0, "axiom_discharged": 1, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [
+          {"name": "Spin10", "level": 3}, {"name": "Spin10.instGroup", "level": 3},
+          {"name": "Spin10.instTopologicalSpace", "level": 3},
+          {"name": "Spin10.instCompactSimpleLieGroup", "level": 3},
+          {"name": "inclSU5_Spin10", "level": 3}, {"name": "inclPS_Spin10", "level": 3}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean (baez_huerta_commutative done)",
+        "physical_realism": "pass — Baez-Huerta + Pati-Salam alignment",
+        "witness_depth": "DECLARED via opaque-carrier axioms; INTENDED via Mathlib Lie-group classification (large lift)",
+        "documentation": "pass"
+      },
+      "justification": "305 LOC, 1 sorry-db entry (baez_huerta_commutative, milestone-tagged, done). 6 L3 type-and-inclusion axioms. At MathLibDebt anchor (70) for the opaque-carrier axiom posture; honest GUT structural content above the carrier."
+    },
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean": {
+      "confidence": 75,
+      "summary": "OS reconstruction theorem with mass-gap and nontriviality; 1996 LOC, single L2 axiom for the heaviest theorem.",
+      "axes": {
+        "honest_count": {"genuine": 35, "specified": 0, "axiom_discharged": 1, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "OS_reconstruction_unconditional + OS_massGap_implies_Wightman_massGap_unconditional present (honest-unconditional capstones)"},
+        "axioms": [{"name": "os_reconstruction_with_mass_gap_and_nontriviality_axiom", "level": 2}],
+        "statement_integrity": "pass",
+        "contagion": "transitive-sorry guards noted in source — sorry-db all done",
+        "physical_realism": "pass — Osterwalder-Schrader full reconstruction",
+        "witness_depth": "deep — OS theory → Hilbert space → time semigroup → Hamiltonian → Wightman; some transitive dependencies on Mathlib gaps explicitly tagged",
+        "documentation": "pass — substantial inline narrative"
+      },
+      "justification": "1996 LOC, 13 sorry-db entries all done. 29 assert_no_sorry guards (notably skipped on transitive-sorry items per BosonNParticleSpace dependency). Honest companions for the two capstones. Single named L2 axiom for the central reconstruction theorem. Substantial OS development."
+    },
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean": {
+      "confidence": 74,
+      "summary": "Thermodynamic-limit existence + OS+gap preservation; 3 mathlib-debt axioms (L2/L3) for limit kernel + cluster + temperedness.",
+      "axes": {
+        "honest_count": {"genuine": 22, "specified": 0, "axiom_discharged": 1, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "_unconditional companions for all three preservation theorems"},
+        "axioms": [
+          {"name": "mathlib_debt_limit_kernel_weak_star", "level": 2},
+          {"name": "mathlib_debt_limit_cluster_decomposition", "level": 3},
+          {"name": "mathlib_debt_limit_temperedness", "level": 3}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "clean (sorry-db all done)",
+        "physical_realism": "pass — Schwinger functions, OS-preservation under thermodynamic limit",
+        "witness_depth": "DECLARED via three named mathlib-debt axioms; INTENDED is in-house construction per Yang-Mills charter",
+        "documentation": "pass"
+      },
+      "justification": "1360 LOC, 10 sorry-db entries all done. 10 assert_no_sorry guards. Three named axioms in transparent mathlib-debt posture with explicit retirement plans. Honest _unconditional companions for the three preservation theorems."
+    },
+    "PhysProof/Physics/Quantum/BekensteinBound.lean": {
+      "confidence": 82,
+      "summary": "Bekenstein bound S ≤ 2πRE with positivity + FiniteSpectrum constraint; Landauer/Bekenstein duality for It-from-Bit.",
+      "axes": {
+        "honest_count": {"genuine": 9, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean (not in .sorry-db)",
+        "physical_realism": "pass — explicit Bekenstein 1981 + Casini 2008 + Bousso 1999",
+        "witness_depth": "full at the inequality + FiniteSpectrum constraint level",
+        "documentation": "pass"
+      },
+      "justification": "333 LOC, 0 sorrys, 0 axioms. Clean inequality formalization with positivity via Real.pi_pos. No assert_no_sorry guards but small size and zero sorry-db footprint. Documentation extensive."
+    },
+    "PhysProof/Targets/DigitalPhysicsBootstrap.lean": {
+      "confidence": 76,
+      "summary": "Digital physics target: universe_is_typechecker sorry-free + kernel→BF simulation + it_from_bit_not_LHV closed s450.",
+      "axes": {
+        "honest_count": {"genuine": 16, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "it_from_bit_not_LHV_unconditional closed s450"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean (sorry-db all done)",
+        "physical_realism": "pass — Wheeler + Bell + Landauer ensemble",
+        "witness_depth": "universe_is_typechecker capstone sorry-free; kernel_simulable_by_bf remaining is genuine Gödel-encoding step (tracked)",
+        "documentation": "pass"
+      },
+      "justification": "949 LOC, 2 sorry-db entries done (notably it_from_bit_not_LHV_unconditional closed s450). 2 assert_no_sorry guards. The grep-counted sorry tokens are docstring discussion. Headline target with clean status."
+    },
+    "PhysProof/Targets/PregeometryTarget.lean": {
+      "confidence": 67,
+      "summary": "Pregeometry target capstone — 6 L4 placeholder axioms discharging 6 thesis theorems; 6 _unconditional companions present.",
+      "axes": {
+        "honest_count": {"genuine": 12, "specified": 0, "axiom_discharged": 6, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "6 honest-unconditional companions tagged (one per placeholder)"},
+        "axioms": [
+          {"name": "PregeometryThesisHolds.placeholder", "level": 4},
+          {"name": "BitsToGeometryHolds.placeholder", "level": 4},
+          {"name": "GeometryToGravityHolds.placeholder", "level": 4},
+          {"name": "GravityToMatterHolds.placeholder", "level": 4},
+          {"name": "BootstrapHolds.placeholder", "level": 4},
+          {"name": "UniverseBitCountBoundHolds.placeholder", "level": 4}
+        ],
+        "statement_integrity": "pass",
+        "contagion": "axiom-discharged tagged across the board",
+        "physical_realism": "pass — Wheeler's bootstrap ensemble",
+        "witness_depth": "DECLARED via 6 L4 placeholders; INTENDED requires substantial in-house pregeometry development",
+        "documentation": "pass"
+      },
+      "justification": "463 LOC, 12 sorry-db entries done (6 conditional axiom-discharged + 6 honest-unconditional companions). 12 assert_no_sorry guards. Honest companion convention respected exemplarily for 6 separate L4 placeholders — but the L4 axiom density itself pulls below the MathLibDebt anchor."
+    },
+    "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean": {
+      "confidence": 86,
+      "summary": "Condensed-matter classics validation; 20 theorems + 5 defs, zero sorrys.",
+      "axes": {
+        "honest_count": {"genuine": 25, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean (not in .sorry-db)",
+        "physical_realism": "pass — TestablePrediction scaffold",
+        "witness_depth": "full — pass/fail rfl",
+        "documentation": "pass"
+      },
+      "justification": "569 LOC, 0 sorrys, 0 axioms. Empirical-grounding module per s273 Validation/ rhythm. Domain expansion target."
+    },
+    "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean": {
+      "confidence": 86,
+      "summary": "Classical-tests + pulsar-timing-array validation; clean Measurement structure.",
+      "axes": {
+        "honest_count": {"genuine": 11, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — explicit PTA / classical-GR-test references",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "300 LOC, 0 sorrys, 0 axioms. Clean TestablePrediction instantiations."
+    },
+    "PhysProof/Validation/HeisenbergMetrologyTest.lean": {
+      "confidence": 86,
+      "summary": "Heisenberg metrology benchmark added s331; 16 theorems, zero sorrys.",
+      "axes": {
+        "honest_count": {"genuine": 20, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Heisenberg quantum metrology limits",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "608 LOC, 0 sorrys, 0 axioms. Session-331 information_theory expansion. Clean TestablePrediction pattern."
+    },
+    "PhysProof/Validation/ParticlePhysics/BellTest.lean": {
+      "confidence": 86,
+      "summary": "Bell inequality experimental validation; Aspect + CHSH refs.",
+      "axes": {
+        "honest_count": {"genuine": 17, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Bell tests historical record",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "422 LOC, 0 sorrys, 0 axioms. Clean validation pattern."
+    },
+    "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean": {
+      "confidence": 86,
+      "summary": "Lamb shift QED validation; CODATA reference.",
+      "axes": {
+        "honest_count": {"genuine": 10, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "293 LOC, 0 sorrys, 0 axioms."
+    },
+    "PhysProof/Validation/ParticleZooTest.lean": {
+      "confidence": 88,
+      "summary": "13 PDG 2024 particle masses + Z width + lifetimes; anchor validation module.",
+      "axes": {
+        "honest_count": {"genuine": 32, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — full PDG 2024 anchor",
+        "witness_depth": "full — every prediction has measurement+bound+falsifier",
+        "documentation": "pass — extensive per-experiment YAML blocks"
+      },
+      "justification": "667 LOC, 0 sorrys, 0 axioms, 18 theorems + 14 defs. Anchor for the entire ValidationAsProof framework. Above FundamentalConstantsTest (90) by similarity since same TestablePrediction scaffold."
+    },
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean": {
+      "confidence": 86,
+      "summary": "Myrheim-Meyer dimension estimator for causal sets; quantum-gravity validation.",
+      "axes": {
+        "honest_count": {"genuine": 17, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass — Myrheim-Meyer 1978 reference",
+        "witness_depth": "full",
+        "documentation": "pass"
+      },
+      "justification": "425 LOC, 0 sorrys, 0 axioms. Quantum-gravity domain validation."
+    },
+    "PhysProof/Validation/TestablePrediction.lean": {
+      "confidence": 88,
+      "summary": "TestablePrediction typeclass — the generic theory-vs-experiment falsifiability pattern; foundational for 22+ validation modules.",
+      "axes": {
+        "honest_count": {"genuine": 2, "specified": 0, "axiom_discharged": 0, "vacuous": 0, "stuck": 0},
+        "open_sorrys": {"count": 0, "classes": [], "companion_status": "n/a"},
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean — foundational, no upstream",
+        "physical_realism": "pass — Popper falsifiability formalised",
+        "witness_depth": "full — typeclass + derived def + one-line mt proof",
+        "documentation": "pass — explicit D-01..D-05 design decisions, Popper ref"
+      },
+      "justification": "187 LOC, 0 sorrys, 0 axioms. Pure typeclass abstraction with generic falsify-via-mt theorem. Foundational for the entire Validation/ subdirectory (22+ downstream test modules). High score reflects role as the structural anchor of empirical grounding."
+    }
+  }
+}
