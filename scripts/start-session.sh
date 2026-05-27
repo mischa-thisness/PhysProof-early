@@ -81,6 +81,37 @@ SESSION_ID=$(printf '%03d' $SESSION_NUM)
 SESSION_FILE="JOURNAL/session-${SESSION_ID}.md"
 START_TIME=$(date +%s)
 
+# ── Bug E gap detector (session 498, journal audit 2026-05-26) ─────────
+# Detect missing journals in the session-number sequence. Bug E (per
+# META/journal-audit-2026-05-26.md) is the failure mode where the counter
+# advances past a session number whose journal was never created
+# (end-session.sh interrupted before journal write). Non-blocking — just
+# emits a warning event so the dashboard / journal-quality scanner can
+# surface the gap. The R2 banner-annotation pass (sessions 471-473)
+# created placeholders for any current gaps; this detector catches new
+# gaps as they appear.
+GAP_LIST=$(python3 -c "
+import os, re
+nums = []
+for fn in sorted(os.listdir('JOURNAL')):
+    m = re.match(r'session-(\d+)\.md$', fn)
+    if m:
+        nums.append(int(m.group(1)))
+if nums:
+    expected = set(range(min(nums), max(nums) + 1))
+    actual = set(nums)
+    missing = sorted(expected - actual)
+    if missing:
+        print(','.join(str(n) for n in missing[:8]))
+" 2>/dev/null)
+if [ -n "${GAP_LIST:-}" ]; then
+    echo "  ⚠ Session-number gaps detected: $GAP_LIST"
+    echo "    (run 'python3 scripts/annotate-corrupt-stubs.py' to create"
+    echo "     placeholders; see META/journal-audit-2026-05-26.md § Bug E)"
+    bash scripts/emit.sh stuck "session_gap_detector" \
+        "missing journal numbers: $GAP_LIST" 2>/dev/null || true
+fi
+
 # Persist session number so subprocesses (mark-briefing-ingested.sh,
 # auto-emit-thinking.py, emit-honesty-events.sh) resolve it without
 # re-grepping JOURNAL/. The old fallback `date +%y%m%d` produced ghost
