@@ -89,8 +89,53 @@ def extract_sections(content):
 
 
 def score_journal(filepath):
-    """Score a journal file on quality dimensions. Returns dict with scores."""
+    """Score a journal file on quality dimensions. Returns dict with scores.
+
+    Special-case (Bug B+C fix, journal audit 2026-05-26): journals carrying
+    the corrupt-stub banner (`**Corrupt auto-generated stub.**`) or the
+    missing-journal placeholder banner (`**Missing journal placeholder.**`)
+    are marked-as-corrupt and skip normal scoring. Same convention as the
+    session-007 phantom-stub banner already in tree. This prevents the
+    21 annotated stubs from dragging the per-session quality average down
+    and prevents the dashboard from re-firing JOURNAL BELOW STANDARD
+    events that the now-fixed autogen would no longer recursively
+    embed — but that other consumers might still react to."""
     content = Path(filepath).read_text(errors='replace')
+
+    # Skip journals explicitly marked as corrupt or missing placeholders.
+    # Mirrors the session-007 phantom-stub treatment (the corruption is
+    # acknowledged in-file; no point scoring against the standard).
+    skip_markers = (
+        '**Corrupt auto-generated stub.**',
+        '**Missing journal placeholder.**',
+        '**Phantom-stub journal.**',
+    )
+    head = content[:2000]
+    for marker in skip_markers:
+        if marker in head:
+            # Schema-compatible excluded result. Downstream consumers
+            # check `excluded` and skip averages.
+            return {
+                'file': str(filepath),
+                'total_bytes': len(content),
+                'section_count': 0,
+                'total_score': 0,
+                'grade': 'EXCLUDED',
+                'excluded': True,
+                'marker': marker,
+                'dimensions': {
+                    'density': {'score': 0, 'max': 20, 'dense_sections': 0},
+                    'specificity': {'score': 0, 'max': 15, 'backtick_pct': 0},
+                    'strategy_depth': {'score': 0, 'max': 15, 'strategy_items': 0},
+                    'literature': {'score': 0, 'max': 10},
+                    'calibration': {'score': 0, 'max': 10},
+                    'originality': {'score': 0, 'max': 15, 'placeholder_pct': 0},
+                    'coverage': {'score': 0, 'max': 15,
+                                 'sections_found': 0,
+                                 'sections_required': len(REQUIRED_SECTIONS)},
+                },
+            }
+
     sections = extract_sections(content)
     total_bytes = len(content)
 
@@ -249,6 +294,11 @@ def main():
             except Exception as e:
                 print(f"  Error scoring {j.name}: {e}", file=sys.stderr)
 
+        # Filter out excluded (banner-marked corrupt / missing) journals
+        # from the scoring pool. They are surfaced separately below.
+        excluded = [r for r in results if r.get('excluded')]
+        results = [r for r in results if not r.get('excluded')]
+
         if args.top > 0:
             results.sort(key=lambda r: -r['total_score'])
             results = results[:args.top]
@@ -268,14 +318,30 @@ def main():
                 avg = sum(scores) / len(scores)
                 below = sum(1 for s in scores if s < args.threshold)
                 print(f"\n  Average: {avg:.0f}/100 | Below {args.threshold}: {below}/{len(scores)}")
+            if excluded:
+                print(f"  Excluded (banner-marked corrupt/missing stubs): "
+                      f"{len(excluded)} journals — see "
+                      f"META/journal-audit-2026-05-26.md")
         return
 
     if args.summary:
         journals = sorted(journal_dir.glob('session-*.md'))
         if journals:
-            result = score_journal(journals[-1])
-            r = result
-            print(f"  Journal quality: {r['total_score']}/100 ({r['grade']}) — {Path(r['file']).name}")
+            # Walk back from the newest to find the most-recent NON-EXCLUDED
+            # journal — banner-marked stubs would otherwise dominate the
+            # summary line and trigger spurious BELOW STANDARD emissions.
+            result = None
+            for j in reversed(journals):
+                r = score_journal(j)
+                if not r.get('excluded'):
+                    result = r
+                    break
+            if result is None:
+                print("  Journal quality: all recent journals are banner-marked "
+                      "(corrupt/missing) — see META/journal-audit-2026-05-26.md")
+            else:
+                r = result
+                print(f"  Journal quality: {r['total_score']}/100 ({r['grade']}) — {Path(r['file']).name}")
         else:
             print("  No journals found")
         return
@@ -285,6 +351,10 @@ def main():
         if args.json:
             json.dump(result, sys.stdout, indent=2)
             print()
+        elif result.get('excluded'):
+            print(f"  {Path(result['file']).name}: EXCLUDED — "
+                  f"banner-marked stub ({result.get('marker', '').strip('*')}). "
+                  f"Not scored against quality standard.")
         else:
             print(format_score(result))
             if result['total_score'] < args.threshold:
