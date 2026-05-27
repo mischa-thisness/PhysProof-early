@@ -4045,3 +4045,682 @@
 [03:18:20] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-810), 0 ready
 [03:18:20] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
 [03:18:22] stuck | journal_quality | JOURNAL BELOW STANDARD (25/100). Missing standard sections in JOURNAL/session-523.md. Threshold 60 = GOOD; FAIR/POOR is enrichment debt.
+[03:18:24] pipeline_step | phase_d | end: pushed 44ba60d20 to Forgejo
+[03:18:24] session_end | 523 | (auto-session — targets selected by next-target.py). 0 open, 0 done
+[03:18:24] context |  | 748015/1000000
+[03:18:26] limits |  | 5h:0/100/0,7d:37/100/315693
+[03:18:27] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12266,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 958,
+  "ts": "2026-05-27T03:18:27"
+}
+[03:19:00] context |  | 748015/1000000
+[03:19:01] limits |  | 5h:0/100/0,7d:37/100/315658
+[03:19:02] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12301,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 958,
+  "ts": "2026-05-27T03:19:02"
+}
+[03:20:05] context |  | 748015/1000000
+[03:20:06] limits |  | 5h:0/100/0,7d:37/100/315593
+[03:20:07] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12366,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 959,
+  "ts": "2026-05-27T03:20:07"
+}
+[03:20:35] pulse | autopilot | alive state=CYCLING budget=ok 09:20:35Z
+[03:20:52] pipeline_step | complete | session 523 complete: +-810 proofs, 0 done, 175s
+[03:20:52] calibration | loop_iter_1451 | [auto] iteration 1450 closed (2 manual cognitive events, floor 10): ots autopilot cycle
+[03:20:52] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[03:20:53] session_start | session_524 | session 524 starting
+[03:20:56] pipeline_step | build | session 524: build clean
+[03:20:57] context |  | 748015/1000000
+[03:20:57] pipeline_step | integrity | session 524: warm start — integrity skipped
+[03:20:57] limits |  | 5h:0/100/0,7d:37/100/315542
+[03:20:58] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12417,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 960,
+  "ts": "2026-05-27T03:20:58"
+}
+[03:21:06] pipeline_step | honesty | counts: 722g / 20s / 67a / 1v (+0 silent-axd, 3 stuck)
+[03:21:07] pipeline_step | integrity | session 524: all checks complete (0 failures)
+[03:21:07] briefing | session_524 | compose start
+[03:21:07] briefing | session_524 | warming helpers in parallel (QW-12)
+[03:21:08] briefing | session_524 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[03:21:08] briefing | session_524 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[03:21:08] briefing | session_524 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[03:21:08] briefing | session_524 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[03:21:10] briefing | session_524 | tier: SELF-AUDIT (blind spots · instructions)
+[03:21:10] briefing | session_524 | SELF-AUDIT tier → .session-briefing.self-audit.md (3KB, lazy)
+[03:21:10] briefing | session_524 | REFERENCE tier → .session-briefing.reference.md (49KB, lazy)
+[03:21:10] briefing | session_524 | compose complete · 64KB · 44 sections
+[03:21:10] pipeline_step | briefing | session 524: briefing written (64KB)
+[03:21:13] context |  | 0/1000000
+[03:21:14] context |  | 748015/1000000
+[03:21:15] limits |  | 5h:0/100/0,7d:37/100/315524
+[03:21:16] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12435,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 960,
+  "ts": "2026-05-27T03:21:16"
+}
+[03:21:17] build | 524 | session start: build clean (33740 lines, 0
+0 sorry)
+[03:21:19] ots_state | autopilot | IDLE
+[03:21:19] ots_cycle | autopilot | context threshold reached
+[03:21:20] context |  | 748015/1000000
+[03:21:20] ots_state | autopilot | CYCLING
+[03:21:21] limits |  | 5h:0/100/0,7d:37/100/315519
+[03:21:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12441,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 960,
+  "ts": "2026-05-27T03:21:22"
+}
+[03:21:42] pipeline_step | honesty | counts: 722g / 20s / 67a / 1v (+0 silent-axd, 3 stuck)
+[03:21:44] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-810), 0 ready
+[03:21:45] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[03:21:46] stuck | journal_quality | JOURNAL BELOW STANDARD (25/100). Missing standard sections in JOURNAL/session-524.md. Threshold 60 = GOOD; FAIR/POOR is enrichment debt.
+[03:21:48] pipeline_step | phantom_guard | phantom detected — sig:a=0,b=0,c=1 age=27s size=2493B
+[03:21:48] calibration | loop_iter_1452 | [auto] iteration 1451 closed (2 manual cognitive events, floor 10): ots autopilot cycle
+[03:21:49] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[03:21:50] pipeline_step | session_524 | phantom-guard: reusing session 524 (fresh stub, 29s old, 0 commits since)
+[03:21:50] session_start | session_524 | session 524 starting
+[03:21:51] pipeline_step | build | session 524: build clean
+[03:21:53] pipeline_step | integrity | session 524: warm start — integrity skipped
+[03:22:01] pipeline_step | honesty | counts: 722g / 20s / 67a / 1v (+0 silent-axd, 3 stuck)
+[03:22:02] pipeline_step | integrity | session 524: all checks complete (0 failures)
+[03:22:02] briefing | session_524 | compose start
+[03:22:02] briefing | session_524 | warming helpers in parallel (QW-12)
+[03:22:03] briefing | session_524 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[03:22:04] briefing | session_524 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[03:22:04] briefing | session_524 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[03:22:04] briefing | session_524 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[03:22:06] briefing | session_524 | tier: SELF-AUDIT (blind spots · instructions)
+[03:22:06] briefing | session_524 | REFERENCE tier → .session-briefing.reference.md (49KB, lazy)
+[03:22:06] briefing | session_524 | SELF-AUDIT tier → .session-briefing.self-audit.md (3KB, lazy)
+[03:22:06] briefing | session_524 | compose complete · 64KB · 44 sections
+[03:22:06] pipeline_step | briefing | session 524: briefing written (64KB)
+[03:22:09] context |  | 0/1000000
+[03:22:10] context |  | 748015/1000000
+[03:22:11] limits |  | 5h:0/100/0,7d:37/100/315468
+[03:22:12] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12491,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 961,
+  "ts": "2026-05-27T03:22:12"
+}
+[03:22:13] build | 524 | session start: build clean (33740 lines, 0
+0 sorry)
+[03:22:14] ots_state | autopilot | IDLE
+[03:22:15] ots_cycle | autopilot | context threshold reached
+[03:22:15] context |  | 748015/1000000
+[03:22:16] ots_state | autopilot | CYCLING
+[03:22:16] limits |  | 5h:0/100/0,7d:37/100/315463
+[03:22:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12496,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 961,
+  "ts": "2026-05-27T03:22:17"
+}
+[03:22:38] pipeline_step | honesty | counts: 722g / 20s / 67a / 1v (+0 silent-axd, 3 stuck)
+[03:22:40] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-810), 0 ready
+[03:22:40] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[03:22:42] stuck | journal_quality | JOURNAL BELOW STANDARD (25/100). Missing standard sections in JOURNAL/session-524.md. Threshold 60 = GOOD; FAIR/POOR is enrichment debt.
+[03:22:43] pipeline_step | phantom_guard | phantom detected — sig:a=0,b=0,c=1 age=82s size=2493B
+[03:22:44] calibration | loop_iter_1453 | [auto] iteration 1452 closed (2 manual cognitive events, floor 10): ots autopilot cycle
+[03:22:45] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[03:22:45] pipeline_step | session_524 | phantom-guard: reusing session 524 (fresh stub, 84s old, 0 commits since)
+[03:22:46] session_start | session_524 | session 524 starting
+[03:22:47] pipeline_step | build | session 524: build clean
+[03:22:48] pipeline_step | integrity | session 524: warm start — integrity skipped
+[03:22:57] pipeline_step | honesty | counts: 722g / 20s / 67a / 1v (+0 silent-axd, 3 stuck)
+[03:22:58] pipeline_step | integrity | session 524: all checks complete (0 failures)
+[03:22:58] briefing | session_524 | warming helpers in parallel (QW-12)
+[03:22:58] briefing | session_524 | compose start
+[03:22:59] briefing | session_524 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[03:22:59] briefing | session_524 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[03:22:59] briefing | session_524 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[03:23:00] briefing | session_524 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[03:23:02] briefing | session_524 | tier: SELF-AUDIT (blind spots · instructions)
+[03:23:02] briefing | session_524 | REFERENCE tier → .session-briefing.reference.md (49KB, lazy)
+[03:23:02] briefing | session_524 | SELF-AUDIT tier → .session-briefing.self-audit.md (3KB, lazy)
+[03:23:02] briefing | session_524 | compose complete · 64KB · 44 sections
+[03:23:02] pipeline_step | briefing | session 524: briefing written (64KB)
+[03:23:05] context |  | 0/1000000
+[03:23:06] context |  | 748015/1000000
+[03:23:07] limits |  | 5h:0/100/0,7d:37/100/315413
+[03:23:07] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12546,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 962,
+  "ts": "2026-05-27T03:23:07"
+}
+[03:23:08] build | 524 | session start: build clean (33740 lines, 0
+0 sorry)
+[03:23:10] ots_state | autopilot | IDLE
+[03:23:10] ots_cycle | autopilot | context threshold reached
+[03:23:11] ots_state | autopilot | CYCLING
+[03:23:11] context |  | 748015/1000000
+[03:23:12] limits |  | 5h:0/100/0,7d:37/100/315407
+[03:23:13] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12552,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 962,
+  "ts": "2026-05-27T03:23:13"
+}
+[03:23:33] pipeline_step | honesty | counts: 722g / 20s / 67a / 1v (+0 silent-axd, 3 stuck)
+[03:23:35] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-810), 0 ready
+[03:23:36] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[03:23:37] stuck | journal_quality | JOURNAL BELOW STANDARD (25/100). Missing standard sections in JOURNAL/session-524.md. Threshold 60 = GOOD; FAIR/POOR is enrichment debt.
+[03:23:38] pipeline_step | phantom_guard | phantom detected — sig:a=0,b=0,c=1 age=137s size=2493B
+[03:23:39] calibration | loop_iter_1454 | [auto] iteration 1453 closed (2 manual cognitive events, floor 10): ots autopilot cycle
+[03:23:40] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[03:23:40] pipeline_step | session_524 | phantom-guard: reusing session 524 (fresh stub, 139s old, 0 commits since)
+[03:23:41] session_start | session_524 | session 524 starting
+[03:23:42] pipeline_step | build | session 524: build clean
+[03:23:44] pipeline_step | integrity | session 524: warm start — integrity skipped
+[03:23:52] pipeline_step | honesty | counts: 722g / 20s / 67a / 1v (+0 silent-axd, 3 stuck)
+[03:23:53] pipeline_step | integrity | session 524: all checks complete (0 failures)
+[03:23:53] briefing | session_524 | warming helpers in parallel (QW-12)
+[03:23:53] briefing | session_524 | compose start
+[03:23:53] briefing | session_524 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[03:23:54] briefing | session_524 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[03:23:54] briefing | session_524 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[03:23:54] briefing | session_524 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[03:23:56] briefing | session_524 | tier: SELF-AUDIT (blind spots · instructions)
+[03:23:56] briefing | session_524 | REFERENCE tier → .session-briefing.reference.md (49KB, lazy)
+[03:23:56] briefing | session_524 | SELF-AUDIT tier → .session-briefing.self-audit.md (3KB, lazy)
+[03:23:56] briefing | session_524 | compose complete · 64KB · 44 sections
+[03:23:56] pipeline_step | briefing | session 524: briefing written (64KB)
+[03:24:00] context |  | 0/1000000
+[03:24:00] context |  | 748015/1000000
+[03:24:02] limits |  | 5h:0/100/0,7d:37/100/315357
+[03:24:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12602,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 963,
+  "ts": "2026-05-27T03:24:03"
+}
+[03:24:04] build | 524 | session start: build clean (33740 lines, 0
+0 sorry)
+[03:24:05] ots_state | autopilot | IDLE
+[03:24:06] ots_cycle | autopilot | context threshold reached
+[03:24:07] ots_state | autopilot | CYCLING
+[03:24:07] context |  | 748015/1000000
+[03:24:08] limits |  | 5h:0/100/0,7d:37/100/315351
+[03:24:08] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12607,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 963,
+  "ts": "2026-05-27T03:24:08"
+}
+[03:24:29] pipeline_step | honesty | counts: 722g / 20s / 67a / 1v (+0 silent-axd, 3 stuck)
+[03:24:31] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-810), 0 ready
+[03:24:31] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[03:24:33] stuck | journal_quality | JOURNAL BELOW STANDARD (25/100). Missing standard sections in JOURNAL/session-524.md. Threshold 60 = GOOD; FAIR/POOR is enrichment debt.
+[03:24:34] pipeline_step | phantom_guard | phantom detected — sig:a=0,b=0,c=1 age=193s size=2493B
+[03:24:35] calibration | loop_iter_1455 | [auto] iteration 1454 closed (2 manual cognitive events, floor 10): ots autopilot cycle
+[03:24:36] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[03:24:36] pipeline_step | session_524 | phantom-guard: reusing session 524 (fresh stub, 195s old, 0 commits since)
+[03:24:37] session_start | session_524 | session 524 starting
+[03:24:38] pipeline_step | build | session 524: build clean
+[03:24:39] pipeline_step | integrity | session 524: warm start — integrity skipped
+[03:24:48] pipeline_step | honesty | counts: 722g / 20s / 67a / 1v (+0 silent-axd, 3 stuck)
+[03:24:49] pipeline_step | integrity | session 524: all checks complete (0 failures)
+[03:24:49] briefing | session_524 | compose start
+[03:24:49] briefing | session_524 | warming helpers in parallel (QW-12)
+[03:24:49] briefing | session_524 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[03:24:50] briefing | session_524 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[03:24:50] briefing | session_524 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[03:24:50] briefing | session_524 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[03:24:52] briefing | session_524 | tier: SELF-AUDIT (blind spots · instructions)
+[03:24:52] briefing | session_524 | REFERENCE tier → .session-briefing.reference.md (49KB, lazy)
+[03:24:52] briefing | session_524 | SELF-AUDIT tier → .session-briefing.self-audit.md (3KB, lazy)
+[03:24:52] briefing | session_524 | compose complete · 64KB · 44 sections
+[03:24:52] pipeline_step | briefing | session 524: briefing written (64KB)
+[03:24:55] context |  | 0/1000000
+[03:24:56] context |  | 748015/1000000
+[03:24:57] limits |  | 5h:0/100/0,7d:37/100/315302
+[03:24:57] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12656,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 964,
+  "ts": "2026-05-27T03:24:57"
+}
+[03:24:58] build | 524 | session start: build clean (33740 lines, 0
+0 sorry)
+[03:25:00] ots_state | autopilot | IDLE
+[03:25:00] ots_cycle | autopilot | context threshold reached
+[03:25:01] context |  | 748015/1000000
+[03:25:01] ots_state | autopilot | CYCLING
+[03:25:02] limits |  | 5h:0/100/0,7d:37/100/315297
+[03:25:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12662,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 964,
+  "ts": "2026-05-27T03:25:03"
+}
+[03:25:23] pipeline_step | honesty | counts: 722g / 20s / 67a / 1v (+0 silent-axd, 3 stuck)
+[03:25:26] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-810), 0 ready
+[03:25:26] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[03:25:27] stuck | journal_quality | JOURNAL BELOW STANDARD (25/100). Missing standard sections in JOURNAL/session-524.md. Threshold 60 = GOOD; FAIR/POOR is enrichment debt.
+[03:25:29] pipeline_step | phantom_guard | phantom detected — sig:a=0,b=0,c=1 age=248s size=2493B
+[03:25:29] calibration | loop_iter_1456 | [auto] iteration 1455 closed (2 manual cognitive events, floor 10): ots autopilot cycle
+[03:25:30] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[03:25:31] pipeline_step | session_524 | phantom-guard: reusing session 524 (fresh stub, 250s old, 0 commits since)
+[03:25:31] session_start | session_524 | session 524 starting
+[03:25:32] pipeline_step | build | session 524: build clean
+[03:25:34] pipeline_step | integrity | session 524: warm start — integrity skipped
+[03:25:35] pulse | autopilot | alive state=CYCLING budget=ok 09:25:35Z
+[03:25:42] pipeline_step | honesty | counts: 722g / 20s / 67a / 1v (+0 silent-axd, 3 stuck)
+[03:25:43] pipeline_step | integrity | session 524: all checks complete (0 failures)
+[03:25:43] briefing | session_524 | warming helpers in parallel (QW-12)
+[03:25:43] briefing | session_524 | compose start
+[03:25:44] briefing | session_524 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[03:25:44] briefing | session_524 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[03:25:44] briefing | session_524 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[03:25:45] briefing | session_524 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[03:25:47] briefing | session_524 | tier: SELF-AUDIT (blind spots · instructions)
+[03:25:47] briefing | session_524 | SELF-AUDIT tier → .session-briefing.self-audit.md (3KB, lazy)
+[03:25:47] briefing | session_524 | REFERENCE tier → .session-briefing.reference.md (49KB, lazy)
+[03:25:47] briefing | session_524 | compose complete · 64KB · 44 sections
+[03:25:47] pipeline_step | briefing | session 524: briefing written (64KB)
+[03:25:51] context |  | 0/1000000
+[03:25:52] context |  | 748015/1000000
+[03:25:53] limits |  | 5h:0/100/0,7d:37/100/315246
+[03:25:54] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12713,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 965,
+  "ts": "2026-05-27T03:25:53"
+}
+[03:25:54] build | 524 | session start: build clean (33740 lines, 0
+0 sorry)
+[03:25:56] ots_state | autopilot | IDLE
+[03:25:56] ots_cycle | autopilot | context threshold reached
+[03:25:57] ots_state | autopilot | CYCLING
+[03:25:57] context |  | 748015/1000000
+[03:25:58] limits |  | 5h:0/100/0,7d:37/100/315241
+[03:25:59] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 9,
+  "session_proofs": 0,
+  "sorrys_open": 12,
+  "sorrys_done": 810,
+  "build_status": "clean",
+  "build_age_s": 12718,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 20,
+  "max_agent_name": "af9aa6e4b516",
+  "compressions": 3,
+  "contagion_count": 0,
+  "sorry_trajectory": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "session_elapsed_min": 965,
+  "ts": "2026-05-27T03:25:59"
+}
+[03:26:19] pipeline_step | honesty | counts: 722g / 20s / 67a / 1v (+0 silent-axd, 3 stuck)
+[03:26:22] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-810), 0 ready
+[03:26:22] stuck | false_statement_detected | validate-statements flagged 1 likely-bug statement(s) — see .statement-validation.json
+[03:26:23] stuck | journal_quality | JOURNAL BELOW STANDARD (25/100). Missing standard sections in JOURNAL/session-524.md. Threshold 60 = GOOD; FAIR/POOR is enrichment debt.
