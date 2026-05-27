@@ -3646,6 +3646,31 @@ lemma analyticVectorSet_subset_iUnion_uniform (T : UnboundedOperator H) :
   · exact Set.mem_Ioi.mpr o.radius_pos
   · exact ⟨o, le_refl _⟩
 
+/-- **The union of uniform-radius vector sets is dense under
+    `HasDenseAnalyticVectors`** (s498, ST-A3, Nelson Step 4 scaffolding).
+
+    Direct lift via `Dense.mono` along the containment
+    `analyticVectorSet T ⊆ ⋃ R > 0, uniformAnalyticVectorSet T R`
+    (`analyticVectorSet_subset_iUnion_uniform`).
+
+        HasDenseAnalyticVectors T ⟹ Dense (⋃ R > 0, uniformAnalyticVectorSet T R)
+
+    `HasDenseAnalyticVectors T` is definitionally `Dense (analyticVectorSet T)`;
+    the larger set inherits density automatically (closure is monotone in
+    the subset).
+
+    **Significance for Stone reconstruction.** Stage 4 needs the union
+    of uniform-radius submodules to be dense in `H` so that a continuous
+    linear extension of `candidateU_LinearMap` can be built via Mathlib's
+    `LinearMap.extendOfDense`-style construction. This is the bare
+    density fact the construction consumes.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma dense_iUnion_uniform_of_dense_analytic
+    {T : UnboundedOperator H} (hd : HasDenseAnalyticVectors T) :
+    Dense (⋃ R ∈ Set.Ioi (0 : ℝ), uniformAnalyticVectorSet T R) :=
+  hd.mono (analyticVectorSet_subset_iUnion_uniform T)
+
 end UnboundedOperator
 
 end PhysProof
@@ -3686,5 +3711,6 @@ assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_LinearMap_apply_zero
 assert_no_sorry UnboundedOperator.AnalyticVector.candidateU_LinearMap_zero
 assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_le_of_le
 assert_no_sorry UnboundedOperator.analyticVectorSet_subset_iUnion_uniform
+assert_no_sorry UnboundedOperator.dense_iUnion_uniform_of_dense_analytic
 end PhysProof
 -- ============================================================
