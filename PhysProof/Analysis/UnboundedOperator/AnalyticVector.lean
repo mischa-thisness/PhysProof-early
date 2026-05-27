@@ -4083,6 +4083,35 @@ lemma AnalyticOrbit.inner_seq_shift
     congr 2
     omega
 
+/-- **The inner product `⟨seq n, seq m⟩` depends only on `n + m`** (s498,
+    ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    For a symmetric `T` and an analytic orbit `o : AnalyticOrbit T x`,
+    if `n₁ + m₁ = n₂ + m₂`, then
+
+        ⟨o.seq n₁, o.seq m₁⟩ = ⟨o.seq n₂, o.seq m₂⟩
+
+    Direct corollary of `inner_seq_shift` (both sides equal
+    `⟨x, o.seq (n + m)⟩`, where `n + m` is the common total).
+
+    **Significance for Stone reconstruction.** This is the "diagonal
+    reduction" property of the Taylor-series partial-sum norm: the
+    double sum `∑∑ aₙ conj aₘ ⟨seq n, seq m⟩` for symmetric `T`
+    depends only on each term's index *sum* (`n + m`), not its
+    individual indices. This collapses the double sum to a single
+    sum indexed by `k = n + m`, with coefficient
+    `(∑_{n + m = k} aₙ conj aₘ)`. The binomial-style coefficient
+    pattern is the structural source of the `‖U(t) x‖² = ‖x‖²`
+    identity for real `t`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain). -/
+lemma AnalyticOrbit.inner_seq_eq_of_add_eq
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) {n₁ m₁ n₂ m₂ : ℕ}
+    (h : n₁ + m₁ = n₂ + m₂) :
+    @inner ℂ H _ (o.seq n₁) (o.seq m₁) = @inner ℂ H _ (o.seq n₂) (o.seq m₂) := by
+  rw [o.inner_seq_shift hsym n₁ m₁, o.inner_seq_shift hsym n₂ m₂, h]
+
 end UnboundedOperator
 
 end PhysProof
@@ -4139,5 +4168,6 @@ assert_no_sorry UnboundedOperator.continuous_candidateU_LinearMap_zero
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_factor_inclusion
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_apply_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_shift
+assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_eq_of_add_eq
 end PhysProof
 -- ============================================================
