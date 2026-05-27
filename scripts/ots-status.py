@@ -112,6 +112,41 @@ def budget_state(ots: Dict[str, Any]) -> str:
     return ots.get("budget_state", "ok")
 
 
+def empty_streak() -> int:
+    """F5.2 — read the session-loop empty-cycle streak counter.
+
+    Written by scripts/session-loop.sh resume when the cycle has no work
+    signals since the last tick (no commits, no proofs, < 30 min). The
+    counter resets to zero on the next meaningful cycle. Surfaces the
+    "autopilot thrashing" condition documented in
+    META/journal-system-deep-audit-2026-05-27.md.
+    """
+    try:
+        with open('.session-loop-empty-streak') as f:
+            val = f.read().strip()
+        return int(val) if val.isdigit() else 0
+    except (FileNotFoundError, OSError, ValueError):
+        return 0
+
+
+def empty_streak_badge() -> str:
+    """One-line empty-streak status: empty, warn, or alarm.
+
+    streak 0      → ''                        (no marker)
+    streak 1-4    → 'streak=N'                (informational)
+    streak 5-9    → 'streak=N (backoff)'      (warn — autopilot backing off)
+    streak ≥ 10   → 'streak=N (HALTED)'       (alarm — autopilot paused)
+    """
+    n = empty_streak()
+    if n == 0:
+        return ""
+    if n >= 10:
+        return f"empty-streak={n} (HALTED)"
+    if n >= 5:
+        return f"empty-streak={n} (backoff)"
+    return f"empty-streak={n}"
+
+
 # ───────────────────── renderers ─────────────────────
 
 
@@ -267,12 +302,17 @@ def render_terminal(ots: Optional[Dict[str, Any]]) -> str:
     done, total, pct = compute_horizon_pct(ots, horizon_id)
     nxt = next_actionable(ots, 1)
     next_id = nxt[0].get("id") if nxt else "(none)"
-    return (
+    line = (
         f"OTS · {horizon_id} · s{current} · "
         f"{done}/{total} ({pct:.0f}%) · "
         f"autopilot={autopilot_state(ots)} · budget={budget_state(ots)} · "
         f"next: {next_id}"
     )
+    # F5.2 — append empty-cycle streak when non-zero
+    badge = empty_streak_badge()
+    if badge:
+        line = f"{line} · {badge}"
+    return line
 
 
 def main(argv: List[str]) -> int:
