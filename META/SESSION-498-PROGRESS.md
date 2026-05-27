@@ -16,10 +16,13 @@ up?" step be one read instead of a directory scan.
 
 - **[ST-A6-PROGRESS.md](ST-A6-PROGRESS.md)** —
   `weighted_stepFun_L2_convergence` axiom retirement (continuous-f
-  route). 8 axiom-free `integralBoundedContinuous_*` siblings
-  shipped via the agreement-theorem-multiplier pattern. Next is
-  either a different-shape sibling (`_zero`, `_sub`) or downstream
-  consumer migration in StonesTheorem.lean.
+  route). 9 axiom-free `integralBoundedContinuous_*` siblings
+  shipped: A1—A8 via the agreement-theorem-multiplier pattern,
+  A9 (`_zero`) via a direct stepApprox-based proof after the
+  saturation break navigated by adding a `stepApprox_zero` helper
+  in SpectralMeasure.lean. Next is either further direct-shape
+  siblings (`_sub`, `_neg`, `_const`) or downstream consumer
+  migration in StonesTheorem.lean.
 
 - **[ST-B5-PROGRESS.md](ST-B5-PROGRESS.md)** — Triangle
   meta-theorem (`TriangleFamily` typeclass + non-iso uniqueness).
