@@ -254750,3 +254750,1248 @@ Snapshot saved: 20 @[nolint] suppressions → .nolint-registry
 -> Phase C: Cleanup...
   Cleaned 107 worktrees, 0 branches
 -> Phase D: Committing + pushing...
+  Committed
+To forgejo:mischa/PhysProof.git
+   5d0084133..9faaa97f2  main -> main
+  Forgejo: pushed (9faaa97f2)
+-> Phase E: Syncing + emitting...
+refresh-next-session-prompt: wrote /home/mischa/projects/PhysProof/.next-session-prompt.md (4786 bytes)
+  Dashboard: synced
+  Journals: ❌ PUSH FAILED —   ⚠ Chunk 13/33 failed (HTTP 500)
+  SourceHut: synced
+  Live feed: session 491 starting. 0 open, 0 done
+  Daemons: stopped
+
++==========================================+
+|   Session 497 Complete    (172s)          |
++==========================================+
+|                                          |
+|   Done:   0 (of 0)                      |
+|   Open:   0 remaining                   |
+|   Ready:  0 for next session            |
+|   Weak:   0 bare-Prop structures        |
+|                                          |
++==========================================+
+  ⚠ Emission floor: iteration 1289 emitted only 1/10 manual cognitive events.
+    The live feed is the project's externally-visible reasoning trace —
+    emit more next iteration (strategy / discovery / insight / pivot / ...).
+  Reset countdown: 86m until allowance refresh (currently 6% of window elapsed; 6/100)
+  Regime: PROOF — all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+(warm start — skipping redundant checks)
++==========================================+
+|   PhysProof Session 498                 |
++==========================================+
+-> [0c/10] Governance opening (temporal + state + proposals + heartbeats)...
+   Temporal + state captured; proposals open: 12
+-> [0/10] Freshness check...
+     Freshness: HEALTHY (10G/0Y/0R)
+-> [1/10] Building project...
+   Warm start — build skipped (loop state: clean, no .lean changes)
+   Build cache hit — no .lean/lakefile/toolchain changes since last clean build
+   Build: clean
+-> [2/10] Scanning sorry's...
+Scanning PhysProof/ for sorry's...
+  Dependency propagation: 0 sorrys got blocked_by, 0 sorrys got blocks
+Sorry database updated: 11 open, 11 sorry tokens, 810 done, 1 vacuous, 244 dashboard nodes
+  2 newly resolved today!
+Database written to .sorry-db
+-> [3/10] Computing stats...
+-> [4-8] Warm start — skipping integrity checks, running data gathering only...
+   (8 already-ingested annotations skipped)
+   Data gathering complete
+   Wave 2+3: skipped (warm start)
+   Integrity checks complete (0 failures)
+-> [9/10] Building Lean file index...
+   Index: 16130 chars (was ~4.4MB as full snapshot)
+-> [10/10] Writing briefing (compose-briefing.py)...
+   Briefing composed: 65461 bytes (63KB)
+-> Syncing dashboard state...
+   -> Syncing to dashboard...
+     ✅ Dashboard synced (https://physproof.thisness.us)
+   -> Skipping journal push (SKIP_JOURNALS set)
+-> Emitting stats to live dashboard...
+OK: dashboard reachable (https://physproof.thisness.us, HTTP 200)
+
+  +-----------------------------------------+
+  | Session 498 ready    (27s)          |
+  +-----------------------------------------+
+  Build:    clean (cached)
+  Sorry's:  11 open, 810 done, 8 ready
+  Weak:     0 bare-Prop structures (not sorrys, but vacuously satisfiable)
+  Briefing: .session-briefing.md (63KB)
+  Journal:  JOURNAL/session-498.md
+
+  Start Claude Code, then:
+  1. Ingest briefing (read .session-briefing.md)
+  2. bash scripts/mark-briefing-ingested.sh
+  3. ./scripts/emit.sh --stats  (auto-creates .emit-stats-done)
+  4. Pick targets and go
+
+scripts/start-session.sh: line 878: [: 0
+0: integer expected
+   sysmetrics: killing 1 orphan(s): 2658135 
+   inverter: killing 2 orphan(s): 2658142 2658159 
+   Sysmetrics daemon: PID 2659296 (30s interval)
+   Inverter daemon: PID 2659303 (60s interval)
+
+  Loop iteration 1290 ready — do proof work, then: bash scripts/session-loop.sh resume "what you did"
+[2026-05-26T18:54:23-0600] state → IDLE
+[2026-05-26T18:54:23-0600] state → IDLE
+[2026-05-26T18:54:24-0600] context cycle triggered (rc=1)
+[2026-05-26T18:54:24-0600] context cycle triggered (rc=1)
+[2026-05-26T18:54:25-0600] invoking session-loop.sh resume (cycle)
+[2026-05-26T18:54:25-0600] invoking session-loop.sh resume (cycle)
+[2026-05-26T18:54:25-0600] state → CYCLING
+[2026-05-26T18:54:25-0600] state → CYCLING
+╔══════════════════════════════════════════════════════════════╗
+║  SESSION LOOP — iteration 1291 (warm restart)                ║
+╚══════════════════════════════════════════════════════════════╝
+
+  ⚠ No journal at JOURNAL/session-498.md — auto-generating STUB.
+    Write real journals BEFORE cycling (feedback: feedback_write_journals.md)
+
+   Auto-journal written to JOURNAL/session-498.md (3844 bytes)
++==========================================+
+|   Session End — Full Pipeline            |
++==========================================+
+-> Phase A: Scanning + integrity (skip read-only checks — no .lean changes)...
+  Learning loop:
+    Backfilled 72 sorrys from 136 journals (67 new attempts, 20 strategy fills, 9 legacy migrated)
+    Reclassify: no blockers resolved
+  No metadata updates needed.
+    Strategy index: 2466 patterns, 304 successes, 32 failures
+  Innovation intelligence:
+    Triage: updated .triage-report.json
+    Sketches: updated .sketch-db.json
+    Priority: updated .priority-ranking.json
+      Axiom debt: 122 axioms, (L2=30 L3=24 L4=68), 0 unused
+  Empirical alignment:
+    Effort: updated .effort-summary.json
+    Stratification: updated .axiom-stratification.json
+    Conditional-form: updated .conditional-form-report.json
+    Axiom matrix: updated .axiom-dependency-matrix.json
+    Benchmark: updated data/experiment-benchmark.json
+  Honesty audit (session 247):
+    Axiom-discharge: updated .axiom-discharge-report.json
+    Exfalso-vacuous: updated .exfalso-vacuous-report.json
+    Unused-hypothesis: updated .unused-hypothesis-report.json
+    Proof-kind: done (headline) = 810; genuine = 722; specified = 20; axiom_discharged = 67; vacuous = 1
+    Honesty self-test: 5/5 detectors pass
+    Witness-depth: Witness-depth pairs: 65 (axiom-shim=27, no-conditional=12, smuggle-only=9, specification=12, type-equivalent=5); orphan-specified: 1
+    Trust-weighted: raw_done=810  trust_weighted=756.85  ratio=0.934
+  Intelligence loop:
+      Auto-calibration: 0 changes needed.
+      Analytics: 433 log-sessions / 50 compliance-sessions, 916 proofs in window, avg 2.12/session, compliance-trend declining
+  Sorry: 0 open, 0 done (+-810 this session), 0 ready
+  References: Scanned 237 files, found 1057 references in 222 files, 221 narratives
+222 files, 1057 entries
+  Truth audit:
+    Statement validation: 0 suspicious, 0 likely-bug
+    Build queue: In-house build queue (a.k.a. Mathlib-gap categories): 6 items, 15 file mentions,
+    Glossary semantic: clean
+    Doc freshness: 1 stale doc(s)
+  Vacuous: 0 (first baseline)
+  Signatures: stable
+  Contagion: (skipped — no .lean changes)
+  Structure fields: 0 True placeholders
+  Instance sorrys: (skipped — no .lean changes)
+  Tautologies: 0 (0 false-done)
+  Nolint: no new suppressions
+  Effort audit: Effort audit: clean (0 touched, all logged)
+  Governance closing:
+    State snapshot: Honest-count:
+    Directive audit: clean
+    Meta-review: no drift
+-> Phase B: Documentation + artifacts...
+Snapshot saved: 20 @[nolint] suppressions → .nolint-registry
+  ⚠ Doc staleness: 11 drift finding(s) — run 'make doc-stale' for detail
+    session-498.md: 33/100 (STUB) — 3,844 bytes, 12 sections
+    density=4/20  specificity=6/15  strategy=0/15  lit=0/10  cal=0/10  orig=8/15  coverage=15/15
+    WARNING: 42% of sections still have placeholder text
+
+  BELOW THRESHOLD (40): Consider enriching this journal
+  ╭─────────────────────────────────────────────────────────────╮
+  │  ⚠ JOURNAL BELOW STANDARD (33/100)
+  │  Missing standard sections — likely Literature, Difficulty
+  │  calibration, Open questions, or Session audit.
+  │  Run: python3 scripts/journal-quality.py JOURNAL/session-498.md
+  │  Reference exemplar: JOURNAL/session-380.md (70/100, GOOD)
+  │  Enrich before the next loop cycle reaches the dashboard.
+  ╰─────────────────────────────────────────────────────────────╯
+    Emission: 0/100 (POOR) | ratio 0% | 0 activity, 0 thinking, 0 SVG -- gaps: 15 more activity events, 3 more thinking events, no SVGs ⚠ ratio 0% < 10% floor
+
+  ╭─────────────────────────────────────────────────────────────╮
+  │  ⚠ CREATIVE EMISSIONS LOW: 1 this session (target: 10)
+  │  The live feed reads as linear execution, not reasoning.
+  │  Next session: fire strategy/discovery/pivot/stuck/wrong/
+  │  counterexample/connection/pattern/question events as they
+  │  happen. See mark-briefing-ingested.sh for the checklist.
+  ╰─────────────────────────────────────────────────────────────╯
+
+  ⚠ MISSING: session-498.svg
+    Compose a fresh session SVG (viewBox 0 0 900 300) from the journal.
+    Embed physics/computation/information concepts into the art.
+    No template. Each SVG unique. See CLAUDE.md > Three SVG moments.
+
+  Guards: up to date
+  CLAUDE.md + README.md: updated
+  Journal: 12/12 sections present — complete
+  Sorry docs: Docs: 9/17 sorrys documented (53%), 8 missing | Noncomputable: clean
+  Paradigm data: Wrote .paradigm-data.json (404367 bytes)
+-> Phase C: Cleanup...
+  Activity log: archived 2131 lines to JOURNAL/activity-archive/activity-2026-05.log (kept 3000)
+  Cleaned 107 worktrees, 0 branches
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ⚠  PHANTOM SESSION DETECTED — skipping commit+push     ║
+  ║  JOURNAL/session-498.md is an auto-stub, no proofs.            
+  ║  Signals: a=0 b=0 c=1  age=27s size=3850B
+  ║  Next start-session will reuse this session number.     ║
+  ║  (override with ALLOW_PHANTOM_COMMIT=1)                 ║
+  ╚══════════════════════════════════════════════════════════╝
+
+-> Phase D: Committing + pushing...
+  Phantom session — Phase D SKIPPED (no commit, no push)
+  (Next start-session.sh will reuse session number; run session-loop.sh resume to continue)
+  !! Skipping push — commit failed
+-> Phase E: SKIPPED (commit failed — not emitting session_end)
+WARNING: skipping loop state write — SID is '?'
+
++==========================================+
+|   Session ? Complete    (27s)          |
++==========================================+
+|                                          |
+|   Done:   0 (of 0)                      |
+|   Open:   0 remaining                   |
+|   Ready:  0 for next session            |
+|   Weak:   0 bare-Prop structures        |
+|                                          |
++==========================================+
+  ⚠ Emission floor: iteration 1290 emitted only 1/10 manual cognitive events.
+    The live feed is the project's externally-visible reasoning trace —
+    emit more next iteration (strategy / discovery / insight / pivot / ...).
+  Reset countdown: 85m until allowance refresh (currently 6% of window elapsed; 6/100)
+  Regime: PROOF — all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+(warm start — skipping redundant checks)
+  ⚠ Phantom-session guard: previous session 498 is a fresh auto-stub (age: 29s, 0 commits since). Reusing session number 498.
++==========================================+
+|   PhysProof Session 498                 |
++==========================================+
+-> [0c/10] Governance opening (temporal + state + proposals + heartbeats)...
+   Temporal + state captured; proposals open: 12
+-> [0/10] Freshness check...
+     Freshness: HEALTHY (10G/0Y/0R)
+-> [1/10] Building project...
+   Warm start — build skipped (loop state: clean, no .lean changes)
+   Build cache hit — no .lean/lakefile/toolchain changes since last clean build
+   Build: clean
+-> [2/10] Scanning sorry's...
+Scanning PhysProof/ for sorry's...
+  Dependency propagation: 0 sorrys got blocked_by, 0 sorrys got blocks
+Sorry database updated: 11 open, 11 sorry tokens, 810 done, 1 vacuous, 244 dashboard nodes
+  2 newly resolved today!
+Database written to .sorry-db
+-> [3/10] Computing stats...
+-> [4-8] Warm start — skipping integrity checks, running data gathering only...
+   (8 already-ingested annotations skipped)
+   Data gathering complete
+   Wave 2+3: skipped (warm start)
+   Integrity checks complete (0 failures)
+-> [9/10] Building Lean file index...
+   Index: 16130 chars (was ~4.4MB as full snapshot)
+-> [10/10] Writing briefing (compose-briefing.py)...
+   Briefing composed: 65402 bytes (63KB)
+-> Syncing dashboard state...
+   -> Syncing to dashboard...
+     ✅ Dashboard synced (https://physproof.thisness.us)
+   -> Skipping journal push (SKIP_JOURNALS set)
+-> Emitting stats to live dashboard...
+OK: dashboard reachable (https://physproof.thisness.us, HTTP 200)
+
+  +-----------------------------------------+
+  | Session 498 ready    (23s)          |
+  +-----------------------------------------+
+  Build:    clean (cached)
+  Sorry's:  11 open, 810 done, 8 ready
+  Weak:     0 bare-Prop structures (not sorrys, but vacuously satisfiable)
+  Briefing: .session-briefing.md (63KB)
+  Journal:  JOURNAL/session-498.md
+
+  Start Claude Code, then:
+  1. Ingest briefing (read .session-briefing.md)
+  2. bash scripts/mark-briefing-ingested.sh
+  3. ./scripts/emit.sh --stats  (auto-creates .emit-stats-done)
+  4. Pick targets and go
+
+scripts/start-session.sh: line 878: [: 0
+0: integer expected
+   sysmetrics: killing 1 orphan(s): 2659296 
+   inverter: killing 2 orphan(s): 2659303 2659327 
+   Sysmetrics daemon: PID 2662237 (30s interval)
+   Inverter daemon: PID 2662244 (60s interval)
+
+  Loop iteration 1291 ready — do proof work, then: bash scripts/session-loop.sh resume "what you did"
+[2026-05-26T18:55:19-0600] state → IDLE
+[2026-05-26T18:55:19-0600] state → IDLE
+[2026-05-26T18:55:20-0600] context cycle triggered (rc=1)
+[2026-05-26T18:55:20-0600] context cycle triggered (rc=1)
+[2026-05-26T18:55:20-0600] invoking session-loop.sh resume (cycle)
+[2026-05-26T18:55:20-0600] invoking session-loop.sh resume (cycle)
+[2026-05-26T18:55:20-0600] state → CYCLING
+[2026-05-26T18:55:20-0600] state → CYCLING
+╔══════════════════════════════════════════════════════════════╗
+║  SESSION LOOP — iteration 1292 (warm restart)                ║
+╚══════════════════════════════════════════════════════════════╝
+-> Journal exists: JOURNAL/session-498.md
++==========================================+
+|   Session End — Full Pipeline            |
++==========================================+
+-> Phase A: Scanning + integrity (skip read-only checks — no .lean changes)...
+  Learning loop:
+    Backfilled 72 sorrys from 136 journals (67 new attempts, 20 strategy fills, 9 legacy migrated)
+    Reclassify: no blockers resolved
+  No metadata updates needed.
+    Strategy index: 2466 patterns, 304 successes, 32 failures
+  Innovation intelligence:
+    Triage: updated .triage-report.json
+    Sketches: updated .sketch-db.json
+    Priority: updated .priority-ranking.json
+      Axiom debt: 122 axioms, (L2=30 L3=24 L4=68), 0 unused
+  Empirical alignment:
+    Effort: updated .effort-summary.json
+    Stratification: updated .axiom-stratification.json
+    Conditional-form: updated .conditional-form-report.json
+    Axiom matrix: updated .axiom-dependency-matrix.json
+    Benchmark: updated data/experiment-benchmark.json
+  Honesty audit (session 247):
+    Axiom-discharge: updated .axiom-discharge-report.json
+    Exfalso-vacuous: updated .exfalso-vacuous-report.json
+    Unused-hypothesis: updated .unused-hypothesis-report.json
+    Proof-kind: done (headline) = 810; genuine = 722; specified = 20; axiom_discharged = 67; vacuous = 1
+    Honesty self-test: 5/5 detectors pass
+    Witness-depth: Witness-depth pairs: 65 (axiom-shim=27, no-conditional=12, smuggle-only=9, specification=12, type-equivalent=5); orphan-specified: 1
+    Trust-weighted: raw_done=810  trust_weighted=756.85  ratio=0.934
+  Intelligence loop:
+      Auto-calibration: 0 changes needed.
+      Analytics: 433 log-sessions / 50 compliance-sessions, 916 proofs in window, avg 2.12/session, compliance-trend declining
+  Sorry: 0 open, 0 done (+-810 this session), 0 ready
+  References: Scanned 237 files, found 1057 references in 222 files, 221 narratives
+222 files, 1057 entries
+  Truth audit:
+    Statement validation: 0 suspicious, 0 likely-bug
+    Build queue: In-house build queue (a.k.a. Mathlib-gap categories): 6 items, 15 file mentions,
+    Glossary semantic: clean
+    Doc freshness: 1 stale doc(s)
+  Vacuous: 0 (first baseline)
+  Signatures: stable
+  Contagion: (skipped — no .lean changes)
+  Structure fields: 0 True placeholders
+  Instance sorrys: (skipped — no .lean changes)
+  Tautologies: 0 (0 false-done)
+  Nolint: no new suppressions
+  Effort audit: Effort audit: clean (0 touched, all logged)
+  Governance closing:
+    State snapshot: Honest-count:
+    Directive audit: clean
+    Meta-review: no drift
+-> Phase B: Documentation + artifacts...
+Snapshot saved: 20 @[nolint] suppressions → .nolint-registry
+  ⚠ Doc staleness: 11 drift finding(s) — run 'make doc-stale' for detail
+    session-498.md: 33/100 (STUB) — 3,844 bytes, 12 sections
+    density=4/20  specificity=6/15  strategy=0/15  lit=0/10  cal=0/10  orig=8/15  coverage=15/15
+    WARNING: 42% of sections still have placeholder text
+
+  BELOW THRESHOLD (40): Consider enriching this journal
+  ╭─────────────────────────────────────────────────────────────╮
+  │  ⚠ JOURNAL BELOW STANDARD (33/100)
+  │  Missing standard sections — likely Literature, Difficulty
+  │  calibration, Open questions, or Session audit.
+  │  Run: python3 scripts/journal-quality.py JOURNAL/session-498.md
+  │  Reference exemplar: JOURNAL/session-380.md (70/100, GOOD)
+  │  Enrich before the next loop cycle reaches the dashboard.
+  ╰─────────────────────────────────────────────────────────────╯
+  (compliance recording failed)
+
+  ╭─────────────────────────────────────────────────────────────╮
+  │  ⚠ CREATIVE EMISSIONS LOW: 1 this session (target: 10)
+  │  The live feed reads as linear execution, not reasoning.
+  │  Next session: fire strategy/discovery/pivot/stuck/wrong/
+  │  counterexample/connection/pattern/question events as they
+  │  happen. See mark-briefing-ingested.sh for the checklist.
+  ╰─────────────────────────────────────────────────────────────╯
+
+  ⚠ MISSING: session-498.svg
+    Compose a fresh session SVG (viewBox 0 0 900 300) from the journal.
+    Embed physics/computation/information concepts into the art.
+    No template. Each SVG unique. See CLAUDE.md > Three SVG moments.
+
+  Guards: up to date
+  CLAUDE.md + README.md: updated
+  Journal: 12/12 sections present — complete
+  Sorry docs: Docs: 9/17 sorrys documented (53%), 8 missing | Noncomputable: clean
+  Paradigm data: Wrote .paradigm-data.json (404367 bytes)
+-> Phase C: Cleanup...
+  Cleaned 107 worktrees, 0 branches
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ⚠  PHANTOM SESSION DETECTED — skipping commit+push     ║
+  ║  JOURNAL/session-498.md is an auto-stub, no proofs.            
+  ║  Signals: a=0 b=0 c=1  age=82s size=3850B
+  ║  Next start-session will reuse this session number.     ║
+  ║  (override with ALLOW_PHANTOM_COMMIT=1)                 ║
+  ╚══════════════════════════════════════════════════════════╝
+
+-> Phase D: Committing + pushing...
+  Phantom session — Phase D SKIPPED (no commit, no push)
+  (Next start-session.sh will reuse session number; run session-loop.sh resume to continue)
+  !! Skipping push — commit failed
+-> Phase E: SKIPPED (commit failed — not emitting session_end)
+WARNING: skipping loop state write — SID is '?'
+
++==========================================+
+|   Session ? Complete    (27s)          |
++==========================================+
+|                                          |
+|   Done:   0 (of 0)                      |
+|   Open:   0 remaining                   |
+|   Ready:  0 for next session            |
+|   Weak:   0 bare-Prop structures        |
+|                                          |
++==========================================+
+  ⚠ Emission floor: iteration 1291 emitted only 1/10 manual cognitive events.
+    The live feed is the project's externally-visible reasoning trace —
+    emit more next iteration (strategy / discovery / insight / pivot / ...).
+  Reset countdown: 84m until allowance refresh (currently 6% of window elapsed; 6/100)
+  Regime: PROOF — all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+(warm start — skipping redundant checks)
+  ⚠ Phantom-session guard: previous session 498 is a fresh auto-stub (age: 84s, 0 commits since). Reusing session number 498.
++==========================================+
+|   PhysProof Session 498                 |
++==========================================+
+-> [0c/10] Governance opening (temporal + state + proposals + heartbeats)...
+   Temporal + state captured; proposals open: 12
+-> [0/10] Freshness check...
+     Freshness: HEALTHY (10G/0Y/0R)
+-> [1/10] Building project...
+   Warm start — build skipped (loop state: clean, no .lean changes)
+   Build cache hit — no .lean/lakefile/toolchain changes since last clean build
+   Build: clean
+-> [2/10] Scanning sorry's...
+Scanning PhysProof/ for sorry's...
+  Dependency propagation: 0 sorrys got blocked_by, 0 sorrys got blocks
+Sorry database updated: 11 open, 11 sorry tokens, 810 done, 1 vacuous, 244 dashboard nodes
+  2 newly resolved today!
+Database written to .sorry-db
+-> [3/10] Computing stats...
+-> [4-8] Warm start — skipping integrity checks, running data gathering only...
+   (8 already-ingested annotations skipped)
+   Data gathering complete
+   Wave 2+3: skipped (warm start)
+   Integrity checks complete (0 failures)
+-> [9/10] Building Lean file index...
+   Index: 16130 chars (was ~4.4MB as full snapshot)
+-> [10/10] Writing briefing (compose-briefing.py)...
+   Briefing composed: 65402 bytes (63KB)
+-> Syncing dashboard state...
+   -> Syncing to dashboard...
+     ✅ Dashboard synced (https://physproof.thisness.us)
+   -> Skipping journal push (SKIP_JOURNALS set)
+-> Emitting stats to live dashboard...
+OK: dashboard reachable (https://physproof.thisness.us, HTTP 200)
+
+  +-----------------------------------------+
+  | Session 498 ready    (23s)          |
+  +-----------------------------------------+
+  Build:    clean (cached)
+  Sorry's:  11 open, 810 done, 8 ready
+  Weak:     0 bare-Prop structures (not sorrys, but vacuously satisfiable)
+  Briefing: .session-briefing.md (63KB)
+  Journal:  JOURNAL/session-498.md
+
+  Start Claude Code, then:
+  1. Ingest briefing (read .session-briefing.md)
+  2. bash scripts/mark-briefing-ingested.sh
+  3. ./scripts/emit.sh --stats  (auto-creates .emit-stats-done)
+  4. Pick targets and go
+
+scripts/start-session.sh: line 878: [: 0
+0: integer expected
+   sysmetrics: killing 1 orphan(s): 2662237 
+   inverter: killing 2 orphan(s): 2662244 2662268 
+   Sysmetrics daemon: PID 2665194 (30s interval)
+   Inverter daemon: PID 2665201 (60s interval)
+
+  Loop iteration 1292 ready — do proof work, then: bash scripts/session-loop.sh resume "what you did"
+[2026-05-26T18:56:14-0600] state → IDLE
+[2026-05-26T18:56:14-0600] state → IDLE
+[2026-05-26T18:56:15-0600] context cycle triggered (rc=1)
+[2026-05-26T18:56:15-0600] context cycle triggered (rc=1)
+[2026-05-26T18:56:16-0600] invoking session-loop.sh resume (cycle)
+[2026-05-26T18:56:16-0600] invoking session-loop.sh resume (cycle)
+[2026-05-26T18:56:16-0600] state → CYCLING
+[2026-05-26T18:56:16-0600] state → CYCLING
+╔══════════════════════════════════════════════════════════════╗
+║  SESSION LOOP — iteration 1293 (warm restart)                ║
+╚══════════════════════════════════════════════════════════════╝
+-> Journal exists: JOURNAL/session-498.md
++==========================================+
+|   Session End — Full Pipeline            |
++==========================================+
+-> Phase A: Scanning + integrity (skip read-only checks — no .lean changes)...
+  Learning loop:
+    Backfilled 72 sorrys from 136 journals (67 new attempts, 20 strategy fills, 9 legacy migrated)
+    Reclassify: no blockers resolved
+  No metadata updates needed.
+    Strategy index: 2466 patterns, 304 successes, 32 failures
+  Innovation intelligence:
+    Triage: updated .triage-report.json
+    Sketches: updated .sketch-db.json
+    Priority: updated .priority-ranking.json
+      Axiom debt: 122 axioms, (L2=30 L3=24 L4=68), 0 unused
+  Empirical alignment:
+    Effort: updated .effort-summary.json
+    Stratification: updated .axiom-stratification.json
+    Conditional-form: updated .conditional-form-report.json
+    Axiom matrix: updated .axiom-dependency-matrix.json
+    Benchmark: updated data/experiment-benchmark.json
+  Honesty audit (session 247):
+    Axiom-discharge: updated .axiom-discharge-report.json
+    Exfalso-vacuous: updated .exfalso-vacuous-report.json
+    Unused-hypothesis: updated .unused-hypothesis-report.json
+    Proof-kind: done (headline) = 810; genuine = 722; specified = 20; axiom_discharged = 67; vacuous = 1
+    Honesty self-test: 5/5 detectors pass
+    Witness-depth: Witness-depth pairs: 65 (axiom-shim=27, no-conditional=12, smuggle-only=9, specification=12, type-equivalent=5); orphan-specified: 1
+    Trust-weighted: raw_done=810  trust_weighted=756.85  ratio=0.934
+  Intelligence loop:
+      Auto-calibration: 0 changes needed.
+      Analytics: 433 log-sessions / 50 compliance-sessions, 916 proofs in window, avg 2.12/session, compliance-trend declining
+  Sorry: 0 open, 0 done (+-810 this session), 0 ready
+  References: Scanned 237 files, found 1057 references in 222 files, 221 narratives
+222 files, 1057 entries
+  Truth audit:
+    Statement validation: 0 suspicious, 0 likely-bug
+    Build queue: In-house build queue (a.k.a. Mathlib-gap categories): 6 items, 15 file mentions,
+    Glossary semantic: clean
+    Doc freshness: 1 stale doc(s)
+  Vacuous: 0 (first baseline)
+  Signatures: stable
+  Contagion: (skipped — no .lean changes)
+  Structure fields: 0 True placeholders
+  Instance sorrys: (skipped — no .lean changes)
+  Tautologies: 0 (0 false-done)
+  Nolint: no new suppressions
+  Effort audit: Effort audit: clean (0 touched, all logged)
+  Governance closing:
+    State snapshot: Honest-count:
+    Directive audit: clean
+    Meta-review: no drift
+-> Phase B: Documentation + artifacts...
+Snapshot saved: 20 @[nolint] suppressions → .nolint-registry
+  ⚠ Doc staleness: 11 drift finding(s) — run 'make doc-stale' for detail
+    session-498.md: 33/100 (STUB) — 3,844 bytes, 12 sections
+    density=4/20  specificity=6/15  strategy=0/15  lit=0/10  cal=0/10  orig=8/15  coverage=15/15
+    WARNING: 42% of sections still have placeholder text
+
+  BELOW THRESHOLD (40): Consider enriching this journal
+  ╭─────────────────────────────────────────────────────────────╮
+  │  ⚠ JOURNAL BELOW STANDARD (33/100)
+  │  Missing standard sections — likely Literature, Difficulty
+  │  calibration, Open questions, or Session audit.
+  │  Run: python3 scripts/journal-quality.py JOURNAL/session-498.md
+  │  Reference exemplar: JOURNAL/session-380.md (70/100, GOOD)
+  │  Enrich before the next loop cycle reaches the dashboard.
+  ╰─────────────────────────────────────────────────────────────╯
+    Emission: 0/100 (POOR) | ratio 0% | 0 activity, 0 thinking, 0 SVG -- gaps: 15 more activity events, 3 more thinking events, no SVGs ⚠ ratio 0% < 10% floor
+
+  ╭─────────────────────────────────────────────────────────────╮
+  │  ⚠ CREATIVE EMISSIONS LOW: 1 this session (target: 10)
+  │  The live feed reads as linear execution, not reasoning.
+  │  Next session: fire strategy/discovery/pivot/stuck/wrong/
+  │  counterexample/connection/pattern/question events as they
+  │  happen. See mark-briefing-ingested.sh for the checklist.
+  ╰─────────────────────────────────────────────────────────────╯
+
+  ⚠ MISSING: session-498.svg
+    Compose a fresh session SVG (viewBox 0 0 900 300) from the journal.
+    Embed physics/computation/information concepts into the art.
+    No template. Each SVG unique. See CLAUDE.md > Three SVG moments.
+
+  Guards: up to date
+  CLAUDE.md + README.md: updated
+  Journal: 12/12 sections present — complete
+  Sorry docs: Docs: 9/17 sorrys documented (53%), 8 missing | Noncomputable: clean
+  Paradigm data: Wrote .paradigm-data.json (404367 bytes)
+-> Phase C: Cleanup...
+  Cleaned 107 worktrees, 0 branches
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ⚠  PHANTOM SESSION DETECTED — skipping commit+push     ║
+  ║  JOURNAL/session-498.md is an auto-stub, no proofs.            
+  ║  Signals: a=0 b=0 c=1  age=138s size=3850B
+  ║  Next start-session will reuse this session number.     ║
+  ║  (override with ALLOW_PHANTOM_COMMIT=1)                 ║
+  ╚══════════════════════════════════════════════════════════╝
+
+-> Phase D: Committing + pushing...
+  Phantom session — Phase D SKIPPED (no commit, no push)
+  (Next start-session.sh will reuse session number; run session-loop.sh resume to continue)
+  !! Skipping push — commit failed
+-> Phase E: SKIPPED (commit failed — not emitting session_end)
+WARNING: skipping loop state write — SID is '?'
+
++==========================================+
+|   Session ? Complete    (27s)          |
++==========================================+
+|                                          |
+|   Done:   0 (of 0)                      |
+|   Open:   0 remaining                   |
+|   Ready:  0 for next session            |
+|   Weak:   0 bare-Prop structures        |
+|                                          |
++==========================================+
+  ⚠ Emission floor: iteration 1292 emitted only 1/10 manual cognitive events.
+    The live feed is the project's externally-visible reasoning trace —
+    emit more next iteration (strategy / discovery / insight / pivot / ...).
+  Reset countdown: 83m until allowance refresh (currently 6% of window elapsed; 6/100)
+  Regime: PROOF — all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+(warm start — skipping redundant checks)
+  ⚠ Phantom-session guard: previous session 498 is a fresh auto-stub (age: 140s, 0 commits since). Reusing session number 498.
++==========================================+
+|   PhysProof Session 498                 |
++==========================================+
+-> [0c/10] Governance opening (temporal + state + proposals + heartbeats)...
+   Temporal + state captured; proposals open: 12
+-> [0/10] Freshness check...
+     Freshness: HEALTHY (10G/0Y/0R)
+-> [1/10] Building project...
+   Warm start — build skipped (loop state: clean, no .lean changes)
+   Build cache hit — no .lean/lakefile/toolchain changes since last clean build
+   Build: clean
+-> [2/10] Scanning sorry's...
+Scanning PhysProof/ for sorry's...
+  Dependency propagation: 0 sorrys got blocked_by, 0 sorrys got blocks
+Sorry database updated: 11 open, 11 sorry tokens, 810 done, 1 vacuous, 244 dashboard nodes
+  2 newly resolved today!
+Database written to .sorry-db
+-> [3/10] Computing stats...
+-> [4-8] Warm start — skipping integrity checks, running data gathering only...
+   (8 already-ingested annotations skipped)
+   Data gathering complete
+   Wave 2+3: skipped (warm start)
+   Integrity checks complete (0 failures)
+-> [9/10] Building Lean file index...
+   Index: 16130 chars (was ~4.4MB as full snapshot)
+-> [10/10] Writing briefing (compose-briefing.py)...
+   Briefing composed: 65402 bytes (63KB)
+-> Syncing dashboard state...
+   -> Syncing to dashboard...
+     ✅ Dashboard synced (https://physproof.thisness.us)
+   -> Skipping journal push (SKIP_JOURNALS set)
+-> Emitting stats to live dashboard...
+OK: dashboard reachable (https://physproof.thisness.us, HTTP 200)
+
+  +-----------------------------------------+
+  | Session 498 ready    (22s)          |
+  +-----------------------------------------+
+  Build:    clean (cached)
+  Sorry's:  11 open, 810 done, 8 ready
+  Weak:     0 bare-Prop structures (not sorrys, but vacuously satisfiable)
+  Briefing: .session-briefing.md (63KB)
+  Journal:  JOURNAL/session-498.md
+
+  Start Claude Code, then:
+  1. Ingest briefing (read .session-briefing.md)
+  2. bash scripts/mark-briefing-ingested.sh
+  3. ./scripts/emit.sh --stats  (auto-creates .emit-stats-done)
+  4. Pick targets and go
+
+scripts/start-session.sh: line 878: [: 0
+0: integer expected
+   sysmetrics: killing 1 orphan(s): 2665194 
+   inverter: killing 2 orphan(s): 2665201 2665225 
+   Sysmetrics daemon: PID 2668128 (30s interval)
+   Inverter daemon: PID 2668135 (60s interval)
+
+  Loop iteration 1293 ready — do proof work, then: bash scripts/session-loop.sh resume "what you did"
+[2026-05-26T18:57:09-0600] state → IDLE
+[2026-05-26T18:57:09-0600] state → IDLE
+[2026-05-26T18:57:10-0600] context cycle triggered (rc=1)
+[2026-05-26T18:57:10-0600] context cycle triggered (rc=1)
+[2026-05-26T18:57:10-0600] invoking session-loop.sh resume (cycle)
+[2026-05-26T18:57:10-0600] invoking session-loop.sh resume (cycle)
+[2026-05-26T18:57:10-0600] state → CYCLING
+[2026-05-26T18:57:10-0600] state → CYCLING
+╔══════════════════════════════════════════════════════════════╗
+║  SESSION LOOP — iteration 1294 (warm restart)                ║
+╚══════════════════════════════════════════════════════════════╝
+-> Journal exists: JOURNAL/session-498.md
++==========================================+
+|   Session End — Full Pipeline            |
++==========================================+
+-> Phase A: Scanning + integrity (skip read-only checks — no .lean changes)...
+  Learning loop:
+    Backfilled 72 sorrys from 136 journals (67 new attempts, 20 strategy fills, 9 legacy migrated)
+    Reclassify: no blockers resolved
+  No metadata updates needed.
+    Strategy index: 2466 patterns, 304 successes, 32 failures
+  Innovation intelligence:
+    Triage: updated .triage-report.json
+    Sketches: updated .sketch-db.json
+    Priority: updated .priority-ranking.json
+      Axiom debt: 122 axioms, (L2=30 L3=24 L4=68), 0 unused
+  Empirical alignment:
+    Effort: updated .effort-summary.json
+    Stratification: updated .axiom-stratification.json
+    Conditional-form: updated .conditional-form-report.json
+    Axiom matrix: updated .axiom-dependency-matrix.json
+    Benchmark: updated data/experiment-benchmark.json
+  Honesty audit (session 247):
+    Axiom-discharge: updated .axiom-discharge-report.json
+    Exfalso-vacuous: updated .exfalso-vacuous-report.json
+    Unused-hypothesis: updated .unused-hypothesis-report.json
+    Proof-kind: done (headline) = 810; genuine = 722; specified = 20; axiom_discharged = 67; vacuous = 1
+    Honesty self-test: 5/5 detectors pass
+    Witness-depth: Witness-depth pairs: 65 (axiom-shim=27, no-conditional=12, smuggle-only=9, specification=12, type-equivalent=5); orphan-specified: 1
+    Trust-weighted: raw_done=810  trust_weighted=756.85  ratio=0.934
+  Intelligence loop:
+      Auto-calibration: 0 changes needed.
+      Analytics: 433 log-sessions / 50 compliance-sessions, 916 proofs in window, avg 2.12/session, compliance-trend declining
+  Sorry: 0 open, 0 done (+-810 this session), 0 ready
+  References: Scanned 237 files, found 1057 references in 222 files, 221 narratives
+222 files, 1057 entries
+  Truth audit:
+    Statement validation: 0 suspicious, 0 likely-bug
+    Build queue: In-house build queue (a.k.a. Mathlib-gap categories): 6 items, 15 file mentions,
+    Glossary semantic: clean
+    Doc freshness: 1 stale doc(s)
+  Vacuous: 0 (first baseline)
+  Signatures: stable
+  Contagion: (skipped — no .lean changes)
+  Structure fields: 0 True placeholders
+  Instance sorrys: (skipped — no .lean changes)
+  Tautologies: 0 (0 false-done)
+  Nolint: no new suppressions
+  Effort audit: Effort audit: clean (0 touched, all logged)
+  Governance closing:
+    State snapshot: Honest-count:
+    Directive audit: clean
+    Meta-review: no drift
+-> Phase B: Documentation + artifacts...
+Snapshot saved: 20 @[nolint] suppressions → .nolint-registry
+  ⚠ Doc staleness: 11 drift finding(s) — run 'make doc-stale' for detail
+    session-498.md: 33/100 (STUB) — 3,844 bytes, 12 sections
+    density=4/20  specificity=6/15  strategy=0/15  lit=0/10  cal=0/10  orig=8/15  coverage=15/15
+    WARNING: 42% of sections still have placeholder text
+
+  BELOW THRESHOLD (40): Consider enriching this journal
+  ╭─────────────────────────────────────────────────────────────╮
+  │  ⚠ JOURNAL BELOW STANDARD (33/100)
+  │  Missing standard sections — likely Literature, Difficulty
+  │  calibration, Open questions, or Session audit.
+  │  Run: python3 scripts/journal-quality.py JOURNAL/session-498.md
+  │  Reference exemplar: JOURNAL/session-380.md (70/100, GOOD)
+  │  Enrich before the next loop cycle reaches the dashboard.
+  ╰─────────────────────────────────────────────────────────────╯
+  (compliance recording failed)
+
+  ╭─────────────────────────────────────────────────────────────╮
+  │  ⚠ CREATIVE EMISSIONS LOW: 1 this session (target: 10)
+  │  The live feed reads as linear execution, not reasoning.
+  │  Next session: fire strategy/discovery/pivot/stuck/wrong/
+  │  counterexample/connection/pattern/question events as they
+  │  happen. See mark-briefing-ingested.sh for the checklist.
+  ╰─────────────────────────────────────────────────────────────╯
+
+  ⚠ MISSING: session-498.svg
+    Compose a fresh session SVG (viewBox 0 0 900 300) from the journal.
+    Embed physics/computation/information concepts into the art.
+    No template. Each SVG unique. See CLAUDE.md > Three SVG moments.
+
+  Guards: up to date
+  CLAUDE.md + README.md: updated
+  Journal: 12/12 sections present — complete
+  Sorry docs: Docs: 9/17 sorrys documented (53%), 8 missing | Noncomputable: clean
+  Paradigm data: Wrote .paradigm-data.json (404367 bytes)
+-> Phase C: Cleanup...
+  Cleaned 107 worktrees, 0 branches
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ⚠  PHANTOM SESSION DETECTED — skipping commit+push     ║
+  ║  JOURNAL/session-498.md is an auto-stub, no proofs.            
+  ║  Signals: a=0 b=0 c=1  age=192s size=3850B
+  ║  Next start-session will reuse this session number.     ║
+  ║  (override with ALLOW_PHANTOM_COMMIT=1)                 ║
+  ╚══════════════════════════════════════════════════════════╝
+
+-> Phase D: Committing + pushing...
+  Phantom session — Phase D SKIPPED (no commit, no push)
+  (Next start-session.sh will reuse session number; run session-loop.sh resume to continue)
+  !! Skipping push — commit failed
+-> Phase E: SKIPPED (commit failed — not emitting session_end)
+WARNING: skipping loop state write — SID is '?'
+
++==========================================+
+|   Session ? Complete    (27s)          |
++==========================================+
+|                                          |
+|   Done:   0 (of 0)                      |
+|   Open:   0 remaining                   |
+|   Ready:  0 for next session            |
+|   Weak:   0 bare-Prop structures        |
+|                                          |
++==========================================+
+  ⚠ Emission floor: iteration 1293 emitted only 1/10 manual cognitive events.
+    The live feed is the project's externally-visible reasoning trace —
+    emit more next iteration (strategy / discovery / insight / pivot / ...).
+  Reset countdown: 82m until allowance refresh (currently 6% of window elapsed; 6/100)
+  Regime: PROOF — all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+(warm start — skipping redundant checks)
+  ⚠ Phantom-session guard: previous session 498 is a fresh auto-stub (age: 194s, 0 commits since). Reusing session number 498.
++==========================================+
+|   PhysProof Session 498                 |
++==========================================+
+-> [0c/10] Governance opening (temporal + state + proposals + heartbeats)...
+   Temporal + state captured; proposals open: 12
+-> [0/10] Freshness check...
+     Freshness: HEALTHY (10G/0Y/0R)
+-> [1/10] Building project...
+   Warm start — build skipped (loop state: clean, no .lean changes)
+   Build cache hit — no .lean/lakefile/toolchain changes since last clean build
+   Build: clean
+-> [2/10] Scanning sorry's...
+Scanning PhysProof/ for sorry's...
+  Dependency propagation: 0 sorrys got blocked_by, 0 sorrys got blocks
+Sorry database updated: 11 open, 11 sorry tokens, 810 done, 1 vacuous, 244 dashboard nodes
+  2 newly resolved today!
+Database written to .sorry-db
+-> [3/10] Computing stats...
+-> [4-8] Warm start — skipping integrity checks, running data gathering only...
+   (8 already-ingested annotations skipped)
+   Data gathering complete
+   Wave 2+3: skipped (warm start)
+   Integrity checks complete (0 failures)
+-> [9/10] Building Lean file index...
+   Index: 16130 chars (was ~4.4MB as full snapshot)
+-> [10/10] Writing briefing (compose-briefing.py)...
+   Briefing composed: 65405 bytes (63KB)
+-> Syncing dashboard state...
+   -> Syncing to dashboard...
+     ✅ Dashboard synced (https://physproof.thisness.us)
+   -> Skipping journal push (SKIP_JOURNALS set)
+-> Emitting stats to live dashboard...
+OK: dashboard reachable (https://physproof.thisness.us, HTTP 200)
+
+  +-----------------------------------------+
+  | Session 498 ready    (23s)          |
+  +-----------------------------------------+
+  Build:    clean (cached)
+  Sorry's:  11 open, 810 done, 8 ready
+  Weak:     0 bare-Prop structures (not sorrys, but vacuously satisfiable)
+  Briefing: .session-briefing.md (63KB)
+  Journal:  JOURNAL/session-498.md
+
+  Start Claude Code, then:
+  1. Ingest briefing (read .session-briefing.md)
+  2. bash scripts/mark-briefing-ingested.sh
+  3. ./scripts/emit.sh --stats  (auto-creates .emit-stats-done)
+  4. Pick targets and go
+
+scripts/start-session.sh: line 878: [: 0
+0: integer expected
+   sysmetrics: killing 1 orphan(s): 2668128 
+   inverter: killing 2 orphan(s): 2668135 2668159 
+   Sysmetrics daemon: PID 2671085 (30s interval)
+   Inverter daemon: PID 2671092 (60s interval)
+
+  Loop iteration 1294 ready — do proof work, then: bash scripts/session-loop.sh resume "what you did"
+[2026-05-26T18:58:05-0600] state → IDLE
+[2026-05-26T18:58:05-0600] state → IDLE
+[2026-05-26T18:58:05-0600] context cycle triggered (rc=1)
+[2026-05-26T18:58:05-0600] context cycle triggered (rc=1)
+[2026-05-26T18:58:06-0600] invoking session-loop.sh resume (cycle)
+[2026-05-26T18:58:06-0600] invoking session-loop.sh resume (cycle)
+[2026-05-26T18:58:06-0600] state → CYCLING
+[2026-05-26T18:58:06-0600] state → CYCLING
+╔══════════════════════════════════════════════════════════════╗
+║  SESSION LOOP — iteration 1295 (warm restart)                ║
+╚══════════════════════════════════════════════════════════════╝
+-> Journal exists: JOURNAL/session-498.md
++==========================================+
+|   Session End — Full Pipeline            |
++==========================================+
+-> Phase A: Scanning + integrity (skip read-only checks — no .lean changes)...
+  Learning loop:
+    Backfilled 72 sorrys from 136 journals (67 new attempts, 20 strategy fills, 9 legacy migrated)
+    Reclassify: no blockers resolved
+  No metadata updates needed.
+    Strategy index: 2466 patterns, 304 successes, 32 failures
+  Innovation intelligence:
+    Triage: updated .triage-report.json
+    Sketches: updated .sketch-db.json
+    Priority: updated .priority-ranking.json
+      Axiom debt: 122 axioms, (L2=30 L3=24 L4=68), 0 unused
+  Empirical alignment:
+    Effort: updated .effort-summary.json
+    Stratification: updated .axiom-stratification.json
+    Conditional-form: updated .conditional-form-report.json
+    Axiom matrix: updated .axiom-dependency-matrix.json
+    Benchmark: updated data/experiment-benchmark.json
+  Honesty audit (session 247):
+    Axiom-discharge: updated .axiom-discharge-report.json
+    Exfalso-vacuous: updated .exfalso-vacuous-report.json
+    Unused-hypothesis: updated .unused-hypothesis-report.json
+    Proof-kind: done (headline) = 810; genuine = 722; specified = 20; axiom_discharged = 67; vacuous = 1
+    Honesty self-test: 5/5 detectors pass
+    Witness-depth: Witness-depth pairs: 65 (axiom-shim=27, no-conditional=12, smuggle-only=9, specification=12, type-equivalent=5); orphan-specified: 1
+    Trust-weighted: raw_done=810  trust_weighted=756.85  ratio=0.934
+  Intelligence loop:
+      Auto-calibration: 0 changes needed.
+      Analytics: 433 log-sessions / 50 compliance-sessions, 916 proofs in window, avg 2.12/session, compliance-trend declining
+  Sorry: 0 open, 0 done (+-810 this session), 0 ready
+  References: Scanned 237 files, found 1057 references in 222 files, 221 narratives
+222 files, 1057 entries
+  Truth audit:
+    Statement validation: 0 suspicious, 0 likely-bug
+    Build queue: In-house build queue (a.k.a. Mathlib-gap categories): 6 items, 15 file mentions,
+    Glossary semantic: clean
+    Doc freshness: 1 stale doc(s)
+  Vacuous: 0 (first baseline)
+  Signatures: stable
+  Contagion: (skipped — no .lean changes)
+  Structure fields: 0 True placeholders
+  Instance sorrys: (skipped — no .lean changes)
+  Tautologies: 0 (0 false-done)
+  Nolint: no new suppressions
+  Effort audit: Effort audit: clean (0 touched, all logged)
+  Governance closing:
+    State snapshot: Honest-count:
+    Directive audit: clean
+    Meta-review: no drift
+-> Phase B: Documentation + artifacts...
+Snapshot saved: 20 @[nolint] suppressions → .nolint-registry
+  ⚠ Doc staleness: 11 drift finding(s) — run 'make doc-stale' for detail
+    session-498.md: 33/100 (STUB) — 3,844 bytes, 12 sections
+    density=4/20  specificity=6/15  strategy=0/15  lit=0/10  cal=0/10  orig=8/15  coverage=15/15
+    WARNING: 42% of sections still have placeholder text
+
+  BELOW THRESHOLD (40): Consider enriching this journal
+  ╭─────────────────────────────────────────────────────────────╮
+  │  ⚠ JOURNAL BELOW STANDARD (33/100)
+  │  Missing standard sections — likely Literature, Difficulty
+  │  calibration, Open questions, or Session audit.
+  │  Run: python3 scripts/journal-quality.py JOURNAL/session-498.md
+  │  Reference exemplar: JOURNAL/session-380.md (70/100, GOOD)
+  │  Enrich before the next loop cycle reaches the dashboard.
+  ╰─────────────────────────────────────────────────────────────╯
+  (compliance recording failed)
+
+  ╭─────────────────────────────────────────────────────────────╮
+  │  ⚠ CREATIVE EMISSIONS LOW: 1 this session (target: 10)
+  │  The live feed reads as linear execution, not reasoning.
+  │  Next session: fire strategy/discovery/pivot/stuck/wrong/
+  │  counterexample/connection/pattern/question events as they
+  │  happen. See mark-briefing-ingested.sh for the checklist.
+  ╰─────────────────────────────────────────────────────────────╯
+
+  ⚠ MISSING: session-498.svg
+    Compose a fresh session SVG (viewBox 0 0 900 300) from the journal.
+    Embed physics/computation/information concepts into the art.
+    No template. Each SVG unique. See CLAUDE.md > Three SVG moments.
+
+  Guards: up to date
+  CLAUDE.md + README.md: updated
+  Journal: 12/12 sections present — complete
+  Sorry docs: Docs: 9/17 sorrys documented (53%), 8 missing | Noncomputable: clean
+  Paradigm data: Wrote .paradigm-data.json (404367 bytes)
+-> Phase C: Cleanup...
+  Cleaned 107 worktrees, 0 branches
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ⚠  PHANTOM SESSION DETECTED — skipping commit+push     ║
+  ║  JOURNAL/session-498.md is an auto-stub, no proofs.            
+  ║  Signals: a=0 b=0 c=1  age=248s size=3850B
+  ║  Next start-session will reuse this session number.     ║
+  ║  (override with ALLOW_PHANTOM_COMMIT=1)                 ║
+  ╚══════════════════════════════════════════════════════════╝
+
+-> Phase D: Committing + pushing...
+  Phantom session — Phase D SKIPPED (no commit, no push)
+  (Next start-session.sh will reuse session number; run session-loop.sh resume to continue)
+  !! Skipping push — commit failed
+-> Phase E: SKIPPED (commit failed — not emitting session_end)
+WARNING: skipping loop state write — SID is '?'
+
++==========================================+
+|   Session ? Complete    (28s)          |
++==========================================+
+|                                          |
+|   Done:   0 (of 0)                      |
+|   Open:   0 remaining                   |
+|   Ready:  0 for next session            |
+|   Weak:   0 bare-Prop structures        |
+|                                          |
++==========================================+
+  ⚠ Emission floor: iteration 1294 emitted only 1/10 manual cognitive events.
+    The live feed is the project's externally-visible reasoning trace —
+    emit more next iteration (strategy / discovery / insight / pivot / ...).
+  Reset countdown: 81m until allowance refresh (currently 6% of window elapsed; 6/100)
+  Regime: PROOF — all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+(warm start — skipping redundant checks)
+  ⚠ Phantom-session guard: previous session 498 is a fresh auto-stub (age: 250s, 0 commits since). Reusing session number 498.
++==========================================+
+|   PhysProof Session 498                 |
++==========================================+
+-> [0c/10] Governance opening (temporal + state + proposals + heartbeats)...
+   Temporal + state captured; proposals open: 12
+-> [0/10] Freshness check...
+     Freshness: HEALTHY (10G/0Y/0R)
+-> [1/10] Building project...
+   Warm start — build skipped (loop state: clean, no .lean changes)
+   Build cache hit — no .lean/lakefile/toolchain changes since last clean build
+   Build: clean
+-> [2/10] Scanning sorry's...
+Scanning PhysProof/ for sorry's...
+  Dependency propagation: 0 sorrys got blocked_by, 0 sorrys got blocks
+Sorry database updated: 11 open, 11 sorry tokens, 810 done, 1 vacuous, 244 dashboard nodes
+  2 newly resolved today!
+Database written to .sorry-db
+-> [3/10] Computing stats...
+-> [4-8] Warm start — skipping integrity checks, running data gathering only...
+   (8 already-ingested annotations skipped)
+   Data gathering complete
+   Wave 2+3: skipped (warm start)
+   Integrity checks complete (0 failures)
+-> [9/10] Building Lean file index...
+   Index: 16130 chars (was ~4.4MB as full snapshot)
+-> [10/10] Writing briefing (compose-briefing.py)...
+   Briefing composed: 65405 bytes (63KB)
+-> Syncing dashboard state...
+   -> Syncing to dashboard...
+     ✅ Dashboard synced (https://physproof.thisness.us)
+   -> Skipping journal push (SKIP_JOURNALS set)
+-> Emitting stats to live dashboard...
+OK: dashboard reachable (https://physproof.thisness.us, HTTP 200)
+
+  +-----------------------------------------+
+  | Session 498 ready    (22s)          |
+  +-----------------------------------------+
+  Build:    clean (cached)
+  Sorry's:  11 open, 810 done, 8 ready
+  Weak:     0 bare-Prop structures (not sorrys, but vacuously satisfiable)
+  Briefing: .session-briefing.md (63KB)
+  Journal:  JOURNAL/session-498.md
+
+  Start Claude Code, then:
+  1. Ingest briefing (read .session-briefing.md)
+  2. bash scripts/mark-briefing-ingested.sh
+  3. ./scripts/emit.sh --stats  (auto-creates .emit-stats-done)
+  4. Pick targets and go
+
+scripts/start-session.sh: line 878: [: 0
+0: integer expected
+   sysmetrics: killing 1 orphan(s): 2671085 
+   inverter: killing 2 orphan(s): 2671092 2671116 
+   Sysmetrics daemon: PID 2674504 (30s interval)
+   Inverter daemon: PID 2674511 (60s interval)
+
+  Loop iteration 1295 ready — do proof work, then: bash scripts/session-loop.sh resume "what you did"
+[2026-05-26T18:58:59-0600] state → IDLE
+[2026-05-26T18:58:59-0600] state → IDLE
+[2026-05-26T18:59:00-0600] next deliverable: EW-13
+[2026-05-26T18:59:00-0600] next deliverable: EW-13
+[2026-05-26T18:59:01-0600] state → EXECUTING
+[2026-05-26T18:59:01-0600] state → EXECUTING
+[2026-05-26T18:59:01-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for EW-13
+[2026-05-26T18:59:01-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for EW-13
+[2026-05-26T20:22:33-0600] autopilot-spawn-claude.sh returned rc=75
+[2026-05-26T20:22:33-0600] autopilot-spawn-claude.sh returned rc=75
+[2026-05-26T20:22:33-0600] spawn reported rate-limit; deferring next iteration
+[2026-05-26T20:22:33-0600] spawn reported rate-limit; deferring next iteration
+[2026-05-26T20:22:33-0600] state → WINDOW_WAIT
+[2026-05-26T20:22:33-0600] state → WINDOW_WAIT
+[2026-05-26T20:32:34-0600] state → IDLE
+[2026-05-26T20:32:34-0600] state → IDLE
+[2026-05-26T20:32:35-0600] state → IDLE
+[2026-05-26T20:32:35-0600] state → IDLE
+[2026-05-26T20:32:36-0600] next deliverable: EW-13
+[2026-05-26T20:32:36-0600] next deliverable: EW-13
+[2026-05-26T20:32:37-0600] state → EXECUTING
+[2026-05-26T20:32:37-0600] state → EXECUTING
+[2026-05-26T20:32:38-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for EW-13
+[2026-05-26T20:32:38-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for EW-13
+[2026-05-26T21:19:50-0600] autopilot-spawn-claude.sh returned rc=75
+[2026-05-26T21:19:50-0600] autopilot-spawn-claude.sh returned rc=75
+[2026-05-26T21:19:50-0600] spawn reported rate-limit; deferring next iteration
+[2026-05-26T21:19:50-0600] spawn reported rate-limit; deferring next iteration
+[2026-05-26T21:19:50-0600] state → WINDOW_WAIT
+[2026-05-26T21:19:50-0600] state → WINDOW_WAIT
+[2026-05-26T21:29:51-0600] state → IDLE
+[2026-05-26T21:29:51-0600] state → IDLE
+[2026-05-26T21:29:51-0600] state → IDLE
+[2026-05-26T21:29:51-0600] state → IDLE
+[2026-05-26T21:29:52-0600] next deliverable: EW-13
+[2026-05-26T21:29:52-0600] next deliverable: EW-13
+[2026-05-26T21:29:53-0600] state → EXECUTING
+[2026-05-26T21:29:53-0600] state → EXECUTING
+[2026-05-26T21:29:53-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for EW-13
+[2026-05-26T21:29:53-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for EW-13
+[2026-05-26T21:52:36-0600] autopilot-spawn-claude.sh returned rc=0
+[2026-05-26T21:52:36-0600] autopilot-spawn-claude.sh returned rc=0
+[2026-05-26T21:52:36-0600] state → IDLE
+[2026-05-26T21:52:36-0600] state → IDLE
+[2026-05-26T21:52:38-0600] next deliverable: EW-13
+[2026-05-26T21:52:38-0600] next deliverable: EW-13
+[2026-05-26T21:52:38-0600] state → EXECUTING
+[2026-05-26T21:52:38-0600] state → EXECUTING
+[2026-05-26T21:52:39-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for EW-13
+[2026-05-26T21:52:39-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for EW-13
+[2026-05-26T22:15:05-0600] autopilot-spawn-claude.sh returned rc=75
+[2026-05-26T22:15:05-0600] autopilot-spawn-claude.sh returned rc=75
+[2026-05-26T22:15:05-0600] spawn reported rate-limit; deferring next iteration
+[2026-05-26T22:15:05-0600] spawn reported rate-limit; deferring next iteration
+[2026-05-26T22:15:05-0600] state → WINDOW_WAIT
+[2026-05-26T22:15:05-0600] state → WINDOW_WAIT
+[2026-05-26T22:25:06-0600] state → IDLE
+[2026-05-26T22:25:06-0600] state → IDLE
+[2026-05-26T22:25:07-0600] state → IDLE
+[2026-05-26T22:25:07-0600] state → IDLE
+[2026-05-26T22:25:07-0600] next deliverable: OTS-AUTO-8
+[2026-05-26T22:25:07-0600] next deliverable: OTS-AUTO-8
+[2026-05-26T22:25:08-0600] state → EXECUTING
+[2026-05-26T22:25:08-0600] state → EXECUTING
+[2026-05-26T22:25:09-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for OTS-AUTO-8
+[2026-05-26T22:25:09-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for OTS-AUTO-8
+[2026-05-26T22:44:19-0600] autopilot-spawn-claude.sh returned rc=0
+[2026-05-26T22:44:19-0600] autopilot-spawn-claude.sh returned rc=0
+[2026-05-26T22:44:19-0600] state → IDLE
+[2026-05-26T22:44:19-0600] state → IDLE
+[2026-05-26T22:44:20-0600] next deliverable: OTS-AUTO-8
+[2026-05-26T22:44:20-0600] next deliverable: OTS-AUTO-8
+[2026-05-26T22:44:20-0600] state → EXECUTING
+[2026-05-26T22:44:20-0600] state → EXECUTING
+[2026-05-26T22:44:21-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for OTS-AUTO-8
+[2026-05-26T22:44:21-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for OTS-AUTO-8
+[2026-05-26T23:08:30-0600] autopilot-spawn-claude.sh returned rc=0
+[2026-05-26T23:08:30-0600] autopilot-spawn-claude.sh returned rc=0
+[2026-05-26T23:08:30-0600] state → IDLE
+[2026-05-26T23:08:30-0600] state → IDLE
+[2026-05-26T23:08:31-0600] next deliverable: OTS-AUTO-8
+[2026-05-26T23:08:31-0600] next deliverable: OTS-AUTO-8
+[2026-05-26T23:08:31-0600] state → EXECUTING
+[2026-05-26T23:08:31-0600] state → EXECUTING
+[2026-05-26T23:08:32-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for OTS-AUTO-8
+[2026-05-26T23:08:32-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for OTS-AUTO-8
+[2026-05-26T23:19:21-0600] autopilot-spawn-claude.sh returned rc=0
+[2026-05-26T23:19:21-0600] autopilot-spawn-claude.sh returned rc=0
+[2026-05-26T23:19:21-0600] state → IDLE
+[2026-05-26T23:19:21-0600] state → IDLE
+[2026-05-26T23:19:22-0600] next deliverable: OTS-AUTO-8
+[2026-05-26T23:19:22-0600] next deliverable: OTS-AUTO-8
+[2026-05-26T23:19:23-0600] state → EXECUTING
+[2026-05-26T23:19:23-0600] state → EXECUTING
+[2026-05-26T23:19:24-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for OTS-AUTO-8
+[2026-05-26T23:19:24-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for OTS-AUTO-8
+[2026-05-26T23:36:12-0600] autopilot-spawn-claude.sh returned rc=0
+[2026-05-26T23:36:12-0600] autopilot-spawn-claude.sh returned rc=0
+[2026-05-26T23:36:12-0600] state → IDLE
+[2026-05-26T23:36:12-0600] state → IDLE
+[2026-05-26T23:36:13-0600] next deliverable: OTS-AUTO-8
+[2026-05-26T23:36:13-0600] next deliverable: OTS-AUTO-8
+[2026-05-26T23:36:13-0600] state → EXECUTING
+[2026-05-26T23:36:13-0600] state → EXECUTING
+[2026-05-26T23:36:14-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for OTS-AUTO-8
+[2026-05-26T23:36:14-0600] SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for OTS-AUTO-8
+[2026-05-26T23:50:16-0600] autopilot-spawn-claude.sh returned rc=0
+[2026-05-26T23:50:16-0600] autopilot-spawn-claude.sh returned rc=0
+[2026-05-26T23:50:16-0600] state → IDLE
+[2026-05-26T23:50:16-0600] state → IDLE
+[2026-05-26T23:50:17-0600] context cycle triggered (rc=1)
+[2026-05-26T23:50:17-0600] context cycle triggered (rc=1)
+[2026-05-26T23:50:17-0600] invoking session-loop.sh resume (cycle)
+[2026-05-26T23:50:17-0600] invoking session-loop.sh resume (cycle)
+[2026-05-26T23:50:17-0600] state → CYCLING
+[2026-05-26T23:50:17-0600] state → CYCLING
+╔══════════════════════════════════════════════════════════════╗
+║  SESSION LOOP — iteration 1296 (warm restart)                ║
+╚══════════════════════════════════════════════════════════════╝
+-> Journal exists: JOURNAL/session-498.md
++==========================================+
+|   Session End — Full Pipeline            |
++==========================================+
+-> Phase A: Scanning + integrity (skip read-only checks — no .lean changes)...
+  Learning loop:
+    Backfilled 72 sorrys from 136 journals (67 new attempts, 20 strategy fills, 9 legacy migrated)
+    Reclassify: no blockers resolved
+  No metadata updates needed.
+    Strategy index: 2466 patterns, 304 successes, 32 failures
+  Innovation intelligence:
+    Triage: updated .triage-report.json
+    Sketches: updated .sketch-db.json
+    Priority: updated .priority-ranking.json
+      Axiom debt: 122 axioms, (L2=30 L3=24 L4=68), 0 unused
+  Empirical alignment:
+    Effort: updated .effort-summary.json
+    Stratification: updated .axiom-stratification.json
+    Conditional-form: updated .conditional-form-report.json
+    Axiom matrix: updated .axiom-dependency-matrix.json
+    Benchmark: updated data/experiment-benchmark.json
+  Honesty audit (session 247):
+    Axiom-discharge: updated .axiom-discharge-report.json
+    Exfalso-vacuous: updated .exfalso-vacuous-report.json
+    Unused-hypothesis: updated .unused-hypothesis-report.json
+    Proof-kind: done (headline) = 810; genuine = 722; specified = 20; axiom_discharged = 67; vacuous = 1
+    Honesty self-test: 5/5 detectors pass
+    Witness-depth: Witness-depth pairs: 66 (axiom-shim=27, no-conditional=13, smuggle-only=9, specification=12, type-equivalent=5); orphan-specified: 1
+    Trust-weighted: raw_done=810  trust_weighted=756.85  ratio=0.934
+  Intelligence loop:
+      Auto-calibration: 0 changes needed.
+      Analytics: 433 log-sessions / 50 compliance-sessions, 959 proofs in window, avg 2.21/session, compliance-trend declining
+  Sorry: 0 open, 0 done (+-810 this session), 0 ready
+  References: Scanned 238 files, found 1057 references in 222 files, 221 narratives
+222 files, 1057 entries
+  Truth audit:
+    Statement validation: 0 suspicious, 1 likely-bug
+    Build queue: In-house build queue (a.k.a. Mathlib-gap categories): 6 items, 15 file mentions,
+    Glossary semantic: clean
+    Doc freshness: 1 stale doc(s)
+  Vacuous: 0 (first baseline)
+  Signatures: stable
+  Contagion: (skipped — no .lean changes)
+  Structure fields: 0 True placeholders
+  Instance sorrys: (skipped — no .lean changes)
+  Tautologies: 0 (0 false-done)
+  Nolint: no new suppressions
+  Effort audit: Effort audit: clean (0 touched, all logged)
+  Governance closing:
+    State snapshot: Honest-count:
+    Directive audit: clean
+    Meta-review: no drift
+-> Phase B: Documentation + artifacts...
+Snapshot saved: 20 @[nolint] suppressions → .nolint-registry
+  ⚠ Doc staleness: 11 drift finding(s) — run 'make doc-stale' for detail
+    session-473.md: EXCLUDED — banner-marked stub (Missing journal placeholder.). Not scored against quality standard.
+  (compliance recording failed)
+
+  ╭─────────────────────────────────────────────────────────────╮
+  │  ⚠ CREATIVE EMISSIONS LOW: 4 this session (target: 10)
+  │  The live feed reads as linear execution, not reasoning.
+  │  Next session: fire strategy/discovery/pivot/stuck/wrong/
+  │  counterexample/connection/pattern/question events as they
+  │  happen. See mark-briefing-ingested.sh for the checklist.
+  ╰─────────────────────────────────────────────────────────────╯
+
+  ⚠ MISSING: session-473.svg
+    Compose a fresh session SVG (viewBox 0 0 900 300) from the journal.
+    Embed physics/computation/information concepts into the art.
+    No template. Each SVG unique. See CLAUDE.md > Three SVG moments.
+
+  Guards: up to date
+  CLAUDE.md + README.md: updated
+  Journal: 0/12 sections present
+    MISSING: Goal, What we proved, What we advanced, What worked, Proof patterns discovered, Difficulty calibration, Literature, Formalization insights, How this connects to the mass gap, What should happen next, Sorry status changes, Session audit
+  Sorry docs: Docs: 9/18 sorrys documented (50%), 9 missing | Noncomputable: clean
+  Paradigm data: Wrote .paradigm-data.json (405217 bytes)
+-> Phase C: Cleanup...
+  Activity log: archived 27310 lines to JOURNAL/activity-archive/activity-2026-05.log (kept 3000)
+  Cleaned 107 worktrees, 0 branches
+-> Phase D: Committing + pushing...

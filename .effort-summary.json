@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-27T00:51:10Z",
+  "generated_at": "2026-05-27T05:50:27Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,14 +8,14 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 11,
-    "total_attackable": 8,
+    "total_open": 12,
+    "total_attackable": 9,
     "total_fatigued_blocker": 0,
     "total_permanent": 3,
-    "red": 8,
+    "red": 9,
     "yellow": 0,
     "green": 0,
-    "zero_attempts": 2,
+    "zero_attempts": 3,
     "with_postmortem": 0
   },
   "strategy_families": [
@@ -66,6 +66,33 @@
       "name": "theorem horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "line": 1471,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem triangleFamily_isomorphic_via_role_unconditional",
+      "file": "PhysProof/Foundations/TrianglePattern.lean",
+      "line": 360,
       "status": "open",
       "difficulty": "unknown",
       "tags": [],

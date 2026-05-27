@@ -1,6 +1,6 @@
 {
-  "generated": "2026-05-26T18:51:03.761619",
-  "total_scored": 11,
+  "generated": "2026-05-26T23:50:20.734302",
+  "total_scored": 12,
   "frontier_count": 0,
   "targets": [
     {
@@ -169,6 +169,26 @@
       "line": 150,
       "kind": "theorem",
       "difficulty": "permanent",
+      "score": -12,
+      "components": {
+        "base": -12,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "triangleFamily_isomorphic_via_role_unconditional",
+      "file": "PhysProof/Foundations/TrianglePattern.lean",
+      "line": 360,
+      "kind": "theorem",
+      "difficulty": "unknown",
       "score": -12,
       "components": {
         "base": -12,

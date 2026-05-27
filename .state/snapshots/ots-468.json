@@ -12,7 +12,7 @@
   "autopilot_state": "idle",
   "budget_state": "ok",
   "cost_aware_mode": false,
-  "last_updated": "2026-05-27T00:51:00Z",
+  "last_updated": "2026-05-27T05:50:17Z",
   "last_updated_session": 468,
   "horizons": {
     "H1": {
@@ -243,8 +243,8 @@
       "horizon": "H1",
       "stream": "C",
       "title": "End-to-end 24h dry-run autopilot test in worktree",
-      "status": "pending",
-      "session_started": null,
+      "status": "in_progress",
+      "session_started": 498,
       "session_completed": null,
       "est_effort_hours": 8,
       "priority": 2,
@@ -253,7 +253,8 @@
         "OTS-AUTO-3",
         "OTS-AUTO-4"
       ],
-      "blocker": null
+      "blocker": null,
+      "partial": "Artifact 1 shipped session 498: scripts/ots-dry-run-setup.sh + META/OTS-AUTO-8-CHECKLIST.md. The 24-hour test itself requires wall-clock time that does not fit a single session; reserved for a follow-on session."
     },
     {
       "id": "ST-A1",
@@ -293,8 +294,8 @@
       "horizon": "H1",
       "stream": "A",
       "title": "Nelson Step 4: Stone reconstruction of self-adjoint generator",
-      "status": "pending",
-      "session_started": null,
+      "status": "in_progress",
+      "session_started": 498,
       "session_completed": null,
       "est_effort_hours": 8,
       "priority": 2,
@@ -302,7 +303,8 @@
         "ST-A2"
       ],
       "blocker": null,
-      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean"
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "partial": "session 498 added offdiagonal_pair_symmetric lemma — the pair-swap symmetry foundation for the binomial-collapse step. Full Stone reconstruction of the self-adjoint generator is a multi-session arc per hb 240-245."
     },
     {
       "id": "ST-A4",
@@ -346,8 +348,8 @@
       "horizon": "H1",
       "stream": "A",
       "title": "weighted_stepFun_L2_convergence retirement (continuous-f route)",
-      "status": "pending",
-      "session_started": null,
+      "status": "in_progress",
+      "session_started": 498,
       "session_completed": null,
       "est_effort_hours": 8,
       "priority": 2,
@@ -428,9 +430,9 @@
       "horizon": "H1",
       "stream": "B",
       "title": "Re-rate file confidence (8-parallel Opus dispatch)",
-      "status": "pending",
-      "session_started": null,
-      "session_completed": null,
+      "status": "complete",
+      "session_started": 498,
+      "session_completed": 498,
       "est_effort_hours": 6,
       "priority": 3,
       "depends_on": [
@@ -461,8 +463,8 @@
       "horizon": "H1",
       "stream": "B",
       "title": "Triangle meta-theorem (TriangleFamily typeclass + non-iso uniqueness)",
-      "status": "pending",
-      "session_started": null,
+      "status": "in_progress",
+      "session_started": 498,
       "session_completed": null,
       "est_effort_hours": 8,
       "priority": 3,
@@ -470,7 +472,8 @@
         "ST-B4"
       ],
       "blocker": null,
-      "file": "PhysProof/Foundations/TrianglePattern.lean"
+      "file": "PhysProof/Foundations/TrianglePattern.lean",
+      "partial": "Artifact 1 shipped: TriangleFamily structure + projection lemmas + uniqueness sorry companion. The categorical setup needed for the uniqueness proof itself is deferred."
     },
     {
       "id": "QW-1",
@@ -872,9 +875,9 @@
       "horizon": "H1",
       "stream": "D",
       "title": "CLAUDE.md split into 3 docs (core + PROTOCOLS + OPERATIONS)",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 498,
       "est_effort_hours": 8,
       "priority": 2,
       "depends_on": [],
@@ -1026,9 +1029,9 @@
       "horizon": "H1",
       "stream": "D",
       "title": "Cross-AI peer review via gsd-review skill",
-      "status": "pending",
+      "status": "complete",
       "session_started": null,
-      "session_completed": null,
+      "session_completed": 498,
       "est_effort_hours": 8,
       "priority": 3,
       "depends_on": [

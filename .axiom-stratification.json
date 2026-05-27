@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-27T00:51:10.912819+00:00",
+  "generated": "2026-05-27T05:50:27.819933+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -1367,6 +1367,17 @@
         "correspondence_falsifier_specified_to_H1",
         "correspondence_falsifier_axiom_discharged_to_H2",
         "[open sorry in sheaf_of_sorries]"
+      ]
+    },
+    {
+      "node_id": "triangle_pattern_meta",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in triangle_pattern_meta]",
+        "ConstructorRetainsAbility.placeholder",
+        "adjointFieldMap_exists_axiom",
+        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3076,9 +3087,9 @@
       "3": 24,
       "4": 68
     },
-    "avg_trust_level": 2.11,
-    "nodes_total": 244,
+    "avg_trust_level": 2.12,
+    "nodes_total": 245,
     "nodes_at_level_0_1": 149,
-    "nodes_at_level_3_plus": 82
+    "nodes_at_level_3_plus": 83
   }
 }
