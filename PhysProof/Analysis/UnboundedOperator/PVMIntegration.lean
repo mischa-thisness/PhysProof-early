@@ -2747,6 +2747,39 @@ theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
   rw [h_eq, h_pvmIntOp]
   exact hl
 
+/-- **Continuous-f sibling of `integralBounded_tendsto_stepApprox`**
+    (s498, ST-A6 Artifact 3).
+
+    For bounded continuous f, the step approximations converge to
+    the value of `integralBoundedContinuous` — the axiom-free CLM
+    introduced in s498 Artifact 2. Same convergence claim as the
+    `integralBounded` version above, but with the RHS rewired to
+    the axiom-free continuous-f path.
+
+    **Significance.** Continuous-f callers obtain a convergence API
+    that does NOT route through the `weighted_stepFun_L2_convergence`
+    axiom. The `integralBounded` version is still valid for
+    continuous f (via `.measurable`), but routes through the
+    measurable-f axiom path; this sibling lets callers reach the
+    axiom-free chain end-to-end.
+
+    **Proof.** Reduce to the `integralBounded` version via the
+    `integralBoundedContinuous_eq_integralBounded` agreement
+    theorem (both defs produce the same CLM modulo proof-
+    irrelevance on the convergence hypothesis).
+
+    Charter Layer 1, ST-A6 Artifact 3. -/
+theorem integralBoundedContinuous_tendsto_stepApprox
+    (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hfc : Continuous f) (x : H) :
+    Filter.Tendsto (fun n => (stepApprox E f n) x)
+      Filter.atTop (nhds ((integralBoundedContinuous E f hf_bdd hfc) x)) := by
+  rw [show integralBoundedContinuous E f hf_bdd hfc
+        = integralBounded E f hf_bdd hfc.measurable from
+        integralBoundedContinuous_eq_integralBounded E f hf_bdd hfc]
+  exact integralBounded_tendsto_stepApprox E f hf_bdd hfc x
+
 /-- Measurable generalization of `integralBounded_tendsto_stepApprox`: the step
 approximations converge to `integralBounded` for any bounded *measurable* f
 (not just continuous). Uses `cauchySeq_stepApprox_measurable` as the bridge.
