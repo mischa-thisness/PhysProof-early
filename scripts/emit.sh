@@ -33,20 +33,39 @@ set -uo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(cd "$DIR/.." && pwd)"
 
+# Dry-run guard (session 498, OTS-AUTO-8 Artifact 2): if the resolved
+# PROJECT_DIR carries an `.ots-dry-run` flag file, this is a dry-run
+# worktree. Suppress the worktree-canonical-root redirect below so
+# emissions stay local, AND force DASH_URL empty so nothing gets pushed
+# to the production live feed. The flag is created by
+# `scripts/ots-dry-run-setup.sh` and consumed by:
+#   - this script (here) to keep emissions local
+#   - eventual `make deploy` gate (next OTS-AUTO-8 artifact) to abort
+#     pushes from the dry-run worktree
+OTS_DRY_RUN=""
+if [ -f "$PROJECT_DIR/.ots-dry-run" ]; then
+    OTS_DRY_RUN="1"
+fi
+
 # Worktree guard (session 269): if emit.sh is invoked from inside a
 # `.claude/worktrees/*/` worktree, writes would land in that worktree's
 # ephemeral JOURNAL/activity.log and .emit-queue, then get destroyed by
 # Phase C's worktree cleanup at session end. Session 268 lost 3 manual
 # insights to this path. Redirect PROJECT_DIR to the canonical main repo
 # root so all emissions persist.
-case "$PROJECT_DIR" in
-    */.claude/worktrees/*)
-        CANONICAL_ROOT="${PROJECT_DIR%/.claude/worktrees/*}"
-        if [ -f "$CANONICAL_ROOT/lakefile.lean" ] || [ -f "$CANONICAL_ROOT/lakefile.toml" ]; then
-            PROJECT_DIR="$CANONICAL_ROOT"
-        fi
-        ;;
-esac
+#
+# Dry-run worktrees (s498, see above) deliberately SKIP this redirect so
+# their emissions stay isolated.
+if [ -z "$OTS_DRY_RUN" ]; then
+    case "$PROJECT_DIR" in
+        */.claude/worktrees/*)
+            CANONICAL_ROOT="${PROJECT_DIR%/.claude/worktrees/*}"
+            if [ -f "$CANONICAL_ROOT/lakefile.lean" ] || [ -f "$CANONICAL_ROOT/lakefile.toml" ]; then
+                PROJECT_DIR="$CANONICAL_ROOT"
+            fi
+            ;;
+    esac
+fi
 
 QUEUE_FILE="$PROJECT_DIR/.emit-queue"
 
@@ -58,6 +77,21 @@ fi
 
 DASH_URL="${PHYSPROOF_DASH_URL:-}"
 SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
+
+# Dry-run mode (s498, OTS-AUTO-8 Artifact 2): force-empty the dashboard
+# credentials so nothing escapes the worktree. Activity log stays local
+# at $PROJECT_DIR/JOURNAL/activity.log (the canonical path inside the
+# dry-run worktree, NOT the production main repo's log).
+if [ -n "$OTS_DRY_RUN" ]; then
+    DASH_URL=""
+    SYNC_KEY=""
+    # Mark the local activity log so post-test inspectors see this was
+    # a dry-run stream and don't accidentally merge it into production.
+    if [ ! -f "$PROJECT_DIR/JOURNAL/.dry-run-marker" ]; then
+        mkdir -p "$PROJECT_DIR/JOURNAL"
+        printf 'dry-run started %s\n' "$(date -Iseconds)" > "$PROJECT_DIR/JOURNAL/.dry-run-marker" 2>/dev/null || true
+    fi
+fi
 
 # ── Offline-mode warning ─────────────────────────────────────────────
 # Previously, missing env vars caused silent event drops — a remote
