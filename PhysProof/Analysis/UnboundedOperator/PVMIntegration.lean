@@ -3164,6 +3164,29 @@ theorem integralBounded_comp_continuous (E : ProjectionValuedMeasure H)
   -- Both limits agree by uniqueness of limits in Hausdorff spaces
   exact tendsto_nhds_unique ha_tends_lhs ha_tends_rhs
 
+/-- **Continuous-f variant of `integralBounded_comp_continuous`**
+    (s498, ST-A6 Artifact 5). Composition of two axiom-free
+    continuous-f integrals equals the axiom-free integral of the
+    product.
+
+    Proof: rewrite all three CLMs via the agreement theorem
+    (`integralBoundedContinuous_eq_integralBounded`), then apply
+    `integralBounded_comp_continuous`. -/
+theorem integralBoundedContinuous_comp (E : ProjectionValuedMeasure H)
+    (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C)
+    (hfc : Continuous f) (hgc : Continuous g) :
+    (integralBoundedContinuous E f hf hfc).comp
+        (integralBoundedContinuous E g hg hgc) =
+      integralBoundedContinuous E (f * g) (mul_bdd hf hg) (hfc.mul hgc) := by
+  rw [integralBoundedContinuous_eq_integralBounded E f hf hfc,
+      integralBoundedContinuous_eq_integralBounded E g hg hgc,
+      integralBoundedContinuous_eq_integralBounded E (f * g) (mul_bdd hf hg)
+        (hfc.mul hgc)]
+  -- After rewriting, both sides are equal to integralBounded_comp_continuous's
+  -- conclusion modulo proof-irrelevance on the measurability hypotheses.
+  convert integralBounded_comp_continuous E f g hf hg hfc hgc using 2
+
 theorem conj_bdd {f : ℝ → ℂ}
     (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     ∃ (C : ℝ), ∀ (t : ℝ), ‖starRingEnd ℂ (f t)‖ ≤ C := by
