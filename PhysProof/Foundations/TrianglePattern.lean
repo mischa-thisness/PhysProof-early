@@ -193,6 +193,7 @@ noncomputable def infoThermoFamilyAbstract : TriangleFamily.{0, 0, 0, 0} where
   v₃ := ()
   unity := ⟨rfl, rfl⟩
 
+@[simp]
 theorem infoThermoFamilyAbstract_commonRole :
     infoThermoFamilyAbstract.commonRole = Real.log 2 := rfl
 
@@ -234,6 +235,7 @@ noncomputable def holographicFamilyAbstract : TriangleFamily.{0, 0, 0, 0} where
   v₃ := ()
   unity := ⟨rfl, rfl⟩
 
+@[simp]
 theorem holographicFamilyAbstract_commonRole :
     holographicFamilyAbstract.commonRole = (1 : ℝ) / 4 := rfl
 
@@ -278,6 +280,7 @@ def pregeometricFamilyAbstractAtMin : TriangleFamily.{0, 0, 0, 0} where
   v₃ := ()
   unity := ⟨rfl, rfl⟩
 
+@[simp]
 theorem pregeometricFamilyAbstractAtMin_commonRole :
     pregeometricFamilyAbstractAtMin.commonRole = (1 : ℝ) := rfl
 
