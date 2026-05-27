@@ -237,6 +237,50 @@ noncomputable def holographicFamilyAbstract : TriangleFamily.{0, 0, 0, 0} where
 theorem holographicFamilyAbstract_commonRole :
     holographicFamilyAbstract.commonRole = (1 : ℝ) / 4 := rfl
 
+/-- **Pregeometric through-line at its minimum** (session 498,
+    ST-B5 Artifact 4).
+
+    The pregeometric Triangle (s280,
+    `Foundations/Pregeometry/Triangle.lean`) witnesses three quantum-
+    gravity minimum-quanta:
+    - Causal-set element count (minimum 1 element per Planck volume)
+    - Spin-network quantum (minimum 1 quantum of area)
+    - LQC bounce minimum (minimum 1 area-quantum at the bounce)
+
+    The shared through-line is `≥ 1` (in their natural minimum-
+    quantum units). The current `TriangleFamily.unity` predicate
+    requires equality, not inequality, so this instance captures
+    only the EQUALITY-AT-THE-LOWER-BOUND degenerate case:
+    `ρᵢ vᵢ = 1` for all three. The full inequality variant requires
+    a generalised `unity` predicate (a `Role → Prop` instead of a
+    single value), which is open structural work — see the
+    TrianglePattern.lean docstring § "Design".
+
+    Pairs with the s498 Artifact 2 (infoThermo) and Artifact 3
+    (holographic) abstract instances. Together the three instances
+    exhibit three distinct positive-numerical-through-line points
+    in ℝ: `Real.log 2 ≈ 0.693`, `0.25`, `1`. The constructor-
+    impossibility Triangle's type-membership variant requires
+    extending Role beyond ℝ and is out of scope for this artifact
+    sequence.
+
+    Charter Layer 1, structural-foundations meta-theorem. -/
+def pregeometricFamilyAbstractAtMin : TriangleFamily.{0, 0, 0, 0} where
+  V₁ := Unit
+  V₂ := Unit
+  V₃ := Unit
+  Role := ℝ
+  ρ₁ := fun _ => (1 : ℝ)
+  ρ₂ := fun _ => (1 : ℝ)
+  ρ₃ := fun _ => (1 : ℝ)
+  v₁ := ()
+  v₂ := ()
+  v₃ := ()
+  unity := ⟨rfl, rfl⟩
+
+theorem pregeometricFamilyAbstractAtMin_commonRole :
+    pregeometricFamilyAbstractAtMin.commonRole = (1 : ℝ) := rfl
+
 /-- **UNCONDITIONAL non-iso uniqueness — OPEN.**
 
     Given a fixed Role type `R` and a fixed value `target : R`, any two
