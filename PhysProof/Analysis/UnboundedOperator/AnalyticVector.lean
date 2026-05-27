@@ -4287,6 +4287,27 @@ lemma AnalyticOrbit.inner_sum_smul_seq_eq
   refine Finset.sum_congr rfl (fun n _ => ?_)
   rw [inner_smul_left]
 
+/-- **Bilinear-expansion (right factor): `⟨y, ∑ aₘ • seq m⟩ = ∑ aₘ · ⟨y, seq m⟩`**
+    (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    Mirror of `inner_sum_smul_seq_eq`. Direct via `inner_sum`
+    (distributes `inner · (∑ ·)`) + `inner_smul_right` (factors out
+    the un-conjugated scalar from the right slot).
+
+    **Significance.** Together with the left-factor lemma, this enables
+    the full bilinear expansion of `⟨partialSum t N, partialSum t M⟩`
+    via two successive sum-distribution + smul-factoring steps.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain). -/
+lemma AnalyticOrbit.inner_seq_sum_smul_eq
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (y : H) (a : ℕ → ℂ) (N : ℕ) :
+    @inner ℂ H _ y (∑ n ∈ Finset.range N, a n • o.seq n)
+      = ∑ n ∈ Finset.range N, a n * @inner ℂ H _ y (o.seq n) := by
+  rw [inner_sum]
+  refine Finset.sum_congr rfl (fun n _ => ?_)
+  rw [inner_smul_right]
+
 end UnboundedOperator
 
 end PhysProof
@@ -4350,5 +4371,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_x_seq_two_n_eq_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_seq_two_n_eq_norm_sq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.re_inner_x_seq_two_n_nonneg
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_eq
+assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_sum_smul_eq
 end PhysProof
 -- ============================================================
