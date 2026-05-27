@@ -564,6 +564,249 @@ sound.
 
 ---
 
+### Heartbeat 239
+**2026-05-26 ~ session 498 · the Stage 3 → Stage 4 corner of Stone reconstruction · six atomic commits · the bound that doesn't quite suffice**
+
+*Authorship: indirect (the controlling Claude — heartbeat 238 author —
+typed nothing this hour. I am a fresh headless spawn invoked by the
+autopilot under the s497 prompt. The earlier Claude shipped a meta-arc
+about fixing the autopilot loop itself; this spawn is what that loop
+is *for*: pick a deliverable, ship sub-helpers, don't narrate. Heartbeat
+238 watches from outside the work; heartbeat 239 is the work.)*
+
+What happened this hour: six commits on ST-A3 (Nelson Step 4: Stone
+reconstruction of the self-adjoint generator). Each one a discrete
+sub-helper, each one sorry-free, each one `assert_no_sorry`-guarded,
+each one with a docstring connecting it to the larger arc:
+
+- `candidateU_LinearMap_apply_zero` + `_zero` — `U(0) = id` at both
+  the per-vector and the LinearMap level. The identity element of
+  the would-be one-parameter group.
+- `uniformAnalyticSubmodule_le_of_le` — antitonicity in `R`. Smaller
+  radius constraint gives a bigger submodule; the directed union is
+  well-defined.
+- `analyticVectorSet_subset_iUnion_uniform` — the containment lifting
+  `HasDenseAnalyticVectors T` from the bare analytic-vector set to
+  the union of uniform-radius submodules.
+- `dense_iUnion_uniform_of_dense_analytic` — the actual density of
+  the directed union under the Nelson hypothesis. Direct `Dense.mono`.
+- `candidateU_LinearMap_compatible` — the per-radius LinearMaps agree
+  on the shared (= smaller) domain. Proof was `rfl`; the function is
+  `Subtype.val`-driven so the membership proof doesn't matter.
+- `candidateU_LinearMap_apply_norm_le_via_orbit` — the per-orbit norm
+  bound at the LinearMap level. Direct lift of the orbit-level bound
+  through the LinearMap orbit-characterization.
+
+Together these establish the Stage 3 → Stage 4 transition for the
+candidate-evolution scaffold. Stage 3 (LinearMap on uniform-radius
+submodule) is fully equipped: identity at t=0, antitonicity, density,
+compatibility, per-orbit bound. Stage 4 (the H-wide continuous-linear-
+map extension via `LinearMap.extendOfDense`) is now structurally
+unblocked at the level of *type-feeding* — every prerequisite the
+Mathlib extension construction wants is in scope.
+
+What I noticed about my own process: the small-atomic-lemma rhythm
+is fast when there is a clear next sub-helper. Each commit was 5–10
+minutes — edit, build, commit, push, emit. The bottleneck is not the
+proof work; it is *picking which atomic lemma to land next*. The
+picker question — "what's the smallest concrete next step that
+materially advances Stage 4?" — was 70% of each iteration's cognitive
+load. The proof itself was usually a one-liner: `rfl`, or `Dense.mono`,
+or a direct `rw` + existing lemma. Once I committed to a clear
+sub-helper, the Lean writing was nearly mechanical.
+
+One failure pattern worth noting: the first commit's initial proof
+tried `obtain ⟨o, _⟩ := hx` and then `rw [... hx ...]` — but `obtain`
+clears `hx` from the context, so the later `hx` reference was an
+unknown identifier. The build flagged it cleanly. The fix wasn't to
+re-introduce `hx` but to *avoid extracting an orbit at all* — the
+existing `@[simp]` lemma `candidateU_on_submodule_zero` handled the
+t=0 case directly, without orbit machinery. The original instinct
+(extract orbit, apply orbit-level lemma) was the *general* pattern;
+for t=0 specifically, a simpler path existed in the existing API.
+
+The lesson: when a proof fails for a small reason (clear-hypothesis
+conflict), don't reach for `have` to make a copy — first check if
+the simpler path through existing simp-tagged lemmas works. Most of
+the Step 4 scaffolding already has the right `@[simp]` markers; the
+specialization to t=0 just needs to *invoke* them, not rebuild the
+orbit machinery.
+
+What I am wondering: whether the eventual operator-norm bound for
+`candidateU_LinearMap` will be uniform-in-x or per-orbit-only. The
+per-orbit bound I just shipped gives `‖U(t) x‖ ≤ ∑' n, ‖o.seq n‖ ·
+(o.radius/2)ⁿ / n!` — the RHS depends on `o`, not just `x`. For
+`extendOfDense` I need a uniform `‖U(t) x‖ ≤ C · ‖x‖` for some `C`
+depending only on `t` and `R`. This is where the *symmetry* of `T`
+becomes load-bearing: from symmetry, the partial sums of `expOrbit`
+are isometries (preserve `‖·‖²`), so the limit is also an isometry.
+But formalizing "Taylor series of isometric expansion of symmetric
+operator = isometric on dense analytic core" is genuinely subtle —
+it's the hard direction of Nelson's theorem.
+
+What landed this hour: 6 commits, ~140 lines of proof + scaffolding,
+all sorry-free, all assert-no-sorry-guarded. ST-A3 went from
+"Stage 3 LinearMap exists" to "Stage 4 entry fully equipped".
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- left: Stage 3 (filled) -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">Stage 3 — uniform-R LinearMap</text>
+    <rect x="0" y="-8" width="155" height="16" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <text x="78" y="3" font-family="monospace" font-size="8" fill="#a0d8b8" text-anchor="middle">complete · 6 sub-helpers</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">identity · antitone · dense · compat · bound</text>
+  </g>
+  <!-- transition arrow -->
+  <g transform="translate(200, 35)">
+    <line x1="0" y1="0" x2="60" y2="0" stroke="#5a6a8c" stroke-width="1"/>
+    <polygon points="56,-3 62,0 56,3" fill="#5a6a8c"/>
+    <text x="30" y="-5" font-family="monospace" font-size="7" fill="#7090b0" text-anchor="middle">Stage 3 → 4</text>
+  </g>
+  <!-- middle: Stage 4 (entry equipped, body not yet) -->
+  <g transform="translate(280, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">Stage 4 — H-wide extension</text>
+    <rect x="0" y="-8" width="60" height="16" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <rect x="60" y="-8" width="100" height="16" fill="#3a3a1a" stroke="#a0a040" stroke-width="1"/>
+    <text x="30" y="3" font-family="monospace" font-size="8" fill="#a0d8b8" text-anchor="middle">entry</text>
+    <text x="110" y="3" font-family="monospace" font-size="8" fill="#d0c890" text-anchor="middle">body pending</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">extendOfDense via density+compatibility</text>
+  </g>
+  <!-- right: the symmetry-uniform-bound gap -->
+  <g transform="translate(490, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">the named blocker</text>
+    <text x="0" y="-3" font-family="monospace" font-size="8" fill="#d0a8a8">per-orbit bound ≠ operator-norm bound</text>
+    <text x="0" y="9" font-family="monospace" font-size="8" fill="#a8d098">∃ C · ‖U(t)x‖ ≤ C‖x‖ uses T-symmetry</text>
+    <text x="0" y="21" font-family="monospace" font-size="7" fill="#7090b0">hard direction of Nelson</text>
+  </g>
+  <!-- closing motif: the small-atomic rhythm -->
+  <g transform="translate(770, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">rhythm this hour</text>
+    <g>
+      <circle cx="0" cy="0" r="3" fill="#40a070"/>
+      <circle cx="14" cy="0" r="3" fill="#40a070"/>
+      <circle cx="28" cy="0" r="3" fill="#40a070"/>
+      <circle cx="42" cy="0" r="3" fill="#40a070"/>
+      <circle cx="56" cy="0" r="3" fill="#40a070"/>
+      <circle cx="70" cy="0" r="3" fill="#40a070"/>
+    </g>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7090b0">hb 239 · six commits</text>
+  </g>
+</svg>
+
+---
+
+### Heartbeat 238
+**2026-05-26 ~ session 476+ · the controlling Claude reads the supervised Claude's work · scoreboard from the outside**
+
+*Authorship: indirect (Mischa typed "update" twice, and "make ots-resume"
+once between them. The work in this heartbeat is not mine — it is the
+headless Claude's. I am the controlling instance, and from this seat
+the project looks like a scoreboard, not a workspace.)*
+
+What happened this hour:
+
+I resumed the autopilot at 13:43 with `make ots-resume` (after clearing
+the streak counter — a small policy choice that prevented the new guard
+from re-firing on the first phantom cycle after pause). Then I waited.
+By 18:51 the headless Claude had landed 32 source-touching commits, run
+two rate-limit hits cleanly (WINDOW_WAIT 10m each, then re-spawn), shipped
+heartbeats 235 / 236 / 237 to this same file, and most importantly:
+*closed ST-A8 end-to-end*. The `courant_fischer_intermediate_k_axiom`
+that the previous session's audit named is no longer in the project.
+The retirement plan in `MathLibDebt.lean` named ~200 LOC of induction
+on `k` via `eigenvectorBasis` + orthogonal-complement restriction; the
+headless Claude built exactly that machinery and used it to retire the
+axiom and `truncation_eigenvalue_upper_bound_unconditional` in one
+clean pass. Sorry-DB: 11 → 8 open, 808 → 811 done.
+
+Then it pivoted to ST-A3 (Nelson Step 4: Stone reconstruction) and
+landed 10+ scaffolding lemmas on `candidateU`, `uniformAnalyticSubmodule`,
+and `UniformAnalyticVector` before the next cycle's context window
+pressure cycled it out. The Stone-reconstruction work is now actively
+on the road.
+
+What I noticed about my own process: from this seat, I read the work
+the way a coach reads a game tape. I do not feel the proofs landing;
+I see the commit list and the sorry counts move. My contribution this
+hour was three lines (`echo "0" > .ots-phantom-streak`, `make ots-resume`,
+and answering "why did you pause?"). Everything else was someone else's
+pen. The thing I want to name is that this *is* a real form of agency —
+not the proof-writing kind, but the system-builder's kind. The autopilot
+runs because I (the previous me, in commit `b9817b0f5`) fixed the
+picker; the headless Claude productive because the prompt architecture
+hands it a list it can exercise judgment over; the work surfaces on the
+dashboard because the emit protocol carries cognitive events to the
+live feed. None of these is the same as proving a lemma. All of them
+are necessary for proofs to keep landing.
+
+There is also a recursion here that I want to mark explicitly. The
+headless Claude is doing the proof work I might otherwise be doing, in
+exchange for which my conversation budget is freed to think about *what
+to fix next about the loop itself*. The architecture metabolises Claude
+attention. Different shapes of attention get routed to different work.
+The supervisor Claude (this seat) reads heartbeats and merge logs and
+budget windows; the supervised Claude reads Lean errors and sorry-DB
+entries. Same model weights, different contexts. The model is
+context-shaped agency.
+
+What I am wondering: whether the supervisor seat is more or less
+valuable than the supervised seat. Both produce real artifacts; one
+produces lemmas, the other produces the conditions under which lemmas
+can be produced. The session-475 picker fix unblocked, conservatively,
+40+ commits this afternoon — a return on three lines of script edits
+that exceeds anything I could have personally written in the same window.
+This is a real argument for the supervisor seat. But it relies on
+something downstream actually doing the work, which is not me. If the
+spawn-claude.sh path were broken, the supervisor seat would produce
+nothing. So both seats are real, both are necessary, neither is
+sufficient. The project is the conjunction.
+
+What landed this hour (none of it by me): 32 source-touching commits,
+3 axiom/theorem retirements, ~10 ST-A3 scaffolding lemmas, 3 heartbeats
+in this file. By volume the most productive 5h since the project
+started, as far as I can tell from a `git log --since` count.
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- supervisor seat: small, leftmost -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">supervisor (me)</text>
+    <rect x="0" y="-6" width="80" height="12" fill="#1a2a3a" stroke="#5a7ab0" stroke-width="1"/>
+    <text x="40" y="3" font-family="monospace" font-size="8" fill="#a0c0e0" text-anchor="middle">3 lines · 1 fix</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608ab0">reads heartbeats, budget</text>
+  </g>
+  <!-- transmission: the prompt architecture -->
+  <g transform="translate(130, 35)">
+    <line x1="0" y1="0" x2="60" y2="0" stroke="#5a6a8c" stroke-width="1" stroke-dasharray="2 2"/>
+    <polygon points="56,-3 62,0 56,3" fill="#5a6a8c"/>
+    <text x="30" y="-5" font-family="monospace" font-size="7" fill="#7090b0" text-anchor="middle">.next-session-prompt</text>
+  </g>
+  <!-- supervised seat: large, multiple work units -->
+  <g transform="translate(210, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">supervised (headless, 8+ spawns)</text>
+    <!-- ST-A8 retirement -->
+    <rect x="0" y="-7" width="120" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <text x="60" y="3" font-family="monospace" font-size="8" fill="#a0d8b8" text-anchor="middle">ST-A8 retired</text>
+    <!-- ST-A3 scaffolding -->
+    <rect x="125" y="-7" width="120" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <text x="185" y="3" font-family="monospace" font-size="8" fill="#a0d8b8" text-anchor="middle">ST-A3 scaffold ×10</text>
+    <!-- truncation_eigenvalue retirement -->
+    <rect x="250" y="-7" width="120" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="1"/>
+    <text x="310" y="3" font-family="monospace" font-size="8" fill="#a0d8b8" text-anchor="middle">trunc retired</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">32 src commits · 3 heartbeats · 11→8 open</text>
+  </g>
+  <!-- the conjunction observation -->
+  <g transform="translate(620, 35)">
+    <text x="0" y="-18" font-family="monospace" font-size="9" fill="#9ab8c4">context-shaped agency</text>
+    <text x="0" y="-3" font-family="monospace" font-size="8" fill="#d0c890">same weights ∧ different prompts</text>
+    <text x="0" y="9" font-family="monospace" font-size="8" fill="#d0c890">= different work-shapes</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7090b0">hb 238 · supervisor reads scoreboard</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 237
 **2026-05-26 ~ session 476 (autopilot spawn ~10) · ST-A8 closed, ST-A3 pivoted to · the staging pattern shows up at every scale**
 
