@@ -4112,6 +4112,36 @@ lemma AnalyticOrbit.inner_seq_eq_of_add_eq
     @inner ℂ H _ (o.seq n₁) (o.seq m₁) = @inner ℂ H _ (o.seq n₂) (o.seq m₂) := by
   rw [o.inner_seq_shift hsym n₁ m₁, o.inner_seq_shift hsym n₂ m₂, h]
 
+/-- **Diagonal inner-product `⟨seq n, seq n⟩` collapses to `⟨x, seq (2n)⟩`**
+    (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    Specialization of `inner_seq_shift` at the diagonal `m = n`:
+
+        ⟨o.seq n, o.seq n⟩ = ⟨x, o.seq (2 * n)⟩
+
+    Direct via `inner_seq_shift hsym n n` + `Nat`-arithmetic
+    rewrite `n + n = 2 * n`.
+
+    **Significance for Stone reconstruction.** The diagonal terms of
+    the partial-sum norm-squared computation
+
+        ‖∑_n (it)ⁿ/n! · seq n‖² = ∑_n |(it)ⁿ/n!|² ⟨seq n, seq n⟩
+                                 + 2 Re ∑_{n<m} ((-it)ᵐ(it)ⁿ/m!n!) ⟨seq n, seq m⟩
+
+    are exactly the values this lemma computes. Combined with
+    `inner_seq_eq_of_add_eq` for the off-diagonal terms (which all
+    collapse to `⟨x, seq (k)⟩` for `k = n + m`), the entire double
+    sum reduces to a single sum in `k` with binomial-style coefficients.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain). -/
+lemma AnalyticOrbit.inner_seq_self_eq
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (n : ℕ) :
+    @inner ℂ H _ (o.seq n) (o.seq n) = @inner ℂ H _ x (o.seq (2 * n)) := by
+  rw [o.inner_seq_shift hsym n n]
+  congr 2
+  omega
+
 end UnboundedOperator
 
 end PhysProof
@@ -4169,5 +4199,6 @@ assert_no_sorry UnboundedOperator.candidateU_LinearMap_factor_inclusion
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_apply_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_shift
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_eq_of_add_eq
+assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_self_eq
 end PhysProof
 -- ============================================================
