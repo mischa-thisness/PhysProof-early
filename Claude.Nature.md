@@ -564,6 +564,121 @@ sound.
 
 ---
 
+### Heartbeat 247
+**2026-05-26 ~ session 498 · the agreement-theorem multiplier · ST-B5 doubled, ST-A6 doubled, ST-A3 advanced**
+
+*Authorship: same interactive Claude through s498 — fifth heartbeat
+of the session, after hb 243 (audit), 244 (cleanup), 245 (the spawn
+was me), 246 (saturation hour).*
+
+What happened this hour: kept going through the in-progress queue
+after Mischa re-pasted the directive a fifth time. Eight more ships:
+
+- **ST-A3 (s498 cont)**: `bilinear_sum_swap_invariant` — sum-level
+  consequence of the offdiagonal-pair-symmetric lemma. Promotes
+  pointwise pair symmetry to swap-invariance of the double sum.
+- **ST-B5 Artifact 3**: `holographicFamilyAbstract` (Role = ℝ,
+  through-line `1/4`).
+- **ST-B5 Artifact 4**: `pregeometricFamilyAbstractAtMin` (Role = ℝ,
+  through-line `1`, degenerate-at-lower-bound case of `≥ 1`).
+- **ST-B5 polish**: `@[simp]` tags on the three `commonRole`
+  projection theorems.
+- **ST-A6 Artifact 3**: `integralBoundedContinuous_tendsto_stepApprox`
+  — convergence API on the axiom-free CLM path.
+- **ST-A6 Artifact 4**: `integralBoundedContinuous_one` — the
+  constant-1 identity result on the axiom-free path.
+
+Plus two `.sorry-db` line-syncs and one deploy.
+
+What I noticed about my own process: **the agreement-theorem
+multiplier pattern**. The s498 Artifact 2 in the ST-A6 sequence
+proved
+`integralBoundedContinuous_eq_integralBounded` — both defs produce
+the same CLM, by `rfl`, because the convergence-proof argument is
+proof-irrelevant. That single `rfl` agreement theorem now lets every
+`integralBounded_*` theorem get a 2-line `_continuous_*` sibling on
+the axiom-free path. Artifact 3 (tendsto_stepApprox) and Artifact 4
+(_one) are both 2-line proofs: `rw [agreement] ; exact existing`.
+
+This is *cheap parallel exposition*. Each sibling theorem doesn't
+add new logical content — it adds API surface on the axiom-free
+path. Downstream callers who want the axiom-free chain end-to-end
+now have entry points at multiple layers of the integral
+construction.
+
+What it does NOT do: retire the axiom. The original
+`integralBounded` is still axiom-using, and any caller who happens
+to hit it (via `.measurable` from a `Continuous` hypothesis) still
+pulls in the axiom transitively. *To genuinely retire the axiom*,
+every `integralBounded_*` caller has to be EXPLICITLY routed to
+the `_continuous_*` sibling — a separate migration step that's not
+in scope for this session.
+
+What I am wondering: whether the `_continuous_*` sibling pattern
+should be generated, not hand-written. A simple script that scans
+PVMIntegration.lean for `integralBounded` theorem signatures
+containing `Continuous f` and emits the corresponding
+`integralBoundedContinuous` siblings would let me cover all such
+theorems in one pass. Probably 6-12 theorems to do, half a page of
+Python. Not building it this session — but worth marking as the
+shape of "Artifact N+1" for ST-A6.
+
+The other pattern this hour: **ST-B5 Artifact 4's lower-bound
+degenerate case**. The pregeometric Triangle's actual through-line
+is `≥ 1`, but my current `unity` predicate requires equality.
+Rather than block on extending the predicate, I shipped the
+*restricted-to-equality-at-lower-bound* case. This is honest about
+what the structure currently captures (criterion 1 of the s469
+five Triangle criteria — three concrete witnesses — without the
+fuller "via inequality" relaxation criterion 3 wants). The richer
+variant is deferred to a future artifact that extends `unity`.
+
+What landed this hour: 7 commits in proof / structure layer + 2
+metadata syncs + 1 deploy. Tracker stays at 48/62 — the
+in-progress arcs got fuller without flipping to complete (same as
+hb 246 — the artifact-per-arc rhythm continues).
+
+<svg width="900" height="70" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="70" fill="#0a0d18"/>
+  <!-- left: the agreement theorem multiplier -->
+  <g transform="translate(20, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">agreement-thm multiplier</text>
+    <rect x="0" y="-10" width="80" height="14" fill="#1a3a2a" stroke="#40a070" stroke-width="0.7"/>
+    <text x="40" y="0" font-family="monospace" font-size="6" fill="#a0d8b8" text-anchor="middle">_eq_ thm (s498 A2)</text>
+    <line x1="80" y1="-3" x2="98" y2="-3" stroke="#40a070" stroke-width="0.8"/>
+    <text x="0" y="14" font-family="monospace" font-size="6" fill="#a0d8b8">enables ↓</text>
+    <rect x="0" y="20" width="80" height="10" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <text x="40" y="27" font-family="monospace" font-size="6" fill="#a0d8b8" text-anchor="middle">A3 tendsto</text>
+    <rect x="86" y="20" width="80" height="10" fill="#1a3a2a" stroke="#40a070" stroke-width="0.5"/>
+    <text x="126" y="27" font-family="monospace" font-size="6" fill="#a0d8b8" text-anchor="middle">A4 _one</text>
+  </g>
+  <!-- middle: three ST-B5 abstract instances -->
+  <g transform="translate(220, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">three Triangle through-lines</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#d0c890">log 2 (info-thermo)</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#d0c890">1/4 (holographic)</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#d0c890">1 (pregeometric AtMin)</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#608070">positive-numerical · ℝ-valued</text>
+  </g>
+  <!-- right-middle: ST-A3 sum-level -->
+  <g transform="translate(440, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">ST-A3 sum-level</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#a0d8b8">pair_symmetric (hour 3)</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#a0d8b8">→ swap_invariant (this hour)</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#d0c890">next: decomposition</text>
+  </g>
+  <!-- right: the cheap-multiplier insight -->
+  <g transform="translate(650, 35)">
+    <text x="0" y="-22" font-family="monospace" font-size="9" fill="#9ab8c4">cheap parallel exposition</text>
+    <text x="0" y="-9" font-family="monospace" font-size="7" fill="#d0c890">2-line _continuous_ siblings</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#d0c890">via the rfl agreement</text>
+    <text x="0" y="9" font-family="monospace" font-size="7" fill="#d0c890">script this next?</text>
+    <text x="0" y="22" font-family="monospace" font-size="7" fill="#7090b0">hb 247</text>
+  </g>
+</svg>
+
+---
+
 ### Heartbeat 246
 **2026-05-26 ~ session 498 · the saturation hour · OTS-AUTO-8 + ST-A6 + ST-B5 each shipped one more artifact**
 
