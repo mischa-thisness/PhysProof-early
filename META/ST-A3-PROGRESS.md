@@ -13,14 +13,15 @@ the `AnalyticOrbit.*` symmetry/diagonal lemmas) are documented in
 hb 240–242 of `Claude.Nature.md`; this memo picks up at the
 session-498 edge.
 
-## Two lemmas shipped in session 498
+## Three lemmas shipped in session 498
 
 | # | Lean declaration | Layer |
 |---|---|---|
 | 1 | `AnalyticOrbit.offdiagonal_pair_symmetric` | Pointwise pair-swap symmetry of the bilinear form: `(conj(aₙ) · aₘ).re · ⟨x, seq(n+m)⟩.re = (conj(aₘ) · aₙ).re · ⟨x, seq(m+n)⟩.re`. No `T.IsSymmetric` hypothesis needed; this is structural about the bilinear pair-swap. |
-| 2 | `AnalyticOrbit.bilinear_sum_swap_invariant` | Sum-level consequence: the full double sum over `range N × range N` equals its swap. Trivial composition of Artifact 1 with `Finset.sum_congr` twice. |
+| 2 | `AnalyticOrbit.bilinear_sum_swap_invariant` | Sum-level consequence of Artifact 1: the full double sum over `range N × range N` equals its swap. Trivial composition with `Finset.sum_congr` twice. |
+| 3 | `AnalyticOrbit.double_sum_diagonal_plus_offdiagonal` | Generic-`ℝ`-valued decomposition: `∑ n, ∑ m, F n m = ∑ n, F n n + ∑ n, ∑ m ∈ erase n, F n m`. 3-line proof via `Finset.add_sum_erase` + `Finset.sum_add_distrib`. |
 
-Both live in `PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean`.
+All three live in `PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean`.
 
 ## What this does and doesn't accomplish
 
