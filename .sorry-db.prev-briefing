@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-26T18:58:38.762784",
+  "generated": "2026-05-26T23:58:53.569064",
   "stats": {
-    "total": 11,
-    "total_sorry_tokens": 11,
+    "total": 12,
+    "total_sorry_tokens": 12,
     "done": 810,
     "vacuous": 1,
-    "ready": 8,
+    "ready": 9,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -77,9 +77,9 @@
         "done_tokens": 13
       },
       "11": {
-        "open": 5,
+        "open": 6,
         "done": 0,
-        "open_tokens": 5,
+        "open_tokens": 6,
         "done_tokens": 0
       }
     }
@@ -5380,7 +5380,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 2614,
+      "line": 2649,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -5414,7 +5414,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 2845,
+      "line": 2996,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -5448,7 +5448,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 3106,
+      "line": 3330,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -5482,7 +5482,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 3331,
+      "line": 3578,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -5497,7 +5497,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3481,
+      "line": 3728,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -6342,7 +6342,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] ~80 lines. Orthogonal scaled projections + Bessel bound. Required `ico_interval_eq` and `stepApprox_apply` helpers.",
-      "line": 369,
+      "line": 382,
       "missing_typeclasses": [],
       "name": "theorem norm_stepApprox_le",
       "reference": "",
@@ -6456,7 +6456,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-      "line": 848,
+      "line": 861,
       "missing_typeclasses": [],
       "name": "theorem sum_norm_sq_proj_mono",
       "reference": "",
@@ -16781,6 +16781,41 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Foundations/TrianglePattern.lean",
+      "line": 360,
+      "name": "theorem triangleFamily_isomorphic_via_role_unconditional",
+      "kind": "theorem",
+      "decl_name": "triangleFamily_isomorphic_via_role_unconditional",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "constructor_impossibility_triangle",
+        "holographic_bekenstein_bousso",
+        "information_thermodynamic_triangle",
+        "pregeometric_triangle"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -40026,6 +40061,44 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/TrianglePattern.lean",
+      "id": "triangle_pattern_meta",
+      "label": "Triangle Pattern \u2014 meta-theoretic abstraction (TriangleFamily)",
+      "domain": "information_theory",
+      "phase": 11,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "information_thermodynamic_triangle",
+        "holographic_bekenstein_bousso",
+        "pregeometric_triangle",
+        "constructor_impossibility_triangle"
+      ],
+      "desc": "Meta-theoretical scaffold abstracting the Triangle pattern that crystallised across sessions 272 (InformationThermodynamics/Triangle), 276 (Holography/BekensteinBousso), 280 (Pregeometry/Triangle), and 469 (ConstructorTheory/ImpossibilityTriangle). Defines the `TriangleFamily` structure: three vertex types + one shared-role type + three projection functions + a unity predicate. ST-B5 of the OTS H1 horizon (session 498). The non-isomorphism uniqueness theorem is stated and left as an honest open companion sorry per the session-247 convention.",
+      "relevance": "The Triangle pattern was first noticed (s272) as a coincidence \u2014 three Validation measurements at `kT ln 2`. By s469 it had become a proper template across four families, with three positive-numerical-through-line variants and one negative-type-membership variant. The pattern compresses ~1200 LOC of Foundations code into one mental shape; making that shape type-explicit lets future Triangle extractions instantiate the typeclass and inherit a uniform set of unity theorems instead of re-deriving them per family.",
+      "diffRationale": "Adds `PhysProof/Foundations/TrianglePattern.lean` defining the `TriangleFamily` structure with three vertex types and a Role type, one concrete `exampleSumTriangle` (numerical, sum-to-6), three projection lemmas, and a `triangleFamily_isomorphic_via_role_unconditional` honest companion theorem with body `sorry` per s247 convention.",
+      "ref": "Mac Lane, *Categories for the Working Mathematician*, Ch. III (cospans); docs/TRIANGLE-PATTERN.md (project memo, s469); CLAUDE.md \u00a7 \"Emerging shape \u2014 three Triangle families across the Foundations subdirectory\"",
+      "url": "https://en.wikipedia.org/wiki/Cospan",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Mac Lane, Categories for the Working Mathematician",
+          "url": "https://link.springer.com/book/10.1007/978-1-4757-4721-8",
+          "type": "book"
+        },
+        {
+          "title": "Deutsch, Constructor Theory (2013)",
+          "url": "https://arxiv.org/abs/1210.7439",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/Units.lean",

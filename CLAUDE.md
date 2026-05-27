@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-26T23:50:43-06:00 -->
+<!-- Last updated: 2026-05-26T23:59:40-06:00 -->
 
 ## Current Project State
 
@@ -308,12 +308,12 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       498 sessions
+       499 sessions
 
 ### Next Priority
 ============================================================
   Top 5 proof targets
-  Total: 11 open | 810 done | 3 stuck
+  Total: 12 open | 810 done | 3 stuck
 ============================================================
 
  → 1. theorem horizontalLift_exists_unconditional
