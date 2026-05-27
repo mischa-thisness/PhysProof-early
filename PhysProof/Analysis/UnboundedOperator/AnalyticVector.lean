@@ -3870,6 +3870,48 @@ lemma uniformAnalyticVectorSet_subset_analyticVectorSet
     uniformAnalyticVectorSet T R ⊆ analyticVectorSet T :=
   uniformAnalyticSubmodule_le_analyticSubmodule T hR
 
+/-- **The union of uniform-radius vector sets is contained in
+    `analyticVectorSet`** (s498, ST-A3, Nelson Step 4 scaffolding).
+
+        ⋃ R > 0, uniformAnalyticVectorSet T R ⊆ analyticVectorSet T
+
+    Reverse direction of `analyticVectorSet_subset_iUnion_uniform`
+    (e28757e8f). Each member of the union sits inside some
+    `uniformAnalyticVectorSet T R` for `R > 0`, and uniformly analytic
+    implies analytic. Direct via the unwrap of `Set.mem_iUnion₂` and
+    the per-radius set containment.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma iUnion_uniformAnalyticVectorSet_subset (T : UnboundedOperator H) :
+    (⋃ R ∈ Set.Ioi (0 : ℝ), uniformAnalyticVectorSet T R) ⊆ analyticVectorSet T := by
+  intro x hx
+  obtain ⟨R, hR_mem, hx_mem⟩ := Set.mem_iUnion₂.mp hx
+  exact uniformAnalyticVectorSet_subset_analyticVectorSet (Set.mem_Ioi.mp hR_mem) hx_mem
+
+/-- **`analyticVectorSet` equals the union of uniform-radius vector sets**
+    (s498, ST-A3, Nelson Step 4 scaffolding).
+
+        analyticVectorSet T = ⋃ R > 0, uniformAnalyticVectorSet T R
+
+    Set-level equality from the two-directional containment
+    (`analyticVectorSet_subset_iUnion_uniform` +
+    `iUnion_uniformAnalyticVectorSet_subset`). Via `Set.Subset.antisymm`.
+
+    **Significance for Stone reconstruction.** The set-level equality
+    makes the Stage 4 dense-extension argument transparent: the
+    analytic-vector set (whose density is the Nelson hypothesis) is
+    *literally* the union of the uniform-radius sets that the
+    LinearMap family lives on. No closure mismatch; no density loss
+    in translation. The eventual `LinearMap.extendOfDense` consumes
+    this equality directly.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma analyticVectorSet_eq_iUnion_uniform (T : UnboundedOperator H) :
+    analyticVectorSet T = ⋃ R ∈ Set.Ioi (0 : ℝ), uniformAnalyticVectorSet T R :=
+  Set.Subset.antisymm
+    (analyticVectorSet_subset_iUnion_uniform T)
+    (iUnion_uniformAnalyticVectorSet_subset T)
+
 end UnboundedOperator
 
 end PhysProof
@@ -3918,5 +3960,7 @@ assert_no_sorry UnboundedOperator.ker_candidateU_LinearMap_zero
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_zero_injective
 assert_no_sorry UnboundedOperator.exists_uniformAnalyticSubmodule_le_both
 assert_no_sorry UnboundedOperator.uniformAnalyticVectorSet_subset_analyticVectorSet
+assert_no_sorry UnboundedOperator.iUnion_uniformAnalyticVectorSet_subset
+assert_no_sorry UnboundedOperator.analyticVectorSet_eq_iUnion_uniform
 end PhysProof
 -- ============================================================
