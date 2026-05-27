@@ -4862,6 +4862,36 @@ lemma AnalyticOrbit.offdiagonal_pair_symmetric
   · -- seq (n + m) = seq (m + n)
     rw [Nat.add_comm]
 
+/-- **Bilinear double-sum swap invariance** (s498 cont, ST-A3 Nelson
+    Step 5 / Stone-reconstruction isometry chain).
+
+    Applying `Finset.sum_comm` (swap of inner/outer Finset.range)
+    composed with `offdiagonal_pair_symmetric` shows that the double
+    sum over `(n, m) ∈ range N × range N` equals its swap. That is,
+    the double sum is invariant under exchanging the roles of `n`
+    and `m`.
+
+    **Significance.** This level-up from pointwise pair symmetry to
+    sum-level swap invariance is the immediate consequence that
+    downstream consumers will use. It says: when we split the double
+    sum into diagonal + off-diagonal, the off-diagonal part can be
+    rewritten in either orientation (treat `n` as the smaller index
+    or `m` as the smaller index) — they're equal sums.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — sum-level
+    halving step). -/
+lemma AnalyticOrbit.bilinear_sum_swap_invariant
+    {T : UnboundedOperator H}
+    {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) (N : ℕ) :
+    (∑ n ∈ Finset.range N, ∑ m ∈ Finset.range N,
+        (starRingEnd ℂ (a n) * a m).re *
+          (@inner ℂ H _ x (o.seq (n + m))).re)
+      = (∑ n ∈ Finset.range N, ∑ m ∈ Finset.range N,
+        (starRingEnd ℂ (a m) * a n).re *
+          (@inner ℂ H _ x (o.seq (m + n))).re) := by
+  refine Finset.sum_congr rfl (fun n _ => Finset.sum_congr rfl (fun m _ => ?_))
+  exact o.offdiagonal_pair_symmetric a n m
+
 end UnboundedOperator
 
 end PhysProof
