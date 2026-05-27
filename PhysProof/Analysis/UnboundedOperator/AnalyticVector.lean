@@ -4142,6 +4142,32 @@ lemma AnalyticOrbit.inner_seq_self_eq
   congr 2
   omega
 
+/-- **`‖seq n‖²` equals the real part of the shifted inner product**
+    (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    For a symmetric `T` and an analytic orbit `o : AnalyticOrbit T x`,
+
+        ‖o.seq n‖² = (⟨x, o.seq (2 * n)⟩).re
+
+    Direct combination of `inner_seq_self_eq` (the diagonal shift) +
+    `inner_self_eq_norm_sq_to_K` (Mathlib: `⟨v, v⟩ = (‖v‖² : ℂ)` so
+    the real part recovers `‖v‖²`).
+
+    **Significance for Stone reconstruction.** The orbit's `n`-th
+    norm-squared is determined by the *real part* of the orbit's
+    value at index `2n`. This is the structural reason `‖U(t) x‖²`
+    can be expressed as a function of the orbit's seq values
+    (eventually `= ‖x‖²` for real `t` by symmetric-T-isometry).
+
+    Charter Layer 1, Nelson Step 5 (isometry chain). -/
+lemma AnalyticOrbit.norm_sq_seq_eq_re_inner_shift
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (n : ℕ) :
+    ‖o.seq n‖ ^ 2 = (@inner ℂ H _ x (o.seq (2 * n))).re := by
+  rw [← o.inner_seq_self_eq hsym n,
+      @inner_self_eq_norm_sq_to_K ℂ H _ _ _ (o.seq n)]
+  norm_cast
+
 end UnboundedOperator
 
 end PhysProof
@@ -4200,5 +4226,6 @@ assert_no_sorry UnboundedOperator.candidateU_LinearMap_apply_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_shift
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_eq_of_add_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_self_eq
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_seq_eq_re_inner_shift
 end PhysProof
 -- ============================================================
