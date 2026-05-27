@@ -4003,6 +4003,31 @@ lemma candidateU_LinearMap_factor_inclusion
   refine LinearMap.ext fun ⟨x, hx⟩ => ?_
   exact candidateU_LinearMap_compatible hR₁ hR₂ h t htR₂ hx
 
+/-- **Definitional unfolding: `candidateU_LinearMap` to `candidateU_on_submodule`**
+    (s498, ST-A3, Nelson Step 4 scaffolding).
+
+        candidateU_LinearMap hR t htR ⟨x, hx⟩
+          = candidateU_on_submodule t
+              ⟨x, uniformAnalyticSubmodule_le_analyticSubmodule T hR hx⟩
+
+    By `rfl` — the LinearMap is defined as exactly this `toFun`. The
+    explicit `@[simp]` marker lets callers strip the LinearMap
+    wrapping when they want to reason at the
+    `candidateU_on_submodule` level (which has a richer existing
+    API: `candidateU_on_submodule_zero`, `_zero_vector`,
+    `_smul`/`_add`, `_smul`/`_add_of_uniform`).
+
+    Mirrors the `Submodule.subtype_apply` and `LinearMap.coe_mk`
+    style of definitional unfoldings.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+@[simp] lemma candidateU_LinearMap_apply_eq
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) (t : ℂ) (htR : ‖t‖ < R)
+    {x : H} (hx : x ∈ uniformAnalyticSubmodule T R hR) :
+    AnalyticVector.candidateU_LinearMap hR t htR ⟨x, hx⟩
+      = AnalyticVector.candidateU_on_submodule t
+          ⟨x, uniformAnalyticSubmodule_le_analyticSubmodule T hR hx⟩ := rfl
+
 end UnboundedOperator
 
 end PhysProof
@@ -4057,5 +4082,6 @@ assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_coe
 assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_proof_irrelevance
 assert_no_sorry UnboundedOperator.continuous_candidateU_LinearMap_zero
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_factor_inclusion
+assert_no_sorry UnboundedOperator.candidateU_LinearMap_apply_eq
 end PhysProof
 -- ============================================================
