@@ -4892,6 +4892,39 @@ lemma AnalyticOrbit.bilinear_sum_swap_invariant
   refine Finset.sum_congr rfl (fun n _ => Finset.sum_congr rfl (fun m _ => ?_))
   exact o.offdiagonal_pair_symmetric a n m
 
+/-- **Double-sum split into diagonal + off-diagonal (erase form)**
+    (s498 cont, ST-A3 Nelson Step 5 / Stone-reconstruction isometry
+    chain). For any `F : ℕ → ℕ → ℝ`:
+
+      ∑ n ∈ range N, ∑ m ∈ range N, F n m
+        = (∑ n ∈ range N, F n n)
+          + (∑ n ∈ range N, ∑ m ∈ (range N).erase n, F n m)
+
+    **Significance.** The diagonal contribution
+    (`diagonal_partialSum_sum_eq`, shipped pre-s498) and the off-
+    diagonal contribution (this lemma + future binomial collapse)
+    are the two pieces of the partial-sum norm² real-form
+    expansion. Bundling them via this decomposition gives the
+    closed form `‖∑aₙ·seq n‖² = diagonal-norm-sum + off-diagonal-
+    correction`, which when specialised to `a n = (it)^n / n!`
+    yields the desired isometry as N → ∞.
+
+    **Proof.** Pull a single `F n n` out of each inner sum via
+    `Finset.add_sum_erase` (valid because `n ∈ range N` for the
+    outer index), then `Finset.sum_add_distrib`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — decomposition
+    step). -/
+lemma AnalyticOrbit.double_sum_diagonal_plus_offdiagonal
+    (N : ℕ) (F : ℕ → ℕ → ℝ) :
+    (∑ n ∈ Finset.range N, ∑ m ∈ Finset.range N, F n m)
+      = (∑ n ∈ Finset.range N, F n n)
+        + (∑ n ∈ Finset.range N, ∑ m ∈ (Finset.range N).erase n, F n m) := by
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro n hn
+  exact (Finset.add_sum_erase _ _ hn).symm
+
 end UnboundedOperator
 
 end PhysProof
