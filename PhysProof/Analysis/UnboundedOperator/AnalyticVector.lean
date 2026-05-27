@@ -4350,6 +4350,46 @@ lemma AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq
   refine Finset.sum_congr rfl (fun m _ => ?_)
   ring
 
+/-- **Collapsed bilinear expansion under symmetric T** (s498, ST-A3,
+    Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    For a symmetric `T` and an analytic orbit `o : AnalyticOrbit T x`,
+
+      ⟨∑ n ∈ range N, a n • o.seq n,  ∑ m ∈ range M, b m • o.seq m⟩
+        = ∑ n ∈ range N, ∑ m ∈ range M,
+            conj(a n) · b m · ⟨x, o.seq (n + m)⟩
+
+    Two-step composition:
+    - `inner_sum_smul_seq_sum_smul_eq`: bilinear expansion into a
+      double sum of `⟨seq n, seq m⟩`;
+    - `inner_seq_shift`: collapse each `⟨seq n, seq m⟩` to
+      `⟨x, seq (n + m)⟩` using symmetry.
+
+    **Significance for Stone reconstruction.** This is the load-bearing
+    bilinear identity for the partial-sum-norm² computation. With `a = b`,
+    `N = M`, the LHS becomes `‖partialSum a N‖²`, and the RHS is a
+    double sum indexed by `(n, m)` whose entries `⟨x, seq (n+m)⟩` depend
+    *only* on the sum `n + m`. Combined with the reindexing
+    `(n, m) ↦ (n+m, n)` (or via `Finset.sum_Nat_antidiagonal`), the
+    double sum collapses to a single sum indexed by `k = n + m`,
+    producing the binomial-style coefficient pattern that ultimately
+    yields `‖U(t) x‖² = ‖x‖²` for real `t`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain). -/
+lemma AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x)
+    (a b : ℕ → ℂ) (N M : ℕ) :
+    @inner ℂ H _
+        (∑ n ∈ Finset.range N, a n • o.seq n)
+        (∑ m ∈ Finset.range M, b m • o.seq m)
+      = ∑ n ∈ Finset.range N, ∑ m ∈ Finset.range M,
+          starRingEnd ℂ (a n) * b m * @inner ℂ H _ x (o.seq (n + m)) := by
+  rw [o.inner_sum_smul_seq_sum_smul_eq a b N M]
+  refine Finset.sum_congr rfl (fun n _ =>
+    Finset.sum_congr rfl (fun m _ => ?_))
+  rw [o.inner_seq_shift hsym n m]
+
 end UnboundedOperator
 
 end PhysProof
@@ -4415,5 +4455,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.re_inner_x_seq_two_n_nonneg
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_sum_smul_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq
+assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted
 end PhysProof
 -- ============================================================
