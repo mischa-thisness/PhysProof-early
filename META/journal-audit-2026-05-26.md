@@ -10,6 +10,37 @@ complaints firing against the journals.
 
 ---
 
+## Status — 2026-05-26 evening (post-fix)
+
+**All five root-cause bugs (A,B,C,D,E) closed end-to-end this session.**
+
+| Bug | Fix commit | Verified |
+|-----|-----------|----------|
+| A — Goal off-by-N | `a022f48de` | dry-run on session 499: Goal falls back to neutral template |
+| B — recursive corruption storm | `a022f48de` | dry-run: "What we advanced" section clean of `journal_quality` complaints |
+| C — SVG bleed into prose | `a022f48de` | dry-run: no `<svg width=...` bullets in any section |
+| D — direct-landed proofs missed | `8f0519a15` | dry-run on session 498: 22 of 40 real proofs surface (was 0) |
+| E — missing journals 471/472/473 | `43d787e4b` + R2 (`05e78c507`) | placeholders created; new-gap detector emits `stuck` event |
+
+**R2 banner-annotation pass** (`05e78c507`): 21 corrupt stubs (478-498)
+and 3 missing placeholders (471-473) carry honest in-file markers.
+
+**Consumer-side defense in depth** (`d74abff63`): `journal-quality.py`
+now recognises three banner markers (corrupt-stub, missing-placeholder,
+legacy phantom-stub) and returns an `excluded` result that downstream
+modes (--all / --top / --summary / single-file) filter out — so a
+banner-marked stub no longer fires `JOURNAL BELOW STANDARD` events that
+the now-fixed autogen would have re-embedded.
+
+**Heartbeats 243 and 244** in `Claude.Nature.md` document the rescue
+arc and the audit-first-then-ship pattern.
+
+The original audit findings below are preserved verbatim for posterity.
+
+---
+
+---
+
 ## 1. Damage map
 
 | Range | Status | Detail |
