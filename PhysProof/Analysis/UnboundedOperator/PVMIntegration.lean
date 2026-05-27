@@ -2826,6 +2826,21 @@ theorem integralBounded_one (E : ProjectionValuedMeasure H) :
   simp only [ContinuousLinearMap.id_apply]
   exact tendsto_nhds_unique htend1 htend2
 
+/-- **Continuous-f variant of `integralBounded_one`** (s498,
+    ST-A6 Artifact 4). `integralBoundedContinuous` of the constant
+    `1` function equals the identity CLM. Routes through the
+    axiom-free path — proof reduces to `integralBounded_one` via
+    the agreement theorem. -/
+theorem integralBoundedContinuous_one (E : ProjectionValuedMeasure H) :
+    integralBoundedContinuous E (fun _ => (1 : ℂ)) const_one_bdd continuous_const
+      = ContinuousLinearMap.id ℂ H := by
+  rw [show integralBoundedContinuous E (fun _ => (1 : ℂ)) const_one_bdd continuous_const
+        = integralBounded E (fun _ => (1 : ℂ)) const_one_bdd
+          continuous_const.measurable from
+        integralBoundedContinuous_eq_integralBounded
+          E (fun _ => (1 : ℂ)) const_one_bdd continuous_const]
+  exact integralBounded_one E
+
 theorem mul_bdd {f g : ℝ → ℂ}
     (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C) :
