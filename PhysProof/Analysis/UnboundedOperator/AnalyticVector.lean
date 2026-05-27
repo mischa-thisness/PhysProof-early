@@ -4602,6 +4602,37 @@ lemma AnalyticOrbit.im_inner_seq_seq_eq_zero
   rw [o.inner_seq_shift hsym n m]
   exact o.im_inner_x_seq_eq_zero hsym (n + m)
 
+/-- **All pairwise seq inner products equal their ℂ-cast real parts**
+    (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain).
+
+      ⟨o.seq n, o.seq m⟩ = (((⟨o.seq n, o.seq m⟩).re : ℝ) : ℂ)
+
+    The "pure-real ℂ cast" for all pairwise seq inner products. Mirror
+    of `inner_x_seq_eq_ofReal_re` (5329d567c) generalized from (x, n)
+    to arbitrary (n, m). Direct via `Complex.ext` + `im_inner_seq_seq_eq_zero`.
+
+    **Significance.** The entire orbit-inner-product matrix is a
+    ℝ-valued matrix viewed in ℂ. Combined with the bilinear expansion
+    `inner_sum_smul_seq_sum_smul_eq`, the partial-sum-norm² formula
+
+      ‖∑ aₙ • seq n‖² = ∑∑ conj(aₙ)·aₘ·⟨seq n, seq m⟩
+
+    can be re-expressed with all inner-products in their pure-real
+    ℂ-cast form, making the eventual `.re` extraction or real-form
+    analysis lossless.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — all-pairwise
+    pure-real cast). -/
+lemma AnalyticOrbit.inner_seq_seq_eq_ofReal_re
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (n m : ℕ) :
+    @inner ℂ H _ (o.seq n) (o.seq m)
+      = (((@inner ℂ H _ (o.seq n) (o.seq m)).re : ℝ) : ℂ) := by
+  refine Complex.ext ?_ ?_
+  · rw [Complex.ofReal_re]
+  · rw [Complex.ofReal_im]
+    exact o.im_inner_seq_seq_eq_zero hsym n m
+
 end UnboundedOperator
 
 end PhysProof
@@ -4675,5 +4706,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_x_seq_eq_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_seq_eq_ofReal_re
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_partialSum_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.im_inner_seq_seq_eq_zero
+assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_seq_seq_eq_ofReal_re
 end PhysProof
 -- ============================================================
