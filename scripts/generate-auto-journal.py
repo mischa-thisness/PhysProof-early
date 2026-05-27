@@ -74,6 +74,46 @@ def diff_sorry_db(before_path, after_path):
     return changes
 
 
+# Contexts that emit meta-system telemetry, not real proof-attempt signal.
+# Their payloads are quality complaints / spawn notices / SVG art, and
+# embedding them as prose creates the recursive corruption documented in
+# META/journal-audit-2026-05-26.md (Bug B).
+_NOISE_CONTEXT_PREFIXES = (
+    'journal_quality',
+    'ots_spawn',
+    'emission_compliance',
+    'celebration_',
+    'heartbeat_',
+    'briefing_ingested',
+    'pipeline_step',
+)
+
+
+def _is_meaningful_event(event):
+    """Return True if event carries real prose signal, not telemetry/SVG."""
+    ctx = (event.get('context') or '').strip()
+    payload = (event.get('payload') or '').strip()
+    if any(ctx.startswith(p) for p in _NOISE_CONTEXT_PREFIXES):
+        return False
+    if payload.startswith('<svg') or payload.startswith('<?xml'):
+        return False
+    # Require non-trivial content somewhere — either payload or context
+    # must carry at least a few characters of real text.
+    if len(payload) + len(ctx) < 5:
+        return False
+    return True
+
+
+def _event_display(event, limit=150):
+    """Display text for an event in prose. Falls back to context when
+    payload is empty (some emit-shell call patterns route the prose
+    into the context slot)."""
+    payload = (event.get('payload') or '').strip()
+    if payload:
+        return payload[:limit]
+    return (event.get('context') or '').strip()[:limit]
+
+
 def extract_session_events(activity_path, session_start_time=None):
     """Extract relevant events from activity.log for this session."""
     events = {'proved': [], 'stuck': [], 'insight': [], 'strategy': [],
@@ -171,11 +211,18 @@ def generate_journal(session_num, dry_run=False):
     sections = []
     sections.append(f'# Session {session_id} — {date_str}\n')
 
-    # Goal
+    # Goal — pick the first real strategy payload, skipping the autogen
+    # "session NNN starting" seed emitted by mark-briefing-ingested.sh.
+    # Bug A fix (META/journal-audit-2026-05-26.md): the prior check
+    # `'strategy' in str(e)` matched every event because the dict's keys
+    # always include "strategy", and the fallback picked stale seeds from
+    # earlier sessions whose payload still ended up here on loop resume.
     goal = ''
-    for e in events.get('strategy', []) + events.get('other', []):
-        if 'session_start' in e.get('type', '') or 'strategy' in str(e):
-            goal = e.get('payload', '')[:200]
+    goal_filler_re = re.compile(r'^\s*session\s+\d+\s+starting\s*$', re.IGNORECASE)
+    for e in events.get('strategy', []):
+        payload = (e.get('payload') or '').strip()
+        if payload and not goal_filler_re.match(payload):
+            goal = payload[:200]
             break
     sections.append(f'## Goal\n\n{goal or "(auto-session — targets selected by next-target.py)"}\n')
 
@@ -217,12 +264,16 @@ def generate_journal(session_num, dry_run=False):
         sections.append('No sorrys proved this session.')
     sections.append('')
 
-    # What we advanced — enriched with blocker chains
+    # What we advanced — enriched with blocker chains.
+    # Bug B fix (META/journal-audit-2026-05-26.md): filter out meta-system
+    # telemetry contexts (journal_quality, ots_spawn, etc.) so the
+    # quality-checker complaints don't recursively poison the next stub.
     sections.append('## What we advanced but didn\'t complete\n')
-    attempts = events.get('attempt', []) + events.get('stuck', [])
+    attempts = [a for a in (events.get('attempt', []) + events.get('stuck', []))
+                if _is_meaningful_event(a)]
     if attempts:
         for a in attempts[:10]:
-            sections.append(f'- `{a["context"]}`: {a["payload"][:120]}')
+            sections.append(f'- `{a["context"]}`: {_event_display(a, 120)}')
     else:
         sections.append('(no partial progress recorded)')
     sections.append('')
@@ -248,25 +299,28 @@ def generate_journal(session_num, dry_run=False):
                 failed_targets.add(target)
         for t in list(failed_targets)[:3]:
             sections.append(f'- `{t}`: **Didn\'t work** — attempted but not proved')
-    elif events.get('insight'):
-        for e in events['insight'][:5]:
-            sections.append(f'- {e["payload"][:100]}')
+    elif [e for e in events.get('insight', []) if _is_meaningful_event(e)]:
+        for e in [e for e in events['insight'] if _is_meaningful_event(e)][:5]:
+            sections.append(f'- {_event_display(e, 100)}')
     else:
         sections.append('(no successful strategies recorded)')
     sections.append('')
 
-    # Proof patterns discovered — enriched with grouped themes
+    # Proof patterns discovered — enriched with grouped themes.
+    # Bug C fix: filter SVG/celebration insight payloads.
     sections.append('## Proof patterns discovered\n')
-    discoveries = events.get('discovery', []) + [e for e in events.get('insight', [])
-                                                    if 'pattern' in e.get('payload', '').lower()]
+    discoveries = events.get('discovery', []) + [
+        e for e in events.get('insight', [])
+        if _is_meaningful_event(e) and 'pattern' in e.get('payload', '').lower()
+    ]
     if discoveries:
         # Group by theme keywords
         seen = set()
         for d in discoveries[:8]:
-            payload = d["payload"][:150]
-            if payload not in seen:
-                seen.add(payload)
-                sections.append(f'- {payload}')
+            text = _event_display(d, 150)
+            if text and text not in seen:
+                seen.add(text)
+                sections.append(f'- {text}')
     else:
         sections.append('(no new patterns this session)')
     sections.append('')
@@ -317,25 +371,31 @@ def generate_journal(session_num, dry_run=False):
         sections.append('(no proofs this session — no literature to cite)')
     sections.append('')
 
-    # Formalization insights — cluster by theme
+    # Formalization insights — cluster by theme.
+    # Bug C fix: drop celebration_*/heartbeat_*/SVG payloads — these are
+    # dashboard art, not prose insights.
     sections.append('## Formalization insights\n')
-    insights = events.get('insight', [])
+    insights = [e for e in events.get('insight', []) if _is_meaningful_event(e)]
     if insights:
         # Try to cluster by target
         by_target = {}
         for i in insights:
             target = i.get('context', 'general')
-            by_target.setdefault(target, []).append(i['payload'][:150])
+            text = _event_display(i, 150)
+            if text:
+                by_target.setdefault(target, []).append(text)
 
         if len(by_target) > 1:
-            for target, payloads in by_target.items():
+            for target, texts in by_target.items():
                 sections.append(f'**{target}:**')
-                for p in payloads[:3]:
+                for p in texts[:3]:
                     sections.append(f'- {p}')
                 sections.append('')
         else:
             for i in insights[:5]:
-                sections.append(f'- {i["payload"][:150]}')
+                text = _event_display(i, 150)
+                if text:
+                    sections.append(f'- {text}')
     else:
         sections.append('(no formalization insights recorded)')
     sections.append('')
