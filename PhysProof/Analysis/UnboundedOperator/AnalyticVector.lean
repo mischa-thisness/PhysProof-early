@@ -4466,6 +4466,28 @@ lemma AnalyticOrbit.norm_sq_sum_smul_seq_eq_re_collapsed
       Complex.ofReal_re] at h_re
   exact h_re
 
+/-- **Partial-sum-norm² at N = 1 sanity check** (s498, ST-A3, Nelson
+    Step 5 / Stone-reconstruction isometry chain).
+
+      ‖∑ n ∈ range 1, a n • o.seq n‖² = ‖a 0‖² · ‖x‖²
+
+    Trivial corollary: the N = 1 partial sum is `a 0 • o.seq 0 = a 0 • x`,
+    whose norm-squared distributes as `‖a 0‖² · ‖x‖²` via `norm_smul`.
+
+    **Significance.** Confirms the framework's behavior at the base case
+    (N = 1). For `a 0 = 1` (the Taylor coefficient `(it)^0 / 0! = 1`),
+    this gives `‖partialSum 1‖² = ‖x‖²` — and the isometry identity
+    `‖U(t) x‖² = ‖x‖²` for real t can be read as "the N = 1 partial-sum
+    norm² is preserved up through the limit." (Even though partialSum N
+    can exceed ‖x‖² for intermediate N, the limit recovers ‖x‖² for
+    the symmetric-T isometry.)
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — sanity check). -/
+lemma AnalyticOrbit.norm_sq_partialSum_one
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) :
+    ‖∑ n ∈ Finset.range 1, a n • o.seq n‖ ^ 2 = ‖a 0‖ ^ 2 * ‖x‖ ^ 2 := by
+  simp [Finset.sum_range_one, norm_smul, o.seq_zero, mul_pow]
+
 end UnboundedOperator
 
 end PhysProof
@@ -4534,5 +4556,6 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_collapsed
 assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_sum_smul_seq_eq_re_collapsed
+assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_sq_partialSum_one
 end PhysProof
 -- ============================================================
