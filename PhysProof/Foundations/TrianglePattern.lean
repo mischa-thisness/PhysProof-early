@@ -1,5 +1,6 @@
 import Mathlib.Logic.Equiv.Basic
 import Mathlib.Data.Fin.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /- @dashboard
 id: triangle_pattern_meta
@@ -148,6 +149,52 @@ def exampleSumTriangle : TriangleFamily.{0, 0, 0, 0} where
   unity := ⟨rfl, rfl⟩
 
 example : exampleSumTriangle.commonRole = (6 : ℕ) := rfl
+
+/-- **Info-thermodynamic through-line witnessed at the meta-level**
+    (session 498, ST-B5 Artifact 2).
+
+    The information-thermodynamic Triangle (s272,
+    `Foundations/InformationThermodynamics/ThermoTriangle.lean`)
+    witnesses three measurements at the fixed point `kT ln 2`. In
+    natural units (k_B = T = 1), the through-line collapses to
+    `Real.log 2`. This `TriangleFamily` records the bare structural
+    claim without depending on the heavy measurement-and-validation
+    machinery of the real Triangle file — three identity functions
+    on `Real.log 2`.
+
+    **Why a meta-instance, not an actual instance of the s272
+    Triangle.** The s272 `InformationThermodynamics.Triangle` has
+    `Measurement` fields whose projection-to-ℝ requires the
+    Validation file's full conversion machinery (units, error bars,
+    rational normalisation against `kT ln 2`). Importing all of
+    that here would invert the dependency: `TrianglePattern.lean`
+    would become downstream of the four Triangle files instead of
+    upstream of them, which defeats the purpose of having a
+    standalone meta-structure.
+
+    Instead, this instance captures the *abstract claim* the s272
+    Triangle makes — that there exist three vertex-types projecting
+    into ℝ at the same value `Real.log 2` — as a self-contained
+    witness. The richer Validation-anchored instance lives in a
+    future `TrianglePatternInstances.lean` that imports the four
+    families and provides their full `TriangleFamily` rendering.
+
+    Charter Layer 1, structural-foundations meta-theorem. -/
+noncomputable def infoThermoFamilyAbstract : TriangleFamily.{0, 0, 0, 0} where
+  V₁ := Unit
+  V₂ := Unit
+  V₃ := Unit
+  Role := ℝ
+  ρ₁ := fun _ => Real.log 2
+  ρ₂ := fun _ => Real.log 2
+  ρ₃ := fun _ => Real.log 2
+  v₁ := ()
+  v₂ := ()
+  v₃ := ()
+  unity := ⟨rfl, rfl⟩
+
+theorem infoThermoFamilyAbstract_commonRole :
+    infoThermoFamilyAbstract.commonRole = Real.log 2 := rfl
 
 /-- **UNCONDITIONAL non-iso uniqueness — OPEN.**
 
