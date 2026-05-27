@@ -3844,6 +3844,32 @@ lemma exists_uniformAnalyticSubmodule_le_both
   · exact uniformAnalyticSubmodule_le_of_le hR₁ (lt_min hR₁ hR₂) (min_le_left _ _)
   · exact uniformAnalyticSubmodule_le_of_le hR₂ (lt_min hR₁ hR₂) (min_le_right _ _)
 
+/-- **Set-level containment: `uniformAnalyticVectorSet ⊆ analyticVectorSet`**
+    (s498, ST-A3, Nelson Step 4 scaffolding).
+
+    Every uniformly analytic vector is an analytic vector. Direct
+    consequence of the submodule containment
+    `uniformAnalyticSubmodule_le_analyticSubmodule` after unfolding
+    the `Submodule.carrier = Set H` coercion.
+
+    **Significance.** The Submodule-level containment already exists; this
+    is the bare `Set H ⊆ Set H` form needed by set-theoretic API like
+    `Dense.mono` (where the user works directly with `analyticVectorSet`
+    rather than going through `Submodule.subtype` coercions). Pairs with
+    `analyticVectorSet_subset_iUnion_uniform` (the reverse-direction
+    containment via orbit witnessing) to establish the bare set-level
+    equality
+
+        analyticVectorSet T = ⋃ R > 0, uniformAnalyticVectorSet T R
+
+    that the Stage 4 density argument consumes.
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma uniformAnalyticVectorSet_subset_analyticVectorSet
+    {T : UnboundedOperator H} {R : ℝ} (hR : 0 < R) :
+    uniformAnalyticVectorSet T R ⊆ analyticVectorSet T :=
+  uniformAnalyticSubmodule_le_analyticSubmodule T hR
+
 end UnboundedOperator
 
 end PhysProof
@@ -3891,5 +3917,6 @@ assert_no_sorry UnboundedOperator.range_candidateU_LinearMap_zero
 assert_no_sorry UnboundedOperator.ker_candidateU_LinearMap_zero
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_zero_injective
 assert_no_sorry UnboundedOperator.exists_uniformAnalyticSubmodule_le_both
+assert_no_sorry UnboundedOperator.uniformAnalyticVectorSet_subset_analyticVectorSet
 end PhysProof
 -- ============================================================
