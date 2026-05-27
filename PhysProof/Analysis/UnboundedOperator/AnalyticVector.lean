@@ -3926,6 +3926,29 @@ lemma analyticVectorSet_eq_iUnion_uniform (T : UnboundedOperator H) :
     (T : UnboundedOperator H) {R : ℝ} (hR : 0 < R) :
     (uniformAnalyticSubmodule T R hR : Set H) = uniformAnalyticVectorSet T R := rfl
 
+/-- **Proof-irrelevance of the `0 < R` witness in `uniformAnalyticSubmodule`**
+    (s498, ST-A3, Nelson Step 4 scaffolding).
+
+    The submodule's carrier `uniformAnalyticVectorSet T R` and its
+    closure operations (`zero_mem_uniformAnalyticVectorSet`,
+    `uniformAnalyticVectorSet_add_mem`, `uniformAnalyticVectorSet_smul_mem`)
+    do not depend on the proof `hR : 0 < R` (only on `R` itself).
+    Hence two different positivity proofs yield the same `Submodule`.
+
+    By `rfl` — Lean's definitional equality identifies the two
+    constructions immediately because the constructor field paths
+    don't reference `hR`.
+
+    **Significance.** Useful for identifying submodules obtained via
+    different code paths (e.g., one branch uses `hR.le.le`-style
+    derivation, another uses `lt_min hR₁ hR₂`-style; without this
+    lemma, the proof obligation might need an `Eq.mpr` rewrite).
+
+    Charter Layer 1, Nelson Step 4 scaffolding. -/
+lemma uniformAnalyticSubmodule_proof_irrelevance
+    (T : UnboundedOperator H) {R : ℝ} (hR hR' : 0 < R) :
+    uniformAnalyticSubmodule T R hR = uniformAnalyticSubmodule T R hR' := rfl
+
 end UnboundedOperator
 
 end PhysProof
@@ -3977,5 +4000,6 @@ assert_no_sorry UnboundedOperator.uniformAnalyticVectorSet_subset_analyticVector
 assert_no_sorry UnboundedOperator.iUnion_uniformAnalyticVectorSet_subset
 assert_no_sorry UnboundedOperator.analyticVectorSet_eq_iUnion_uniform
 assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_coe
+assert_no_sorry UnboundedOperator.uniformAnalyticSubmodule_proof_irrelevance
 end PhysProof
 -- ============================================================
