@@ -12,7 +12,7 @@ substantially complete**; part (2) is reserved for future sessions
 because each consumer migration is a separate refactor with its
 own downstream impact.
 
-## Eight artifacts shipped in session 498
+## Nine artifacts shipped in session 498
 
 | # | Lean declaration | Layer |
 |---|---|---|
@@ -24,8 +24,21 @@ own downstream impact.
 | 6 | `integralBoundedContinuous_add` | additivity in `f` |
 | 7 | `integralBoundedContinuous_adjoint` | adjoint identity (inner-product symmetry with conjugate) |
 | 8 | `integralBoundedContinuous_eq_pvmIntegralOp` | equality with the intermediate `pvmIntegralOp` |
+| 9 | `integralBoundedContinuous_zero` + `stepApprox_zero` enabler | constant-0 identity via the saturation-broken proof shape |
 
-All eight live in `PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean`.
+Artifacts 1—8 + the agreement theorem (Artifact 2) live in
+`PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean`.
+Artifact 9's `stepApprox_zero` enabler lives in
+`PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean` (the
+file where `stepApprox` itself is defined).
+
+**Note on Artifact 9.** This was the first sibling that did NOT
+reduce via the agreement-theorem-multiplier pattern (because there
+is no measurable-f `integralBounded_zero` to reduce to). The proof
+goes directly via `stepApprox_zero` + `tendsto_nhds_unique`. The
+hb 248 "saturation breaks at A9" prediction held — but the
+breakage was navigable, not blocking; it just required adding one
+helper theorem one file upstream.
 
 ## The agreement-theorem-multiplier pattern
 
