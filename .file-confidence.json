@@ -4877,19 +4877,20 @@
       "justification": "Symmetric-vs-self-adjoint distinction correctly captured: IsSymmetric T := T.IsExtensionOf T*; IsSelfAdjoint T := IsSymmetric T \u2227 T*.IsExtensionOf T. adjoint T hclosable requires closability (Reed-Simon Vol I Thm VIII.1). IsSelfAdjoint.{isSymmetric, isClosable, isClosed} chain proved. hellinger_toeplitz (everywhere-defined symmetric \u2192 bounded). le_adjoint_adjoint : T \u2286 T** covers Reed-Simon Vol I Thm VIII.1 reverse. adjoint_isClosed proved. Reed-Simon Vol I + Schm\u00fcdgen GTM 265 cited."
     },
     "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": {
-      "confidence": 76,
-      "summary": "Nelson analytic-vector theorem stated as principled named axiom; orbit machinery (~1400 LOC) built sorry-free with named retirement plan.",
+      "confidence": 86,
+      "summary": "Massive sorry-free Step 1-5 analytic-vector chain anchoring one principled in-house axiom with a named ~360 LOC retirement plan.",
       "axes": {
         "honest_count": {
-          "genuine": 35,
+          "genuine": 110,
           "specified": 0,
           "axiom_discharged": 0,
-          "vacuous": 0
+          "vacuous": 0,
+          "stuck": 0
         },
         "open_sorrys": {
           "count": 0,
           "classes": [],
-          "companion_status": "axiom-stated capstone with named ~360 LOC retirement plan"
+          "companion_status": "sorry-free body; the headline axiom carries its own retirement plan (no _unconditional companion needed because the file does not state nelson_theorem as a sorry'd theorem)"
         },
         "axioms": [
           {
@@ -4900,10 +4901,10 @@
         "statement_integrity": "pass",
         "contagion": "clean",
         "physical_realism": "pass",
-        "witness_depth": "declared at orbit-data level; full Stone-flavoured reconstruction (~360 LOC) deferred",
+        "witness_depth": "AnalyticOrbit structure is the standard textbook 'orbit data' decomposition (seq + radius + summability); proofs are over rich Hilbert-space machinery (InnerProductSpace \u2102 H + CompleteSpace H) rather than a stub model. Step 1-5 chain (expOrbit convergence, k-th derivative, Taylor bounds, \u2113\u00b2-style norm identity) is honest in-house work at the intended abstraction level. Nelson's headline result remains an axiom \u2014 declared, not yet discharged \u2014 but the named retirement path is now ~50% built (Steps 1-2 + most of Step 5 done).",
         "documentation": "pass"
       },
-      "justification": "s422 scaffold for the in-house Nelson analytic-vector theorem. Orbit machinery: AnalyticOrbit T x structure (seq, seq_zero, seq_in_domain, seq_step, radius_pos, series_summable). AnalyticOrbit.zero/.smul/.add sorry-free constructors building to analyticSubmodule T : Submodule \u2102 H. Formal exponential expOrbit built with norm_expOrbit_le, summable_complex_smul, hasSum_expOrbit, expOrbit_add, expOrbit_smul. Continuity: continuousAt_expOrbit_zero, continuousOn_expOrbit_closedBall, continuousAt_expOrbit. First-derivative-at-zero: hasDerivAt_expOrbit_zero, hasDerivAt_expOrbit_zero_via_shift. Capstone is a named axiom (not sorry'd theorem) per s422 stylistic choice \u2014 preserves open-sorry count at zero attackable. Nelson 1959 *Ann. of Math.* + Reed-Simon Vol II Thm X.39 cited; full retirement plan in axiom docstring."
+      "justification": "File has grown from ~76 score (s422) to a substantial in-house build: 110+ sorry-free lemmas across the AnalyticOrbit / expOrbit / shift / k-th derivative / inner-product-identity chain, with 60+ assert_no_sorry guards at the bottom. The single axiom nelson_analytic_vector_ess_self_adjoint_axiom is principled L2 with a named 5-step retirement plan; Steps 1-2-5 of that plan are now substantially closed in this file. Statement integrity is strong (orbit semantics match Reed-Simon X.39); contagion clean (no source-level sorry-in-def). Score is held at 86 rather than 90 because (a) the headline Nelson theorem remains unproved and (b) the file is large enough that a fresh statement-verification of every helper would take a full session \u2014 integrity-conservative default to the lower score earned by what's demonstrably in the file."
     },
     "PhysProof/Analysis/UnboundedOperator/Basic.lean": {
       "confidence": 90,
@@ -6368,6 +6369,147 @@
         "documentation": "pass"
       },
       "justification": "Elaborator-level enforcement of the project's honesty discipline. The three linters (vacuousDecl, sorryInDef, barePropField) catch fraud patterns at compile time that the offline token-counting sorry scanner cannot see: vacuousDecl blocks True-typed conclusions and \u2203 x, True existentials and True-typed structure fields; sorryInDef blocks the silent-axiom-contagion class (the #1 source of false-done entries per the file's own docstring); barePropField blocks field : Prop instantiable with True. Each check is PhysProof.*-scoped via declName.getRoot and skips auto-decls. The session-253 tightening of barePropField from forallTelescopeReducing to raw whnf is documented with rationale that R : T \u2192 T \u2192 Prop relations and Set T fields are typeclass-style flex slots, not bare-Prop fraud \u2014 this distinction matters and shows careful thought about false positives. The four explicit SORRY STATUS: N/A annotations on diagnostic-message strings confirm awareness of audit-regex limitations. Score 90 reflects the meta-honesty load \u2014 this file IS the project's compile-time honesty backbone."
+    },
+    "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean": {
+      "confidence": 84,
+      "summary": "Sorry-free 1512 LOC in-house build of intermediate-k Courant-Fischer min-max via base case + step lemma; both main theorems guarded by assert_no_sorry.",
+      "axes": {
+        "honest_count": {
+          "genuine": 30,
+          "specified": 0,
+          "axiom_discharged": 0,
+          "vacuous": 0,
+          "stuck": 0
+        },
+        "open_sorrys": {
+          "count": 0,
+          "classes": [],
+          "companion_status": "sorry-free; assert_no_sorry guards on courant_fischer_min_max_base and courant_fischer_min_max_step at file footer"
+        },
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "courantFischerValue is defined exactly as \u2a05 over (k+1)-dim subspaces of \u2a06 over nonzero x of Rayleigh \u2014 the textbook min-max formula. The base case k=0 reduces to Mathlib's hasEigenvalue_iInf_of_finiteDimensional via a genuine inf-equality. The successor step routes through a Path-C eigenvectorBasis bypass (hT.eigenvalues hn i at descending index finrank-1-(k+1)), closing the eigenvalue exhibit via le_antisymm of courantFischerValue_le_top and courantFischerValue_ge_top \u2014 both proved sorry-free above. The recursion plumbing was successfully bypassed; the file does NOT rely on a generalized-IH induction at the file level (the main theorem just composes base and step at each successor).",
+        "documentation": "pass"
+      },
+      "justification": "First-rating high score. The file is the named in-house retirement target for courant_fischer_intermediate_k_axiom (per dashboard header); it lands the full sorry-free min-max characterization for any self-adjoint T : H \u2192L[\u2102] H on a finite-dim Hilbert space. ~30 substantive lemmas spanning Rayleigh scale-invariance, orthogonal-complement restriction, eigenvectorBasis decomposition, and the bottom/top Cauchy-interlacing bookkeeping. Statement integrity is rigorous (definitions match Reed-Simon Thm XIII.1). The only conservative ding (vs 90) is that downstream \u2014 FiniteDimSpectral.lean's courant_fischer_intermediate_k_axiom \u2014 has not yet been re-routed to discharge against this proof, so the axiom retirement loop is not yet closed at the project level. The Lean math is done; the rebinding is still owed."
+    },
+    "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean": {
+      "confidence": 73,
+      "summary": "Fourth Triangle family wrapper around FundamentalImpossibility enum \u2014 sorry-free, zero-axiom, but the structural-unity theorem has unused existential binders flagged by the honest-count rubric.",
+      "axes": {
+        "honest_count": {
+          "genuine": 8,
+          "specified": 0,
+          "axiom_discharged": 0,
+          "vacuous": 0,
+          "stuck": 0
+        },
+        "open_sorrys": {
+          "count": 0,
+          "classes": [],
+          "companion_status": "sorry-free with 8 assert_no_sorry guards; no _unconditional companion needed (no capstone-class claim)"
+        },
+        "axioms": [],
+        "statement_integrity": "partial",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "Genuine: pairwise distinctness theorems via DecidableEq decide are honest. Conditional: triangle_sides_share_impossibility_type uses \u2203 _ : FundamentalImpossibility, P with binders unused in P \u2014 the existentials are inhabitance witnesses, not content carriers. The docstring openly acknowledges 'the statement is trivially true ... but the content lives in the names', which is honest but the type signature does not carry the content. The no_signaling side is type-symbol-only (the witness theorem is deferred to a follow-up); only no_cloning and mass_gap have concrete adjacent-file witnesses (referenced via the two #check examples). Genuine but shallow \u2014 the Triangle is a typed catalogue, not a theorem about constructor-theoretic facts.",
+        "documentation": "pass"
+      },
+      "justification": "First-rating moderate score. The file is sorry-free and zero-axiom and the dashboard header self-rates integrity 100, but applying the s438 rubric conservatively: triangle_sides_share_impossibility_type has unused-binder structure (the \u2203 _ : FundamentalImpossibility binders are never referenced in the existential body \u2014 the witness is given as FundamentalImpossibility.noCloning etc., but P depends only on the canonical triangle, not on the bound variable). This is the s247 unused-hypothesis pattern in mild form, and would likely surface in make unused-hyp. The genuine content is real (8 theorems, the distinctness lemmas via decide are substantive, the canonical Triangle definition is the structural artefact) but the load-bearing structural-unity claim is documentation-grade. Statement_integrity marked 'partial' rather than 'fail' because the file is transparent about this in its docstrings."
+    },
+    "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean": {
+      "confidence": 82,
+      "summary": "Honest discrete-index prototype of d\u03c9 + F = dA + [A,A] for su(3) \u2014 sorry-free four theorems with an explicit honest disclaimer that this is not yet the smooth-manifold version.",
+      "axes": {
+        "honest_count": {
+          "genuine": 4,
+          "specified": 0,
+          "axiom_discharged": 0,
+          "vacuous": 0,
+          "stuck": 0
+        },
+        "open_sorrys": {
+          "count": 0,
+          "classes": [],
+          "companion_status": "sorry-free with 4 assert_no_sorry guards"
+        },
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "partial",
+        "witness_depth": "DECLARED at discrete-index (Fin 4 spacetime, gauge algebra Fin n \u2192 \u211d, partial derivatives abstracted as a 'shift map' dop : Fin 4 \u2192 (Fin n \u2192 \u211d) \u2192 (Fin n \u2192 \u211d)). NOT a smooth-manifold exterior derivative; the file's preamble is explicit on this and the dashboard diffRationale states 'fix the type signatures that the eventual smooth version will need to honour'. The four theorems (dAt_antisym, Fcurv_antisym, Fcurv_zero_shift_eq_bracket, Fcurv_constant_isospin_example) are honest at that declared scope: they compose with bracketSC gellMann to deliver F = dA + [A,A] with a concrete [e\u2080, e\u2081] = e\u2082 su(3) commutator witness. Physical realism is 'partial' because the discrete dop is not a derivative \u2014 it is an abstract operator-on-functions. Smooth-manifold lift is reserved for a future session.",
+        "documentation": "pass"
+      },
+      "justification": "First-rating strong score. The file is sorry-free and zero-axiom; the four theorems are concrete (dAt_antisym + Fcurv_antisym + zero-shift collapse + a worked [e\u2080,e\u2081]=e\u2082 isospin example). The dashboard header self-rates integrity 70, and the file is honest about being a prototype (header explicitly disclaims that this is not yet the smooth-manifold d\u03c9). Witness_depth is the binding constraint: this is a stub model of the exterior derivative at the discrete-index Fin 4 spacetime level. As a 'first brick of charter Layer 7' it does what it claims; as a working YM curvature it is not. Score 82 reflects: high credibility for what is built, honest disclosure of the gap, but a clear stub-witness ceiling until the smooth-manifold version lands."
+    },
+    "PhysProof/Geometry/FiberBundle/KillingForm.lean": {
+      "confidence": 84,
+      "summary": "Sorry-free pinned-value Killing-form bricks for the su(3) Cartan plane (-3, -9, 0) via concrete norm_num decision procedures.",
+      "axes": {
+        "honest_count": {
+          "genuine": 4,
+          "specified": 0,
+          "axiom_discharged": 0,
+          "vacuous": 0,
+          "stuck": 0
+        },
+        "open_sorrys": {
+          "count": 0,
+          "classes": [],
+          "companion_status": "sorry-free (no assert_no_sorry guards added, but no sorry tokens present)"
+        },
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "killingForm X Y := \u2211 k, (bracketSC gm X (bracketSC gm Y (e_k))) k is the textbook trace(ad X \u2218 ad Y) at the rescaled-su(3) basis level. The three pinned values are computed via Fin.sum_univ_eight + simp + norm_num \u2014 fully kernel-checked. Honesty disclaimer is excellent: the file openly explains why the rescaling makes K(e\u2087, e\u2087)/K(T\u2083, T\u2083) = 3 (factor \u221a3 from e\u2087 = \u221a3\u00b7\u03bb\u2088) and points out that V\u2083/U\u2083 Killing values are NOT computed here. The diagonality claim is restricted to {T\u2083, e\u2087} and explicitly NOT extended to the off-diagonal Cartan structure.",
+        "documentation": "pass"
+      },
+      "justification": "First-rating strong score. The file is sorry-free and zero-axiom with four honest theorems (K(T\u2083,T\u2083)=-3, K(e\u2087,e\u2087)=-9, K(T\u2083,e\u2087)=0, plus the diagonal conjunction). Witness depth is genuine at the declared scope: the Killing form is computed in the concrete basis, not lifted to Mathlib's BilinForm API (the file is explicit that this is the 'minimal demo' scope; promotion to BilinForm is named as future work). Physical realism is pass \u2014 Cartan-orthogonality with \u221a3 rescaling is the textbook compact-real-form fact. No assert_no_sorry guards present but no sorry tokens either; integrity-conservative default takes the score down 1-2 points relative to a fully-guarded file. The 'minor caveat' for full 90 score would be adding assert_no_sorry guards and lifting the form to BilinForm so the diagonality witnesses a true bilinear form."
+    },
+    "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean": {
+      "confidence": 90,
+      "summary": "Five condensed-matter classics (T_\u03bb, R_K 1980, \u03b8_D Cu, T_BKT, \u03be\u2080 Al) with full Measurement + TestablePrediction + consistency + two falsifiers + dimensional-scale disjointness \u2014 sorry-free, axiom-free, peer-anchored.",
+      "axes": {
+        "honest_count": {
+          "genuine": 21,
+          "specified": 0,
+          "axiom_discharged": 0,
+          "vacuous": 0,
+          "stuck": 0
+        },
+        "open_sorrys": {
+          "count": 0,
+          "classes": [],
+          "companion_status": "sorry-free; no _unconditional companion needed (no capstone claim)"
+        },
+        "axioms": [],
+        "statement_integrity": "pass",
+        "contagion": "clean",
+        "physical_realism": "pass",
+        "witness_depth": "Five Measurement structures + five TestablePrediction instances + five consistency theorems + two falsifier disjointness theorems + central-value sanity + positivity sanity. Each measurement carries DOI, year, lab, dimension. The consistency theorems route through TestablePrediction.isConsistent \u2192 Measurement.consistentWith_Icc_iff, then norm_num closes the rational inequality. Disjointness theorems for He-vs-Cu temperature scales and BKT-vs-bulk-lambda are computed via Set.disjoint_left + linarith. This is the full TestablePrediction scaffold at proper witness depth \u2014 same template as FundamentalConstantsTest (the 90-point anchor).",
+        "documentation": "pass"
+      },
+      "justification": "First-rating high score. Identical template and disclosure quality to the s438 calibration anchor FundamentalConstantsTest (90). Five historically-anchored measurements (Donnelly-Barenghi 1998, von Klitzing 1980, Martin 1960, Bishop-Reppy 1978, Tinkham 2004) each get value + uncertainty + uncertainty_nonneg + DOI + year + dimension; each gets a TestablePrediction instance with the published theoretical bound; each gets a sorry-free consistency proof via norm_num. The two falsifier theorems are genuine (helium-below-niobium + BKT-2D-not-3D) and the dimensional disjointness (helium [2.17, 2.18] K disjoint from copper [330, 360] K) makes the cross-scale physics explicit. Domain coverage extends condensed_matter from 22 to 27 entries. Scoring at 90 matches the FundamentalConstantsTest anchor exactly."
     }
-  }
+  },
+  "partial_updates": [
+    {
+      "audit_session": 498,
+      "audit_date": "2026-05-26",
+      "kind": "targeted",
+      "files": [
+        "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+        "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+        "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean",
+        "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+        "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+        "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean"
+      ],
+      "note": "Targeted re-rate per ST-B3, scoped to files with >5 commits since the s467 full audit (AnalyticVector) plus 5 new files added since."
+    }
+  ]
 }
