@@ -213,6 +213,9 @@ supersession:
 	@echo ""
 	@echo "Phase 4/5: Dashboard regeneration (references + narratives + metrics)..."
 	@python3 scripts/scan-references.py 2>&1 | tail -1 | sed 's/^/  /'
+	@echo "  Regenerating node graph (paradigm-data) + experiment benchmark..."
+	@python3 scripts/extract-paradigm-data.py 2>&1 | tail -1 | sed 's/^/  /' || true
+	@python3 scripts/extract-experiment-benchmark.py 2>&1 | tail -1 | sed 's/^/  /' || true
 	@echo "  Generating AI narratives (this takes a few minutes)..."
 	@python3 scripts/generate-narratives.py 2>&1 | tail -3 | sed 's/^/  /'
 	@echo "  Generating mathematical papers (this takes a while)..."
@@ -694,12 +697,16 @@ archive:
 ots-status:
 	@bash scripts/ots-autopilot.sh status
 
+# Launch the autopilot. DEFAULT is autonomous spawn-loop mode (session 574):
+# each EXECUTING iteration spawns a fresh `claude -p` headless process from
+# .next-session-prompt.md so a real Claude does the proof work. The work-signal
+# (phantom-streak) gate pauses the loop if cycles stop producing source changes.
+# Use `make ots-start MANUAL=1` for the legacy file-mechanics mode, which is
+# correct ONLY when a human-driven Claude is already attached to the loop.
 ots-start:
-	@bash scripts/ots-autopilot.sh start
+	@SPAWN_FRESH_CLAUDE=$(if $(MANUAL),0,1) bash scripts/ots-autopilot.sh start
 
-# Launch the autopilot in autonomous spawn-loop mode (session 470).
-# Each EXECUTING iteration spawns a fresh `claude -p` headless process
-# from .next-session-prompt.md. See scripts/autopilot-spawn-claude.sh.
+# Explicit alias for the spawn-loop default (kept for back-compat, s470).
 ots-spawn-loop:
 	@SPAWN_FRESH_CLAUDE=1 bash scripts/ots-autopilot.sh start
 

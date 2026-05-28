@@ -83,9 +83,28 @@ fi
 SPAWN_OUT="$(mktemp -t ots-claude-spawn-XXXXXX.out)"
 trap 'rm -f "$SPAWN_OUT"' EXIT
 
-# shellcheck disable=SC2086  # EXTRA_FLAGS is intentionally word-split
+# Session continuity (session 574): default to a FRESH session each
+# iteration rather than `--continue`. `--continue` resumes whatever the
+# most recent conversation was — which, when the autopilot fires right
+# after an interactive session, drags that interactive context (and any
+# "stop and wait" instruction in it) into the headless run. On 2026-05-27
+# this caused spawned Claudes to self-halt in ~53s with zero commits,
+# tripping the phantom-streak guard. The continuation prompt
+# (.next-session-prompt.md) is fully self-contained — it tells the fresh
+# Claude exactly what to read (DIRECTIVES, memory, ots-status, heartbeats,
+# briefing) and how to ship — so cross-iteration memory lives in files, not
+# in conversation state. Set SPAWN_CONTINUE=1 to restore `--continue`.
+CONTINUE_FLAG=""
+if [ "${SPAWN_CONTINUE:-0}" = "1" ]; then
+    CONTINUE_FLAG="--continue"
+    log "SPAWN_CONTINUE=1 — resuming previous conversation (legacy mode)"
+else
+    log "fresh-session mode (default) — driving purely from $PROMPT_FILE"
+fi
+
+# shellcheck disable=SC2086  # EXTRA_FLAGS / CONTINUE_FLAG are intentionally word-split
 timeout --signal=TERM --kill-after=60s "${TIMEOUT_SECS}s" \
-    claude -p --continue --dangerously-skip-permissions $EXTRA_FLAGS \
+    claude -p $CONTINUE_FLAG --dangerously-skip-permissions $EXTRA_FLAGS \
     "$(cat "$PROMPT_FILE")" 2>&1 | tee -a "$LOG_FILE" > "$SPAWN_OUT"
 CLAUDE_RC=${PIPESTATUS[0]}
 

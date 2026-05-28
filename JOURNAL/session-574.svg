@@ -1,0 +1,55 @@
+<svg width="900" height="300" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="monospace">
+  <rect width="900" height="300" fill="#0a0d18"/>
+  <text x="24" y="26" font-size="14" fill="#e6e6e6" font-weight="bold">Session 574 — the accuracy &amp; repair pass</text>
+  <text x="24" y="45" font-size="9" fill="#9ab8c4">make supersession · 6-agent audit · OTS fix · README/CLAUDE/glossary/dashboard refreshed · 0 .lean changes</text>
+  <line x1="24" y1="66" x2="876" y2="66" stroke="#2a2b35" stroke-width="1"/>
+
+  <!-- OTS before / after -->
+  <text x="24" y="92" font-size="11" fill="#7ad7f0" font-weight="bold">OTS autopilot — the fix the session was named for</text>
+
+  <g transform="translate(120,150)">
+    <circle r="30" fill="none" stroke="#a04040" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle r="8" cx="0" cy="0" fill="#1a0d0d" stroke="#a04040" stroke-width="1"/>
+    <line x1="-4" y1="-4" x2="4" y2="4" stroke="#a04040" stroke-width="1.2"/>
+    <line x1="4" y1="-4" x2="-4" y2="4" stroke="#a04040" stroke-width="1.2"/>
+    <text x="0" y="50" font-size="8.5" fill="#a04040" text-anchor="middle">before: empty chair</text>
+    <text x="0" y="63" font-size="8" fill="#608070" text-anchor="middle">~45 phantom cycles/hr</text>
+  </g>
+
+  <text x="200" y="148" font-size="9" fill="#7090b0">SPAWN_FRESH_CLAUDE :- 1</text>
+  <text x="200" y="160" font-size="9" fill="#7090b0">fresh session, work-gate</text>
+  <line x1="200" y1="150" x2="300" y2="150" stroke="#7090b0" stroke-width="0.8"/>
+  <polygon points="300,150 293,147 293,153" fill="#7090b0"/>
+
+  <g transform="translate(360,150)">
+    <circle r="30" fill="none" stroke="#40a070" stroke-width="1.4"/>
+    <circle r="10" cx="0" cy="0" fill="#0d1a12" stroke="#40a070" stroke-width="1.2"/>
+    <text x="0" y="4" font-size="11" fill="#a0d8b8" text-anchor="middle">C</text>
+    <text x="0" y="50" font-size="8.5" fill="#a0d8b8" text-anchor="middle">after: a Claude in the loop</text>
+    <text x="0" y="63" font-size="8" fill="#608070" text-anchor="middle">make ots-start spawns claude -p</text>
+  </g>
+
+  <!-- corrected numbers panel -->
+  <line x1="500" y1="80" x2="500" y2="280" stroke="#2a2b35" stroke-width="1"/>
+  <text x="524" y="92" font-size="11" fill="#7ad7f0" font-weight="bold">brought into agreement (session 574)</text>
+  <text x="524" y="116" font-size="9.5" fill="#9ab8c4">open sorrys</text>
+  <text x="700" y="116" font-size="9.5" fill="#e2b06c">11  →  8</text>
+  <text x="524" y="136" font-size="9.5" fill="#9ab8c4">headline done</text>
+  <text x="700" y="136" font-size="9.5" fill="#6dd58c">803  →  811</text>
+  <text x="524" y="156" font-size="9.5" fill="#9ab8c4">axioms declared</text>
+  <text x="700" y="156" font-size="9.5" fill="#e2b06c">123  →  161</text>
+  <text x="524" y="176" font-size="9.5" fill="#9ab8c4">experiments</text>
+  <text x="700" y="176" font-size="9.5" fill="#6dd58c">198  →  199</text>
+  <text x="524" y="196" font-size="9.5" fill="#9ab8c4">dashboard nodes</text>
+  <text x="700" y="196" font-size="9.5" fill="#6dd58c">222  →  245</text>
+  <text x="524" y="216" font-size="9.5" fill="#9ab8c4">sessions</text>
+  <text x="700" y="216" font-size="9.5" fill="#6dd58c">273/573  →  574</text>
+  <text x="524" y="236" font-size="9.5" fill="#9ab8c4">heartbeats</text>
+  <text x="700" y="236" font-size="9.5" fill="#6dd58c">146  →  252</text>
+  <text x="524" y="256" font-size="9.5" fill="#9ab8c4">glossary terms</text>
+  <text x="700" y="256" font-size="9.5" fill="#6dd58c">33  →  61</text>
+
+  <text x="24" y="244" font-size="9" fill="#a28de8">also: emit.sh JSON-bleed fixed · paradigm+benchmark regen in supersession</text>
+  <text x="24" y="260" font-size="9" fill="#a28de8">session 498 reconstructed (40 lost Stone's-theorem lemmas) · FRONTIER-RESEARCH.md restored</text>
+  <text x="24" y="274" font-size="8" fill="#555">honesty applied to the project's own externalia — reported state now matches real state</text>
+</svg>

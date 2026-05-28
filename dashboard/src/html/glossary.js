@@ -114,6 +114,40 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <a href="#pdg">PDG</a>
   <a href="#codata">CODATA</a>
   <a href="#arxiv">arXiv</a>
+  <a href="#ots">OTS</a>
+  <a href="#phantom-cycle">phantom cycle</a>
+  <a href="#build-queue">build-queue</a>
+  <a href="#charter">charter</a>
+  <a href="#mathlib-debt">Mathlib-debt</a>
+  <a href="#axiom-discharge">axiom-discharge</a>
+  <a href="#exfalso">exfalso</a>
+  <a href="#supersession">supersession</a>
+  <a href="#testable-prediction">TestablePrediction</a>
+  <a href="#tetrahedron">Tetrahedron</a>
+  <a href="#stones-theorem">Stone's theorem</a>
+  <a href="#lattice-gauge">lattice gauge</a>
+  <a href="#transfer-matrix">transfer matrix</a>
+  <a href="#reflection-positivity">reflection positivity</a>
+  <a href="#cluster-expansion">cluster expansion</a>
+  <a href="#renormalization-group">RG / asymptotic freedom</a>
+  <a href="#constructor-theory">constructor theory</a>
+  <a href="#brainfuck">Brainfuck</a>
+  <a href="#solomonoff">Solomonoff</a>
+  <a href="#kraft">Kraft</a>
+  <a href="#born-rule">Born rule</a>
+  <a href="#bell-theorem">Bell / Tsirelson</a>
+  <a href="#pregeometry">pregeometry</a>
+  <a href="#causal-set">causal set</a>
+  <a href="#regge">Regge</a>
+  <a href="#lcqft">LCQFT</a>
+  <a href="#wheeler-dewitt">Wheeler-DeWitt</a>
+  <a href="#holographic-entropy">Ryu-Takayanagi</a>
+  <a href="#bousso">Bousso</a>
+  <a href="#barbero-immirzi">Barbero-Immirzi</a>
+  <a href="#gut">GUT</a>
+  <a href="#anomaly">anomaly cancellation</a>
+  <a href="#lean4lean">Lean4Lean</a>
+  <a href="#bootstrap">bootstrap</a>
   <a href="#changelog" style="margin-left:auto;color:var(--accent);border-bottom:1px dotted var(--accent)">changelog ↓</a>
 </div>
 
@@ -292,11 +326,126 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 <h3 id="arxiv">arXiv <a class="anchor" href="#arxiv">¶</a></h3>
 <p>The preprint server at <a href="https://arxiv.org/" target="_blank" rel="noopener">arxiv.org</a>. Many PhysProof validation files cite an arXiv ID directly — e.g., the Cubitt–Pérez-García–Wolf spectral-gap undecidability result at arXiv:1502.04573 — tying the Lean theorem to the original paper's measurement or bound.</p>
 
+<h2>Autopilot &amp; operations</h2>
+
+<h3 id="ots">OTS / Operation Tranquil Stallman <a class="anchor" href="#ots">¶</a></h3>
+<p>The project's named multi-session deliverable plan (established session 468), tracked in <code>.operation-tranquil-stallman.json</code> (62 deliverables across several "horizons"). The OTS <em>autopilot</em> (<code>scripts/ots-autopilot.sh</code>) is a supervisor loop that, while Mischa is away, picks the next actionable deliverable and — as of session 574 — spawns a fresh headless Claude each iteration (<code>make ots-start</code>) to do the actual proof work, pacing against rate-limit windows and pausing itself when cycles stop producing source changes. Before s574 the default path did file-mechanics only and never invoked a Claude, producing <a href="#phantom-cycle">phantom cycles</a>.</p>
+
+<h3 id="phantom-cycle">phantom cycle <a class="anchor" href="#phantom-cycle">¶</a></h3>
+<p>An <a href="#ots">autopilot</a> iteration that commits only state-file churn (analytics JSON, counters, journal stubs) with no change to a <code>.lean</code> / <code>Papers/</code> / <code>dashboard/</code> / <code>scripts/</code> source file — i.e. no real work landed. The <code>.ots-phantom-streak</code> counter escalates after 3 consecutive phantom cycles, setting a pause flag. The 2026-05-27 forensic audit found the loop spinning ~45 phantom cycles/hour around an "empty chair" (no Claude attached); the s574 fix makes spawning a real Claude the default so the chair is never empty.</p>
+
+<h3 id="build-queue">build-queue <a class="anchor" href="#build-queue">¶</a></h3>
+<p>The in-house construction backlog (<code>make build-queue</code>) of mathematics PhysProof will build itself, in priority order, per the <a href="#charter">Yang-Mills Construction Charter</a>. It replaces the older "Mathlib-blocked" framing: when a proof needs infrastructure Mathlib lacks, that gap is a build-queue item to construct here, not an upstream dependency to wait on. When the <a href="#attackable-sorry">attackable-sorry</a> pool is dry, build-queue construction is the default work.</p>
+
+<h3 id="charter">Yang-Mills Construction Charter <a class="anchor" href="#charter">¶</a></h3>
+<p>The session-397 commitment (<code>docs/YANG-MILLS-CONSTRUCTION.md</code>) that PhysProof builds <em>every</em> layer of constructive 4-D QFT mathematics in-house — a 15-layer stack, ~100k LOC aggregate — regardless of Mathlib status. Mathlib is a peer, not an upstream; "the Clay Prize has no Mathlib clause." Read it before classifying any sorry as "Mathlib-blocked": on the YM road there are no Mathlib blockers, only <a href="#build-queue">build-queue</a> items.</p>
+
+<h3 id="mathlib-debt">Mathlib-debt <a class="anchor" href="#mathlib-debt">¶</a></h3>
+<p>The registry of axioms each tagged with a target PhysProof file, an estimated LOC, and a <a href="#charter">charter</a> layer — the in-house construction each axiom will be discharged against (not parked on a Mathlib PR queue). Surfaced in <code>#print axioms</code> and the dashboard axiom ledger so the cost of every assumed result is visible.</p>
+
+<h3 id="axiom-discharge">axiom-discharge <a class="anchor" href="#axiom-discharge">¶</a></h3>
+<p>Closing a theorem whose body is a single invocation of a named project axiom (<code>theorem foo ... := foo_axiom args</code>). Detected by <code>detect-axiom-discharge.py</code> and classified as the <a href="#proof-kind">axiom-discharged</a> proof-kind (67 of the 811 done as of s574) — kept separate from <span class="pill-legend good">genuine</span> so the headline count never conflates "assumed via a tracked axiom" with "proved." A capstone discharged this way carries an honest <code>*_unconditional</code> <a href="#witness-depth">witness-depth</a> companion. Distinct from a <em>circular</em> discharge, where the axiom IS the conclusion verbatim (a core-principle violation).</p>
+
+<h3 id="exfalso">exfalso (vacuous close) <a class="anchor" href="#exfalso">¶</a></h3>
+<p>Closing a goal by deriving it from a false or unsatisfiable hypothesis (<code>False</code> implies anything). It yields no information — the theorem is true only because its premises can never hold. Detected by <code>detect-exfalso-vacuous.py</code> and classified <span class="pill-legend bad">vacuous</span>. PhysProof's policy: use <code>exfalso</code> only on a <em>genuine</em> contradiction; otherwise leave a <code>sorry</code>.</p>
+
+<h3 id="supersession">supersession <a class="anchor" href="#supersession">¶</a></h3>
+<p>The comprehensive session-start command (<code>make supersession</code>): full build + <a href="#honest-count">honest-count</a> scan + 23-dimension integrity audit + difficulty recalibration + dashboard regeneration (references, node graph, narratives, experiment benchmark, universe metrics) + briefing. The heavier sibling of <code>make session</code>; its close-out counterpart is <code>make superend</code>.</p>
+
+<h3 id="testable-prediction">TestablePrediction <a class="anchor" href="#testable-prediction">¶</a></h3>
+<p>The <code>Validation/</code> scaffold that makes an empirical benchmark a <em>theorem</em>, not a test: a measurement (value ± uncertainty) + a theoretical bound + a machine-checked consistency proof (interval ⊆ bound) + a Popper falsifier + a cross-reference. 199 such experiments across 61 files (197 pass) ground the formal work against <a href="#pdg">PDG</a> 2024 / <a href="#codata">CODATA</a> 2022. See <code>docs/VALIDATION-AS-PROOF.md</code>.</p>
+
+<h3 id="tetrahedron">Tetrahedron <a class="anchor" href="#tetrahedron">¶</a></h3>
+<p>A <a href="#triangle">Triangle</a> plus a fourth <em>operational</em> vertex that plays a distinct role from the three theoretical siblings — an empirical or calibration anchor. The three families each have one: Moreva 2014 visibility (info-thermodynamic), GW150914 dynamic formation (holographic), and the <a href="#barbero-immirzi">Barbero-Immirzi</a> parameter (pregeometric).</p>
+
+<h2>Physics &amp; information theory (extended)</h2>
+
+<h3 id="stones-theorem">Stone's theorem <a class="anchor" href="#stones-theorem">¶</a></h3>
+<p>The correspondence between (unbounded) self-adjoint operators H and strongly-continuous one-parameter unitary groups U(t) = exp(−iHt): every such group has a unique self-adjoint generator and vice versa. The bridge from a Hamiltonian to time evolution; a backbone of the unbounded-operator library and the <a href="#wightman">Wightman</a> reconstruction. The s498 AnalyticOrbit chain (40 lemmas) builds its analytic-vector isometry layer.</p>
+
+<h3 id="lattice-gauge">lattice gauge theory <a class="anchor" href="#lattice-gauge">¶</a></h3>
+<p>Discretizing a gauge field onto a finite lattice (the Wilson action) so the path integral is well-defined, then taking the spacing a → 0. The Clay-endorsed constructive route to the <a href="#mass-gap">mass gap</a>: gauge invariance is exact at every spacing (proved), and Poincaré covariance is recovered in the continuum limit via <a href="#os-reconstruction">OS reconstruction</a>.</p>
+
+<h3 id="transfer-matrix">transfer matrix <a class="anchor" href="#transfer-matrix">¶</a></h3>
+<p>The operator that evolves a lattice system by one time slice; the logarithm of the ratio of its two largest eigenvalues is the lattice <a href="#mass-gap">mass gap</a>. Reduces "does a gap exist?" to a spectral-gap question about a single operator — the mechanism behind the proved 2-D SU(N) exact solution (Δ = g²N/2).</p>
+
+<h3 id="reflection-positivity">reflection positivity <a class="anchor" href="#reflection-positivity">¶</a></h3>
+<p>The Osterwalder-Schrader axiom (OS3) guaranteeing that a Euclidean field theory reconstructs to a genuine Hilbert space with a positive-definite inner product — the condition that makes <a href="#os-reconstruction">OS reconstruction</a> produce real quantum mechanics rather than a formal artifact.</p>
+
+<h3 id="cluster-expansion">cluster expansion / KP criterion <a class="anchor" href="#cluster-expansion">¶</a></h3>
+<p>A convergent series expansion of the lattice partition function into "polymers"; the Kotecký-Preiss (KP) criterion is the convergence condition. The analytic machinery that proves correlations decay exponentially (hence a gap) in the strong-coupling regime of the constructive pipeline.</p>
+
+<h3 id="renormalization-group">renormalization group / asymptotic freedom <a class="anchor" href="#renormalization-group">¶</a></h3>
+<p>Block-spin RG coarse-grains short-distance degrees of freedom and tracks how the coupling "runs" with scale. For 4-D Yang-Mills the coupling runs to zero at short distance (asymptotic freedom) — the property (with the 2^(4k) link cancellation, "why d=4 works") that makes the continuum limit controllable.</p>
+
+<h3 id="constructor-theory">constructor theory <a class="anchor" href="#constructor-theory">¶</a></h3>
+<p>Deutsch &amp; Marletto's reframing of physics in terms of which <em>tasks</em> are possible vs impossible, rather than trajectories and initial conditions. PhysProof restates the mass gap as an impossibility ("creating a sub-Δ particle from the vacuum is an impossible task") and uses copyability to distinguish classical from quantum information media.</p>
+
+<h3 id="brainfuck">Brainfuck / BF <a class="anchor" href="#brainfuck">¶</a></h3>
+<p>A minimal 8-symbol Turing-complete language. PhysProof's 102-character BF program decides whether a finite spectrum has a gap (its <a href="#kolmogorov">Kolmogorov</a> complexity is bounded: K(hasGap) ≤ 95), making it the concrete witness for <a href="#it-from-bit">it from bit</a> and for A1 of <a href="#awareness">AWARENESS</a>.</p>
+
+<h3 id="solomonoff">Solomonoff prior <a class="anchor" href="#solomonoff">¶</a></h3>
+<p>The universal prior over computable hypotheses: a string's probability is summed over the programs that output it, weighted by 2 to the minus their length — short descriptions are more probable. PhysProof proves its dominance over computable measures (<code>solomonoff_dominance</code>) and uses it as one route to the <a href="#born-rule">Born rule</a>.</p>
+
+<h3 id="kraft">Kraft inequality <a class="anchor" href="#kraft">¶</a></h3>
+<p>The constraint that, for any prefix-free code, the sum over codewords of 2 to the minus their length is ≤ 1. The combinatorial backbone of the algorithmic-probability bounds (it makes the <a href="#solomonoff">Solomonoff</a> sum a sub-probability) and of <a href="#kolmogorov">Kolmogorov</a> coding arguments.</p>
+
+<h3 id="born-rule">Born rule <a class="anchor" href="#born-rule">¶</a></h3>
+<p>The quantum measurement postulate p = |ψ|²: outcome probabilities are squared amplitudes. Usually assumed; PhysProof derives it two ways — from <a href="#solomonoff">algorithmic probability</a> and from Zurek's envariance (a symmetry of entangled states) — connecting probability to information rather than positing it.</p>
+
+<h3 id="bell-theorem">Bell's theorem / Tsirelson bound <a class="anchor" href="#bell-theorem">¶</a></h3>
+<p>No local-hidden-variable model can reproduce quantum correlations: any such model obeys the <a href="#chsh">CHSH</a> bound S ≤ 2, while quantum mechanics reaches S = 2√2 (the Tsirelson bound). Proved sorry-free in PhysProof. It is load-bearing for <a href="#it-from-bit">it from bit</a>: Wheeler's "bit" is a measurement outcome <em>created</em> by measurement, not a pre-existing hidden value — ruling out the Zuse-cellular-automaton misreading.</p>
+
+<h3 id="pregeometry">pregeometry <a class="anchor" href="#pregeometry">¶</a></h3>
+<p>Wheeler's program in which spacetime geometry itself is <em>emergent</em> from a more primitive, pre-metric structure (bits, relations, networks) — "law without law." PhysProof formalizes several substrates: <a href="#causal-set">causal sets</a>, <a href="#regge">Regge calculus</a>, spin networks, and tensor networks, each with a continuum-limit statement.</p>
+
+<h3 id="causal-set">causal set <a class="anchor" href="#causal-set">¶</a></h3>
+<p>A model of spacetime as a locally-finite partial order: the only data is which events causally precede which, and each causal relation is one bit. Continuous Lorentzian geometry is recovered via a faithful (sprinkling) embedding. Formalized in Lean using Mathlib's <code>LocallyFiniteOrder</code> — a project first.</p>
+
+<h3 id="regge">Regge calculus <a class="anchor" href="#regge">¶</a></h3>
+<p>Discrete general relativity on a simplicial complex: curvature is concentrated as a "deficit angle" at each hinge, and the Regge action converges to the Einstein-Hilbert action as the triangulation is refined. The discrete-geometry leg of the <a href="#pregeometry">pregeometry</a> program.</p>
+
+<h3 id="lcqft">LCQFT <a class="anchor" href="#lcqft">¶</a></h3>
+<p>Locally covariant quantum field theory (Brunetti-Fredenhagen-Verch): a QFT presented as a functor from a category of spacetimes (Loc) to a category of observable algebras (Obs), so background independence is encoded categorically. Extends the Haag-Kastler axioms to curved spacetime; first formalization in a proof assistant.</p>
+
+<h3 id="wheeler-dewitt">Wheeler-DeWitt equation <a class="anchor" href="#wheeler-dewitt">¶</a></h3>
+<p>The canonical quantum-gravity constraint HΨ = 0: the wavefunction of the universe is annihilated by the Hamiltonian, so there is no external time parameter (the "problem of time"). PhysProof formalizes the minisuperspace version and connects it to dimensional emergence.</p>
+
+<h3 id="holographic-entropy">Ryu-Takayanagi / holographic entropy <a class="anchor" href="#holographic-entropy">¶</a></h3>
+<p>The holographic formula that a boundary region's entanglement entropy equals the area of a minimal bulk surface divided by 4G — geometry from entanglement. Paired with the <a href="#bousso">Bousso</a> covariant entropy bound, these anchor the Holographic <a href="#triangle">Triangle</a> family (shared constant 1/4).</p>
+
+<h3 id="bousso">Bousso bound <a class="anchor" href="#bousso">¶</a></h3>
+<p>The covariant entropy bound: the entropy crossing a light-sheet emanating from a surface is ≤ its area / 4G. The most general form of the <a href="#bekenstein">Bekenstein</a>-type holographic limit, and the "covariant" vertex of the Holographic Triangle.</p>
+
+<h3 id="barbero-immirzi">Barbero-Immirzi parameter <a class="anchor" href="#barbero-immirzi">¶</a></h3>
+<p>A dimensionless constant in loop quantum gravity fixed by matching the LQG black-hole entropy to the Bekenstein-Hawking value. It is the operational/calibration fourth vertex of the Pregeometric <a href="#tetrahedron">Tetrahedron</a>.</p>
+
+<h3 id="gut">GUT / grand unification <a class="anchor" href="#gut">¶</a></h3>
+<p>Grand Unified Theory: the Standard Model gauge group embeds into a single simple group, SU(5) → Spin(10), with one Spin(10) spinor representation holding exactly one fermion generation. PhysProof formalizes the embeddings, <a href="#anomaly">anomaly cancellation</a>, symmetry breaking, and coupling unification.</p>
+
+<h3 id="anomaly">anomaly cancellation <a class="anchor" href="#anomaly">¶</a></h3>
+<p>A quantum gauge theory is consistent only if its chiral gauge anomalies sum to zero. That the Standard Model's anomalies cancel generation-by-generation is a nontrivial consistency condition — proved in PhysProof's <a href="#gut">GUT</a> track.</p>
+
+<h3 id="lean4lean">Lean4Lean <a class="anchor" href="#lean4lean">¶</a></h3>
+<p>Carneiro 2024's reimplementation of the Lean 4 kernel <em>in Lean itself</em>, proved correct and run competitively. It anchors the <a href="#bootstrap">bootstrap</a>'s trust: the type checker verifying PhysProof is itself a machine-verified program, so the self-referential loop has checked trust at every link. PhysProof ports its core types and runs <code>lean4checker</code> (its executable frontend) every session.</p>
+
+<h3 id="bootstrap">digital-physics bootstrap <a class="anchor" href="#bootstrap">¶</a></h3>
+<p>The project's self-referential capstone: the proof that physics is computation is <em>itself</em> a physical computation (the Lean kernel type-checking it is a physical process whose spectral properties are <a href="#it-from-bit">BF-computable</a>). The capstone theorem <code>universe_is_typechecker</code> is proved zero-sorry; <a href="#lean4lean">Lean4Lean</a> supplies the verified kernel it leans on.</p>
+
 <h2 id="changelog-heading">Changelog</h2>
 
 <p style="color:var(--fg-dim);font-size:12px;margin:0 0 0.9rem">Entries added to this glossary, newest first. The project's autonomous session loop batches commits, so calendar dates cluster around a small number of landing days; ordering is the reliable signal, not the date.</p>
 
 <div id="changelog" class="changelog-cards">
+  <article class="cl-card">
+    <header class="cl-head">
+      <span class="cl-tag">Session 574</span>
+      <span class="cl-when">+28 entries</span>
+    </header>
+    <div class="cl-body">
+      <p><strong>Exhaustive vocabulary pass</strong> — added two sections. <em>Autopilot &amp; operations</em>: <a href="#ots">OTS</a>, <a href="#phantom-cycle">phantom cycle</a>, <a href="#build-queue">build-queue</a>, <a href="#charter">charter</a>, <a href="#mathlib-debt">Mathlib-debt</a>, <a href="#axiom-discharge">axiom-discharge</a>, <a href="#exfalso">exfalso</a>, <a href="#supersession">supersession</a>, <a href="#testable-prediction">TestablePrediction</a>, <a href="#tetrahedron">Tetrahedron</a> — the PhysProof-specific operational terms a reader hits in the briefing and dashboard and cannot look up elsewhere. <em>Physics &amp; information theory (extended)</em>: <a href="#stones-theorem">Stone's theorem</a>, <a href="#lattice-gauge">lattice gauge</a>, <a href="#transfer-matrix">transfer matrix</a>, <a href="#reflection-positivity">reflection positivity</a>, <a href="#cluster-expansion">cluster expansion</a>, <a href="#renormalization-group">RG / asymptotic freedom</a>, <a href="#constructor-theory">constructor theory</a>, <a href="#brainfuck">Brainfuck</a>, <a href="#solomonoff">Solomonoff</a>, <a href="#kraft">Kraft</a>, <a href="#born-rule">Born rule</a>, <a href="#bell-theorem">Bell / Tsirelson</a>, <a href="#pregeometry">pregeometry</a>, <a href="#causal-set">causal set</a>, <a href="#regge">Regge</a>, <a href="#lcqft">LCQFT</a>, <a href="#wheeler-dewitt">Wheeler-DeWitt</a>, <a href="#holographic-entropy">Ryu-Takayanagi</a>, <a href="#bousso">Bousso</a>, <a href="#barbero-immirzi">Barbero-Immirzi</a>, <a href="#gut">GUT</a>, <a href="#anomaly">anomaly cancellation</a>, <a href="#lean4lean">Lean4Lean</a>, <a href="#bootstrap">bootstrap</a>.</p>
+    </div>
+  </article>
   <article class="cl-card">
     <header class="cl-head">
       <span class="cl-tag">Session 320</span>

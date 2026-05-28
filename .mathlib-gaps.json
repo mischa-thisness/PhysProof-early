@@ -1,9 +1,9 @@
 {
-  "generated": "2026-05-28T12:35:13.504342",
+  "generated": "2026-05-28T14:44:22.433386",
   "stats": {
     "active_gaps": 6,
     "total_file_mentions": 15,
-    "total_blocked_sorrys": 0
+    "total_blocked_sorrys": 1
   },
   "gaps": {
     "symmetric_power_inner_product": {
@@ -139,7 +139,13 @@
           "comment": "diffRationale: Hard. 8 sorry locations (9 sorry tokens). transferMatrix_memLp has kernel norm bound proved (hkernel_le), needs AEStronglyMeasurable + integral bound connection. 4 spectral sorrys block"
         }
       ],
-      "blocked_sorrys": [],
+      "blocked_sorrys": [
+        {
+          "name": "horizontalLift_exists_unconditional",
+          "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+          "line": 1471
+        }
+      ],
       "pr_references": [],
       "workaround": null
     }

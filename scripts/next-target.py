@@ -317,7 +317,8 @@ def main():
     stats = db.get('stats', {})
     print(f"{'='*60}")
     print(f"  Top {len(targets)} proof targets")
-    print(f"  Total: {stats.get('total',0)} open | {stats.get('done',0)} done | {stats.get('stuck',0)} stuck")
+    _open = stats.get('total',0) - stats.get('stuck',0)  # stats.total counts open+stuck; show them separately
+    print(f"  Total: {_open} open | {stats.get('done',0)} done | {stats.get('stuck',0)} stuck")
     print(f"{'='*60}\n")
 
     for i, t in enumerate(targets):

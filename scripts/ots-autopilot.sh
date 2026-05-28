@@ -25,9 +25,14 @@
 #   make ots-stop      — hard stop + final report
 #
 # Honest limits: this script supervises Claude sessions; it does not
-# replace Claude. The actual proof work happens inside Claude sessions
-# spawned by session-loop.sh resume. The autopilot's job is selection,
-# pacing, cycling, and escalation — not judgment.
+# replace Claude. The actual proof work happens inside Claude sessions.
+# As of session 574 the DEFAULT execution mode SPAWNS a fresh Claude each
+# iteration (claude -p --continue against .next-session-prompt.md) via
+# scripts/autopilot-spawn-claude.sh — there is a Claude in the loop doing
+# real proof work, not an empty chair cycling state files. The autopilot's
+# job is selection, pacing, cycling, and escalation — not judgment.
+# Set SPAWN_FRESH_CLAUDE=0 to fall back to the manual file-mechanics mode
+# (only correct when a human-driven Claude is already attached to the loop).
 
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" 2>/dev/null || cd "$(dirname "$0")/.."
@@ -517,26 +522,42 @@ main_loop() {
         local pre_cycle_sha
         pre_cycle_sha=$(git -C "$PROJECT_DIR" rev-parse HEAD 2>/dev/null || echo "unknown")
 
-        # EXECUTING — two modes:
+        # EXECUTING — two modes. SPAWN is the DEFAULT (session 574).
         #
-        # 1. (default) session-loop.sh resume: file-mechanics only. Assumes a
-        #    Claude instance is already attached to the loop (the human runs
-        #    this in their terminal and lets it cycle while reading the
-        #    briefing's OTS-STATUS block).
-        #
-        # 2. (SPAWN_FRESH_CLAUDE=1, opt-in) autopilot-spawn-claude.sh:
+        # 1. (DEFAULT — SPAWN_FRESH_CLAUDE unset or =1) autopilot-spawn-claude.sh:
         #    invokes `claude -p --continue --dangerously-skip-permissions
         #    "$(cat .next-session-prompt.md)"` headless. Each iteration spawns
-        #    a fresh Claude process; the wrapper times out at ~4h, detects
-        #    rate-limit signatures, and exits 75 so WINDOW_WAIT activates.
-        #    Closes the s469/s470 participation gap — the autopilot becomes
-        #    a true autopilot.
+        #    a fresh Claude process that does ACTUAL PROOF WORK; the wrapper
+        #    times out at ~4h, detects rate-limit signatures, and exits 75 so
+        #    WINDOW_WAIT activates. This is what makes the autopilot a true
+        #    autopilot: there is a Claude in the loop, not an empty chair.
         #
-        # The two modes are not mutually exclusive: with SPAWN_FRESH_CLAUDE=1
-        # the spawn-call REPLACES session-loop.sh resume; with the env var
-        # unset the existing manual-session flow is preserved unchanged.
-        if [ "${SPAWN_FRESH_CLAUDE:-0}" = "1" ]; then
-            log "SPAWN_FRESH_CLAUDE=1 — invoking autopilot-spawn-claude.sh for $did"
+        #    WHY THIS IS THE DEFAULT (the s471–s574 phantom-cycle fix):
+        #    the prior default (mode 2) did file-mechanics only and assumed a
+        #    human-attached Claude was already in the terminal. When no Claude
+        #    was attached, the loop cycled ~45×/hour committing state-file
+        #    churn with ZERO proof work — telemetry mistaken for cognition.
+        #    See META/ots-forensic-audit-2026-05-27.md. The autopilot exists
+        #    to keep a Claude proving things while Mischa is away, so its
+        #    default execution path must spawn one.
+        #
+        # 2. (opt-out — SPAWN_FRESH_CLAUDE=0) session-loop.sh resume:
+        #    file-mechanics only — warm end→start→yield, NO Claude spawned.
+        #    Correct ONLY when a human-driven Claude is already attached to the
+        #    loop in an interactive terminal and is doing the proof work itself.
+        #    Set SPAWN_FRESH_CLAUDE=0 explicitly to use this mode.
+        if [ "${SPAWN_FRESH_CLAUDE:-1}" = "1" ]; then
+            # Pre-flight: a spawn loop with no `claude` binary and no prompt is
+            # an empty chair — it would spin doing nothing. Escalate loudly
+            # instead of silently cycling (the exact phantom-cycle pathology).
+            if ! command -v claude >/dev/null 2>&1; then
+                log "FATAL: SPAWN mode but the claude binary is not in PATH — escalating (cannot do proof work)"
+                emit "ots_escalate" "autopilot" "spawn mode but claude binary missing — set SPAWN_FRESH_CLAUDE=0 for manual mode or install the claude CLI"
+                touch "$OTS_PAUSE_FLAG"
+                set_state "ESCALATE"
+                continue
+            fi
+            log "SPAWN mode (default) — invoking autopilot-spawn-claude.sh for $did"
             bash "$PROJECT_DIR/scripts/autopilot-spawn-claude.sh" \
                 >> "$OTS_LOG" 2>&1
             spawn_rc=$?
@@ -554,14 +575,26 @@ main_loop() {
                 124)
                     log "spawn timed out; treating as soft retry"
                     ;;
+                2|3)
+                    # 2 = prompt file missing, 3 = claude binary missing.
+                    # Either way the chair is empty: do NOT soft-retry-spin,
+                    # escalate so a human (or this Claude) fixes the wiring.
+                    log "spawn cannot run (rc=$spawn_rc: missing prompt or binary) — escalating"
+                    emit "ots_escalate" "autopilot" "spawn unrunnable (rc=$spawn_rc); pausing — run 'make ots-resume' after fixing"
+                    touch "$OTS_PAUSE_FLAG"
+                    set_state "ESCALATE"
+                    ;;
                 *)
                     log "spawn returned non-zero rc=$spawn_rc; soft retry"
                     ;;
             esac
         else
-            # The session loop spawns Claude; Claude reads the briefing's OTS-STATUS
-            # block (which surfaces .next_three_actionable[0] = $did), works on it,
-            # updates the OTS JSON status as deliverables ship, then cycles back.
+            # SPAWN_FRESH_CLAUDE=0 — manual mode. A human-driven Claude is
+            # already attached to the loop; it reads the briefing's OTS-STATUS
+            # block (.next_three_actionable[0] = $did), works on it, updates the
+            # OTS JSON status as deliverables ship, then cycles back. The
+            # phantom-streak guard below catches the case where no Claude is
+            # actually attached and nothing lands.
             bash "$PROJECT_DIR/scripts/session-loop.sh" resume "ots: working on $did" >> "$OTS_LOG" 2>&1 || \
                 log "session-loop resume non-zero; will retry"
         fi
@@ -620,8 +653,16 @@ case "${1:-run}" in
         echo "OTS pause flag set; autopilot will sleep at next cycle boundary"
         ;;
     resume)
-        rm -f "$OTS_PAUSE_FLAG"
-        echo "OTS pause flag cleared; autopilot will resume work"
+        # A human acknowledgement fully clears the wedge: pause flag, stop
+        # flag, AND the phantom-streak counter. Previously only the pause flag
+        # was cleared, so a resume after a phantom escalation (streak at
+        # threshold) re-paused on the very next cycle. (s574 fix.)
+        rm -f "$OTS_PAUSE_FLAG" "$OTS_STOP_FLAG"
+        echo 0 > "$PHANTOM_STREAK_FILE"
+        rm -f "$PROJECT_DIR/.session-loop-empty-streak"
+        emit "ots_state" "autopilot" "RESUMED (pause/stop/phantom-streak cleared)"
+        echo "OTS resumed: pause + stop flags cleared, phantom-streak reset to 0"
+        echo "  (run 'make ots-start' to relaunch if no autopilot process is running)"
         ;;
     status)
         if [ -f "$OTS_PID_FILE" ] && kill -0 "$(cat "$OTS_PID_FILE")" 2>/dev/null; then

@@ -264,7 +264,8 @@ compiling the paper *The In-Verse Elephant, Compiled*
   one of the three without a corresponding paper revision would
   falsify the framework.
 
-**Counts after session 306.** 770 total declarations, 5 stuck (2
+**Counts after session 306** *(historical snapshot — for current counts
+see "Current Project State" below).* 770 total declarations, 5 stuck (2
 FockSpace mathlib-blockers + 3 HonestGaps permanent). 133 axioms
 total (up from 128; 5 new at level 4 physics-extended). Dashboard
 nodes: `revelephant_taxonomy` (phase 10), `revelephant_bridge`
@@ -285,13 +286,14 @@ distinction explicit. See heartbeat 85 for extended reflection.
 ### Build
 Build completed successfully.
 
-### Sorry Stats
-- Open: 11
-- Done: 811 (genuine proofs)
-- Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 8
-- Blocked: 0
-- Stuck: 3
+### Sorry Stats (session 574)
+- Open: 8 (all honest `_unconditional` witness-depth companions: 5 SheafOfSorries Čech/Alexandrov, horizontalLift, haagKastler LCQFT, latticeGapSurvivesContinuumLimit)
+- Done: 811 headline = 723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous
+- Stuck: 3 (permanent paper-§8 HonestGaps — do NOT discharge)
+- Total tracked declarations: 822
+- Axioms: 161 declared across 59 files (122 classified across trust levels 2–4)
+- Experiments: 199 across 61 Validation/ files (197 pass / 2 fail, 7 domains)
+- Dashboard nodes: 245 (phases 0–11)
 
 ### Recently Proven
 - `AnalyticOrbit.norm_expOrbit_taylor_bound_at_t` — session 450
@@ -308,14 +310,32 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       573 sessions
+       574 sessions
+
+### Autonomous operation (OTS) — fixed session 574
+The Operation Tranquil Stallman autopilot (`scripts/ots-autopilot.sh`) now
+**spawns a fresh headless Claude each iteration by default** (`make ots-start`
+sets `SPAWN_FRESH_CLAUDE=1`) so a real Claude does proof work between cycles —
+previously the default path ran file-mechanics only and never invoked Claude,
+which spun phantom cycles around an empty chair (forensic:
+`META/ots-forensic-audit-2026-05-27.md`). Each spawn runs a *fresh* session
+(no `--continue`; the self-contained `.next-session-prompt.md` drives it) so it
+can't inherit a "stop and wait" instruction from a prior interactive context.
+`make ots-start MANUAL=1` is the legacy file-mechanics opt-out;
+`make ots-resume` now fully clears the pause/stop flags + phantom-streak.
+The work-signal gate (phantom-streak=3) pauses the loop when cycles stop
+producing source-file changes. The autopilot is *not* auto-started — run
+`make ots-start` to launch it.
 
 ### Next Priority
 - Highest-leverage: scope the smooth-manifold-derivative layer
   (`mfderivWithin` for `Set.Icc 0 1 → P` under `SmoothManifoldWithCorners`)
   — this is the build-queue item that converts the horizontalLift blocker
   into a provable ODE-existence problem.
-- Consider a linter for `∃ _, True` / `True` *conclusions on sorried
-  theorems* (the detector A1-gap this session surfaced).
+- Strengthen `latticeGapSurvivesContinuumLimit_unconditional`'s signature to
+  tie `latticeGap` to the Wilson-action transfer-matrix spectrum: its current
+  conclusion is closable by a constant witness (a latent `∃x,True`-class trap,
+  disciplined-not-to-close only by an in-source comment). Add the `∃ _, True`
+  / `True`-conclusion-on-sorried-theorem linter (the detector A1-gap).
 - The open sorry pool is dry of tractable targets; default to
   `make build-queue` construction over pool fishing.

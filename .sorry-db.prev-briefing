@@ -1,11 +1,11 @@
 {
-  "generated": "2026-05-28T12:35:13.076913",
+  "generated": "2026-05-28T14:44:22.058107",
   "stats": {
-    "total": 12,
-    "total_sorry_tokens": 12,
-    "done": 810,
+    "total": 11,
+    "total_sorry_tokens": 11,
+    "done": 811,
     "vacuous": 1,
-    "ready": 9,
+    "ready": 8,
     "blocked": 0,
     "stuck": 3,
     "in_progress": 0,
@@ -77,10 +77,10 @@
         "done_tokens": 13
       },
       "11": {
-        "open": 6,
-        "done": 0,
-        "open_tokens": 6,
-        "done_tokens": 0
+        "open": 5,
+        "done": 1,
+        "open_tokens": 5,
+        "done_tokens": 1
       }
     }
   },
@@ -16788,9 +16788,9 @@
       "name": "theorem triangleFamily_isomorphic_via_role_unconditional",
       "kind": "theorem",
       "decl_name": "triangleFamily_isomorphic_via_role_unconditional",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -16803,7 +16803,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-05-28T13:10:58.511933",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -16815,7 +16815,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempt_history": [
@@ -17493,9 +17493,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-05-28T13:01:55.047188",
+      "last_attempt_notes": "[fail] ultracode recon (definitions + Mathlib Picard-Lindelof + adversarial statement-verify); independently verified Classical.choose opacity of pathVelocity_coords: Genuinely blocked. pathVelocity_coords = Classical.choose of Prop-existential PathVelocityCoordsProperty, exposing only the constant-path-vanishing clause; for non-constant gamma the velocity is opaque so is_horizontal is unreachable. Mathlib Picard-Lindelof requires NormedSpace+HasDerivAt; P carries only TopologicalSpace. No hollow close available (degenerate constant witness fails covers for non-constant gamma; Prop-existential design deliberately blocks the vacuous all-paths-horizontal proof). Real fix: replace pathVelocity_coords with mfderivWithin under SmoothManifoldWithCorners then apply manifold-valued PL \u2014 charter Layer 4, multi-session refactor across ~900 LOC + Curvature.lean + YM pipeline.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -17506,6 +17506,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 573,
+          "strategy": "ultracode recon (definitions + Mathlib Picard-Lindelof + adversarial statement-verify); independently verified Classical.choose opacity of pathVelocity_coords",
+          "result": "fail",
+          "reason": "Genuinely blocked. pathVelocity_coords = Classical.choose of Prop-existential PathVelocityCoordsProperty, exposing only the constant-path-vanishing clause; for non-constant gamma the velocity is opaque so is_horizontal is unreachable. Mathlib Picard-Lindelof requires NormedSpace+HasDerivAt; P carries only TopologicalSpace. No hollow close available (degenerate constant witness fails covers for non-constant gamma; Prop-existential design deliberately blocks the vacuous all-paths-horizontal proof). Real fix: replace pathVelocity_coords with mfderivWithin under SmoothManifoldWithCorners then apply manifold-valued PL \u2014 charter Layer 4, multi-session refactor across ~900 LOC + Curvature.lean + YM pipeline.",
+          "timestamp": "2026-05-28T13:01:55.047188",
+          "key_error": "cannot prove omega.form.apply (sigma t) (pathVelocity sigma t) = 0 for non-constant sigma"
+        }
+      ],
       "proof_kind": "open"
     },
     {
@@ -40076,9 +40086,9 @@
         "pregeometric_triangle",
         "constructor_impossibility_triangle"
       ],
-      "desc": "Meta-theoretical scaffold abstracting the Triangle pattern that crystallised across sessions 272 (InformationThermodynamics/Triangle), 276 (Holography/BekensteinBousso), 280 (Pregeometry/Triangle), and 469 (ConstructorTheory/ImpossibilityTriangle). Defines the `TriangleFamily` structure: three vertex types + one shared-role type + three projection functions + a unity predicate. ST-B5 of the OTS H1 horizon (session 498). The non-isomorphism uniqueness theorem is stated and left as an honest open companion sorry per the session-247 convention.",
+      "desc": "Meta-theoretical scaffold abstracting the Triangle pattern that crystallised across sessions 272 (InformationThermodynamics/Triangle), 276 (Holography/BekensteinBousso), 280 (Pregeometry/Triangle), and 469 (ConstructorTheory/ImpossibilityTriangle). Defines the `TriangleFamily` structure: three vertex types + one shared-role type + three projection functions + a unity predicate. ST-B5 of the OTS H1 horizon (session 498). Session 573 honesty-corrected this slot: the prior vacuous `\u2203\u03c3,True` companion sorry was replaced by the proven value-level fact `triangleFamily_sameRole_commonRole_heq`; the full vertex-permutation iso uniqueness remains an OPEN prose research question (not cleanly statable without CategoryTheory).",
       "relevance": "The Triangle pattern was first noticed (s272) as a coincidence \u2014 three Validation measurements at `kT ln 2`. By s469 it had become a proper template across four families, with three positive-numerical-through-line variants and one negative-type-membership variant. The pattern compresses ~1200 LOC of Foundations code into one mental shape; making that shape type-explicit lets future Triangle extractions instantiate the typeclass and inherit a uniform set of unity theorems instead of re-deriving them per family.",
-      "diffRationale": "Adds `PhysProof/Foundations/TrianglePattern.lean` defining the `TriangleFamily` structure with three vertex types and a Role type, one concrete `exampleSumTriangle` (numerical, sum-to-6), three projection lemmas, and a `triangleFamily_isomorphic_via_role_unconditional` honest companion theorem with body `sorry` per s247 convention.",
+      "diffRationale": "Adds `PhysProof/Foundations/TrianglePattern.lean` defining the `TriangleFamily` structure with three vertex types and a Role type, one concrete `exampleSumTriangle` (numerical, sum-to-6), three projection lemmas, and (session 573) the proven value-level fact `triangleFamily_sameRole_commonRole_heq` \u2014 which replaced a prior vacuous `\u2203\u03c3,True` companion sorry per core principle #5.",
       "ref": "Mac Lane, *Categories for the Working Mathematician*, Ch. III (cospans); docs/TRIANGLE-PATTERN.md (project memo, s469); CLAUDE.md \u00a7 \"Emerging shape \u2014 three Triangle families across the Foundations subdirectory\"",
       "url": "https://en.wikipedia.org/wiki/Cospan",
       "integrity": "100",
@@ -40097,8 +40107,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/Units.lean",

@@ -174,6 +174,150 @@ The preprint server at arxiv.org. Many PhysProof validation files cite an arXiv 
 
 ---
 
+## Autopilot & operations
+
+### OTS / Operation Tranquil Stallman {#ots}
+
+The project's named multi-session deliverable plan (established session 468), tracked in `.operation-tranquil-stallman.json`. The OTS *autopilot* (`scripts/ots-autopilot.sh`) is a supervisor loop that, while Mischa is away, picks the next actionable deliverable and — as of session 574 — spawns a fresh headless Claude each iteration (`make ots-start`) to do the actual proof work, pausing itself when cycles stop producing source changes. Before s574 the default path did file-mechanics only and never invoked a Claude, producing phantom cycles.
+
+### phantom cycle {#phantom-cycle}
+
+An autopilot iteration that commits only state-file churn with no change to a source file — no real work landed. The `.ots-phantom-streak` counter escalates after 3 consecutive phantom cycles, setting a pause flag. The 2026-05-27 forensic audit found the loop spinning ~45 phantom cycles/hour around an "empty chair"; the s574 fix makes spawning a real Claude the default.
+
+### build-queue {#build-queue}
+
+The in-house construction backlog (`make build-queue`) of mathematics PhysProof will build itself, per the [charter](#charter). Replaces the older "Mathlib-blocked" framing: a missing piece of infrastructure is a build-queue item to construct here, not an upstream dependency to wait on.
+
+### Yang-Mills Construction Charter {#charter}
+
+The session-397 commitment (`docs/YANG-MILLS-CONSTRUCTION.md`) that PhysProof builds *every* layer of constructive 4-D QFT mathematics in-house — a 15-layer stack — regardless of Mathlib status. Mathlib is a peer, not an upstream.
+
+### Mathlib-debt {#mathlib-debt}
+
+The registry of axioms each tagged with a target PhysProof file, estimated LOC, and a charter layer — the in-house construction each axiom will be discharged against. Surfaced in `#print axioms` and the dashboard axiom ledger.
+
+### axiom-discharge {#axiom-discharge}
+
+Closing a theorem whose body is a single invocation of a named project axiom. Detected by `detect-axiom-discharge.py` and classified as the axiom-discharged proof-kind — kept separate from *genuine*. A capstone discharged this way carries an honest `*_unconditional` witness-depth companion.
+
+### exfalso (vacuous close) {#exfalso}
+
+Closing a goal from a false/unsatisfiable hypothesis (`False` implies anything). It yields no information. Detected by `detect-exfalso-vacuous.py` and classified *vacuous*. Policy: use `exfalso` only on a genuine contradiction.
+
+### supersession {#supersession}
+
+The comprehensive session-start command (`make supersession`): full build + honest-count scan + 23-dimension integrity audit + difficulty recalibration + dashboard regeneration + briefing. Close-out counterpart: `make superend`.
+
+### TestablePrediction {#testable-prediction}
+
+The `Validation/` scaffold that makes a benchmark a theorem: measurement + theoretical bound + machine-checked consistency proof + Popper falsifier + cross-reference. 199 experiments across 61 files (197 pass) ground the formal work against PDG/CODATA. See `docs/VALIDATION-AS-PROOF.md`.
+
+### Tetrahedron {#tetrahedron}
+
+A [Triangle](#triangle) plus a fourth *operational* vertex (an empirical/calibration anchor) playing a distinct role from the three theoretical siblings: Moreva 2014 visibility, GW150914 dynamic formation, Barbero-Immirzi calibration.
+
+---
+
+## Physics & information theory (extended)
+
+### Stone's theorem {#stones-theorem}
+
+The correspondence between self-adjoint operators H and strongly-continuous unitary groups U(t) = exp(−iHt). The bridge from a Hamiltonian to time evolution; backbone of the unbounded-operator library and Wightman reconstruction.
+
+### lattice gauge theory {#lattice-gauge}
+
+Discretizing a gauge field onto a finite lattice (Wilson action), then taking spacing a → 0. The Clay-endorsed constructive route to the mass gap; gauge invariance exact at every spacing, Poincaré covariance recovered in the continuum via OS reconstruction.
+
+### transfer matrix {#transfer-matrix}
+
+The operator evolving a lattice system one time slice; the log-ratio of its two largest eigenvalues is the lattice mass gap. The mechanism behind the proved 2-D SU(N) exact solution (Δ = g²N/2).
+
+### reflection positivity {#reflection-positivity}
+
+The Osterwalder-Schrader axiom (OS3) guaranteeing the reconstructed Hilbert space has a positive-definite inner product — what makes OS reconstruction produce real quantum mechanics.
+
+### cluster expansion / KP criterion {#cluster-expansion}
+
+A convergent polymer expansion of the lattice partition function; the Kotecký-Preiss criterion is the convergence condition. Proves exponential correlation decay (a gap) in the strong-coupling regime.
+
+### renormalization group / asymptotic freedom {#renormalization-group}
+
+Block-spin RG coarse-grains short-distance degrees of freedom; for 4-D Yang-Mills the coupling runs to zero at short distance (asymptotic freedom), making the continuum limit controllable.
+
+### constructor theory {#constructor-theory}
+
+Deutsch & Marletto's reframing of physics around which *tasks* are possible vs impossible. PhysProof restates the mass gap as an impossibility task and distinguishes classical from quantum information media by copyability.
+
+### Brainfuck / BF {#brainfuck}
+
+A minimal 8-symbol Turing-complete language. The 102-character BF gap-detector decides whether a finite spectrum has a gap (K(hasGap) ≤ 95), the concrete witness for [it from bit](#it-from-bit) and A1 of AWARENESS.
+
+### Solomonoff prior {#solomonoff}
+
+The universal prior over computable hypotheses: probability summed over generating programs weighted by 2^(−length). Proved to dominate computable measures; one route to the Born rule.
+
+### Kraft inequality {#kraft}
+
+For any prefix-free code, the sum over codewords of 2^(−length) is ≤ 1. The combinatorial backbone of the algorithmic-probability bounds and Kolmogorov coding arguments.
+
+### Born rule {#born-rule}
+
+The measurement postulate p = |ψ|². Derived here two ways — from algorithmic probability and from Zurek's envariance — connecting probability to information rather than positing it.
+
+### Bell's theorem / Tsirelson bound {#bell-theorem}
+
+No local-hidden-variable model reproduces quantum correlations: LHV obeys CHSH S ≤ 2, QM reaches 2√2 (Tsirelson). Proved sorry-free. Load-bearing for it-from-bit: Wheeler's "bit" is created by measurement, not a pre-existing hidden value.
+
+### pregeometry {#pregeometry}
+
+Wheeler's program: spacetime geometry is emergent from a pre-metric structure ("law without law"). Substrates formalized: causal sets, Regge calculus, spin networks, tensor networks.
+
+### causal set {#causal-set}
+
+Spacetime as a locally-finite partial order; each causal relation is one bit. Continuum geometry recovered via faithful (sprinkling) embedding. Formalized using Mathlib's `LocallyFiniteOrder`.
+
+### Regge calculus {#regge}
+
+Discrete GR on a simplicial complex: curvature concentrated as deficit angles at hinges; the Regge action converges to Einstein-Hilbert under refinement.
+
+### LCQFT {#lcqft}
+
+Locally covariant QFT (Brunetti-Fredenhagen-Verch): a functor Loc → Obs encoding background independence categorically. Extends Haag-Kastler to curved spacetime; first formalization in a proof assistant.
+
+### Wheeler-DeWitt equation {#wheeler-dewitt}
+
+The canonical quantum-gravity constraint HΨ = 0: no external time parameter (the "problem of time"). Minisuperspace version formalized, connected to dimensional emergence.
+
+### Ryu-Takayanagi / holographic entropy {#holographic-entropy}
+
+Boundary entanglement entropy = bulk minimal-surface area / 4G — geometry from entanglement. With the Bousso bound, anchors the Holographic Triangle (shared constant 1/4).
+
+### Bousso bound {#bousso}
+
+The covariant entropy bound: entropy on a light-sheet ≤ its area / 4G. The most general holographic limit; the "covariant" vertex of the Holographic Triangle.
+
+### Barbero-Immirzi parameter {#barbero-immirzi}
+
+A dimensionless LQG constant fixed by matching black-hole entropy to Bekenstein-Hawking. The operational fourth vertex of the Pregeometric Tetrahedron.
+
+### GUT / grand unification {#gut}
+
+The Standard Model gauge group embeds into a simple group, SU(5) → Spin(10), one spinor per generation. PhysProof formalizes embeddings, anomaly cancellation, symmetry breaking, coupling unification.
+
+### anomaly cancellation {#anomaly}
+
+A chiral gauge theory is consistent only if its anomalies sum to zero. That the Standard Model's anomalies cancel per generation is proved in the GUT track.
+
+### Lean4Lean {#lean4lean}
+
+Carneiro 2024's Lean-4-kernel-in-Lean, proved correct. Anchors the bootstrap's trust: the checker verifying PhysProof is itself machine-verified. PhysProof runs `lean4checker` (its frontend) every session.
+
+### digital-physics bootstrap {#bootstrap}
+
+The self-referential capstone: the proof that physics is computation is itself a physical computation (the kernel type-checking it is a physical process whose spectral properties are BF-computable). `universe_is_typechecker` is proved zero-sorry.
+
+---
+
 *This glossary is edited alongside the dashboard. If a term on a stat modal isn't here, that's a bug — open an issue.*
 
 *Last updated:

@@ -84,6 +84,25 @@ tests/node_modules/
 .inverter.pid
 .push-inverter.pid
 .sysmetrics.pid
+.ots.pid
+.ots-pulser.pid
+
+# OTS autopilot transient logs, control flags, and loop scratch (s574 hygiene)
+.ots-autopilot.log
+.ots-claude-spawn.log
+.ots-spawn*.log
+.supersession-run.log
+.regen-data.log
+.ots-pause
+.ots-stop
+.session-loop-yield
+.session-loop-state.json.test-backup
+.sync-nature.log.curlerr
+# transient *.prev backups of confidence/state files (NOT the tracked *.prev.json/*.prev-briefing)
+.file-confidence.json.prev
+.file-confidence.json.prev-full-rerate
+# one-off forensic snapshot dumps (raw state copies; analysis lives in META/)
+.forensic-*/
 
 # Generated reports
 report.html

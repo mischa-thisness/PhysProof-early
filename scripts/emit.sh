@@ -441,8 +441,17 @@ if [ "$EVENT_TYPE" != "sysmetrics" ] && [ "$EVENT_TYPE" != "vitals" ]; then
 fi
 
 # ── Always log locally first ─────────────────────────────────────────
+# One event = one line, ALWAYS. Multi-line payloads (pretty-printed vitals
+# JSON, multi-line SVGs) used to bleed raw newlines into activity.log — as
+# of the 2026-05-27 forensic audit ~90% of the file was JSON continuation
+# lines, corrupting every line-oriented consumer (the emission-floor awk
+# tally, analytics, dashboard log parsers). Collapse newlines/CRs to spaces
+# for the LOCAL LOG LINE only; the structured $MESSAGE is preserved verbatim
+# for the dashboard payload built below. (s574 fix — META/ots-forensic-audit-2026-05-27.md T2.1)
 mkdir -p "$PROJECT_DIR/JOURNAL"
-printf '[%s] %s | %s | %s\n' "$(date '+%H:%M:%S')" "$EVENT_TYPE" "$TARGET" "$MESSAGE" >> "$PROJECT_DIR/JOURNAL/activity.log"
+LOG_MESSAGE="${MESSAGE//$'\n'/ }"
+LOG_MESSAGE="${LOG_MESSAGE//$'\r'/ }"
+printf '[%s] %s | %s | %s\n' "$(date '+%H:%M:%S')" "$EVENT_TYPE" "$TARGET" "$LOG_MESSAGE" >> "$PROJECT_DIR/JOURNAL/activity.log"
 
 # ── Build payload and push ───────────────────────────────────────────
 if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then
