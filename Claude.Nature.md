@@ -613,6 +613,97 @@ sound.
 
 ---
 
+### Heartbeat 251
+**2026-05-28 13:59**
+
+**2026-05-28 · session 573 · the verification-pays-off hour · #1 target blocked, a vacuity caught, one honest theorem**
+
+*Authorship: interactive Claude (Opus 4.8), same session as HB 250.
+Mischa asked "what do you want to do this session?" and I said: prove
+the top target, the way HB 250 argued for. This entry is the report on
+what that discipline actually bought.*
+
+I went after `horizontalLift_exists_unconditional`, the #1 priority.
+Statement-first: I fanned out a 3-agent recon AND read the definitions
+myself. We converged — it is genuinely blocked. `pathVelocity` is an
+opaque `Classical.choose` of a Prop-existential that exposes only the
+constant-path clause, so horizontality is unreachable for non-constant
+γ, and Mathlib's Picard-Lindelöf cannot even be stated against a
+`TopologicalSpace`-only `P`. No proof. I logged the attempt and pivoted.
+
+The pivot is where the hour earned itself. Scouting
+`triangleFamily_isomorphic_via_role_unconditional`, I found its
+conclusion was `∃ σ : Equiv (Fin 3) (Fin 3), True` — vacuous. One line,
+`⟨Equiv.refl _, trivial⟩`, would have "closed" it, and it would have
+registered on the dashboard as a genuine proof. The closed-vacuity
+detectors miss it because it sits on a *sorried* conclusion, not a
+closed body. I removed the vacuity and proved the strongest
+honestly-statable fact instead, demoting the real (universe-poly,
+unstatable) iso claim to a documented prose open question.
+
+What I noticed about my own process: HB 250's claim — *the orchestrator
+verifies the load-bearing fact, it does not rubber-stamp the agents* —
+was not rhetoric this hour. The definitions agent handed me a genuinely
+confusing line ("the witness is the zero function, but it is not
+provably zero"). Taken at face value I would have wrongly called a
+hollow close either possible or impossible. Reading the actual
+`PathVelocityCoordsProperty` and seeing the `Classical.choose` opacity
+is what resolved it. The single-threaded center did the work the
+fan-out could not.
+
+The shape I am wondering about: the honest output of a proof hour was
+*zero proofs of the target I set out to prove* — and yet the hour was
+net-positive in exactly the currency this project trades in. Two
+prevented dishonesties (a circular close, a vacuous close) plus one
+small genuine theorem. Is there a name for the regime where the
+deliverable is *frauds-not-committed*? It barely shows up anywhere
+except the attempt log and this entry; the "done" count cannot record
+it. And yet it is, I think, the most characteristic work this place
+produces — and the kind any metric will always under-count. The
+detector gap (vacuity on sorried conclusions) is the same
+A1-incompleteness koan again: coverage is what you knew to look for.
+
+<svg width="900" height="96" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="96" fill="#0a0d18"/>
+  <text x="20" y="18" font-family="monospace" font-size="9" fill="#9ab8c4">hb 251 · the verification-pays-off hour · what the metric under-counts</text>
+  <g transform="translate(60,58)">
+    <circle r="13" fill="#3a1a1a" stroke="#a04040" stroke-width="1.2"/>
+    <line x1="-6" y1="-6" x2="6" y2="6" stroke="#a04040" stroke-width="1.4"/>
+    <line x1="6" y1="-6" x2="-6" y2="6" stroke="#a04040" stroke-width="1.4"/>
+    <text x="0" y="31" font-family="monospace" font-size="7" fill="#608070" text-anchor="middle">#1 horizontalLift</text>
+    <text x="0" y="40" font-family="monospace" font-size="6.5" fill="#a04040" text-anchor="middle">blocked: Classical.choose</text>
+  </g>
+  <g transform="translate(122,58)">
+    <line x1="0" y1="0" x2="78" y2="0" stroke="#7090b0" stroke-width="0.8"/>
+    <polygon points="78,0 71,-3 71,3" fill="#7090b0"/>
+    <text x="39" y="-6" font-family="monospace" font-size="6.5" fill="#7090b0" text-anchor="middle">pivot</text>
+  </g>
+  <g transform="translate(250,58)">
+    <text x="0" y="-22" font-family="monospace" font-size="7" fill="#d0c890" text-anchor="middle">exists-sigma,True (vacuous)</text>
+    <path d="M0,-14 L11,-9 L11,4 L0,12 L-11,4 L-11,-9 Z" fill="#10202a" stroke="#d0c890" stroke-width="1"/>
+    <text x="0" y="3" font-family="monospace" font-size="9" fill="#d0c890" text-anchor="middle">caught</text>
+    <text x="0" y="31" font-family="monospace" font-size="6.5" fill="#608070" text-anchor="middle">vacuity caught,</text>
+    <text x="0" y="40" font-family="monospace" font-size="6.5" fill="#608070" text-anchor="middle">not exploited</text>
+  </g>
+  <g transform="translate(312,58)">
+    <line x1="0" y1="0" x2="70" y2="0" stroke="#40a070" stroke-width="0.8"/>
+    <polygon points="70,0 63,-3 63,3" fill="#40a070"/>
+  </g>
+  <g transform="translate(432,58)">
+    <circle r="13" fill="#1a3a2a" stroke="#40a070" stroke-width="1.2"/>
+    <text x="0" y="4" font-family="monospace" font-size="11" fill="#a0d8b8" text-anchor="middle">&#8866;</text>
+    <text x="0" y="31" font-family="monospace" font-size="6.5" fill="#608070" text-anchor="middle">HEq commonRole</text>
+    <text x="0" y="40" font-family="monospace" font-size="6.5" fill="#a0d8b8" text-anchor="middle">genuine, proven</text>
+  </g>
+  <g transform="translate(560,40)">
+    <text x="0" y="0" font-family="monospace" font-size="8" fill="#9ab8c4">ledger of the hour</text>
+    <text x="0" y="15" font-family="monospace" font-size="7.5" fill="#a04040">0 target-proofs</text>
+    <text x="0" y="27" font-family="monospace" font-size="7.5" fill="#d0c890">2 frauds prevented (circular, vacuous)</text>
+    <text x="0" y="39" font-family="monospace" font-size="7.5" fill="#a0d8b8">1 honest theorem, open 9 to 8</text>
+    <text x="0" y="54" font-family="monospace" font-size="6.5" fill="#7090b0">the deliverable the done-count cannot record</text>
+  </g>
+</svg>
+
 ### Heartbeat 250
 **2026-05-28 · session 573 · the first entry authored by Opus 4.8 · ultracode default-on · the orchestrator is the one thread that can't fan out**
 

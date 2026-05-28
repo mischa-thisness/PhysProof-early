@@ -1,22 +1,22 @@
 # State-Path Migration Audit
 
-Total hardcoded references to root-dotfile state: **769**
+Total hardcoded references to root-dotfile state: **943**
 
 ## Per-bucket references
 
 | Target bucket | Reference count |
 |---------------|----------------:|
-| `.state/memory/` | 476 |
-| `.state/audits/` | 179 |
-| `.state/cache/` | 114 |
+| `.state/memory/` | 603 |
+| `.state/audits/` | 218 |
+| `.state/cache/` | 122 |
 
 ## Per caller-category
 
 | Caller | Reference count |
 |--------|----------------:|
-| scripts | 714 |
+| scripts | 864 |
 | Makefile | 10 |
-| dashboard | 22 |
+| dashboard | 46 |
 | planning | 3 |
 | claude | 13 |
 | other | 7 |
@@ -24,54 +24,54 @@ Total hardcoded references to root-dotfile state: **769**
 ## Per dotfile (top 20 by reference count)
 
 ### `.sorry-db` → `.state/memory/sorry-db`
-306 references
+390 references
 
-- `dashboard/src/html/shell.js:1885` — definition: '<p>The <strong>Yang&ndash;Mills mass gap</strong> problem &mdash; the $1M Mil
-- `dashboard/src/html/shell.js:2032` — 'unblocked': '<p><code>status: ready</code> in <code>.sorry-db</code>: no unproved depende
-- `dashboard/src/html/shell.js:2107` — { label: '.sorry-db', fileHint: 'sorrys[].status field' },
-- `dashboard/src/html/shell.js:2249` — definition: '<p><code>push-dashboard.sh</code> bundles the latest <code>.sorry-db</code>, 
-- `dashboard/src/html/shell.js:2742` — + 'Source: <code>NODE_MAP</code> for YM/IfB, <code>.sorry-db</code> for AWARENESS. '
-- … and 301 more
+- `dashboard/src/html/shell.js:2176` — definition: '<p>The <strong>Yang&ndash;Mills mass gap</strong> problem &mdash; the $1M Mil
+- `dashboard/src/html/shell.js:2323` — 'unblocked': '<p><code>status: ready</code> in <code>.sorry-db</code>: no unproved depende
+- `dashboard/src/html/shell.js:2398` — { label: '.sorry-db', fileHint: 'sorrys[].status field' },
+- `dashboard/src/html/shell.js:2540` — definition: '<p><code>push-dashboard.sh</code> bundles the latest <code>.sorry-db</code>, 
+- `dashboard/src/html/shell.js:2697` — defHtml += '<p style="margin-top:12px"><strong>Silent findings:</strong> ' + silentTotal +
+- … and 385 more
 
 ### `.contagion-db` → `.state/memory/contagion-db`
-46 references
+49 references
 
+- `dashboard/src/html/shell.js:7884` — if (_ax.contagion) html += _fcAx('contagion', _ax.contagion, 'Sorry-in-def contagion via .
 - `dashboard/src/assets/in-verse-paper.js:5` — export const IN_VERSE_PAPER_HTML = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta cha
 - `dashboard/.planning/physproof-studio/js/tests/welcome-screen.test.js:135` — if (tier === 2) return "Add .contagion-db and .audit-db files to unlock contagion chains a
 - `scripts/extract-paradigm-data.py:5` — Reads .sorry-db, .contagion-db, .audit-db, and PhysProof source files to produce
 - `scripts/extract-paradigm-data.py:68` — contagion_db_path = os.path.join(PROJECT_DIR, '.contagion-db')
-- `scripts/extract-paradigm-data.py:70` — print("ERROR: .contagion-db not found. Run 'make contagion' first.", file=sys.stderr)
+- … and 44 more
+
+### `.axiom-stratification.json` → `.state/memory/axiom-stratification.json`
+46 references
+
+- `dashboard/src/html/shell.js:3086` — emHtml += '<h3 style="color:var(--text);margin:14px 0 6px;font-size:12px">Axiom debt (from
+- `dashboard/src/assets/awareness-paper.js:5` — export const AWARENESS_PAPER_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta ch
+- `dashboard/src/assets/in-verse-paper.js:5` — export const IN_VERSE_PAPER_HTML = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta cha
+- `dashboard/src/assets/yang-mills-paper.js:5` — export const YANG_MILLS_PAPER_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta c
+- `dashboard/src/assets/bootstrap-paper.js:5` — export const BOOTSTRAP_PAPER_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta ch
 - … and 41 more
 
+### `.proof-kind-summary.json` → `.state/audits/proof-kind-summary.json`
+42 references
+
+- `dashboard/src/html/shell.js:2682` — var defHtml = '<p>Lean&apos;s kernel checks proof terms; it cannot tell you which proofs d
+- `dashboard/src/assets/awareness-paper.js:5` — export const AWARENESS_PAPER_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta ch
+- `dashboard/src/assets/in-verse-paper.js:5` — export const IN_VERSE_PAPER_HTML = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta cha
+- `dashboard/src/assets/yang-mills-paper.js:5` — export const YANG_MILLS_PAPER_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta c
+- `dashboard/src/assets/bootstrap-paper.js:5` — export const BOOTSTRAP_PAPER_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta ch
+- … and 37 more
+
 ### `.session-briefing.md` → `.state/cache/session-briefing.md`
-39 references
+42 references
 
 - `.claude/hooks/mid-session-checkpoint.sh:5` — # Check session age from .session-briefing.md mtime
 - `.claude/hooks/mid-session-checkpoint.sh:6` — BRIEFING=".session-briefing.md"
 - `.claude/hooks/enforce-briefing-ingestion.js:42` — reason: "BLOCKED: You must fully ingest .session-briefing.md before launching agents.\n" +
-- `scripts/start-parallel-session.sh:13` — #   1. Read .session-briefing.md (generated by this script)
-- `scripts/start-parallel-session.sh:117` — cat > .session-briefing.md << BRIEF
-- … and 34 more
-
-### `.proof-kind-summary.json` → `.state/audits/proof-kind-summary.json`
-30 references
-
-- `dashboard/src/html/shell.js:2366` — + '<code>classify-proof-kind.py</code> aggregates the results into <code>.proof-kind-summa
-- `dashboard/src/html/shell.js:2402` — + 'Source: <code>.proof-kind-summary.json</code> &mdash; refreshed every session by <code>
-- `dashboard/src/assets/awareness-paper.js:5` — export const AWARENESS_PAPER_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta ch
-- `dashboard/src/assets/in-verse-paper.js:5` — export const IN_VERSE_PAPER_HTML = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta cha
-- `scripts/emit-honesty-events.sh:29` — if [ ! -f .proof-kind-summary.json ]; then
-- … and 25 more
-
-### `.axiom-stratification.json` → `.state/memory/axiom-stratification.json`
-23 references
-
-- `dashboard/src/html/shell.js:2642` — emHtml += '<h3 style="color:var(--text);margin:14px 0 6px;font-size:12px">Axiom debt (from
-- `dashboard/src/assets/awareness-paper.js:5` — export const AWARENESS_PAPER_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta ch
-- `dashboard/src/assets/in-verse-paper.js:5` — export const IN_VERSE_PAPER_HTML = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta cha
-- `scripts/axiom-stratification.py:15` — Outputs .axiom-stratification.json with per-axiom classification and per-node
-- `scripts/axiom-stratification.py:36` — OUTPUT = os.path.join(PROJECT_DIR, ".axiom-stratification.json")
-- … and 18 more
+- `scripts/retrospective.py:33` — BRIEFING = PROJECT_ROOT / ".session-briefing.md"
+- `scripts/retrospective.py:63` — """Extract top targets from .session-briefing.md."""
+- … and 37 more
 
 ### `.strategy-index.json` → `.state/memory/strategy-index.json`
 20 references
@@ -80,77 +80,117 @@ Total hardcoded references to root-dotfile state: **769**
 - `scripts/knowledge-query.py:65` — idx = load_json(PROJECT_ROOT / '.strategy-index.json')
 - `scripts/strategy-index.py:11` — Persists to .strategy-index.json for cross-session learning.
 - `scripts/strategy-index.py:31` — INDEX_PATH = '.strategy-index.json'
-- `scripts/generate-auto-journal.py:12` — 4. .strategy-index.json → proof patterns
+- `scripts/proof-obligations.py:37` — STRATEGY_IDX = os.path.join(PROJECT_DIR, ".strategy-index.json")
+- … and 15 more
+
+### `.references-db` → `.state/memory/references-db`
+20 references
+
+- `scripts/scan-references.py:5` — .references-db JSON with typed reference entries.
+- `scripts/scan-references.py:18` — DB_FILE = ".references-db"
+- `scripts/next-target.py:252` — ref_db_path = os.path.join(os.path.dirname(__file__), '..', '.references-db')
+- `scripts/next-target.py:334` — # Show enriched data from .references-db if available
+- `scripts/generate-narratives.py:5` — formalization file to its cited research. Reads .references-db and .sorry-db,
+- … and 15 more
+
+### `.papers-db` → `.state/memory/papers-db`
+20 references
+
+- `scripts/build-search-index.py:155` — PAPERS_DB = PROJECT_ROOT / ".papers-db"
+- `scripts/build-search-index.py:159` — """Extract searchable chunks from .papers-db (generated HTML papers)."""
+- `scripts/export-papers-html.py:2` — """export-papers-html.py -- Export .papers-db entries as self-contained HTML files in Pape
+- `scripts/export-papers-html.py:18` — PAPERS_DB = ".papers-db"
+- `scripts/export-papers-html.py:169` — print("No papers in .papers-db.")
+- … and 15 more
+
+### `.axiom-discharge-report.json` → `.state/audits/axiom-discharge-report.json`
+20 references
+
+- `scripts/register-axiom-discharged.py:10` — This post-processor closes that gap. It reads `.axiom-discharge-report.json`,
+- `scripts/register-axiom-discharged.py:41` — REPORT = os.path.join(PROJECT_DIR, ".axiom-discharge-report.json")
+- `scripts/audit-state-paths.py:60` — ".axiom-discharge-report.json": "audits",
+- `scripts/superend-session.sh:502` — && echo "    Axiom-discharge: updated .axiom-discharge-report.json" \
+- `scripts/detect-axiom-discharge.py:29` — Output: `.axiom-discharge-report.json`
 - … and 15 more
 
 ### `.emission-compliance.json` → `.state/audits/emission-compliance.json`
 19 references
 
 - `scripts/knowledge-query.py:11` — - .emission-compliance.json (emission quality)
-- `scripts/_session-lib.sh:58` — .emission-compliance.json .emission-analytics.json
 - `scripts/retrospective.py:34` — COMPLIANCE_DB = PROJECT_ROOT / ".emission-compliance.json"
 - `scripts/analytics-audit.sh:170` — check_json emission-compliance.json .emission-compliance.json     sessions       20
 - `scripts/freshness-watchdog.py:190` — """Check .emission-compliance.json existence."""
+- `scripts/freshness-watchdog.py:191` — path = PROJECT_ROOT / '.emission-compliance.json'
 - … and 14 more
 
-### `.paradigm-data.json` → `.state/memory/paradigm-data.json`
-16 references
-
-- `dashboard/src/html/shell.js:2159` — { label: '.paradigm-data.json', fileHint: 'empirical_coverage key' },
-- `scripts/extract-paradigm-data.py:6` — .paradigm-data.json with trust hierarchy, axiom health, and metadata. This JSON
-- `scripts/extract-paradigm-data.py:1188` — """Write paradigm data to .paradigm-data.json."""
-- `scripts/extract-paradigm-data.py:1190` — output_path = os.path.join(PROJECT_DIR, '.paradigm-data.json')
-- `scripts/extract-paradigm-data.py:1262` — print(f"Wrote .paradigm-data.json ({os.path.getsize(output_path)} bytes)")
-- … and 11 more
-
 ### `.priority-ranking.json` → `.state/audits/priority-ranking.json`
-16 references
+19 references
 
 - `scripts/proof-obligations.py:36` — PRIORITY_DB = os.path.join(PROJECT_DIR, ".priority-ranking.json")
 - `scripts/contagion-priority.py:32` — OUTPUT_PATH = os.path.join(PROJECT_DIR, ".priority-ranking.json")
 - `scripts/calibration-delta.py:98` — ap.add_argument("--priority", default=".priority-ranking.json")
 - `scripts/plausible-plays.py:5` — Inputs: .sorry-db, .priority-ranking.json, data/experiment-benchmark.json (if present),
 - `scripts/plausible-plays.py:128` — ap.add_argument("--priority", default=".priority-ranking.json")
-- … and 11 more
+- … and 14 more
+
+### `.paradigm-data.json` → `.state/memory/paradigm-data.json`
+17 references
+
+- `dashboard/src/html/shell.js:2450` — { label: '.paradigm-data.json', fileHint: 'empirical_coverage key' },
+- `scripts/extract-paradigm-data.py:6` — .paradigm-data.json with trust hierarchy, axiom health, and metadata. This JSON
+- `scripts/extract-paradigm-data.py:1188` — """Write paradigm data to .paradigm-data.json."""
+- `scripts/extract-paradigm-data.py:1190` — output_path = os.path.join(PROJECT_DIR, '.paradigm-data.json')
+- `scripts/extract-paradigm-data.py:1262` — print(f"Wrote .paradigm-data.json ({os.path.getsize(output_path)} bytes)")
+- … and 12 more
+
+### `.proof-claims.json` → `.state/audits/proof-claims.json`
+17 references
+
+- `scripts/audit-state-paths.py:70` — ".proof-claims.json": "audits",
+- `scripts/meta-orchestrator.py:9` — plan      — Scan sorrys, filter, assign to agents, write .proof-claims.json
+- `scripts/meta-orchestrator.py:13` — update    — Update .proof-claims.json with agent results
+- `scripts/meta-orchestrator.py:53` — if os.path.exists('.proof-claims.json'):
+- `scripts/meta-orchestrator.py:54` — return load_json('.proof-claims.json')
+- … and 12 more
 
 ### `.retrospective.json` → `.state/audits/retrospective.json`
 16 references
 
-- `scripts/_session-lib.sh:59` — .retrospective.json .daemon-registry.json)
 - `scripts/play-retro-rank.py:5` — Reads: .retrospective.json, .sorry-db, JOURNAL/session-*.md (last 8).
 - `scripts/play-retro-rank.py:194` — ap.add_argument("--retro", default=".retrospective.json")
 - `scripts/predictive-prevention.py:7` — - .retrospective.json recent session stucks / pivots
 - `scripts/retrospective.py:12` — Accumulates learning across sessions in .retrospective.json.
+- `scripts/retrospective.py:31` — RETRO_DB = PROJECT_ROOT / ".retrospective.json"
 - … and 11 more
 
-### `.references-db` → `.state/memory/references-db`
-15 references
+### `.regime.json` → `.state/cache/regime.json`
+14 references
 
-- `scripts/scan-references.py:5` — .references-db JSON with typed reference entries.
-- `scripts/scan-references.py:18` — DB_FILE = ".references-db"
-- `scripts/next-target.py:252` — ref_db_path = os.path.join(os.path.dirname(__file__), '..', '.references-db')
-- `scripts/next-target.py:334` — # Show enriched data from .references-db if available
-- `scripts/generate-papers.py:30` — REFERENCES_DB = ".references-db"
-- … and 10 more
+- `dashboard/src/html/glossary.js:162` — <p>Session 308 introduced a three-state classifier — <code>scripts/regime-detect.py</code>
+- `dashboard/src/html/glossary.js:306` — <p><strong>Session-classifier vocabulary</strong> — added <a href="#regime">session regime
+- `scripts/audit-state-paths.py:75` — ".regime.json": "cache",
+- `scripts/governance-state.py:6` — - Regime (.regime.json)
+- `scripts/governance-state.py:35` — REGIME = ROOT / ".regime.json"
+- … and 9 more
 
-### `.proof-claims.json` → `.state/audits/proof-claims.json`
+### `.conditional-form-report.json` → `.state/audits/conditional-form-report.json`
 13 references
 
-- `scripts/meta-orchestrator.py:9` — plan      — Scan sorrys, filter, assign to agents, write .proof-claims.json
-- `scripts/meta-orchestrator.py:13` — update    — Update .proof-claims.json with agent results
-- `scripts/meta-orchestrator.py:52` — if os.path.exists('.proof-claims.json'):
-- `scripts/meta-orchestrator.py:53` — return load_json('.proof-claims.json')
-- `scripts/meta-orchestrator.py:310` — """Write .proof-claims.json lock file."""
+- `scripts/audit-state-paths.py:61` — ".conditional-form-report.json": "audits",
+- `scripts/detect-witness-depth.py:52` — CONDITIONAL_REPORT = os.path.join(PROJECT_DIR, ".conditional-form-report.json")
+- `scripts/detect-conditional-form.py:29` — .conditional-form-report.json
+- `scripts/detect-conditional-form.py:42` — REPORT_PATH = os.path.join(PROJECT_DIR, ".conditional-form-report.json")
+- `scripts/classify-proof-kind.py:6` — - .conditional-form-report.json  → specified
 - … and 8 more
 
-### `.axiom-discharge-report.json` → `.state/audits/axiom-discharge-report.json`
+### `.daemon-registry.json` → `.state/cache/daemon-registry.json`
 12 references
 
-- `scripts/detect-axiom-discharge.py:29` — Output: `.axiom-discharge-report.json`
-- `scripts/detect-axiom-discharge.py:46` — REPORT_PATH = os.path.join(PROJECT_DIR, ".axiom-discharge-report.json")
-- `scripts/register-axiom-discharged.py:10` — This post-processor closes that gap. It reads `.axiom-discharge-report.json`,
-- `scripts/register-axiom-discharged.py:41` — REPORT = os.path.join(PROJECT_DIR, ".axiom-discharge-report.json")
-- `scripts/classify-proof-kind.py:7` — - .axiom-discharge-report.json   → axiom_discharged
+- `scripts/emit-sysmetrics.py:31` — REGISTRY_FILE = os.path.join(PROJECT_DIR, ".daemon-registry.json")
+- `scripts/freshness-watchdog.py:120` — registry_path = PROJECT_ROOT / '.daemon-registry.json'
+- `scripts/audit-state-paths.py:81` — ".daemon-registry.json": "cache",
+- `scripts/push-inverter.sh:171` — # Writes the current time + our PID into .daemon-registry.json so the
+- `scripts/push-inverter.sh:175` — local registry="$PROJECT_DIR/.daemon-registry.json"
 - … and 7 more
 
 ### `.emit-stats` → `.state/cache/emit-stats`
@@ -163,24 +203,14 @@ Total hardcoded references to root-dotfile state: **769**
 - `.claude/hooks/enforce-briefing-ingestion.js:58` — "(Flag .emit-stats-done is created automatically by emit-stats.sh)"
 - … and 7 more
 
-### `.papers-db` → `.state/memory/papers-db`
+### `.kernel-sorry-db` → `.state/memory/kernel-sorry-db`
 11 references
 
-- `scripts/build-search-index.py:155` — PAPERS_DB = PROJECT_ROOT / ".papers-db"
-- `scripts/build-search-index.py:159` — """Extract searchable chunks from .papers-db (generated HTML papers)."""
-- `scripts/generate-papers.py:5` — from Lean source files, references, narratives, and sorry-db data. Outputs .papers-db JSON
-- `scripts/generate-papers.py:32` — PAPERS_DB = ".papers-db"
-- `scripts/export-papers-html.py:2` — """export-papers-html.py -- Export .papers-db entries as self-contained HTML files in Pape
-- … and 6 more
-
-### `.effort-summary.json` → `.state/cache/effort-summary.json`
-11 references
-
-- `dashboard/src/html/shell.js:2417` — + '<div style="font-size:11px;color:var(--text2)">Run <code>python3 scripts/effort-check.p
-- `dashboard/src/html/shell.js:2526` — + 'Source: <code>.effort-summary.json</code> (session 248).</div>';
-- `scripts/briefing-self-audit.py:75` — (".effort-summary.json", 7 * 86400),
-- `scripts/briefing-self-audit.py:150` — effort_json = pd / ".effort-summary.json"
-- `scripts/effort-check.py:518` — """Write .effort-summary.json for the dashboard intelligence layer."""
+- `dashboard/src/html/shell.js:7884` — if (_ax.contagion) html += _fcAx('contagion', _ax.contagion, 'Sorry-in-def contagion via .
+- `dashboard/src/assets/in-verse-paper.js:5` — export const IN_VERSE_PAPER_HTML = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta cha
+- `scripts/generate-guards.py:14` — 2. `.kernel-sorry-db` — authoritative collectAxioms query against the
+- `scripts/generate-guards.py:19` — can't cause false skips. Cached in `.kernel-sorry-db`, keyed on the
+- `scripts/generate-guards.py:55` — KERNEL_SORRY_DB = os.path.join(PROJECT_DIR, ".kernel-sorry-db")
 - … and 6 more
 
 ### `.emit-stats-done` → `.state/cache/emit-stats-done`
@@ -192,36 +222,6 @@ Total hardcoded references to root-dotfile state: **769**
 - `.claude/hooks/enforce-briefing-ingestion.js:36` — const statsFlag = path.join(projectRoot, '.emit-stats-done');
 - `.claude/hooks/enforce-briefing-ingestion.js:58` — "(Flag .emit-stats-done is created automatically by emit-stats.sh)"
 - … and 6 more
-
-### `.exfalso-vacuous-report.json` → `.state/audits/exfalso-vacuous-report.json`
-10 references
-
-- `scripts/detect-exfalso-vacuous.py:32` — Output: `.exfalso-vacuous-report.json`
-- `scripts/detect-exfalso-vacuous.py:48` — REPORT_PATH = os.path.join(PROJECT_DIR, ".exfalso-vacuous-report.json")
-- `scripts/classify-proof-kind.py:8` — - .exfalso-vacuous-report.json   → vacuous
-- `scripts/classify-proof-kind.py:45` — EXFALSO_REPORT = os.path.join(PROJECT_DIR, ".exfalso-vacuous-report.json")
-- `scripts/audit-state-paths.py:62` — ".exfalso-vacuous-report.json": "audits",
-- … and 5 more
-
-### `.triage-report.json` → `.state/audits/triage-report.json`
-10 references
-
-- `scripts/proof-obligations.py:35` — TRIAGE_DB = os.path.join(PROJECT_DIR, ".triage-report.json")
-- `scripts/triage-statements.py:35` — OUTPUT_PATH = os.path.join(PROJECT_DIR, ".triage-report.json")
-- `scripts/contagion-priority.py:31` — TRIAGE_DB = os.path.join(PROJECT_DIR, ".triage-report.json")
-- `scripts/analytics-audit.sh:175` — check_json triage-report           .triage-report.json           results         1
-- `scripts/parallel-prove.sh:172` — rep = json.load(open('.triage-report.json'))
-- … and 5 more
-
-### `.sketch-db.json` → `.state/audits/sketch-db.json`
-10 references
-
-- `scripts/extract-sketches.py:17` — 4. Outputs .sketch-db.json for the dashboard and session briefing
-- `scripts/extract-sketches.py:38` — OUTPUT_PATH = os.path.join(PROJECT_DIR, ".sketch-db.json")
-- `scripts/proof-obligations.py:34` — SKETCH_DB = os.path.join(PROJECT_DIR, ".sketch-db.json")
-- `scripts/contagion-priority.py:30` — SKETCH_DB = os.path.join(PROJECT_DIR, ".sketch-db.json")
-- `scripts/parallel-prove.sh:101` — db = json.load(open('.sketch-db.json'))
-- … and 5 more
 
 ## Migration assessment
 

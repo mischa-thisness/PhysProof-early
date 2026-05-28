@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-26T15:37:10.150960",
+  "generated": "2026-05-28T14:04:11.503430",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 237,
+    "files_audited": 238,
     "files_with_findings": 8,
-    "files_clean": 229,
+    "files_clean": 230,
     "integrity_avg": 94
   },
   "findings": [
@@ -1062,6 +1062,15 @@
       "auditDate": "2026-03-20"
     },
     {
+      "file": "PhysProof/Foundations/TrianglePattern.lean",
+      "id": "triangle_pattern_meta",
+      "label": "Triangle Pattern \u2014 meta-theoretic abstraction (TriangleFamily)",
+      "phase": 11,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/Units.lean",
       "id": "units",
       "label": "Units & Dimensions",
@@ -1732,7 +1741,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-05-26"
+      "auditDate": "2026-05-28"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1836,7 +1845,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-05-26"
+      "auditDate": "2026-05-28"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

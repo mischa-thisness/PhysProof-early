@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-27T10:07:27-06:00 -->
+<!-- Last updated: 2026-05-28T14:05:05-06:00 -->
 
 ## Current Project State
 
@@ -286,10 +286,10 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 12
-- Done: 810 (genuine proofs)
+- Open: 11
+- Done: 811 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 9
+- Ready: 8
 - Blocked: 0
 - Stuck: 3
 
@@ -308,18 +308,14 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       572 sessions
+       573 sessions
 
 ### Next Priority
-============================================================
-  Top 5 proof targets
-  Total: 12 open | 810 done | 3 stuck
-============================================================
-
- → 1. theorem horizontalLift_exists_unconditional
-      PhysProof/Geometry/FiberBundle/Connection.lean:1471
-      Difficulty: unknown  |  Unblocks: 3  |  Attempts: 0
-
-   2. theorem haagKastler_is_lcqft_on_minkowski_unconditional
-      PhysProof/Physics/QFT/Axioms/LCQFT.lean:393
-      Difficulty: unknown  |  Unblocks
+- Highest-leverage: scope the smooth-manifold-derivative layer
+  (`mfderivWithin` for `Set.Icc 0 1 → P` under `SmoothManifoldWithCorners`)
+  — this is the build-queue item that converts the horizontalLift blocker
+  into a provable ODE-existence problem.
+- Consider a linter for `∃ _, True` / `True` *conclusions on sorried
+  theorems* (the detector A1-gap this session surfaced).
+- The open sorry pool is dry of tractable targets; default to
+  `make build-queue` construction over pool fishing.
