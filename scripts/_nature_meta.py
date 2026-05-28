@@ -28,13 +28,23 @@ working directories.
 from __future__ import annotations
 
 import difflib
+import json
 import os
+import re
 import subprocess
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Tuple
 
 NATURE_MAX_CHARS = 1_000_000
+
+# The dashboard's /api/claude-nature endpoint rejects request bodies over
+# 1 MiB (1,048,576 bytes) with HTTP 413.  NATURE_MAX_CHARS caps the *content*
+# in characters, but the limit is in *bytes*: multibyte UTF-8 (em-dashes,
+# arrows, curly quotes) plus JSON escaping inflate 1,000,000 chars to
+# ~1.05 MB, just over the ceiling.  This byte budget is the real gate, with
+# ~48 KiB of headroom under 1 MiB for the meta block and future margin.
+NATURE_MAX_PAYLOAD_BYTES = 1_000_000
 
 # Regex fragment (no grouping) matching either label variant heartbeats have
 # used.  Author convention drift, 2026-04-22: older HBs use "What I want to
@@ -205,9 +215,57 @@ def compute_meta(path: str | Path) -> dict:
     return out
 
 
+def _payload_json(content: str, meta: dict) -> str:
+    """Serialize the API payload exactly as the endpoint receives it.
+
+    ensure_ascii=False emits raw UTF-8 (em-dashes, arrows, curly quotes) as
+    1-3 bytes each instead of 6-byte \\uXXXX escapes.  The doc is dense with
+    them, so the escaped form was a major contributor to byte inflation.
+    Raw UTF-8 in an application/json body is spec-valid and round-trips
+    identically through the endpoint's JSON.parse.
+    """
+    return json.dumps({"content": content, "meta": meta}, ensure_ascii=False)
+
+
+def fit_content_to_payload_bytes(
+    content: str, meta: dict, byte_budget: int = NATURE_MAX_PAYLOAD_BYTES
+) -> str:
+    """Trim `content` at `### Heartbeat` boundaries until the serialized
+    payload fits `byte_budget` UTF-8 bytes.
+
+    Heartbeats are listed most-recent-first, so trimming the tail drops the
+    *oldest* entries and the newest always survive — the same policy as
+    _slice_at_heartbeat_boundary, but gated on the actual serialized byte
+    size (the limit the endpoint enforces) rather than a character count.
+    """
+    if len(_payload_json(content, meta).encode("utf-8")) <= byte_budget:
+        return content
+    # Start offsets of each "### Heartbeat" section (after the preceding \n).
+    offsets = [m.start() + 1 for m in re.finditer(r"\n### Heartbeat", content)]
+    if not offsets:
+        return content  # no boundary to trim at; surface oversize upstream
+    # Largest prefix (most entries kept) whose payload still fits. Payload
+    # size is monotonic in prefix length, so binary-search the boundaries.
+    lo, hi, best = 0, len(offsets) - 1, None
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        cand = content[: offsets[mid]]
+        if len(_payload_json(cand, meta).encode("utf-8")) <= byte_budget:
+            best = offsets[mid]
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return content[:best] if best is not None else content[: offsets[0]]
+
+
 if __name__ == "__main__":
-    import json
     import sys
 
     target = sys.argv[1] if len(sys.argv) > 1 else "Claude.Nature.md"
-    print(json.dumps(compute_meta(target)))
+    payload = compute_meta(target)
+    payload["content"] = fit_content_to_payload_bytes(
+        payload["content"], payload["meta"]
+    )
+    # ensure_ascii=False must match what fit_content_to_payload_bytes measured,
+    # so the emitted byte count equals the gated one.
+    sys.stdout.write(json.dumps(payload, ensure_ascii=False))
