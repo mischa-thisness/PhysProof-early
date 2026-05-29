@@ -55,7 +55,25 @@ headline honest-count metrics** (the Open-sorry and axiom counts) and enlarges
 the default build surface. That is a project-owner decision, not an autopilot
 one. (Example: `CPTTheorem` has ~73 `sorry` occurrences.)
 
-## Recommended action (Mischa's call)
+## Action taken (s573)
+
+Wired the **6 zero-metric-impact orphans** (sorry-free AND axiom-free) into
+`PhysProof.lean` — pure regression-protection, no count change, full build green
+(8549 jobs):
+`KillingForm`, `ExteriorDerivative`, `TrianglePattern`,
+`AreaTheoremGW250114`, `ConstructorTheory.ImpossibilityTriangle`,
+`Computable.HydrogenSpectrum`. Wiring `TrianglePattern` surfaced a latent
+`checkUnivs` lint error (`TriangleFamily`'s 4 universes only co-occur — a
+legitimate heterogeneous bundle); fixed with `@[nolint checkUnivs]`. This is
+the orphan risk in action: a real lint error that had been invisible while the
+module was unbuilt.
+
+**Left for Mischa (metric-affecting or possibly-intentional):**
+`CPTTheorem` (~73 sorrys), `AnalyticVector` (+1 axiom — ST-A3),
+`CybenkoLemma1` (+1 axiom), the 3 Validation tests, and the 2 standalone
+(`FockSpaceContinuityHarness`, `Interactive.Explore`).
+
+## Recommended action (Mischa's call — for the remaining 8)
 
 1. Decide per-module: wire the 9 "likely oversight" math modules + 3 Validation
    tests into `PhysProof.lean`; leave the 2 harness/interactive ones (or add an

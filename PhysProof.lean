@@ -78,6 +78,7 @@ import PhysProof.Foundations.InformationThermodynamics.UltimateLaptop
 import PhysProof.Foundations.InformationThermodynamics.MargolusLevitin
 import PhysProof.Foundations.Holography.BekensteinBousso
 import PhysProof.Foundations.Holography.AreaTheorem
+import PhysProof.Foundations.Holography.AreaTheoremGW250114
 import PhysProof.Foundations.Pregeometry.Triangle
 
 -- Algebra: Lie Groups & Representation Theory
@@ -94,6 +95,8 @@ import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Geometry.FiberBundle.ConnectionKernelAudit
 import PhysProof.Geometry.FiberBundle.Curvature
+import PhysProof.Geometry.FiberBundle.KillingForm
+import PhysProof.Geometry.FiberBundle.ExteriorDerivative
 import PhysProof.Geometry.FiberBundle.GaugeTransformation
 import PhysProof.Geometry.FiberBundle.AssociatedBundle
 import PhysProof.Geometry.FiberBundle.GaugeQuotient
@@ -195,6 +198,8 @@ import PhysProof.Foundations.Metatheory.Soundness
 -- Foundations: Digital Physics Extensions (Phase 6A)
 import PhysProof.Foundations.CellularAutomata
 import PhysProof.Foundations.ReversibleComputation
+import PhysProof.Foundations.TrianglePattern
+import PhysProof.Computable.HydrogenSpectrum
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
 
@@ -211,6 +216,7 @@ import PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence
 import PhysProof.Foundations.ConstructorTheory.Task
 import PhysProof.Foundations.ConstructorTheory.InformationMedium
 import PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility
+import PhysProof.Foundations.ConstructorTheory.ImpossibilityTriangle
 
 -- Foundations: Probability from Computation (Phase 6C)
 import PhysProof.Foundations.Probability.MartinLofRandomness
