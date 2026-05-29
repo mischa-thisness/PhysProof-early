@@ -731,11 +731,11 @@ assert_no_sorry plaquetteVariable_gauge_transform
 assert_no_sorry wilsonAction
 assert_no_sorry wilsonAction_gauge_invariant
 assert_no_sorry wilsonLoop
--- assert_no_sorry creutzRatio  -- skip: transitive sorry (auto)
+assert_no_sorry creutzRatio
 assert_no_sorry polyakovLoop
 assert_no_sorry polyakovLoop_trivialConfig
--- assert_no_sorry creutzRatio_areaLaw  -- skip: transitive sorry (auto)
--- assert_no_sorry areaLaw_implies_confinement  -- skip: transitive sorry (auto)
--- assert_no_sorry perimeterLaw_creutzRatio_zero  -- skip: transitive sorry (auto)
+assert_no_sorry creutzRatio_areaLaw
+assert_no_sorry areaLaw_implies_confinement
+assert_no_sorry perimeterLaw_creutzRatio_zero
 end PhysProof.Constructive
 -- ============================================================
