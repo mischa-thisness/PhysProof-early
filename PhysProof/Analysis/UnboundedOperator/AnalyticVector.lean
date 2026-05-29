@@ -6018,6 +6018,41 @@ lemma AnalyticOrbit.expOrbit_mem_graph_shift
     exact ((o.shift).hasSum_expOrbit t hts).tendsto_sum_nat
   exact closedOp_mem_graph_of_seq_tendsto hTc hv hw
 
+/-- **The evolution ODE: dU/dt = T(U(t)x)** (s575, ST-A3 group-law STEP-2.5 —
+    needs `T.IsClosed`).
+
+    For closed `T` and `‖t‖ < radius/2`, the orbit evolution `U(t)x = expOrbit o t`
+    lies in `D(T)` and its time-derivative is `T` applied to itself:
+
+      ∃ hmem, HasDerivAt (o.expOrbit) (T ⟨U(t)x, hmem⟩) t.
+
+    **Significance.** This is the defining relation between the (closed) generator
+    `T` and the one-parameter family `U(t) = e^{itT}`: `dU/dt = T·U` on the
+    analytic domain — the abstract Schrödinger/Stone evolution equation. It fuses
+    the orbit bridge (`expOrbit_mem_graph_shift`, giving `T(U(t)x)=(o.shift).expOrbit t`)
+    with `hasDerivAt_expOrbit_general` (giving `dU/dt=(o.shift).expOrbit t`). The
+    last ingredient before the group law closes the 3rd Stone hypothesis.
+
+    **Proof.** Extract `U(t)x ∈ D(T)` and `T(U(t)x) = (o.shift).expOrbit t` from the
+    graph membership; rewrite the derivative target via that identity and apply
+    `hasDerivAt_expOrbit_general`.
+
+    Charter Layer 1, Nelson Step 5 (group law — evolution ODE). -/
+lemma AnalyticOrbit.hasDerivAt_expOrbit_eq_T
+    {T : UnboundedOperator H} (hTc : T.IsClosed) {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius / 2) :
+    ∃ (hmem : o.expOrbit t ∈ T.domain),
+      HasDerivAt o.expOrbit (T.toFun ⟨o.expOrbit t, hmem⟩) t := by
+  have ht_rad : ‖t‖ < o.radius := ht.trans (half_lt_self o.radius_pos)
+  have ht_shift : ‖t‖ < (o.shift).radius := by rw [AnalyticOrbit.shift_radius]; exact ht
+  obtain ⟨z, hz⟩ := o.expOrbit_mem_graph_shift hTc t ht_rad ht_shift
+  have hzfst : (↑z : H) = o.expOrbit t := congrArg Prod.fst hz
+  have hzsnd : T.toFun z = (o.shift).expOrbit t := congrArg Prod.snd hz
+  refine ⟨hzfst ▸ z.2, ?_⟩
+  have hzeq : (⟨o.expOrbit t, hzfst ▸ z.2⟩ : T.domain) = z := Subtype.ext hzfst.symm
+  rw [hzeq, hzsnd]
+  exact o.hasDerivAt_expOrbit_general t ht
+
 /-! ### Module-level validation: the zero operator (ST-A4, Nelson Step 5,
 retirement-plan step 5)
 
@@ -6175,6 +6210,7 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_unitary_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_expOrbit_unitary
 assert_no_sorry UnboundedOperator.closedOp_mem_graph_of_seq_tendsto
 assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_mem_graph_shift
+assert_no_sorry UnboundedOperator.AnalyticOrbit.hasDerivAt_expOrbit_eq_T
 assert_no_sorry UnboundedOperator.trivialZeroOperator_isSymmetric
 end PhysProof
 -- ============================================================
