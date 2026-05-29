@@ -1956,18 +1956,18 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry OSTheory.toReflectionPositive
--- assert_no_sorry timeTranslateTestFn_preserves_positiveTime  -- skip: transitive sorry (auto)
--- assert_no_sorry timeTranslateOnPositiveTime  -- skip: transitive sorry (auto)
--- assert_no_sorry timeTranslateTestFn_zero  -- skip: transitive sorry (auto)
--- assert_no_sorry timeTranslateTestFn_comp  -- skip: transitive sorry (auto)
+assert_no_sorry timeTranslateTestFn_preserves_positiveTime
+assert_no_sorry timeTranslateOnPositiveTime
+assert_no_sorry timeTranslateTestFn_zero
+assert_no_sorry timeTranslateTestFn_comp
 assert_no_sorry timeTranslateOnPositiveTime_comp
 assert_no_sorry timeTranslateOnPositiveTime_zero
--- assert_no_sorry timeTranslate_comp_theta  -- skip: transitive sorry (auto)
--- assert_no_sorry OS_S2_timeTranslation_invariance  -- skip: transitive sorry (auto)
--- assert_no_sorry OS_contraction_key_reduction  -- skip: transitive sorry (auto)
+assert_no_sorry timeTranslate_comp_theta
+assert_no_sorry OS_S2_timeTranslation_invariance
+assert_no_sorry OS_contraction_key_reduction
 assert_no_sorry OS_contraction_iteration
 assert_no_sorry OS_contraction_of_bounded
--- assert_no_sorry OS_contraction_property  -- skip: transitive sorry (auto)
+assert_no_sorry OS_contraction_property
 assert_no_sorry OS_cauchy_schwarz
 assert_no_sorry OS_contraction_sq_le
 assert_no_sorry osForm_add_right
