@@ -5854,6 +5854,38 @@ lemma AnalyticOrbit.expOrbit_unitary_ne_zero
   rw [h, norm_zero] at h2
   exact hx (norm_eq_zero.mp h2.symm)
 
+/-- **Strong continuity of the unitary orbit on the real line** (s575,
+    ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain — strong
+    continuity).
+
+    The real-time evolution `s ↦ U(s)x = expOrbit o (i·s)` is continuous
+    at every real `s₀` strictly inside the radius:
+
+      |s₀| < radius  ⟹  ContinuousAt (fun s : ℝ => expOrbit o (i·s)) s₀
+
+    **Significance.** Strong continuity of the one-parameter family
+    `U(s) = e^{isT}` is, alongside the isometry (`norm_expOrbit_unitary`)
+    and the group law, one of the three Stone-theorem hypotheses. Here it
+    follows for free from the orbit's holomorphic continuity in the
+    complex time variable (`continuousAt_expOrbit`), restricted to the
+    imaginary axis.
+
+    **Proof.** `s ↦ i·s` is continuous `ℝ → ℂ`; `expOrbit` is continuous
+    at `i·s₀` because `‖i·s₀‖ = |s₀| < radius`; compose.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — strong continuity). -/
+lemma AnalyticOrbit.continuousAt_unitary_orbit
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (s₀ : ℝ) (hs₀ : |s₀| < o.radius) :
+    ContinuousAt (fun s : ℝ => o.expOrbit (Complex.I * (s : ℂ))) s₀ := by
+  have hcomp : ContinuousAt (fun s : ℝ => Complex.I * (s : ℂ)) s₀ :=
+    (continuous_const.mul Complex.continuous_ofReal).continuousAt
+  have hnorm : ‖Complex.I * (s₀ : ℂ)‖ < o.radius := by
+    rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
+    exact hs₀
+  have hg : ContinuousAt o.expOrbit (Complex.I * (s₀ : ℂ)) := o.continuousAt_expOrbit hnorm
+  exact hg.tendsto.comp hcomp.tendsto
+
 end UnboundedOperator
 
 end PhysProof
