@@ -5905,6 +5905,38 @@ lemma AnalyticOrbit.continuousAt_unitary_orbit
     o.expOrbit (Complex.I * ((0 : ℝ) : ℂ)) = x := by
   simp
 
+/-- **Survival amplitude of the unitary orbit** (s575, ST-A3 Nelson Step 5
+    / Stone-reconstruction isometry chain — autocorrelation).
+
+    The matrix element `⟪x, U(s)x⟫ = ⟨x | e^{isT} | x⟩` expands as the
+    power series in the base inner products `⟪x, seq n⟫ = ⟨x | Tⁿ | x⟩`:
+
+      ⟪x, U(s)x⟫ = ∑' n, ((i·s)ⁿ/n!) · ⟪x, seq n⟫.
+
+    **Significance.** The quantum-mechanical *survival amplitude*
+    (autocorrelation function) of the analytic vector `x` under the
+    evolution `U(s) = e^{isT}`: its modulus² is the survival probability,
+    and its moments `⟪x, seq n⟫ = ⟨x|Tⁿ|x⟩` are the energy moments. A
+    clean single-series consequence of the inner/tsum continuity scaffold
+    (no anti-diagonal collapse needed), complementing the norm isometry.
+
+    **Proof.** `U(s)x = ∑' aₙ•seq n`; `inner_x_tsum` (summable by
+    `summable_unitary_smul`) pushes `⟪x, ·⟫` through the sum, and
+    `inner_smul_right` pulls each scalar `aₙ` out.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — survival amplitude). -/
+lemma AnalyticOrbit.inner_x_expOrbit_unitary
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (s : ℝ) (hs : |s| < o.radius) :
+    @inner ℂ H _ x (o.expOrbit (Complex.I * (s : ℂ)))
+      = ∑' n : ℕ,
+          ((Complex.I * (s : ℂ)) ^ n / (Nat.factorial n : ℂ)) * @inner ℂ H _ x (o.seq n) := by
+  rw [show o.expOrbit (Complex.I * (s : ℂ))
+        = ∑' n : ℕ, ((Complex.I * (s : ℂ)) ^ n / (Nat.factorial n : ℂ)) • o.seq n from rfl,
+      inner_x_tsum (o.summable_unitary_smul s hs)]
+  refine tsum_congr fun n => ?_
+  rw [inner_smul_right]
+
 /-! ### Module-level validation: the zero operator (ST-A4, Nelson Step 5,
 retirement-plan step 5)
 
@@ -6059,6 +6091,7 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.norm_expOrbit_unitary
 assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_unitary_ne_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.continuousAt_unitary_orbit
 assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_unitary_zero
+assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_expOrbit_unitary
 assert_no_sorry UnboundedOperator.trivialZeroOperator_isSymmetric
 end PhysProof
 -- ============================================================
