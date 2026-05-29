@@ -5627,6 +5627,42 @@ lemma AnalyticOrbit.inner_smul_seq_smul_seq
   rw [inner_smul_left, inner_smul_right, o.inner_seq_shift hsym n m]
   ring
 
+/-- **The unitary orbit series is norm-summable** (s575, ST-A3 Nelson Step
+    5 / Stone-reconstruction isometry chain — absolute-convergence input).
+
+    The *norms* of the unitary-orbit terms are summable for `|s| < radius`:
+
+      Summable (fun n => ‖((i·s)ⁿ/n!) • seq n‖)
+
+    **Significance.** Strengthens `summable_unitary_smul` (plain
+    summability) to absolute summability — the form needed to bound the
+    double-indexed family `⟪g n, g m⟫` by `‖g n‖·‖g m‖` and conclude its
+    summability over `ℕ × ℕ` (the hypothesis for the anti-diagonal
+    regrouping that finishes the isometry). The term norm is
+    `‖seq n‖·|s|ⁿ/n!`, summable inside the radius by
+    `summable_at_smaller_radius`.
+
+    **Proof.** Rewrite the term norm via `‖i·s‖ = |s|` (`norm_smul`,
+    `Complex.norm_I`, `Complex.norm_real`) to `‖seq n‖·|s|ⁿ/n!`, then apply
+    `summable_at_smaller_radius` at `r = |s| ≤ radius`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — absolute
+    convergence). -/
+lemma AnalyticOrbit.summable_norm_unitary_smul
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (s : ℝ) (hs : |s| < o.radius) :
+    Summable (fun n : ℕ =>
+      ‖((Complex.I * (s : ℂ)) ^ n / (Nat.factorial n : ℂ)) • o.seq n‖) := by
+  have h_norm_eq :
+      (fun n : ℕ => ‖((Complex.I * (s : ℂ)) ^ n / (Nat.factorial n : ℂ)) • o.seq n‖)
+        = (fun n : ℕ => ‖o.seq n‖ * |s| ^ n / (Nat.factorial n : ℝ)) := by
+    funext n
+    rw [norm_smul, norm_div, norm_pow, RCLike.norm_natCast, norm_mul, Complex.norm_I,
+        one_mul, Complex.norm_real, Real.norm_eq_abs]
+    ring
+  rw [h_norm_eq]
+  exact o.summable_at_smaller_radius (abs_nonneg s) hs.le
+
 end UnboundedOperator
 
 end PhysProof
