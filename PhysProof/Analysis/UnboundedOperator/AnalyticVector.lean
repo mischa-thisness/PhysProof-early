@@ -5564,6 +5564,35 @@ lemma AnalyticOrbit.inner_tsum_x {x : H} {g : ℕ → H} (hg : Summable g) :
   rw [← inner_conj_symm (∑' n, g n) x, inner_x_tsum hg, Complex.conj_tsum]
   simp only [inner_conj_symm]
 
+/-- **Inner product of two summable sums expands as a double series**
+    (s575, ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain —
+    the double-series expansion).
+
+    For a summable family `g : ℕ → H`,
+
+      ⟪∑' n, g n, ∑' m, g m⟫ = ∑' n, ∑' m, ⟪g n, g m⟫
+
+    **Significance.** The full sesquilinear expansion. Instantiated at
+    `g n = aₙ • seq n` with `aₙ = (i·s)ⁿ/n!`, the left side is
+    `⟪U(s)x, U(s)x⟫ = ‖U(s)x‖²`; the right side is the double series
+    `∑ₙ∑ₘ conj(aₙ)·aₘ·⟪seq n, seq m⟫`, whose anti-diagonal grouping the
+    binomial collapse (`expCoeff_natAntidiagonal_sum`) evaluates — only
+    the `k = 0` term survives, giving `‖x‖²`. This is the bridge from the
+    converged orbit to the finite-collapse picture, completing the
+    inner-product/tsum interchange scaffold.
+
+    **Proof.** Apply `inner_tsum_x` to the left argument (giving
+    `∑'ₙ ⟪g n, ∑'ₘ g m⟫`), then `inner_x_tsum` termwise under `tsum_congr`
+    to expand each remaining inner sum.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — double-series
+    expansion). -/
+lemma AnalyticOrbit.inner_tsum_tsum {g : ℕ → H} (hg : Summable g) :
+    @inner ℂ H _ (∑' n, g n) (∑' m, g m)
+      = ∑' n, ∑' m, @inner ℂ H _ (g n) (g m) := by
+  rw [inner_tsum_x hg]
+  exact tsum_congr (fun n => inner_x_tsum hg)
+
 end UnboundedOperator
 
 end PhysProof
