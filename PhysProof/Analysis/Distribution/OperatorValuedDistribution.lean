@@ -436,7 +436,7 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
--- assert_no_sorry OperatorValuedDistribution.wightmanFunction  -- skip: transitive sorry (auto)
+assert_no_sorry OperatorValuedDistribution.wightmanFunction
 -- (adjointFieldMap_exists wrapper removed session 241 — the axiom
 --  `adjointFieldMap_exists_axiom` is used directly.)
 end PhysProof
