@@ -19,6 +19,7 @@ links:
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.PhysProof
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 /-!
 # PhysProof.Foundations.Awareness.FixedPoint
@@ -133,5 +134,9 @@ end PhysProof.Awareness
 namespace PhysProof.Awareness
 assert_no_sorry physproof_alphabetizer_has_kleene_fixed_point_unconditional
 assert_no_sorry physproof_alphabetizer_has_kleene_fixed_point
+-- s573: mechanise the docstring's "axiom-free at the declared witness level"
+-- claim — the stub-level Kleene fixed point rests on the three standard axioms
+-- alone (no project axiom, no Mathlib-debt axiom, no sorry).
+assert_pure_kernel physproof_alphabetizer_has_kleene_fixed_point_unconditional
 end PhysProof.Awareness
 -- ============================================================
