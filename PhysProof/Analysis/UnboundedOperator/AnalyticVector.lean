@@ -5593,6 +5593,40 @@ lemma AnalyticOrbit.inner_tsum_tsum {g : ℕ → H} (hg : Summable g) :
   rw [inner_tsum_x hg]
   exact tsum_congr (fun n => inner_x_tsum hg)
 
+/-- **Scalar-weighted orbit inner product = collapse coefficient** (s575,
+    ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain — termwise
+    bridge).
+
+    For symmetric `T`, the inner product of two scalar-weighted orbit
+    vectors is the conjugate-coefficient product times the shifted base
+    inner product:
+
+      ⟪aₙ • seq n, aₘ • seq m⟫ = conj(aₙ)·aₘ · ⟪x, seq(n+m)⟫
+
+    **Significance.** The per-term identity that turns the sesquilinear
+    double-series expansion (`inner_tsum_tsum`) into the collapse form:
+    each `⟪g n, g m⟫` with `g k = aₖ • seq k` becomes
+    `conj(aₙ)·aₘ·⟪x, seq(n+m)⟫`, i.e. exactly the anti-diagonal-`(n+m)`
+    summand whose grouping the binomial collapse
+    (`expCoeff_natAntidiagonal_sum`) evaluates. This is the last termwise
+    algebraic link before the (analytic) anti-diagonal regrouping of the
+    double tsum.
+
+    **Proof.** `inner_smul_left` pulls `conj(aₙ)` out of the left
+    argument, `inner_smul_right` pulls `aₘ` out of the right, and
+    `inner_seq_shift` rewrites `⟪seq n, seq m⟫ = ⟪x, seq(n+m)⟫`; `ring`
+    reassociates.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — termwise coefficient
+    bridge). -/
+lemma AnalyticOrbit.inner_smul_seq_smul_seq
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) (n m : ℕ) :
+    @inner ℂ H _ (a n • o.seq n) (a m • o.seq m)
+      = starRingEnd ℂ (a n) * a m * @inner ℂ H _ x (o.seq (n + m)) := by
+  rw [inner_smul_left, inner_smul_right, o.inner_seq_shift hsym n m]
+  ring
+
 end UnboundedOperator
 
 end PhysProof
