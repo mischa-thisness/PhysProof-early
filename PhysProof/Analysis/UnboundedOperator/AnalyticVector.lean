@@ -5886,6 +5886,25 @@ lemma AnalyticOrbit.continuousAt_unitary_orbit
   have hg : ContinuousAt o.expOrbit (Complex.I * (s₀ : ℂ)) := o.continuousAt_expOrbit hnorm
   exact hg.tendsto.comp hcomp.tendsto
 
+/-- **The unitary orbit at time zero is the identity** (s575, ST-A3 Nelson
+    Step 5 / Stone-reconstruction isometry chain — group identity).
+
+      U(0)x = expOrbit o (i·0) = x.
+
+    **Significance.** The identity element of the one-parameter family
+    `U(s) = e^{isT}`: `U(0) = id`. Together with the isometry and strong
+    continuity, this is part of the strongly-continuous one-parameter
+    *group* structure that Stone's theorem consumes (the group law
+    `U(s+t) = U(s)U(t)` is the remaining piece).
+
+    **Proof.** `i·0 = 0` and `expOrbit o 0 = x` (`expOrbit_zero`); `simp`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — group identity). -/
+@[simp] lemma AnalyticOrbit.expOrbit_unitary_zero
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) :
+    o.expOrbit (Complex.I * ((0 : ℝ) : ℂ)) = x := by
+  simp
+
 /-! ### Module-level validation: the zero operator (ST-A4, Nelson Step 5,
 retirement-plan step 5)
 
