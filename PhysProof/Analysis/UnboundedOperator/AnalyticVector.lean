@@ -5694,6 +5694,41 @@ lemma AnalyticOrbit.summable_inner_orbit_prod {g : ℕ → H}
   intro p
   exact norm_inner_le_norm (g p.1) (g p.2)
 
+/-- **Anti-diagonal regrouping of a summable double series (ℂ)** (s575,
+    ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain — the
+    regrouping step).
+
+    A summable `ℂ`-valued family over `ℕ × ℕ` may be summed by
+    anti-diagonals `k = n + m`:
+
+      ∑' n, ∑' m, F (n, m) = ∑' k, ∑ p ∈ Finset.antidiagonal k, F p
+
+    **Significance.** The analytic step that converts the iterated double
+    sum (from `inner_tsum_tsum`) into an anti-diagonal-indexed sum, the
+    form the binomial collapse (`expCoeff_natAntidiagonal_sum`) evaluates.
+    General in `F` — no orbit structure — built on
+    `Finset.sigmaAntidiagonalEquivProd`.
+
+    **Proof.** `Summable.tsum_prod` folds the iterated sum into the
+    genuine `ℕ × ℕ` tsum; `sigmaAntidiagonalEquivProd` (which sends
+    `⟨k, p⟩ ↦ p`) transports it to the sigma type `Σ k, antidiagonal k`;
+    `Summable.tsum_sigma` splits off the outer `k`-sum; and each inner
+    tsum over the finite `antidiagonal k` is a `Finset` sum
+    (`tsum_fintype` + `Finset.sum_attach`).
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — anti-diagonal
+    regrouping). -/
+lemma tsum_tsum_eq_tsum_sum_antidiagonal_complex {F : ℕ × ℕ → ℂ} (hF : Summable F) :
+    ∑' n : ℕ, ∑' m : ℕ, F (n, m) = ∑' k : ℕ, ∑ p ∈ Finset.antidiagonal k, F p := by
+  rw [← hF.tsum_prod, ← Finset.sigmaAntidiagonalEquivProd.tsum_eq F]
+  have hsig : Summable
+      (fun q : Σ k : ℕ, Finset.antidiagonal k => F (Finset.sigmaAntidiagonalEquivProd q)) :=
+    Finset.sigmaAntidiagonalEquivProd.summable_iff.mpr hF
+  rw [hsig.tsum_sigma]
+  refine tsum_congr fun k => ?_
+  rw [tsum_fintype]
+  exact Finset.sum_attach (Finset.antidiagonal k) (fun p => F p)
+
 end UnboundedOperator
 
 end PhysProof
