@@ -5333,6 +5333,58 @@ lemma AnalyticOrbit.alternating_inv_factorial_sum_eq_zero (k : ℕ) (hk : k ≠ 
         rw [Int.cast_sum]
     _ = 0 := by rw [hZ]; simp
 
+/-- **Exponential-orbit anti-diagonal coefficient sum vanishes** (s575,
+    ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain — the
+    ℂ-valued binomial collapse).
+
+    For the unitary-orbit coefficients `aₙ = (i·t)ⁿ / n!` and every
+    `k ≥ 1`, the complete anti-diagonal `{(n, k−n) : 0 ≤ n ≤ k}` sum of
+    the conjugate-coefficient product is zero:
+
+      ∑ n ∈ range (k+1), conj((i·t)ⁿ/n!) · ((i·t)^(k−n)/(k−n)!) = 0   (k ≠ 0)
+
+    **Significance.** This is the ℂ-level statement the isometry directly
+    consumes. Grouping the full partial-sum double product
+    `∑ₙ ∑ₘ conj(aₙ)·aₘ·⟨x, seq(n+m)⟩` by the anti-diagonal `k = n + m`,
+    the coefficient of each `⟨x, seq k⟩` is exactly this sum; it vanishes
+    for `k ≥ 1` and equals `1` only at `k = 0` (where `n = m = 0` gives
+    `conj(a₀)·a₀ = 1`). Hence in the `N → ∞` limit the entire double sum
+    collapses to `⟨x, seq 0⟩ = ⟨x, x⟩ = ‖x‖²` — the norm preservation
+    `‖U(t)x‖² = ‖x‖²` (heartbeats 242, 260).
+
+    **Proof.** Factor `(i·t)ᵏ` out of every term via `expCoeff_conj_mul`
+    (with `m = k − n`, so `n + m = k` by `Nat.add_sub_cancel'`), reducing
+    the sum to `(i·t)ᵏ · ∑ₙ (-1)ⁿ/(n!·(k−n)!)`. The bracketed real sum is
+    zero for `k ≠ 0` by `alternating_inv_factorial_sum_eq_zero` (cast to
+    ℂ), so the product is zero.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — ℂ-valued binomial
+    collapse). -/
+lemma AnalyticOrbit.expCoeff_antidiagonal_sum_eq_zero (t : ℝ) (k : ℕ) (hk : k ≠ 0) :
+    ∑ n ∈ Finset.range (k + 1),
+        starRingEnd ℂ ((Complex.I * (t : ℂ)) ^ n / (Nat.factorial n : ℂ)) *
+          ((Complex.I * (t : ℂ)) ^ (k - n) / (Nat.factorial (k - n) : ℂ)) = 0 := by
+  have hsum : ∑ n ∈ Finset.range (k + 1),
+        starRingEnd ℂ ((Complex.I * (t : ℂ)) ^ n / (Nat.factorial n : ℂ)) *
+          ((Complex.I * (t : ℂ)) ^ (k - n) / (Nat.factorial (k - n) : ℂ))
+        = (Complex.I * (t : ℂ)) ^ k *
+            ∑ n ∈ Finset.range (k + 1),
+              (-1 : ℂ) ^ n / ((Nat.factorial n : ℂ) * (Nat.factorial (k - n) : ℂ)) := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun n hn => ?_)
+    have hnk : n ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hn)
+    rw [AnalyticOrbit.expCoeff_conj_mul t n (k - n), Nat.add_sub_cancel' hnk]
+    ring
+  have hcast : (∑ n ∈ Finset.range (k + 1),
+        (-1 : ℂ) ^ n / ((Nat.factorial n : ℂ) * (Nat.factorial (k - n) : ℂ)))
+      = ((∑ n ∈ Finset.range (k + 1),
+          (-1 : ℝ) ^ n / ((Nat.factorial n : ℝ) * (Nat.factorial (k - n) : ℝ)) : ℝ) : ℂ) := by
+    rw [Complex.ofReal_sum]
+    refine Finset.sum_congr rfl (fun n _ => ?_)
+    push_cast; ring
+  rw [hsum, hcast, AnalyticOrbit.alternating_inv_factorial_sum_eq_zero k hk,
+      Complex.ofReal_zero, mul_zero]
+
 end UnboundedOperator
 
 end PhysProof
