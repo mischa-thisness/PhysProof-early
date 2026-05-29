@@ -5227,6 +5227,49 @@ lemma AnalyticOrbit.expCoeff_conj_mul (t : ℝ) (n m : ℕ) :
       mul_pow, div_mul_div_comm, pow_add]
   ring
 
+/-- **Real part of the exponential-orbit coefficient product** (s575,
+    ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain —
+    binomial-collapse entry).
+
+    Taking the real part of `expCoeff_conj_mul` peels the entire
+    `(n, m)`-dependence into a real prefactor and leaves the pure phase
+    `(iᵏ).re` (`k = n + m`) as the only oscillating ingredient:
+
+      (conj((i·t)ⁿ/n!) · ((i·t)ᵐ/m!)).re
+        = ((-1)ⁿ · t^(n+m) / (n!·m!)) · (i^(n+m)).re
+
+    **Significance.** This is the precise form the strict-upper-triangle
+    correction takes for the unitary orbit: the per-term coefficient
+    multiplying `⟨x, seq(n+m)⟩.re` factors as a real, manifestly-summable
+    weight times a phase `(iᵏ).re` that depends on `k = n + m` alone (it
+    cycles `1, 0, -1, 0` with `k mod 4`). With the `(n, m)`-dependence now
+    confined to `(-1)ⁿ t^k / (n!·m!)`, the strict-upper sum can be
+    reindexed by `k` and the inner `∑_{n+m=k} (-1)ⁿ/(n!·m!)` evaluated by
+    the binomial theorem — the collapse the chain targets (heartbeats
+    242, 260).
+
+    **Proof.** Rewrite via `expCoeff_conj_mul`, recognise the factored
+    complex value as `(↑(real weight)) · iᵏ` (`push_cast; ring`, using
+    `(i·t)ᵏ = iᵏ · tᵏ` and `t` real), then `Complex.re_ofReal_mul`
+    extracts the real prefactor.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — coefficient real
+    part). -/
+lemma AnalyticOrbit.expCoeff_conj_mul_re (t : ℝ) (n m : ℕ) :
+    (starRingEnd ℂ ((Complex.I * (t : ℂ)) ^ n / (Nat.factorial n : ℂ)) *
+        ((Complex.I * (t : ℂ)) ^ m / (Nat.factorial m : ℂ))).re
+      = ((-1 : ℝ) ^ n * t ^ (n + m) /
+          ((Nat.factorial n : ℝ) * (Nat.factorial m : ℝ))) *
+        (Complex.I ^ (n + m)).re := by
+  rw [AnalyticOrbit.expCoeff_conj_mul t n m,
+      show (-1 : ℂ) ^ n * (Complex.I * (t : ℂ)) ^ (n + m) /
+            ((Nat.factorial n : ℂ) * (Nat.factorial m : ℂ))
+        = (((-1 : ℝ) ^ n * t ^ (n + m) /
+            ((Nat.factorial n : ℝ) * (Nat.factorial m : ℝ)) : ℝ) : ℂ) *
+            Complex.I ^ (n + m)
+        from by push_cast; ring,
+      Complex.re_ofReal_mul]
+
 end UnboundedOperator
 
 end PhysProof
