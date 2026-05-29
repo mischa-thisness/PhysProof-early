@@ -1651,20 +1651,21 @@ assert_no_sorry sSup_sdiff_singleton_lt_of_bound
 -- sSup helpers: sSup_pos_of_mem_pos, sSup_sdiff_pos, sSup_sdiff_singleton_lt_of_bound -- sorry-free
 -- lattice_massGap_pos: reduces to 3 spectral facts + massGap_pos_of_eigenvalue_gap (no local sorry)
 -- spectral facts decomposed: each has sorry'd spectral hypothesis + proved sSup conclusion
--- transferMatrix_eigenvalues_bddAbove: proved via transferMatrix_eigenvalue_le_one
--- transferMatrix_eigenvalue_le_one: locally sorry-free (contraction bound IS supplied — proof routes
---   through transferMatrix_contraction, asserted sorry-free below); skipped only because it
---   transitively depends on transferMatrix's L2-membership sorry (line 1647). The real open target
---   here is that L2-membership proof, NOT a missing contraction bound (stale note corrected s575).
--- latticeHamiltonian transitively depends on sorry'd operatorLogTransferMatrix
--- assert_no_sorry transferMatrix_eigenvalues_bddAbove
--- skip: transitive sorry via transferMatrix_eigenvalue_le_one
+-- s575 STALE-COMMENT CORRECTION: transferMatrix and transferMatrix_memLp are sorry-free
+-- (.sorry-db sorry_count=0, status=done — the L2-membership sorry was closed in a prior
+-- session via MemLp.of_bound + StronglyMeasurable.integral_prod_right). The eigenvalue
+-- theorems below are therefore NOT transitively sorry'd; the prior "skip: transitive sorry"
+-- comments (and an s575 note that repeated them) were stale. They are now guarded — if any
+-- carried a real sorry the build would fail here. (largest/secondEigenvalue_pos are
+-- conditional-form per the honest-count classifier, which is orthogonal to sorry-freedom.)
+assert_no_sorry transferMatrix_eigenvalue_le_one
+assert_no_sorry transferMatrix_eigenvalues_bddAbove
 assert_no_sorry lattice_massGap_uniform
 assert_no_sorry lattice_to_wightman
 assert_no_sorry lattice_to_wightman_unconditional
 assert_no_sorry transferMatrix_eigenvalue_gap
--- assert_no_sorry transferMatrix_largestEigenvalue_pos  -- skip: conditional form, transitive via transferMatrix (sorry'd)
--- assert_no_sorry transferMatrix_secondEigenvalue_pos  -- skip: conditional form, transitive via transferMatrix (sorry'd)
+assert_no_sorry transferMatrix_largestEigenvalue_pos
+assert_no_sorry transferMatrix_secondEigenvalue_pos
 assert_no_sorry transferMatrix_contraction
 assert_no_sorry lattice_to_wightman_unconditional_strong
 end PhysProof
