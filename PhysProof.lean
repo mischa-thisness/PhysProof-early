@@ -4,8 +4,9 @@
 -- Linter (must come before other imports so env_linter is registered early)
 import PhysProof.Linter
 
--- Meta utilities (build-gated axiom-retirement certificates)
+-- Meta utilities (build-gated axiom-retirement + vacuity certificates)
 import PhysProof.Util.AssertNotAxiom
+import PhysProof.Util.AssertNotVacuous
 
 -- Foundations
 import PhysProof.Foundations.Units
@@ -277,6 +278,7 @@ import PhysProof.Targets.PregeometryTarget
 import PhysProof.Targets.RiemannHypothesis
 import PhysProof.Targets.GrandUnification
 import PhysProof.Targets.ConstructiveProofChain
+import PhysProof.Targets.CapstoneVacuityAudit
 
 -- Mathlib backports (PRs not yet in PhysProof's Mathlib pin)
 import PhysProof.Mathlib.SchurHadamard

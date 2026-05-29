@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-29T12:05:39.496390",
+  "generated": "2026-05-29T12:21:24.075368",
   "stats": {
     "total": 11,
     "total_sorry_tokens": 11,
@@ -5312,7 +5312,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T20:50:49.026561",
       "last_attempt_notes": "",
-      "line": 2402,
+      "line": 2421,
       "missing_typeclasses": [],
       "name": "theorem cauchySeq_stepApprox_measurable",
       "reference": "",
@@ -5327,7 +5327,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2510,
+      "line": 2529,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -5380,7 +5380,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 2649,
+      "line": 2668,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -5414,7 +5414,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 3040,
+      "line": 3059,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -5448,7 +5448,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 3457,
+      "line": 3476,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -5482,7 +5482,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 3738,
+      "line": 3757,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -5497,7 +5497,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3888,
+      "line": 3907,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -44324,6 +44324,34 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Targets/CapstoneVacuityAudit.lean",
+      "body": "# Capstone vacuity certificate\n\nA build-gated certificate that the headline `_unconditional` capstones\nhave non-vacuous conclusions.",
+      "id": "capstone_vacuity_audit",
+      "label": "Capstone vacuity certificate",
+      "phase": 11,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "assert_not_vacuous"
+      ],
+      "desc": "A build-gated certificate that the headline _unconditional capstones have non-vacuous conclusions \u2014 they do not reduce to True or \u2203 _, True. Locks the project's flagship honest results against a silent weakening of their statements.",
+      "relevance": "The honest-count framework's whole point is that a proof's strength lives in its statement. A capstone \"simplified\" down to a trivially-true conclusion would pass every sorry census while proving nothing. assert_not_vacuous makes that regression a compile error for the four headline _unconditional theorems.",
+      "ref": "PhysProof/Util/AssertNotVacuous.lean, detect-vacuous.py",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Targets/ConstructiveProofChain.lean",
       "body": "# Constructive Proof Chain: Lattice to Mass Gap\n\nThis file formalizes the constructive QFT proof chain as a machine-readable DAG.\nThe chain encodes the 10 steps from lattice gauge theory to the Yang-Mills mass gap,\ntracking which steps are proved, sorry'd, or partial.\n\nInspired by Eriksson's \"Master Map\" (viXra:2602.0117v2, Section 7.6), which records\ncross-paper dependency tables showing which results feed into downstream claims.\n\n## The 10-Step Chain\n\n```\nStep 0: Lattice Gauge Theory   \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\nStep 1: Transfer Matrix         \u2190 Step 0     \u2502\nStep 2: Cluster Expansion       \u2190 Step 0     \u2502\nStep 3: Thermodynamic Limit     \u2190 Steps 1,2  \u2502\u2500\u2500 CORE PIPELINE\nStep 4: Renormalization Group   \u2190 Steps 2,3  \u2502\nStep 5: Continuum Limit         \u2190 Steps 3,4  \u2502\nStep 6: Wick Rotation           \u2190 OS axioms  \u2502\nStep 7: OS Reconstruction       \u2190 Steps 5,6  \u2502\nStep 8: Non-Triviality          \u2190 (def only) \u2502\nStep 9: Mass Gap (THE PRIZE)    \u2190 Steps 5,7,8\u2518\n\nStep V: 2D Yang-Mills           \u2190 Steps 0,1  (toy model validation)\nStep B: Bakry-Emery              (infrastructure: LSI seed)\nStep K: KP Margin                (infrastructure: resilience)\nStep D: 2^{4k} Cancellation     (infrastructure: d=4 structural reason)\nStep I: Split Property + Petz   (information bridge: 1-F <= Ce^{-2mr})\n```\n\n## Where Difficulty Concentrates\n\nSteps 0-2 are substantially proved in PhysProof. Steps 3-4 are partially proved.\nSteps 5-7 represent the MILLENNIUM CORE: controlling the continuum limit while\npreserving the mass gap and recovering the Wightman axioms. No one has done this\nfor 4D Yang-Mills. Balaban's 500-page program (1984-1989) established UV stability\nbut did not close the gap.\n\n## References\n\n* Eriksson, Master Map, viXra:2602.0117v2, Section 7.6\n* Wilson, *Phys. Rev. D* 10 (1974) \u2014 Lattice gauge theory\n* Kotecky & Preiss, *Commun. Math. Phys.* 103 (1986) \u2014 KP convergence\n* Balaban, *Commun. Math. Phys.* (1984-1989) \u2014 Rigorous RG for YM\n* Osterwalder & Schrader, *Commun. Math. Phys.* 31 (1973) \u2014 OS axioms\n* Jaffe & Witten, Clay Millennium Problem Statement \u2014 THE target",
       "id": "constructive_proof_chain",
@@ -45382,6 +45410,32 @@
       "desc": "A build-gated command that fails compilation if a declaration transitively depends on a named axiom. The mechanical certificate behind axiom-retirement claims.",
       "relevance": "Axiom retirement (e.g. the ST-A continuous-f route off weighted_stepFun_L2_convergence) needs a fail-closed witness. assert_no_sorry checks sorryAx; this checks any named axiom, so \"this declaration no longer uses axiom X\" becomes a compile error if it ever regresses.",
       "ref": "Lean.collectAxioms, Mathlib.Util.AssertNoSorry",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Util/AssertNotVacuous.lean",
+      "body": "# assert_not_vacuous\n\nA build-gated command asserting a declaration's conclusion is not vacuous.",
+      "id": "assert_not_vacuous",
+      "label": "assert_not_vacuous command",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "A build-gated command that fails compilation if a declaration's conclusion is True or a (nested) \u2203 _, True \u2014 the vacuity that even a sorried theorem can hide. Completes the assert_no_sorry / assert_not_axiom / assert_not_vacuous mechanical-honesty trio.",
+      "relevance": "A sorried theorem with a vacuous conclusion (\u2203x,True / True) is open work that, even when \"closed\", proves nothing \u2014 the closed-vacuity detectors miss it because the body is still `sorry`. This command checks the STATEMENT, independent of the body, so a capstone can be locked against silent weakening to a trivially-true conclusion. The A1-gap detector named in CLAUDE.md Next Priority.",
+      "ref": "detect-vacuous.py, PhysProof/Util/AssertNotAxiom.lean",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
