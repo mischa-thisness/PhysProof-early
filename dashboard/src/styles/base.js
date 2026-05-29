@@ -492,7 +492,6 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .hb-title { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
 .hb-count { font-size: 11px; font-weight: 700; color: var(--accent); }
 .hb-lastgen { font-size: 9px; color: var(--text3); margin-left: auto; white-space: nowrap; }
-.hb-haiku { padding: 7px 14px; font-size: 10.5px; font-style: italic; color: var(--cyan); border-bottom: 1px solid var(--border); background: var(--bg2); letter-spacing: .01em; flex-shrink: 0; }
 .hb-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
 .hb-scroll::-webkit-scrollbar { width: 4px; }
 .hb-scroll::-webkit-scrollbar-track { background: transparent; }

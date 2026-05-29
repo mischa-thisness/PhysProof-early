@@ -11458,7 +11458,6 @@ function renderHeartbeatsPanel() {
     + '<span class="hb-count" id="hb-count" title="Total heartbeats in heartbeats.md">--</span>'
     + '<span class="hb-lastgen" id="hb-lastgen"></span>'
     + '</div>'
-    + '<div class="hb-haiku" id="hb-haiku" title="5-7-5 summary of the most recent heartbeat" style="display:none"></div>'
     + '<div class="hb-scroll" id="hb-scroll"><div class="hb-loading">Loading heartbeats...</div></div>'
     + '</div>';
 }
@@ -11468,17 +11467,11 @@ function hydrateHeartbeatsPanel(d) {
   if (!scroll) return;
   var countEl = document.getElementById('hb-count');
   var lastEl = document.getElementById('hb-lastgen');
-  var haikuEl = document.getElementById('hb-haiku');
   var entries = (d && d.entries) || [];
   if (countEl) countEl.textContent = (d && d.count != null ? d.count : entries.length) + ' total';
   if (lastEl) {
     var latest = d && d.latest;
     lastEl.textContent = latest ? ('latest #' + esc(latest.label || latest.n) + (latest.date ? ' · ' + esc(latest.date) : '')) : '';
-  }
-  if (haikuEl) {
-    var hk = d && d.latest && d.latest.haiku;
-    if (hk) { haikuEl.textContent = hk; haikuEl.style.display = ''; }
-    else { haikuEl.style.display = 'none'; }
   }
   if (!entries.length) { scroll.innerHTML = '<div class="hb-loading">No heartbeats yet.</div>'; return; }
   scroll.innerHTML = entries.map(function(e, i){ return renderHeartbeatCardHTML(e, i === 0); }).join('');
