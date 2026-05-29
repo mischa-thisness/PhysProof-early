@@ -131,11 +131,23 @@ many legitimate).
 
 ## FINAL TALLY (s575) — sweep of clearly-stale candidates COMPLETE
 
-**49 theorems re-locked** this session (all build-verified, default build green).
+**52 theorems re-locked** this session (all build-verified, default build green).
 Added after the first tally: `MassGapFromOS` ×2 (YMEuclideanMeasure,
-os_reconstruction_with_mass_gap — axiom-discharged OS capstone) and
-`YangMillsMassGap` ×2 (yang_mills_existence_and_mass_gap, yang_mills_it_from_bit —
-axiom-discharged YM capstones). **HONESTY:** the YM/OS capstone locks are
+os_reconstruction_with_mass_gap), `YangMillsMassGap` ×2 (yang_mills_existence_and_mass_gap,
+yang_mills_it_from_bit), `GrandUnification` ×2 (grand_unified_proof_su5,
+grand_unified_proof_spin10), `SymmetryBreaking` ×1 (stabilizer_is_standard_model)
+— all axiom-discharged capstones.
+
+**KEY LESSON: even SPECIFIC named-blocker skips can go stale.** GrandUnification's
+skips named baez_huerta_commutative / stabilizer_le_inclSM_range as sorry'd; both
+were closed, so the skips were stale (build-verified clean). Revise the heuristic:
+specific-comment skips are *more likely* legitimate but still need a build once
+their named blocker may have moved. CONFIRMED-still-legitimate (named blocker
+verified live): `StonesTheorem`/`SpectralTheorem`/`PVMIntegration` (stepApprox_convergence),
+`RiemannHypothesis` (same spectralPVM/stepApprox_convergence chain — left red),
+`SOConnectivity` SU(N) (sun_center_finite), `FockSpace` (N-particle instances),
+`Reconstruction` (OS live sorrys), `HarmonicOscillator` gaussian-envelope,
+`GapCorrectness` bitmap, `highest_weight_classification`. **HONESTY:** the YM/OS capstone locks are
 no-sorry-token guards on AXIOM-DISCHARGED theorems — accurate as regression
 guards, NOT claims the Clay problem is solved. Those files DO still carry live
 sorrys in their lower construction layers (the unproven math); only the
