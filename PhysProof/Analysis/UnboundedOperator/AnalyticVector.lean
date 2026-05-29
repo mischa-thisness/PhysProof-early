@@ -5189,6 +5189,44 @@ lemma AnalyticOrbit.norm_sq_sum_smul_seq_eq_halved
   rw [o.norm_sq_sum_smul_seq_eq_real hsym a N,
       o.bilinear_sum_halved_decomposition hsym a N]
 
+/-- **Exponential-orbit coefficient product** (s575, ST-A3 Nelson Step 5
+    / Stone-reconstruction isometry chain — binomial-collapse entry).
+
+    For the unitary-orbit coefficients `aₙ = (i·t)ⁿ / n!` with real `t`,
+    the conjugate product factors so the anti-diagonal index `k = n + m`
+    separates cleanly from the `(n, m)`-local weight:
+
+      conj((i·t)ⁿ / n!) · ((i·t)ᵐ / m!)
+        = (-1)ⁿ · (i·t)^(n+m) / (n! · m!)
+
+    **Significance.** This is the algebraic heart of the binomial
+    collapse the isometry chain has been pointing at (docstring at
+    `norm_sq_sum_smul_seq_eq_real`; heartbeats 242, 260). The bracketed
+    coefficient of `⟨x, seq(n+m)⟩` in the strict-upper triangle is
+    exactly this product; isolating the pure `k`-power `(i·t)^k` from
+    the `(-1)ⁿ/(n!·m!)` weight is what lets the sum be reindexed by `k`
+    and summed via the binomial theorem. Pure ℂ-arithmetic — no Hilbert-
+    space structure — so it is reusable independent of the orbit.
+
+    **Proof.** Conjugation is a ring antihomomorphism: `conj` of the
+    quotient distributes (`map_div₀`), `conj (i·t) = -i·t` (`conj_I` +
+    `conj_ofReal`, using `t` real), and `conj` fixes the cast factorial
+    (`map_natCast`). Rewrite `-i·t = (-1)·(i·t)`, distribute the power
+    (`mul_pow`), merge the two quotients (`div_mul_div_comm`) and the two
+    powers (`pow_add`); `ring` closes over the field ℂ.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — coefficient
+    factorization). -/
+lemma AnalyticOrbit.expCoeff_conj_mul (t : ℝ) (n m : ℕ) :
+    starRingEnd ℂ ((Complex.I * (t : ℂ)) ^ n / (Nat.factorial n : ℂ)) *
+        ((Complex.I * (t : ℂ)) ^ m / (Nat.factorial m : ℂ))
+      = (-1 : ℂ) ^ n * (Complex.I * (t : ℂ)) ^ (n + m) /
+          ((Nat.factorial n : ℂ) * (Nat.factorial m : ℂ)) := by
+  rw [map_div₀, map_pow, map_mul, Complex.conj_I, Complex.conj_ofReal, map_natCast,
+      show (-Complex.I) * (t : ℂ) = (-1) * (Complex.I * (t : ℂ)) from by ring,
+      mul_pow, div_mul_div_comm, pow_add]
+  ring
+
 end UnboundedOperator
 
 end PhysProof
