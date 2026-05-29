@@ -5270,6 +5270,69 @@ lemma AnalyticOrbit.expCoeff_conj_mul_re (t : ℝ) (n m : ℕ) :
         from by push_cast; ring,
       Complex.re_ofReal_mul]
 
+/-- **Alternating inverse-factorial anti-diagonal sum vanishes** (s575,
+    ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain — the
+    binomial collapse).
+
+    For every `k ≥ 1`, the complete anti-diagonal sum of the weight
+    `(-1)ⁿ / (n!·(k−n)!)` is zero:
+
+      ∑ n ∈ range (k+1), (-1)ⁿ / (n! · (k−n)!) = 0   (k ≠ 0)
+
+    **Significance.** This is the *mathematical heart* of the isometry
+    `‖U(t)x‖² = ‖x‖²`. Combined with `expCoeff_conj_mul` — which shows the
+    coefficient of `⟨x, seq k⟩` along the anti-diagonal `n + m = k`
+    factors as `(i·t)ᵏ · ∑_{n+m=k} (-1)ⁿ/(n!·m!)` — this lemma kills
+    every `k ≥ 1` contribution to the complete double sum, leaving only
+    the `k = 0` term `‖a₀‖²·‖x‖² = ‖x‖²`. The `(1 − 1)ᵏ = 0` cancellation
+    of the binomial theorem is exactly why the exponential orbit is
+    norm-preserving (heartbeats 242, 260). Pure real arithmetic — no
+    Hilbert-space or complex structure — so it stands alone as the
+    combinatorial core.
+
+    **Proof.** Term-by-term, `1/(n!·(k−n)!) = C(k,n)/k!` (clearing
+    denominators against `Nat.choose_mul_factorial_mul_factorial`), so the
+    sum is `(1/k!)·∑ₙ (-1)ⁿ·C(k,n)`. The inner alternating binomial sum
+    is `0` for `k ≠ 0` by `Int.alternating_sum_range_choose_of_ne`, cast
+    to ℝ.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — binomial collapse
+    core). -/
+lemma AnalyticOrbit.alternating_inv_factorial_sum_eq_zero (k : ℕ) (hk : k ≠ 0) :
+    ∑ n ∈ Finset.range (k + 1),
+        (-1 : ℝ) ^ n / ((Nat.factorial n : ℝ) * (Nat.factorial (k - n) : ℝ)) = 0 := by
+  have hk_fact : (Nat.factorial k : ℝ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)
+  -- Rewrite each term as (-1)ⁿ · C(k,n) / k!.
+  have hterm : ∀ n ∈ Finset.range (k + 1),
+      (-1 : ℝ) ^ n / ((Nat.factorial n : ℝ) * (Nat.factorial (k - n) : ℝ))
+        = (-1 : ℝ) ^ n * (Nat.choose k n : ℝ) / (Nat.factorial k : ℝ) := by
+    intro n hn
+    have hnk : n ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hn)
+    have hC : (Nat.choose k n : ℝ) * ((Nat.factorial n : ℝ) * (Nat.factorial (k - n) : ℝ))
+              = (Nat.factorial k : ℝ) := by
+      have h := Nat.choose_mul_factorial_mul_factorial hnk
+      have h' : ((Nat.choose k n * Nat.factorial n * Nat.factorial (k - n) : ℕ) : ℝ)
+                = ((Nat.factorial k : ℕ) : ℝ) := by exact_mod_cast h
+      push_cast at h'
+      linarith [h']
+    have hn0 : (Nat.factorial n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
+    have hkn0 : (Nat.factorial (k - n) : ℝ) ≠ 0 :=
+      Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
+    rw [div_eq_div_iff (mul_ne_zero hn0 hkn0) hk_fact, ← hC]
+    ring
+  rw [Finset.sum_congr rfl hterm, ← Finset.sum_div, div_eq_zero_iff]
+  left
+  -- ∑ₙ (-1)ⁿ · C(k,n) = 0 for k ≠ 0 (cast of the ℤ alternating binomial sum).
+  have hZ : (∑ n ∈ Finset.range (k + 1), ((-1) ^ n * (Nat.choose k n : ℤ))) = 0 :=
+    Int.alternating_sum_range_choose_of_ne hk
+  calc ∑ n ∈ Finset.range (k + 1), (-1 : ℝ) ^ n * (Nat.choose k n : ℝ)
+      = ∑ n ∈ Finset.range (k + 1), (((-1) ^ n * (Nat.choose k n : ℤ) : ℤ) : ℝ) := by
+        refine Finset.sum_congr rfl (fun n _ => ?_); push_cast; ring
+    _ = (((∑ n ∈ Finset.range (k + 1), ((-1) ^ n * (Nat.choose k n : ℤ)) : ℤ) : ℤ) : ℝ) := by
+        rw [Int.cast_sum]
+    _ = 0 := by rw [hZ]; simp
+
 end UnboundedOperator
 
 end PhysProof
