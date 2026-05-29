@@ -5886,6 +5886,55 @@ lemma AnalyticOrbit.continuousAt_unitary_orbit
   have hg : ContinuousAt o.expOrbit (Complex.I * (s₀ : ℂ)) := o.continuousAt_expOrbit hnorm
   exact hg.tendsto.comp hcomp.tendsto
 
+/-! ### Module-level validation: the zero operator (ST-A4, Nelson Step 5,
+retirement-plan step 5)
+
+A concrete worked instance of the orbit/isometry machinery on the
+everywhere-defined zero operator `T = 0`. Its formal evolution is the
+identity `e^{is·0} = id`, so the isometry `‖U(s)x‖ = ‖x‖` holds in the
+trivial regime — validating that `AnalyticOrbit`,
+`norm_expOrbit_unitary`, and the surrounding chain instantiate
+end-to-end on a real operator (Nelson retirement-plan step 5: the
+finite-regime test, mirroring the `T = real diagonal` example on ℂ² but
+operator-agnostic in `H`). -/
+
+/-- The everywhere-defined zero operator on `H`. -/
+def trivialZeroOperator : UnboundedOperator H where
+  domain := ⊤
+  domain_dense := by rw [Submodule.top_coe]; exact dense_univ
+  toFun := 0
+
+@[simp] lemma trivialZeroOperator_toFun (v : (trivialZeroOperator (H := H)).domain) :
+    (trivialZeroOperator (H := H)).toFun v = 0 := rfl
+
+/-- The zero operator is symmetric: `⟪0, y⟫ = 0 = ⟪x, 0⟫`. -/
+lemma trivialZeroOperator_isSymmetric : (trivialZeroOperator (H := H)).IsSymmetric := by
+  intro x y
+  simp
+
+/-- The trivial analytic orbit of `x` under the zero operator:
+    `seq = (x, 0, 0, …)`, radius `1`. -/
+def trivialZeroOrbit (x : H) : AnalyticOrbit (trivialZeroOperator (H := H)) x where
+  seq := fun n => if n = 0 then x else 0
+  seq_zero := by simp
+  seq_in_domain := fun _ => Submodule.mem_top
+  seq_step := fun n => by simp [Nat.succ_ne_zero]
+  radius := 1
+  radius_pos := one_pos
+  series_summable := by
+    refine summable_of_ne_finset_zero (s := {0}) ?_
+    intro n hn
+    have hn0 : n ≠ 0 := by simpa using hn
+    simp [hn0]
+
+/-- **Finite-regime validation of the orbit isometry.** For the zero
+    operator (`U(s) = e^{is·0} = id`), the isometry `‖U(s)x‖ = ‖x‖`
+    instantiates concretely for every `|s| < 1`, exercising the full
+    `norm_expOrbit_unitary` chain on a real operator. -/
+example (x : H) (s : ℝ) (hs : |s| < 1) :
+    ‖(trivialZeroOrbit x).expOrbit (Complex.I * (s : ℂ))‖ = ‖x‖ :=
+  (trivialZeroOrbit x).norm_expOrbit_unitary trivialZeroOperator_isSymmetric s hs
+
 end UnboundedOperator
 
 end PhysProof
