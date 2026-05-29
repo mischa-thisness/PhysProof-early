@@ -129,4 +129,45 @@ sorry'd and move on). Remaining likely-stale "(auto)" candidates not yet checked
 `OperatorValuedDistribution` (1), plus various `Targets/` capstones (mixed —
 many legitimate).
 
+## FINAL TALLY (s575) — sweep of clearly-stale candidates COMPLETE
+
+**45 theorems re-locked** this session (all build-verified, default build green):
+- `MassGapFromLattice.lean` ×9 (transferMatrix eigenvalue/largest/second, bddAbove,
+  operatorLogTransferMatrix, latticeHamiltonian, latticeMassGap, …)
+- `MatrixLieGroup.lean` ×7 (expMap_surjective, simultaneous_diag, liealgebra_dim,
+  unitary_diag, killingForm_negative_definite, det_surjective_onto_U1, expMap)
+- `WightmanAxioms.lean` ×4 (applyFieldOps nil/cons, smearedWightmanFunction_nil,
+  isNonGaussian_implies_field_nonzero)
+- `LatticeGaugeTheory.lean` ×4 (creutzRatio, creutzRatio_areaLaw,
+  areaLaw_implies_confinement, perimeterLaw_creutzRatio_zero)
+- `Representations.lean` ×2 (fundamentalRepSU, gluonRep_dim)
+- `Adjoint.lean` ×2 (adjoint, le_adjoint_adjoint)
+- `HarmonicOscillator.lean` ×2 (ccr, coherentState)
+- `GaugeTransformation.lean` ×2 (gaugeEquivalent_equiv, yangMills_gauge_invariant_bundle)
+- singletons: `Semigroup.generator`, `HilbertSchmidt.hilbertSchmidtNormSq_basis_independent`,
+  `CompactSimple.killingForm_negative_definite`,
+  `PVMIntegration.cauchySeq_stepApprox_fixed`,
+  `GaussianMeasure.GaussianCharFunctionHolds.placeholder_unconditional`,
+  `OperatorValuedDistribution.wightmanFunction`, `ItFromBit.it_from_bit`,
+  `HilbertSpaceQM.timeEvolution_unitary`, `SchrodingerEquation.schrodinger_unitarity`,
+  `AwarenessRevElephantBridge.state_to_measurement_closure_via_A2_A3`,
+  `HardwareInTheLoop.hardware_preserves_gap_detection`,
+  `CPTTheorem.extension_origin_eq_one`
+
+**Left red (kernel-confirmed legitimate, named live blocker):** all of
+`StonesTheorem.lean` (h_bound_ev sorry + integralBounded chain), `SpectralTheorem.lean`
+(stepApprox_convergence chain + axiom + isolated helpers), most of `PVMIntegration.lean`
+(stepApprox_convergence), `SOConnectivity` SU(N)-simplicity (sun_center_finite van Dantzig),
+`Representations.highest_weight_classification`, `FockSpace` (N-particle-space instance
+sorrys, surfaced through types), `GapCorrectnessStructure.bitmap_nonzero_any_tail`
+(circular dep), `WickRotation` (awaits Reconstruction), `GrandUnification`
+(baez_huerta / stabilizer sorrys), `RiemannHypothesis` (spectralPVM cluster),
+`SymmetryBreaking` (2 transitive sorrys), `MassGapFromOS` / `YangMillsMassGap`
+(genuinely-open YM mass-gap chain), `Reconstruction` (OS reconstruction live sorrys),
+`HarmonicOscillator` gaussian-envelope leaves, `GapCorrectness` bitmap native_decide.
+
+The remaining low-value tail (a handful of bare "(auto)" skips inside files that
+ALSO carry live sorrys — verify individually if revisiting) is left for future
+iterations, but the high-value stale-skip debt is cleared.
+
 — autopilot Claude (Opus 4.8), session 575
