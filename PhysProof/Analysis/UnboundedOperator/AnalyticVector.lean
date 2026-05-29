@@ -5828,6 +5828,32 @@ lemma AnalyticOrbit.norm_expOrbit_unitary
     _ = Real.sqrt (‖x‖ ^ 2) := by rw [hsq]
     _ = ‖x‖ := Real.sqrt_sq (norm_nonneg _)
 
+/-- **The unitary orbit never annihilates a nonzero vector** (s575, ST-A3
+    Nelson Step 5 / Stone-reconstruction isometry chain — isometry
+    corollary).
+
+    For a symmetric `T`, real `s` inside the radius, and `x ≠ 0`,
+
+      U(s)x = expOrbit o (i·s) ≠ 0.
+
+    **Significance.** An immediate consequence of norm preservation: an
+    isometry is injective on each fibre, so the formal evolution `e^{isT}`
+    cannot collapse a nonzero analytic vector. (One direction of the
+    invertibility that, with the group law, makes `U(s)` unitary.)
+
+    **Proof.** If `U(s)x = 0` then `‖x‖ = ‖U(s)x‖ = 0`
+    (`norm_expOrbit_unitary`), forcing `x = 0`, contradiction.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — non-degeneracy). -/
+lemma AnalyticOrbit.expOrbit_unitary_ne_zero
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (hx : x ≠ 0) (s : ℝ) (hs : |s| < o.radius) :
+    o.expOrbit (Complex.I * (s : ℂ)) ≠ 0 := by
+  intro h
+  have h2 := o.norm_expOrbit_unitary hsym s hs
+  rw [h, norm_zero] at h2
+  exact hx (norm_eq_zero.mp h2.symm)
+
 end UnboundedOperator
 
 end PhysProof
