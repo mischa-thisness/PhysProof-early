@@ -445,7 +445,7 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry schrodingerWavefunction
 assert_no_sorry schrodinger_equation
--- assert_no_sorry schrodinger_unitarity  -- skip: transitive sorry (auto)
+assert_no_sorry schrodinger_unitarity
 assert_no_sorry born_rule_preserved
 assert_no_sorry hydrogen_hamiltonian_selfadjoint
 -- NOTE: _unconditional companion depends on BosonNParticleSpace.instInnerProductSpace
