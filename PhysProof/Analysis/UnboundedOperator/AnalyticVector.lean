@@ -5663,6 +5663,37 @@ lemma AnalyticOrbit.summable_norm_unitary_smul
   rw [h_norm_eq]
   exact o.summable_at_smaller_radius (abs_nonneg s) hs.le
 
+/-- **The double inner-product family is summable over `ℕ × ℕ`** (s575,
+    ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain —
+    anti-diagonal regrouping hypothesis).
+
+    If a family `g : ℕ → H` is norm-summable, then the double-indexed
+    inner-product family is summable over the product:
+
+      Summable (fun p : ℕ × ℕ => ⟪g p.1, g p.2⟫)
+
+    **Significance.** This is the absolute-summability hypothesis the
+    anti-diagonal regrouping needs. With `g n = aₙ • seq n` (norm-summable
+    by `summable_norm_unitary_smul`), it licenses both `tsum_prod` (the
+    iterated double tsum equals the genuine `ℕ × ℕ` tsum) and the
+    `Nat.sigmaAntidiagonalEquivProd` regrouping `∑'_p = ∑'_k ∑_{n+m=k}`
+    that, combined with the binomial collapse, leaves only the `k = 0`
+    term `‖x‖²`.
+
+    **Proof.** Bound the summand by `‖g p.1‖·‖g p.2‖` (Cauchy–Schwarz,
+    `norm_inner_le_norm`); the bound is summable over `ℕ × ℕ` as the outer
+    product of the norm-summable family with itself
+    (`Summable.mul_of_nonneg`), so `Summable.of_norm_bounded` applies.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — ℕ×ℕ summability). -/
+lemma AnalyticOrbit.summable_inner_orbit_prod {g : ℕ → H}
+    (hg : Summable (fun n : ℕ => ‖g n‖)) :
+    Summable (fun p : ℕ × ℕ => @inner ℂ H _ (g p.1) (g p.2)) := by
+  refine Summable.of_norm_bounded
+    (hg.mul_of_nonneg hg (fun _ => norm_nonneg _) (fun _ => norm_nonneg _)) ?_
+  intro p
+  exact norm_inner_le_norm (g p.1) (g p.2)
+
 end UnboundedOperator
 
 end PhysProof
