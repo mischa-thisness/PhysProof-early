@@ -1432,15 +1432,15 @@ assert_no_sorry SpecialUnitaryGroup.SU2.pauli_comm_T2_T3
 assert_no_sorry SpecialUnitaryGroup.SU2.pauli_comm_T3_T1
 assert_no_sorry SpecialUnitaryGroup.instGroup
 assert_no_sorry SpecialUnitaryGroup.killingForm
--- assert_no_sorry SpecialUnitaryGroup.killingForm_negative_definite  -- skip: transitive sorry (auto)
--- assert_no_sorry det_surjective_onto_U1  -- skip: transitive sorry (auto)
--- assert_no_sorry SpecialUnitaryGroup.expMap  -- skip: transitive sorry (auto)
--- assert_no_sorry SpecialUnitaryGroup.liealgebra_dim  -- skip: transitive sorry (auto)
+assert_no_sorry SpecialUnitaryGroup.killingForm_negative_definite
+assert_no_sorry det_surjective_onto_U1
+assert_no_sorry SpecialUnitaryGroup.expMap
+assert_no_sorry SpecialUnitaryGroup.liealgebra_dim
 assert_no_sorry SpecialUnitaryGroup.adjust_angles
--- assert_no_sorry SpecialUnitaryGroup.simultaneous_diag_commuting_hermitian  -- skip: transitive sorry (auto)
+assert_no_sorry SpecialUnitaryGroup.simultaneous_diag_commuting_hermitian
 assert_no_sorry SpecialUnitaryGroup.connected
--- assert_no_sorry SpecialUnitaryGroup.unitary_diag  -- skip: transitive sorry (auto)
--- assert_no_sorry SpecialUnitaryGroup.expMap_surjective  -- skip: transitive sorry (auto)
+assert_no_sorry SpecialUnitaryGroup.unitary_diag
+assert_no_sorry SpecialUnitaryGroup.expMap_surjective
 assert_no_sorry SpecialUnitaryGroup.simply_connected
 end PhysProof
 -- ============================================================
