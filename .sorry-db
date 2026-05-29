@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-29T12:21:24.075368",
+  "generated": "2026-05-29T12:29:13.942492",
   "stats": {
     "total": 11,
     "total_sorry_tokens": 11,
@@ -37381,6 +37381,34 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapAxiomAudit.lean",
+      "body": "# Spectral-gap n\u22644 axiom certificate\n\nA build-gated certificate that the `_for_n_le_4` spectral-gap continuity\ntheorems are free of `hermitian_eigenvalues\u2080_continuous`.",
+      "id": "neural_gap_axiom_audit",
+      "label": "Spectral-gap n\u22644 axiom certificate",
+      "phase": 6,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "neural_gap_detection"
+      ],
+      "desc": "A build-gated certificate that the n\u22644 spectral-gap continuity theorems are free of the hermitian_eigenvalues\u2080_continuous axiom, as their docstrings claim. The active-surface-shrinkage payload, mechanically pinned.",
+      "relevance": "NeuralGapDetection states that its _for_n_le_4 continuity theorems are \"axiom-free \u2014 does not consume hermitian_eigenvalues\u2080_continuous.\" That is a verifiable claim about what the kernel sees. This file turns the docstring promise into a compile error if a future edit ever routes one of them back through the axiom.",
+      "ref": "PhysProof/Util/AssertNotAxiom.lean, NeuralGapDetection.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
       "body": "# Neural Gap Detection Bridge\n\nThis file provides the unconditional proof of\n`neural_extends_bf_gap_detection_unconditional`: for any `n \u2265 2`,\n`\u03b5 > 0`, `R > 0`, there is a ReLU MLP that approximates the spectral\ngap function to within `\u03b5` on the compact set of Hermitian matrices\nwith entries bounded by `R`.\n\n## Structure of the proof\n\n1. **Symmetrization**: define\n   `symmetrizeEntries : (Fin n \u2192 Fin n \u2192 \u211d) \u2192 Matrix (Fin n) (Fin n) \u211d`\n   by `(M i j) \u21a6 (M i j + M j i) / 2`.\n   This is continuous and always produces a Hermitian (symmetric) matrix.\n\n2. **Target function**: `f : (Fin (n*n) \u2192 \u211d) \u2192 Fin 1 \u2192 \u211d`,\n   `f v 0 := spectralGapMatrix (symmetrizeEntries (unflatten v)) <proof it's Hermitian>`.\n   By Weyl's perturbation theorem (Mathlib-debt axiom\n   `hermitian_eigenvalues\u2080_continuous`), `spectralGapMatrix` is\n   continuous on the Hermitian subtype; pulled back through continuous\n   symmetrization, it is continuous in `v`.\n\n3. **Compact domain**: `K := Set.pi Set.univ (fun _ => Set.Icc (-R) R)`,\n   the closed cube `[-R, R]^(n*n)`. Compact by Tychonoff.\n\n4. **UAT application**: invoke\n   `universal_approximation_certified_unconditional` on `f`, `K`, `\u03b5`\n   to obtain a `CertifiedNeuralApprox`.\n\n5. **Hermitian agreement**: for a Hermitian `H` with `|H i j| \u2264 R`,\n   `flattenMatrix H \u2208 K` and `symmetrizeEntries (unflatten (flatten H)) = H`\n   because `H j i = H i j` for real Hermitian matrices. So\n   `f (flattenMatrix H) 0 = spectralGapMatrix H hH`, and the UAT\n   error bound translates directly.",
       "id": "neural_gap_detection",
@@ -43470,6 +43498,34 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrixKernelAudit.lean",
+      "body": "# Transfer-matrix path-\u03b2 pure-kernel certificate\n\nA build-gated certificate that the path-\u03b2 transfer-matrix square-root lemmas\nrest only on Lean's three standard axioms.",
+      "id": "transfer_matrix_kernel_audit",
+      "label": "Transfer-matrix path-\u03b2 pure-kernel certificate",
+      "phase": 8,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "transfer_matrix"
+      ],
+      "desc": "A build-gated certificate that the transfer-matrix square-root path-\u03b2 lemmas rest on Lean's three standard axioms alone \u2014 no spectral-theorem axiom, no sorry. Locks the Yang-Mills property surface a future Mathlib-CFC retirement must preserve.",
+      "relevance": "The path-\u03b2 lemmas extract structural content from TransferMatrixSquareRootProperty as a hypothesis, deliberately NOT invoking the axiomatized spectral theorem, so that an honest discharge of that axiom leaves them intact. assert_pure_kernel turns \"axiom-free at the kernel level\" from a docstring into a compile-time invariant on the mass-gap road.",
+      "ref": "PhysProof/Util/AssertPureKernel.lean, TransferMatrix.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
       "body": "# Wick Rotation: Minkowski \u2194 Euclidean Analytic Continuation\n\nWick rotation is the analytic continuation from Minkowski spacetime (real time t)\nto Euclidean spacetime (imaginary time \u03c4 = it). This is the technical bridge\nbetween two formulations of quantum field theory:\n\n- **Minkowski (Wightman):** vacuum expectations W_n(x\u2081,...,x\u2099) satisfy the\n  Wightman axioms. The mass gap appears as a spectral condition on the\n  Hamiltonian: \u03c3(H) = {0} \u222a [\u0394, \u221e).\n\n- **Euclidean (Osterwalder-Schrader):** Schwinger functions S_n(x\u2081,...,x\u2099)\n  satisfy the OS axioms. The mass gap appears as exponential decay:\n  S\u2082(x, y) ~ exp(-\u0394|\u03c4_x - \u03c4_y|).\n\nThe connection: W_n analytically continues to S_n (and vice versa) via\nt \u2192 -i\u03c4. The OS reconstruction theorem (Reconstruction.lean) goes from\nEuclidean to Minkowski. This file establishes the reverse direction and\nthe equivalence of the mass gap condition.\n\n## The key insight for the mass gap\n\nIn Minkowski spacetime, the 2-point function is:\n  W\u2082(t, x) = \u27e8\u03a9, e^{iHt} \u03c6(0) e^{-iHt} \u03c6(x) \u03a9\u27e9\n\nThe spectral decomposition of H gives:\n  W\u2082(t, x) = \u222b_\u0394^\u221e e^{iEt} \u03c1(E, x) dE\n\nWick-rotating t \u2192 -i\u03c4:\n  S\u2082(\u03c4, x) = \u222b_\u0394^\u221e e^{-E\u03c4} \u03c1(E, x) dE\n\nThis converges for \u03c4 > 0 and decays as e^{-\u0394\u03c4} \u2014 the mass gap \u0394 appears\nas the leading exponential decay rate. Measuring this decay rate in the\nEuclidean formulation is how lattice QCD computations extract masses.\n\n## Main definitions\n\n* `WickRotation` \u2014 structure connecting Minkowski and Euclidean formulations\n* `wick_rotation_wightman_to_schwinger` \u2014 W_n \u2192 S_n via t \u2192 -i\u03c4\n* `massGap_equivalence` \u2014 Minkowski gap \u0394 \u2194 Euclidean decay rate \u0394\n* `schwinger_two_point_decay` \u2014 S\u2082 decays exponentially with rate = mass gap\n\n## References\n\n* Osterwalder & Schrader, *Commun. Math. Phys.* 31 (1973) and 42 (1975)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 6\n* Reed & Simon, *Methods of Modern Math. Physics II*, Ch. X",
       "id": "wick_rotation",
@@ -45436,6 +45492,32 @@
       "desc": "A build-gated command that fails compilation if a declaration's conclusion is True or a (nested) \u2203 _, True \u2014 the vacuity that even a sorried theorem can hide. Completes the assert_no_sorry / assert_not_axiom / assert_not_vacuous mechanical-honesty trio.",
       "relevance": "A sorried theorem with a vacuous conclusion (\u2203x,True / True) is open work that, even when \"closed\", proves nothing \u2014 the closed-vacuity detectors miss it because the body is still `sorry`. This command checks the STATEMENT, independent of the body, so a capstone can be locked against silent weakening to a trivially-true conclusion. The A1-gap detector named in CLAUDE.md Next Priority.",
       "ref": "detect-vacuous.py, PhysProof/Util/AssertNotAxiom.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Util/AssertPureKernel.lean",
+      "body": "# assert_pure_kernel\n\nA build-gated command asserting a declaration rests only on Lean's three\nstandard axioms.",
+      "id": "assert_pure_kernel",
+      "label": "assert_pure_kernel command",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "A build-gated command that fails compilation unless a declaration rests on nothing but Lean's three standard axioms (propext, Classical.choice, Quot.sound) \u2014 no project axiom, no sorry. The strongest mechanical-honesty assertion.",
+      "relevance": "\"Axiom-free at the kernel level\" is the strongest honest claim a PhysProof declaration can make: it rests on classical logic alone, no project-specific debt and no sorry. assert_not_axiom checks against ONE named axiom; this checks against ALL of them at once, so a pure-kernel property surface (e.g. the Yang-Mills transfer-matrix path-\u03b2 lemmas) is locked against any future contamination.",
+      "ref": "PhysProof/Util/AssertNotAxiom.lean, Lean.collectAxioms",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
