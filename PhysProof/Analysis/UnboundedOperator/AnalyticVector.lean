@@ -5112,6 +5112,45 @@ lemma AnalyticOrbit.offdiagonal_eq_two_mul_strictUpper
   rw [AnalyticOrbit.offdiagonal_eq_lower_plus_upper N F,
       AnalyticOrbit.sum_strictLower_eq_strictUpper N F hF, two_mul]
 
+/-- **Halved bilinear partial-sum decomposition** (s575, ST-A3 Nelson
+    Step 5 / Stone-reconstruction isometry chain).
+
+    The structurally-complete, *halved* closed form of the partial-sum
+    norm² real-form expansion: diagonal-norm-sum plus twice a single
+    strict-upper-triangular correction.
+
+      ∑ n ∈ range N, ∑ m ∈ range N,
+          (conj(aₙ)·aₘ).re · ⟨x, seq(n+m)⟩.re
+        = (∑ n ∈ range N, ‖aₙ‖² · ‖seq n‖²)
+          + 2 * (∑ n ∈ range N, ∑ m ∈ (range N).filter (n < ·),
+                  (conj(aₙ)·aₘ).re · ⟨x, seq(n+m)⟩.re)
+
+    **Significance.** This is the immediate consumer of the off-diagonal
+    halving: `bilinear_sum_decomposition` peels off the diagonal, and
+    `offdiagonal_eq_two_mul_strictUpper` (whose symmetry hypothesis is
+    `offdiagonal_pair_symmetric`) collapses the `erase`-form off-diagonal
+    into twice the strict-upper triangle. What remains for the isometry
+    is the binomial collapse of the single upper-triangular correction
+    for `a n = (it)^n / n!`, then the `N → ∞` limit (heartbeat 242).
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — halved closed
+    form). -/
+lemma AnalyticOrbit.bilinear_sum_halved_decomposition
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) (N : ℕ) :
+    (∑ n ∈ Finset.range N, ∑ m ∈ Finset.range N,
+        (starRingEnd ℂ (a n) * a m).re *
+          (@inner ℂ H _ x (o.seq (n + m))).re)
+      = (∑ n ∈ Finset.range N, ‖a n‖ ^ 2 * ‖o.seq n‖ ^ 2)
+        + 2 * (∑ n ∈ Finset.range N, ∑ m ∈ (Finset.range N).filter (n < ·),
+            (starRingEnd ℂ (a n) * a m).re *
+              (@inner ℂ H _ x (o.seq (n + m))).re) := by
+  rw [o.bilinear_sum_decomposition hsym a N,
+      AnalyticOrbit.offdiagonal_eq_two_mul_strictUpper N
+        (fun n m => (starRingEnd ℂ (a n) * a m).re *
+          (@inner ℂ H _ x (o.seq (n + m))).re)
+        (fun n m => o.offdiagonal_pair_symmetric a n m)]
+
 end UnboundedOperator
 
 end PhysProof
