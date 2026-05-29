@@ -5480,6 +5480,35 @@ lemma AnalyticOrbit.expCoeff_natAntidiagonal_sum (t : ℝ) (k : ℕ) :
             ((Complex.I * (t : ℂ)) ^ p.2 / (Nat.factorial p.2 : ℂ))) k]
   exact AnalyticOrbit.expCoeff_antidiagonal_sum t k
 
+/-- **The unitary orbit series is summable** (s575, ST-A3 Nelson Step 5 /
+    Stone-reconstruction isometry chain — limit input).
+
+    For a real time `s` strictly inside the convergence radius, the
+    unitary-orbit series `∑ₙ (i·s)ⁿ/n! • seq n` is summable:
+
+      |s| < radius  ⟹  Summable (fun n => ((i·s)ⁿ/n!) • seq n)
+
+    **Significance.** Specialises the general complex summability
+    (`summable_complex_smul`) to the imaginary axis `t = i·s` (real `s`),
+    the locus on which the orbit is *unitary*. Since `‖i·s‖ = |s|`, the
+    real-time radius condition `|s| < radius` is exactly the hypothesis
+    needed. This is the convergence fact the `N → ∞` limit consumes when
+    passing from the finite partial-sum collapse to
+    `‖U(s)x‖² = ‖x‖²` — the orbit isometry that closes Nelson Step 5.
+
+    **Proof.** Apply `summable_complex_smul` at `t = i·s`, discharging
+    `‖i·s‖ < radius` via `‖i·s‖ = ‖i‖·‖↑s‖ = |s|`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — unitary-orbit
+    summability). -/
+lemma AnalyticOrbit.summable_unitary_smul
+    {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
+    (s : ℝ) (hs : |s| < o.radius) :
+    Summable (fun n : ℕ =>
+      ((Complex.I * (s : ℂ)) ^ n / (Nat.factorial n : ℂ)) • o.seq n) := by
+  refine o.summable_complex_smul (Complex.I * (s : ℂ)) ?_
+  rwa [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
+
 end UnboundedOperator
 
 end PhysProof
