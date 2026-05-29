@@ -131,7 +131,17 @@ many legitimate).
 
 ## FINAL TALLY (s575) — sweep of clearly-stale candidates COMPLETE
 
-**45 theorems re-locked** this session (all build-verified, default build green):
+**49 theorems re-locked** this session (all build-verified, default build green).
+Added after the first tally: `MassGapFromOS` ×2 (YMEuclideanMeasure,
+os_reconstruction_with_mass_gap — axiom-discharged OS capstone) and
+`YangMillsMassGap` ×2 (yang_mills_existence_and_mass_gap, yang_mills_it_from_bit —
+axiom-discharged YM capstones). **HONESTY:** the YM/OS capstone locks are
+no-sorry-token guards on AXIOM-DISCHARGED theorems — accurate as regression
+guards, NOT claims the Clay problem is solved. Those files DO still carry live
+sorrys in their lower construction layers (the unproven math); only the
+axiom-discharged top-level statements are sorry-free.
+
+First-tally **45 theorems re-locked** this session (all build-verified, default build green):
 - `MassGapFromLattice.lean` ×9 (transferMatrix eigenvalue/largest/second, bddAbove,
   operatorLogTransferMatrix, latticeHamiltonian, latticeMassGap, …)
 - `MatrixLieGroup.lean` ×7 (expMap_surjective, simultaneous_diag, liealgebra_dim,
