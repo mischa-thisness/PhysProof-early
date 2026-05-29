@@ -68,10 +68,22 @@ legitimate heterogeneous bundle); fixed with `@[nolint checkUnivs]`. This is
 the orphan risk in action: a real lint error that had been invisible while the
 module was unbuilt.
 
-**Left for Mischa (metric-affecting or possibly-intentional):**
+**Left for Mischa (metric-affecting, name-clashing, or possibly-intentional):**
 `CPTTheorem` (~73 sorrys), `AnalyticVector` (+1 axiom — ST-A3),
 `CybenkoLemma1` (+1 axiom), the 3 Validation tests, and the 2 standalone
 (`FockSpaceContinuityHarness`, `Interactive.Explore`).
+
+**⚠ Validation orphans are NOT a simple import fix.** Attempting to wire
+`FundamentalConstantsTest` fails with a **duplicate-declaration clash**:
+it defines `PhysProof.alpha_s_mz` (+ `alpha_s_mz.eq_1`), which already lives in
+`Validation/ParticlePhysics/AsymptoticFreedomTest` (in root). So
+`FundamentalConstantsTest` appears **partially superseded** — its `alpha_s_mz`
+was likely migrated to `AsymptoticFreedomTest`, leaving the original orphaned
+with a now-duplicate definition. These need **dedup / namespacing / deletion**,
+not just an `import`. (`MutationTest` is a meta-validation that proves
+deliberately-wrong values are *rejected* — sorry-free and sound, but may be kept
+out of the canonical build by design.) Recommend a focused pass on the 3
+Validation orphans rather than batch-wiring.
 
 ## Recommended action (Mischa's call — for the remaining 8)
 
