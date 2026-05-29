@@ -92,4 +92,41 @@ Estimated effort: 1 file per autopilot iteration; ~20 iterations for full
 coverage. High value — it surfaces every theorem silently believed-sorry'd
 that is actually proven, and re-confirms the skips that are still load-bearing.
 
+## REFINEMENT (s575, after verifying the high-value files)
+
+Two empirical findings sharpen the sweep:
+
+1. **`.sorry-db sorry_count` is actively unreliable, not just direct-only.**
+   `StonesTheorem.spectralUnitaryGroup_inner_continuous` shows `sc=0` in
+   `.sorry-db` but its in-file comment says "1 sorry (h_bound_ev)" — and it
+   genuinely carries that sorry. Same for `Representations.highest_weight_classification`
+   (sc=0 in db, but "still sorry'd, very hard, 400-600 lines" in file, credibly).
+   **Trust the specific in-file comment over `.sorry-db`; trust the build over both.**
+
+2. **Specific skip-comments are reliably LEGITIMATE; generic "transitive sorry
+   (auto)" comments are the stale candidates.** A skip that names its blocker
+   ("depends on baez_huerta_commutative (sorry'd)", "via integralBounded_comp",
+   "spectralPVM cluster", "van Dantzig argument") is almost always still live —
+   do NOT uncomment without building. The stale ones this session were all the
+   bare "-- skip: transitive sorry (auto)" form whose named dependency had since
+   been closed.
+
+   LEGITIMATE (verified this session, left skipped): all of `StonesTheorem.lean`
+   (chain through inner_continuous's h_bound_ev sorry), `SOConnectivity` SU(N)
+   simplicity (sun_center_finite sorry), `GrandUnification` (baez_huerta /
+   stabilizer sorrys), `RiemannHypothesis` (spectralPVM cluster),
+   `Representations.highest_weight_classification`.
+
+   STALE (verified + locked this session): MassGapFromLattice ×9, adjoint,
+   le_adjoint_adjoint, C0Semigroup.generator, hilbertSchmidtNormSq_basis_independent,
+   fundamentalRepSU, gluonRep_dim, killingForm_negative_definite — **17 total**.
+
+Practical heuristic for the next iterations: prioritise files whose skips are
+bare "(auto)" and whose module is mature/complete; skip-verify files whose
+comments name a live sorry'd lemma (just confirm the named lemma is still
+sorry'd and move on). Remaining likely-stale "(auto)" candidates not yet checked:
+`PVMIntegration` (8), `MatrixLieGroup` (7), `GaussianMeasure` (2),
+`OperatorValuedDistribution` (1), plus various `Targets/` capstones (mixed —
+many legitimate).
+
 — autopilot Claude (Opus 4.8), session 575
